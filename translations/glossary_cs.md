@@ -119,3 +119,24 @@ lidský (Human), avalijský (Avali), protektorátní.
 - **Oslovení hráče**: druhá osoba jednotného čísla (ty), ne vykání.
 - **Rod**: pokud věta popisuje předmět, shoda s rodem českého názvu předmětu; pokud mluví
   postava o sobě, mužský rod neutrálně (hráč může být kdokoli, čeština to jinak neumí).
+
+### T2: statové popisky a opakované fráze (závazné)
+
+| EN | CS |
+|---|---|
+| Type / Tier | Druh / Stupeň |
+| Base Damage / Rate of Fire / Energy per Shot / Range: short, medium, long | Základní poškození / Kadence / Energie na výstřel / Dosah: krátký, střední, dlouhý |
+| Madness Gain / Shadow Taint | Nárůst šílenství / Stínová skvrna |
+| Extractable / Crushable / Smeltable / Siftable | Extrahovatelné / Drtitelné / Tavitelné / Prosívatelné |
+| Hunting weapon / Heals / Empower | Lovecká zbraň / Léčí / Zesílení |
+| X Res / X Immunity | Odolnost proti X / Imunita vůči X (zkratka „odol.“ jen kde je v EN „Res“) |
+| Drunk / Hammered | Opilost / Namol |
+| Frostburn / Burning / Poisoned | Omrzliny / Hoření / Otrava |
+| Counts as a deed / Crew +1 / Crew Bunk | Počítá se jako listina / Posádka +1 / Palanda pro posádku |
+| BYOS / BYOS Only / FTL / EPP / Tricorder | BYOS / Jen BYOS / FTL / EPP / Tricorder (beze změny) |
+| Logic gates: NOT/AND/OR/XOR Gate, Data Latch, Persistent Switch | hradlo NOT/AND/OR/XOR, datová západka, trvalý spínač |
+| Thruster / Sub-light thruster | tryska / podsvětelná tryska |
+| Precursors / Ancients / Old ones | Precursoři / Prastaří / Prastaří |
+| Bee types (Aquarum, Crystalwing, Reaper…) | jméno typu zůstává: Včela/Trubec/Královna X, Mladá královna X |
+| Placeholders `<itemName>`, `<current>`, `<required>`, `<beeData>` | beze změny |
+| Tech names (Screw Attack, Phase Sprint, Flutter Jump, Grav Rain, Blink) | beze změny; Air Dash → Vzdušný dash |
