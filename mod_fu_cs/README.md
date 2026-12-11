@@ -9,7 +9,7 @@ Obsah priečinka sa **generuje**, ručne sa needituje:
 ```
 python3 tools/fu_i18n/extract_strings.py <cesta k rozbalenému FU> translations/fu_cs.json --source FU@<verzia>
 # ... preklad v translations/fu_cs.json (pole "cs", status "done") ...
-python3 tools/fu_i18n/build_patches.py translations/fu_cs.json mod_fu_cs
+python3 tools/fu_i18n/build_patches.py translations/fu_cs.json mod_fu_cs --include-draft   # testovací build aj s draft položkami
 ```
 
 Workflow, rozsah a pravidlá: `docs/fu-translation-cs.md`. Prekladová tabuľka `translations/fu_cs.json`

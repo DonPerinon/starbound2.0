@@ -1,0 +1,78 @@
+# Glosář českého překladu FU
+
+Závazný pro všechny položky v `translations/fu_cs.json`. Při sporu má přednost tento soubor,
+ne vkus překladatele. Doplňuje se při každé fázi (T1 názvy, T2 popisy, T3 questy).
+
+## Konvence
+
+- **Velká písmena**: české názvy mají velké jen první písmeno a vlastní jména
+  („Železná truhla“, „Zerchesiová slitina“, „Lodní dveře Avali“). Ne anglické Title Case.
+- **Délka**: `shortdescription` se zobrazuje v úzkých slotech. Český název nemá být o víc než
+  ~30 % delší než anglický. Kde to nejde, zkrať (vynech „Block“ → „blok“, použij přídavné jméno).
+- **Slovosled**: materiál jako přídavné jméno před podstatným („Wolframový štít“), vlastní jméno
+  frakce/rasy za podstatným nebo jako přídavné („Postel Avali“, „Apexská lampa“).
+- **Rod a pád**: přídavná jména se shodují s podstatným jménem („Malá dřevěná židle“).
+- **Značky**: `^orange;…^reset;`, `\n` a glyfy `` zůstávají přesně na místě, počet `^` musí
+  sedět s originálem (build to kontroluje). „Beacon: ^orange;Dark Cave^reset;“ →
+  „Maják: ^orange;Temná jeskyně^reset;“.
+- **Čísla, Mk, římské číslice, zkratky** (FTL, NPC, MKII, A-7C, S.A.I.L): beze změny.
+- **Vlastní jména unikátních zbraní, lodí, postav** („2 Zip 2 Furious“, „Quietus“): beze změny,
+  pokud nejde o průhledné anglické spojení (pak přeložit).
+- **Stav**: položky přeložené agentem mají `status: "draft"`; `done` až po lidské kontrole.
+  Build generuje patche pro `draft` jen s přepínačem `--include-draft` (testovací build).
+
+## Nepřekládané termíny (ponechat)
+
+Rasy a frakce: Apex, Avian, Floran, Glitch, Hylotl, Novakid, Avali, Nightar, Skath, Mantizi,
+X'ian, Thelusian, Aen, Fenerox, Vel'uuish, Elder, Precursor, Miniknog, Lunari, Protectorate →
+**Protektorát** (jediná výjimka, zavedené).
+
+FU materiály a prvky: Aegisalt, Ferozium, Violium, Solarium, Durasteel, Zerchesium, Telebrium,
+Densinium, Irradium, Xithricite, Penumbrite, Pyreite, Isogen, Aetherium, Aether, Effigium,
+Trianglium, Nocxium, Exonite, Erchius, Quietus, Microformer → **Mikroformer**, Terraformer →
+**Terraformer**, Mech → **Mech**, Booster → **Booster**, Spawner → **Spawner**.
+
+Přídavné jméno z FU materiálu tvoř příponou -ový/-ová/-ové: aegisaltový, feroziový, violiový,
+solariový, durasteelový, zerchesiový, telebriový, densiniový, irradiový, xithricitový,
+penumbritový, pyreitový, isogenový, aetheriový, effigiový, triangliový, nocxiový, exonitový,
+erchiový, lunarijský, precursorský, elderský, nightarský, skathský.
+
+Rasy jako přídavná jména: apexský, avianský, floranský, glitchský, hylotlský, novakidský,
+lidský (Human), avalijský (Avali), protektorátní.
+
+## Překládané termíny
+
+| EN | CS | Pozn. |
+|---|---|---|
+| Iron / Copper / Silver / Gold / Platinum | železo / měď / stříbro / zlato / platina | adj. železný, měděný, stříbrný, zlatý, platinový |
+| Tungsten / Titanium / Steel / Carbon | wolfram / titan / ocel / karbon | adj. wolframový, titanový, ocelový, karbonový |
+| Ore / Alloy / Bar / Plate / Block / Panel | ruda / slitina / ingot / deska / blok / panel | |
+| Seed / Ore Detector / Dye | semínko / detektor rudy / barvivo | |
+| Door / Hatch / Gate / Window / Wall / Platform | dveře / poklop / brána / okno / zeď / plošina | Wall u dekorace = „nástěnný …“ |
+| Table / Desk / Counter / Chair / Stool / Couch / Bed / Bunk | stůl / psací stůl / pult / židle / stolička / pohovka / postel / palanda | |
+| Chest / Locker / Cabinet / Dresser / Drawers / Bookcase / Fridge / Nightstand | truhla / skříňka / skříň / komoda / zásuvky / knihovna / lednice / noční stolek | |
+| Lamp / Light / Lantern / Torch / Pillar / Support Beam | lampa / světlo / lucerna / pochodeň / sloup / nosník | |
+| Sign / Banner / Flag / Statue / Painting / Display / Rack | cedule / prapor / vlajka / socha / obraz / vitrína / stojan | |
+| Pot / Jar / Basket / Box / Crate / Barrel / Pod | květináč (rostliny) nebo hrnec / sklenice / koš / krabice / bedna / sud / modul (drop pod = výsadkový modul) | |
+| Teleporter / Console / Switch / Detector / Station / Terminal | teleportér / konzole / spínač / detektor / stanice / terminál | |
+| Rifle / Pistol / Shotgun / Sniper Rifle / Machine Gun / Launcher / Cannon / Bow | puška / pistole / brokovnice / odstřelovací puška / kulomet / raketomet (rocket) nebo odpalovač / kanón / luk | |
+| Broadsword / Longsword / Shortsword / Dagger / Katana / Rapier | široký meč / dlouhý meč / krátký meč / dýka / katana / rapír | |
+| Spear / Shortspear / Hammer / Axe / Greataxe / Mace / Whip / Scythe | kopí / krátké kopí / kladivo / sekera / velká sekera / palcát / bič / kosa | |
+| Staff / Wand / Quarterstaff / Shield / Blade / Knife / Gun | hůl / hůlka / bojová hůl / štít / čepel / nůž / zbraň | |
+| Helm, Helmet / Mask / Hat / Hood | helma / maska / klobouk / kápě | |
+| Chestpiece, Chest (armor) / Suit / Armor | kyrys / oblek / zbroj | u armor „chest“ = „hrudní plát“ jen pokud je potřeba rozlišit |
+| Greaves, Legs, Leggings / Pants / Boots | nohavice / kalhoty / boty | |
+| Collar (pet) / Collar (clothing) | obojek / límec | |
+| Bee / Queen / Drone / Honey / Honeycomb / Hive | včela / královna / trubec / med / plástev / úl | „Aquarum Drone“ → „Trubec Aquarum“ |
+| Crystal / Slime / Gel / Flesh / Bone / Tendrils | krystal / sliz / gel / maso (tkáň) / kost / chapadla | |
+| Fuel / Energy / Power / Juice / Soup / Stew | palivo / energie / energie (power core = energetické jádro) / džus / polévka / guláš |
+| Contract / Schematics / Blueprint / Bundle / Set / Letter | smlouva / plány / schéma / balíček / sada / dopis | |
+| Small / Tiny / Medium / Large / Huge | malý / drobný / střední / velký / obrovský | |
+| Ornate / Ancient / Dark / Golden / Wooden / Cute / Cosmic | zdobený / starobylý / temný / zlatý / dřevěný / roztomilý / kosmický | |
+| Prismatic / Shadowy / Sloped / Broken / Empty / Rare / Common | prizmatický / stínový / šikmý / rozbitý / prázdný / vzácný / běžný | |
+| Advanced / Perfect / Dense / Hi-tech / Medieval / Young / Double / Alien | pokročilý / dokonalý / hutný / hi-tech / středověký / mladý / dvojitý / mimozemský | |
+| Ship / Crew / Player / Lab / Storage / Frame / Beam / Field | loď (lodní …) / posádka / hráč / laboratoř / sklad / rám / paprsek / pole | |
+| Beacon / Arena / Keep / Library / Cave / Hunting | maják / aréna / tvrz / knihovna / jeskyně / lov (lovecký) | |
+| Turn in the quest! / A Rock / Strange Map | Odevzdej úkol! / Kámen / Podivná mapa | |
+| Burrower / Burrower Segment / Burrower Tail | Vrtavec / Článek vrtavce / Ocas vrtavce | příšera |
+| Sharp Spikes / Bioluminescent mushroom | Ostré hroty / Bioluminiscenční houba | |

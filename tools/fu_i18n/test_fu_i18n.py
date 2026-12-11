@@ -59,6 +59,28 @@ def main():
     out = run(os.path.join(HERE, "build_patches.py"), table, mod_dir)
     assert "patch files: 0" in out, out
     assert not os.path.exists(os.path.join(mod_dir, "items/generic/testore.item.patch"))
+    # import mapping as draft: not emitted by default, emitted with --include-draft;
+    # tag mismatch is refused by the importer
+    data = json.load(open(table, encoding="utf-8"))
+    key2 = "/objects/testbench.object|/shortdescription"
+    en2 = data["entries"][key2]["en"]
+    data["entries"]["/x/tagged.item|/shortdescription"] = {"en": "^orange;Hot^reset; Ore", "cs": "", "status": "todo"}
+    json.dump(data, open(table, "w", encoding="utf-8"), ensure_ascii=False)
+    mapping = os.path.join(tmp, "map.json")
+    json.dump({en2: "Testovací stůl", "^orange;Hot^reset; Ore": "Horká ruda", "Nope": "x"}, open(mapping, "w", encoding="utf-8"), ensure_ascii=False)
+    out = run(os.path.join(HERE, "import_translations.py"), table, mapping, "--field", "shortdescription", "--status", "draft")
+    assert "applied: 1" in out and "tag mismatch: 1" in out and "unused keys: 1" in out, out
+    data = json.load(open(table, encoding="utf-8"))
+    assert data["entries"][key2]["cs"] == "Testovací stůl" and data["entries"][key2]["status"] == "draft"
+    out = run(os.path.join(HERE, "build_patches.py"), table, mod_dir)
+    assert "patch files: 0" in out, out
+    out = run(os.path.join(HERE, "build_patches.py"), table, mod_dir, "--include-draft")
+    assert "patch files: 1  operations: 1" in out and "draft included" in out, out
+    # build refuses a draft whose tags were broken by hand
+    data["entries"]["/x/tagged.item|/shortdescription"].update({"cs": "^orange;Horká ruda", "status": "draft"})
+    json.dump(data, open(table, "w", encoding="utf-8"), ensure_ascii=False)
+    res = subprocess.run([PY, os.path.join(HERE, "build_patches.py"), table, mod_dir, "--include-draft"], capture_output=True, text=True, check=True)
+    assert "patch files: 1  operations: 1" in res.stdout and "tag mismatch" in res.stderr, (res.stdout, res.stderr)
     shutil.rmtree(tmp)
     print("fu_i18n smoke test: OK")
 

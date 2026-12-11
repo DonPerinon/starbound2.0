@@ -50,9 +50,10 @@ FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je
 
 - **Herné termíny**: názvy rás (Apex, Floran, Hylotl…) a ustálené FU pojmy (Erchius, Precursor, Elder) sa neprekladajú. Glosár v `translations/glossary_cs.md` (vznikne pri T1), aby bol preklad konzistentný medzi prekladateľmi.
 - **Dĺžka**: `shortdescription` sa zobrazuje v úzkych slotoch; český názov nemá byť výrazne dlhší než anglický (orientačne +30 %).
-- **Formátovacie značky**: Starbound používa `^orange;…^reset;` farby a `\n`; musia ostať zachované, nástroj v build fáze overí, že počet `^` značiek sedí (TODO v T1).
+- **Formátovacie značky**: Starbound používa `^orange;…^reset;` farby a `\n`; musia ostať zachované, build aj import overia, že značky sedia v počte a poradí, inak položku preskočia s varovaním.
 - **Diakritika**: vanilla font podporuje časť diakritiky; overí in-game test fontu v termináli hlavného modu (`market.fontCheck`). Ak chýbajú znaky `ě ř ů`, companion mod dodá vlastný font (Starbound dovoľuje `font` asset), to je súčasť T1.
-- **Strojový preklad**: je povolený ako prvý návrh, ale položka dostane `status: "done"` až po ľudskej kontrole. Tabuľka má pole `status`, nič iné sa nevymýšľa.
+- **Strojový / agentný preklad**: je povolený ako prvý návrh so `status: "draft"`; `done` až po ľudskej kontrole. Build generuje `draft` položky iba s prepínačom `--include-draft` (testovací build pre in-game kontrolu), ostrý build iba `done`. Stavy: `todo`, `draft`, `done`, `stale`.
+- **Glosár**: `translations/glossary_cs.md` je záväzný; preklad ide cez mapovanie `{"EN": "CS"}` a nástroj `tools/fu_i18n/import_translations.py`, ktorý ho zapíše do tabuľky a odmietne položky s rozbitými značkami.
 
 ## 6. Dátové štruktúry
 

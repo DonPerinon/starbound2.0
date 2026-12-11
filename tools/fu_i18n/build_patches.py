@@ -1,30 +1,50 @@
 #!/usr/bin/env python3
 """Generate a Starbound patch mod from a translation table (see extract_strings.py).
 
-For every entry with a non-empty translation and status "done", one RFC 6902
-"replace" operation is emitted into <out_mod>/<asset path>.patch, grouped per
-asset file. Entries with status "todo"/"stale" are skipped (English stays), so a
-partial translation is always a valid mod. Existing generated patches are
-removed first so deleted translations do not linger.
+For every entry with a non-empty translation and status "done" (or "draft" with
+--include-draft), one RFC 6902 "replace" operation is emitted into
+<out_mod>/<asset path>.patch, grouped per asset file. Entries with status
+"todo"/"stale" are skipped (English stays), so a partial translation is always a
+valid mod. Existing generated patches are removed first so deleted translations
+do not linger. Entries whose formatting tags (^color;, ^reset;) do not match the
+English source in count are skipped with a warning (a broken tag would garble
+the whole name in game).
 
 Usage:
-  python3 tools/fu_i18n/build_patches.py <table.json> <out_mod_dir>
+  python3 tools/fu_i18n/build_patches.py <table.json> <out_mod_dir> [--include-draft]
 """
-import json, os, shutil, sys
+import json, os, re, shutil, sys
 
 GENERATED_MARKER = ".generated_by_sb2_fu_i18n"
 
 
-def build(table, out_dir):
+TAG_RE = re.compile(r"\^[^;^]*;")
+
+
+def tags_match(en, cs):
+    """Formatting tags must appear in the same number and order; glyph PUA chars too."""
+    if TAG_RE.findall(en) != TAG_RE.findall(cs):
+        return False
+    pua = lambda s: [c for c in s if "\ue000" <= c <= "\uf8ff"]
+    return pua(en) == pua(cs)
+
+
+def build(table, out_dir, include_draft=False):
     entries = table.get("entries", {})
     lang = table.get("language", "cs")
-    per_file = {}
+    allowed = {"done", "draft"} if include_draft else {"done"}
+    per_file, skipped = {}, []
     for key, entry in sorted(entries.items()):
         asset_path, pointer = key.split("|", 1)
         text = entry.get(lang, "")
-        if entry.get("status") != "done" or not text.strip():
+        if entry.get("status") not in allowed or not text.strip():
+            continue
+        if not tags_match(entry.get("en", ""), text):
+            skipped.append(key)
             continue
         per_file.setdefault(asset_path, []).append({"op": "replace", "path": pointer, "value": text})
+    for key in skipped:
+        print(f"warning: tag mismatch, skipped {key}", file=sys.stderr)
     for asset_path, ops in per_file.items():
         target = os.path.join(out_dir, asset_path.lstrip("/") + ".patch")
         os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -52,18 +72,20 @@ def main(argv):
         print(__doc__)
         return 2
     table_path, out_dir = argv[1], argv[2]
+    include_draft = "--include-draft" in argv[3:]
     with open(table_path, encoding="utf-8") as fh:
         table = json.load(fh)
     if table.get("schema_version") != 1:
         raise SystemExit(f"unsupported table schema_version {table.get('schema_version')}")
     clean_generated(out_dir)
-    per_file = build(table, out_dir)
+    per_file = build(table, out_dir, include_draft)
     with open(os.path.join(out_dir, GENERATED_MARKER), "w", encoding="utf-8") as fh:
         fh.write("\n".join(p.lstrip("/") + ".patch" for p in sorted(per_file)))
     total = sum(len(v) for v in per_file.values())
     done = total
     all_entries = len(table.get("entries", {}))
-    print(f"patch files: {len(per_file)}  operations: {total}  translated: {done}/{all_entries} ({(100 * done // all_entries) if all_entries else 0}%)")
+    print(f"patch files: {len(per_file)}  operations: {total}  translated: {done}/{all_entries} ({(100 * done // all_entries) if all_entries else 0}%)"
+          + ("  [draft included]" if include_draft else ""))
     return 0
 
 
