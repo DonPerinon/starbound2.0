@@ -28,6 +28,32 @@ FIELDS = {
     "humanDescription", "hylotlDescription", "novakidDescription", "fuDescription",
     "tooltipText", "displayName", "friendlyName", "label", "caption", "subtitle",
 }
+# Keys whose value is player-visible text, also as a (nested) list of strings:
+# any key ending in "description" (race descriptions of FU and modded races,
+# lowercase variants in .matitem, turnInDescription, shortDescription in .tech) plus these.
+DESCRIPTION_KEY_RE = re.compile(r"description$", re.I)
+TEXT_KEYS = {
+    "chatOptions", "contentPages", "longContentPages", "failMessage", "notOnPlanetMessage",
+    "charGenTextLabels", "subTitle", "tooltip", "weaponType",
+}
+# Subtrees that hold dialogue or UI strings under arbitrary keys (species names, moods,
+# research ids...). Inside them only sentence-like strings are taken, never paths or ids.
+SUBTREE_KEYS = {"dialog", "converse", "wakeUp", "wakePlayer", "outOfRangeText", "statuses",
+                "descriptions", "strings"}
+# Asset folders where every sentence-like string is dialogue.
+SUBTREE_DIRS = ("/dialog/",)
+LETTERS_RE = re.compile(r"[A-Za-z]{2}")
+
+
+def is_text_key(key):
+    return key in FIELDS or key in TEXT_KEYS or bool(DESCRIPTION_KEY_RE.search(key))
+
+
+def is_sentence(value):
+    """A string with letters and whitespace that is not a path: dialogue, not an id."""
+    s = value.strip()
+    return (not s.startswith("/") and any(c.isspace() for c in s)
+            and bool(LETTERS_RE.search(s)))
 # Asset extensions that hold JSON with translatable fields.
 EXTENSIONS = (
     ".item", ".object", ".consumable", ".matitem", ".liquitem", ".thrownitem", ".activeitem",
@@ -66,17 +92,46 @@ def escape_pointer(token):
     return str(token).replace("~", "~0").replace("/", "~1")
 
 
-def walk(node, pointer, out):
+def collect_strings(node, pointer, out, sentences_only):
+    """All non-empty strings in a value (string, or nested lists/dicts of strings)."""
+    if isinstance(node, str):
+        if node.strip() and (not sentences_only or is_sentence(node)):
+            out.append((pointer, node))
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            collect_strings(value, pointer + "/" + str(i), out, sentences_only)
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            collect_strings(value, pointer + "/" + escape_pointer(key), out, sentences_only)
+
+
+def walk(node, pointer, out, in_subtree=False):
     if isinstance(node, dict):
         for key, value in node.items():
             child = pointer + "/" + escape_pointer(key)
-            if key in FIELDS and isinstance(value, str) and value.strip():
-                out.append((child, value))
+            if key in FIELDS and isinstance(value, str):
+                if value.strip():
+                    out.append((child, value))
+            elif is_text_key(key) and isinstance(value, (str, list)):
+                collect_strings(value, child, out, sentences_only=False)
+            elif key == "value" and node.get("type") == "label" and isinstance(value, str):
+                if value.strip():
+                    out.append((child, value))
+            elif in_subtree or key in SUBTREE_KEYS:
+                if isinstance(value, str):
+                    if in_subtree and is_sentence(value):
+                        out.append((child, value))
+                else:
+                    walk(value, child, out, in_subtree=True)
             else:
-                walk(value, child, out)
+                walk(value, child, out, in_subtree)
     elif isinstance(node, list):
         for i, value in enumerate(node):
-            walk(value, pointer + "/" + str(i), out)
+            if in_subtree and isinstance(value, str):
+                if is_sentence(value):
+                    out.append((pointer + "/" + str(i), value))
+            else:
+                walk(value, pointer + "/" + str(i), out, in_subtree)
 
 
 def iter_assets(root):
@@ -97,7 +152,7 @@ def extract(root):
             skipped.append(asset_path)
             continue
         found = []
-        walk(data, "", found)
+        walk(data, "", found, in_subtree=asset_path.startswith(SUBTREE_DIRS))
         for pointer, text in found:
             entries[asset_path + "|" + pointer] = text
     return entries, skipped

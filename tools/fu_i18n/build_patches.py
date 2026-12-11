@@ -2,7 +2,7 @@
 """Generate a Starbound patch mod from a translation table (see extract_strings.py).
 
 For every entry with a non-empty translation and status "done" (or "draft" with
---include-draft), one RFC 6902 "replace" operation is emitted into
+--include-draft), one RFC 6902 operation is emitted into
 <out_mod>/<asset path>.patch, grouped per asset file. Entries with status
 "todo"/"stale" are skipped (English stays), so a partial translation is always a
 valid mod. Existing generated patches are removed first so deleted translations
@@ -29,6 +29,13 @@ def tags_match(en, cs):
     return pua(en) == pua(cs)
 
 
+def patch_op(pointer):
+    """"add" for an object member: it sets the value even when another mod replaced the
+    whole asset with a copy that lacks the key (replace would fail and drop the patch).
+    "replace" for a list element, where "add" would insert and shift the rest."""
+    return "replace" if pointer.rsplit("/", 1)[-1].isdigit() else "add"
+
+
 def build(table, out_dir, include_draft=False):
     entries = table.get("entries", {})
     lang = table.get("language", "cs")
@@ -42,7 +49,7 @@ def build(table, out_dir, include_draft=False):
         if not tags_match(entry.get("en", ""), text):
             skipped.append(key)
             continue
-        per_file.setdefault(asset_path, []).append({"op": "replace", "path": pointer, "value": text})
+        per_file.setdefault(asset_path, []).append({"op": patch_op(pointer), "path": pointer, "value": text})
     for key in skipped:
         print(f"warning: tag mismatch, skipped {key}", file=sys.stderr)
     for asset_path, ops in per_file.items():

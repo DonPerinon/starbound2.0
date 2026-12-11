@@ -23,9 +23,38 @@ def check_lenient_parser(tmp):
     assert data == {"a": 1, "b": "x\ty", "url": "http://example.org/x, }", "c": [1, 2]}, data
 
 
+def check_walk_rules():
+    from extract_strings import walk
+    data = {
+        "shortdescription": "Ore",
+        "fupeglaciDescription": "Cold as Ithraax Var.",
+        "chatOptions": ["Hey you!", "Deals"],
+        "scriptConfig": {"dialog": {"converse": {"default": {"default": ["We will never be free."]}},
+                                    "portrait": "/npcs/portrait.png", "mood": "angry"},
+                         "turnInDescription": "Explore the ruins."},
+        "gui": {"title": {"type": "label", "value": "Drag & Drop"},
+                "button": {"type": "button", "value": "should stay"}},
+        "buttons": [{"name": "Frackin' Ship"}],
+        "dialog": "/dialog/merchant.config",
+    }
+    out = []
+    walk(data, "", out)
+    got = dict(out)
+    expected = {
+        "/shortdescription": "Ore",
+        "/fupeglaciDescription": "Cold as Ithraax Var.",
+        "/chatOptions/0": "Hey you!", "/chatOptions/1": "Deals",
+        "/scriptConfig/dialog/converse/default/default/0": "We will never be free.",
+        "/scriptConfig/turnInDescription": "Explore the ruins.",
+        "/gui/title/value": "Drag & Drop",
+    }
+    assert got == expected, got
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="fu_i18n_")
     check_lenient_parser(tmp)
+    check_walk_rules()
     table = os.path.join(tmp, "table.json")
     out = run(os.path.join(HERE, "extract_strings.py"), os.path.join(HERE, "fixture"), table, "--source", "fixture@1")
     assert "strings: 5" in out, out
@@ -44,7 +73,9 @@ def main():
     out = run(os.path.join(HERE, "build_patches.py"), table, mod_dir)
     assert "patch files: 1  operations: 1" in out, out
     patch = json.load(open(os.path.join(mod_dir, "items/generic/testore.item.patch"), encoding="utf-8"))
-    assert patch == [{"op": "replace", "path": "/shortdescription", "value": "Testovací ruda"}], patch
+    assert patch == [{"op": "add", "path": "/shortdescription", "value": "Testovací ruda"}], patch
+    from build_patches import patch_op
+    assert patch_op("/chatOptions/2") == "replace" and patch_op("/scriptConfig/x/0/name") == "add"
     # stale detection: change english source
     fixture_copy = os.path.join(tmp, "fixture")
     shutil.copytree(os.path.join(HERE, "fixture"), fixture_copy)
