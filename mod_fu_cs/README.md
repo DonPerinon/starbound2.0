@@ -16,5 +16,12 @@ python3 tools/local_dev.py install-fu-cs          # vygeneruje patche (aj draft)
 Workflow, rozsah a pravidlá: `docs/fu-translation-cs.md`. Prekladová tabuľka `translations/fu_cs.json`
 vznikne prvým spustením extraktora nad lokálnou kópiou FU (FU assety nie sú v tomto repozitári).
 
+## Ručne udržiavaný súbor: `zb/zb_textTyper.lua`
+
+Jediná výnimka z „needitovať“. Je to kópia FU 6.5.8 `/zb/zb_textTyper.lua` (autor zimberzimber,
+licencia CC BY 4.0) s jedinou zmenou: typer v S.A.I.L. oknách píše po UTF-8 znakoch. Originál
+nahrádza každý bajt nad 127 štvorčekom, takže čeština v S.A.I.L. bola nečitateľná. Pri update FU
+porovnaj s novým originálom (SHA1 pôvodnej verzie je v hlavičke súboru) a kópiu obnov.
+
 Vygenerované `.patch` súbory nie sú v gite (cca 10 000 súborov), zdrojom pravdy je
 `translations/fu_cs.json`. Patche vznikajú pri `install-fu-cs` alebo pri release builde.
