@@ -1,0 +1,152 @@
+# Roadmap – Starbound 2.0 (FU Extension Mod)
+
+Tento dokument odpovedá na dve otázky: **čo je tento mod** (jedna strana, bez detailov) a **v akom poradí ho staviame**. Vízia a design docs ostávajú zdrojom pravdy pre dizajn; roadmapa iba radí prácu. Pri konflikte platí `docs/vision.md`.
+
+Súvisiace: `docs/vision.md` (prečo), `docs/economy-system.md` a `docs/influence-system.md` (ako), `docs/planned-features-analysis.md` (hodnotenie 24 návrhov a technické riziká), `prototypes/planned-features-mockup.html` (feature codex), `prototypes/visual-mockup.html` (in-game vizuál, 6 obrazoviek).
+
+---
+
+## 1. Základný popis modu
+
+### Jedna veta
+Starbound 2.0 je vrstva nad Frackin' Universe, v ktorej galaxia žije aj keď sa hráč nepozerá: ceny reagujú na ponuku a dopyt, frakcie si delia stanice a obchodné cesty, a konflikty vznikajú z mechaník, nie zo skriptov.
+
+### Čo hráč reálne vidí v hre
+- **Na stanici**: obchodník má iné ceny než inde a každá cena má dôvod (`+30 % blokáda Apex`, `-15 % prebytok titánu`). Terminál `sb2_market` ukazuje celý rozpad ceny a to, čo sa od včera zmenilo.
+- **Medzi stanicami**: NPC konvoje prevážajú tovar, príchod konvoja zníži cenu, odchod ju zvýši. Hráč môže konvoj predbehnúť, zásobiť stanicu skôr, alebo ho (od v1.0) prepadnúť.
+- **Na mape sektora**: každá stanica patrí do sféry vplyvu niektorej frakcie. Sféry sa posúvajú podľa obchodu, blokád a hráčových akcií. Frakcia zverejňuje svoj stav, motiváciu a ďalšiu plánovanú akciu.
+- **V čase**: po návrate z týždňového výletu vyzerá mapa inak. Blokáda spôsobila hlad, hlad vyhnal ľudí, susedná stanica zbohatla. Kronika sektora (v0.5) ukáže reťaz príčin až k hráčovej akcii.
+- **Vo vesmíre (v1.0)**: stretnutia sa riešia modulárnymi loďami a boardingom, nie viac DPS.
+
+### Čo mod nie je
+- Nie je to prepis FU. Žiadne zmeny balansu, receptov ani existujúcich itemov. Všetko ide cez JSON patche a runtime hooky.
+- Nie je to MMO ani PvP. Singleplayer first, co-op pre 2 až 8 kamarátov s eventual consistency.
+- Nie je to RTS. Hráč má jednu loď, nie flotilu.
+- Nie je to questová kampaň. Príbeh vzniká z interakcie systémov.
+
+### Pre koho
+FU veterán s 200+ hodinami, ktorý vyčerpal techtree a hľadá dôvod lietať medzi planétami. Druhotne Stellaris/X4 hráč a trader/builder. Learning curve rádovo hodín je zámer.
+
+### Technický rámec
+Lua 5.1 a JSON v Starbound engine, žiadny vlastný engine. Tvrdá závislosť na FU. Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
+
+---
+
+## 2. Verzie a ich obsah
+
+Verzia je dosiahnutá až keď platí všetko v jej definícii. Čísla features odkazujú na Feature Codex v mockupe a tabuľky v analýze (01–10 pôvodné koncepty, 11–14 prvé kolo, 15–24 druhé kolo).
+
+### v0.1 – „Galaxia žije“
+**Cieľ**: ceny sa hýbu, konvoje jazdia, frakcie majú jednoduché správanie. Žiadny combat.
+
+| Systém | Obsah | Design | Kód |
+|---|---|---|---|
+| Dynamic Pricing System | formula, player pressure, decay, jitter, eventy, day tick, catch-up, migrácie | `economy-system.md` v1 | jadro hotové (10 modulov, 133 testov) |
+| Storage layer | per-station state v world property, universe state v zatiaľ neurčenom backende | economy 4.1–4.2 | backendy hotové, voľba universe backendu **čaká na Q1/Q2** |
+| Merchant hook | NPC obchodník berie DPS ceny, dôvody aspoň v termináli | economy 5.1, 5.3 | **čaká na Q3** |
+| Day tick host | kde beží `sb2_economy_day`, ako sa dobieha neaktivita | economy 2.1 | **čaká na Q1/Q2** |
+| `sb2_market` terminál | rozpad ceny, filtre, zmeny od včera, admin seed | economy 5.2, 5.4 | hotový, čaká na in-game test |
+| Trade flow v0.1 | scheduler NPC konvojov medzi stanicami, arrival/departure eventy | **chýba `trade-flow-v01.md`** | nie |
+| Faction Influence v0.1 | tabuľka vplyvu per stanica, pravidlá R1–R6, sféry, blokáda ako event do DPS | `influence-system.md` v1 | nie |
+| Debug vstup | terminál namiesto chat príkazov, inšpekcia stavu | analýza 4.4 | čiastočne (Seed demo) |
+
+**Definition of done** (z vision.md): cena aspoň jednej komodity sa za 5 herných dní pohne o ≥30 % bez hráča; za 10 herných dní vznikne aspoň 1 emergentná vojna alebo zmena sféry; žiadna cena bez dôvodu; žiadny tick nad 1 ms; `KNOWN_ISSUES.md` existuje.
+
+### v0.5 – „Čitateľná stratégia a otvorená platforma“
+**Cieľ**: hráč vidí dôsledky dopredu, tretia strana pridá frakciu alebo komoditu bez forku.
+
+Jadro: utility AI vrstva frakcií, Galaxy Event Log (spoločný základ pre kroniku a kontrakty), `docs/MODDING.md`, stabilné JSON schémy, example extension mod.
+
+Features (všetky čistý výpočet nad dátami v0.1, bez combatu):
+
+| # | Feature | Prečo práve tu |
+|---|---|---|
+| 22 | Market Intel Beacons | rieši, že skripty bežia iba na načítaných svetoch; bez neho sú ceny mimo aktuálnej stanice zastarané |
+| 15 | Galactic Almanac | predpoveď na 3 dni z plánovaných konvojov a decay, najčistejší prejav transparent depth |
+| 23 | Sector Chronicle | jediný návrh, ktorý priamo napĺňa pillar Emergent Storytelling |
+| 01 | Trade Route Planner | lacný ScriptPane nad trade flows |
+| 04 | Price History Ticker | história cien s limitom 14 dní per stanica |
+| 05 | Faction Standing & Perks | rozširuje vanilla/FU reputáciu, neduplikuje |
+| 07 | Regional Heat | iba abstraktný modifikátor, entity až v1.0 |
+| 11 | Station Specialization Drift | 30-dňový vážený priemer toku per kategória |
+| 12 | Tariffs & Embargoes | prvá utility akcia frakcie s priamym dopadom na cenu |
+| 16 | Migration Flows | populácia ako multiplikátor turnoveru, most medzi blokádou a vplyvom |
+| 20 | Industrial Chains | výrobné reťazce v JSON, dôvod „chýba ore“ |
+| 02 | Dynamic Contract Board | iba šablóny z existujúcich eventov, bez quest generátora |
+| 13 | Colony Demand | prvá fáza: tenanti generujú dopyt, bez vlastného trade postu |
+| 18 | Station Siege & Relief | prvá fáza: timer, kapitulácia, relief kontrakty |
+
+### v1.0 – „Feature-complete platforma“
+**Cieľ**: combat uzavrie slučku ekonomika ↔ vplyv ↔ boj. Public Lua hooky.
+
+Jadro: modulárny vesmírny combat nad mech frameworkom a space encounter instancami, boarding v existujúcom combat engine, personality modifiers (Aggressor, Trader, Isolationist, Opportunist, Defender), hooky `onPriceCalculated`, `onFactionDecision`, `onShipModuleInstalled`.
+
+Features závislé na combate alebo na trade poste: 03 Player Trade Post, 06 Blockade Running, 09 Crew Roster & Officers, 10 Insurance & Salvage, 14 Letters of Marque, 17 Diplomatic Envoy, 19 Wanted Level & Bounty Hunters, 21 Ship Wear & Dock Services, 24 Trading Company, plné verzie 13 a 18.
+
+### v2.0+ – „Dlhá pamäť“
+Goals/agendas frakcií, inter-faction memory, 08 NPC Base Raids (ak sa udrží scope), prípadne Steam Workshop.
+
+### Vlastné itemy a objekty
+
+Mod má vlastné itemy, ale až tam, kde ich systém potrebuje. Žiadny z nich neprepisuje existujúce FU zbrane ani balans, lodné moduly sú nová kategória.
+
+| Item / objekt | Typ | Verzia | Systém |
+|---|---|---|---|
+| `sb2_market` terminál | objekt na stanici | v0.1 (hotový, placeholder sprite) | DPS, FIS záložka |
+| Intel Beacon | objekt, položí sa na stanici | v0.5 | 22 Market Intel Beacons |
+| Trade Ledger (PDA) | ručný item, otvorí mapu sektora a almanach | v0.5 | 01, 15 |
+| Trade Post Core | objekt, z kolónie urobí market node | v1.0 | 03 Player Trade Post |
+| Lodné trupy (Kestrel, Condor, Albatros) | item s počtom slotov podľa FU tieru | v1.0 | combat |
+| Zbrane: Railcannon, Flak, Laser | lodný modul, slot zbraň | v1.0 | combat, 21 Ship Wear |
+| Obrana: Deflector, Armor Plating, ECM | lodný modul, slot štít / systém | v1.0 | combat |
+| Boarding Clamp | lodný modul, slot systém | v1.0 | boarding |
+| Staničný turret | obranný objekt pre vlastný trade post | v2.0+ | 08 NPC Base Raids |
+
+Každý modul je JSON (`mod/items/ship_modules/*.item`) s HP, odberom energie a opotrebením, aby tretie strany pridali vlastné bez Lua. Vizuál je v `prototypes/visual-mockup.html`, obrazovky 05 a 06.
+
+---
+
+## 3. v0.1 rozpad na pracovné balíky
+
+Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ostatné a obe sú v rukách autora, lebo agenti nevedia spustiť Starbound.
+
+| # | Balík | Stav | Blokuje ho | Kto |
+|---|---|---|---|---|
+| M0 | Prototypy Q1/Q2 (universe storage) a Q3 (merchant ceny), výsledky do economy docu sekcie 10 | **čaká** | nič, 30 až 60 minút v hre | autor |
+| M1 | `docs/trade-flow-v01.md`: scheduler konvojov, trasy z JSON, arrival/departure eventy, znamienko trade flow | nie | nič | agent |
+| M2 | `sb2_faction_rules.lua` + `sb2_faction_state.lua`: pravidlá R1–R6 nad memory backendom, testy podľa influence 9.1 | nie | nič | agent |
+| M3 | In-game test terminálu `sb2_market` | **čaká** | M0 nie, stačí nainštalovať mod | autor |
+| M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | nie | M0 | agent |
+| M5 | Universe backend + day tick host + `sb2_economy_day` | nie | M0, M4 | agent |
+| M6 | Merchant hook (tvar podľa Q3), fallback cez terminál | nie | M0, M4 | agent |
+| M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | nie | M1, M5 | agent |
+| M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | nie | M2, M5 | agent |
+| M9 | `KNOWN_ISSUES.md`, 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
+
+Čo z toho ide paralelne hneď: M0 a M3 (autor), M1 a M2 (agent). Všetko ostatné stojí za M0.
+
+---
+
+## 4. Kde začneme
+
+**Odporúčanie: tento týždeň M0 + M3 na strane autora, M1 + M2 na strane agenta. Nič iné.**
+
+Dôvod: v0.1 má štyri systémy, dva sú kódovo hotové (DPS jadro, terminál) a dva nemajú ani riadok (trade flow, FIS). Trade flow nemá ani design doc, a bez neho sa nedá rozhodnúť znamienko arrival/departure, ktoré už dnes nesedí s economy docom. FIS má design, takže sa dá písať ako čistý modul s testami bez čakania na engine. Oboje je nezávislé od výsledkov prototypov, takže čakanie na M0 nespomalí nič.
+
+Konkrétne kroky:
+
+1. **Autor, M0**: nainštalovať `prototypes/q1_q2_storage_test/` a `prototypes/q3_merchant_price_test/` podľa ich README, spustiť, poslať riadky logu s prefixmi `[SB2_TEST_Q1]`, `[SB2_TEST_Q2]`, `[SB2_TEST_Q3]`. Z Q3 kroku 3 aj cestu k súboru a funkciu, kde vanilla NPC skladá `OpenMerchantInterface`.
+2. **Autor, M3**: nainštalovať `mod/` ako `mods/sb2/`, `/admin`, `/spawnitem sb2_market`, Seed demo, poslať prípadné `[SB2_MARKET` riadky.
+3. **Agent, M1**: `docs/trade-flow-v01.md` v štruktúre economy docu: ciele, mechaniky, dátové štruktúry, edge cases, test plan, otvorené otázky. Rozhodnutie o znamienku navrhnuť, autor potvrdí.
+4. **Agent, M2**: `sb2_faction_rules.lua` a `sb2_faction_state.lua` s testami, `mod/configs/sb2_factions.config` podľa influence docu sekcie 5.
+5. Po M0: M4 až M8 v uvedenom poradí, každý balík samostatný commit s test planom.
+
+Čo zámerne nerobíme pred v0.1: žiadna feature z v0.5 tabuľky, žiadny sprite okrem placeholderov, žiadny MODDING.md. Scope creep je najväčšie riziko projektu s jedným autorom.
+
+---
+
+## Status
+
+- **Verzia dokumentu**: v1
+- **Dátum**: 2026-12-11
+- **Stav v0.1**: DPS jadro a terminál hotové (čisté Lua, mimo hry), trade flow a FIS nezačaté, engine integrácia blokovaná na prototypoch M0

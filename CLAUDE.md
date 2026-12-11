@@ -115,10 +115,11 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - **Načítavanie modulov**: každý modul v `mod/scripts/` sa dá načítať Starbound `require("/scripts/x.lua")` (registruje global) aj standalone `require("x")` (vracia tabuľku); nové moduly musia dodržať vzor `sb2_load` + `_G[...] =`
 - **Najbližší míľnik**: výsledky prototypov Q1/Q2 a Q3 (`prototypes/`) zapísané do `docs/economy-system.md`, potom universe backend, merchant hook, day tick host a `sb2_market` terminál
 - **Známa odchýlka od docu**: `trade_flow_arrival` cenu znižuje (viac ponuky), `departure` zvyšuje; doc 2.3/4.1 má znamienka nejednoznačné, vyriešiť pri revízii v2
-- **Analýza stavu**: `docs/planned-features-analysis.md` (2026-09-25)
+- **Analýza stavu**: `docs/planned-features-analysis.md` (2026-09-25); roadmapa a bod štartu: `docs/roadmap.md` (2026-12-11); in-game vizuál: `prototypes/visual-mockup.html`
 
 ## Kľúčové dokumenty
 - `docs/vision.md` – celková vízia projektu (zdroj pravdy)
+- `docs/roadmap.md` – popis modu, roadmapa po verziách, rozpad v0.1 na balíky M0–M9, kde začať
 - `docs/economy-system.md` – design ekonomického systému (v1 draft)
 - `docs/influence-system.md` – design frakčného vplyvu (v1 draft, v0.1 rozsah)
 - `docs/MODDING.md` – API pre tretie strany (v0.5+)

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starbound 2.0 — Visual mockup (in-game screens)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#06070f; --space2:#0b1020;
+  --pn:#2a3348; --pn2:#1f2637; --pn3:#161c2a; --well:#0f1420;
+  --bl:#4a5a80; --bd:#070a12; --line:#3a4660;
+  --ink:#e6ebf7; --dim:#8d9ab8; --mute:#5f6b88;
+  --gold:#ffcf4a; --teal:#5fd9c6; --orange:#ff9f43;
+  --up:#ff6b61; --down:#6fe07d; --hp:#e2484d; --en:#f2b13c;
+  --apex:#c678dd; --floran:#7bd86a; --human:#56a8ff; --hylotl:#5fd9c6; --avian:#ffd35c; --glitch:#ff8b5e; --pirate:#e2484d;
+  --px:"Silkscreen","Courier New",monospace; --tx:"VT323","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:var(--ink);font-family:var(--tx);font-size:20px;line-height:1.3;-webkit-font-smoothing:none}
+h1,h2,h3,.px{font-family:var(--px)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:18px;letter-spacing:.08em;color:var(--teal);margin:0 0 6px}
+.lead{color:var(--dim);max-width:900px;margin:0 0 28px}
+.block{margin:0 0 44px}
+.block h2{font-size:13px;color:var(--gold);letter-spacing:.1em;margin:0 0 10px}
+.block .cap{color:var(--dim);margin:8px 0 0;max-width:1120px}
+.cap b{color:var(--ink)}
+.st{display:inline-block;font-family:var(--px);font-size:9px;padding:3px 7px;border:2px solid var(--bd);box-shadow:inset 0 0 0 1px var(--line);margin-right:6px;vertical-align:middle}
+.st.real{color:var(--down)} .st.q{color:var(--orange)} .st.con{color:var(--apex)}
+
+/* ===== scene: fake 16:9 screenshot ===== */
+.scene{position:relative;width:1120px;height:630px;overflow:hidden;border:2px solid var(--bd);background:var(--space);image-rendering:pixelated}
+.scene .bg{position:absolute;inset:0;
+  background:
+    radial-gradient(1px 1px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 22% 30%,#cde,transparent),
+    radial-gradient(1px 1px at 41% 9%,#fff,transparent),radial-gradient(1px 1px at 57% 24%,#9bf,transparent),
+    radial-gradient(1px 1px at 73% 12%,#fff,transparent),radial-gradient(1px 1px at 88% 33%,#cdf,transparent),
+    radial-gradient(1px 1px at 33% 40%,#fff,transparent),radial-gradient(1px 1px at 93% 8%,#fff,transparent),
+    linear-gradient(180deg,#070a16 0,#0b1226 46%,#0b1226 46%,transparent 46%),
+    var(--space)}
+/* station interior: wall + floor */
+.scene .wall{position:absolute;left:0;right:0;top:290px;height:230px;
+  background:
+    repeating-linear-gradient(90deg,#1c2436 0 2px,transparent 2px 64px),
+    repeating-linear-gradient(0deg,#1c2436 0 2px,transparent 2px 46px),
+    linear-gradient(180deg,#242e45,#1a2234)}
+.scene .win{position:absolute;top:60px;height:230px;background:linear-gradient(180deg,rgba(40,70,120,.25),rgba(10,20,40,.1));border:6px solid #2d3a56;box-shadow:inset 0 0 0 2px #0b1020}
+.scene .floor{position:absolute;left:0;right:0;top:520px;bottom:0;
+  background:repeating-linear-gradient(90deg,#2b3550 0 30px,#232c43 30px 32px),#2b3550;
+  border-top:4px solid #3c4a6c}
+.scene .planet{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7cc0ff,#1d4a86 60%,#0a1d3a 100%);box-shadow:0 0 40px rgba(86,168,255,.25)}
+/* player silhouette */
+.scene .pl{position:absolute;width:26px;height:56px;background:linear-gradient(180deg,#f0c8a0 0 16px,#3a6fd8 16px 38px,#2a2f45 38px 100%);border:2px solid #0b1020}
+/* HUD */
+.hud{position:absolute;left:14px;top:12px;font-family:var(--px);font-size:9px}
+.bar{width:170px;height:10px;background:var(--well);border:2px solid var(--bd);margin:4px 0 6px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0}
+.hotbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px}
+.hotbar b{width:36px;height:36px;background:var(--well);border:2px solid var(--bd);box-shadow:inset 0 0 0 2px #2a3348;position:relative}
+.hotbar b.a{box-shadow:inset 0 0 0 2px var(--gold)}
+.hotbar b i{position:absolute;left:8px;top:8px;width:16px;height:16px}
+.pixels{position:absolute;right:16px;top:12px;font-family:var(--px);font-size:11px;color:var(--gold)}
+.pixels:before{content:"";display:inline-block;width:10px;height:10px;background:var(--gold);margin-right:6px;box-shadow:2px 0 0 #b98a1a}
+/* chat log */
+.chat{position:absolute;left:14px;bottom:64px;width:440px;font-size:17px;color:#b7c2dd;line-height:1.15}
+.chat .sysmsg{color:var(--teal)}
+/* ===== pane (Starbound window) ===== */
+.pane{position:absolute;background:var(--pn);border:2px solid var(--bd);box-shadow:inset 0 0 0 2px var(--bl),inset 0 0 0 4px var(--pn2),0 10px 0 rgba(0,0,0,.35)}
+.pane .tb{height:30px;background:linear-gradient(180deg,#3b4866,#2b3549);border-bottom:2px solid var(--bd);display:flex;align-items:center;padding:0 10px;gap:10px}
+.pane .tb .ic{width:16px;height:16px;border:2px solid var(--bd);background:var(--teal)}
+.pane .tb h3{margin:0;font-size:10px;letter-spacing:.06em;color:var(--ink)}
+.pane .tb small{font-family:var(--tx);font-size:15px;color:var(--dim)}
+.pane .tb .x{margin-left:auto;width:16px;height:16px;border:2px solid var(--bd);background:#b33f3f;color:#fff;font-family:var(--px);font-size:7px;text-align:center;line-height:12px}
+.pane .body{padding:8px 10px}
+.btn{display:inline-block;font-family:var(--px);font-size:8px;padding:5px 8px 4px;background:linear-gradient(180deg,#4a5878,#33405c);border:2px solid var(--bd);box-shadow:inset 0 2px 0 #5f709a;color:var(--ink);margin-right:3px;vertical-align:middle}
+.btn.on{background:linear-gradient(180deg,#2d8a7a,#1e5e54);box-shadow:inset 0 2px 0 var(--teal)}
+.btn.warn{background:linear-gradient(180deg,#8a5a2d,#5e3e1e);box-shadow:inset 0 2px 0 var(--orange)}
+.well{background:var(--well);border:2px solid var(--bd);box-shadow:inset 0 0 0 1px #1f283b}
+.mono{font-family:var(--tx);white-space:pre;font-size:18px;line-height:1.1}
+.row{padding:1px 6px;border-bottom:1px solid #141a28;white-space:pre;font-size:18px;line-height:1.05}
+.row.sel{background:#2a4a46;box-shadow:inset 0 0 0 1px var(--teal)}
+.row.alt{background:#0d1220}
+.u{color:var(--up)} .d{color:var(--down)} .g{color:var(--gold)} .t{color:var(--teal)} .m{color:var(--dim)} .o{color:var(--orange)}
+.slot{width:36px;height:36px;background:var(--well);border:2px solid var(--bd);box-shadow:inset 0 0 0 2px #232c42;position:relative;flex:none}
+.slot i{position:absolute;left:8px;top:8px;width:16px;height:16px;border:1px solid rgba(0,0,0,.6)}
+.i-ore{background:linear-gradient(135deg,#9aa6c2,#4b566e)} .i-food{background:linear-gradient(135deg,#ffb366,#c45a1d)}
+.i-fuel{background:linear-gradient(135deg,#ff7a3d,#8a2a0c)} .i-met{background:linear-gradient(135deg,#dfe7ff,#6b7aa0)}
+.i-med{background:linear-gradient(135deg,#ff6b8a,#9b1d3a)} .i-adv{background:linear-gradient(135deg,#7ee6ff,#1f6f9e)}
+.i-core{background:linear-gradient(135deg,#ffe36b,#c47a00)} .i-water{background:linear-gradient(135deg,#7fd1ff,#1b5ea8)}
+.i-term{background:linear-gradient(135deg,#5fd9c6,#1a4a44)} .i-beac{background:linear-gradient(135deg,#ffd35c,#7a4a00)}
+.i-gun{background:linear-gradient(135deg,#b8c2d8,#2b3346)} .i-flak{background:linear-gradient(135deg,#ff9f43,#6b3a0a)}
+.i-shd{background:linear-gradient(135deg,#8fd6ff,#1c4f8a)} .i-clamp{background:linear-gradient(135deg,#d9a066,#5a3a1a)}
+.i-post{background:linear-gradient(135deg,#c678dd,#4a1f5c)} .i-tur{background:linear-gradient(135deg,#e2484d,#5c1518)}
+.i-hull{background:linear-gradient(135deg,#6b7aa0,#1f2637)}
+.tip{position:absolute;background:#0d1322;border:2px solid var(--bd);box-shadow:inset 0 0 0 1px var(--line),0 6px 0 rgba(0,0,0,.4);padding:8px 10px;font-size:18px;line-height:1.1;width:300px}
+.tip .nm{font-family:var(--px);font-size:9px;color:var(--ink);margin-bottom:4px}
+.tip .cat{color:var(--mute);font-size:16px}
+.tip hr{border:0;border-top:1px solid #243049;margin:6px 0}
+.tip .sb2{color:var(--teal);font-family:var(--px);font-size:7px;letter-spacing:.1em;margin-bottom:3px}
+.list{display:flex;flex-direction:column;gap:2px}
+.it{display:flex;align-items:center;gap:8px;padding:3px 6px;background:var(--pn3);border:2px solid var(--bd)}
+.it.sel{box-shadow:inset 0 0 0 2px var(--teal)}
+.it .n{flex:1;font-size:18px}
+.it .p{font-family:var(--px);font-size:9px;color:var(--gold)}
+.it .dl{font-family:var(--px);font-size:7px;padding:2px 4px;border:1px solid var(--bd)}
+.dl.u{background:#3a1a1c} .dl.d{background:#163a1e}
+.inf{height:10px;background:var(--well);border:2px solid var(--bd);position:relative}
+.inf i{position:absolute;left:0;top:0;bottom:0}
+.tab{display:inline-block;font-family:var(--px);font-size:8px;padding:6px 10px 5px;border:2px solid var(--bd);border-bottom:0;background:var(--pn2);color:var(--dim);margin-right:2px}
+.tab.on{background:var(--pn);color:var(--ink);box-shadow:inset 2px 0 0 var(--teal)}
+/* map */
+.map{position:relative;background:#070b17;border:2px solid var(--bd);overflow:hidden;
+  background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#9bf,transparent),radial-gradient(1px 1px at 55% 15%,#fff,transparent),radial-gradient(1px 1px at 80% 60%,#cde,transparent),radial-gradient(1px 1px at 65% 85%,#fff,transparent),radial-gradient(1px 1px at 90% 25%,#fff,transparent),radial-gradient(1px 1px at 20% 45%,#fff,transparent)}
+.sys{position:absolute;width:14px;height:14px;border:2px solid var(--bd);border-radius:50%}
+.halo{position:absolute;border-radius:50%;opacity:.22}
+.lbl{position:absolute;font-size:16px;color:var(--dim);white-space:nowrap}
+.lbl b{color:var(--ink);font-weight:normal}
+.conv{position:absolute;width:8px;height:8px;background:var(--gold);border:1px solid var(--bd);transform:rotate(45deg)}
+.bk{position:absolute;font-family:var(--px);font-size:7px;color:var(--up);background:#2a0f12;border:1px solid var(--up);padding:1px 4px}
+/* ship */
+.ship{position:relative;width:420px;height:200px}
+.hull{position:absolute;left:40px;top:60px;width:330px;height:80px;background:linear-gradient(180deg,#5b6a8f,#2a3349);border:2px solid var(--bd);box-shadow:inset 0 0 0 2px #7484ab}
+.nose{position:absolute;left:370px;top:75px;width:0;height:0;border-top:25px solid transparent;border-bottom:25px solid transparent;border-left:40px solid #4a587a}
+.eng{position:absolute;left:10px;top:70px;width:34px;height:60px;background:linear-gradient(180deg,#3a4663,#1b2233);border:2px solid var(--bd)}
+.eng:after{content:"";position:absolute;left:-26px;top:16px;width:24px;height:24px;background:radial-gradient(circle,#ffe36b,#ff7a3d 60%,transparent 70%)}
+.ms{position:absolute;width:44px;height:44px;background:var(--well);border:2px solid var(--bd);box-shadow:inset 0 0 0 2px #2a3348}
+.ms i{position:absolute;left:10px;top:10px;width:20px;height:20px;border:1px solid rgba(0,0,0,.6)}
+.ms.empty{box-shadow:inset 0 0 0 2px #2a3348;opacity:.6}
+.ms b{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-family:var(--px);font-size:6px;color:var(--dim)}
+.ms .hpb{position:absolute;left:3px;right:3px;top:-7px;height:4px;background:#111}
+.ms .hpb i{position:static;display:block;height:4px;width:70%;background:var(--down);border:0}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:18px}
+.kv span:nth-child(odd){color:var(--dim)}
+/* codex strip */
+.codex{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd{background:var(--pn2);border:2px solid var(--bd);box-shadow:inset 0 0 0 1px var(--line);padding:10px;display:flex;gap:10px}
+.cd .slot{width:44px;height:44px}.cd .slot i{left:12px;top:12px;width:16px;height:16px}
+.cd h4{margin:0 0 2px;font-family:var(--px);font-size:9px}
+.cd p{margin:0;color:var(--dim);font-size:17px;line-height:1.1}
+.cd .v{font-family:var(--px);font-size:7px;color:var(--orange)}
+@media (max-width:1180px){.scene{transform-origin:0 0;transform:scale(.6);height:378px;margin-bottom:-240px}.scene>*{}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>STARBOUND 2.0 — VIZUÁLNY MOCKUP IN-GAME OBRAZOVIEK</h1>
+<p class="lead">Šesť „screenshotov“ toho, čo hráč uvidí. Rozloženie panelov kopíruje reálne Starbound ScriptPane (obrazovka 2 je 1:1 podľa <code>sb2_market_pane.config</code>). Značky: <span class="st real">IMPLEMENTOVANÉ</span> kód existuje, čaká na in-game test · <span class="st q">ZÁVISÍ NA PROTOTYPE</span> tvar sa potvrdí po Q1–Q3 · <span class="st con">KONCEPT</span> v0.5 / v1.0, zatiaľ iba dizajn.</p>
+
+<!-- ============ 1. MERCHANT ============ -->
+<div class="block" id="s1">
+<h2>01 · OBCHODNÍK NA STANICI S DYNAMICKOU CENOU (v0.1)</h2>
+<div class="scene">
+  <div class="bg"></div>
+  <div class="planet" style="right:120px;top:40px;width:180px;height:180px"></div>
+  <div class="wall"></div><div class="win" style="left:80px;width:260px"></div><div class="win" style="left:760px;width:300px"></div>
+  <div class="floor"></div>
+  <div class="pl" style="left:300px;top:464px"></div>
+  <div class="pl" style="left:560px;top:464px;background:linear-gradient(180deg,#c678dd 0 16px,#4a2a5c 16px 38px,#2a2f45 38px 100%)"></div>
+  <div class="hud">HP<div class="bar"><i style="width:82%;background:var(--hp)"></i></div>ENERGIA<div class="bar"><i style="width:60%;background:var(--en)"></i></div></div>
+  <div class="pixels">12 480</div>
+  <div class="chat"><span class="sysmsg">[SB2]</span> Apex refinery 02: deň 157, blokáda Fenrir hubu trvá 2. deň.<br><span class="sysmsg">[SB2]</span> Konvoj Floran → Terramart 01 dorazí zajtra (ore, food).</div>
+  <div class="hotbar"><b class="a"><i class="i-gun"></i></b><b><i class="i-med"></i></b><b><i class="i-ore"></i></b><b></b><b></b><b></b></div>
+
+  <div class="pane" style="left:200px;top:60px;width:560px;height:400px">
+    <div class="tb"><div class="ic" style="background:var(--apex)"></div><h3>APEX REFINERY 02 — OBCHOD</h3><small>Quartermaster Vrax</small><div class="x">X</div></div>
+    <div class="body">
+      <div style="display:flex;gap:10px">
+        <div style="flex:1">
+          <div class="mono m" style="margin:0 0 6px">KÚPIŤ            cena   vs včera</div>
+          <div class="list">
+            <div class="it"><div class="slot"><i class="i-core"></i></div><div class="n">Core Fragment</div><div class="p">312</div><div class="dl u">+30%</div></div>
+            <div class="it sel"><div class="slot"><i class="i-food"></i></div><div class="n">Canned Food</div><div class="p">58</div><div class="dl u">+34%</div></div>
+            <div class="it"><div class="slot"><i class="i-ore"></i></div><div class="n">Titanium Ore</div><div class="p">71</div><div class="dl d">-15%</div></div>
+            <div class="it"><div class="slot"><i class="i-water"></i></div><div class="n">Liquid Water</div><div class="p">4</div><div class="dl" style="color:var(--dim)">0%</div></div>
+            <div class="it"><div class="slot"><i class="i-fuel"></i></div><div class="n">Erchius Fuel</div><div class="p">22</div><div class="dl u">+6%</div></div>
+            <div class="it"><div class="slot"><i class="i-met"></i></div><div class="n">Titanium Bar</div><div class="p">140</div><div class="dl d">-9%</div></div>
+          </div>
+        </div>
+        <div style="width:190px">
+          <div class="well" style="height:104px;display:flex;align-items:center;justify-content:center"><div class="slot" style="width:64px;height:64px"><i class="i-food" style="left:16px;top:16px;width:32px;height:32px"></i></div></div>
+          <div style="margin-top:8px;font-size:18px">Canned Food<br><span class="m">potraviny · FU: food</span></div>
+          <div style="margin-top:8px"><span class="btn">- 1 +</span><span class="btn on">KÚPIŤ 58</span></div>
+          <div class="m" style="margin-top:14px;font-size:16px">Cena sa prepočíta po každom obchode. Rozpis: terminál SB2 Market.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="left:775px;top:150px">
+    <div class="nm">CANNED FOOD</div><div class="cat">Potraviny · base 42 px</div><hr>
+    <div class="sb2">SB2 · PREČO 58 PX</div>
+    <div><span class="u">+30%</span> Blokáda Apex (Fenrir hub, 12 dní)</div>
+    <div><span class="u">+6%</span> Ponuka / dopyt (stanica nemá farmu)</div>
+    <div><span class="d">-2%</span> Konvoje (Floran dodávka včera)</div>
+    <div class="m" style="margin-top:4px">+2% trhový šum · tlak hráča 0%</div>
+  </div>
+</div>
+<p class="cap"><span class="st q">ZÁVISÍ NA PROTOTYPE</span> Okno obchodníka je C++ pane. Čo vieme s istotou: per-item cena cez interact config (Q3a/Q3b). <b>Tooltip s dôvodmi</b> (vpravo) existuje iba ak Q3c potvrdí, že <code>parameters.description</code> prejde do tooltipu. Ak nie, dôvody ostanú v termináli (obrazovka 02) a obchodník ukáže iba cenu a % vs včera.</p>
+</div>
+
+<!-- ============ 2. SB2 MARKET TERMINAL ============ -->
+<div class="block" id="s2">
+<h2>02 · TERMINÁL SB2 MARKET — ROZPIS CENY (v0.1)</h2>
+<div class="scene">
+  <div class="bg"></div>
+  <div class="wall"></div><div class="win" style="left:60px;width:220px"></div>
+  <div class="floor"></div>
+  <div class="pl" style="left:150px;top:464px"></div>
+  <div style="position:absolute;left:190px;top:470px;width:30px;height:50px;background:linear-gradient(180deg,#5fd9c6 0 12px,#2a3348 12px 100%);border:2px solid var(--bd)"></div>
+  <div class="hud">HP<div class="bar"><i style="width:82%;background:var(--hp)"></i></div>ENERGIA<div class="bar"><i style="width:60%;background:var(--en)"></i></div></div>
+  <div class="pixels">12 422</div>
+  <div class="hotbar"><b><i class="i-gun"></i></b><b class="a"></b><b><i class="i-ore"></i></b><b></b><b></b><b></b></div>
+
+  <!-- pane 488x300 scaled x1.6 = 780x480 -->
+  <div class="pane" style="left:170px;top:60px;width:780px;height:490px">
+    <div class="tb"><div class="ic"></div><h3>SB2 MARKET</h3><small>rozpis dynamickych cien</small><div class="x">X</div></div>
+    <div class="body">
+      <div class="mono m" style="margin-bottom:6px">apex_refinery_02  |  den 157  |  posledny prepocet den 157  |  6 riadkov</div>
+      <div style="margin-bottom:5px"><span class="btn">vsetko</span><span class="btn">ore</span><span class="btn on">food</span><span class="btn">fuel</span><span class="btn">metal</span><span class="btn">medicine</span><span class="btn">advanced</span></div>
+      <div style="margin-bottom:8px"><span class="btn">Len zmenene: ANO</span><span class="btn">Obnovit</span><span class="btn warn" style="float:right">Seed demo</span></div>
+      <div class="mono m" style="padding:0 6px 3px">item             base  M_loc  A_reg M_glob  tlak  final d.vcera</div>
+      <div class="well" style="height:220px">
+        <div class="row sel">cannedfood         42   1.06  +0.30   1.00   +0%     58   +34%</div>
+        <div class="row alt">corefragment      240   0.98  +0.30   1.00   +2%    312   +30%</div>
+        <div class="row">titaniumore        84   0.85  +0.00   1.00   -0%     71   -15%</div>
+        <div class="row alt">erchiusfuel        21   1.04  +0.00   1.00   +1%     22    +6%</div>
+        <div class="row">titaniumbar       154   0.91  +0.00   1.00   -0%    140    -9%</div>
+        <div class="row alt">medkit             96   1.00  +0.00   1.00   +0%     96    +0%</div>
+        <div class="row m">                                                              </div>
+      </div>
+      <div class="mono" style="margin-top:8px;color:var(--ink)"><span class="t">cannedfood:</span> <span class="u">+30% Blokada</span> | <span class="u">+6% Ponuka / dopyt</span> | <span class="d">-2% Konvoje</span></div>
+      <div class="mono m" style="margin-top:12px;font-size:16px">final = base x M_loc x (1 + A_reg) x M_glob x (1 + tlak)   clamp [0.1x .. 10x]</div>
+    </div>
+  </div>
+</div>
+<p class="cap"><span class="st real">IMPLEMENTOVANÉ</span> Layout je 1:1 podľa <code>mod/objects/sb2_market/sb2_market_pane.config</code>: status riadok, 7 kategórií, toggle „Len zmenene“, Obnoviť, admin-only Seed demo, hlavička stĺpcov, list s výberom riadku, riadok dôvodov, vzorec. Používa vanilla blockbuilder pozadie a tlačidlá, vlastný sprite zatiaľ nie je. Diakritika chýba zámerne (vanilla font ju nemá).</p>
+</div>
+
+<!-- ============ 3. FACTION PANEL ============ -->
+<div class="block" id="s3">
+<h2>03 · ZÁLOŽKA „FRAKCIA“ V TERMINÁLI — ČITATEĽNÁ AI (v0.1)</h2>
+<div class="scene">
+  <div class="bg"></div>
+  <div class="wall"></div><div class="win" style="left:60px;width:220px"></div>
+  <div class="floor"></div>
+  <div class="pl" style="left:150px;top:464px"></div>
+  <div class="hud">HP<div class="bar"><i style="width:82%;background:var(--hp)"></i></div>ENERGIA<div class="bar"><i style="width:60%;background:var(--en)"></i></div></div>
+  <div class="pixels">12 422</div>
+  <div class="hotbar"><b><i class="i-gun"></i></b><b class="a"></b><b><i class="i-ore"></i></b><b></b><b></b><b></b></div>
+
+  <div class="pane" style="left:170px;top:60px;width:780px;height:490px">
+    <div class="tb"><div class="ic"></div><h3>SB2 MARKET</h3><small>apex_refinery_02 · den 157</small><div class="x">X</div></div>
+    <div class="body">
+      <div style="margin-bottom:0"><span class="tab">TRH</span><span class="tab on">FRAKCIA</span><span class="tab">KONVOJE</span><span class="tab">DEBUG</span></div>
+      <div class="well" style="padding:10px;display:flex;gap:16px">
+        <div style="flex:1">
+          <div class="px" style="font-size:9px;color:var(--dim);margin-bottom:6px">VPLYV NA TEJTO STANICI</div>
+          <div class="kv" style="grid-template-columns:90px 1fr 50px;align-items:center">
+            <span style="color:var(--apex)">Apex</span><div class="inf"><i style="width:72%;background:var(--apex)"></i></div><span class="g">0.72 ★</span>
+            <span style="color:var(--human)">Human</span><div class="inf"><i style="width:18%;background:var(--human)"></i></div><span>0.18</span>
+            <span style="color:var(--floran)">Floran</span><div class="inf"><i style="width:10%;background:var(--floran)"></i></div><span>0.10</span>
+          </div>
+          <div class="m" style="margin-top:6px;font-size:17px">★ sféra (vplyv ≥ 0.5). Zmena za 7 dní: Apex +0.04 (konvoje), Floran -0.03 (blokáda ich hubu).</div>
+          <div class="px" style="font-size:9px;color:var(--dim);margin:14px 0 6px">VLASTNÍK: <span style="color:var(--apex)">APEX</span></div>
+          <div class="kv">
+            <span>stav</span><span>agresia 3/5 · hunger <span class="u">0.71</span></span>
+            <span>vo vojne s</span><span style="color:var(--floran)">Floran (2. deň)</span>
+            <span>motivácia</span><span>pravidlo <b class="t">R2</b>: vo vojne → drží blokádu</span>
+            <span>plánovaná akcia</span><span class="o">CONTINUE_WAR → fenrir_hub (do dňa 171)</span>
+            <span>ďalšie pravidlo</span><span class="m">R1 PEACE, keď war_days ≥ 20 (deň 176)</span>
+          </div>
+        </div>
+        <div style="width:270px">
+          <div class="px" style="font-size:9px;color:var(--dim);margin-bottom:6px">PREČO R2 (vstupy)</div>
+          <div class="well" style="padding:8px;font-size:17px;line-height:1.15">
+            hunger = 1 − avail(food)<br>avail = clamp(sd/2) = 0.29<br><span class="u">hunger 0.71 &gt; prah 0.60</span><br>at_war_with = floran<br>war_days 2 &lt; max 20<br><hr style="border:0;border-top:1px solid #243049;margin:6px 0">
+            <span class="m">Čo by zmenilo rozhodnutie:</span><br>• food sd ≥ 0.8 na 3 staniciach<br>• alebo deň 176 (R1 PEACE)
+          </div>
+          <div class="m" style="margin-top:8px;font-size:16px">Dopad na trh: <span class="u">+30% blokáda</span> na food/med vo Fenrir systéme.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="cap"><span class="st q">ZÁVISÍ NA PROTOTYPE</span> Dáta sú presne kontrakt <code>sb2_faction_status</code> z <code>docs/influence-system.md</code> 2.5 (stav, motivácia, plánovaná akcia, náhľad ďalšieho pravidla). Panel pravého stĺpca „čo by zmenilo rozhodnutie“ je to, čo odlišuje transparent depth od čiernej skrinky. Záložky pribudnú do existujúceho terminálu, universe stav čaká na Q1/Q2.</p>
+</div>
+
+<!-- ============ 4. SECTOR MAP ============ -->
+<div class="block" id="s4">
+<h2>04 · MAPA SEKTORA — SFÉRY, KONVOJE, BLOKÁDA (v0.5)</h2>
+<div class="scene">
+  <div class="bg"></div>
+  <div class="hud">HP<div class="bar"><i style="width:82%;background:var(--hp)"></i></div>ENERGIA<div class="bar"><i style="width:60%;background:var(--en)"></i></div></div>
+  <div class="pixels">12 422</div>
+  <div class="pane" style="left:90px;top:40px;width:940px;height:560px">
+    <div class="tb"><div class="ic" style="background:var(--gold)"></div><h3>SB2 SEKTOR — ALFA KVADRANT</h3><small>den 157 · zdroj: 4 intel beacony, 2 stanice z pamäte (zastarané 9 dní)</small><div class="x">X</div></div>
+    <div class="body" style="display:flex;gap:10px">
+      <div class="map" style="width:640px;height:490px">
+        <div class="halo" style="left:60px;top:70px;width:260px;height:220px;background:var(--apex)"></div>
+        <div class="halo" style="left:300px;top:200px;width:260px;height:240px;background:var(--floran)"></div>
+        <div class="halo" style="left:380px;top:20px;width:200px;height:180px;background:var(--human)"></div>
+        <svg style="position:absolute;inset:0" width="640" height="490">
+          <g stroke="#3a4660" stroke-width="2" stroke-dasharray="4 4">
+            <line x1="150" y1="160" x2="300" y2="110"/><line x1="150" y1="160" x2="200" y2="300"/><line x1="300" y1="110" x2="470" y2="100"/>
+            <line x1="200" y1="300" x2="420" y2="320"/><line x1="470" y1="100" x2="420" y2="320"/><line x1="420" y1="320" x2="520" y2="420"/><line x1="200" y1="300" x2="140" y2="420"/>
+          </g>
+          <g stroke="#ffcf4a" stroke-width="2"><line x1="300" y1="110" x2="470" y2="100"/><line x1="200" y1="300" x2="420" y2="320"/></g>
+        </svg>
+        <div class="sys" style="left:143px;top:153px;background:var(--apex)"></div><div class="lbl" style="left:120px;top:128px"><b>Apex refinery 02</b> · ★ Apex 0.72</div>
+        <div class="sys" style="left:293px;top:103px;background:var(--apex)"></div><div class="lbl" style="left:270px;top:78px"><b>Terramart 01</b> · Apex 0.55</div>
+        <div class="sys" style="left:463px;top:93px;background:var(--human)"></div><div class="lbl" style="left:440px;top:68px"><b>Human outpost</b> · Human 0.81</div>
+        <div class="sys" style="left:193px;top:293px;background:var(--floran)"></div><div class="lbl" style="left:170px;top:312px"><b>Fenrir hub</b> · Floran 0.61</div>
+        <div class="bk" style="left:150px;top:268px">BLOKÁDA APEX · 12 d</div>
+        <div class="sys" style="left:413px;top:313px;background:var(--floran)"></div><div class="lbl" style="left:390px;top:332px"><b>Floran grove</b> · Floran 0.90</div>
+        <div class="sys" style="left:513px;top:413px;background:var(--mute)"></div><div class="lbl" style="left:470px;top:432px"><b>Letheia depot</b> · <span class="m">bez beaconu, 9 d</span></div>
+        <div class="sys" style="left:133px;top:413px;background:var(--pirate)"></div><div class="lbl" style="left:100px;top:432px"><b>Nekola wreck</b> · heat <span class="u">vysoký</span></div>
+        <div class="conv" style="left:380px;top:100px"></div><div class="conv" style="left:330px;top:308px"></div>
+        <div style="position:absolute;left:300px;top:150px;width:12px;height:12px;background:var(--teal);border:2px solid var(--bd);transform:rotate(45deg)"></div><div class="lbl" style="left:318px;top:146px;color:var(--teal)">TY</div>
+      </div>
+      <div style="flex:1">
+        <div class="px" style="font-size:9px;color:var(--dim);margin-bottom:6px">LEGENDA</div>
+        <div style="font-size:17px;line-height:1.2"><span style="color:var(--apex)">■</span> Apex &nbsp;<span style="color:var(--floran)">■</span> Floran &nbsp;<span style="color:var(--human)">■</span> Human<br><span class="g">◆</span> konvoj na trase &nbsp;<span class="u">▭</span> blokáda<br><span class="m">šedý uzol</span> = iba pamäť, bez beaconu</div>
+        <div class="px" style="font-size:9px;color:var(--dim);margin:14px 0 6px">KONVOJE (ďalších 3 dni)</div>
+        <div class="well" style="padding:6px;font-size:17px;line-height:1.15">
+          <span class="g">◆</span> Terramart → Human outpost<br><span class="m">&nbsp;&nbsp;&nbsp;ore 120, príchod zajtra → ore <span class="d">-8%</span></span><br>
+          <span class="g">◆</span> Floran grove → Fenrir hub<br><span class="m">&nbsp;&nbsp;&nbsp;food 80, <span class="u">prejde cez blokádu?</span></span>
+        </div>
+        <div class="px" style="font-size:9px;color:var(--dim);margin:14px 0 6px">ALMANACH · FENRIR HUB</div>
+        <div class="well" style="padding:6px;font-size:17px;line-height:1.15">cannedfood dnes 58 → D+1 <span class="u">61</span> → D+2 <span class="u">63</span> → D+3 <span class="d">52</span><span class="m"> (ak konvoj dorazí)</span><br><span class="m">bez šumu · decay 0.85</span></div>
+        <div style="margin-top:12px"><span class="btn">Trasa sem</span><span class="btn">Kronika</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="cap"><span class="st con">KONCEPT v0.5</span> Jediná obrazovka, ktorá spája tri v0.5 návrhy: <b>22 Intel Beacons</b> (šedý uzol = stará pamäť, lebo skripty bežia len na načítaných svetoch), <b>15 Galactic Almanac</b> (predpoveď bez šumu) a <b>01 Trade Route Planner</b>. Starmap nie je skriptovateľná, mapa je vlastný ScriptPane canvas, nie vanilla navigácia.</p>
+</div>
+
+<!-- ============ 5. SHIP MODULES ============ -->
+<div class="block" id="s5">
+<h2>05 · LODENICA — MODULÁRNA LOĎ, KANÓNY A ŠTÍTY (v1.0)</h2>
+<div class="scene">
+  <div class="bg"></div>
+  <div class="wall" style="top:120px;height:400px;background:linear-gradient(180deg,#1a2234,#111726)"></div>
+  <div class="floor"></div>
+  <div class="hud">HP<div class="bar"><i style="width:82%;background:var(--hp)"></i></div>ENERGIA<div class="bar"><i style="width:60%;background:var(--en)"></i></div></div>
+  <div class="pixels">9 850</div>
+  <div class="pane" style="left:70px;top:40px;width:980px;height:560px">
+    <div class="tb"><div class="ic" style="background:var(--orange)"></div><h3>SB2 LODENICA — TERRAMART 01</h3><small>moduly sa opotrebuju per skok a boj · servis v cenach DPS tejto stanice</small><div class="x">X</div></div>
+    <div class="body" style="display:flex;gap:14px">
+      <div style="width:540px">
+        <div class="well" style="height:260px;position:relative;background:radial-gradient(60% 80% at 50% 50%,#101a2e,#070b17)">
+          <div class="ship" style="position:absolute;left:50px;top:30px">
+            <div class="eng"></div><div class="hull"></div><div class="nose"></div>
+            <div class="ms" style="left:120px;top:4px"><div class="hpb"><i style="width:90%"></i></div><i class="i-gun"></i><b>ZBRAŇ 1</b></div>
+            <div class="ms" style="left:200px;top:4px"><div class="hpb"><i style="width:45%;background:var(--en)"></i></div><i class="i-flak"></i><b>ZBRAŇ 2</b></div>
+            <div class="ms" style="left:160px;top:150px"><div class="hpb"><i style="width:100%"></i></div><i class="i-shd"></i><b>ŠTÍT</b></div>
+            <div class="ms" style="left:260px;top:150px"><div class="hpb"><i style="width:70%"></i></div><i class="i-clamp"></i><b>SYSTÉM</b></div>
+            <div class="ms empty" style="left:60px;top:150px"><b>SYSTÉM (prázdny)</b></div>
+          </div>
+          <div class="lbl" style="left:10px;top:8px;color:var(--dim)">Trup: <b>Kestrel Mk II</b> (FU titanium tier) · 2 zbrane · 1 štít · 2 systémy</div>
+        </div>
+        <div class="px" style="font-size:9px;color:var(--dim);margin:12px 0 6px">INVENTÁR MODULOV</div>
+        <div style="display:flex;gap:6px">
+          <div class="slot"><i class="i-gun"></i></div><div class="slot"><i class="i-gun"></i></div><div class="slot"><i class="i-flak"></i></div><div class="slot"><i class="i-shd"></i></div><div class="slot"><i class="i-clamp"></i></div><div class="slot"><i class="i-adv"></i></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+        </div>
+        <div style="margin-top:10px"><span class="btn on">NASADIŤ</span><span class="btn">ODOBRAŤ</span><span class="btn warn">SERVIS 2 moduly · 410 px</span></div>
+      </div>
+      <div style="flex:1">
+        <div class="tip" style="position:static;width:auto">
+          <div class="nm">SB2 RAILCANNON MK I</div><div class="cat">Lodný modul · zbraň · tier 3 (titanium)</div><hr>
+          <div class="kv">
+            <span>poškodenie</span><span>48 / výstrel · prieraz štítu 20%</span>
+            <span>odber</span><span class="o">12 / s</span>
+            <span>HP modulu</span><span><span class="d">90</span> / 100</span>
+            <span>opotrebenie</span><span>-1 HP / skok, -3 / zásah</span>
+            <span>servis tu</span><span>60 Ti bar × <span class="d">140</span> = <span class="g">8 400</span></span>
+          </div><hr>
+          <div class="sb2">SB2 · TAKTIKA</div>
+          <div class="m">Vyradenie ŠTÍTU nepriateľa otvorí boarding bez boja o trup.</div>
+        </div>
+        <div class="tip" style="position:static;width:auto;margin-top:10px">
+          <div class="nm">SB2 DEFLECTOR ARRAY</div><div class="cat">Lodný modul · štít · tier 3</div><hr>
+          <div class="kv"><span>kapacita</span><span>320 · regen 8 / s</span><span>odber</span><span class="o">18 / s</span><span>slabina</span><span>flak: ×1.5</span></div>
+        </div>
+        <div class="m" style="margin-top:10px;font-size:16px">Všetky moduly sú JSON (<code>mod/items/ship_modules/*.item</code>), tretie strany pridajú nové bez Lua.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="cap"><span class="st con">KONCEPT v1.0</span> Odpoveď na otázku „budeme mať vlastné itemy ako kanóny, obranné?“: áno, toto je ich domov. Lodné moduly (zbrane, štíty, systémy) sú samostatné SB2 itemy v JSON, každý s HP, odberom a opotrebením (<b>21 Ship Wear</b>). Combat beží nad vanilla mech frameworkom a space encounter instanciami, nie na vlastnom engine. Staničná obrana (turrety proti raidom) je až v2.0+ spolu s <b>08 Base Raids</b>.</p>
+</div>
+
+<!-- ============ 6. ITEM CODEX ============ -->
+<div class="block" id="s6">
+<h2>06 · VLASTNÉ ITEMY A OBJEKTY MODU PODĽA VERZIE</h2>
+<div class="codex">
+  <div class="cd"><div class="slot"><i class="i-term"></i></div><div><h4>SB2 MARKET TERMINAL</h4><p>Objekt na stanici. Rozpis ceny, záložky Frakcia / Konvoje / Debug.</p><span class="v">v0.1 · implementovaný (placeholder sprite)</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-beac"></i></div><div><h4>INTEL BEACON</h4><p>Položíš na stanici, hlási jej stav pri day ticku aj keď tam nie si. Spotrebný alebo s údržbou.</p><span class="v">v0.5 · koncept 22</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-adv"></i></div><div><h4>TRADE LEDGER (PDA)</h4><p>Ručný item, otvorí mapu sektora a almanach odkiaľkoľvek. Bez beaconov ukazuje len pamäť.</p><span class="v">v0.5 · koncept 01/15</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-post"></i></div><div><h4>TRADE POST CORE</h4><p>Objekt, ktorý z hráčovej kolónie urobí market node s vlastnou DPS tabuľkou.</p><span class="v">v1.0 · koncept 03</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-hull"></i></div><div><h4>LODNÉ TRUPY</h4><p>Kestrel / Condor / Albatros: počet slotov a HP podľa FU tieru materiálu.</p><span class="v">v1.0 · combat</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-gun"></i></div><div><h4>ZBRANE: RAILCANNON, FLAK, LASER</h4><p>Kanóny s rôznym profilom: prieraz štítu, plošný flak proti rýchlym lodiam, laser bez munície.</p><span class="v">v1.0 · combat</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-shd"></i></div><div><h4>OBRANA: DEFLECTOR, ARMOR PLATING, ECM</h4><p>Štít s regenom, pasívny pancier bez odberu, ECM znižuje presnosť nepriateľa.</p><span class="v">v1.0 · combat</span></div></div>
+  <div class="cd"><div class="slot"><i class="i-tur"></i></div><div><h4>STANIČNÝ TURRET</h4><p>Obranný objekt pre vlastný trade post proti raidom. Až keď existujú raidy.</p><span class="v">v2.0+ · koncept 08</span></div></div>
+</div>
+<p class="cap">Všetko okrem terminálu je koncept. Žiadny z itemov nemení FU balans: trupy a moduly sú nová kategória, nie prepis existujúcich zbraní. Sprites budú 16×16 násobky v Starbound palete; do v0.1 ostávajú placeholdery.</p>
+</div>
+
+</div>
+</body>
+</html>

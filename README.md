@@ -76,6 +76,8 @@ python3 tools/run_lua_tests.py
 
 ## Roadmap
 
+Podrobná roadmapa s rozpadom v0.1 na pracovné balíky a popisom modu: `docs/roadmap.md`. Vizuálny mockup in-game obrazoviek: `prototypes/visual-mockup.html`.
+
 - **v0.1** – Functional dynamic pricing + rules-based factions
 - **v0.5** – Utility AI, modding API, example extension
 - **v1.0** – Space combat, personality AI, public Lua hooks
