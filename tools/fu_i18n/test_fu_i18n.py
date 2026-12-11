@@ -10,8 +10,22 @@ def run(*args):
     return subprocess.run([PY, *args], check=True, capture_output=True, text=True).stdout
 
 
+def check_lenient_parser(tmp):
+    # Real FU cases: // after a value, tab inside a string, // and ", }" inside strings,
+    # /* */ comments, trailing commas.
+    sys.path.insert(0, HERE)
+    from extract_strings import load_json_lenient
+    path = os.path.join(tmp, "lenient.item")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write('{\n  "a" : 1,   // trailing comment\n  "b" : "x\ty",\n'
+                 '  "url" : "http://example.org/x, }",\n  /* block */ "c" : [1, 2,],\n}\n')
+    data = load_json_lenient(path)
+    assert data == {"a": 1, "b": "x\ty", "url": "http://example.org/x, }", "c": [1, 2]}, data
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="fu_i18n_")
+    check_lenient_parser(tmp)
     table = os.path.join(tmp, "table.json")
     out = run(os.path.join(HERE, "extract_strings.py"), os.path.join(HERE, "fixture"), table, "--source", "fixture@1")
     assert "strings: 5" in out, out

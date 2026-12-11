@@ -38,23 +38,27 @@ EXTENSIONS = (
     ".projectile", ".vehicle", ".species", ".radiomessages", ".cinematic", ".dialog",
 )
 SKIP_DIRS = {".git", "node_modules", "_previewimage", "__pycache__"}
-COMMENT_RE = re.compile(r"^\s*//.*$", re.M)
-BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
+# One token at a time: a JSON string (kept as is), a // or /* */ comment (dropped),
+# or a trailing comma before } or ] (dropped). Matching strings first means
+# "//" or ", }" inside a string value is never touched.
+_CLEAN_RE = re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/|,(?=\s*[}\]])', re.S)
+
+
+def _clean(raw):
+    return _CLEAN_RE.sub(lambda m: m.group(0) if m.group(0).startswith('"') else "", raw)
 
 
 def load_json_lenient(path):
-    """Starbound JSON often has // comments and trailing commas."""
+    """Starbound JSON often has // comments (also after values), /* */ comments,
+    trailing commas and raw tabs/newlines inside strings."""
     with open(path, encoding="utf-8-sig", errors="replace") as fh:
         raw = fh.read()
-    for attempt in (raw, COMMENT_RE.sub("", BLOCK_COMMENT_RE.sub("", raw))):
+    for attempt in (raw, _clean(raw)):
         try:
-            return json.loads(attempt)
+            # strict=False accepts control characters inside strings, as Starbound does.
+            return json.loads(attempt, strict=False)
         except json.JSONDecodeError:
-            cleaned = re.sub(r",(\s*[}\]])", r"\1", attempt)
-            try:
-                return json.loads(cleaned)
-            except json.JSONDecodeError:
-                continue
+            continue
     return None
 
 
