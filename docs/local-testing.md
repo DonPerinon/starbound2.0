@@ -1,0 +1,92 @@
+# Lokálne testovanie v Starbounde
+
+Starbound beží iba na počítači autora. Agenti hru nespustia, preto je celý
+in-game test postavený tak, aby šiel na pár príkazov a výsledok sa dal poslať späť
+ako text z logu. Všetko riadi `tools/local_dev.py` z koreňa repozitára.
+
+## 0. Príprava (raz)
+
+Potrebné: Starbound (Steam alebo GOG), Frackin' Universe (Workshop alebo klon
+v `mods/FrackinUniverse`), Python 3.8+, tento repozitár naklonovaný lokálne.
+
+```
+python3 tools/local_dev.py where
+```
+
+Vypíše, čo našiel: inštaláciu hry, `mods/`, log, `asset_unpacker` a FU. Ak hru
+nenájde, pridaj `--starbound <cesta>` alebo nastav `SB2_STARBOUND_DIR`.
+
+## 1. Inštalácia modov
+
+```
+python3 tools/local_dev.py install
+```
+
+Do `mods/` vytvorí symlinky `sb2` (hlavný mod), `sb2_q1_q2_storage_test` a
+`sb2_q3_merchant_price_test` (prototypy). Symlink znamená, že `git pull` v repozitári
+rovno mení mod, stačí reštart hry. Ak symlinky nejdú (niektoré Windows disky),
+použi `install --copy` a po každom pulle ho zopakuj.
+
+Odinštalovanie: `python3 tools/local_dev.py uninstall` (maže iba to, čo nástroj vytvoril).
+
+## 2. M0: prototypy Q1/Q2 a Q3
+
+Postup je v `prototypes/q1_q2_storage_test/README.md` a
+`prototypes/q3_merchant_price_test/README.md`. Skrátene:
+
+1. Spusť hru, načítaj save, choď na loď aj na planétu, počkaj ~1 min.
+2. Q3: otvor ľubovoľného obchodníka (vanilla aj FU), pozri tooltip a ceny.
+3. Ukonči hru a spusti:
+
+```
+python3 tools/local_dev.py log
+```
+
+Vypíše iba riadky s `[SB2`, `sb2_` a chyby, plus súhrn počtov Q1/Q2/Q3. Celý výstup
+pošli agentovi (vlož do chatu). Ak je výstup prázdny, mod sa nenačítal, pošli
+`python3 tools/local_dev.py log --all | tail -200`.
+
+Čo z logu rozhodne: universe backend (4.2 economy docu), či idú súbory,
+tvar merchant hooku, kde beží day tick. Viď `docs/economy-system.md` 6.5 a Q3 README.
+
+## 3. M3: terminál sb2_market
+
+1. `/admin`, potom `/spawnitem sb2_market`, polož objekt, stlač E.
+2. Očakávaný stav: „Táto stanica ešte nemá trhový stav“ (po prepnutí jazyka tlačidlom vpravo dole).
+3. Klikni **Seed demo**. Očakávané: 3 riadky, deň 3, v stavovom riadku raz
+   `test fontu: čšťžľĺôäéíý` (sk) alebo `ěščřžýáíéůú` (cs).
+4. Klikni na riadok s corefragment: dôvody obsahujú „+30% Blokáda Apex“.
+5. Prepni filtre kategórií, „Len zmenené“, jazyk EN → SK → CS → EN.
+
+Pošli: (a) čo sa zobrazilo v teste fontu, znaky alebo štvorčeky; (b) screenshot
+terminálu (zarovnanie stĺpcov, known issue P2); (c) výstup `local_dev.py log`.
+
+## 4. T1: extrakcia FU textov pre český preklad
+
+```
+python3 tools/local_dev.py unpack-fu          # asset_unpacker na FU contents.pak -> ../fu_unpacked
+python3 tools/local_dev.py extract-fu         # vytvorí translations/fu_cs.json
+```
+
+Rozbalené FU má ~1 GB, nechaj ho mimo repozitára (default `../fu_unpacked`).
+Tabuľku `translations/fu_cs.json` commitni alebo pošli. Z nej agent vyrobí
+prvý balík prekladov (fáza T1, názvy itemov) a patche sa generujú:
+
+```
+python3 tools/fu_i18n/build_patches.py translations/fu_cs.json mod_fu_cs
+python3 tools/local_dev.py install-fu-cs
+```
+
+Postup a pravidlá prekladu: `docs/fu-translation-cs.md`.
+
+## 5. Čo poslať späť po každom teste
+
+- Výstup `python3 tools/local_dev.py log` (text, nie screenshot).
+- Pri UI testoch aj screenshot.
+- Verzia FU (`mods/FrackinUniverse/_metadata` alebo Workshop stránka) pri prvom teste.
+
+## Ďalší krok
+
+Keď bude Remote Control zdieľať priečinok repozitára z tohto počítača, agent spustí
+`local_dev.py` sám (inštalácia, log, extrakcia). Spustenie hry a klikanie v nej
+ostáva na autorovi.

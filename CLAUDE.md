@@ -130,12 +130,14 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - `docs/influence-system.md` – design frakčného vplyvu (v1 draft, v0.1 rozsah)
 - `docs/trade-flow-v01.md` – sub-design NPC konvojov: scheduler, inbox pre nenačítané svety, znamienko
 - `docs/fu-translation-cs.md` – companion mod s českým prekladom FU: workflow, fázy T0–T3
+- `docs/local-testing.md` – in-game testy M0/M3 a extrakcia FU cez `tools/local_dev.py`
 - `docs/MODDING.md` – API pre tretie strany (v0.5+)
 - `KNOWN_ISSUES.md` – aktívne bugy (vytvoríme pri prvom bugu)
 
 ## Testovanie
 - Claude (a Claude Code agenti) nemôžu spúšťať Starbound
 - Po každej zmene používateľ testuje manuálne
+- Lokálny workflow: `python3 tools/local_dev.py install|log|unpack-fu|extract-fu` (Starbound je nainštalovaný na počítači autora), postup `docs/local-testing.md`
 - Pri navrhovaní agenti pridávajú "Test plan" sekciu – čo treba otestovať
 
 ## Pre agentov

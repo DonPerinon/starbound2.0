@@ -28,7 +28,7 @@ Viď `.claude/agents/` pre definície.
 - `tools/fu_i18n/` – extraktor textov FU a generátor patchov pre `mod_fu_cs/`
 - `docs/` – design dokumenty
 - `prototypes/` – disposable prototypy a mockupy (nie sú súčasťou modu)
-- `tools/` – dev nástroje (test runner)
+- `tools/` – dev nástroje (test runner, `local_dev.py` pre inštaláciu a logy zo Starboundu)
 - `.claude/` – Claude Code konfigurácia
 - `CLAUDE.md` – kontext pre AI agentov
 

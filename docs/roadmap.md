@@ -154,6 +154,8 @@ Konkrétne kroky:
 
 ---
 
+Postup in-game testov na jeden príkaz (inštalácia, log, extrakcia FU): `docs/local-testing.md`.
+
 ## Status
 
 - **Verzia dokumentu**: v1
