@@ -140,3 +140,14 @@ lidský (Human), avalijský (Avali), protektorátní.
 | Bee types (Aquarum, Crystalwing, Reaper…) | jméno typu zůstává: Včela/Trubec/Královna X, Mladá královna X |
 | Placeholders `<itemName>`, `<current>`, `<required>`, `<beeData>` | beze změny |
 | Tech names (Screw Attack, Phase Sprint, Flutter Jump, Grav Rain, Blink) | beze změny; Air Dash → Vzdušný dash |
+
+## T3: questy, codex, rádiové zprávy, statusové efekty, UI
+
+- **Questy (`questtemplate`: title, text, completionText)**: pokyny hráči v 2. osobě („Postav…“, „Přines…“), stručné, imperativ. Názvy questů krátké, bez tečky. Odkazy na předměty v `^orange;…^reset;` značkách používej podle T1 názvů (stejný tvar). `completionText` je reakce po splnění, hovorová.
+- **Rádiové zprávy (`radiomessages`)**: mluví S.A.I.L. (lodní AI, věcná, lehce suchý humor) nebo FU postava; 2. osoba, ty.
+- **Codex (`codex`: title, text)**: vyprávěcí texty, knižní styl, delší souvětí jsou v pořádku; odstavce a `\n` zachovat přesně; čísla dílů („#1“) beze změny.
+- **Statusové efekty (`statuseffect`: label)**: velmi krátké štítky do ikony (do ~20 znaků), bez tečky, podstatné jméno („Otrava“, „Zpomalení“, „+40 % energie“ → „Energie +40 %“ je OK, mezera před % podle češtiny jen pokud se vejde; jinak „+40% energie“).
+- **UI (`config`: caption, label, title, subtitle)**: krátké, bez tečky, velké jen první písmeno („Informace“, „Výzkum“, „Zavřít“). Zkratky jako „Mk“, „EPP“, „FTL“ beze změny.
+- **Cinematics / species / npctype**: popisy ras a postav v 3. osobě, neutrální vypravěč.
+- **Augmenty (`augment`: displayName)**: název augmentu, krátký, podle T1 stylu („Augment: Odolnost proti ohni“ pokud EN má „Augment:“).
+- Značky, `\n`, čísla, procenta a zástupné symboly (`<itemName>`, `<quest.parameters…>`) beze změny.
