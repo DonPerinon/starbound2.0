@@ -2,7 +2,7 @@
 
 Tento dokument odpovedá na dve otázky: **čo je tento mod** (jedna strana, bez detailov) a **v akom poradí ho staviame**. Vízia a design docs ostávajú zdrojom pravdy pre dizajn; roadmapa iba radí prácu. Pri konflikte platí `docs/vision.md`.
 
-Súvisiace: `docs/vision.md` (prečo), `docs/economy-system.md` a `docs/influence-system.md` (ako), `docs/planned-features-analysis.md` (hodnotenie 24 návrhov a technické riziká), `prototypes/planned-features-mockup.html` (feature codex), `prototypes/visual-mockup/` (in-game vizuál, 6 pixel-art obrazoviek).
+Súvisiace: `docs/vision.md` (prečo), `docs/economy-system.md`, `docs/influence-system.md` a `docs/trade-flow-v01.md` (ako), `docs/fu-translation-cs.md` (companion mod s českým prekladom FU), `docs/planned-features-analysis.md` (hodnotenie 24 návrhov a technické riziká), `prototypes/planned-features-mockup.html` (feature codex), `prototypes/visual-mockup/` (in-game vizuál, 6 pixel-art obrazoviek).
 
 ---
 
@@ -46,8 +46,9 @@ Verzia je dosiahnutá až keď platí všetko v jej definícii. Čísla features
 | Merchant hook | NPC obchodník berie DPS ceny, dôvody aspoň v termináli | economy 5.1, 5.3 | **čaká na Q3** |
 | Day tick host | kde beží `sb2_economy_day`, ako sa dobieha neaktivita | economy 2.1 | **čaká na Q1/Q2** |
 | `sb2_market` terminál | rozpad ceny, filtre, zmeny od včera, admin seed | economy 5.2, 5.4 | hotový, čaká na in-game test |
-| Trade flow v0.1 | scheduler NPC konvojov medzi stanicami, arrival/departure eventy | **chýba `trade-flow-v01.md`** | nie |
-| Faction Influence v0.1 | tabuľka vplyvu per stanica, pravidlá R1–R6, sféry, blokáda ako event do DPS | `influence-system.md` v1 | nie |
+| Trade flow v0.1 | scheduler NPC konvojov, inbox pre nenačítané svety, arrival/departure eventy | `trade-flow-v01.md` v1 | nie (M7) |
+| Faction Influence v0.1 | tabuľka vplyvu per stanica, pravidlá R1–R6, sféry, blokáda ako event do DPS | `influence-system.md` v1 | čisté moduly hotové (`sb2_faction_state`, `sb2_faction_rules`, 45 testov), napojenie čaká na Q1/Q2 |
+| Jazyková vrstva | texty UI v balíkoch `configs/lang/en|sk|cs.config`, modul `sb2_i18n`, prepínanie v termináli | roadmap sekcia 2 | hotové |
 | Debug vstup | terminál namiesto chat príkazov, inšpekcia stavu | analýza 4.4 | čiastočne (Seed demo) |
 
 **Definition of done** (z vision.md): cena aspoň jednej komodity sa za 5 herných dní pohne o ≥30 % bez hráča; za 10 herných dní vznikne aspoň 1 emergentná vojna alebo zmena sféry; žiadna cena bez dôvodu; žiadny tick nad 1 ms; `KNOWN_ISSUES.md` existuje.
@@ -86,6 +87,12 @@ Features závislé na combate alebo na trade poste: 03 Player Trade Post, 06 Blo
 ### v2.0+ – „Dlhá pamäť“
 Goals/agendas frakcií, inter-faction memory, 08 NPC Base Raids (ak sa udrží scope), prípadne Steam Workshop.
 
+### Jazyky
+
+Hlavný mod má od v0.1 jazykovú vrstvu: kód pracuje s kľúčmi, texty sú v `mod/configs/lang/<jazyk>.config` (en, sk, cs). Nový jazyk je jeden JSON. Default je angličtina, hráč prepína tlačidlom v termináli, voľba sa drží v player property. Či vanilla font vykreslí diakritiku, overí test fontu po Seed demo (M3); ak nie, mod dodá vlastný font.
+
+**Český preklad Frackin' Universe** je samostatný companion mod `mod_fu_cs/` v tom istom repozitári, generovaný z prekladovej tabuľky nástrojom `tools/fu_i18n/`. Má vlastnú roadmapu T0–T3 v `docs/fu-translation-cs.md`; beží paralelne s v0.1 a nie je podmienkou žiadnej verzie hlavného modu.
+
 ### Vlastné itemy a objekty
 
 Mod má vlastné itemy, ale až tam, kde ich systém potrebuje. Žiadny z nich neprepisuje existujúce FU zbrane ani balans, lodné moduly sú nová kategória.
@@ -113,8 +120,8 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | # | Balík | Stav | Blokuje ho | Kto |
 |---|---|---|---|---|
 | M0 | Prototypy Q1/Q2 (universe storage) a Q3 (merchant ceny), výsledky do economy docu sekcie 10 | **čaká** | nič, 30 až 60 minút v hre | autor |
-| M1 | `docs/trade-flow-v01.md`: scheduler konvojov, trasy z JSON, arrival/departure eventy, znamienko trade flow | nie | nič | agent |
-| M2 | `sb2_faction_rules.lua` + `sb2_faction_state.lua`: pravidlá R1–R6 nad memory backendom, testy podľa influence 9.1 | nie | nič | agent |
+| M1 | `docs/trade-flow-v01.md`: scheduler konvojov, inbox, znamienko trade flow (rozhodnuté: príchod znižuje cenu) | **hotové** | – | agent |
+| M2 | `sb2_faction_rules.lua` + `sb2_faction_state.lua` + `sb2_factions.config`, testy podľa influence 9.1; jazyková vrstva `sb2_i18n` | **hotové** | – | agent |
 | M3 | In-game test terminálu `sb2_market` | **čaká** | M0 nie, stačí nainštalovať mod | autor |
 | M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | nie | M0 | agent |
 | M5 | Universe backend + day tick host + `sb2_economy_day` | nie | M0, M4 | agent |
@@ -122,14 +129,16 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | nie | M1, M5 | agent |
 | M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | nie | M2, M5 | agent |
 | M9 | `KNOWN_ISSUES.md`, 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
+| T0 | Nástroj `tools/fu_i18n/` (extrakcia, generovanie patchov, test), skeleton `mod_fu_cs/` | **hotové** | – | agent |
+| T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | nie | FU assety u autora | autor + agent |
 
-Čo z toho ide paralelne hneď: M0 a M3 (autor), M1 a M2 (agent). Všetko ostatné stojí za M0.
+M1, M2 a T0 sú hotové. Čo ide hneď: M0 a M3 (autor), T1 (autor dodá cestu k rozbaleným FU assetom alebo spustí extraktor sám a pošle tabuľku). Všetko ostatné stojí za M0.
 
 ---
 
 ## 4. Kde začneme
 
-**Odporúčanie: tento týždeň M0 + M3 na strane autora, M1 + M2 na strane agenta. Nič iné.**
+**Odporúčanie (aktualizované 2026-12-11): M1, M2, T0 sú hotové. Teraz M0 + M3 na strane autora a T1 extrakcia; agent medzitým čaká na výsledky prototypov, lebo M4 až M8 bez nich nejdú.**
 
 Dôvod: v0.1 má štyri systémy, dva sú kódovo hotové (DPS jadro, terminál) a dva nemajú ani riadok (trade flow, FIS). Trade flow nemá ani design doc, a bez neho sa nedá rozhodnúť znamienko arrival/departure, ktoré už dnes nesedí s economy docom. FIS má design, takže sa dá písať ako čistý modul s testami bez čakania na engine. Oboje je nezávislé od výsledkov prototypov, takže čakanie na M0 nespomalí nič.
 
@@ -149,4 +158,4 @@ Konkrétne kroky:
 
 - **Verzia dokumentu**: v1
 - **Dátum**: 2026-12-11
-- **Stav v0.1**: DPS jadro a terminál hotové (čisté Lua, mimo hry), trade flow a FIS nezačaté, engine integrácia blokovaná na prototypoch M0
+- **Stav v0.1**: DPS jadro, terminál, FIS pravidlá a jazyková vrstva hotové (čisté Lua, mimo hry); trade flow má design doc; engine integrácia blokovaná na prototypoch M0. Companion mod FU česky: T0 hotové

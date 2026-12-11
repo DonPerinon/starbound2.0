@@ -1,0 +1,9 @@
+{
+  "name": "starbound-2.0-fu-cs",
+  "friendlyName": "Starbound 2.0 - Frackin' Universe česky",
+  "description": "Český překlad textů Frackin' Universe (patch mod generovaný z překladové tabulky). Companion mod k Starbound 2.0.",
+  "author": "Tvoje meno",
+  "version": "0.0.1",
+  "requires": ["FrackinUniverse"],
+  "priority": 9990
+}

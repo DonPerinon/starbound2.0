@@ -1,0 +1,219 @@
+-- mod/scripts/sb2_faction_state.lua
+-- Universe stav frakcneho vplyvu (influence-system.md 2.1, 2.2, 2.4, 2.5, 4.2):
+-- tabulka vplyvu per stanica, sfery, eventy (blokady, vojny), prevod eventov na
+-- DPS modifikatory a status kontrakt sb2_faction_status pre UI.
+-- Cisty modul nad tabulkami – ziadne engine API, testovatelny mimo hry.
+-- Used by: sb2_faction_rules (day tick), buduci universe backend, sb2_market (toModifiers)
+-- Performance: vsetko O(stanice x frakcie), bezi iba v day ticku / pri nacitani stanice
+-- Lua 5.1 striktne.
+
+-- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
+-- global) aj v standalone Lua (package.path, modul vracia tabulku).
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+
+local sb2_faction_state = {}
+
+sb2_faction_state.SCHEMA_VERSION = 1
+
+-- Public API (stable)
+-- Novy prazdny stav (4.2). Vsetky frakcie z configu dostanu zaznam.
+function sb2_faction_state.new(day, cfg)
+  local state = {
+    schema_version = sb2_faction_state.SCHEMA_VERSION,
+    day = day or 0,
+    factions = {},
+    influence = {},
+    events = {},
+    next_event_seq = 1,
+    migration_history = {},
+  }
+  for _, faction_id in ipairs(sb2_util.sortedKeys(cfg.factions)) do
+    state.factions[faction_id] = sb2_faction_state.newFaction()
+  end
+  return state
+end
+
+-- Public API (stable)
+function sb2_faction_state.newFaction()
+  return {
+    aggression = 0, hunger = 0, at_war_with = nil, war_days = 0,
+    last_rule = nil, planned_action = nil, personality = nil, agenda = nil,
+  }
+end
+
+-- Public API (stable)
+-- Validacia schemy; chyba = error (no silent failures).
+function sb2_faction_state.validate(state)
+  sb2_util.require(type(state) == "table", "faction state is not a table")
+  sb2_util.require(state.schema_version == sb2_faction_state.SCHEMA_VERSION,
+    "faction state schema_version " .. tostring(state.schema_version) .. " != " .. sb2_faction_state.SCHEMA_VERSION)
+  sb2_util.require(type(state.day) == "number", "faction state has no day")
+  sb2_util.require(type(state.factions) == "table", "faction state has no factions")
+  sb2_util.require(type(state.influence) == "table", "faction state has no influence")
+  sb2_util.require(type(state.events) == "table", "faction state has no events")
+  for faction_id, f in pairs(state.factions) do
+    sb2_util.require(type(f.aggression) == "number", "faction " .. faction_id .. " has no aggression")
+    sb2_util.require(f.at_war_with == nil or type(f.at_war_with) == "string", "faction " .. faction_id .. " bad at_war_with")
+  end
+  return true
+end
+
+-- Public API (stable)
+-- Frakcia podla rasy stanice (home_races v configu), nil ak ziadna.
+function sb2_faction_state.factionForRace(race, cfg)
+  if type(race) ~= "string" then return nil end
+  for _, faction_id in ipairs(sb2_util.sortedKeys(cfg.factions)) do
+    for _, home in ipairs(cfg.factions[faction_id].home_races or {}) do
+      if home == race then return faction_id end
+    end
+  end
+  return nil
+end
+
+-- Public API (stable)
+-- Prve objavenie stanice: vplyv frakcie podla rasy = initial_influence_by_race.
+-- Vracia true ak stanica bola nova.
+function sb2_faction_state.seedStation(state, station_id, race, cfg)
+  if state.influence[station_id] ~= nil then return false end
+  state.influence[station_id] = {}
+  local faction_id = sb2_faction_state.factionForRace(race, cfg)
+  if faction_id then
+    state.influence[station_id][faction_id] = cfg.initial_influence_by_race
+  end
+  return true
+end
+
+-- Public API (stable)
+-- Normalizacia (3.1): ak sucet > 1, proporcne skalovanie.
+function sb2_faction_state.normalize(row)
+  local total = 0
+  for _, v in pairs(row) do total = total + v end
+  if total > 1.0 then
+    for k, v in pairs(row) do row[k] = v / total end
+  end
+  return row
+end
+
+-- Public API (stable)
+-- Vlastnik sfery stanice: najvyssi vplyv >= sphere_threshold, remiza podla faction_id.
+function sb2_faction_state.sphereOwner(state, station_id, cfg)
+  local row = state.influence[station_id]
+  if row == nil then return nil end
+  local best, best_value = nil, cfg.thresholds.sphere_threshold
+  for _, faction_id in ipairs(sb2_util.sortedKeys(row)) do
+    if row[faction_id] > best_value or (row[faction_id] == best_value and best ~= nil and faction_id < best) then
+      best, best_value = faction_id, row[faction_id]
+    elseif row[faction_id] == best_value and best == nil and row[faction_id] >= cfg.thresholds.sphere_threshold then
+      best = faction_id
+    end
+  end
+  return best
+end
+
+-- Public API (stable)
+-- Zoradeny zoznam stanic v sfere frakcie.
+function sb2_faction_state.sphere(state, faction_id, cfg)
+  local out = {}
+  for _, station_id in ipairs(sb2_util.sortedKeys(state.influence)) do
+    if sb2_faction_state.sphereOwner(state, station_id, cfg) == faction_id then
+      out[#out + 1] = station_id
+    end
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Aktivne eventy (expires_day > day), zoradene podla id.
+function sb2_faction_state.activeEvents(state, day, event_type)
+  local out = {}
+  for i = 1, #state.events do
+    local ev = state.events[i]
+    if ev.expires_day > day and (event_type == nil or ev.type == event_type) then
+      out[#out + 1] = ev
+    end
+  end
+  table.sort(out, function(a, b) return a.id < b.id end)
+  return out
+end
+
+-- Public API (stable)
+-- Prida event s generovanym id; vracia ho.
+function sb2_faction_state.addEvent(state, event)
+  sb2_util.require(type(event.type) == "string", "addEvent: type required")
+  sb2_util.require(type(event.expires_day) == "number", "addEvent: expires_day required")
+  state.next_event_seq = state.next_event_seq or 1
+  event.id = string.format("ev_%04d", state.next_event_seq)
+  state.next_event_seq = state.next_event_seq + 1
+  state.events[#state.events + 1] = event
+  return event
+end
+
+-- Public API (stable)
+-- Zmaze expirovane eventy starsie ako retention_days (default 7).
+function sb2_faction_state.prune(state, day, retention_days)
+  retention_days = retention_days or 7
+  local keep = {}
+  for i = 1, #state.events do
+    local ev = state.events[i]
+    if ev.expires_day > day - retention_days then keep[#keep + 1] = ev end
+  end
+  state.events = keep
+end
+
+-- Public API (stable)
+-- Prevod eventov na DPS modifikatory pre stanicu (2.4). Vracia zoznam eventov
+-- v tvare pre sb2_market_state.queueEvent: regional_event blockade_<f> (+0.30),
+-- global_event war_<a>_<b> (x1.05), s expires_day. Deterministicke poradie.
+function sb2_faction_state.toModifiers(state, system_key, day, cfg)
+  local out = {}
+  local blockades = sb2_faction_state.activeEvents(state, day, "blockade")
+  for i = 1, #blockades do
+    local ev = blockades[i]
+    if ev.regional_key == system_key then
+      out[#out + 1] = { type = "regional_event", label = "blockade_" .. ev.faction,
+        magnitude = cfg.effects.blockade_price_modifier, day = day, expires_day = ev.expires_day }
+    end
+  end
+  local seen = {}
+  for _, faction_id in ipairs(sb2_util.sortedKeys(state.factions)) do
+    local enemy = state.factions[faction_id].at_war_with
+    if enemy then
+      local a, b = faction_id, enemy
+      if b < a then a, b = b, a end
+      local label = "war_" .. a .. "_" .. b
+      if not seen[label] then
+        seen[label] = true
+        local expires = day + (cfg.thresholds.max_war_days - math.max(state.factions[a].war_days, state.factions[b] and state.factions[b].war_days or 0))
+        out[#out + 1] = { type = "global_event", label = label,
+          magnitude = cfg.effects.war_global_modifier, day = day, expires_day = math.max(expires, day + 1) }
+      end
+    end
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Status kontrakt sb2_faction_status (2.5) pre UI; cita iba stav.
+function sb2_faction_state.status(state, faction_id, cfg)
+  local f = state.factions[faction_id]
+  sb2_util.require(f ~= nil, "status: unknown faction " .. tostring(faction_id))
+  return {
+    faction_id = faction_id,
+    state = { aggression = f.aggression, hunger = f.hunger, at_war_with = f.at_war_with, war_days = f.war_days },
+    motivation = f.motivation or { rule = f.last_rule, inputs = {} },
+    planned_action = f.planned_action,
+    next_rule_preview = f.next_rule_preview,
+    sphere = sb2_faction_state.sphere(state, faction_id, cfg),
+  }
+end
+
+_G["sb2_faction_state"] = sb2_faction_state
+return sb2_faction_state

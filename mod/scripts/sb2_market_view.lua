@@ -62,10 +62,13 @@ end
 
 -- Public API (stable)
 -- Text dovodov pre vybrany riadok: "+30% Blokada Apexov" per riadok.
--- labels: mapa label -> zobrazeny text (sb2_economy_reasons.config), chybajuci
+-- labels: mapa label -> zobrazeny text (sb2_i18n.section("reason")), chybajuci
 -- label sa zobrazi ako surovy kluc (vidno, ze chyba preklad, nie ticho).
-function sb2_market_view.reasonLines(top_reasons, labels, line_fmt)
+-- suffix_labels (volitelne): preklad dynamickeho sufixu, napr. frakcie
+-- (sb2_i18n.section("faction")) -> "Blokada Apex" namiesto "Blokada apex".
+function sb2_market_view.reasonLines(top_reasons, labels, line_fmt, suffix_labels)
   line_fmt = line_fmt or "%+d%% %s"
+  suffix_labels = suffix_labels or {}
   local lines = {}
   for i = 1, #(top_reasons or {}) do
     local reason = top_reasons[i]
@@ -74,7 +77,7 @@ function sb2_market_view.reasonLines(top_reasons, labels, line_fmt)
       -- label moze mat dynamicky suffix (blockade_apex): skus prefix pred poslednym '_'
       local prefix, suffix = string.match(reason.label, "^(.-)_([^_]+)$")
       if prefix and labels[prefix] then
-        text = labels[prefix] .. " " .. suffix
+        text = labels[prefix] .. " " .. (suffix_labels[suffix] or suffix)
       else
         text = reason.label
       end

@@ -9,7 +9,10 @@ local tags = require("sb2_economy_tags")
 
 local cfg = sb2_config.load("/configs/sb2_economy.config")
 local tc = sb2_config.load("/configs/sb2_economy_tags.config")
-local reasons_cfg = sb2_config.load("/configs/sb2_economy_reasons.config")
+local sb2_i18n = require("sb2_i18n")
+sb2_i18n.reset()
+sb2_i18n.load("sk")
+local reasons_cfg = { labels = sb2_i18n.section("reason") }
 tags.validate(tc)
 
 -- realne riadky z market state
@@ -38,9 +41,10 @@ t.check(string.find(line, "%%") ~= nil, "row has percent columns")
 local long = view.formatRow({ item = "averyveryverylongitemname", base = 1, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0, final = 1, delta_pct = 0 }, fmt, 14)
 t.check(string.find(long, "^averyveryvery~") ~= nil, "long item name truncated with ~")
 
-local lines = view.reasonLines({ { label = "blockade_apex", delta_pct = 30 }, { label = "player_pressure", delta_pct = -8 }, { label = "mystery", delta_pct = 3 } }, reasons_cfg.labels, "%+d%% %s")
-t.check(lines[1] == "+30% Blokada apex", "prefix label + dynamic suffix (got '" .. lines[1] .. "')")
-t.check(lines[2] == "-8% Hracsky tlak (24h)", "known label translated")
+local lines = view.reasonLines({ { label = "blockade_apex", delta_pct = 30 }, { label = "player_pressure", delta_pct = -8 }, { label = "mystery", delta_pct = 3 } }, reasons_cfg.labels, "%+d%% %s", sb2_i18n.section("faction"))
+t.check(lines[1] == "+30% Blokáda Apex", "prefix label + translated dynamic suffix (got '" .. lines[1] .. "')")
+t.check(view.reasonLines({ { label = "blockade_zzz", delta_pct = 1 } }, reasons_cfg.labels)[1] == "+1% Blokáda zzz", "unknown suffix shown raw")
+t.check(lines[2] == "-8% Hráčsky tlak (24h)", "known label translated (sk, diacritics)")
 t.check(lines[3] == "+3% mystery", "unknown label shown raw, not hidden")
 t.check(#view.reasonLines(nil, reasons_cfg.labels) == 0, "nil reasons gives empty list")
 

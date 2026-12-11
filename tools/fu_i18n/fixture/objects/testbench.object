@@ -1,0 +1,11 @@
+{
+  "objectName" : "sb2testbench",
+  "rarity" : "Uncommon",
+  "category" : "crafting",
+  "price" : 300,
+  "description" : "A bench for testing things.",
+  "shortdescription" : "Test Bench",
+  "race" : "generic",
+  "apexDescription" : "Apex-made test bench.",
+  "interactAction" : "OpenCraftingInterface"
+}

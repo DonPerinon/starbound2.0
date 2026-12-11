@@ -1,0 +1,97 @@
+# Český preklad Frackin' Universe – companion mod `mod_fu_cs/`
+
+Rozhodnutie autora (2026-12-11): český preklad FU neexistuje a tento projekt ho dodá. Je to **samostatný companion mod** v tom istom repozitári, nie súčasť `mod/`: hráč si môže nainštalovať preklad bez ekonomiky a naopak. Hlavný mod má vlastnú jazykovú vrstvu (`docs/roadmap.md`, sekcia 2, `sb2_i18n`), tento dokument rieši iba texty FU.
+
+## Out of scope of this document
+- Preklad vanilla Starboundu (iný asset strom; ten istý nástroj by fungoval, ale je to ďalší projekt).
+- Preklad textov hlavného modu (rieši `sb2_i18n` a balíky `mod/configs/lang/`).
+- Ručné grafické lokalizácie (nápisy v sprite-och).
+
+## 1. Cieľ
+
+1. Hráč s FU + `mod_fu_cs` vidí názvy a popisy itemov, objektov, questov a codexu po česky, mechaniky sa nemenia.
+2. Preklad **prežije update FU**: nová verzia FU sa znova extrahuje, nezmenené texty ostanú preložené, zmenené sa označia `stale`, nové `todo`.
+3. Čiastočný preklad je vždy funkčný mod: nepreložené texty ostávajú anglické, nikdy prázdne.
+4. Žiadne ručné editovanie patchov: všetko sa generuje z jednej tabuľky.
+
+## 2. Ako Starbound lokalizuje (a prečo patche)
+
+Starbound nemá jazykové súbory. Text je priamo v asset JSON (`shortdescription`, `description`, rasové popisy `apexDescription`…, questy, codex, dialógy). Jediný spôsob prekladu bez prepisovania FU je **patch mod**: pre každý asset súbor `cesta.item` existuje `cesta.item.patch` s RFC 6902 operáciami `replace`. Tak fungujú existujúce ruské a čínske preklady. Patch mod sa načíta po FU (`requires: FrackinUniverse`, nižšia priorita než hlavný mod), takže poradie je FU → preklad → Starbound 2.0.
+
+Dôsledok: preklad je citlivý na štruktúru FU súborov. Ak FU pole presunie alebo zmaže, `replace` na neexistujúcu cestu Starbound zaloguje a patch súbor preskočí. Nástroj preto generuje iba položky, ktorých anglický zdroj sa zhoduje s aktuálnou extrakciou (`status = done` a nie `stale`).
+
+## 3. Workflow
+
+```
+FU assety (rozbalené)  --extract_strings.py-->  translations/fu_cs.json  --build_patches.py-->  mod_fu_cs/**/*.patch
+```
+
+1. **Extrakcia** (`tools/fu_i18n/extract_strings.py <FU> translations/fu_cs.json --source FU@<verzia>`): prejde asset strom, nájde polia zo zoznamu `FIELDS` v súboroch s príponami z `EXTENSIONS`, zlúči s existujúcou tabuľkou (`new` / `kept` / `stale` / `removed`). Toleruje `//` komentáre a trailing čiarky, ktoré sú v Starbound JSON bežné; nečitateľné súbory vypíše.
+2. **Preklad**: tabuľka `translations/fu_cs.json` má položky `"<asset>|<json pointer>": { "en", "cs", "status" }`. Prekladateľ vyplní `cs` a nastaví `status: "done"`. Tabuľka je jediný ručne editovaný súbor a je v gite, takže preklad má históriu a dá sa robiť po častiach.
+3. **Generovanie** (`tools/fu_i18n/build_patches.py translations/fu_cs.json mod_fu_cs`): zmaže predošlé vygenerované patche (zoznam v `.generated_by_sb2_fu_i18n`) a vytvorí nové. Výstup je commitnutý, aby si hráč mohol stiahnuť hotový mod bez spúšťania Pythonu.
+4. **Test v hre**: autor načíta FU + `mod_fu_cs`, skontroluje `starbound.log` na riadky `patch ... failed` a vzorku itemov. Agenti Starbound spustiť nevedia.
+
+Smoke test nástroja: `python3 tools/fu_i18n/test_fu_i18n.py` (fixture v `tools/fu_i18n/fixture/`).
+
+## 4. Rozsah a poradie
+
+FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je samostatný, hrateľný stav:
+
+| Fáza | Čo | Prečo prvé | Odhad položiek |
+|---|---|---|---|
+| T0 | nástroj + tabuľka + prázdny companion mod | bez toho nič | hotové |
+| T1 | `shortdescription` itemov a objektov (názvy) | názvy sú to, čo hráč číta najviac; krátke, lacné | ~15 000 |
+| T2 | `description` itemov a objektov, rasové popisy | tooltipy | ~25 000 |
+| T3 | questy, codex, dialógy, statusové efekty, tech | dlhé texty, najdrahšie | ~10 000 |
+
+Čísla sú odhad do prvej extrakcie; po nej sa nahradia reálnymi z výstupu nástroja (`strings:`).
+
+## 5. Pravidlá prekladu
+
+- **Herné termíny**: názvy rás (Apex, Floran, Hylotl…) a ustálené FU pojmy (Erchius, Precursor, Elder) sa neprekladajú. Glosár v `translations/glossary_cs.md` (vznikne pri T1), aby bol preklad konzistentný medzi prekladateľmi.
+- **Dĺžka**: `shortdescription` sa zobrazuje v úzkych slotoch; český názov nemá byť výrazne dlhší než anglický (orientačne +30 %).
+- **Formátovacie značky**: Starbound používa `^orange;…^reset;` farby a `\n`; musia ostať zachované, nástroj v build fáze overí, že počet `^` značiek sedí (TODO v T1).
+- **Diakritika**: vanilla font podporuje časť diakritiky; overí in-game test fontu v termináli hlavného modu (`market.fontCheck`). Ak chýbajú znaky `ě ř ů`, companion mod dodá vlastný font (Starbound dovoľuje `font` asset), to je súčasť T1.
+- **Strojový preklad**: je povolený ako prvý návrh, ale položka dostane `status: "done"` až po ľudskej kontrole. Tabuľka má pole `status`, nič iné sa nevymýšľa.
+
+## 6. Dátové štruktúry
+
+`translations/fu_cs.json`:
+
+```json
+{
+  "schema_version": 1,
+  "source": "FU@6.4.x",
+  "language": "cs",
+  "entries": {
+    "/items/generic/crafting/liquidwater.item|/shortdescription": { "en": "Water", "cs": "Voda", "status": "done" },
+    "/items/generic/crafting/liquidwater.item|/description": { "en": "...", "cs": "", "status": "todo" }
+  }
+}
+```
+
+`status` ∈ `todo` | `done` | `stale` (anglický zdroj sa zmenil, pole `en_previous` drží starý). Schema versioning ako všade v projekte.
+
+## 7. Edge cases
+
+- **FU presunie súbor**: položka zmizne (`removed`), nová vznikne ako `todo`; preklad sa dá preniesť ručne podľa rovnakého `en` (TODO nástroj `suggest_moves` v T2).
+- **Iný mod patchuje to isté pole**: platí poradie načítania; preklad má nízku prioritu (`priority: 9990`), hlavný mod 9999, takže SB2 texty vyhrajú, FU preklad prehrá s inými prekladmi. Zámerne.
+- **Hráč bez FU**: `requires` zabráni načítaniu, rovnako ako hlavný mod.
+- **Chýbajúci font glyf**: zobrazí sa prázdny štvorček, nie crash. Riešenie T1 (vlastný font).
+
+## 8. Test plan
+
+- Nástroj: `tools/fu_i18n/test_fu_i18n.py` (extrakcia, zachovanie prekladu pri reextrakcii, stale detekcia, generovanie a čistenie patchov).
+- In-game (autor): po T1 skontrolovať 20 náhodných itemov z rôznych FU kategórií, `starbound.log` bez `patch` chýb, inventár a crafting okno s dlhými názvami.
+
+## 9. Otvorené otázky
+
+1. Odkiaľ brať FU assety: lokálny klon FU repozitára (GitHub `sayterdarkwynd/FrackinUniverse`) alebo rozbalený `.pak` zo Steamu; nástroj je na to agnostický, ale zdroj treba zapísať do `source`.
+2. Licencia FU dovoľuje preklady ako patch mody (bežná prax), ale companion mod nesmie obsahovať FU assety samotné; preto sa commitujú iba `.patch` súbory a tabuľka s textami. Overiť pri prvom release.
+3. Koľko prekladateľov a ako riešiť konflikty v jednej JSON tabuľke: na začiatok jeden súbor, pri viacerých ľuďoch rozdelenie podľa priečinkov FU.
+
+## Status
+
+- **Verzia**: v1 draft
+- **Dátum**: 2026-12-11
+- **Stav**: T0 hotové (nástroj, test, skeleton `mod_fu_cs/`); T1 čaká na prvú extrakciu nad reálnymi FU assetmi (autor)

@@ -65,11 +65,13 @@ Každý day tick, pre každú frakciu v poradí podľa `faction_id` (determinist
 ```
 R1  if at_war_with ~= nil and war_days >= max_war_days           -> action: PEACE (vojna vyhasne)
 R2  if at_war_with ~= nil                                        -> action: CONTINUE_WAR (drží blokádu hubu nepriateľa)
-R3  if hunger > hunger_threshold and aggression < aggression_cap -> action: RAISE_AGGRESSION (+1)
 R4  if aggression >= blockade_threshold and target exists        -> action: BLOCKADE(target)
+R3  if hunger > hunger_threshold and aggression < aggression_cap -> action: RAISE_AGGRESSION (+1)
 R5  if aggression > 0 and hunger <= hunger_threshold             -> action: CALM_DOWN (-1)
 R6  else                                                         -> action: HOLD
 ```
+
+Poradie vyhodnotenia je R1, R2, **R4, R3**, R5, R6 (čísla pravidiel ostávajú ako identifikátory). R4 musí byť pred R3: hladná frakcia inak zvyšuje agresiu až po `aggression_cap` a `blockade_threshold` by nikdy nerozhodol. Zmenené pri implementácii `sb2_faction_rules.lua` (2026-12-11), test plan 9.1 bod 3 s tým počíta.
 
 Definície:
 
@@ -253,6 +255,7 @@ Rovnaké pravidlá ako economy doc 8.1–8.4: `sb2_migrations.register("faction_
 
 ## Status
 
+- **Implementácia**: `sb2_faction_state.lua`, `sb2_faction_rules.lua`, `mod/configs/sb2_factions.config` (čisté moduly, testy `sb2_faction_test.lua`); napojenie na universe backend čaká na Q1/Q2
 - **Verzia**: v1 draft
 - **Dátum**: 2026-09-26
 - **Fáza systému**: Design (v0.1 rozsah), implementácia po DPS hookoch

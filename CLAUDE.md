@@ -87,6 +87,9 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - `mod/items/` – nové itemy
 - `mod/objects/` – nové objekty (markety, terminály)
 - `mod/patches/` – patche existujúcich FU/vanilla súborov
+- `mod/configs/lang/` – jazykové balíky (en, sk, cs)
+- `mod_fu_cs/` – companion mod, generované patche českého prekladu FU
+- `tools/fu_i18n/` – extraktor textov FU a generátor patchov
 - `docs/` – design dokumenty
 
 ### Patternové pravidlá
@@ -110,11 +113,14 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 ## Aktuálny stav projektu
 - **Fáza**: Implementácia jadra DPS (čisté moduly hotové), engine hooky čakajú na prototypy
 - **Aktívny systém**: Dynamic Pricing System (v0.1)
-- **Hotové moduly**: `sb2_util`, `sb2_config`, `sb2_prng`, `sb2_economy_tags`, `sb2_pricing`, `sb2_market_state`, `sb2_migrations`, `sb2_storage`, `sb2_station`, `sb2_market_view` (testy: `python3 tools/run_lua_tests.py`)
+- **Hotové moduly**: `sb2_util`, `sb2_config`, `sb2_prng`, `sb2_economy_tags`, `sb2_pricing`, `sb2_market_state`, `sb2_migrations`, `sb2_storage`, `sb2_station`, `sb2_market_view`, `sb2_i18n`, `sb2_faction_state`, `sb2_faction_rules` (testy: `python3 tools/run_lua_tests.py`, 199 kontrol × Lua 5.1/5.3/5.4)
+- **Jazyková vrstva**: všetky UI texty cez `sb2_i18n.t("kluc")`, balíky `mod/configs/lang/en|sk|cs.config` (rovnaké kľúče vo všetkých), default en, prepínanie tlačidlom v termináli; nový text = nový kľúč vo všetkých troch balíkoch (test to kontroluje)
+- **Companion mod `mod_fu_cs/`**: český preklad FU generovaný z `translations/fu_cs.json` nástrojom `tools/fu_i18n/` (nikdy needitovať patche ručne); design `docs/fu-translation-cs.md`
 - **Hotové objekty**: `mod/objects/sb2_market/` – breakdown terminál (ScriptPane + server skript cez entity message, admin tlačidlo Seed demo), sprite je placeholder
 - **Načítavanie modulov**: každý modul v `mod/scripts/` sa dá načítať Starbound `require("/scripts/x.lua")` (registruje global) aj standalone `require("x")` (vracia tabuľku); nové moduly musia dodržať vzor `sb2_load` + `_G[...] =`
 - **Najbližší míľnik**: výsledky prototypov Q1/Q2 a Q3 (`prototypes/`) zapísané do `docs/economy-system.md`, potom universe backend, merchant hook, day tick host a `sb2_market` terminál
-- **Známa odchýlka od docu**: `trade_flow_arrival` cenu znižuje (viac ponuky), `departure` zvyšuje; doc 2.3/4.1 má znamienka nejednoznačné, vyriešiť pri revízii v2
+- **Znamienko trade flow**: rozhodnuté v `docs/trade-flow-v01.md` 2.1 (príchod konvoja = viac ponuky = nižšia cena); economy doc 2.3 doplniť pri revízii v2
+- **Poradie frakčných pravidiel**: R1, R2, R4, R3, R5, R6 (R4 pred R3), viď influence doc 2.3
 - **Analýza stavu**: `docs/planned-features-analysis.md` (2026-09-25); roadmapa a bod štartu: `docs/roadmap.md` (2026-12-11); in-game vizuál: `prototypes/visual-mockup/` (generátor `render_mockup.py`)
 
 ## Kľúčové dokumenty
@@ -122,6 +128,8 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - `docs/roadmap.md` – popis modu, roadmapa po verziách, rozpad v0.1 na balíky M0–M9, kde začať
 - `docs/economy-system.md` – design ekonomického systému (v1 draft)
 - `docs/influence-system.md` – design frakčného vplyvu (v1 draft, v0.1 rozsah)
+- `docs/trade-flow-v01.md` – sub-design NPC konvojov: scheduler, inbox pre nenačítané svety, znamienko
+- `docs/fu-translation-cs.md` – companion mod s českým prekladom FU: workflow, fázy T0–T3
 - `docs/MODDING.md` – API pre tretie strany (v0.5+)
 - `KNOWN_ISSUES.md` – aktívne bugy (vytvoríme pri prvom bugu)
 

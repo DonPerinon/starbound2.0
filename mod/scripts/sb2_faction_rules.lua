@@ -1,0 +1,264 @@
+-- mod/scripts/sb2_faction_rules.lua
+-- Rules-based frakcna AI v0.1 (influence-system.md 2.2, 2.3, 3.2, 3.3): zmena
+-- vplyvu per day tick a rozhodovaci strom R1..R6. Deterministicke, bez PRNG.
+-- Cisty modul: vstupy prichadzaju v `context` (agregaty z DPS, read-only), vystup
+-- je zmeneny faction state + zoznam akcii. Nikdy nevola sb2_market_state (2.4).
+-- Used by: universe day tick (M5/M8), testy
+-- Performance: O(frakcie x stanice) raz za day tick, nie per frame
+-- Lua 5.1 striktne.
+
+-- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
+-- global) aj v standalone Lua (package.path, modul vracia tabulku).
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+local fstate = sb2_load("sb2_faction_state")
+
+local sb2_faction_rules = {}
+
+-- context (vsetko read-only, agregaty pripravi volajuci z DPS universe stavu):
+-- {
+--   stations = { [station_id] = { system_key = "system_1_2_3", world_coords = {x, y, z},
+--                                 food_availability = 0..1 | nil, turnover = number } },
+--   trade_presence = { [station_id] = { [faction_id] = 0..1 } }   -- volitelne
+-- }
+
+local function _dist(a, b)
+  if type(a) ~= "table" or type(b) ~= "table" or #a < 2 or #b < 2 then return math.huge end
+  return math.max(math.abs(a[1] - b[1]), math.abs(a[2] - b[2]))
+end
+
+-- Public API (stable)
+-- Hunger frakcie (3.2): 1 - priemer food_availability cez stanice v sfere; bez dat 0.
+function sb2_faction_rules.hunger(state, faction_id, context, cfg)
+  local sphere = fstate.sphere(state, faction_id, cfg)
+  local sum, n = 0, 0
+  for i = 1, #sphere do
+    local st = context.stations[sphere[i]]
+    if st and type(st.food_availability) == "number" then
+      sum = sum + sb2_util.clamp(st.food_availability, 0, 1)
+      n = n + 1
+    end
+  end
+  if n == 0 then return 0 end
+  return 1 - sum / n
+end
+
+-- Internal: systemy v susedstve frakcie (3.3)
+local function _neighbourhood(state, faction_id, context, cfg)
+  local systems = {}
+  local sphere = fstate.sphere(state, faction_id, cfg)
+  for _, station_id in ipairs(sb2_util.sortedKeys(context.stations)) do
+    local st = context.stations[station_id]
+    for i = 1, #sphere do
+      local own = context.stations[sphere[i]]
+      if own and st and st.system_key and (sphere[i] == station_id or _dist(own.world_coords, st.world_coords) <= cfg.thresholds.neighbour_distance) then
+        systems[st.system_key] = true
+      end
+    end
+  end
+  return systems
+end
+
+-- Public API (stable)
+-- Ciel blokady (3.3): stanica inej frakcie v susedstve s najvyssim turnover; nil ak ziadna.
+function sb2_faction_rules.blockadeTarget(state, faction_id, context, cfg, day)
+  local systems = _neighbourhood(state, faction_id, context, cfg)
+  local blocked = {}
+  for _, ev in ipairs(fstate.activeEvents(state, day, "blockade")) do
+    blocked[ev.target_station] = true
+  end
+  local best = nil
+  for _, station_id in ipairs(sb2_util.sortedKeys(context.stations)) do
+    local st = context.stations[station_id]
+    local owner = fstate.sphereOwner(state, station_id, cfg)
+    if owner ~= nil and owner ~= faction_id and st.system_key and systems[st.system_key] and not blocked[station_id] then
+      local turnover = st.turnover or 0
+      if best == nil or turnover > best.turnover or (turnover == best.turnover and station_id < best.station_id) then
+        best = { station_id = station_id, turnover = turnover, owner = owner, system_key = st.system_key }
+      end
+    end
+  end
+  return best
+end
+
+-- Public API (stable)
+-- Zmena vplyvu (2.2) pre vsetky stanice. Vracia pocet zmenenych stanic.
+function sb2_faction_rules.updateInfluence(state, context, cfg, day)
+  local w = cfg.weights
+  local blockades = fstate.activeEvents(state, day, "blockade")
+  local changed = 0
+  for _, station_id in ipairs(sb2_util.sortedKeys(context.stations)) do
+    local st = context.stations[station_id]
+    local row = state.influence[station_id]
+    if row == nil then row = {}; state.influence[station_id] = row end
+    local owner = fstate.sphereOwner(state, station_id, cfg)
+    for _, faction_id in ipairs(sb2_util.sortedKeys(state.factions)) do
+      local trade = 0
+      if context.trade_presence and context.trade_presence[station_id] then
+        trade = context.trade_presence[station_id][faction_id] or 0
+      end
+      local military = 0
+      local penalty = 0
+      for i = 1, #blockades do
+        local ev = blockades[i]
+        local target = context.stations[ev.target_station]
+        if ev.faction == faction_id then
+          if ev.regional_key == st.system_key then
+            military = 1.0
+          elseif target and _dist(target.world_coords, st.world_coords) <= cfg.thresholds.neighbour_distance then
+            military = math.max(military, 0.5)
+          end
+        elseif faction_id == owner and ev.regional_key == st.system_key
+            and (day - ev.started_day) > cfg.thresholds.population_penalty_after_days then
+          penalty = 1.0
+        end
+      end
+      local delta = trade * w.w_trade + military * w.w_military - penalty * w.w_population
+      if delta ~= 0 then
+        row[faction_id] = sb2_util.clamp((row[faction_id] or 0) + delta, 0, 1)
+        if row[faction_id] == 0 then row[faction_id] = nil end
+        changed = changed + 1
+      end
+    end
+    fstate.normalize(row)
+  end
+  return changed
+end
+
+-- Internal: vytvori blokadu a pripadne vojnu
+local function _blockade(state, faction_id, target, cfg, day, cause)
+  local ev = fstate.addEvent(state, {
+    type = "blockade", faction = faction_id, target_station = target.station_id,
+    regional_key = target.system_key, started_day = day,
+    expires_day = day + cfg.thresholds.blockade_days, cause = cause,
+  })
+  local victim = target.owner
+  local victim_influence = (state.influence[target.station_id] or {})[victim] or 0
+  local war = false
+  if victim and victim_influence >= cfg.thresholds.sphere_threshold then
+    state.factions[faction_id].at_war_with = victim
+    state.factions[victim].at_war_with = faction_id
+    war = true
+  end
+  return ev, war
+end
+
+-- Internal: mier medzi f a jej nepriatelom
+local function _peace(state, faction_id, cfg, day)
+  local f = state.factions[faction_id]
+  local enemy_id = f.at_war_with
+  for i = 1, #state.events do
+    local ev = state.events[i]
+    if ev.type == "blockade" and (ev.faction == faction_id or ev.faction == enemy_id) and ev.expires_day > day then
+      ev.expires_day = day
+      ev.ended_by = "peace"
+    end
+  end
+  for _, id in ipairs({ faction_id, enemy_id }) do
+    local x = state.factions[id]
+    if x then x.at_war_with = nil; x.aggression = 0; x.war_days = 0 end
+  end
+end
+
+-- Public API (stable)
+-- Rozhodovaci strom (2.3) pre jednu frakciu. Mutuje stav, vracia akciu:
+-- { rule = "R4", type = "BLOCKADE", target = station_id | nil, expires_day = n | nil }
+function sb2_faction_rules.evaluate(state, faction_id, context, cfg, day)
+  local f = state.factions[faction_id]
+  local th = cfg.thresholds
+  f.hunger = sb2_faction_rules.hunger(state, faction_id, context, cfg)
+  local inputs = { hunger = f.hunger, hunger_threshold = th.hunger_threshold, aggression = f.aggression,
+    at_war_with = f.at_war_with, war_days = f.war_days, max_war_days = th.max_war_days }
+  local action, preview
+
+  if f.at_war_with ~= nil and f.war_days >= th.max_war_days then
+    action = { rule = "R1", type = "PEACE", target = f.at_war_with }
+    _peace(state, faction_id, cfg, day)
+    preview = { rule = "R6", var = "hunger", op = "<=", value = th.hunger_threshold }
+  elseif f.at_war_with ~= nil then
+    local enemy_hub = nil
+    for _, station_id in ipairs(fstate.sphere(state, f.at_war_with, cfg)) do
+      local st = context.stations[station_id]
+      if st and (enemy_hub == nil or (st.turnover or 0) > enemy_hub.turnover) then
+        enemy_hub = { station_id = station_id, turnover = st.turnover or 0, system_key = st.system_key, owner = f.at_war_with }
+      end
+    end
+    local existing = nil
+    for _, ev in ipairs(fstate.activeEvents(state, day, "blockade")) do
+      if ev.faction == faction_id and enemy_hub and ev.target_station == enemy_hub.station_id then existing = ev end
+    end
+    if existing then
+      existing.expires_day = math.max(existing.expires_day, day + th.blockade_days)
+    elseif enemy_hub then
+      _blockade(state, faction_id, enemy_hub, cfg, day, "R2")
+    end
+    action = { rule = "R2", type = "CONTINUE_WAR", target = enemy_hub and enemy_hub.station_id or nil,
+      expires_day = enemy_hub and (day + th.blockade_days) or nil }
+    preview = { rule = "R1", var = "war_days", op = ">=", value = th.max_war_days, day = day + (th.max_war_days - f.war_days) }
+  else
+    -- R4 pred R3: inak by hladna frakcia zvysovala agresiu az po aggression_cap
+    -- a blockade_threshold by nemal zmysel (influence-system.md 2.3, poznamka k poradiu).
+    local target = nil
+    if f.aggression >= th.blockade_threshold then
+      target = sb2_faction_rules.blockadeTarget(state, faction_id, context, cfg, day)
+    end
+    if target then
+      local ev, war = _blockade(state, faction_id, target, cfg, day, "R4")
+      action = { rule = "R4", type = "BLOCKADE", target = target.station_id, expires_day = ev.expires_day, war = war }
+      preview = war and { rule = "R2", var = "at_war_with", op = "~=", value = "nil" }
+        or { rule = "R5", var = "hunger", op = "<=", value = th.hunger_threshold }
+    elseif f.hunger > th.hunger_threshold and f.aggression < th.aggression_cap then
+      f.aggression = f.aggression + 1
+      action = { rule = "R3", type = "RAISE_AGGRESSION" }
+      if f.aggression >= th.blockade_threshold then
+        preview = { rule = "R4", var = "target", op = "exists" }
+      else
+        preview = { rule = "R4", var = "aggression", op = ">=", value = th.blockade_threshold,
+          day = day + (th.blockade_threshold - f.aggression) }
+      end
+    elseif f.aggression > 0 and f.hunger <= th.hunger_threshold then
+      f.aggression = f.aggression - 1
+      action = { rule = "R5", type = "CALM_DOWN" }
+      preview = { rule = "R6", var = "aggression", op = "==", value = 0, day = day + f.aggression }
+    else
+      action = { rule = "R6", type = "HOLD" }
+      preview = { rule = "R3", var = "hunger", op = ">", value = th.hunger_threshold }
+    end
+  end
+
+  f.last_rule = action.rule
+  f.motivation = { rule = action.rule, inputs = inputs }
+  f.planned_action = { type = action.type, target = action.target, expires_day = action.expires_day or (day + 1) }
+  f.next_rule_preview = preview
+  return action
+end
+
+-- Public API (stable)
+-- Cely day tick FIS: vplyv, potom strom pre kazdu frakciu v poradi faction_id,
+-- war_days++, prune. Vracia { [faction_id] = action }.
+function sb2_faction_rules.dayTick(state, context, cfg, day)
+  sb2_util.require(type(context) == "table" and type(context.stations) == "table", "dayTick: context.stations required")
+  state.day = day
+  sb2_faction_rules.updateInfluence(state, context, cfg, day)
+  local actions = {}
+  local ids = sb2_util.sortedKeys(state.factions)
+  for i = 1, #ids do
+    local f = state.factions[ids[i]]
+    if f.at_war_with ~= nil then f.war_days = f.war_days + 1 end
+  end
+  for i = 1, #ids do
+    actions[ids[i]] = sb2_faction_rules.evaluate(state, ids[i], context, cfg, day)
+  end
+  fstate.prune(state, day)
+  return actions
+end
+
+_G["sb2_faction_rules"] = sb2_faction_rules
+return sb2_faction_rules

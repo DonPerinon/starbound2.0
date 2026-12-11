@@ -23,7 +23,9 @@ Tento projekt používa Claude Code s viacerými subagentmi.
 Viď `.claude/agents/` pre definície.
 
 ### Štruktúra
-- `mod/` – samotný mod (scripts, configs, objects, patches, tests)
+- `mod/` – samotný mod (scripts, configs, objects, patches, tests); `mod/configs/lang/` jazykové balíky en/sk/cs
+- `mod_fu_cs/` – companion mod: český preklad Frackin' Universe (generované patche, viď `docs/fu-translation-cs.md`)
+- `tools/fu_i18n/` – extraktor textov FU a generátor patchov pre `mod_fu_cs/`
 - `docs/` – design dokumenty
 - `prototypes/` – disposable prototypy a mockupy (nie sú súčasťou modu)
 - `tools/` – dev nástroje (test runner)
@@ -43,7 +45,10 @@ Viď `.claude/agents/` pre definície.
 | `sb2_storage.lua` | backendy memory / worldProperty / playerProperty, load s migráciou | 4.1, 4.2, 8.2 |
 | `sb2_station.lua` | station_id z parametra alebo world.id(), system key | influence 4.3 |
 | `sb2_market_view.lua` | filter, formát riadkov a texty dôvodov pre terminál | 5.4 |
-| `objects/sb2_market/` | breakdown terminál: ScriptPane (klient) + objekt (server) cez entity message | 5.2, 5.4 |
+| `sb2_i18n.lua` | jazyková vrstva: kľúče → texty z `configs/lang/en|sk|cs.config`, fallback, prepínanie | roadmap 2 |
+| `sb2_faction_state.lua` | universe stav vplyvu: sféry, eventy, toModifiers pre DPS, status kontrakt | influence 2.1, 2.4, 2.5, 4.2 |
+| `sb2_faction_rules.lua` | rules-based AI: zmena vplyvu, strom R1–R6, cieľ blokády, day tick | influence 2.2, 2.3, 3.x |
+| `objects/sb2_market/` | breakdown terminál: ScriptPane (klient) + objekt (server) cez entity message, tlačidlo jazyka | 5.2, 5.4 |
 
 Čaká na výsledky prototypov: universe-level backend (Q1/Q2), merchant hook a day tick host (Q3, sekcia 4 analýzy).
 
@@ -68,6 +73,11 @@ python3 tools/run_lua_tests.py
 - ✅ Prototyp Q3 merchant price test (`prototypes/q3_merchant_price_test/`, čaká na spustenie)
 - ✅ Design doc frakčného vplyvu, v0.1 rozsah (`docs/influence-system.md`)
 - ✅ `sb2_market` breakdown terminál (`mod/objects/sb2_market/`, čaká na in-game test)
+- ✅ Roadmapa (`docs/roadmap.md`) a pixel-art mockup in-game obrazoviek (`prototypes/visual-mockup/`)
+- ✅ Jazyková vrstva en/sk/cs (`sb2_i18n`, `mod/configs/lang/`)
+- ✅ Trade flow sub-design (`docs/trade-flow-v01.md`)
+- ✅ FIS v0.1 ako čisté moduly s testami (`sb2_faction_state`, `sb2_faction_rules`)
+- ✅ Nástroj a skeleton pre český preklad FU (`tools/fu_i18n/`, `mod_fu_cs/`, `docs/fu-translation-cs.md`)
 
 **Najbližší míľnik:**
 - ⏳ Výsledky prototypov Q1/Q2 a Q3 → universe backend, merchant hook, day tick host, `sb2_market` terminál

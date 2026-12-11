@@ -12,7 +12,7 @@ os.chdir(ROOT)
 
 def load_configs(runtime):
     configs = {}
-    for path in glob.glob("mod/configs/*.config"):
+    for path in glob.glob("mod/configs/**/*.config", recursive=True):
         with open(path, encoding="utf-8") as fh:
             configs["/" + os.path.relpath(path, "mod").replace(os.sep, "/")] = json.load(fh)
     runtime.globals()["SB2_TEST_CONFIGS"] = runtime.table_from(configs, recursive=True)

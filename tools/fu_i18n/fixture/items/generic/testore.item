@@ -1,0 +1,10 @@
+{
+  "itemName" : "sb2testore",
+  "price" : 50,
+  "rarity" : "Common",
+  "category" : "ore",
+  "inventoryIcon" : "testore.png",
+  "description" : "A chunk of test ore. Smelt it to get test bars.",
+  "shortdescription" : "Test Ore",
+  "fuTag" : "ore"
+}
