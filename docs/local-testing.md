@@ -23,7 +23,8 @@ python3 tools/local_dev.py install
 ```
 
 Do `mods/` vytvorí symlinky `sb2` (hlavný mod), `sb2_q1_q2_storage_test` a
-`sb2_q3_merchant_price_test` (prototypy). Symlink znamená, že `git pull` v repozitári
+`sb2_q3_merchant_price_test` (prototypy) a `sb2_fu_cs` (český preklad FU, patche sa
+vygenerujú z tabuľky priamo pri inštalácii; vynechať sa dá `--no-fu-cs`). Symlink znamená, že `git pull` v repozitári
 rovno mení mod, stačí reštart hry. Ak symlinky nejdú (niektoré Windows disky),
 použi `install --copy` a po každom pulle ho zopakuj.
 

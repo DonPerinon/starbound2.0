@@ -5,8 +5,9 @@ Runs on the machine where Starbound is installed (Windows / Linux / macOS).
 Everything is driven from the repository checkout:
 
   python3 tools/local_dev.py where                     # show detected paths
-  python3 tools/local_dev.py install [--copy]          # link mod/ + prototypes into mods/
-  python3 tools/local_dev.py install-fu-cs [--final]   # build patches from the table, link mod_fu_cs/ into mods/
+  python3 tools/local_dev.py install [--copy]          # mod/ + prototypes + Czech FU translation into mods/
+  python3 tools/local_dev.py install --no-fu-cs        # without the Czech FU translation
+  python3 tools/local_dev.py install-fu-cs [--final]   # only the translation (rebuild patches, link mod_fu_cs/)
   python3 tools/local_dev.py uninstall                 # remove everything this tool installed
   python3 tools/local_dev.py log [--all]               # print [SB2...] lines from starbound.log
   python3 tools/local_dev.py unpack-fu [<out_dir>]     # asset_unpacker on FU contents.pak
@@ -160,6 +161,19 @@ def _remove(dst):
         shutil.rmtree(dst)
 
 
+def _build_fu_cs(final=False):
+    """Generate mod_fu_cs/ patches from translations/fu_cs.json. Returns False if no table."""
+    table = os.path.join(REPO, "translations", "fu_cs.json")
+    if not os.path.isfile(table):
+        return False
+    cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "build_patches.py"), table, os.path.join(REPO, "mod_fu_cs")]
+    if not final:
+        cmd.append("--include-draft")
+    print(" ".join(cmd))
+    subprocess.check_call(cmd)
+    return True
+
+
 def cmd_install(args, install_set=INSTALL_SET):
     sb = paths(args)
     md = mods_dir(sb)
@@ -167,19 +181,19 @@ def cmd_install(args, install_set=INSTALL_SET):
     print(f"Installing into {md}")
     for name, rel in install_set.items():
         _install_one(md, name, rel, args.copy)
+    if install_set is INSTALL_SET and not getattr(args, "no_fu_cs", False):
+        if _build_fu_cs(getattr(args, "final", False)):
+            for name, rel in FU_CS_SET.items():
+                _install_one(md, name, rel, args.copy)
+        else:
+            print("  (translations/fu_cs.json missing, Czech FU translation not installed)")
     print("Done. Restart Starbound, then: python3 tools/local_dev.py log")
 
 
 def cmd_install_fu_cs(args):
-    """Generate patches from translations/fu_cs.json (drafts included unless --final), then link mod_fu_cs/."""
-    table = os.path.join(REPO, "translations", "fu_cs.json")
-    if not os.path.isfile(table):
+    """Only the Czech FU translation: generate patches (drafts included unless --final), link mod_fu_cs/."""
+    if not _build_fu_cs(args.final):
         sys.exit("translations/fu_cs.json missing; run extract-fu first.")
-    cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "build_patches.py"), table, os.path.join(REPO, "mod_fu_cs")]
-    if not args.final:
-        cmd.append("--include-draft")
-    print(" ".join(cmd))
-    subprocess.check_call(cmd)
     cmd_install(args, FU_CS_SET)
 
 
@@ -262,7 +276,9 @@ def main():
     ap.add_argument("--starbound", help="Starbound install dir (auto-detected if omitted)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("where").set_defaults(fn=cmd_where)
-    p = sub.add_parser("install"); p.add_argument("--copy", action="store_true"); p.set_defaults(fn=cmd_install)
+    p = sub.add_parser("install"); p.add_argument("--copy", action="store_true")
+    p.add_argument("--no-fu-cs", dest="no_fu_cs", action="store_true", help="skip the Czech FU translation")
+    p.add_argument("--final", action="store_true", help="translation: only entries with status done"); p.set_defaults(fn=cmd_install)
     p = sub.add_parser("install-fu-cs"); p.add_argument("--copy", action="store_true")
     p.add_argument("--final", action="store_true", help="only entries with status done (no drafts)"); p.set_defaults(fn=cmd_install_fu_cs)
     sub.add_parser("uninstall").set_defaults(fn=cmd_uninstall)
