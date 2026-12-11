@@ -155,6 +155,7 @@ Konkrétne kroky:
 ---
 
 Postup in-game testov na jeden príkaz (inštalácia, log, extrakcia FU): `docs/local-testing.md`.
+Release balík (oba mody ako `.pak` cez `asset_packer`, inak zip): `python3 tools/release.py --version X.Y.Z`; Workshop upload je ručný krok až vo v1.0.
 
 ## Status
 
