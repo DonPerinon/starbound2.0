@@ -97,3 +97,25 @@ lidský (Human), avalijský (Avali), protektorátní.
 | Tech: Air Dash / Blink / Screw Attack / Rig | Vzdušný dash / Blink / Screw Attack / souprava | |
 | Uncommon / Rare | neobvyklý / vzácný | |
 | Unikátní jména zbraní a postav (Stynger, Striker, Manstopper, Bella Morte, Assail, Mercy…) | beze změny | |
+
+## T2: popisy (`description`) a rasové popisy
+
+- **`description`**: neutrální vypravěč, krátké věty, zachovat humor originálu. Čísla, procenta,
+  statistiky, `\n` a `^color;…^reset;` značky zůstávají přesně na místě. Názvy předmětů v textu
+  používej podle glosáře a T1 (stejný tvar jako název předmětu).
+- **Rasové popisy** jsou komentář postavy hráče dané rasy. Hlas musí sedět:
+  - **apexDescription**: vědecký, věcný, suchý; odkazy na Miniknog, experimenty, laboratoř.
+  - **avianDescription**: zbožný, vznešený; odkazy na Kluexe, chrámy, oblohu, hřích pozemské vazby.
+  - **floranDescription**: Floran mluví o sobě ve třetí osobě („Floran chce…“), syčí
+    (zdvojené/ztrojené s: „sss“, „masso“, „krásssné“), jednoduché věty, lov, maso, rostliny.
+  - **glitchDescription**: každá věta začíná emocí a tečkou („Zvědavý. …“, „Pobavený. …“,
+    „Znepokojený. …“), robotický, středověký slovník (hrad, rytíř, kovář).
+  - **humanDescription**: ležérní, vtipný, popkulturní narážky, občas sarkasmus.
+  - **hylotlDescription**: uhlazený, poetický, zdvořilý; estetika, harmonie, oceán, umění.
+  - **novakidDescription**: kovbojský slang, hovorový („Jéje“, „parťáku“, „kraj“, „saloon“),
+    krátké, přímé.
+- **Délka**: popisy nejsou omezené slotem, ale drž se do ~+35 % délky originálu; tooltip
+  zalamuje sám.
+- **Oslovení hráče**: druhá osoba jednotného čísla (ty), ne vykání.
+- **Rod**: pokud věta popisuje předmět, shoda s rodem českého názvu předmětu; pokud mluví
+  postava o sobě, mužský rod neutrálně (hráč může být kdokoli, čeština to jinak neumí).
