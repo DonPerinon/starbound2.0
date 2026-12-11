@@ -2,7 +2,7 @@
 
 Tento dokument odpovedá na dve otázky: **čo je tento mod** (jedna strana, bez detailov) a **v akom poradí ho staviame**. Vízia a design docs ostávajú zdrojom pravdy pre dizajn; roadmapa iba radí prácu. Pri konflikte platí `docs/vision.md`.
 
-Súvisiace: `docs/vision.md` (prečo), `docs/economy-system.md` a `docs/influence-system.md` (ako), `docs/planned-features-analysis.md` (hodnotenie 24 návrhov a technické riziká), `prototypes/planned-features-mockup.html` (feature codex), `prototypes/visual-mockup.html` (in-game vizuál, 6 obrazoviek).
+Súvisiace: `docs/vision.md` (prečo), `docs/economy-system.md` a `docs/influence-system.md` (ako), `docs/planned-features-analysis.md` (hodnotenie 24 návrhov a technické riziká), `prototypes/planned-features-mockup.html` (feature codex), `prototypes/visual-mockup/` (in-game vizuál, 6 pixel-art obrazoviek).
 
 ---
 
@@ -102,7 +102,7 @@ Mod má vlastné itemy, ale až tam, kde ich systém potrebuje. Žiadny z nich n
 | Boarding Clamp | lodný modul, slot systém | v1.0 | boarding |
 | Staničný turret | obranný objekt pre vlastný trade post | v2.0+ | 08 NPC Base Raids |
 
-Každý modul je JSON (`mod/items/ship_modules/*.item`) s HP, odberom energie a opotrebením, aby tretie strany pridali vlastné bez Lua. Vizuál je v `prototypes/visual-mockup.html`, obrazovky 05 a 06.
+Každý modul je JSON (`mod/items/ship_modules/*.item`) s HP, odberom energie a opotrebením, aby tretie strany pridali vlastné bez Lua. Vizuál je v `prototypes/visual-mockup/`, obrazovky 05 a 06.
 
 ---
 
