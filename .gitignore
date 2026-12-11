@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+mod_fu_cs/**/*.patch
+mod_fu_cs/.generated_by_sb2_fu_i18n

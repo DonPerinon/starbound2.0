@@ -73,8 +73,7 @@ Tabuľku `translations/fu_cs.json` commitni alebo pošli. Z nej agent vyrobí
 prvý balík prekladov (fáza T1, názvy itemov) a patche sa generujú:
 
 ```
-python3 tools/fu_i18n/build_patches.py translations/fu_cs.json mod_fu_cs --include-draft   # testovací build aj s draft položkami
-python3 tools/local_dev.py install-fu-cs
+python3 tools/local_dev.py install-fu-cs      # vygeneruje patche z tabuľky (aj draft) a nalinkuje mod_fu_cs do mods/
 ```
 
 Postup a pravidlá prekladu: `docs/fu-translation-cs.md`.

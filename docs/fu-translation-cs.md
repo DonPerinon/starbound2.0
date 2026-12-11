@@ -40,9 +40,9 @@ FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je
 | Fáza | Čo | Prečo prvé | Odhad položiek |
 |---|---|---|---|
 | T0 | nástroj + tabuľka + prázdny companion mod | bez toho nič | hotové |
-| T1 | `shortdescription` itemov a objektov (názvy) | názvy sú to, čo hráč číta najviac; krátke, lacné | ~15 000 |
-| T2 | `description` itemov a objektov, rasové popisy | tooltipy | ~25 000 |
-| T3 | questy, codex, dialógy, statusové efekty, tech | dlhé texty, najdrahšie | ~10 000 |
+| T1 | `shortdescription` itemov a objektov (názvy) | názvy sú to, čo hráč číta najviac; krátke, lacné | 10 293 (8 496 unikátnych) – **draft hotový 2026-12-11** |
+| T2 | `description` itemov a objektov, rasové popisy | tooltipy | ~27 000 |
+| T3 | questy, codex, dialógy, statusové efekty, tech | dlhé texty, najdrahšie | ~4 000 |
 
 Čísla sú odhad do prvej extrakcie; po nej sa nahradia reálnymi z výstupu nástroja (`strings:`).
 
@@ -95,4 +95,4 @@ FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-11
-- **Stav**: T0 hotové (nástroj, test, skeleton `mod_fu_cs/`); T1 čaká na prvú extrakciu nad reálnymi FU assetmi (autor)
+- **Stav**: T0 hotové; tabuľka extrahovaná z FU 6.5.8 (41 369 reťazcov); T1 preložené ako `draft` (10 293 názvov, 8 prekladateľských agentov na lacnom modeli, glosár + harmonizácia), čaká na in-game kontrolu autora a test fontu; T2 nezačaté

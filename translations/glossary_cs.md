@@ -76,3 +76,24 @@ lidský (Human), avalijský (Avali), protektorátní.
 | Turn in the quest! / A Rock / Strange Map | Odevzdej úkol! / Kámen / Podivná mapa | |
 | Burrower / Burrower Segment / Burrower Tail | Vrtavec / Článek vrtavce / Ocas vrtavce | příšera |
 | Sharp Spikes / Bioluminescent mushroom | Ostré hroty / Bioluminiscenční houba | |
+
+## Rozhodnutí z T1 (závazná pro další fáze)
+
+| EN | CS | Pozn. |
+|---|---|---|
+| X Door Prop / X Double Door Prop | X dveře (kulisa) / X dvoukřídlé dveře (kulisa) | jednotný tvar, „(kulisa)“ vždy na konci |
+| X Snowbody / Snowbottom / Snowhead | X tělo / spodek / hlava sněhuláka | |
+| Rock / Stone | hornina / kámen | |
+| Lance / Dirk / Sledge | píka / dirk / bourací kladivo | |
+| Machine Pistol / SMG / Riot Gun / Needler | automatická pistole / samopal / zásahová zbraň / jehlovka | |
+| Wall Bed / Wall Bunk / End Table | sklápěcí postel / nástěnné lůžko / příruční stolek | |
+| Medical Kit / Medicine Cabinet | zdravotnická souprava / lékárnička | |
+| Schematics (Power) / (Energy) | plány (výkon) / (energie) | |
+| Brazier / Spacefarer / Pufferfish | žhavnice / vesmírník / čtverzubec | |
+| Eldritch / Hellfire / Frontier / Corsair / Cultist / Enforcer | zlověstný / pekelný / pohraniční / korzárský / kultistický / vymahačský | |
+| Impervium / Plasteel / Dynast | imperviový / plasteelový / dynastský | |
+| Kirhos, Kirhosi, Peglaci, Mantizi, Cat, Xi (jména ras bez adjektiva) | podstatné jméno + jméno: „Lodní dveře Kirhos“ | |
+| Young X Queen (včely) | Mladá královna X (typ včely zůstává anglicky, jen Honey → medová) | |
+| Tech: Air Dash / Blink / Screw Attack / Rig | Vzdušný dash / Blink / Screw Attack / souprava | |
+| Uncommon / Rare | neobvyklý / vzácný | |
+| Unikátní jména zbraní a postav (Stynger, Striker, Manstopper, Bella Morte, Assail, Mercy…) | beze změny | |

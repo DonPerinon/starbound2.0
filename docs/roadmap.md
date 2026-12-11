@@ -130,15 +130,15 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | nie | M2, M5 | agent |
 | M9 | `KNOWN_ISSUES.md`, 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
 | T0 | Nástroj `tools/fu_i18n/` (extrakcia, generovanie patchov, test), skeleton `mod_fu_cs/` | **hotové** | – | agent |
-| T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | nie | FU assety u autora | autor + agent |
+| T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | draft hotový (in-game kontrola čaká) | – | autor + agent |
 
-M1, M2 a T0 sú hotové. Čo ide hneď: M0 a M3 (autor), T1 (autor dodá cestu k rozbaleným FU assetom alebo spustí extraktor sám a pošle tabuľku). Všetko ostatné stojí za M0.
+M1, M2, T0 a T1 (draft) sú hotové. Čo ide hneď: M0 a M3 (autor) a in-game kontrola T1 (`install-fu-cs`). Všetko ostatné stojí za M0.
 
 ---
 
 ## 4. Kde začneme
 
-**Odporúčanie (aktualizované 2026-12-11): M1, M2, T0 sú hotové. Teraz M0 + M3 na strane autora a T1 extrakcia; agent medzitým čaká na výsledky prototypov, lebo M4 až M8 bez nich nejdú.**
+**Odporúčanie (aktualizované 2026-12-11): M1, M2, T0, T1 draft sú hotové. Teraz M0 + M3 + kontrola T1 na strane autora; agent medzitým môže T2 (popisy) rovnakým postupom, M4 až M8 bez prototypov nejdú.**
 
 Dôvod: v0.1 má štyri systémy, dva sú kódovo hotové (DPS jadro, terminál) a dva nemajú ani riadok (trade flow, FIS). Trade flow nemá ani design doc, a bez neho sa nedá rozhodnúť znamienko arrival/departure, ktoré už dnes nesedí s economy docom. FIS má design, takže sa dá písať ako čistý modul s testami bez čakania na engine. Oboje je nezávislé od výsledkov prototypov, takže čakanie na M0 nespomalí nič.
 
