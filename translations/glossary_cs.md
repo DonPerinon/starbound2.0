@@ -173,3 +173,7 @@ Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny da
 | Wanderers | Poutníci |
 | Erchius Horror | Erchiová hrůza |
 | Names of characters (Esther Bright, Asra Nox, Koichi, Nuru, Lana Blake, Tonauac, Penguin Pete, Baron, Greg) | beze změny, skloňovat česky (Esther, Asry Nox, Koichiho, Nuru) |
+| Avoscript / Avolite / Celestial Tower / Ascendant | Avoskript / avolit / Nebeská věž / Vzestoupený |
+| Rainbow Rogues / Wrangler / Sovereign Temple | Duhoví zbojníci / honák / Chrám Panovníka |
+| Matter Manipulator / Bounty Board / Mech Bay | Manipulátor hmoty / Nástěnka odměn / Hangár mechů |
+| Glitch emotion prefix ("Excited.", "Sad.") | vždy příslovce: „Nadšeně.“, „Smutně.“ (nikdy „Nadšený.“) |
