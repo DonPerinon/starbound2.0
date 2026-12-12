@@ -151,3 +151,25 @@ lidský (Human), avalijský (Avali), protektorátní.
 - **Cinematics / species / npctype**: popisy ras a postav v 3. osobě, neutrální vypravěč.
 - **Augmenty (`augment`: displayName)**: název augmentu, krátký, podle T1 stylu („Augment: Odolnost proti ohni“ pokud EN má „Augment:“).
 - Značky, `\n`, čísla, procenta a zástupné symboly (`<itemName>`, `<quest.parameters…>`) beze změny.
+
+## Lore: frakce, kasty, místa a postavy (závazné pro FU i vanilla)
+
+Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny další dávky.
+
+| EN | CS |
+|---|---|
+| Terrene Protectorate / Protector / Grand Protector | Pozemský Protektorát / protektor / Velký protektor |
+| Ark / Outpost (the Outpost) | Archa / Základna |
+| Ancients / Precursors | Prastaří / Precursoři |
+| Peacekeepers' Guild / Peacekeeper | Cech strážců míru / strážce míru |
+| Miniknog / Big Ape / Resistance (Apex) | Miniknog / Velký Opičák / Odboj |
+| Kluex / Grounded / Stargazers / Flightless / Ascended, Ascension / Avosian (Avian) | Kluex / Přízemní / Hvězdopravci / Nelétaví / Vzestoupení, Vzestup / Avosian |
+| Tomb, Tombkeeper (Avian) | hrobka, strážce hrobky |
+| Greenfinger(s) / Hunt, Great Hunt / Ring of Thorns (Floran) | zelenoprst(i) / lov, Velký lov / Trnový kruh |
+| Floating city / Kingdom (Hylotl, Glitch) | plovoucí město / království |
+| Baron / Frontier (Novakid) | baron / pohraničí |
+| Cultists / Occasus / The Ruin | kultisté / Occasus / Ruin |
+| Flesh Reapers / Fleshreaper | žnci masa / žnec masa |
+| Wanderers | Poutníci |
+| Erchius Horror | Erchiová hrůza |
+| Names of characters (Esther Bright, Asra Nox, Koichi, Nuru, Lana Blake, Tonauac, Penguin Pete, Baron, Greg) | beze změny, skloňovat česky (Esther, Asry Nox, Koichiho, Nuru) |
