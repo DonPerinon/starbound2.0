@@ -58,7 +58,7 @@ t.expectError(function() ed.validateContext({}) end, "config", "empty ctx errors
 local u0, f0 = world(ctx)
 t.expectError(function() ed.universeDay(u0, f0, 101.5, ctx) end, "integer", "fractional day errors")
 t.expectError(function() ed.universeDay(u0, { schema_version = 9 }, 101, ctx) end, "schema_version", "bad faction state errors")
-t.expectError(function() ed.universeDay({ schema_version = 2 }, f0, 101, ctx) end, "schema_version", "bad universe errors")
+t.expectError(function() ed.universeDay({ schema_version = 99 }, f0, 101, ctx) end, "schema_version", "bad universe errors")
 t.expectError(function()
   ed.universeDay(u0, f0, 101, newCtx({ faction_events = function() return { { type = "x" } } end }))
 end, "event #1", "malformed hook event errors")

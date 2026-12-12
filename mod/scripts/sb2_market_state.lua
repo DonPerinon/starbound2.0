@@ -58,6 +58,13 @@ function sb2_market_state.validate(state)
     sb2_util.require(type(item.base_price) == "number", "validate: item " .. name .. " has no base_price")
     sb2_util.require(type(item.local_modifiers) == "table", "validate: item " .. name .. " has no local_modifiers")
   end
+  -- aditivne polia (M5 groundwork, bez bumpu schemy): chybaju = OK, zly typ = chyba
+  sb2_util.require(state.delivered_ids == nil or type(state.delivered_ids) == "table", "validate: delivered_ids must be a list")
+  for i = 1, #(state.delivered_ids or {}) do
+    sb2_util.require(type(state.delivered_ids[i]) == "string", "validate: delivered_ids must contain strings")
+  end
+  sb2_util.require(state.outbound_events == nil or type(state.outbound_events) == "table", "validate: outbound_events must be a list")
+  sb2_util.require(state.outbound_seq == nil or type(state.outbound_seq) == "number", "validate: outbound_seq must be a number")
   return true
 end
 
@@ -154,8 +161,11 @@ function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cf
       magnitude = (is_sell and -1 or 1) * cfg.extreme_neighbor_modifier,
       day = state.day_index + 1,
       expires_day = state.day_index + 1 + cfg.extreme_neighbor_days,
-      target = "neighbors"
+      target = "neighbors",
+      category = item.params.category,
+      seq = (state.outbound_seq or 0) + 1  -- monotonne cislo pre ack (sb2_economy_day.commitDelivery)
     }
+    state.outbound_seq = extreme.seq
     state.outbound_events[#state.outbound_events + 1] = extreme
   end
 
@@ -182,6 +192,15 @@ local function _categoryMatches(item, categories)
   return false
 end
 
+-- Internal: volitelny filter `items` (zoznam nazvov); nil = bez filtra (iba categories).
+local function _itemMatches(name, items)
+  if items == nil then return true end
+  for i = 1, #items do
+    if items[i] == name then return true end
+  end
+  return false
+end
+
 -- Public API (stable)
 -- Zaradi event do pending_events. Typy:
 --   trade_flow_departure / trade_flow_arrival: { item, magnitude, day }
@@ -189,7 +208,8 @@ end
 --   global_event:   { label, magnitude, day, expires_day, categories }  (multiplikativne, base 1.0)
 -- categories (povinne pre regional/global, chyba = error): zoznam ekonomickych kategorii
 -- (item.params.category, cez sb2_economy_tags) alebo {"*"} = vsetky itemy. Volitelne
--- `reason` ({key, params}) sa len prenasa (UI cez sb2_faction_economy.formatReason).
+-- `items` (zoznam nazvov itemov) zuzi regional/global event na konkretne itemy v categories
+-- (napr. extreme_glut susedov). Volitelne `reason` ({key, params}) sa len prenasa (UI cez sb2_faction_economy.formatReason).
 function sb2_market_state.queueEvent(state, event)
   sb2_util.require(type(event.type) == "string", "queueEvent: type required")
   sb2_util.require(type(event.day) == "number", "queueEvent: day required")
@@ -214,7 +234,7 @@ local function _applyEvent(state, event)
     local names = sb2_util.sortedKeys(state.items)
     for i = 1, #names do
       local item = state.items[names[i]]
-      if _categoryMatches(item, event.categories) then
+      if _categoryMatches(item, event.categories) and _itemMatches(names[i], event.items) then
         if event.type == "regional_event" then
           item.regional_modifiers_cached[event.label] = event.magnitude
         else
@@ -373,6 +393,59 @@ function sb2_market_state.breakdownRows(state, cfg)
     }
   end
   return rows
+end
+
+-- Public API (stable)
+-- Ochrana proti dvojitemu doruceniu (m4 doc 2.0.4): kruhovy zoznam poslednych
+-- delivery_id. Aditivne pole `delivered_ids`, bez bumpu schemy.
+function sb2_market_state.hasDelivered(state, delivery_id)
+  local ids = state.delivered_ids
+  if ids == nil then return false end
+  for i = 1, #ids do
+    if ids[i] == delivery_id then return true end
+  end
+  return false
+end
+
+-- Public API (stable)
+-- Zapise delivery_id; zoznam drzi najviac `max_ids` (najstarsie preč). Vrati pocet orezanych.
+function sb2_market_state.markDelivered(state, delivery_id, max_ids)
+  sb2_util.require(type(delivery_id) == "string" and #delivery_id > 0, "markDelivered: delivery_id required")
+  sb2_util.require(type(max_ids) == "number" and max_ids >= 1, "markDelivered: max_ids must be >= 1")
+  state.delivered_ids = state.delivered_ids or {}
+  if sb2_market_state.hasDelivered(state, delivery_id) then return 0 end
+  local ids = state.delivered_ids
+  ids[#ids + 1] = delivery_id
+  local pruned = 0
+  while #ids > max_ids do
+    table.remove(ids, 1)
+    pruned = pruned + 1
+  end
+  return pruned
+end
+
+-- Public API (stable)
+-- Outbound eventy (extreme_glut / extreme_scarcity) cakajuce na potvrdenie hostom.
+-- `ack_seq` = najvyssie seq, ktore host uz presmeroval; tie sa zahodia. Starsie eventy
+-- bez `seq` (pred M5) dostanu seq lazy. Vrati kopie nepotvrdenych eventov (poradie seq).
+function sb2_market_state.pendingOutbound(state, ack_seq)
+  sb2_util.require(type(ack_seq) == "number", "pendingOutbound: ack_seq must be a number")
+  local list = state.outbound_events or {}
+  local seq = state.outbound_seq or 0
+  local keep = {}
+  for i = 1, #list do
+    local ev = list[i]
+    if ev.seq == nil then
+      seq = seq + 1
+      ev.seq = seq
+    end
+    if ev.seq > ack_seq then keep[#keep + 1] = ev end
+  end
+  if #list > 0 or state.outbound_seq ~= nil then state.outbound_seq = seq end
+  state.outbound_events = keep
+  local out = {}
+  for i = 1, #keep do out[i] = sb2_util.deepCopy(keep[i]) end
+  return out
 end
 
 -- Migracia v1 -> v2 (KI-006): pending regional/global eventy dostali povinne

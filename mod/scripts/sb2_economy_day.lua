@@ -1,8 +1,12 @@
 -- mod/scripts/sb2_economy_day.lua
 -- Denny krok ekonomiky (economy-system.md 2.1/6.1, trade-flow-v01.md 2.3/2.4, influence 2.4).
 -- Dva kroky: universeDay (jedna raz za den: konvoje + FIS, bez dotyku market stavov
--- nenacitanych svetov) a stationStep (lazy pri nacitani stanice: decay/catch-up DPS,
--- inbox, faction modifikatory, recompute, snapshot). Hodiny a storage backend sa injectuju.
+-- nenacitanych svetov) a krok stanice (lazy pri nacitani stanice: decay/catch-up DPS,
+-- inbox, faction modifikatory, recompute, snapshot). Krok stanice je rozdeleny na
+-- prepareDelivery (universe strana) -> stationStepWorld (world strana, market stav) ->
+-- commitDelivery (universe strana), aby universe a market stav mohli zit v roznych
+-- kontextoch (m4 doc 2.0.4); stationStep ostava ako ich kompozicia (S-C, testy).
+-- Hodiny (sb2_economy_clock) a storage backend sa injectuju.
 -- Used by: engine glue M5 (universe day tick host), merchant hook, sb2_market
 -- Performance: cold path (raz za herny den / pri nacitani stanice); nic per frame
 -- Lua 5.1 striktne.
@@ -26,6 +30,7 @@ local sb2_market_state = sb2_load("sb2_market_state")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_faction_rules = sb2_load("sb2_faction_rules")
 local sb2_trade_flow = sb2_load("sb2_trade_flow")
+local sb2_economy_clock = sb2_load("sb2_economy_clock")
 
 local sb2_economy_day = {}
 
@@ -37,6 +42,8 @@ sb2_economy_day.TAGS_CONFIG_PATH = "/configs/sb2_economy_tags.config"
 local CONFIG_FIELDS = {
   food_availability_divisor = 0.0001, faction_event_retention_days = 0,
   max_hook_events_per_day = 1, max_hook_inbox_per_station = 1,
+  max_inbox_total = 1, max_clock_step_seconds = 0.0001, host_update_delta = 1,
+  day_slice_budget_ms = 0.0001, delivered_ids_max = 1, outbound_max_neighbors = 0,
 }
 
 -- Internal
@@ -93,8 +100,9 @@ function sb2_economy_day.validateContext(ctx)
 end
 
 -- Public API (stable)
--- Hodiny: `clock` = pocet hernych dni od zaciatku sveta (cislo >= 0; engine glue
--- posle world.day() + world.timeOfDay()). Ekonomicky den = floor(clock).
+-- Hodiny: `clock` = pocet ekonomickych dni od zaciatku vesmiru (cislo >= 0). Produkcne
+-- ho dava sb2_economy_clock (odohrany cas, universe.clock_seconds / tick_realtime_seconds),
+-- NIE world.day() (to je per svet, m4 doc 2.0.3). Ekonomicky den = floor(clock).
 function sb2_economy_day.dayFromClock(clock)
   sb2_util.require(type(clock) == "number" and clock == clock and clock >= 0 and clock < 1e9,
     "dayFromClock: clock must be a finite number >= 0, got " .. tostring(clock))
@@ -133,6 +141,7 @@ end
 local function _hookInboxAdd(universe, station_id, ev, ctx)
   local box = universe.station_event_inbox[station_id]
   if box == nil then box = {}; universe.station_event_inbox[station_id] = box end
+  ev.eid = sb2_trade_flow.nextEventId(universe)
   box[#box + 1] = ev
   while #box > ctx.day_cfg.max_hook_inbox_per_station do
     local oldest = 1
@@ -140,6 +149,7 @@ local function _hookInboxAdd(universe, station_id, ev, ctx)
       if box[i].day < box[oldest].day then oldest = i end
     end
     table.remove(box, oldest)
+    sb2_trade_flow.noteInboxDrop(universe, station_id, 1, ev.day)
     _log(ctx, "info: event inbox of " .. station_id .. " over limit, dropped oldest")
   end
 end
@@ -173,15 +183,9 @@ end
 
 -- Internal: doplni lazy polia universe (aditivne, bez migracie)
 local function _ensureUniverse(universe)
-  sb2_trade_flow.validateUniverse(universe)
   sb2_util.require(universe.economy_last_day == nil or type(universe.economy_last_day) == "number",
     "universe.economy_last_day must be a number")
-  universe.known_stations = universe.known_stations or {}
-  universe.trade_flows = universe.trade_flows or {}
-  universe.station_inbox = universe.station_inbox or {}
-  universe.next_convoy_seq = universe.next_convoy_seq or 1
-  universe.station_event_inbox = universe.station_event_inbox or {}
-  sb2_util.require(type(universe.station_event_inbox) == "table", "universe.station_event_inbox must be a table")
+  sb2_trade_flow.ensureUniverse(universe)
 end
 
 -- Internal: FIS context z universe (snapshoty, turnover, trade_presence), influence 2.4
@@ -223,14 +227,15 @@ end
 -- poslednych dni; starsie zameskane dni sa preskocia (log raz). Idempotentne:
 -- target_day <= economy_last_day = no-op. Prvy beh = iba target_day.
 -- Vrati { ran = pocet odsimulovanych dni, skipped = pocet preskocenych, reason = nil|"already_done"|"clock_backwards",
---         convoys = nove konvoje, actions = FIS akcie posledneho dna }.
+--         convoys = nove konvoje, actions = FIS akcie posledneho dna,
+--         inbox_dropped = eventy zahodene globalnym stropom inboxov (aj v universe.inbox_dropped) }.
 function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
   sb2_economy_day.validateContext(ctx)
   sb2_util.require(type(target_day) == "number" and target_day == math.floor(target_day),
     "universeDay: target_day must be an integer")
   _ensureUniverse(universe)
   sb2_faction_state.validate(faction_state)
-  local result = { ran = 0, skipped = 0, convoys = 0, actions = {} }
+  local result = { ran = 0, skipped = 0, convoys = 0, actions = {}, inbox_dropped = 0 }
   local last = universe.economy_last_day
   if last ~= nil and target_day <= last then
     result.reason = (target_day == last) and "already_done" or "clock_backwards"
@@ -257,6 +262,9 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
     end
+    -- globalny strop inboxov (m4 doc 2.2): jednou za den, zahodene sa pocitaju a loguju
+    result.inbox_dropped = result.inbox_dropped
+      + sb2_trade_flow.enforceInboxCap(universe, ctx.day_cfg.max_inbox_total, { log = ctx.log, day = d })
     result.ran = result.ran + 1
   end
   universe.economy_last_day = target_day
@@ -272,13 +280,218 @@ local function _turnover(state)
   return sum
 end
 
+-- Internal: najde zaznam stanice v universe (error ak chyba)
+local function _stationRec(universe, sid, who)
+  for i = 1, #universe.known_stations do
+    if universe.known_stations[i].station_id == sid then return universe.known_stations[i] end
+  end
+  error("[SB2] " .. who .. ": station not registered in universe: " .. tostring(sid))
+end
+
+-- Internal: eventy inboxu podla zoznamu eid (poradie inboxu); chybajuce eid sa preskocia
+local function _eventsByEid(box, eids)
+  local want, out = {}, {}
+  for i = 1, #eids do want[eids[i]] = true end
+  for i = 1, #(box or {}) do
+    if box[i].eid ~= nil and want[box[i].eid] then out[#out + 1] = sb2_util.deepCopy(box[i]) end
+  end
+  return out
+end
+
+-- Internal: eid zoznam inboxu (prideli eid starym eventom bez neho)
+local function _eidsOf(universe, box)
+  local eids = {}
+  for i = 1, #(box or {}) do
+    if box[i].eid == nil then box[i].eid = sb2_trade_flow.nextEventId(universe) end
+    eids[#eids + 1] = box[i].eid
+  end
+  return eids
+end
+
 -- Public API (stable)
--- Krok stanice pri nacitani sveta (aj opakovane v ten isty den = no-op):
--- (1) DPS advanceTo (decay, jitter, catch-up batch nad prah), (2) doruci trade flow
--- inbox, (3) doruci hook-inbox (faction eventy), (4) blokady/vojny z faction state
--- (toModifiers, label-set = idempotentne), (5) recomputeAll, (6) snapshot do universe
--- a turnover pre FIS. faction_state moze byt nil (potom bez bodu 4).
--- Vrati { days_advanced, delivered_trade, delivered_events }.
+-- Universe strana kroku stanice: zbalí doruceni pre stanicu a den. Zmrazi (persistuje)
+-- mnozinu inbox eventov do universe.pending_deliveries[station_id] s delivery_id
+-- "<station>#<seq>"; opakovane volanie pred commitDelivery (stratena odpoved) vrati
+-- TO ISTE doruceni (novsie eventy cakaju na dalsie), takze world strana ho moze
+-- deduplikovat. Bez eventov: delivery_id = nil, nic sa nepersistuje (idempotentne).
+-- faction_mods sa pocitaju vzdy cerstve pre `day` (label-set = idempotentne).
+-- Vrati { delivery_id, station_id, day, world_seed, trade_events, hook_events,
+--         faction_mods, ack_outbound, resumed }.
+function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, day, ctx)
+  sb2_economy_day.validateContext(ctx)
+  sb2_util.require(type(day) == "number" and day == math.floor(day), "prepareDelivery: day must be an integer")
+  _ensureUniverse(universe)
+  local rec = _stationRec(universe, station_id, "prepareDelivery")
+  local pend = universe.pending_deliveries[station_id]
+  local trade_eids, hook_eids, id
+  if pend ~= nil then
+    trade_eids, hook_eids, id = pend.trade or {}, pend.hook or {}, pend.id
+  else
+    trade_eids = _eidsOf(universe, universe.station_inbox[station_id])
+    hook_eids = _eidsOf(universe, universe.station_event_inbox[station_id])
+    if #trade_eids + #hook_eids > 0 then
+      local seq = (universe.delivery_seq[station_id] or 0) + 1
+      universe.delivery_seq[station_id] = seq
+      id = station_id .. "#" .. seq
+      universe.pending_deliveries[station_id] = { id = id, trade = trade_eids, hook = hook_eids }
+    end
+  end
+  local mods = {}
+  if faction_state ~= nil then
+    local system_key = rec.system_key
+    if system_key == nil then system_key = sb2_station.systemKey(rec.world_coords) end
+    mods = sb2_faction_state.toModifiers(faction_state, system_key, day, ctx.factions)
+  end
+  return {
+    delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
+    trade_events = _eventsByEid(universe.station_inbox[station_id], trade_eids),
+    hook_events = _eventsByEid(universe.station_event_inbox[station_id], hook_eids),
+    faction_mods = mods, ack_outbound = universe.outbound_acked[station_id] or 0, resumed = pend ~= nil,
+  }
+end
+
+-- Public API (stable)
+-- World strana kroku stanice: bezi nad market stavom, nepotrebuje universe ani faction
+-- state. (1) validacia eventov, (2) DPS advanceTo, (3) trade eventy + applyPending,
+-- (4) hook eventy, (5) faction modifikatory, (6) recompute, (7) delivery_id do
+-- delivered_ids, (8) potvrdenie outbound eventov. Ak delivery_id uz je v
+-- market_state.delivered_ids, eventy sa NEaplikuju (duplicate = true), ostatok je
+-- idempotentny. Vrati result pre commitDelivery:
+-- { station_id, delivery_id, day, days_advanced, delivered_trade, delivered_events,
+--   duplicate, turnover|nil, snapshot, outbound_events (nepotvrdene, s seq) }.
+function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
+  sb2_economy_day.validateContext(ctx)
+  sb2_util.require(type(day) == "number" and day == math.floor(day), "stationStepWorld: day must be an integer")
+  sb2_market_state.validate(market_state)
+  sb2_util.require(type(delivery) == "table" and delivery.station_id == market_state.station_id,
+    "stationStepWorld: delivery is for a different station than market_state " .. tostring(market_state.station_id))
+  local trade, hook = delivery.trade_events or {}, delivery.hook_events or {}
+  for i = 1, #trade do
+    local ev = trade[i]
+    sb2_util.require(type(ev.type) == "string" and type(ev.item) == "string"
+      and type(ev.magnitude) == "number" and type(ev.day) == "number",
+      "stationStepWorld: malformed trade event for " .. market_state.station_id)
+  end
+  local duplicate = delivery.delivery_id ~= nil and sb2_market_state.hasDelivered(market_state, delivery.delivery_id)
+  if duplicate then _log(ctx, "info: duplicate delivery " .. delivery.delivery_id .. " ignored (already applied)") end
+  local out = { station_id = market_state.station_id, delivery_id = delivery.delivery_id, day = day,
+    days_advanced = 0, delivered_trade = 0, delivered_events = 0, duplicate = duplicate }
+  if market_state.day_index < day then out.turnover = _turnover(market_state) end
+  out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed)
+  if not duplicate then
+    for i = 1, #trade do sb2_market_state.queueEvent(market_state, trade[i]) end
+    if #trade > 0 then sb2_market_state.applyPendingEvents(market_state, day) end
+    for i = 1, #hook do sb2_market_state.queueEvent(market_state, hook[i]) end
+    out.delivered_trade, out.delivered_events = #trade, #hook
+  end
+  local mods = delivery.faction_mods or {}
+  for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
+  sb2_market_state.applyPendingEvents(market_state, day)
+  sb2_market_state.recomputeAll(market_state, ctx.ecfg)
+  if delivery.delivery_id ~= nil and not duplicate then
+    local pruned = sb2_market_state.markDelivered(market_state, delivery.delivery_id, ctx.day_cfg.delivered_ids_max)
+    if pruned > 0 then _log(ctx, "info: delivered_ids pruned " .. pruned .. " oldest ids on " .. market_state.station_id) end
+  end
+  out.outbound_events = sb2_market_state.pendingOutbound(market_state, delivery.ack_outbound or 0)
+  out.snapshot = sb2_trade_flow.computeSnapshot(market_state)
+  return out
+end
+
+-- Internal: najblizsi susedia stanice (Chebyshev v X/Y <= max_route_distance, zoradene
+-- (vzdialenost, id)), najviac outbound_max_neighbors; stanice bez suradnic nie su susedia
+local function _neighbors(universe, rec, ctx)
+  local a = rec.world_coords
+  if type(a) ~= "table" or type(a[1]) ~= "number" or type(a[2]) ~= "number" then return {} end
+  local list = {}
+  for i = 1, #universe.known_stations do
+    local o = universe.known_stations[i]
+    local b = o.world_coords
+    if o ~= rec and type(b) == "table" and type(b[1]) == "number" and type(b[2]) == "number" then
+      local dist = math.max(math.abs(a[1] - b[1]), math.abs(a[2] - b[2]))
+      if dist <= ctx.tfcfg.max_route_distance then list[#list + 1] = { id = o.station_id, dist = dist } end
+    end
+  end
+  table.sort(list, function(x, y)
+    if x.dist ~= y.dist then return x.dist < y.dist end
+    return x.id < y.id
+  end)
+  local out = {}
+  for i = 1, math.min(#list, ctx.day_cfg.outbound_max_neighbors) do out[i] = list[i].id end
+  return out
+end
+
+-- Internal: outbound eventy zdroja -> regional_event do hook-inboxov susedov
+-- (economy 6.2/6.3; event je zuzeny na item cez `items`). Potvrdene seq sa nepresmeruju znova.
+local function _routeOutbound(universe, rec, events, ctx)
+  local sid = rec.station_id
+  local acked = universe.outbound_acked[sid] or 0
+  table.sort(events, function(x, y) return x.seq < y.seq end)
+  local routed, top = 0, acked
+  for i = 1, #events do
+    local ev = events[i]
+    sb2_util.require(type(ev.seq) == "number" and type(ev.item) == "string" and type(ev.magnitude) == "number"
+      and type(ev.day) == "number" and type(ev.expires_day) == "number"
+      and (ev.type == "extreme_glut" or ev.type == "extreme_scarcity"),
+      "commitDelivery: malformed outbound event from " .. sid)
+    if ev.seq > acked then
+      local targets = _neighbors(universe, rec, ctx)
+      for n = 1, #targets do
+        _hookInboxAdd(universe, targets[n], { type = "regional_event", label = ev.type .. "_" .. sid,
+          magnitude = ev.magnitude, day = ev.day, expires_day = ev.expires_day, categories = { "*" },
+          items = { ev.item }, source_station = sid, outbound_seq = ev.seq }, ctx)
+        routed = routed + 1
+      end
+      if #targets == 0 then _log(ctx, "info: " .. ev.type .. " from " .. sid .. " has no neighbors, not routed") end
+      if ev.seq > top then top = ev.seq end
+    end
+  end
+  if top > acked then universe.outbound_acked[sid] = top end
+  return routed
+end
+
+-- Public API (stable)
+-- Universe strana po kroku sveta: vymaze z inboxov PRESNE eventy zmrazeneho doruceni
+-- (novsie ostavaju), zapise snapshot a obrat, presmeruje outbound eventy susedom a
+-- potvrdi ich. Idempotentne (opakovany commit = no-op); commit s cudzim delivery_id
+-- (ine nez zmrazene) je chyba.
+function sb2_economy_day.commitDelivery(universe, station_id, delivery_id, result, ctx)
+  sb2_economy_day.validateContext(ctx)
+  _ensureUniverse(universe)
+  local rec = _stationRec(universe, station_id, "commitDelivery")
+  sb2_util.require(type(result) == "table" and result.station_id == station_id and result.delivery_id == delivery_id,
+    "commitDelivery: result does not belong to delivery " .. tostring(delivery_id) .. " of " .. station_id)
+  local pend = universe.pending_deliveries[station_id]
+  if delivery_id ~= nil and pend ~= nil then
+    sb2_util.require(pend.id == delivery_id,
+      "commitDelivery: delivery " .. delivery_id .. " is not the pending one (" .. tostring(pend.id) .. ")")
+    for _, pair in ipairs({ { "station_inbox", pend.trade }, { "station_event_inbox", pend.hook } }) do
+      local gone = {}
+      for i = 1, #(pair[2] or {}) do gone[pair[2][i]] = true end
+      local keep = {}
+      for _, ev in ipairs(universe[pair[1]][station_id] or {}) do
+        if not (ev.eid and gone[ev.eid]) then keep[#keep + 1] = ev end
+      end
+      universe[pair[1]][station_id] = (#keep > 0) and keep or nil
+    end
+    universe.pending_deliveries[station_id] = nil
+  end
+  sb2_trade_flow.applySnapshot(universe, station_id, result.snapshot, result.day)
+  if result.turnover ~= nil then rec.turnover = result.turnover end  -- obrat posledneho aktivneho dna pre FIS
+  local routed = 0
+  if #(result.outbound_events or {}) > 0 then
+    routed = _routeOutbound(universe, rec, sb2_util.deepCopy(result.outbound_events), ctx)
+    if routed > 0 then
+      sb2_trade_flow.enforceInboxCap(universe, ctx.day_cfg.max_inbox_total, { log = ctx.log, day = result.day })
+    end
+  end
+  return { routed_outbound = routed }
+end
+
+-- Public API (stable)
+-- Krok stanice pri nacitani sveta (aj opakovane v ten isty den = no-op): kompozicia
+-- prepareDelivery -> stationStepWorld -> commitDelivery v JEDNOM kontexte (S-C, testy).
+-- faction_state moze byt nil (potom bez faction modifikatorov).
+-- Vrati { days_advanced, delivered_trade, delivered_events, duplicate, routed_outbound }.
 function sb2_economy_day.stationStep(universe, faction_state, market_state, target_day, ctx)
   sb2_economy_day.validateContext(ctx)
   sb2_util.require(type(target_day) == "number" and target_day == math.floor(target_day),
@@ -286,35 +499,42 @@ function sb2_economy_day.stationStep(universe, faction_state, market_state, targ
   _ensureUniverse(universe)
   sb2_market_state.validate(market_state)
   local sid = market_state.station_id
-  local rec = nil
-  for i = 1, #universe.known_stations do
-    if universe.known_stations[i].station_id == sid then rec = universe.known_stations[i] end
-  end
-  sb2_util.require(rec ~= nil, "stationStep: station not registered in universe: " .. sid)
-  local out = { days_advanced = 0, delivered_trade = 0, delivered_events = 0 }
+  local delivery = sb2_economy_day.prepareDelivery(universe, faction_state, sid, target_day, ctx)
+  local result = sb2_economy_day.stationStepWorld(market_state, delivery, target_day, ctx)
+  local committed = sb2_economy_day.commitDelivery(universe, sid, delivery.delivery_id, result, ctx)
+  return { days_advanced = result.days_advanced, delivered_trade = result.delivered_trade,
+    delivered_events = result.delivered_events, duplicate = result.duplicate,
+    routed_outbound = committed.routed_outbound }
+end
 
-  if market_state.day_index < target_day then
-    rec.turnover = _turnover(market_state)  -- obrat posledneho aktivneho dna pre FIS
-  end
-  out.days_advanced = sb2_market_state.advanceTo(market_state, target_day, ctx.ecfg, universe.world_seed)
-  out.delivered_trade = sb2_trade_flow.deliverInbox(universe, market_state, target_day)
+-- Internal: config hodin zlozeny z economy configu (den) a day configu (clamp dt)
+local function _clockCfg(ctx)
+  return { tick_realtime_seconds = ctx.ecfg.tick_realtime_seconds,
+    max_clock_step_seconds = ctx.day_cfg.max_clock_step_seconds }
+end
 
-  local box = universe.station_event_inbox[sid]
-  if box ~= nil and #box > 0 then
-    for i = 1, #box do sb2_market_state.queueEvent(market_state, box[i]) end
-    out.delivered_events = #box
-    universe.station_event_inbox[sid] = nil
+-- Public API (stable)
+-- Host krok nad odohranym casom (m4 doc 2.0.3): pripocita `dt` sekund do
+-- universe.clock_seconds (clamp, viz sb2_economy_clock.advance) a ak nastal novy
+-- ekonomicky den, spusti universeDay. Vola sa z update hosta (~raz za sekundu);
+-- v ten isty den je to len par operacii. Vrati result z universeDay (alebo no-op
+-- result s reason "already_done") + result.clock = { day, seconds, applied, reason }.
+-- Ukladanie (iba ak result.ran > 0) a dirty flagy robi caller.
+function sb2_economy_day.playedStep(universe, faction_state, dt, ctx)
+  sb2_economy_day.validateContext(ctx)
+  _ensureUniverse(universe)
+  local clock = sb2_economy_clock.advance(universe, dt, _clockCfg(ctx))
+  if clock.reason ~= nil then
+    _log(ctx, "warning: clock dt " .. tostring(dt) .. " " .. clock.reason .. ", applied " .. clock.applied)
   end
-  if faction_state ~= nil then
-    local system_key = rec.system_key
-    if system_key == nil then system_key = sb2_station.systemKey(rec.world_coords) end
-    local mods = sb2_faction_state.toModifiers(faction_state, system_key, target_day, ctx.factions)
-    for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
+  local result
+  if universe.economy_last_day ~= nil and clock.day == universe.economy_last_day then
+    result = { ran = 0, skipped = 0, convoys = 0, actions = {}, inbox_dropped = 0, reason = "already_done" }
+  else
+    result = sb2_economy_day.universeDay(universe, faction_state, clock.day, ctx)
   end
-  sb2_market_state.applyPendingEvents(market_state, target_day)
-  sb2_market_state.recomputeAll(market_state, ctx.ecfg)
-  sb2_trade_flow.recordSnapshot(universe, market_state, target_day)
-  return out
+  result.clock = clock
+  return result
 end
 
 -- Public API (stable)

@@ -42,9 +42,9 @@ end
 
 -- 1. schema + validacia
 local u0 = world()
-t.check(tf.validateUniverse(u0) == true and u0.schema_version == 1, "universe schema v1")
-t.expectError(function() tf.validateUniverse({ schema_version = 2, world_seed = "x" }) end, "schema_version", "wrong universe schema refuses")
-t.expectError(function() tf.validateUniverse({ schema_version = 1 }) end, "world_seed", "missing world_seed refuses")
+t.check(tf.validateUniverse(u0) == true and u0.schema_version == 2, "universe schema v2")
+t.expectError(function() tf.validateUniverse({ schema_version = 99, world_seed = "x" }) end, "schema_version", "wrong universe schema refuses")
+t.expectError(function() tf.validateUniverse({ schema_version = 2 }) end, "world_seed", "missing world_seed refuses")
 t.expectError(function() tf.validateConfig({ schema_version = 1 }) end, "must be a number", "incomplete config refuses")
 t.expectError(function() tf.newUniverse(nil) end, "world_seed", "newUniverse without seed errors")
 t.expectError(function() tf.scheduleDay(u0, 101, { }) end, "ctx.cfg", "scheduleDay without cfg errors")
@@ -158,10 +158,10 @@ for i = 1, #ctx.logs do if string.find(ctx.logs[i], "dropped oldest", 1, true) t
 t.check(dropped, "dropping logs at info level")
 
 -- 7. stary stav bez exports / station_inbox -> no-op bez chyby
-local old = { schema_version = 1, world_seed = "s", known_stations = { { station_id = "A" }, { station_id = "B" } } }
+local old = { schema_version = 2, world_seed = "s", known_stations = { { station_id = "A" }, { station_id = "B" } } }
 t.check(#tf.scheduleDay(old, 5, newCtx()) == 0, "old state without exports is a no-op")
 t.check(old.station_inbox ~= nil and old.next_convoy_seq == 1, "missing fields created lazily")
-local lone = { schema_version = 1, world_seed = "s" }
+local lone = { schema_version = 2, world_seed = "s" }
 t.check(#tf.scheduleDay(lone, 5, newCtx()) == 0, "state without stations is a no-op")
 u = world()
 u = tf.newUniverse("s", 0)
@@ -222,7 +222,7 @@ u = world()
 tf.scheduleDay(u, 101, newCtx())
 tf.saveUniverse(backend, u)
 local loaded = tf.loadUniverse(backend)
-t.check(loaded.schema_version == 1 and serialize(loaded.trade_flows) == serialize(u.trade_flows), "universe round-trips through storage")
+t.check(loaded.schema_version == 2 and serialize(loaded.trade_flows) == serialize(u.trade_flows), "universe round-trips through storage")
 t.check(tf.loadUniverse(storage.newMemoryBackend()) == nil, "missing universe loads as nil")
 backend.save(tf.UNIVERSE_KEY, { schema_version = 9, world_seed = "s" })
 t.expectError(function() tf.loadUniverse(backend) end, "schema", "newer universe schema refuses to load")

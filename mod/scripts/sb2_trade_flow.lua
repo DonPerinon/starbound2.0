@@ -26,12 +26,15 @@ local sb2_prng = sb2_load("sb2_prng")
 local sb2_market_state = sb2_load("sb2_market_state")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_storage = sb2_load("sb2_storage")
+local sb2_migrations = sb2_load("sb2_migrations")
 local sb2_station = sb2_load("sb2_station")
 
 local sb2_trade_flow = {}
 
--- schema universe stavu (sb2_economy_global); trade-flow polia su aditivne, bez migracie
-sb2_trade_flow.SCHEMA_VERSION = 1
+-- schema universe stavu (sb2_economy_global). v2 (M5 groundwork): eid na inbox eventoch,
+-- clock_seconds (lazy), inbox_dropped, outbound_acked, delivery_seq, pending_deliveries;
+-- migracia v1 -> v2 dole. Trade flow polia (exports, station_inbox...) ostavaju aditivne.
+sb2_trade_flow.SCHEMA_VERSION = 2
 sb2_trade_flow.CONFIG_PATH = "/configs/sb2_trade_flow.config"
 sb2_trade_flow.UNIVERSE_STATE_TYPE = "economy_global"
 sb2_trade_flow.UNIVERSE_KEY = "sb2_economy_global"
@@ -89,6 +92,11 @@ function sb2_trade_flow.newUniverse(world_seed, day)
     trade_flows = {},
     station_inbox = {},
     next_convoy_seq = 1,
+    next_event_seq = 1,
+    inbox_dropped = { total = 0, by_station = {} },
+    outbound_acked = {},
+    delivery_seq = {},
+    pending_deliveries = {},
     migration_history = {},
   }
 end
@@ -106,16 +114,113 @@ function sb2_trade_flow.validateUniverse(universe)
   end
   sb2_util.require(universe.next_convoy_seq == nil or type(universe.next_convoy_seq) == "number",
     "universe.next_convoy_seq must be a number")
+  for _, name in ipairs({ "next_event_seq", "clock_seconds" }) do
+    sb2_util.require(universe[name] == nil or type(universe[name]) == "number", "universe." .. name .. " must be a number")
+  end
+  for _, name in ipairs({ "inbox_dropped", "outbound_acked", "delivery_seq", "pending_deliveries", "station_event_inbox" }) do
+    sb2_util.require(universe[name] == nil or type(universe[name]) == "table", "universe." .. name .. " must be a table")
+  end
   return true
 end
 
--- Internal: validuje a doplni lazy polia
-local function _ensure(universe)
+-- Public API (stable)
+-- Validuje a doplni lazy polia universe (aditivne, idempotentne). Pouziva aj sb2_economy_day.
+function sb2_trade_flow.ensureUniverse(universe)
   sb2_trade_flow.validateUniverse(universe)
   universe.known_stations = universe.known_stations or {}
   universe.trade_flows = universe.trade_flows or {}
   universe.station_inbox = universe.station_inbox or {}
+  universe.station_event_inbox = universe.station_event_inbox or {}
   universe.next_convoy_seq = universe.next_convoy_seq or 1
+  universe.next_event_seq = universe.next_event_seq or 1
+  universe.inbox_dropped = universe.inbox_dropped or { total = 0, by_station = {} }
+  universe.inbox_dropped.by_station = universe.inbox_dropped.by_station or {}
+  universe.outbound_acked = universe.outbound_acked or {}
+  universe.delivery_seq = universe.delivery_seq or {}
+  universe.pending_deliveries = universe.pending_deliveries or {}
+  return universe
+end
+
+local _ensure = sb2_trade_flow.ensureUniverse
+
+-- Public API (stable)
+-- Unikatne id eventu v inboxoch (eid) – potrebne pre doruceni po castiach a dedupe.
+function sb2_trade_flow.nextEventId(universe)
+  _ensure(universe)
+  local id = universe.next_event_seq
+  universe.next_event_seq = id + 1
+  return id
+end
+
+-- Public API (stable)
+-- Zapocita zahodene inbox eventy (nikdy ticho): universe.inbox_dropped = { total,
+-- by_station = {id = n}, last_day }. Vrati nove total.
+function sb2_trade_flow.noteInboxDrop(universe, station_id, count, day)
+  _ensure(universe)
+  local d = universe.inbox_dropped
+  d.total = d.total + count
+  d.by_station[station_id] = (d.by_station[station_id] or 0) + count
+  d.last_day = day or universe.current_day
+  return d.total
+end
+
+-- Internal: mnozina eid, ktore su prave v rozpracovanom (zmrazenom) doruceni
+local function _frozenEids(universe)
+  local set = {}
+  for _, p in pairs(universe.pending_deliveries) do
+    for _, key in ipairs({ "trade", "hook" }) do
+      for i = 1, #(p[key] or {}) do set[p[key][i]] = true end
+    end
+  end
+  return set
+end
+
+-- Public API (stable)
+-- Globalny strop inboxov (m4 doc 2.2): ak je suma station_inbox + station_event_inbox
+-- nad `max_total`, zahodi najstarsie eventy (day, potom eid) naprieč stanicami; eventy
+-- rozpracovaneho doruceni sa nezahadzuju. Zahodene sa pocitaju (noteInboxDrop) a loguju
+-- jednym riadkom. Vrati pocet zahodenych.
+function sb2_trade_flow.enforceInboxCap(universe, max_total, ctx)
+  _ensure(universe)
+  sb2_util.require(type(max_total) == "number" and max_total >= 1, "enforceInboxCap: max_total must be >= 1")
+  local frozen = _frozenEids(universe)
+  local entries, total = {}, 0
+  for _, kind in ipairs({ "station_inbox", "station_event_inbox" }) do
+    for _, sid in ipairs(sb2_util.sortedKeys(universe[kind])) do
+      local list = universe[kind][sid]
+      for i = 1, #list do
+        total = total + 1
+        if not (list[i].eid and frozen[list[i].eid]) then
+          entries[#entries + 1] = { kind = kind, sid = sid, ev = list[i], day = list[i].day or 0, eid = list[i].eid or 0 }
+        end
+      end
+    end
+  end
+  if total <= max_total then return 0 end
+  table.sort(entries, function(a, b)
+    if a.day ~= b.day then return a.day < b.day end
+    if a.eid ~= b.eid then return a.eid < b.eid end
+    if a.sid ~= b.sid then return a.sid < b.sid end
+    return a.kind < b.kind
+  end)
+  local drop = math.min(total - max_total, #entries)
+  local doomed = {}
+  for i = 1, drop do
+    doomed[entries[i].ev] = true
+    sb2_trade_flow.noteInboxDrop(universe, entries[i].sid, 1, ctx and ctx.day)
+  end
+  for _, kind in ipairs({ "station_inbox", "station_event_inbox" }) do
+    for _, sid in ipairs(sb2_util.sortedKeys(universe[kind])) do
+      local keep = {}
+      for _, ev in ipairs(universe[kind][sid]) do
+        if not doomed[ev] then keep[#keep + 1] = ev end
+      end
+      universe[kind][sid] = (#keep > 0) and keep or nil
+    end
+  end
+  _log(ctx, "warning: global inbox cap " .. max_total .. " exceeded (" .. total .. "), dropped " .. drop
+    .. " oldest events (total dropped so far " .. universe.inbox_dropped.total .. ")")
+  return drop
 end
 
 -- Public API (stable)
@@ -169,9 +274,14 @@ end
 -- Snapshot dopytu (2.5): priemer supply_demand per kategoria z zivého market state.
 -- Scheduler cita iba tento snapshot, nikdy zivy stav. Stanica musi byt zaregistrovana.
 function sb2_trade_flow.recordSnapshot(universe, market_state, day)
-  _ensure(universe)
-  local rec = _findStation(universe, market_state.station_id)
-  sb2_util.require(rec ~= nil, "recordSnapshot: station not registered: " .. tostring(market_state.station_id))
+  local snapshot = sb2_trade_flow.computeSnapshot(market_state)
+  sb2_trade_flow.applySnapshot(universe, market_state.station_id, snapshot, day or market_state.day_index)
+  return snapshot
+end
+
+-- Public API (stable)
+-- Cista cast snapshotu (world strana): priemer supply_demand per kategoria.
+function sb2_trade_flow.computeSnapshot(market_state)
   local sums, counts = {}, {}
   for _, name in ipairs(sb2_util.sortedKeys(market_state.items)) do
     local item = market_state.items[name]
@@ -183,8 +293,18 @@ function sb2_trade_flow.recordSnapshot(universe, market_state, day)
   end
   local snapshot = {}
   for category, sum in pairs(sums) do snapshot[category] = sum / counts[category] end
+  return snapshot
+end
+
+-- Public API (stable)
+-- Zapise snapshot do zaznamu stanice v universe (universe strana).
+function sb2_trade_flow.applySnapshot(universe, station_id, snapshot, day)
+  _ensure(universe)
+  local rec = _findStation(universe, station_id)
+  sb2_util.require(rec ~= nil, "recordSnapshot: station not registered: " .. tostring(station_id))
+  sb2_util.require(type(snapshot) == "table", "applySnapshot: snapshot must be a table")
   rec.category_snapshot = snapshot
-  rec.snapshot_day = day or market_state.day_index
+  rec.snapshot_day = day
   return snapshot
 end
 
@@ -267,6 +387,7 @@ local function _inboxAdd(universe, station_id, event, ctx)
     list = {}
     universe.station_inbox[station_id] = list
   end
+  event.eid = sb2_trade_flow.nextEventId(universe)
   list[#list + 1] = event
   while #list > ctx.cfg.max_inbox_per_station do
     local oldest = 1
@@ -274,6 +395,7 @@ local function _inboxAdd(universe, station_id, event, ctx)
       if list[i].day < list[oldest].day then oldest = i end
     end
     table.remove(list, oldest)
+    sb2_trade_flow.noteInboxDrop(universe, station_id, 1, event.day)
     _log(ctx, "info: inbox of " .. station_id .. " over limit, dropped oldest event")
   end
 end
@@ -489,6 +611,29 @@ function sb2_trade_flow.tradePresence(universe, faction_id, station_id, day, cfg
   end
   return mine / math.max(1, total)
 end
+
+-- Migracia universe v1 -> v2: inbox eventy dostanu eid (poradie: sorted stanice, index),
+-- doplnia sa citace a mapy M5. clock_seconds sa zamerne nenastavuje: sb2_economy_clock.ensure
+-- ho zaseje z economy_last_day (migracia nepozna tick_realtime_seconds). Bezi nad kopiou
+-- stavu, backup pred nou robi sb2_storage.loadState.
+sb2_migrations.register(sb2_trade_flow.UNIVERSE_STATE_TYPE, 1, function(state)
+  local seq = state.next_event_seq or 1
+  for _, name in ipairs({ "station_inbox", "station_event_inbox" }) do
+    local boxes = state[name] or {}
+    for _, sid in ipairs(sb2_util.sortedKeys(boxes)) do
+      for _, ev in ipairs(boxes[sid]) do
+        if ev.eid == nil then ev.eid = seq; seq = seq + 1 end
+      end
+    end
+  end
+  state.next_event_seq = seq
+  state.inbox_dropped = state.inbox_dropped or { total = 0, by_station = {} }
+  state.outbound_acked = state.outbound_acked or {}
+  state.delivery_seq = state.delivery_seq or {}
+  state.pending_deliveries = state.pending_deliveries or {}
+  state.schema_version = 2
+  return state
+end)
 
 _G["sb2_trade_flow"] = sb2_trade_flow
 return sb2_trade_flow

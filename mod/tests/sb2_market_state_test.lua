@@ -159,4 +159,36 @@ local rows = ms.breakdownRows(s, cfg)
 t.check(#rows == 3 and rows[1].item == "corefragment" and rows[3].item == "titaniumbar", "breakdown rows sorted by item name")
 t.check(type(rows[1].m_local) == "number" and type(rows[1].delta_pct) == "number", "rows carry layer values and delta")
 
+-- M5 groundwork: delivered_ids (bounded), outbound seq/ack, item-filtered events
+s = fresh()
+t.check(ms.hasDelivered(s, "x#1") == false, "no delivered ids on fresh state")
+t.check(ms.markDelivered(s, "x#1", 3) == 0 and ms.hasDelivered(s, "x#1"), "markDelivered records id")
+t.check(ms.markDelivered(s, "x#1", 3) == 0 and #s.delivered_ids == 1, "markDelivered is idempotent")
+ms.markDelivered(s, "x#2", 3); ms.markDelivered(s, "x#3", 3)
+t.check(ms.markDelivered(s, "x#4", 3) == 1 and #s.delivered_ids == 3, "list is bounded, one pruned")
+t.check(not ms.hasDelivered(s, "x#1") and ms.hasDelivered(s, "x#4"), "oldest id pruned first")
+t.expectError(function() ms.markDelivered(s, "", 3) end, "delivery_id", "empty delivery id errors")
+t.expectError(function() ms.markDelivered(s, "y", 0) end, "max_ids", "bad max errors")
+t.check(ms.validate(s) == true, "state with delivered_ids validates")
+s.delivered_ids = { 5 }
+t.expectError(function() ms.validate(s) end, "delivered_ids", "non-string delivered id refused")
+s = fresh()
+tx = ms.applyTransaction(s, "corefragment", 500, true, cfg)
+t.check(tx.extreme.seq == 1 and s.outbound_seq == 1 and tx.extreme.category == "ore", "outbound event gets seq and category")
+ms.applyTransaction(s, "corefragment", 500, false, cfg)
+t.check(s.outbound_events[2].seq == 2, "outbound seq increases")
+local pend = ms.pendingOutbound(s, 1)
+t.check(#pend == 1 and pend[1].seq == 2 and #s.outbound_events == 1, "acked outbound events are dropped from state")
+pend[1].item = "mutated"
+t.check(s.outbound_events[1].item == "corefragment", "pendingOutbound returns copies")
+s.outbound_events = { { type = "extreme_glut", item = "corefragment" } }
+s.outbound_seq = 7
+t.check(ms.pendingOutbound(s, 0)[1].seq == 8, "legacy outbound event without seq gets one lazily")
+t.expectError(function() ms.pendingOutbound(s, nil) end, "ack_seq", "missing ack errors")
+s = fresh()
+ms.queueEvent(s, { type = "regional_event", label = "only_core", magnitude = 0.2, day = 145, categories = { "*" }, items = { "corefragment" } })
+ms.applyPendingEvents(s, 145)
+t.check(s.items.corefragment.regional_modifiers_cached.only_core == 0.2 and s.items.liquidwater.regional_modifiers_cached.only_core == nil,
+  "event with items filter touches only the named items")
+
 t.finish()
