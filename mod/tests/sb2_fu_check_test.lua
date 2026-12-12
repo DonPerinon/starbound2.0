@@ -41,4 +41,16 @@ check.reset()
 t.expectError(function() check.missing(present, { schema_version = 1, dependencies = { { id = "X" } } }) end, "any_of_assets", "malformed dependency errors")
 t.expectError(function() check.missing(present, { schema_version = 1 }) end, "must be a list", "missing dependencies list errors")
 
+-- 8. vanilla engine bez root.assetExists: default detektor pouzije root.assetJson (KI-012)
+local savedRoot = root
+root = { assetJson = function(path)
+  if path == "/_FUversioning.config" then return { version = "6.5.8" } end
+  error("Could not read JSON asset " .. path)
+end }
+check.reset()
+t.check(#check.missing() == 0, "FU found via root.assetJson when assetExists is missing")
+root = { assetJson = function(path) error("Could not read JSON asset " .. path) end }
+t.check(#check.missing() == 1, "FU missing when assetJson cannot read the marker")
+root = savedRoot
+check.reset()
 t.finish()

@@ -28,10 +28,18 @@ local checked = nil -- cache: nil = nekontrolovane, true = vsetko pritomne
 
 -- Internal: default detektor assetov, v Starbounde root.assetExists.
 local function defaultExists(path)
-  if type(root) == "table" and type(root.assetExists) == "function" then
+  -- Vanilla Starbound nema root.assetExists (ma ho iba OpenStarbound); in-game beh
+  -- 2026-12-12 preto hlasil chybajuce FU, hoci bolo nacitane (KI-012). JSON asset
+  -- sa da overit cez root.assetJson v pcall; .lua/.png bez assetExists overit nevieme.
+  if type(root) ~= "table" then return nil end -- standalone, nevieme rozhodnut
+  if type(root.assetExists) == "function" then
     return root.assetExists(path) == true
   end
-  return nil -- engine API nedostupne (standalone), nevieme rozhodnut
+  if type(root.assetJson) == "function" and (path:match("%.config$") or path:match("%.json$")) then
+    local ok, value = pcall(root.assetJson, path)
+    return ok and value ~= nil
+  end
+  return nil
 end
 
 -- Public API (stable)
