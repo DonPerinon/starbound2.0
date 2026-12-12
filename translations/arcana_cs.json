@@ -4731,7 +4731,7 @@
    "status": "draft"
   },
   "/items/active/arcana_crew/crewcontract.config|/deathbringer/shortdescription": {
-   "cs": "Smlouva s posádkou: přinašeč smrti",
+   "cs": "Smlouva s posádkou: přinášeč smrti",
    "en": "Deathbringer Crew Contract",
    "status": "draft"
   },
@@ -4831,7 +4831,7 @@
    "status": "draft"
   },
   "/items/active/arcana_crew/crewcontract.config|/sunscalewarrior/shortdescription": {
-   "cs": "Smlouva: válečník Sunscale",
+   "cs": "Smlouva s posádkou: válečník Sunscale",
    "en": "Sunscale Warrior Crew Contract",
    "status": "draft"
   },
@@ -4841,7 +4841,7 @@
    "status": "draft"
   },
   "/items/active/arcana_crew/crewcontract.config|/vanguard/shortdescription": {
-   "cs": "Smlouva s posádkou: předvoj",
+   "cs": "Smlouva s posádkou: Předvoj",
    "en": "Vanguard Crew Contract",
    "status": "draft"
   },
@@ -5081,7 +5081,7 @@
    "status": "draft"
   },
   "/items/active/itemblacklist/itemblacklist.activeitem|/shortdescription": {
-   "cs": "^gray;Automatické mazání^reset;",
+   "cs": "^gray;Automatický koš^reset;",
    "en": "^gray;Auto Trash^reset;",
    "status": "draft"
   },
@@ -5101,7 +5101,7 @@
    "status": "draft"
   },
   "/items/active/shields/arcana_shield_arioforgedShield.activeitem|/shortdescription": {
-   "cs": "Štít z Arioforged",
+   "cs": "Ariokovaný štít",
    "en": "Arioforged Shield",
    "status": "draft"
   },
@@ -5281,7 +5281,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/arcana_stationtram_1.activeitem|/shortdescription": {
-   "cs": "Kolejová tramvaj",
+   "cs": "Tramvaj",
    "en": "Rail Tram",
    "status": "draft"
   },
@@ -5291,7 +5291,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/arcana_stationtram_2.activeitem|/shortdescription": {
-   "cs": "Kolejová tramvaj",
+   "cs": "Tramvaj",
    "en": "Rail Tram",
    "status": "draft"
   },
@@ -5301,7 +5301,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/arcana_stationtram_3.activeitem|/shortdescription": {
-   "cs": "Kolejová tramvaj",
+   "cs": "Tramvaj",
    "en": "Rail Tram",
    "status": "draft"
   },
@@ -6916,7 +6916,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_scythe_1/horizon_scythe_1.activeitem|/shortdescription": {
-   "cs": "Zkušební kosa",
+   "cs": "Testovací kosa",
    "en": "Test Scythe",
    "status": "draft"
   },
@@ -7036,7 +7036,7 @@
    "status": "draft"
   },
   "/items/active/weapons/luye_weapons/luye_dagger_1/luye_dagger_1.activeitem|/shortdescription": {
-   "cs": "Korrodiová dýka",
+   "cs": "Corrodiová dýka",
    "en": "Corrodium Dagger",
    "status": "draft"
   },
@@ -7061,7 +7061,7 @@
    "status": "draft"
   },
   "/items/active/weapons/luye_weapons/luye_glaive_1/luye_glaive_1.activeitem|/shortdescription": {
-   "cs": "Korrodiový glejv",
+   "cs": "Corrodiový glejv",
    "en": "Corrodium Glaive",
    "status": "draft"
   },
@@ -7076,7 +7076,7 @@
    "status": "draft"
   },
   "/items/active/weapons/luye_weapons/luye_moonBlade_1/luye_moonBlade_1.activeitem|/shortdescription": {
-   "cs": "Korrodiová měsíční čepel",
+   "cs": "Corrodiová měsíční čepel",
    "en": "Corrodium Moon Blade",
    "status": "draft"
   },
@@ -8651,7 +8651,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_aeternus/arcana_armor_aeternus.chest|/shortdescription": {
-   "cs": "Aeternus Shell",
+   "cs": "Krunýř Aeternus",
    "en": "Aeternus Shell",
    "status": "draft"
   },
@@ -9041,7 +9041,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_chevalier/arcana_armor_chevalier.legs|/shortdescription": {
-   "cs": "Spodek Chevalier",
+   "cs": "Spodní díl Chevalier",
    "en": "Chevalier Bottom",
    "status": "draft"
   },
@@ -9421,7 +9421,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_mistRider/arcana_armor_mistRider.chest|/shortdescription": {
-   "cs": "Zbroj Jezdce mlhy",
+   "cs": "Zbroj jezdce mlhy",
    "en": "Mist Rider's Armor",
    "status": "draft"
   },
@@ -9431,7 +9431,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_mistRider/arcana_armor_mistRider.head|/shortdescription": {
-   "cs": "Kápě Jezdce mlhy",
+   "cs": "Kápě jezdce mlhy",
    "en": "Mist Rider's Hood",
    "status": "draft"
   },
@@ -9441,7 +9441,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_mistRider/arcana_armor_mistRider.legs|/shortdescription": {
-   "cs": "Nohavice Jezdce mlhy",
+   "cs": "Nohavice jezdce mlhy",
    "en": "Mist Rider's Greaves",
    "status": "draft"
   },
@@ -9541,7 +9541,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_pearlKnight/arcana_armor_pearlKnight.chest|/shortdescription": {
-   "cs": "Hrudní plát Perlového rytíře",
+   "cs": "Kyrys perlového rytíře",
    "en": "Pearl Knight's Breastplate",
    "status": "draft"
   },
@@ -9551,7 +9551,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_pearlKnight/arcana_armor_pearlKnight.head|/shortdescription": {
-   "cs": "Helma Perlového rytíře",
+   "cs": "Helma perlového rytíře",
    "en": "Pearl Knight's Helm",
    "status": "draft"
   },
@@ -9561,7 +9561,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_pearlKnight/arcana_armor_pearlKnight.legs|/shortdescription": {
-   "cs": "Stehenní kryty Perlového rytíře",
+   "cs": "Tasety perlového rytíře",
    "en": "Pearl Knight's Tassets",
    "status": "draft"
   },
@@ -9801,7 +9801,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_sleepwalker/arcana_armor_sleepwalker.chest|/shortdescription": {
-   "cs": "Bunda Náměsíčníka",
+   "cs": "Bunda náměsíčníka",
    "en": "Sleepwalker Jacket",
    "status": "draft"
   },
@@ -9811,7 +9811,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_sleepwalker/arcana_armor_sleepwalker.head|/shortdescription": {
-   "cs": "Helma Náměsíčníka",
+   "cs": "Helma náměsíčníka",
    "en": "Sleepwalker Helmet",
    "status": "draft"
   },
@@ -9821,7 +9821,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_sleepwalker/arcana_armor_sleepwalker.legs|/shortdescription": {
-   "cs": "Nohavice Náměsíčníka",
+   "cs": "Nohavice náměsíčníka",
    "en": "Sleepwalker Leggings",
    "status": "draft"
   },
@@ -9891,7 +9891,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_arcaneEPP/arcana_back_arcaneEPP.back|/shortdescription": {
-   "cs": "Arkánský EPP",
+   "cs": "Arkánní EPP",
    "en": "Arcane EPP",
    "status": "draft"
   },
@@ -10611,7 +10611,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_oceanivynymphhat/arcana_head_oceanivynymphhat.head|/shortdescription": {
-   "cs": "Čepec nymfy břečťanu",
+   "cs": "Klobouk nymfy břečťanu",
    "en": "Ocean Ivy Nymph Hat",
    "status": "draft"
   },
@@ -10691,7 +10691,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_sandwormmaw/arcana_head_sandwormmaw.head|/shortdescription": {
-   "cs": "Tlama červa",
+   "cs": "Tlama písečného červa",
    "en": "Sandworm Maw",
    "status": "draft"
   },
@@ -10891,7 +10891,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_electromage/arcana_armor_electromage.chest|/shortdescription": {
-   "cs": "Pláště elektromága",
+   "cs": "Oděv elektromága",
    "en": "Electromage's Coverings",
    "status": "draft"
   },
@@ -11231,7 +11231,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.legs|/shortdescription": {
-   "cs": "Kalhoty Erexeno",
+   "cs": "Nohavice Erexeno",
    "en": "Erexeno Leggings",
    "status": "draft"
   },
@@ -11261,7 +11261,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_nordwolf/arcana_armor_exousia_nordwolf.legs|/shortdescription": {
-   "cs": "Kalhoty Nordwolf",
+   "cs": "Nohavice Nordwolf",
    "en": "Nordwolf Leggings",
    "status": "draft"
   },
@@ -11291,7 +11291,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_soldat/arcana_armor_exousia_soldat.legs|/shortdescription": {
-   "cs": "Kalhoty Soldat",
+   "cs": "Nohavice Soldat",
    "en": "Soldat Leggings",
    "status": "draft"
   },
@@ -11321,7 +11321,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_wachter/arcana_armor_exousia_wachter.legs|/shortdescription": {
-   "cs": "Kalhoty Wachter",
+   "cs": "Nohavice Wachter",
    "en": "Wachter Leggings",
    "status": "draft"
   },
@@ -11681,7 +11681,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.legs|/shortdescription": {
-   "cs": "Kalhoty Cryocraze",
+   "cs": "Nohavice Cryocraze",
    "en": "Cryocraze Leggings",
    "status": "draft"
   },
@@ -11711,7 +11711,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_demise/arcana_armor_demise.legs|/shortdescription": {
-   "cs": "Kalhoty Demise",
+   "cs": "Nohavice Demise",
    "en": "Demise Leggings",
    "status": "draft"
   },
@@ -11741,7 +11741,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.legs|/shortdescription": {
-   "cs": "Kalhoty Erexeno",
+   "cs": "Nohavice Erexeno",
    "en": "Erexeno Leggings",
    "status": "draft"
   },
@@ -11831,7 +11831,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.legs|/shortdescription": {
-   "cs": "Kalhoty osvoboditele",
+   "cs": "Nohavice osvoboditele",
    "en": "Liberator Leggings",
    "status": "draft"
   },
@@ -11841,7 +11841,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.chest|/shortdescription": {
-   "cs": "Uniforma omenkýrie",
+   "cs": "Uniforma Omenkyrie",
    "en": "Omenkyrie Uniform",
    "status": "draft"
   },
@@ -11851,7 +11851,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.head|/shortdescription": {
-   "cs": "Maska omenkýrie",
+   "cs": "Maska Omenkyrie",
    "en": "Omenkyrie Mask",
    "status": "draft"
   },
@@ -11861,7 +11861,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.legs|/shortdescription": {
-   "cs": "Kalhoty omenkýrie",
+   "cs": "Kalhoty Omenkyrie",
    "en": "Omenkyrie Pants",
    "status": "draft"
   },
@@ -11891,7 +11891,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_onyx/arcana_armor_onyx.legs|/shortdescription": {
-   "cs": "Onyxové kalhoty",
+   "cs": "Onyxové nohavice",
    "en": "Onyx Leggings",
    "status": "draft"
   },
@@ -11921,7 +11921,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.legs|/shortdescription": {
-   "cs": "Kalhoty Pyrocraze",
+   "cs": "Nohavice Pyrocraze",
    "en": "Pyrocraze Leggings",
    "status": "draft"
   },
@@ -11951,7 +11951,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.legs|/shortdescription": {
-   "cs": "Kalhoty Voltabolt",
+   "cs": "Nohavice Voltabolt",
    "en": "Voltabolt Leggings",
    "status": "draft"
   },
@@ -12071,7 +12071,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.legs|/shortdescription": {
-   "cs": "Kalhoty Heishe",
+   "cs": "Nohavice Heishe",
    "en": "Heishe Leggings",
    "status": "draft"
   },
@@ -12131,7 +12131,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_shuying/arcana_armor_shuying.legs|/shortdescription": {
-   "cs": "Kalhoty Shuying",
+   "cs": "Nohavice Shuying",
    "en": "Shuying Leggings",
    "status": "draft"
   },
@@ -12481,7 +12481,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_gearsS8E/arcana_armor_gearsS8E.legs|/shortdescription": {
-   "cs": "Kalhoty Gearshift",
+   "cs": "Nohavice Gearshift",
    "en": "Gearshift Leggings",
    "status": "draft"
   },
@@ -12676,7 +12676,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_halcyon.augment|/shortdescription": {
-   "cs": "Zlatý klíč - Halcyon",
+   "cs": "Pozlacený klíč - Halcyon",
    "en": "Gilded Key - Halcyon",
    "status": "draft"
   },
@@ -12706,7 +12706,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_raven.augment|/shortdescription": {
-   "cs": "Zlatý klíč - Raven",
+   "cs": "Pozlacený klíč - Raven",
    "en": "Gilded Key - Raven",
    "status": "draft"
   },
@@ -13206,7 +13206,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_bossdrops/arcana_misc_lunarInsignia.item|/shortdescription": {
-   "cs": "Insignie Lunar",
+   "cs": "Lunární insignie",
    "en": "Lunar Insignia",
    "status": "draft"
   },
@@ -13496,7 +13496,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_essence/arcana_essence_poisonEssence.item|/shortdescription": {
-   "cs": "Jedová esence",
+   "cs": "Jedovatá esence",
    "en": "Poison Essence",
    "status": "draft"
   },
@@ -14006,7 +14006,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/allslainbreakfast.consumable|/shortdescription": {
-   "cs": "Snídaně Všech zabitých",
+   "cs": "Snídaně všech zabitých",
    "en": "All Slain Breakfast",
    "status": "draft"
   },
@@ -14186,7 +14186,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_keys/arcana_key_keyRune.item|/shortdescription": {
-   "cs": "Světelná runa-klíč",
+   "cs": "Světelná klíčová runa",
    "en": "Light Keyrune",
    "status": "draft"
   },
@@ -14316,7 +14316,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_behestDongle.item|/shortdescription": {
-   "cs": "Behest obvod",
+   "cs": "Obvod Behest",
    "en": "Behest Circuit",
    "status": "draft"
   },
@@ -14336,7 +14336,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_brassgoldMaterial.item|/shortdescription": {
-   "cs": "Brassgold",
+   "cs": "Materiál Brassgold",
    "en": "Brassgold Material",
    "status": "draft"
   },
@@ -14346,7 +14346,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_ceruleanComponent.item|/shortdescription": {
-   "cs": "^#fffffe;Cerulová součástka^reset;",
+   "cs": "^#fffffe;Blankytná součástka^reset;",
    "en": "^#fffffe;Cerulean Component^reset;",
    "status": "draft"
   },
@@ -14576,7 +14576,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_neoCell.item|/shortdescription": {
-   "cs": "Neo článek",
+   "cs": "Článek Neo",
    "en": "Neo Cell",
    "status": "draft"
   },
@@ -14646,7 +14646,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_preceptDongle.item|/shortdescription": {
-   "cs": "Precept klíč",
+   "cs": "Klíč Precept",
    "en": "Precept Dongle",
    "status": "draft"
   },
@@ -15056,7 +15056,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_ores/arcana_ore_rawDiathrylium.item|/shortdescription": {
-   "cs": "Surový diathryl",
+   "cs": "Surové diathrylium",
    "en": "Raw Diathrylium",
    "status": "draft"
   },
@@ -15486,7 +15486,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/arcana_mech_anubis_body.item|/shortdescription": {
-   "cs": "Tělo mecha Anubis",
+   "cs": "Tělo Mecha Anubis",
    "en": "Anubis Mech Body",
    "status": "draft"
   },
@@ -15556,7 +15556,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_neoNanopack.consumable|/shortdescription": {
-   "cs": "^#ffffff;Neo nanopack^reset;",
+   "cs": "^#ffffff;Nanopack Neo^reset;",
    "en": "^#ffffff;Neo Nanopack^reset;",
    "status": "draft"
   },
@@ -15636,7 +15636,7 @@
    "status": "draft"
   },
   "/items/generic/workshop_crafting/workshop_crafting_coreUnit.item|/shortdescription": {
-   "cs": "Jádrový díl",
+   "cs": "Jádrová jednotka",
    "en": "Core Unit",
    "status": "draft"
   },
@@ -15836,7 +15836,7 @@
    "status": "draft"
   },
   "/items/materials/aeon_tile3.matitem|/shortdescription": {
-   "cs": "Panel Aeon z tmavé mosazi",
+   "cs": "Tmavý mosazný panel Aeon",
    "en": "Aeon Dark Brass Panel",
    "status": "draft"
   },
@@ -16146,7 +16146,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_spectwing_tile1.matitem|/shortdescription": {
-   "cs": "Bledý panel Nether",
+   "cs": "Bledý netherský panel",
    "en": "Pale Nether Panel",
    "status": "draft"
   },
@@ -16156,7 +16156,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_spectwing_tile10.matitem|/shortdescription": {
-   "cs": "Šikmé dřevo Nether",
+   "cs": "Šikmé netherské dřevo",
    "en": "Nether Sloped Wood",
    "status": "draft"
   },
@@ -16166,7 +16166,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_spectwing_tile11.matitem|/shortdescription": {
-   "cs": "Hladká prkna Nether",
+   "cs": "Hladká netherská prkna",
    "en": "Nether Smooth Planks",
    "status": "draft"
   },
@@ -16186,7 +16186,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_spectwing_tile13.matitem|/shortdescription": {
-   "cs": "Okenní dlaždice Nether",
+   "cs": "Netherská okenní dlaždice",
    "en": "Nether Window Tile",
    "status": "draft"
   },
@@ -18081,7 +18081,7 @@
    "status": "draft"
   },
   "/items/materials/geoelectra_tile3.matitem|/shortdescription": {
-   "cs": "Neo zeď ze synthitu",
+   "cs": "Zeď Neo ze synthitu",
    "en": "Neo Synthite Wall",
    "status": "draft"
   },
@@ -18361,7 +18361,7 @@
    "status": "draft"
   },
   "/items/materials/horizon_tile13.matitem|/shortdescription": {
-   "cs": "Trubka Viotech",
+   "cs": "Laboratorní trubka Viotech",
    "en": "Viotech Lab Pipe",
    "status": "draft"
   },
@@ -18741,7 +18741,7 @@
    "status": "draft"
   },
   "/items/materials/monarch_tile5.matitem|/shortdescription": {
-   "cs": "Kamenná cihla Paláce",
+   "cs": "Kamenná cihla paláce",
    "en": "Palace Stone Brick",
    "status": "draft"
   },
@@ -18751,7 +18751,7 @@
    "status": "draft"
   },
   "/items/materials/monarch_tile6.matitem|/shortdescription": {
-   "cs": "Těžká cihla Paláce",
+   "cs": "Těžká cihla paláce",
    "en": "Palace Heavy Brick",
    "status": "draft"
   },
@@ -18761,7 +18761,7 @@
    "status": "draft"
   },
   "/items/materials/monarch_tile7.matitem|/shortdescription": {
-   "cs": "Kamenný sloup Paláce",
+   "cs": "Kamenný sloup paláce",
    "en": "Palace Stone Pillar",
    "status": "draft"
   },
@@ -18771,7 +18771,7 @@
    "status": "draft"
   },
   "/items/materials/monarch_tile8.matitem|/shortdescription": {
-   "cs": "Zeď Paláce",
+   "cs": "Zeď paláce",
    "en": "Palace Wall",
    "status": "draft"
   },
@@ -18781,7 +18781,7 @@
    "status": "draft"
   },
   "/items/materials/monarch_tile9.matitem|/shortdescription": {
-   "cs": "Kamenný plot Paláce",
+   "cs": "Kamenný plot paláce",
    "en": "Palace Stone Fence",
    "status": "draft"
   },
@@ -19821,7 +19821,7 @@
    "status": "draft"
   },
   "/items/materials/volcanicCave_tile1.matitem|/shortdescription": {
-   "cs": "Sopečná skála",
+   "cs": "Sopečná hornina",
    "en": "Volcanic Rock",
    "status": "draft"
   },
@@ -19871,7 +19871,7 @@
    "status": "draft"
   },
   "/items/materials/workshop_tile12.matitem|/shortdescription": {
-   "cs": "Alt. strojní panel",
+   "cs": "Alternativní strojní panel",
    "en": "Alt Machinery Panel",
    "status": "draft"
   },
@@ -19901,7 +19901,7 @@
    "status": "draft"
   },
   "/items/materials/workshop_tile3.matitem|/shortdescription": {
-   "cs": "Oranžová zeď Dílny",
+   "cs": "Oranžová zeď dílny",
    "en": "Orange Workshop Wall",
    "status": "draft"
   },
@@ -19921,7 +19921,7 @@
    "status": "draft"
   },
   "/items/materials/workshop_tile5.matitem|/shortdescription": {
-   "cs": "Kovová podlaha Dílny",
+   "cs": "Kovová podlaha dílny",
    "en": "Workshop Metal Flooring",
    "status": "draft"
   },
@@ -19931,7 +19931,7 @@
    "status": "draft"
   },
   "/items/materials/workshop_tile6.matitem|/shortdescription": {
-   "cs": "Kovová podpěra Dílny",
+   "cs": "Kovová podpěra dílny",
    "en": "Workshop Metal Support",
    "status": "draft"
   },
@@ -20321,7 +20321,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_ghostCat/arcana_monster_ghostCat.monstertype|/shortdescription": {
-   "cs": "Duchovní kočka",
+   "cs": "Přízračná kočka",
    "en": "Ghost Cat",
    "status": "draft"
   },
@@ -24236,7 +24236,7 @@
    "status": "draft"
   },
   "/objects/arcana/abyssal/pillar_1/arcana_abyssal_pillar_1.object|/shortdescription": {
-   "cs": "Voidstonový monolit",
+   "cs": "Monolit z kamene prázdnoty",
    "en": "Voidstone Monolith",
    "status": "draft"
   },
@@ -24356,7 +24356,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeolus/painting_2/aeolus_painting_2.object|/shortdescription": {
-   "cs": "Pružina",
+   "cs": "Jaro",
    "en": "Spring",
    "status": "draft"
   },
@@ -24536,7 +24536,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeon/deco_1/arcana_aeon_deco_1.object|/shortdescription": {
-   "cs": "Velké kolo",
+   "cs": "Velké ozubené kolo",
    "en": "Large Gear",
    "status": "draft"
   },
@@ -24546,7 +24546,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeon/deco_2/arcana_aeon_deco_2.object|/shortdescription": {
-   "cs": "Aeon – hodinový stroj",
+   "cs": "Hodinový stroj Aeon",
    "en": "Aeon Clockwork",
    "status": "draft"
   },
@@ -24736,7 +24736,7 @@
    "status": "draft"
   },
   "/objects/arcana/anarkyons/storage_8/arcana_anarkyons_storage_8.object|/shortdescription": {
-   "cs": "Černá lab. police",
+   "cs": "Černá laboratorní police",
    "en": "Black Lab Shelf",
    "status": "draft"
   },
@@ -25046,7 +25046,7 @@
    "status": "draft"
   },
   "/objects/arcana/archaic/storage_5/arcana_archaic_storage_5.object|/shortdescription": {
-   "cs": "Archaický hrob",
+   "cs": "Archaická hrobka",
    "en": "Archaic Tomb",
    "status": "draft"
   },
@@ -25316,7 +25316,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/deco_8/arcana_astral_deco_8.object|/shortdescription": {
-   "cs": "Plot s rostlinami",
+   "cs": "Plot z pouštních rostlin",
    "en": "Arid Plant Fence",
    "status": "draft"
   },
@@ -25431,7 +25431,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/pot_1/arcana_astral_pot_1.object|/shortdescription": {
-   "cs": "Vysoká azurová nádoba",
+   "cs": "Vysoký azurový hrnec",
    "en": "Tall Azure Pot",
    "status": "draft"
   },
@@ -25476,7 +25476,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/pot_2/arcana_astral_pot_2.object|/shortdescription": {
-   "cs": "Dekorativní azurová nádoba",
+   "cs": "Dekorativní azurový hrnec",
    "en": "Decorative Azure Pot",
    "status": "draft"
   },
@@ -25521,7 +25521,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/pot_3/arcana_astral_pot_3.object|/shortdescription": {
-   "cs": "Široká azurová nádoba",
+   "cs": "Široký azurový hrnec",
    "en": "Wide Azure Pot",
    "status": "draft"
   },
@@ -25531,7 +25531,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/storage_1/arcana_astral_storage_1.object|/shortdescription": {
-   "cs": "Astrální stůl",
+   "cs": "Astrální psací stůl",
    "en": "Astral Desk",
    "status": "draft"
   },
@@ -25811,7 +25811,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/wireddeco_7/arcana_astral_wireddeco_7.object|/shortdescription": {
-   "cs": "Astrální pojistky",
+   "cs": "Astrální pojistková skříň",
    "en": "Astral Fuse Box",
    "status": "draft"
   },
@@ -26096,32 +26096,32 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_4/arcana_aurea_deco_4.object|/description": {
-   "cs": "Jednoduchá, ale účinná lodní střílna.",
+   "cs": "Jednoduchá, ale účinná lodní věž.",
    "en": "A simple but effective ship turret.",
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_4/arcana_aurea_deco_4.object|/shortdescription": {
-   "cs": "Lodní střílna Aurea",
+   "cs": "Lodní věž Aurea",
    "en": "Aurea Ship Turret",
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_4/arcana_aurea_deco_4_1.object|/description": {
-   "cs": "Jednoduchá, ale účinná lodní střílna.",
+   "cs": "Jednoduchá, ale účinná lodní věž.",
    "en": "A simple but effective ship turret.",
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_4/arcana_aurea_deco_4_1.object|/shortdescription": {
-   "cs": "Lodní střílna Aurea",
+   "cs": "Lodní věž Aurea",
    "en": "Aurea Ship Turret",
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_4/arcana_aurea_deco_4_2.object|/description": {
-   "cs": "Jednoduchá, ale účinná lodní střílna.",
+   "cs": "Jednoduchá, ale účinná lodní věž.",
    "en": "A simple but effective ship turret.",
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_4/arcana_aurea_deco_4_2.object|/shortdescription": {
-   "cs": "Lodní střílna Aurea",
+   "cs": "Lodní věž Aurea",
    "en": "Aurea Ship Turret",
    "status": "draft"
   },
@@ -26151,7 +26151,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/deco_7/arcana_aurea_deco_7.object|/shortdescription": {
-   "cs": "Bariéra nebezpečí",
+   "cs": "Výstražná bariéra",
    "en": "Hazard Barrier",
    "status": "draft"
   },
@@ -26276,7 +26276,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/shortdescription": {
-   "cs": "Konzole technik",
+   "cs": "Konzole výbavy techů",
    "en": "Equip Tech Console",
    "status": "draft"
   },
@@ -26421,7 +26421,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_4/arcana_aurea_npc_4.object|/shortdescription": {
-   "cs": "Klobouky",
+   "cs": "Obchod s klobouky",
    "en": "Hat Shop",
    "status": "draft"
   },
@@ -26591,7 +26591,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/storage_7/arcana_aurea_storage_7.object|/shortdescription": {
-   "cs": "Nástěnná skříňka Aurea",
+   "cs": "Nástěnná skříň Aurea",
    "en": "Aurea Wall Cabinet",
    "status": "draft"
   },
@@ -26601,7 +26601,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/storage_8/arcana_aurea_storage_8.object|/shortdescription": {
-   "cs": "Lodní skříňka Aurea",
+   "cs": "Lodní skříň Aurea",
    "en": "Aurea Ship Cabinet",
    "status": "draft"
   },
@@ -26611,7 +26611,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/storage_8/arcana_aurea_storage_8_1.object|/shortdescription": {
-   "cs": "Lodní skříňka Aurea",
+   "cs": "Lodní skříň Aurea",
    "en": "Aurea Ship Cabinet",
    "status": "draft"
   },
@@ -26716,7 +26716,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_geoelectra/arcana_biome_plant_geoelectra_1.object|/shortdescription": {
-   "cs": "Geoelektrická skála",
+   "cs": "Hornina Geoelectra",
    "en": "Geoelectra Rock",
    "status": "draft"
   },
@@ -26726,7 +26726,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_geoelectra/arcana_biome_plant_geoelectra_2.object|/shortdescription": {
-   "cs": "Geoelektrická skála",
+   "cs": "Hornina Geoelectra",
    "en": "Geoelectra Rock",
    "status": "draft"
   },
@@ -26736,7 +26736,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_geoelectra/arcana_biome_plant_geoelectra_3.object|/shortdescription": {
-   "cs": "Geoelektrická skála",
+   "cs": "Hornina Geoelectra",
    "en": "Geoelectra Rock",
    "status": "draft"
   },
@@ -26746,7 +26746,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_geoelectra/arcana_biome_plant_geoelectra_4.object|/shortdescription": {
-   "cs": "Geoelektrická skála",
+   "cs": "Hornina Geoelectra",
    "en": "Geoelectra Rock",
    "status": "draft"
   },
@@ -26791,7 +26791,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_1.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -26836,7 +26836,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_2.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -26881,7 +26881,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_3.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -26926,7 +26926,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_4.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -26971,7 +26971,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_5.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -27091,7 +27091,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/bed_1/bleuark_bed_1.object|/shortdescription": {
-   "cs": "Mořská postel",
+   "cs": "Postel z mořského kamene",
    "en": "Seastone Bed",
    "status": "draft"
   },
@@ -27101,7 +27101,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/bed_2/bleuark_bed_2.object|/shortdescription": {
-   "cs": "Dlouhá mořská postel",
+   "cs": "Dlouhá postel z mořského kamene",
    "en": "Long Seastone Bed",
    "status": "draft"
   },
@@ -27391,7 +27391,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_12/bleuark_deco_12.object|/shortdescription": {
-   "cs": "Zapečetěné arkové greeble",
+   "cs": "Zapečetěný greeble Archy",
    "en": "Sealed Ark Greeble",
    "status": "draft"
   },
@@ -27401,7 +27401,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_13/bleuark_deco_13.object|/shortdescription": {
-   "cs": "Zapečetěné arkové greeble",
+   "cs": "Zapečetěný greeble Archy",
    "en": "Sealed Ark Greeble",
    "status": "draft"
   },
@@ -27471,7 +27471,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_2/bleuark_deco_2.object|/shortdescription": {
-   "cs": "Nástěnný displej s číší",
+   "cs": "Nástěnná vitrína s číší",
    "en": "Chalice Wall Display",
    "status": "draft"
   },
@@ -27601,7 +27601,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/light_4/bleuark_light_4.object|/shortdescription": {
-   "cs": "Tajemný rozcestník",
+   "cs": "Arkánní rozcestník",
    "en": "Arcane Signpost",
    "status": "draft"
   },
@@ -27721,7 +27721,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/storage_1/bleuark_storage_1.object|/shortdescription": {
-   "cs": "Skříňka Bleuark",
+   "cs": "Skříň Bleuark",
    "en": "Bleuark Cabinet",
    "status": "draft"
   },
@@ -27801,7 +27801,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/storage_8/bleuark_storage_8.object|/shortdescription": {
-   "cs": "Truhla z krystalu Atla",
+   "cs": "Mořská truhla Atla",
    "en": "Atla Sea Chest",
    "status": "draft"
   },
@@ -28136,7 +28136,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcooldesk/arcana_carnival_apexcooldesk.object|/shortdescription": {
-   "cs": "Skvělý stůl",
+   "cs": "Skvělý psací stůl",
    "en": "Cool Desk",
    "status": "draft"
   },
@@ -28526,7 +28526,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/deco_23/arcana_catacomb_deco_23.object|/shortdescription": {
-   "cs": "Obnošená nástěnka",
+   "cs": "Ošoupaná nástěnka",
    "en": "Worn Notice Board",
    "status": "draft"
   },
@@ -28536,7 +28536,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/deco_24/arcana_catacomb_deco_24.object|/shortdescription": {
-   "cs": "Obnošený psací stůl",
+   "cs": "Ošoupaný dřevěný psací stůl",
    "en": "Worn Wooden Desk",
    "status": "draft"
   },
@@ -28706,7 +28706,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/pot_1/arcana_catacomb_pot_1.object|/shortdescription": {
-   "cs": "Džbán z katakomb",
+   "cs": "Urna z katakomb",
    "en": "Catacomb Ash Jar",
    "status": "draft"
   },
@@ -28716,7 +28716,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/pot_2/arcana_catacomb_pot_2.object|/shortdescription": {
-   "cs": "Džbán z katakomb",
+   "cs": "Urna z katakomb",
    "en": "Catacomb Ash Jar",
    "status": "draft"
   },
@@ -28796,7 +28796,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/storage_8/arcana_catacomb_storage_8.object|/shortdescription": {
-   "cs": "Tmavá dřevěná skříňka",
+   "cs": "Tmavá dřevěná skříň",
    "en": "Dark Wooden Cabinet",
    "status": "draft"
   },
@@ -29256,7 +29256,7 @@
    "status": "draft"
   },
   "/objects/arcana/elysia/table_2/elysia_table_2.object|/shortdescription": {
-   "cs": "Resortový stůl",
+   "cs": "Resortový psací stůl",
    "en": "Resort Desk",
    "status": "draft"
   },
@@ -29786,7 +29786,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/storage_2/arcana_exousia_general_storage_2.object|/shortdescription": {
-   "cs": "Malá skříňka Exoslate",
+   "cs": "Malá skříň Exoslate",
    "en": "Exoslate Small Cabinet",
    "status": "draft"
   },
@@ -29796,7 +29796,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/storage_3/arcana_exousia_general_storage_3.object|/shortdescription": {
-   "cs": "Vysoká skříňka Exoslate",
+   "cs": "Vysoká skříň Exoslate",
    "en": "Exoslate Tall Cabinet",
    "status": "draft"
   },
@@ -29816,7 +29816,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/storage_5/arcana_exousia_general_storage_5.object|/shortdescription": {
-   "cs": "Skříňka Exoslate na zboží",
+   "cs": "Skříň Exoslate na zboží",
    "en": "Exoslate Goods Cabinet",
    "status": "draft"
   },
@@ -29826,7 +29826,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/storage_6/arcana_exousia_general_storage_6.object|/shortdescription": {
-   "cs": "Skříňka Exoslate na EPP",
+   "cs": "Skříň Exoslate na EPP",
    "en": "Exoslate EPP Cabinet",
    "status": "draft"
   },
@@ -29946,7 +29946,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/medical/storage_1/arcana_exousia_medical_storage_1.object|/shortdescription": {
-   "cs": "Zdravotnická skříňka",
+   "cs": "Zdravotnická skříň",
    "en": "Medical Cabinet",
    "status": "draft"
   },
@@ -29956,7 +29956,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/medical/storage_2/arcana_exousia_medical_storage_2.object|/shortdescription": {
-   "cs": "Vysoká zdravotnická skříňka",
+   "cs": "Vysoká zdravotnická skříň",
    "en": "Medical Tall Cabinet",
    "status": "draft"
   },
@@ -30066,7 +30066,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/modern/deco_7/arcana_exousia_modern_deco_7.object|/shortdescription": {
-   "cs": "Nástěnná skříňka",
+   "cs": "Nástěnná skříň",
    "en": "Wall Cabinet",
    "status": "draft"
   },
@@ -30076,7 +30076,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/modern/deco_8/arcana_exousia_modern_deco_8.object|/shortdescription": {
-   "cs": "Nástěnná skříňka",
+   "cs": "Nástěnná skříň",
    "en": "Wall Cabinet",
    "status": "draft"
   },
@@ -30206,7 +30206,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/modern/storage_3/arcana_exousia_modern_storage_3.object|/shortdescription": {
-   "cs": "Moderní nástěnná skříňka",
+   "cs": "Moderní nástěnná skříň",
    "en": "Modern Wall Cabinet",
    "status": "draft"
   },
@@ -30226,7 +30226,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/modern/storage_5/arcana_exousia_modern_storage_5.object|/shortdescription": {
-   "cs": "Moderní skříňka nad lednici",
+   "cs": "Moderní skříň nad lednicí",
    "en": "Modern Fridge Cabinet",
    "status": "draft"
   },
@@ -30256,7 +30256,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/modern/storage_8/arcana_exousia_modern_storage_8.object|/shortdescription": {
-   "cs": "Moderní skříňka nad lednici",
+   "cs": "Moderní skříň nad lednicí",
    "en": "Modern Fridge Cabinet",
    "status": "draft"
   },
@@ -30616,7 +30616,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/science/chair_2/arcana_exousia_science_chair_2.object|/shortdescription": {
-   "cs": "Červená lab. židle",
+   "cs": "Červená laboratorní židle",
    "en": "Lab Red Chair",
    "status": "draft"
   },
@@ -30626,7 +30626,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/science/crate_1/arcana_exousia_science_crate_1.object|/shortdescription": {
-   "cs": "Laboratorní bedna",
+   "cs": "Exousijská laboratorní bedna",
    "en": "Exousian Lab Crate",
    "status": "draft"
   },
@@ -30811,22 +30811,22 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/ship/deco_1/arcana_exousia_ship_deco_1.object|/description": {
-   "cs": "Dekorativní lodní střílna.",
+   "cs": "Dekorativní lodní věž.",
    "en": "A decorative ship turret.",
    "status": "draft"
   },
   "/objects/arcana/exousia/ship/deco_1/arcana_exousia_ship_deco_1.object|/shortdescription": {
-   "cs": "Horní lodní střílna",
+   "cs": "Horní lodní věž",
    "en": "Ship Turret Top",
    "status": "draft"
   },
   "/objects/arcana/exousia/ship/deco_2/arcana_exousia_ship_deco_2.object|/description": {
-   "cs": "Dekorativní lodní střílna.",
+   "cs": "Dekorativní lodní věž.",
    "en": "A decorative ship turret.",
    "status": "draft"
   },
   "/objects/arcana/exousia/ship/deco_2/arcana_exousia_ship_deco_2.object|/shortdescription": {
-   "cs": "Spodní lodní střílna",
+   "cs": "Spodní lodní věž",
    "en": "Ship Turret Bottom",
    "status": "draft"
   },
@@ -31006,7 +31006,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/tech/wireddeco_10/arcana_exousia_tech_wireddeco_10.object|/shortdescription": {
-   "cs": "Komunikační panel",
+   "cs": "Nástěnný komunikační panel",
    "en": "Wall Comm Panel",
    "status": "draft"
   },
@@ -31656,7 +31656,7 @@
    "status": "draft"
   },
   "/objects/arcana/gaea/deco_4/gaea_deco_4.object|/shortdescription": {
-   "cs": "Stavba ze Svěžích ruin",
+   "cs": "Stavba ze svěžích ruin",
    "en": "Verdant Ruin Structure",
    "status": "draft"
   },
@@ -31736,7 +31736,7 @@
    "status": "draft"
   },
   "/objects/arcana/gaea/storage_1/gaea_storage_1.object|/shortdescription": {
-   "cs": "Truhla z florastone",
+   "cs": "Truhla z florakamene",
    "en": "Florastone Chest",
    "status": "draft"
   },
@@ -31976,7 +31976,7 @@
    "status": "draft"
   },
   "/objects/arcana/gilded/light_1/arcana_gilded_light_1.object|/shortdescription": {
-   "cs": "Pozlacený stojan",
+   "cs": "Pozlacený stojan na pochodeň",
    "en": "Gilded Torch Stand",
    "status": "draft"
   },
@@ -32101,7 +32101,7 @@
    "status": "draft"
   },
   "/objects/arcana/gilten/storage_1/arcana_gilten_storage_1.object|/shortdescription": {
-   "cs": "Dlouhá giltenská skříňka",
+   "cs": "Dlouhá giltenská skříň",
    "en": "Gilten Long Cabinet",
    "status": "draft"
   },
@@ -32361,7 +32361,7 @@
    "status": "draft"
   },
   "/objects/arcana/havencrest/painting_1/havencrest_painting_1.object|/shortdescription": {
-   "cs": "Soumrak",
+   "cs": "Západ slunce",
    "en": "Sunset",
    "status": "draft"
   },
@@ -32401,7 +32401,7 @@
    "status": "draft"
   },
   "/objects/arcana/havencrest/storage_2/havencrest_storage_2.object|/shortdescription": {
-   "cs": "Skříňka z oázy",
+   "cs": "Skříň z oázy",
    "en": "Oasis Cabinet",
    "status": "draft"
   },
@@ -32631,7 +32631,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/deco_3/horizon_deco_3.object|/shortdescription": {
-   "cs": "Fialový MPŽ",
+   "cs": "Fialový LSP",
    "en": "Purple LSP",
    "status": "draft"
   },
@@ -32751,7 +32751,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/monitor_2/horizon_monitor_2.object|/shortdescription": {
-   "cs": "Střední info obrazovka",
+   "cs": "Střední informační obrazovka",
    "en": "Medium Info Screen",
    "status": "draft"
   },
@@ -32781,7 +32781,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/painting_3/horizon_painting_3.object|/shortdescription": {
-   "cs": "Síť",
+   "cs": "Pavučina",
    "en": "Web",
    "status": "draft"
   },
@@ -32821,7 +32821,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/storage_4/horizon_storage_4.object|/shortdescription": {
-   "cs": "Skříňka Horizon",
+   "cs": "Skříň Horizon",
    "en": "Horizon Cabinet",
    "status": "draft"
   },
@@ -33481,7 +33481,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/pot_1/arcana_lunar_pot_1.object|/shortdescription": {
-   "cs": "Vysoká lunární nádoba",
+   "cs": "Vysoký lunární hrnec",
    "en": "Tall Lunar Pot",
    "status": "draft"
   },
@@ -33526,7 +33526,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/pot_2/arcana_lunar_pot_2.object|/shortdescription": {
-   "cs": "Dekorativní lunární nádoba",
+   "cs": "Dekorativní lunární hrnec",
    "en": "Decorative Lunar Pot",
    "status": "draft"
   },
@@ -33571,7 +33571,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/pot_3/arcana_lunar_pot_3.object|/shortdescription": {
-   "cs": "Široká azurová nádoba",
+   "cs": "Široký azurový hrnec",
    "en": "Wide Azure Pot",
    "status": "draft"
   },
@@ -33641,7 +33641,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/storage_7/arcana_lunar_storage_7.object|/shortdescription": {
-   "cs": "Skříňka Kuromatsu na různé věci",
+   "cs": "Skříň Kuromatsu na různé věci",
    "en": "Kuromatsu Misc Cabinet",
    "status": "draft"
   },
@@ -33961,7 +33961,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/deco_1/arcana_luye_deco_1.object|/shortdescription": {
-   "cs": "Stojan na sekery",
+   "cs": "Stojan na sekery Luye",
    "en": "Luye Axe Rack",
    "status": "draft"
   },
@@ -33986,12 +33986,12 @@
    "status": "draft"
   },
   "/objects/arcana/luye/deco_4/arcana_luye_deco_4.object|/description": {
-   "cs": "Dekorativní plazmová střílna.",
+   "cs": "Dekorativní plazmová věž.",
    "en": "A decorative plasma turret.",
    "status": "draft"
   },
   "/objects/arcana/luye/deco_4/arcana_luye_deco_4.object|/shortdescription": {
-   "cs": "Vitrína se střílnou Luye",
+   "cs": "Vitrína se věží Luye",
    "en": "Luye Turret Display",
    "status": "draft"
   },
@@ -34031,7 +34031,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/deco_8/arcana_luye_deco_8.object|/shortdescription": {
-   "cs": "Pojistky Luye",
+   "cs": "Pojistková skříň Luye",
    "en": "Luye Fuse Box",
    "status": "draft"
   },
@@ -34146,7 +34146,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/storage_6/arcana_luye_storage_6.object|/shortdescription": {
-   "cs": "Kovová skříňka Luye",
+   "cs": "Kovová skříň Luye",
    "en": "Luye Metal Cabinet",
    "status": "draft"
   },
@@ -34166,7 +34166,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/storage_8/arcana_luye_storage_8.object|/shortdescription": {
-   "cs": "Malá skříňka Luye",
+   "cs": "Malá skříň Luye",
    "en": "Luye Small Cabinet",
    "status": "draft"
   },
@@ -34251,7 +34251,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/vendor_2/arcana_luye_vendor_2.object|/shortdescription": {
-   "cs": "Police obchodu Luye ^green;Zelený^reset;",
+   "cs": "Police obchodu Luye ^green;Zelená^reset;",
    "en": "Luye Store Shelf ^green;Green^reset;",
    "status": "draft"
   },
@@ -34271,7 +34271,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/vendor_3/arcana_luye_vendor_3.object|/shortdescription": {
-   "cs": "Nízká police Luye ^green;Zelený^reset;",
+   "cs": "Nízká police Luye ^green;Zelená^reset;",
    "en": "Luye Short Shelf ^green;Green^reset;",
    "status": "draft"
   },
@@ -34291,7 +34291,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/vendor_4/arcana_luye_vendor_4.object|/shortdescription": {
-   "cs": "Nástěnná police Luye ^green;Zelený^reset;",
+   "cs": "Nástěnná police Luye ^green;Zelená^reset;",
    "en": "Luye Wall Shelf ^green;Green^reset;",
    "status": "draft"
   },
@@ -35756,7 +35756,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/steelAirlock/arcana_misc_steelAirlock.object|/shortdescription": {
-   "cs": "Ocelová propust (dveře)",
+   "cs": "Ocelové dveře přechodové komory",
    "en": "Steel Airlock Door",
    "status": "draft"
   },
@@ -35786,7 +35786,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/steelShelf/arcana_misc_steelShelf_1.object|/shortdescription": {
-   "cs": "Ocelový regál",
+   "cs": "Ocelová police",
    "en": "Steel Shelf",
    "status": "draft"
   },
@@ -35796,7 +35796,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/steelShelf/arcana_misc_steelShelf_2.object|/shortdescription": {
-   "cs": "Ocelový regál",
+   "cs": "Ocelová police",
    "en": "Steel Shelf",
    "status": "draft"
   },
@@ -37036,7 +37036,7 @@
    "status": "draft"
   },
   "/objects/arcana/nether/bed_2/arcana_nether_bed_2.object|/shortdescription": {
-   "cs": "Netherská červená postel",
+   "cs": "Červená netherská postel",
    "en": "Nether Red Bed",
    "status": "draft"
   },
@@ -37451,7 +37451,7 @@
    "status": "draft"
   },
   "/objects/arcana/nether/storage_1/arcana_nether_storage_1.object|/shortdescription": {
-   "cs": "Netherská skříň na šaty",
+   "cs": "Netherská šatní skříň",
    "en": "Nether Closet",
    "status": "draft"
   },
@@ -37461,7 +37461,7 @@
    "status": "draft"
   },
   "/objects/arcana/nether/storage_2/arcana_nether_storage_2.object|/shortdescription": {
-   "cs": "Netherská nástěnná skříňka",
+   "cs": "Netherská nástěnná skříň",
    "en": "Nether Wall Cabinet",
    "status": "draft"
   },
@@ -37891,7 +37891,7 @@
    "status": "draft"
   },
   "/objects/arcana/orion/deco_11/orion_deco_11.object|/shortdescription": {
-   "cs": "Třešňový strom",
+   "cs": "Strom s třešňovými květy",
    "en": "Cherry Blossom Tree",
    "status": "draft"
   },
@@ -37911,7 +37911,7 @@
    "status": "draft"
   },
   "/objects/arcana/orion/deco_13/orion_deco_13.object|/shortdescription": {
-   "cs": "Chemická skříňka Orion",
+   "cs": "Chemická skříň Orion",
    "en": "Orion Chemical Cabinet",
    "status": "draft"
   },
@@ -37961,7 +37961,7 @@
    "status": "draft"
   },
   "/objects/arcana/orion/deco_17/orion_deco_17.object|/shortdescription": {
-   "cs": "Nástěnný info displej",
+   "cs": "Nástěnný informační displej",
    "en": "Wall Info Display",
    "status": "draft"
   },
@@ -38556,7 +38556,7 @@
    "status": "draft"
   },
   "/objects/arcana/orion/table_4/orion_table_4.object|/shortdescription": {
-   "cs": "Geo stůl",
+   "cs": "Geometrický stůl",
    "en": "Geo Table",
    "status": "draft"
   },
@@ -39641,7 +39641,7 @@
    "status": "draft"
   },
   "/objects/arcana/runic/light_13/arcana_runic_light_13.object|/shortdescription": {
-   "cs": "Runová stojací lampa",
+   "cs": "Runová lampa na stojanu",
    "en": "Runic Standing Lamp",
    "status": "draft"
   },
@@ -39701,7 +39701,7 @@
    "status": "draft"
   },
   "/objects/arcana/runic/light_7/arcana_runic_light_7.object|/shortdescription": {
-   "cs": "Runová stojací lampa",
+   "cs": "Runová lampa na stojanu",
    "en": "Runic Standing Lamp",
    "status": "draft"
   },
@@ -40631,7 +40631,7 @@
    "status": "draft"
   },
   "/objects/arcana/solar/pot_1/solar_pot_1.object|/shortdescription": {
-   "cs": "Vysoká solární váza",
+   "cs": "Vysoký solární hrnec",
    "en": "Tall Solar Pot",
    "status": "draft"
   },
@@ -40676,7 +40676,7 @@
    "status": "draft"
   },
   "/objects/arcana/solar/pot_2/solar_pot_2.object|/shortdescription": {
-   "cs": "Dekorativní solární květináč",
+   "cs": "Dekorativní solární hrnec",
    "en": "Decorative Solar Pot",
    "status": "draft"
   },
@@ -40721,7 +40721,7 @@
    "status": "draft"
   },
   "/objects/arcana/solar/pot_3/solar_pot_3.object|/shortdescription": {
-   "cs": "Široká solární váza",
+   "cs": "Široký solární hrnec",
    "en": "Wide Solar Pot",
    "status": "draft"
   },
@@ -40741,7 +40741,7 @@
    "status": "draft"
   },
   "/objects/arcana/springpalms/bed_1/arcana_springpalms_bed_1.object|/shortdescription": {
-   "cs": "Postel z magiwoodu",
+   "cs": "Magidřevěná postel",
    "en": "Magiwood Bed",
    "status": "draft"
   },
@@ -40831,7 +40831,7 @@
    "status": "draft"
   },
   "/objects/arcana/springpalms/door_1/arcana_springpalms_door_1.object|/shortdescription": {
-   "cs": "Dveře z magiwoodu",
+   "cs": "Magidřevěné dveře",
    "en": "Magiwood Door",
    "status": "draft"
   },
@@ -40841,7 +40841,7 @@
    "status": "draft"
   },
   "/objects/arcana/springpalms/light_1/arcana_springpalms_light_1.object|/shortdescription": {
-   "cs": "Stojací lampa z magiwoodu",
+   "cs": "Magidřevěná stojací lampa",
    "en": "Magiwood Floor Lamp",
    "status": "draft"
   },
@@ -40851,7 +40851,7 @@
    "status": "draft"
   },
   "/objects/arcana/springpalms/light_2/arcana_springpalms_light_2.object|/shortdescription": {
-   "cs": "Vysoká lampa z magiwoodu",
+   "cs": "Vysoká magidřevěná lampa",
    "en": "Magiwood Tall Lamp",
    "status": "draft"
   },
@@ -41351,7 +41351,7 @@
    "status": "draft"
   },
   "/objects/arcana/studio/storage_4/arcana_studio_storage_4.object|/shortdescription": {
-   "cs": "Nástěnná skříňka Studio",
+   "cs": "Nástěnná skříň Studio",
    "en": "Studio Wall Cabinet",
    "status": "draft"
   },
@@ -41671,7 +41671,7 @@
    "status": "draft"
   },
   "/objects/arcana/teleporter/novaStation_1/arcana_teleporter_novaStation_1.object|/shortdescription": {
-   "cs": "^#63c7e9;Teleportér Stanice Nova^reset;",
+   "cs": "^#63c7e9;Teleportér stanice Nova^reset;",
    "en": "^#63c7e9;Nova Station Teleporter^reset;",
    "status": "draft"
   },
@@ -42676,7 +42676,7 @@
    "status": "draft"
   },
   "/objects/crafting/arcana_crafting_essenceExtractor_1/arcana_crafting_essenceExtractor_1.object|/upgradeStages/3/itemSpawnParameters/shortdescription": {
-   "cs": "^#dfcf4e;Zlacený extraktor esence^reset;",
+   "cs": "^#dfcf4e;Pozlacený extraktor esence^reset;",
    "en": "^#dfcf4e;Gilded Essence Extractor^reset;",
    "status": "draft"
   },
@@ -43066,7 +43066,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniancaptainschair/arcaniancaptainschair.object|/shortdescription": {
-   "cs": "Kapitánské křeslo Arcanianů",
+   "cs": "Kapitánská židle Arcanianů",
    "en": "Arcanian Captain's Chair",
    "status": "draft"
   },
@@ -44211,7 +44211,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingcaptainschair/spectwingcaptainschair.object|/shortdescription": {
-   "cs": "Kapitánské křeslo spectwingů",
+   "cs": "Kapitánská židle spectwingů",
    "en": "spectwing Captain's Chair",
    "status": "draft"
   },
@@ -44781,7 +44781,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_ardentTaiga.object|/shortdescription": {
-   "cs": "Terraformer plamenné tajgy",
+   "cs": "Terraformer tajgy Ardent",
    "en": "Ardent Taiga Terraformer",
    "status": "draft"
   },
@@ -44801,7 +44801,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_blistering.object|/shortdescription": {
-   "cs": "Žhavý terraformer",
+   "cs": "Pálivý terraformer",
    "en": "Blistering Terraformer",
    "status": "draft"
   },
@@ -44811,7 +44811,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_desolate.object|/shortdescription": {
-   "cs": "Zpustlý terraformer",
+   "cs": "Pustý terraformer",
    "en": "Desolate Terraformer",
    "status": "draft"
   },
@@ -44841,7 +44841,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_evoaquatic.object|/shortdescription": {
-   "cs": "Evoakvatický terraformer",
+   "cs": "Terraformer Evoaquatic",
    "en": "Evoaquatic Terraformer",
    "status": "draft"
   },
@@ -44851,7 +44851,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_ferocious.object|/shortdescription": {
-   "cs": "Divoký terraformer",
+   "cs": "Zuřivý terraformer",
    "en": "Ferocious Terraformer",
    "status": "draft"
   },
@@ -44881,7 +44881,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_illuminated.object|/shortdescription": {
-   "cs": "Osvětlený terraformer",
+   "cs": "Zářivý terraformer",
    "en": "Illuminated Terraformer",
    "status": "draft"
   },
@@ -44941,7 +44941,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_verdant.object|/shortdescription": {
-   "cs": "Zelenavý terraformer",
+   "cs": "Svěží terraformer",
    "en": "Verdant Terraformer",
    "status": "draft"
   },
@@ -44961,7 +44961,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_viridescent.object|/shortdescription": {
-   "cs": "Zelenavý terraformer Viridescent",
+   "cs": "Terraformer Viridescent",
    "en": "Viridescent Terraformer",
    "status": "draft"
   },
@@ -45341,7 +45341,7 @@
    "status": "draft"
   },
   "/objects/workshop/container_7/workshop_container_7.object|/shortdescription": {
-   "cs": "Zbrojní skříň Titancorp",
+   "cs": "Zbrojní skříňka Titancorp",
    "en": "Titancorp Weapons Locker",
    "status": "draft"
   },
@@ -45451,7 +45451,7 @@
    "status": "draft"
   },
   "/objects/workshop/deco_17/workshop_deco_17.object|/shortdescription": {
-   "cs": "Velká nádrž na tekutiny",
+   "cs": "Velká nádrž na kapalinu",
    "en": "Large Liquid Tank",
    "status": "draft"
   },
@@ -45461,7 +45461,7 @@
    "status": "draft"
   },
   "/objects/workshop/deco_18/workshop_deco_18.object|/shortdescription": {
-   "cs": "Malá nádrž na tekutiny",
+   "cs": "Malá nádrž na kapalinu",
    "en": "Small Liquid Tank",
    "status": "draft"
   },
@@ -46151,7 +46151,7 @@
    "status": "draft"
   },
   "/objects/workshop/workshop_auto_node/workshop_auto_node_iron_top.object|/shortdescription": {
-   "cs": "Vrch uzlu železa",
+   "cs": "Horní část uzlu železa",
    "en": "Iron Node Top",
    "status": "draft"
   },
@@ -46736,7 +46736,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_2_2/text": {
-   "cs": "Není to špatné. Teď se uvidí, jak si poradíš s lasery a střílnami!",
+   "cs": "Není to špatné. Teď se uvidí, jak si poradíš s lasery a věžemi!",
    "en": "Not bad. Now let's see how you deal with some lasers and turrets!",
    "status": "draft"
   },
@@ -47971,7 +47971,7 @@
    "status": "draft"
   },
   "/tiles/materials/aeon/aeon_tile2.material|/shortdescription": {
-   "cs": "Zeď Aeonu",
+   "cs": "Zeď Aeon",
    "en": "Aeon Wall",
    "status": "draft"
   },
@@ -47981,7 +47981,7 @@
    "status": "draft"
   },
   "/tiles/materials/aeon/aeon_tile3.material|/shortdescription": {
-   "cs": "Kamenná zeď Aeonu",
+   "cs": "Kamenná zeď Aeon",
    "en": "Aeon Stone Wall",
    "status": "draft"
   },
@@ -47991,7 +47991,7 @@
    "status": "draft"
   },
   "/tiles/materials/aeon/aeon_tile4.material|/shortdescription": {
-   "cs": "Panel Aeonu",
+   "cs": "Panel Aeon",
    "en": "Aeon Panel",
    "status": "draft"
   },
@@ -48111,7 +48111,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/arcana_tile11.material|/shortdescription": {
-   "cs": "Kmen magidřeva",
+   "cs": "Magidřevěné poleno",
    "en": "Magiwood Log",
    "status": "draft"
   },
@@ -48401,7 +48401,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/arcana_tile5.material|/shortdescription": {
-   "cs": "Střecha z magidřeva",
+   "cs": "Magidřevěná střecha",
    "en": "Magiwood Wooden Roofing",
    "status": "draft"
   },
@@ -48461,7 +48461,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/spectwing/arcana_spectwing_tile1.material|/shortdescription": {
-   "cs": "Bledý panel Nether",
+   "cs": "Bledý netherský panel",
    "en": "Pale Nether Panel",
    "status": "draft"
   },
@@ -48471,7 +48471,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/spectwing/arcana_spectwing_tile10.material|/shortdescription": {
-   "cs": "Šikmé dřevo Nether",
+   "cs": "Šikmé netherské dřevo",
    "en": "Nether Sloped Wood",
    "status": "draft"
   },
@@ -48481,7 +48481,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/spectwing/arcana_spectwing_tile11.material|/shortdescription": {
-   "cs": "Hladká prkna Nether",
+   "cs": "Hladká netherská prkna",
    "en": "Nether Smooth Planks",
    "status": "draft"
   },
@@ -48501,7 +48501,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/spectwing/arcana_spectwing_tile13.material|/shortdescription": {
-   "cs": "Okenní dlaždice Nether",
+   "cs": "Netherská okenní dlaždice",
    "en": "Nether Window Tile",
    "status": "draft"
   },
@@ -48771,7 +48771,7 @@
    "status": "draft"
   },
   "/tiles/materials/ardentTaiga/ardentTaiga_tile4.material|/shortdescription": {
-   "cs": "Zanícené listí",
+   "cs": "Listí Ardent",
    "en": "Ardent Leaves",
    "status": "draft"
   },
@@ -50051,7 +50051,7 @@
    "status": "draft"
   },
   "/tiles/materials/geoelectra/geoelectra_tile3.material|/shortdescription": {
-   "cs": "Neo zeď ze synthitu",
+   "cs": "Zeď Neo ze synthitu",
    "en": "Neo Synthite Wall",
    "status": "draft"
   },
@@ -50321,7 +50321,7 @@
    "status": "draft"
   },
   "/tiles/materials/horizon/horizon_tile12.material|/shortdescription": {
-   "cs": "Lodní zeď Horizontu",
+   "cs": "Lodní zeď Horizon",
    "en": "Horizon Ship Wall",
    "status": "draft"
   },
@@ -50331,7 +50331,7 @@
    "status": "draft"
   },
   "/tiles/materials/horizon/horizon_tile13.material|/shortdescription": {
-   "cs": "Trubky Horizontu",
+   "cs": "Trubky Horizon",
    "en": "Horizon Pipes",
    "status": "draft"
   },
@@ -50561,7 +50561,7 @@
    "status": "draft"
   },
   "/tiles/materials/lunar/lunar_tile5.material|/shortdescription": {
-   "cs": "Podlaha z kuromatsu",
+   "cs": "Podlaha Kuromatsu",
    "en": "Kuromatsu Flooring",
    "status": "draft"
   },
@@ -50711,7 +50711,7 @@
    "status": "draft"
   },
   "/tiles/materials/monarch/monarch_tile5.material|/shortdescription": {
-   "cs": "Kamenná cihla Paláce",
+   "cs": "Kamenná cihla paláce",
    "en": "Palace Stone Brick",
    "status": "draft"
   },
@@ -50721,7 +50721,7 @@
    "status": "draft"
   },
   "/tiles/materials/monarch/monarch_tile6.material|/shortdescription": {
-   "cs": "Těžká cihla Paláce",
+   "cs": "Těžká cihla paláce",
    "en": "Palace Heavy Brick",
    "status": "draft"
   },
@@ -50731,7 +50731,7 @@
    "status": "draft"
   },
   "/tiles/materials/monarch/monarch_tile7.material|/shortdescription": {
-   "cs": "Kamenný sloup Paláce",
+   "cs": "Kamenný sloup paláce",
    "en": "Palace Stone Pillar",
    "status": "draft"
   },
@@ -50741,7 +50741,7 @@
    "status": "draft"
   },
   "/tiles/materials/monarch/monarch_tile8.material|/shortdescription": {
-   "cs": "Zeď Paláce",
+   "cs": "Zeď paláce",
    "en": "Palace Wall",
    "status": "draft"
   },
@@ -50751,7 +50751,7 @@
    "status": "draft"
   },
   "/tiles/materials/monarch/monarch_tile9.material|/shortdescription": {
-   "cs": "Kamenný plot Paláce",
+   "cs": "Kamenný plot paláce",
    "en": "Palace Stone Fence",
    "status": "draft"
   },
@@ -51001,7 +51001,7 @@
    "status": "draft"
   },
   "/tiles/materials/orion/orion_tile7.material|/shortdescription": {
-   "cs": "Zeď Orionu",
+   "cs": "Zeď Orion",
    "en": "Orion Wall",
    "status": "draft"
   },
@@ -51741,7 +51741,7 @@
    "status": "draft"
   },
   "/tiles/materials/underground/volcanicCave_tile1.material|/shortdescription": {
-   "cs": "Sopečná skála",
+   "cs": "Sopečná hornina",
    "en": "Volcanic Rock",
    "status": "draft"
   },
@@ -51841,7 +51841,7 @@
    "status": "draft"
   },
   "/tiles/materials/workshop/workshop_tile12.material|/shortdescription": {
-   "cs": "Alt. strojní panel",
+   "cs": "Alternativní strojní panel",
    "en": "Alt Machinery Panel",
    "status": "draft"
   },
@@ -51871,7 +51871,7 @@
    "status": "draft"
   },
   "/tiles/materials/workshop/workshop_tile3.material|/shortdescription": {
-   "cs": "Oranžová zeď Dílny",
+   "cs": "Oranžová zeď dílny",
    "en": "Orange Workshop Wall",
    "status": "draft"
   },
@@ -51891,7 +51891,7 @@
    "status": "draft"
   },
   "/tiles/materials/workshop/workshop_tile5.material|/shortdescription": {
-   "cs": "Kovová podlaha Dílny",
+   "cs": "Kovová podlaha dílny",
    "en": "Workshop Metal Flooring",
    "status": "draft"
   },
@@ -51901,7 +51901,7 @@
    "status": "draft"
   },
   "/tiles/materials/workshop/workshop_tile6.material|/shortdescription": {
-   "cs": "Kovová podpěra Dílny",
+   "cs": "Kovová podpěra dílny",
    "en": "Workshop Metal Support",
    "status": "draft"
   },

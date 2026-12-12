@@ -6,7 +6,7 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 
 | ID | Prio | Oblasť | Popis | Stav |
 |---|---|---|---|---|
-| KI-003 | P2 | `sb2_fu_cs` | Texty natvrdo v Lua kóde FU ostávajú anglicky, JSON patch ich nepreloží. Preložené vlastnou kópiou: výskumný strom, S.A.I.L. (`newSail.lua`), `questList.lua`, `fu_upgradetable.lua`. Zostáva napr. stanice (`spaceStation.lua`: „Your pixels“, „Station stock“, „Lvl“), mech palivo (`mechfuel.lua`), `kheAA_routerGui.lua`, racializer, `fu_crewoverflow.lua` a engine („Common“, „2-Handed“). | otvorené, ďalšie kópie podľa vzoru `mod_fu_cs/zb/newSail/newSail.lua` |
+| KI-003 | P2 | `sb2_fu_cs` | Texty natvrdo v Lua kóde FU ostávajú anglicky, JSON patch ich nepreloží. Preložené vlastnou kópiou: výskumný strom, S.A.I.L. (`newSail.lua`), `questList.lua`, `fu_upgradetable.lua`, stanice (`spaceStation.lua`), mech palivo (`mechfuel.lua`). Zostáva napr. `kheAA_routerGui.lua`, racializer, `fu_crewoverflow.lua` a engine („Common“, „2-Handed“). | otvorené, ďalšie kópie podľa vzoru `mod_fu_cs/zb/newSail/newSail.lua` |
 | KI-004 | P2 | `sb2_fu_cs` | Neoverené: ako hra zvláda patche na súbory Arcany / Elithian, keď hráč tieto mody nemá (ignoruje, alebo plní log chybami). | čaká na in-game test s vypnutou Arcanou |
 | KI-005 | P3 | `sb2_fu_cs` | Celý preklad je `draft`; štylistické nezrovnalosti sú pravdepodobné, kým neprebehne kontrola v hre a prepnutie na `done`. | priebežne |
 

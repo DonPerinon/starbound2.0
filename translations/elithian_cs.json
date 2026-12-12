@@ -6441,7 +6441,7 @@
    "status": "draft"
   },
   "/items/active/other/avikancache/avikancache.activeitem|/shortdescription": {
-   "cs": "Avikanská schránka",
+   "cs": "Zapečetěná avikanská schránka",
    "en": "Sealed Avikan Cache",
    "status": "draft"
   },
@@ -7686,7 +7686,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/axe/avikantier2axe.activeitem|/shortdescription": {
-   "cs": "Sekera nástrahy",
+   "cs": "Sekera zálesáka",
    "en": "Trapper's Axe",
    "status": "draft"
   },
@@ -7756,7 +7756,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/broadsword/avikantier2broadsword.activeitem|/shortdescription": {
-   "cs": "Čepel nástrahy",
+   "cs": "Čepel zálesáka",
    "en": "Trapper's Blade",
    "status": "draft"
   },
@@ -7846,7 +7846,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/dagger/avikantier2dagger.activeitem|/shortdescription": {
-   "cs": "Dýka nástrahy",
+   "cs": "Dýka zálesáka",
    "en": "Trapper's Dagger",
    "status": "draft"
   },
@@ -7936,7 +7936,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/hammer/avikantier2hammer.activeitem|/shortdescription": {
-   "cs": "Kladivo nástrahy",
+   "cs": "Kladivo zálesáka",
    "en": "Trapper's Hammer",
    "status": "draft"
   },
@@ -8036,7 +8036,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/shortsword/avikantier2shortsword.activeitem|/shortdescription": {
-   "cs": "Meč nástrahy",
+   "cs": "Meč zálesáka",
    "en": "Trapper's Sword",
    "status": "draft"
   },
@@ -8106,7 +8106,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/spear/avikantier2spear.activeitem|/shortdescription": {
-   "cs": "Kopí nástrahy",
+   "cs": "Kopí zálesáka",
    "en": "Trapper's Spear",
    "status": "draft"
   },
@@ -8721,7 +8721,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/unique/vhaleihanspear/broken/avikan-brokenvhaleihanspear.activeitem|/shortdescription": {
-   "cs": "Zlomené kopí",
+   "cs": "Rozbité kopí",
    "en": "Broken Spear",
    "status": "draft"
   },
@@ -8776,7 +8776,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/abilities/attachments/thea-greenlasersight/thea-greenlasersight.weaponability|/ability/name": {
-   "cs": "Zelený laser",
+   "cs": "Zelený zaměřovač",
    "en": "Green Laser Sight",
    "status": "draft"
   },
@@ -9421,7 +9421,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/alliance/manufactured/shotgun/briggs/thea-briggsshotgun.activeitem|/shortdescription": {
-   "cs": "Briggsův strážce",
+   "cs": "Strážce Briggs",
    "en": "Briggs Guardian",
    "status": "draft"
   },
@@ -10091,7 +10091,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/droden/violated/droden-violatedrifle.activeitem|/shortdescription": {
-   "cs": "Narušená drodenská puška",
+   "cs": "Znesvěcená drodenská puška",
    "en": "Violated Droden Rifle",
    "status": "draft"
   },
@@ -10831,7 +10831,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/oathbreaker/avikan-oathbreaker.activeitem|/shortdescription": {
-   "cs": "^orange;Žal přísaholamce^white;",
+   "cs": "^orange;Žal rušitele přísah^white;",
    "en": "^orange;Oathbreaker's Sorrow^white;",
    "status": "draft"
   },
@@ -11521,7 +11521,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-enerth/aegi-enerth.head|/shortdescription": {
-   "cs": "Štít Enerth",
+   "cs": "Obličejový štít Enerth",
    "en": "Enerth Faceplate",
    "status": "draft"
   },
@@ -11541,7 +11541,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-mechpilot/aegi-mechpilot.chest|/shortdescription": {
-   "cs": "Kyrys pilota mechů Unie",
+   "cs": "Kyrys pilota Mechů Unie",
    "en": "Union Mech Pilot Cuirass",
    "status": "draft"
   },
@@ -11551,7 +11551,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-mechpilot/aegi-mechpilot.head|/shortdescription": {
-   "cs": "Helma pilota mechů Unie",
+   "cs": "Helma pilota Mechů Unie",
    "en": "Union Mech Pilot Helmet",
    "status": "draft"
   },
@@ -11661,7 +11661,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimdweller/aegi-rimdweller.chest|/shortdescription": {
-   "cs": "Kyrys obyvatele Okraje",
+   "cs": "Kyrys obyvatele Rim",
    "en": "Rimdweller Cuirass",
    "status": "draft"
   },
@@ -11671,7 +11671,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimdweller/aegi-rimdweller.head|/shortdescription": {
-   "cs": "Hledí obyvatele Okraje",
+   "cs": "Hledí obyvatele Rim",
    "en": "Rimdweller Visor",
    "status": "draft"
   },
@@ -11681,7 +11681,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimdweller/aegi-rimdweller.legs|/shortdescription": {
-   "cs": "Nohavice obyvatele Okraje",
+   "cs": "Nohavice obyvatele Rim",
    "en": "Rimdweller Leggings",
    "status": "draft"
   },
@@ -11691,7 +11691,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimsoldier/aegi-rimsoldier.chest|/shortdescription": {
-   "cs": "Bojový oblek Okraje",
+   "cs": "Bojový oblek Rim",
    "en": "Rim Battlesuit",
    "status": "draft"
   },
@@ -11701,7 +11701,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimsoldier/aegi-rimsoldier.head|/shortdescription": {
-   "cs": "Bojová helma Okraje",
+   "cs": "Bojová helma Rim",
    "en": "Rim Battlehelmet",
    "status": "draft"
   },
@@ -11711,7 +11711,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimsoldier/aegi-rimsoldier.legs|/shortdescription": {
-   "cs": "Bojové nohavice Okraje",
+   "cs": "Bojové nohavice Rim",
    "en": "Rim Battlelegs",
    "status": "draft"
   },
@@ -11831,7 +11831,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/tiered/tier1/aegi-tier1.chest|/shortdescription": {
-   "cs": "Plát hlídkaře",
+   "cs": "Kyrys hlídkaře",
    "en": "Patroller's Chestplate",
    "status": "draft"
   },
@@ -11861,7 +11861,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/tiered/tier2/aegi-tier2.chest|/shortdescription": {
-   "cs": "Plát navigátora",
+   "cs": "Kyrys navigátora",
    "en": "Navigator's Chestplate",
    "status": "draft"
   },
@@ -12371,7 +12371,7 @@
    "status": "draft"
   },
   "/items/armors/akkimari/decorative/akkimari-scavenger2/akkimari-scavenger2.legs|/shortdescription": {
-   "cs": "Holeně šrotaře",
+   "cs": "Nohavice šrotaře",
    "en": "Scavenger's Greaves",
    "status": "draft"
   },
@@ -13001,7 +13001,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-scribe/avikan-scribe.legs|/shortdescription": {
-   "cs": "Sukně písaře",
+   "cs": "Písařova sukně",
    "en": "Scribe's Skirt",
    "status": "draft"
   },
@@ -13021,7 +13021,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-traveller/avikan-traveller.head|/shortdescription": {
-   "cs": "Cestovatelský šátek",
+   "cs": "Šátek cestovatele",
    "en": "Traveller's Scarf",
    "status": "draft"
   },
@@ -13261,7 +13261,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-mechpilot/avikan-mechpilot.head|/shortdescription": {
-   "cs": "Helma operátora mechu",
+   "cs": "Helma operátora Mechu",
    "en": "Mech Operator's Helmet",
    "status": "draft"
   },
@@ -13901,7 +13901,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-fangedskull/avikan-fangedskull.head|/shortdescription": {
-   "cs": "Lebka s tesáky",
+   "cs": "Lebka příšery s tesáky",
    "en": "Fanged Monster Skull",
    "status": "draft"
   },
@@ -13911,7 +13911,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-fullskull/avikan-fullskull.head|/shortdescription": {
-   "cs": "Plná lebka monstra",
+   "cs": "Plná lebka příšery",
    "en": "Full Monster Skull",
    "status": "draft"
   },
@@ -13921,7 +13921,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-hornedskull/avikan-hornedskull.head|/shortdescription": {
-   "cs": "Lebka rohatého monstra",
+   "cs": "Lebka rohaté příšery",
    "en": "Horned Monster Skull",
    "status": "draft"
   },
@@ -13931,7 +13931,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-hornedskull2/avikan-hornedskull2.head|/shortdescription": {
-   "cs": "Lebka rohatého monstra",
+   "cs": "Lebka rohaté příšery",
    "en": "Horned Monster Skull",
    "status": "draft"
   },
@@ -13941,7 +13941,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-longskull/avikan-longskull.head|/shortdescription": {
-   "cs": "Dlouhá lebka monstra",
+   "cs": "Dlouhá lebka příšery",
    "en": "Long Monster Skull",
    "status": "draft"
   },
@@ -13951,7 +13951,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-simpleskull/avikan-simpleskull.head|/shortdescription": {
-   "cs": "Jednoduchá lebka monstra",
+   "cs": "Jednoduchá lebka příšery",
    "en": "Simple Monster Skull",
    "status": "draft"
   },
@@ -13961,7 +13961,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-skullmask/avikan-skullmask.head|/shortdescription": {
-   "cs": "Maska z lebky monstra",
+   "cs": "Maska z lebky příšery",
    "en": "Monster Skull Mask",
    "status": "draft"
   },
@@ -14021,7 +14021,7 @@
    "status": "draft"
   },
   "/items/armors/backitems/avikanmerchantpack/avikanmerchantpack.back|/shortdescription": {
-   "cs": "Batoh kupce",
+   "cs": "Obchodníkův batoh",
    "en": "Merchant's Pack",
    "status": "draft"
   },
@@ -14371,7 +14371,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-legion/droden-legion.chest|/shortdescription": {
-   "cs": "Šasi legie",
+   "cs": "Šasi Legie",
    "en": "Legion Chassis",
    "status": "draft"
   },
@@ -14381,7 +14381,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-legion/droden-legion.head|/shortdescription": {
-   "cs": "Hlava legie",
+   "cs": "Hlava Legie",
    "en": "Legion Head",
    "status": "draft"
   },
@@ -14391,7 +14391,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-legion/droden-legion.legs|/shortdescription": {
-   "cs": "Nohy legie",
+   "cs": "Nohy Legie",
    "en": "Legion Legs",
    "status": "draft"
   },
@@ -14581,7 +14581,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5a/droden-tier5a.chest|/shortdescription": {
-   "cs": "Šasi Nomada typ A",
+   "cs": "Šasi Nomada Typ-A",
    "en": "Nomada Chassis Type-A",
    "status": "draft"
   },
@@ -14591,7 +14591,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5a/droden-tier5a.head|/shortdescription": {
-   "cs": "Hlava Nomada typ A",
+   "cs": "Hlava Nomada Typ-A",
    "en": "Nomada Head Type-A",
    "status": "draft"
   },
@@ -14601,7 +14601,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5a/droden-tier5a.legs|/shortdescription": {
-   "cs": "Nohy Nomada typ A",
+   "cs": "Nohy Nomada Typ-A",
    "en": "Nomada Legs Type-A",
    "status": "draft"
   },
@@ -14611,7 +14611,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5m/droden-tier5m.chest|/shortdescription": {
-   "cs": "Šasi Nomada typ M",
+   "cs": "Šasi Nomada Typ-M",
    "en": "Nomada Chassis Type-M",
    "status": "draft"
   },
@@ -14621,7 +14621,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5m/droden-tier5m.head|/shortdescription": {
-   "cs": "Hlava Nomada typ M",
+   "cs": "Hlava Nomada Typ-M",
    "en": "Nomada Head Type-M",
    "status": "draft"
   },
@@ -14631,7 +14631,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5m/droden-tier5m.legs|/shortdescription": {
-   "cs": "Nohy Nomada typ M",
+   "cs": "Nohy Nomada Typ-M",
    "en": "Nomada Legs Type-M",
    "status": "draft"
   },
@@ -14641,7 +14641,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5s/droden-tier5s.chest|/shortdescription": {
-   "cs": "Šasi Nomada typ S",
+   "cs": "Šasi Nomada Typ-S",
    "en": "Nomada Chassis Type-S",
    "status": "draft"
   },
@@ -14651,7 +14651,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5s/droden-tier5s.head|/shortdescription": {
-   "cs": "Hlava Nomada typ S",
+   "cs": "Hlava Nomada Typ-S",
    "en": "Nomada Head Type-S",
    "status": "draft"
   },
@@ -14661,7 +14661,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5s/droden-tier5s.legs|/shortdescription": {
-   "cs": "Nohy Nomada typ S",
+   "cs": "Nohy Nomada Typ-S",
    "en": "Nomada Legs Type-S",
    "status": "draft"
   },
@@ -14671,7 +14671,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6a/droden-tier6a.chest|/shortdescription": {
-   "cs": "Elitní šasi typ A",
+   "cs": "Elitní šasi Typ-A",
    "en": "Elite Chassis Type-A",
    "status": "draft"
   },
@@ -14681,7 +14681,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6a/droden-tier6a.head|/shortdescription": {
-   "cs": "Elitní hlava typ A",
+   "cs": "Elitní hlava Typ-A",
    "en": "Elite Head Type-A",
    "status": "draft"
   },
@@ -14691,7 +14691,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6a/droden-tier6a.legs|/shortdescription": {
-   "cs": "Elitní nohy typ A",
+   "cs": "Elitní nohy Typ-A",
    "en": "Elite Legs Type-A",
    "status": "draft"
   },
@@ -14701,7 +14701,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6m/droden-tier6m.chest|/shortdescription": {
-   "cs": "Elitní šasi typ M",
+   "cs": "Elitní šasi Typ-M",
    "en": "Elite Chassis Type-M",
    "status": "draft"
   },
@@ -14711,7 +14711,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6m/droden-tier6m.head|/shortdescription": {
-   "cs": "Elitní hlava typ M",
+   "cs": "Elitní hlava Typ-M",
    "en": "Elite Head Type-M",
    "status": "draft"
   },
@@ -14721,7 +14721,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6m/droden-tier6m.legs|/shortdescription": {
-   "cs": "Elitní nohy typ M",
+   "cs": "Elitní nohy Typ-M",
    "en": "Elite Legs Type-M",
    "status": "draft"
   },
@@ -14731,7 +14731,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6s/droden-tier6s.chest|/shortdescription": {
-   "cs": "Elitní šasi typ S",
+   "cs": "Elitní šasi Typ-S",
    "en": "Elite Chassis Type-S",
    "status": "draft"
   },
@@ -14741,7 +14741,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6s/droden-tier6s.head|/shortdescription": {
-   "cs": "Elitní hlava typ S",
+   "cs": "Elitní hlava Typ-S",
    "en": "Elite Head Type-S",
    "status": "draft"
   },
@@ -14751,7 +14751,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6s/droden-tier6s.legs|/shortdescription": {
-   "cs": "Elitní nohy typ S",
+   "cs": "Elitní nohy Typ-S",
    "en": "Elite legs Type-S",
    "status": "draft"
   },
@@ -15061,7 +15061,7 @@
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pilgrim/aegi-pilgrim.legs|/shortdescription": {
-   "cs": "Poutníkovy kalhoty",
+   "cs": "Poutníkovy nohavice",
    "en": "Pilgrim's Leggings",
    "status": "draft"
   },
@@ -15531,7 +15531,7 @@
    "status": "draft"
   },
   "/items/armors/trink/trink-alliance/trink-alliance.chest|/shortdescription": {
-   "cs": "Paže aliance",
+   "cs": "Paže Aliance",
    "en": "Alliance Arm Mod",
    "status": "draft"
   },
@@ -15541,7 +15541,7 @@
    "status": "draft"
   },
   "/items/armors/trink/trink-alliance/trink-alliance.legs|/shortdescription": {
-   "cs": "Tělo aliance",
+   "cs": "Tělo Aliance",
    "en": "Alliance Body Mod",
    "status": "draft"
   },
@@ -15651,7 +15651,7 @@
    "status": "draft"
   },
   "/items/armors/trink/trink-rags/trink-rags.legs|/shortdescription": {
-   "cs": "Hadry Prchavce",
+   "cs": "Bolterovy hadry",
    "en": "Bolter's Rags",
    "status": "draft"
   },
@@ -16151,7 +16151,7 @@
    "status": "draft"
   },
   "/items/attachments/assault/thea-greenlaserattachment.item|/shortdescription": {
-   "cs": "Zelený laserový zaměřovač",
+   "cs": "Zelený zaměřovač",
    "en": "Green Laser Sight",
    "status": "draft"
   },
@@ -16301,7 +16301,7 @@
    "status": "draft"
   },
   "/items/attachments/grenade/thea-stunammomod-grenade.item|/shortdescription": {
-   "cs": "Omračující mun.",
+   "cs": "Omračná munice",
    "en": "Stun Ammo",
    "status": "draft"
   },
@@ -16381,7 +16381,7 @@
    "status": "draft"
   },
   "/items/attachments/shotgun/thea-ricochetammomod-shotgun.item|/shortdescription": {
-   "cs": "Odrazivá munice",
+   "cs": "Rikošetová munice",
    "en": "Ricochet Ammo",
    "status": "draft"
   },
@@ -16391,7 +16391,7 @@
    "status": "draft"
   },
   "/items/attachments/shotgun/thea-slugammomod-shotgun.item|/shortdescription": {
-   "cs": "Jedna střela",
+   "cs": "Kulová munice",
    "en": "Slug Ammo",
    "status": "draft"
   },
@@ -16411,7 +16411,7 @@
    "status": "draft"
   },
   "/items/attachments/sniper/thea-explosiveammomod-sniper.item|/shortdescription": {
-   "cs": "Proximitní mun.",
+   "cs": "Proximní munice",
    "en": "Prox Ammo",
    "status": "draft"
   },
@@ -16561,7 +16561,7 @@
    "status": "draft"
   },
   "/items/consumables/alliancemedicalkit.consumable|/shortdescription": {
-   "cs": "Lékárnička aliance",
+   "cs": "Lékárnička Aliance",
    "en": "Alliance Medical Kit",
    "status": "draft"
   },
@@ -16801,7 +16801,7 @@
    "status": "draft"
   },
   "/items/crafting/alliancebrick.item|/shortdescription": {
-   "cs": "Cihla aliance",
+   "cs": "Cihla Aliance",
    "en": "Alliance Brick",
    "status": "draft"
   },
@@ -16811,7 +16811,7 @@
    "status": "draft"
   },
   "/items/crafting/alliancecircuitry.item|/shortdescription": {
-   "cs": "Obvody aliance",
+   "cs": "Obvody Aliance",
    "en": "Alliance Circuitry",
    "status": "draft"
   },
@@ -16871,7 +16871,7 @@
    "status": "draft"
   },
   "/items/crafting/alliancemagazine.item|/shortdescription": {
-   "cs": "Zásobník aliance",
+   "cs": "Zásobník Aliance",
    "en": "Alliance Magazine",
    "status": "draft"
   },
@@ -17281,7 +17281,7 @@
    "status": "draft"
   },
   "/items/crafting/monsterdrops/greatmonsterbone.item|/shortdescription": {
-   "cs": "Kost velké příšery",
+   "cs": "Velká kost příšery",
    "en": "Great Monster Bone",
    "status": "draft"
   },
@@ -17381,7 +17381,7 @@
    "status": "draft"
   },
   "/items/crafting/monsterdrops/stingwingqueen.item|/shortdescription": {
-   "cs": "Královna křídlatek",
+   "cs": "Královna Stingwingů",
    "en": "Stingwing Queen",
    "status": "draft"
   },
@@ -17421,7 +17421,7 @@
    "status": "draft"
   },
   "/items/crafting/monsterleather.item|/shortdescription": {
-   "cs": "Kůže příšer (vyčiněná)",
+   "cs": "Vyčiněná kůže příšery",
    "en": "Monster Leather",
    "status": "draft"
   },
@@ -17591,7 +17591,7 @@
    "status": "draft"
   },
   "/items/craftingguides/alliancecraftingguide.item|/shortdescription": {
-   "cs": "^#BA66FF;Průvodce výrobou aliance^white;",
+   "cs": "^#BA66FF;Průvodce výrobou Aliance^white;",
    "en": "^#BA66FF;Alliance Crafting Guide^white;",
    "status": "draft"
   },
@@ -17871,7 +17871,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/weapons/thea-pathfinderstaff.activeitem|/shortdescription": {
-   "cs": "Hůl Stopaře",
+   "cs": "Stopařova hůl",
    "en": "Pathfinder's Staff",
    "status": "draft"
   },
@@ -17881,7 +17881,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/akkimarifossil1.item|/completeSetDescriptions/shortdescription": {
-   "cs": "Akkimarský fosil",
+   "cs": "Akkimarská fosilie",
    "en": "Akkimari Fossil",
    "status": "draft"
   },
@@ -17921,7 +17921,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/avikanfossil1.item|/completeSetDescriptions/shortdescription": {
-   "cs": "Avikanský fosil",
+   "cs": "Avikanská fosilie",
    "en": "Avikan Fossil",
    "status": "draft"
   },
@@ -17961,7 +17961,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/drodenfossil1.item|/completeSetDescriptions/shortdescription": {
-   "cs": "Drodenský fosil",
+   "cs": "Drodenská fosilie",
    "en": "Droden Fossil",
    "status": "draft"
   },
@@ -18001,7 +18001,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/trinkfossil1.item|/completeSetDescriptions/shortdescription": {
-   "cs": "Trinkijský fosil",
+   "cs": "Trinkijská fosilie",
    "en": "Trink Fossil",
    "status": "draft"
   },
@@ -18111,7 +18111,7 @@
    "status": "draft"
   },
   "/items/generic/food/alliancesodacan3.consumable|/shortdescription": {
-   "cs": "Corus plechovka",
+   "cs": "Plechovka Corus",
    "en": "Corus Can",
    "status": "draft"
   },
@@ -18131,7 +18131,7 @@
    "status": "draft"
   },
   "/items/generic/food/bakedborato.consumable|/shortdescription": {
-   "cs": "Pečený borato",
+   "cs": "Pečené borato",
    "en": "Baked Borato",
    "status": "draft"
   },
@@ -18181,7 +18181,7 @@
    "status": "draft"
   },
   "/items/generic/food/loftbread.consumable|/shortdescription": {
-   "cs": "Loftbread",
+   "cs": "Loftchléb",
    "en": "Loftbread",
    "status": "draft"
   },
@@ -18281,7 +18281,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmalliancerailgun.item|/shortdescription": {
-   "cs": "Railgunová paže mecha",
+   "cs": "Railgunová paže Mecha",
    "en": "Railgun Mech Arm",
    "status": "draft"
   },
@@ -18291,7 +18291,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmlinerifle.item|/shortdescription": {
-   "cs": "Linerifle paže mecha",
+   "cs": "Paže Mecha Linerifle",
    "en": "Linerifle Mech Arm",
    "status": "draft"
   },
@@ -18301,7 +18301,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmtrinkrepeater.item|/shortdescription": {
-   "cs": "Laserová opakovací paže mecha",
+   "cs": "Laserová opakovací paže Mecha",
    "en": "Laser Repeater Mech Arm",
    "status": "draft"
   },
@@ -18311,7 +18311,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyaegi.item|/shortdescription": {
-   "cs": "Tělo mecha Guardian",
+   "cs": "Tělo Mecha Guardian",
    "en": "Guardian Mech Body",
    "status": "draft"
   },
@@ -18321,7 +18321,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyaegiproto.item|/shortdescription": {
-   "cs": "Tělo mecha Guardian-00",
+   "cs": "Tělo Mecha Guardian-00",
    "en": "Guardian-00 Mech Body",
    "status": "draft"
   },
@@ -18331,7 +18331,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyakkimari.item|/shortdescription": {
-   "cs": "Tělo mecha Crusader",
+   "cs": "Tělo Mecha Crusader",
    "en": "Crusader Mech Body",
    "status": "draft"
   },
@@ -18341,7 +18341,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyakkimariproto.item|/shortdescription": {
-   "cs": "Tělo mecha Crusader-00",
+   "cs": "Tělo Mecha Crusader-00",
    "en": "Crusader-00 Mech Body",
    "status": "draft"
   },
@@ -18351,7 +18351,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavikan.item|/shortdescription": {
-   "cs": "Tělo mecha Předvoje",
+   "cs": "Tělo Mecha Předvoje",
    "en": "Vanguard Mech Body",
    "status": "draft"
   },
@@ -18361,7 +18361,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavikanproto.item|/shortdescription": {
-   "cs": "Tělo mecha Předvoje-00",
+   "cs": "Tělo Mecha Předvoje-00",
    "en": "Vanguard-00 Mech Body",
    "status": "draft"
   },
@@ -18371,7 +18371,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodytrink.item|/shortdescription": {
-   "cs": "Tělo mecha MEGA-TRINK",
+   "cs": "Tělo Mecha MEGA-TRINK",
    "en": "MEGA-TRINK Mech Body",
    "status": "draft"
   },
@@ -18381,7 +18381,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodytrinkproto.item|/shortdescription": {
-   "cs": "Tělo mecha MEGA-TRINK-00",
+   "cs": "Tělo Mecha MEGA-TRINK-00",
    "en": "MEGA-TRINK-00 Mech Body",
    "status": "draft"
   },
@@ -18391,7 +18391,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosteralliance.item|/shortdescription": {
-   "cs": "Boostery mecha Guardian",
+   "cs": "Boostery Mecha Guardian",
    "en": "Guardian Mech Boosters",
    "status": "draft"
   },
@@ -18401,7 +18401,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosteravikan.item|/shortdescription": {
-   "cs": "Boostery mecha Předvoje",
+   "cs": "Boostery Mecha Předvoje",
    "en": "Vanguard Mech Boosters",
    "status": "draft"
   },
@@ -18411,7 +18411,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsalliance.item|/shortdescription": {
-   "cs": "Nohy mecha Guardian",
+   "cs": "Nohy Mecha Guardian",
    "en": "Guardian Mech Legs",
    "status": "draft"
   },
@@ -18421,7 +18421,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsavikan.item|/shortdescription": {
-   "cs": "Nohy mecha Předvoje",
+   "cs": "Nohy Mecha Předvoje",
    "en": "Vanguard Mech Legs",
    "status": "draft"
   },
@@ -18501,7 +18501,7 @@
    "status": "draft"
   },
   "/items/generic/produce/vahlberries.consumable|/shortdescription": {
-   "cs": "Vahlberries",
+   "cs": "Vahlové bobule",
    "en": "Vahlberries",
    "status": "draft"
   },
@@ -18661,7 +18661,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancebackpanel.matitem|/shortdescription": {
-   "cs": "Zadní panel aliance",
+   "cs": "Zadní panel Aliance",
    "en": "Alliance Backpanel",
    "status": "draft"
   },
@@ -18671,7 +18671,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceborderlessglass.matitem|/shortdescription": {
-   "cs": "Bezokrajové sklo aliance",
+   "cs": "Bezokrajové sklo Aliance",
    "en": "Borderless Alliance Glass",
    "status": "draft"
   },
@@ -18681,7 +18681,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancedoublepanel.matitem|/shortdescription": {
-   "cs": "Dvojitý panel aliance",
+   "cs": "Dvojitý panel Aliance",
    "en": "Double Alliance Panel",
    "status": "draft"
   },
@@ -18691,7 +18691,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancefarmpanel.matitem|/shortdescription": {
-   "cs": "Pěstební blok aliance",
+   "cs": "Pěstební blok Aliance",
    "en": "Alliance Farming Block",
    "status": "draft"
   },
@@ -18701,7 +18701,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancefence.matitem|/shortdescription": {
-   "cs": "Plot aliance",
+   "cs": "Plot Aliance",
    "en": "Alliance Fence",
    "status": "draft"
   },
@@ -18711,7 +18711,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceglass.matitem|/shortdescription": {
-   "cs": "Sklo aliance",
+   "cs": "Sklo Aliance",
    "en": "Alliance Glass",
    "status": "draft"
   },
@@ -18721,7 +18721,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancegroundpanel.matitem|/shortdescription": {
-   "cs": "Podlahový panel aliance",
+   "cs": "Podlahový panel Aliance",
    "en": "Alliance Ground Panel",
    "status": "draft"
   },
@@ -18731,7 +18731,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancehullpanel.matitem|/shortdescription": {
-   "cs": "Panel trupu aliance",
+   "cs": "Panel trupu Aliance",
    "en": "Alliance Hull Panel",
    "status": "draft"
   },
@@ -18741,7 +18741,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceinterfacewall.matitem|/shortdescription": {
-   "cs": "Rozhraní stěny aliance",
+   "cs": "Stěna Aliance (rozhraní)",
    "en": "Alliance Interface Wall",
    "status": "draft"
   },
@@ -18751,7 +18751,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepavementstone.matitem|/shortdescription": {
-   "cs": "Dlažební desky aliance",
+   "cs": "Dlažební desky Aliance",
    "en": "Alliance Pavement Slabs",
    "status": "draft"
   },
@@ -18771,7 +18771,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipe.matitem|/shortdescription": {
-   "cs": "Roura aliance",
+   "cs": "Roura Aliance",
    "en": "Alliance Pipe",
    "status": "draft"
   },
@@ -18791,7 +18791,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipehollow.matitem|/shortdescription": {
-   "cs": "Roura aliance (dutá)",
+   "cs": "Roura Aliance (dutá)",
    "en": "Alliance Pipe (Hollow)",
    "status": "draft"
   },
@@ -18801,7 +18801,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceplatform.matitem|/shortdescription": {
-   "cs": "Plošina aliance",
+   "cs": "Plošina Aliance",
    "en": "Alliance Platform",
    "status": "draft"
   },
@@ -18811,7 +18811,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceprefabwall.matitem|/shortdescription": {
-   "cs": "Prefabrikovaná stěna aliance",
+   "cs": "Prefabrikovaná stěna Aliance",
    "en": "Alliance Prefab Wall",
    "status": "draft"
   },
@@ -18821,7 +18821,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancereinforcement.matitem|/shortdescription": {
-   "cs": "Výztuž aliance",
+   "cs": "Výztuž Aliance",
    "en": "Alliance Reinforcement",
    "status": "draft"
   },
@@ -18831,7 +18831,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancesewagebars.matitem|/shortdescription": {
-   "cs": "Kanalizační mříž aliance",
+   "cs": "Kanalizační mříž Aliance",
    "en": "Alliance Sewage Bars",
    "status": "draft"
   },
@@ -18841,7 +18841,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceslopedglass.matitem|/shortdescription": {
-   "cs": "Šikmé sklo aliance",
+   "cs": "Šikmé sklo Aliance",
    "en": "Alliance Sloped Glass",
    "status": "draft"
   },
@@ -18851,7 +18851,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceslopedpanel.matitem|/shortdescription": {
-   "cs": "Šikmý panel aliance",
+   "cs": "Šikmý panel Aliance",
    "en": "Alliance Sloped Panel",
    "status": "draft"
   },
@@ -18861,7 +18861,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancesmoothpanel.matitem|/shortdescription": {
-   "cs": "Panel aliance",
+   "cs": "Panel Aliance",
    "en": "Alliance Panel",
    "status": "draft"
   },
@@ -18871,7 +18871,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancestairsplatform.matitem|/shortdescription": {
-   "cs": "Schody aliance",
+   "cs": "Schody Aliance",
    "en": "Alliance Stairs",
    "status": "draft"
   },
@@ -18881,7 +18881,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancestonebrick.matitem|/shortdescription": {
-   "cs": "Kamenné cihly aliance",
+   "cs": "Kamenné cihly Aliance",
    "en": "Alliance Stone Bricks",
    "status": "draft"
   },
@@ -18891,7 +18891,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancestonebrickrough.matitem|/shortdescription": {
-   "cs": "Hrubé cihly aliance",
+   "cs": "Hrubé cihly Aliance",
    "en": "Alliance Rough Bricks",
    "status": "draft"
   },
@@ -18901,7 +18901,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancestoneplatform.matitem|/shortdescription": {
-   "cs": "Kamenné schody aliance",
+   "cs": "Kamenné schody Aliance",
    "en": "Alliance Stone Stairs",
    "status": "draft"
   },
@@ -18911,7 +18911,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancestripedpanel.matitem|/shortdescription": {
-   "cs": "Pruhovaný panel aliance",
+   "cs": "Pruhovaný panel Aliance",
    "en": "Striped Alliance Panel",
    "status": "draft"
   },
@@ -18921,7 +18921,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancesupport.matitem|/shortdescription": {
-   "cs": "Nosník aliance",
+   "cs": "Nosník Aliance",
    "en": "Alliance Support Beam",
    "status": "draft"
   },
@@ -18931,7 +18931,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancethickplatform.matitem|/shortdescription": {
-   "cs": "Tlustá plošina aliance",
+   "cs": "Tlustá plošina Aliance",
    "en": "Thick Alliance Platform",
    "status": "draft"
   },
@@ -18941,7 +18941,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancethickstairsplatform.matitem|/shortdescription": {
-   "cs": "Tlusté schody aliance",
+   "cs": "Tlusté schody Aliance",
    "en": "Thick Alliance Stairs",
    "status": "draft"
   },
@@ -18951,7 +18951,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancethinsupport.matitem|/shortdescription": {
-   "cs": "Podpůrná mřížka aliance",
+   "cs": "Podpůrná mřížka Aliance",
    "en": "Alliance Support Grid",
    "status": "draft"
   },
@@ -19361,7 +19361,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel2.matitem|/shortdescription": {
-   "cs": "Avikanský panel (svítí)",
+   "cs": "Avikanský energetický panel (svítí)",
    "en": "Avikan Power Panel (Glow)",
    "status": "draft"
   },
@@ -19801,7 +19801,7 @@
    "status": "draft"
   },
   "/items/materials/rails/alliancerail.matitem|/shortdescription": {
-   "cs": "Kolejnice aliance",
+   "cs": "Kolejnice Aliance",
    "en": "Alliance Rail",
    "status": "draft"
   },
@@ -19841,7 +19841,7 @@
    "status": "draft"
   },
   "/items/materials/remnant/remnantglowrock.matitem|/shortdescription": {
-   "cs": "Zářící kámen",
+   "cs": "Zářící hornina",
    "en": "Glowing Rock",
    "status": "draft"
   },
@@ -19881,7 +19881,7 @@
    "status": "draft"
   },
   "/items/materials/theagreenscreenplatform.matitem|/shortdescription": {
-   "cs": "Plošina Green Screen",
+   "cs": "Plošina zeleného plátna",
    "en": "Green Screen Platform",
    "status": "draft"
   },
@@ -20091,7 +20091,7 @@
    "status": "draft"
   },
   "/items/other/alliancecrewcontract.item|/shortdescription": {
-   "cs": "^#BA66FF;Smlouva s posádkou aliance^white;",
+   "cs": "^#BA66FF;Smlouva s posádkou Aliance^white;",
    "en": "^#BA66FF;Alliance Crew Contract^white;",
    "status": "draft"
   },
@@ -20121,7 +20121,7 @@
    "status": "draft"
   },
   "/items/other/securitypass/allianceambassadorpass.item|/shortdescription": {
-   "cs": "^#BA66FF;Propustka velvyslance aliance^white;",
+   "cs": "^#BA66FF;Propustka velvyslance Aliance^white;",
    "en": "^#BA66FF;Alliance Ambassador Pass^white;",
    "status": "draft"
   },
@@ -20151,7 +20151,7 @@
    "status": "draft"
   },
   "/items/other/securitypass/avikanoutpostpass.item|/shortdescription": {
-   "cs": "^#BA66FF;Propustka do Útočiště Hvězdoplavců^white;",
+   "cs": "^#BA66FF;Propustka do útočiště hvězdoplavců^white;",
    "en": "^#BA66FF;Starfarer's Refuge Pass^white;",
    "status": "draft"
   },
@@ -20181,7 +20181,7 @@
    "status": "draft"
   },
   "/items/other/securitypass/unioncitizenpass.item|/shortdescription": {
-   "cs": "^#BA66FF;Občanský průkaz Unie^white;",
+   "cs": "^#BA66FF;Propustka občana Unie^white;",
    "en": "^#BA66FF;Union Citizen Pass^white;",
    "status": "draft"
   },
@@ -20211,7 +20211,7 @@
    "status": "draft"
   },
   "/items/quest/avikandronemissilepod.item|/shortdescription": {
-   "cs": "^#BA66FF;Rozbitý raketový kontejner^white;",
+   "cs": "^#BA66FF;Rozbitý raketový modul^white;",
    "en": "^#BA66FF;Broken Missile Pod^white;",
    "status": "draft"
   },
@@ -20231,7 +20231,7 @@
    "status": "draft"
   },
   "/items/quest/avikanjumpgatecore.item|/shortdescription": {
-   "cs": "^#BA66FF;Jádro avikanského jumpgatu^white;",
+   "cs": "^#BA66FF;Jádro avikanské skokové brány^white;",
    "en": "^#BA66FF;Avikan Jumpgate Core^white;",
    "status": "draft"
   },
@@ -20401,7 +20401,7 @@
    "status": "draft"
   },
   "/items/quest/grandmonsterbone.item|/shortdescription": {
-   "cs": "^#BA66FF;Velká kost příšery^white;",
+   "cs": "^#BA66FF;Mohutná kost příšery^white;",
    "en": "^#BA66FF;Grand Monster Bone^white;",
    "status": "draft"
   },
@@ -20411,7 +20411,7 @@
    "status": "draft"
   },
   "/items/quest/legiontech.item|/shortdescription": {
-   "cs": "^orange;Spínací ozubení legie^white;",
+   "cs": "^orange;Spínací ozubení Legie^white;",
    "en": "^orange;Legion Switch Gear^white;",
    "status": "draft"
   },
@@ -20551,7 +20551,7 @@
    "status": "draft"
   },
   "/items/quest/violatedioncore.item|/shortdescription": {
-   "cs": "^#BA66FF;Zhanobené iontové jádro^white;",
+   "cs": "^#BA66FF;Zneužité iontové jádro^white;",
    "en": "^#BA66FF;Violated Ion Core^white;",
    "status": "draft"
   },
@@ -20561,7 +20561,7 @@
    "status": "draft"
   },
   "/items/quest/xanafianshard.item|/shortdescription": {
-   "cs": "^orange;Xanafirský střep^white;",
+   "cs": "^orange;Xanafijský střep^white;",
    "en": "^orange;Xanafian Shard^white;",
    "status": "draft"
   },
@@ -20571,7 +20571,7 @@
    "status": "draft"
   },
   "/items/quest/xanafianshard2.item|/shortdescription": {
-   "cs": "^orange;Xanafirský střep^white;",
+   "cs": "^orange;Xanafijský střep^white;",
    "en": "^orange;Xanafian Shard^white;",
    "status": "draft"
   },
@@ -20581,7 +20581,7 @@
    "status": "draft"
   },
   "/items/quest/xanafianshard3.item|/shortdescription": {
-   "cs": "^orange;Xanafirský střep^white;",
+   "cs": "^orange;Xanafijský střep^white;",
    "en": "^orange;Xanafian Shard^white;",
    "status": "draft"
   },
@@ -21471,7 +21471,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanlargeviolateddrone/avikanlargeviolateddrone-miniboss.monstertype|/shortdescription": {
-   "cs": "Zhanobený elitní Drahl",
+   "cs": "Zneužitý elitní Drahl",
    "en": "Violated Elite Drahl",
    "status": "draft"
   },
@@ -21481,7 +21481,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanlargeviolateddrone/avikanlargeviolateddrone.monstertype|/shortdescription": {
-   "cs": "Zhanobený elitní Drahl",
+   "cs": "Zneužitý elitní Drahl",
    "en": "Violated Elite Drahl",
    "status": "draft"
   },
@@ -21501,7 +21501,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanviolateddrone/avikanviolateddrone.monstertype|/shortdescription": {
-   "cs": "Zhanobený Drahl",
+   "cs": "Zneužitý Drahl",
    "en": "Violated Drahl",
    "status": "draft"
   },
@@ -21511,7 +21511,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanviolatedminidrone/avikanviolatedminidrone.monstertype|/shortdescription": {
-   "cs": "Zhanobený Drahlid",
+   "cs": "Zneužitý Drahlid",
    "en": "Violated Drahlid",
    "status": "draft"
   },
@@ -21661,7 +21661,7 @@
    "status": "draft"
   },
   "/monsters/space/rimdwellerspaceturret/rimdwellerspaceturret.monstertype|/shortdescription": {
-   "cs": "Vesmírná střílna Okraje",
+   "cs": "Vesmírná věž Okraje",
    "en": "Rim Space Turret",
    "status": "draft"
   },
@@ -28371,7 +28371,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikandrone/avikandroneaf.object|/shortdescription": {
-   "cs": "Figurka Vanguard Drahl",
+   "cs": "Figurka Drahla Vanguard",
    "en": "Vanguard Drahl Figurine",
    "status": "draft"
   },
@@ -28391,7 +28391,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanlargeviolateddrone/avikanlargeviolateddroneaf.object|/shortdescription": {
-   "cs": "Figurka zhanobeného elitního Drahla",
+   "cs": "Figurka zneužitého elitního Drahla",
    "en": "Violated Elite Drahl Figurine",
    "status": "draft"
   },
@@ -28401,7 +28401,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanminidrone/avikanminidroneaf.object|/shortdescription": {
-   "cs": "Figurka Vanguard Drahlida",
+   "cs": "Figurka Drahlida Vanguard",
    "en": "Vanguard Drahlid Figurine",
    "status": "draft"
   },
@@ -28411,7 +28411,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanviolateddrone/avikanviolateddroneaf.object|/shortdescription": {
-   "cs": "Figurka zhanobeného Drahla",
+   "cs": "Figurka zneužitého Drahla",
    "en": "Violated Drahl Figurine",
    "status": "draft"
   },
@@ -28421,7 +28421,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/centensguardian/centensguardianaf.object|/shortdescription": {
-   "cs": "Figurka Ce'Tennan Oculus",
+   "cs": "Figurka Oculuse Ce'Tennanů",
    "en": "Ce'Tennan Oculus Figurine",
    "status": "draft"
   },
@@ -28431,7 +28431,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/centenskeeper/centenskeeperaf.object|/shortdescription": {
-   "cs": "Figurka Ce'Tennan Keeper",
+   "cs": "Figurka Strážce Ce'Tennanů",
    "en": "Ce'Tennan Keeper Figurine",
    "status": "draft"
   },
@@ -28511,7 +28511,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/trinkdrone/trinkdroneaf.object|/shortdescription": {
-   "cs": "Figurka Trinkian dronu",
+   "cs": "Figurka trinkijského dronu",
    "en": "Trinkian Drone Figurine",
    "status": "draft"
   },
@@ -28521,7 +28521,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/trinkminidrone/trinkminidroneaf.object|/shortdescription": {
-   "cs": "Figurka Trinkian minidroida",
+   "cs": "Figurka trinkijského minidroida",
    "en": "Trinkian Minidroid Figurine",
    "status": "draft"
   },
@@ -28616,7 +28616,7 @@
    "status": "draft"
   },
   "/objects/akkimari/containers/akkimarichest/akkimarichest.object|/shortdescription": {
-   "cs": "Truhla z Akrisu",
+   "cs": "Truhla Akris",
    "en": "Akris Chest",
    "status": "draft"
   },
@@ -28721,7 +28721,7 @@
    "status": "draft"
   },
   "/objects/akkimari/containers/akkimaricrate/akkimaricrate.object|/shortdescription": {
-   "cs": "Bedna z Akrisu",
+   "cs": "Bedna Akris",
    "en": "Akris Crate",
    "status": "draft"
   },
@@ -28826,7 +28826,7 @@
    "status": "draft"
   },
   "/objects/akkimari/containers/akkimarismallchest/akkimarismallchest.object|/shortdescription": {
-   "cs": "Malá truhla z Akrisu",
+   "cs": "Malá truhla Akris",
    "en": "Small Akris Chest",
    "status": "draft"
   },
@@ -28936,7 +28936,7 @@
    "status": "draft"
   },
   "/objects/akkimari/containers/akkimarivaashbarrel/akkimarivaashbarrel.object|/shortdescription": {
-   "cs": "Akkimari sud na Vaash",
+   "cs": "Sud na Vaash Akkimari",
    "en": "Akkimari Vaash Barrel",
    "status": "draft"
   },
@@ -30281,7 +30281,7 @@
    "status": "draft"
   },
   "/objects/akkimari/crafting/akkimariinventor/akkimariinventor.object|/upgradeStages/2/itemSpawnParameters/shortdescription": {
-   "cs": "^orange;Pracovní stanice z Akrisu^white;",
+   "cs": "^orange;Pracovní stanice Akris^white;",
    "en": "^orange;Akris Workstation^white;",
    "status": "draft"
   },
@@ -30386,7 +30386,7 @@
    "status": "draft"
   },
   "/objects/akkimari/crafting/akkimariscavengertable/akkimariscavengertable.object|/shortdescription": {
-   "cs": "Stůl šrotníka",
+   "cs": "Stůl šrotaře",
    "en": "Scavenger's Worktable",
    "status": "draft"
   },
@@ -30491,7 +30491,7 @@
    "status": "draft"
   },
   "/objects/akkimari/crafting/akkimariweaponimprovement/akkimariweaponimprovement.object|/shortdescription": {
-   "cs": "Lupičova pracovní lavice",
+   "cs": "Nájezdníkova pracovní lavice",
    "en": "Marauder's Workbench",
    "status": "draft"
   },
@@ -30601,7 +30601,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimariantenna/akkimariantenna.object|/shortdescription": {
-   "cs": "Anténa z Akrisu",
+   "cs": "Anténa Akris",
    "en": "Akris Antenna",
    "status": "draft"
   },
@@ -30806,7 +30806,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribackgrounddoor/akkimaribackgrounddoor-wired.object|/shortdescription": {
-   "cs": "Dveře na pozadí z Akrisu",
+   "cs": "Dveře na pozadí Akris",
    "en": "Akris Background Door",
    "status": "draft"
   },
@@ -30911,7 +30911,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribackgrounddoor/akkimaribackgrounddoor.object|/shortdescription": {
-   "cs": "Dveře na pozadí z Akrisu",
+   "cs": "Dveře na pozadí Akris",
    "en": "Akris Background Door",
    "status": "draft"
   },
@@ -31016,7 +31016,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribanner/akkimaribanner.object|/shortdescription": {
-   "cs": "Prapor z Akrisu",
+   "cs": "Prapor Akris",
    "en": "Akris Banner",
    "status": "draft"
   },
@@ -31121,7 +31121,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribanner2/akkimaribanner2.object|/shortdescription": {
-   "cs": "Prapor z Akrisu",
+   "cs": "Prapor Akris",
    "en": "Akris Banner",
    "status": "draft"
   },
@@ -31226,7 +31226,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribeacon/akkimaribeacon.object|/shortdescription": {
-   "cs": "Maják z Akrisu",
+   "cs": "Maják Akris",
    "en": "Akris Beacon",
    "status": "draft"
   },
@@ -31336,7 +31336,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribountyhologram/akkimaribountyhologram.object|/shortdescription": {
-   "cs": "Nanoprojektor odměn z Akrisu",
+   "cs": "Nanoprojektor odměn Akris",
    "en": "Akris Bounty Nanoprojector",
    "status": "draft"
   },
@@ -31541,7 +31541,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimarihangingstorage/akkimarihangingstorage.object|/shortdescription": {
-   "cs": "Závěsné úložiště z Akrisu",
+   "cs": "Závěsné úložiště Akris",
    "en": "Akris Hanging Storage",
    "status": "draft"
   },
@@ -31961,7 +31961,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaripowercore/akkimaripowercore.object|/shortdescription": {
-   "cs": "Jaderné jádro z Akrisu",
+   "cs": "Jaderné jádro Akris",
    "en": "Akris Nuclear Core",
    "status": "draft"
   },
@@ -32066,7 +32066,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimarirailing/akkimarirailing.object|/shortdescription": {
-   "cs": "Zábradlí z Akrisu",
+   "cs": "Zábradlí Akris",
    "en": "Akris Railing",
    "status": "draft"
   },
@@ -32381,7 +32381,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimarivent/akkimarivent.object|/shortdescription": {
-   "cs": "Průduch z Akrisu",
+   "cs": "Průduch Akris",
    "en": "Akris Vent",
    "status": "draft"
   },
@@ -32486,7 +32486,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimaribottomplating/akkimaribottomplating.object|/shortdescription": {
-   "cs": "Spodní plát z Akrisu",
+   "cs": "Spodní plát Akris",
    "en": "Akris Bottom Plate",
    "status": "draft"
   },
@@ -32591,7 +32591,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimaribottomplating2/akkimaribottomplating2.object|/shortdescription": {
-   "cs": "Spodní plát z Akrisu",
+   "cs": "Spodní plát Akris",
    "en": "Akris Bottom Plate",
    "status": "draft"
   },
@@ -32696,7 +32696,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimaribottomplating3/akkimaribottomplating3.object|/shortdescription": {
-   "cs": "Spodní plát z Akrisu",
+   "cs": "Spodní plát Akris",
    "en": "Akris Bottom Plate",
    "status": "draft"
   },
@@ -32801,7 +32801,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimarisideplating/akkimarisideplating.object|/shortdescription": {
-   "cs": "Boční plát z Akrisu",
+   "cs": "Boční plát Akris",
    "en": "Akris Side Plate",
    "status": "draft"
   },
@@ -32906,7 +32906,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimarisideplating/akkimarisideplatinginverted.object|/shortdescription": {
-   "cs": "Boční plát z Akrisu",
+   "cs": "Boční plát Akris",
    "en": "Akris Side Plate",
    "status": "draft"
   },
@@ -33011,7 +33011,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimarisideplating2/akkimarisideplating2.object|/shortdescription": {
-   "cs": "Boční plát z Akrisu",
+   "cs": "Boční plát Akris",
    "en": "Akris Side Plate",
    "status": "draft"
   },
@@ -33116,7 +33116,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimarisideplating2/akkimarisideplating2inverted.object|/shortdescription": {
-   "cs": "Boční plát z Akrisu",
+   "cs": "Boční plát Akris",
    "en": "Akris Side Plate",
    "status": "draft"
   },
@@ -33221,7 +33221,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimarisideplating3/akkimarisideplating3.object|/shortdescription": {
-   "cs": "Boční plát z Akrisu",
+   "cs": "Boční plát Akris",
    "en": "Akris Side Plate",
    "status": "draft"
   },
@@ -33326,7 +33326,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimarisideplating3/akkimarisideplating3inverted.object|/shortdescription": {
-   "cs": "Boční plát z Akrisu",
+   "cs": "Boční plát Akris",
    "en": "Akris Side Plate",
    "status": "draft"
   },
@@ -33431,7 +33431,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimaritopplating/akkimaritopplating.object|/shortdescription": {
-   "cs": "Horní plát z Akrisu",
+   "cs": "Horní plát Akris",
    "en": "Akris Top Plate",
    "status": "draft"
   },
@@ -33536,7 +33536,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimaritopplating2/akkimaritopplating2.object|/shortdescription": {
-   "cs": "Horní plát z Akrisu",
+   "cs": "Horní plát Akris",
    "en": "Akris Top Plate",
    "status": "draft"
   },
@@ -33641,7 +33641,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/plating/akkimaritopplating3/akkimaritopplating3.object|/shortdescription": {
-   "cs": "Horní plát z Akrisu",
+   "cs": "Horní plát Akris",
    "en": "Akris Top Plate",
    "status": "draft"
   },
@@ -33741,7 +33741,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/sheets/akkimarisheet/akkimarisheet.object|/shortdescription": {
-   "cs": "Hedvábné závěsy z Akrisu",
+   "cs": "Hedvábné závěsy Akris",
    "en": "Akris Silken Sheets",
    "status": "draft"
   },
@@ -33951,7 +33951,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarifabricdoor/akkimarifabricdoor.object|/shortdescription": {
-   "cs": "Látkové dveře z Akrisu",
+   "cs": "Látkové dveře Akris",
    "en": "Akris Fabric Door",
    "status": "draft"
   },
@@ -34056,7 +34056,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarifabricdoor2/akkimarifabricdoor2.object|/shortdescription": {
-   "cs": "Látkové dveře z Akrisu",
+   "cs": "Látkové dveře Akris",
    "en": "Akris Fabric Door",
    "status": "draft"
   },
@@ -34166,7 +34166,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariflightdoor/akkimariflightdoor.object|/shortdescription": {
-   "cs": "Letové dveře z Akrisu",
+   "cs": "Letové dveře Akris",
    "en": "Akris Flight Door",
    "status": "draft"
   },
@@ -34271,7 +34271,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariflighthatch/akkimariflighthatch.object|/shortdescription": {
-   "cs": "Letový poklop z Akrisu",
+   "cs": "Letový poklop Akris",
    "en": "Akris Flight Hatch",
    "status": "draft"
   },
@@ -34376,7 +34376,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarislidinghatch/akkimarislidinghatch.object|/shortdescription": {
-   "cs": "Posuvný poklop z Akrisu",
+   "cs": "Posuvný poklop Akris",
    "en": "Akris Sliding Hatch",
    "status": "draft"
   },
@@ -34481,7 +34481,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/shortdescription": {
-   "cs": "Zesílené dveře z Akrisu",
+   "cs": "Zesílené dveře Akris",
    "en": "Akris Reinforced Door",
    "status": "draft"
   },
@@ -34581,7 +34581,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimaribed/akkimaribed.object|/shortdescription": {
-   "cs": "Postel z Akrisu",
+   "cs": "Postel Akris",
    "en": "Akris Bed",
    "status": "draft"
   },
@@ -34686,7 +34686,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimaribench/akkimaribench.object|/shortdescription": {
-   "cs": "Lavice z Akrisu",
+   "cs": "Lavice Akris",
    "en": "Akris Bench",
    "status": "draft"
   },
@@ -34791,7 +34791,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimarichair/akkimarichair.object|/shortdescription": {
-   "cs": "Židle z Akrisu",
+   "cs": "Židle Akris",
    "en": "Akris Chair",
    "status": "draft"
   },
@@ -34896,7 +34896,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimarihammock/akkimarihammock.object|/shortdescription": {
-   "cs": "Houpací síť z Akrisu",
+   "cs": "Houpací síť Akris",
    "en": "Akris Hammock",
    "status": "draft"
   },
@@ -35001,7 +35001,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimarihammock2/akkimarihammock2.object|/shortdescription": {
-   "cs": "Houpací síť z Akrisu",
+   "cs": "Houpací síť Akris",
    "en": "Akris Hammock",
    "status": "draft"
   },
@@ -35106,7 +35106,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimaripiratecaptainchair/akkimaripiratecaptainchair.object|/shortdescription": {
-   "cs": "Židle pirátského kapitána",
+   "cs": "Židle pirátského kapitána Akris",
    "en": "Akris Pirate Captain Chair",
    "status": "draft"
   },
@@ -35316,7 +35316,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimariscraptable/akkimariscraptable.object|/shortdescription": {
-   "cs": "Šrotový stůl z Akrisu",
+   "cs": "Šrotový stůl Akris",
    "en": "Akris Scrap Table",
    "status": "draft"
   },
@@ -35421,7 +35421,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimarismalltable/akkimarismalltable.object|/shortdescription": {
-   "cs": "Malý stůl z Akrisu",
+   "cs": "Malý stůl Akris",
    "en": "Small Akris Table",
    "status": "draft"
   },
@@ -35526,7 +35526,7 @@
    "status": "draft"
   },
   "/objects/akkimari/furniture/akkimaritable/akkimaritable.object|/shortdescription": {
-   "cs": "Stůl z Akrisu",
+   "cs": "Stůl Akris",
    "en": "Akris Table",
    "status": "draft"
   },
@@ -35631,7 +35631,7 @@
    "status": "draft"
   },
   "/objects/akkimari/lights/akkimarilight/akkimarilight.object|/shortdescription": {
-   "cs": "Stolní světlo z Akrisu",
+   "cs": "Stolní světlo Akris",
    "en": "Akris Table Light",
    "status": "draft"
   },
@@ -35736,7 +35736,7 @@
    "status": "draft"
   },
   "/objects/akkimari/lights/akkimarilightstrip/akkimarilightstrip.object|/shortdescription": {
-   "cs": "Světelný pás z Akrisu",
+   "cs": "Světelný pás Akris",
    "en": "Akris Light Strip",
    "status": "draft"
   },
@@ -36371,7 +36371,7 @@
    "status": "draft"
   },
   "/objects/akkimari/other/akkimaripettether/akkimaripettether.object|/shortdescription": {
-   "cs": "Poutko mazlíčků Akris",
+   "cs": "Vodítko mazlíčků Akris",
    "en": "Akris Pet Tether",
    "status": "draft"
   },
@@ -40136,7 +40136,7 @@
    "status": "draft"
   },
   "/objects/alliance/crafting/alliancemechassemblystation/alliancemechassemblystation.object|/shortdescription": {
-   "cs": "Montážní stanice mechů",
+   "cs": "Montážní stanice Mechů",
    "en": "Mech Assembly Station",
    "status": "draft"
   },
@@ -40191,7 +40191,7 @@
    "status": "draft"
   },
   "/objects/alliance/crafting/alliancemechcraftingtable/alliancemechcraftingtable.object|/shortdescription": {
-   "cs": "^orange;Výrobní stůl součástí mechů^white;",
+   "cs": "^orange;Výrobní stůl součástí Mechů^white;",
    "en": "^orange;Mech Part Crafting Table^white;",
    "status": "draft"
   },
@@ -44256,7 +44256,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/banners/alliancebannertrink/alliancebannertrink.object|/shortdescription": {
-   "cs": "Prapor Trinkského okruhu",
+   "cs": "Prapor Trinkijského okruhu",
    "en": "Trink Circuit Banner",
    "status": "draft"
   },
@@ -45866,7 +45866,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/posters/allianceposter/allianceposter.object|/shortdescription": {
-   "cs": "Plakát Elithiánské aliance",
+   "cs": "Plakát Elithijské aliance",
    "en": "Elithian Alliance Poster",
    "status": "draft"
   },
@@ -46206,7 +46206,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/shortdescription": {
-   "cs": "Protiexplozní dveře Aliance",
+   "cs": "Pancéřové dveře Aliance",
    "en": "Alliance Blast Door",
    "status": "draft"
   },
@@ -46346,7 +46346,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorlocked/allianceblastdoorlocked.object|/shortdescription": {
-   "cs": "Protiexplozní dveře Aliance",
+   "cs": "Pancéřové dveře Aliance",
    "en": "Alliance Blast Door",
    "status": "draft"
   },
@@ -48156,7 +48156,7 @@
    "status": "draft"
   },
   "/objects/alliance/furniture/alliancecloset/alliancecloset.object|/shortdescription": {
-   "cs": "Šatna Aliance",
+   "cs": "Šatník Aliance",
    "en": "Alliance Closet",
    "status": "draft"
   },
@@ -49836,7 +49836,7 @@
    "status": "draft"
   },
   "/objects/alliance/lights/alliancealarm/alliancealarm.object|/shortdescription": {
-   "cs": "Poplach Aliance",
+   "cs": "Alarm Aliance",
    "en": "Alliance Alarm",
    "status": "draft"
   },
@@ -52136,7 +52136,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancecan/alliancecan3-decorative.object|/shortdescription": {
-   "cs": "Corus plechovka",
+   "cs": "Plechovka Corus",
    "en": "Corus Can",
    "status": "draft"
   },
@@ -52241,7 +52241,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancecan/alliancecan3.object|/shortdescription": {
-   "cs": "Corus plechovka",
+   "cs": "Plechovka Corus",
    "en": "Corus Can",
    "status": "draft"
   },
@@ -52661,7 +52661,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancepettether/alliancepettether.object|/shortdescription": {
-   "cs": "Vodítko pro mazlíčky Aliance",
+   "cs": "Vodítko mazlíčků Aliance",
    "en": "Alliance Pet Tether",
    "status": "draft"
   },
@@ -52901,7 +52901,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancesprinkler/alliancesprinkler.object|/shortdescription": {
-   "cs": "Sprinkler Aliance",
+   "cs": "Postřikovač Aliance",
    "en": "Alliance Sprinkler",
    "status": "draft"
   },
@@ -54121,7 +54121,7 @@
    "status": "draft"
   },
   "/objects/alliance/vehicles/alliancehoverbike/alliancehoverbike.object|/shortdescription": {
-   "cs": "Vznášedlo Aliance",
+   "cs": "Vznášecí motorka Aliance",
    "en": "Alliance Hoverbike",
    "status": "draft"
   },
@@ -54226,7 +54226,7 @@
    "status": "draft"
   },
   "/objects/alliance/vehicles/alliancehovercar/alliancehovercarblue.object|/shortdescription": {
-   "cs": "Vznášející se auto Aliance",
+   "cs": "Vznášecí auto Aliance",
    "en": "Alliance Hovercar",
    "status": "draft"
   },
@@ -54331,7 +54331,7 @@
    "status": "draft"
   },
   "/objects/alliance/vehicles/alliancehovercar/alliancehovercarred.object|/shortdescription": {
-   "cs": "Vznášející se auto Aliance",
+   "cs": "Vznášecí auto Aliance",
    "en": "Alliance Hovercar",
    "status": "draft"
   },
@@ -55041,7 +55041,7 @@
    "status": "draft"
   },
   "/objects/alliance/wired/alliancelargepressureplate/alliancelargepressureplate.object|/shortdescription": {
-   "cs": "Vozidlová deska Aliance",
+   "cs": "Deska pro vozidla Aliance",
    "en": "Alliance Vehicle Plate",
    "status": "draft"
   },
@@ -56161,7 +56161,7 @@
    "status": "draft"
   },
   "/objects/avikan/boneobjects/avikanstandingtorch/avikanstandingtorch.object|/shortdescription": {
-   "cs": "Avikanská stojanová pochodeň",
+   "cs": "Avikanská stojací pochodeň",
    "en": "Avikan Standing Torch",
    "status": "draft"
   },
@@ -57376,7 +57376,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikaninventor/avikaninventor.object|/shortdescription": {
-   "cs": "^orange;Avikanský stůl řemeslníka^white;",
+   "cs": "^orange;Avikanský dělnický stůl^white;",
    "en": "^orange;Avikan Workman's Table^white;",
    "status": "draft"
   },
@@ -57491,7 +57491,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikaninventor/avikaninventor.object|/upgradeStages/0/itemSpawnParameters/shortdescription": {
-   "cs": "^orange;Avikanský stůl řemeslníka^white;",
+   "cs": "^orange;Avikanský dělnický stůl^white;",
    "en": "^orange;Avikan Workman's Table^white;",
    "status": "draft"
   },
@@ -57606,7 +57606,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikaninventor/avikaninventor.object|/upgradeStages/1/itemSpawnParameters/shortdescription": {
-   "cs": "^orange;Avikanská dílna umělce^white;",
+   "cs": "^orange;Avikanská řemeslnická stanice^white;",
    "en": "^orange;Avikan Artisan's Station^white;",
    "status": "draft"
   },
@@ -57711,7 +57711,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanleathercrafting/avikanleathercrafting.object|/shortdescription": {
-   "cs": "^orange;Avikanský činící rám^white;",
+   "cs": "^orange;Avikanský rám na činění^white;",
    "en": "^orange;Avikan Tanning Rack^white;",
    "status": "draft"
   },
@@ -57826,7 +57826,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanleathercrafting/avikanleathercrafting.object|/upgradeStages/0/itemSpawnParameters/shortdescription": {
-   "cs": "^orange;Avikanský činící rám^white;",
+   "cs": "^orange;Avikanský rám na činění^white;",
    "en": "^orange;Avikan Tanning Rack^white;",
    "status": "draft"
   },
@@ -58006,7 +58006,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanmechassemblystation/avikanmechassemblystation.object|/shortdescription": {
-   "cs": "Montážní stanice mechů",
+   "cs": "Montážní stanice Mechů",
    "en": "Mech Assembly Station",
    "status": "draft"
   },
@@ -58061,7 +58061,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanmechcraftingtable/avikanmechcraftingtable.object|/shortdescription": {
-   "cs": "^orange;Výrobní stůl součástí mechů^white;",
+   "cs": "^orange;Výrobní stůl součástí Mechů^white;",
    "en": "^orange;Mech Part Crafting Table^white;",
    "status": "draft"
   },
@@ -58396,7 +58396,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikantanningrack/avikantanningrack.object|/shortdescription": {
-   "cs": "^orange;Činící rám Nomada^white;",
+   "cs": "^orange;Rám na činění Nomada^white;",
    "en": "^orange;Nomada Tanning Rack^white;",
    "status": "draft"
   },
@@ -61411,7 +61411,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanlargedrahl/avikanlargedrahl.object|/shortdescription": {
-   "cs": "Neaktivní Elitní Drahl",
+   "cs": "Neaktivní elitní Drahl",
    "en": "Inactive Elite Drahl",
    "status": "draft"
   },
@@ -62541,7 +62541,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanpettether/avikanpettether.object|/shortdescription": {
-   "cs": "Avikanské pouto mazlíčka",
+   "cs": "Avikanské vodítko mazlíčků",
    "en": "Avikan Pet Tether",
    "status": "draft"
   },
@@ -62551,27 +62551,27 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/aegiDescription": {
-   "cs": "Avikanská lodní střílna. Má pořádnou sílu.",
+   "cs": "Avikanská lodní věž. Má pořádnou sílu.",
    "en": "An Avikan ship's turret. It packs quite a punch.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/akkimariDescription": {
-   "cs": "Střílna-velká. Trhat lodě.",
+   "cs": "Věž-velká. Trhat lodě.",
    "en": "Turret-large. Tear through ships.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/apexDescription": {
-   "cs": "Střílna. Vypadá silně.",
+   "cs": "Věž. Vypadá silně.",
    "en": "A turret. It looks powerful.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/avianDescription": {
-   "cs": "Malá střílna, nejspíš používaná na vesmírných lodích.",
+   "cs": "Malá věž, nejspíš používaná na vesmírných lodích.",
    "en": "A small turret, likely used on spaceships.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/avikanDescription": {
-   "cs": "Tahle střílna by měla chránit loď.",
+   "cs": "Tahle věž by měla chránit loď.",
    "en": "This turret should keep the ship safe.",
    "status": "draft"
   },
@@ -62586,7 +62586,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/draunaarDescription": {
-   "cs": "Silná avikanská lodní střílna.",
+   "cs": "Silná avikanská lodní věž.",
    "en": "A powerful Avikan ship turret.",
    "status": "draft"
   },
@@ -62596,37 +62596,37 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/drodenDescription": {
-   "cs": "Zjištěna lodní střílna ve výbavě Předvoje.",
+   "cs": "Zjištěna lodní věž ve výbavě Předvoje.",
    "en": "Detected Vanguard-issue ship turret.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/floranDescription": {
-   "cs": "Floran se nebojí střílen.",
+   "cs": "Floran se nebojí věží.",
    "en": "Floran iss not scared of turretsss.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/glitchDescription": {
-   "cs": "Pozorování. Střílna.",
+   "cs": "Pozorování. Věž.",
    "en": "Observation. A turret.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/humanDescription": {
-   "cs": "Střílna. Radši před ní nestát...",
+   "cs": "Věž. Radši před ní nestát...",
    "en": "A turret. Better not stand in front of it...",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/hylotlDescription": {
-   "cs": "Střílna. Je smutné, že se zdá, že veškerý život se ubírá k válce.",
+   "cs": "Věž. Je smutné, že se zdá, že veškerý život se ubírá k válce.",
    "en": "A turret. It is sad that all life appears to be moved towards war.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/hymidDescription": {
-   "cs": "Střílna avikanské lodi.",
+   "cs": "Věž avikanské lodi.",
    "en": "The turret of an Avikan ship.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/jorgasianDescription": {
-   "cs": "Silná lodní střílna, kterou používají avikanské jednotky.",
+   "cs": "Silná lodní věž, kterou používají avikanské jednotky.",
    "en": "A powerful ship turret, used by Avikan forces.",
    "status": "draft"
   },
@@ -62636,17 +62636,17 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/notixDescription": {
-   "cs": "Je to střílna avikanské konstrukce.",
+   "cs": "Je to věž avikanské konstrukce.",
    "en": "It's a turret of Avikan design.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/novakidDescription": {
-   "cs": "Nějaká střílna.",
+   "cs": "Nějaká věž.",
    "en": "Some kinda turret.",
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/shortdescription": {
-   "cs": "Avikanská lodní střílna",
+   "cs": "Avikanská lodní věž",
    "en": "Avikan Ship Turret",
    "status": "draft"
   },
@@ -62656,7 +62656,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/trinkDescription": {
-   "cs": "Není moc účinná, ale tahle avikanská střílna je dost účinná.",
+   "cs": "Není moc účinná, ale tahle avikanská věž je dost účinná.",
    "en": "Not very efficient, but this Avikan turret is quite effective.",
    "status": "draft"
   },
@@ -67731,7 +67731,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvehiclejumpgate/avikanvehiclejumpgate.object|/shortdescription": {
-   "cs": "Avikanská vozidlová brána",
+   "cs": "Avikanská skoková brána vozidel",
    "en": "Avikan Vehicle Jumpgate",
    "status": "draft"
   },
@@ -69216,7 +69216,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanlobbydeco/avikanlobbydeco.object|/shortdescription": {
-   "cs": "Avikanská palma do haly",
+   "cs": "Avikanský strom do haly",
    "en": "Avikan Lobby Tree",
    "status": "draft"
   },
@@ -70471,7 +70471,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestrynomada/avikantapestrynomada.object|/shortdescription": {
-   "cs": "Gobelín avikanské Nomady",
+   "cs": "Tapiserie avikanské Nomady",
    "en": "Avikan Nomada Tapestry",
    "status": "draft"
   },
@@ -70576,7 +70576,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/shortdescription": {
-   "cs": "Gobelín avikanského Předvoje",
+   "cs": "Tapiserie avikanského Předvoje",
    "en": "Avikan Vanguard Tapestry",
    "status": "draft"
   },
@@ -70681,7 +70681,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestrywatcher/avikantapestrywatcher.object|/shortdescription": {
-   "cs": "Gobelín avikanských Hlídačů",
+   "cs": "Tapiserie avikanských Hlídačů",
    "en": "Avikan Watchers' Tapestry",
    "status": "draft"
   },
@@ -70961,7 +70961,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanwatchertapestry/avikanwatchertapestry.object|/shortdescription": {
-   "cs": "Gobelín Hlídačů",
+   "cs": "Tapiserie Hlídačů",
    "en": "Watcher Tapestry",
    "status": "draft"
   },
@@ -71221,7 +71221,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostrhaiodtapestry1/avikanoutpostrhaiodtapestry1.object|/shortdescription": {
-   "cs": "Gobelín Rhaiodů",
+   "cs": "Tapiserie Rhaiodů",
    "en": "Rhaiod Tapestry",
    "status": "draft"
   },
@@ -71261,7 +71261,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostrhaiodtapestry2/avikanoutpostrhaiodtapestry2.object|/shortdescription": {
-   "cs": "Gobelín Rhaiodů",
+   "cs": "Tapiserie Rhaiodů",
    "en": "Rhaiod Tapestry",
    "status": "draft"
   },
@@ -71301,7 +71301,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostrhaiodtapestry3/avikanoutpostrhaiodtapestry3.object|/shortdescription": {
-   "cs": "Gobelín Rhaiodů",
+   "cs": "Tapiserie Rhaiodů",
    "en": "Rhaiod Tapestry",
    "status": "draft"
   },
@@ -73126,7 +73126,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentobjects/avikanclothtapestry/avikanclothtapestry.object|/shortdescription": {
-   "cs": "Avikanský látkový gobelín",
+   "cs": "Avikanská látková tapiserie",
    "en": "Avikan Cloth Tapestry",
    "status": "draft"
   },
@@ -73736,7 +73736,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentobjects/avikanpurpletapestry/avikanpurpletapestry.object|/shortdescription": {
-   "cs": "Gobelín Rhaiodů",
+   "cs": "Tapiserie Rhaiodů",
    "en": "Rhaiod Tapestry",
    "status": "draft"
   },
@@ -79056,7 +79056,7 @@
    "status": "draft"
   },
   "/objects/biome/geologicalsample/ferroveriumsample/ferroveriumsample.object|/shortdescription": {
-   "cs": "Vzorek ferroverium",
+   "cs": "Vzorek ferroveria",
    "en": "Ferroverium Sample",
    "status": "draft"
   },
@@ -79081,7 +79081,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/hyveriumrocksmall/hyveriumrocksmall.object|/shortdescription": {
-   "cs": "Malý kámen s Hyveriem",
+   "cs": "Malá hornina s hyveriem",
    "en": "Small Hyverium Rock",
    "status": "draft"
   },
@@ -80846,7 +80846,7 @@
    "status": "draft"
   },
   "/objects/centens/decorative/centensstatue/centensstatue.object|/shortdescription": {
-   "cs": "Socha Ce'tennanů",
+   "cs": "Socha Ce'tennana",
    "en": "Ce'tennan Statue",
    "status": "draft"
   },
@@ -81156,7 +81156,7 @@
    "status": "draft"
   },
   "/objects/centens/doors/centensblastdoor/centensblastdoor.object|/shortdescription": {
-   "cs": "Centenské protiexplozní dveře",
+   "cs": "Centenské pancéřové dveře",
    "en": "Centensian Blast Door",
    "status": "draft"
   },
@@ -81971,7 +81971,7 @@
    "status": "draft"
   },
   "/objects/colonydeeds/akkimaricolonydeed.object|/shortdescription": {
-   "cs": "^yellow;Akriská listina kolonie",
+   "cs": "^yellow;Listina kolonie Akris",
    "en": "^yellow;Akris Colony Deed",
    "status": "draft"
   },
@@ -82181,7 +82181,7 @@
    "status": "draft"
   },
   "/objects/colonydeeds/avikancolonydeed.object|/shortdescription": {
-   "cs": "^yellow;Avikanská listina kolonie",
+   "cs": "^yellow;Listina avikanské kolonie",
    "en": "^yellow;Avikan Colony Deed",
    "status": "draft"
   },
@@ -82286,7 +82286,7 @@
    "status": "draft"
   },
   "/objects/colonydeeds/trinkcolonydeed.object|/shortdescription": {
-   "cs": "^yellow;Trinkijská listina kolonie",
+   "cs": "^yellow;Listina trinkijské kolonie",
    "en": "^yellow;Trinkian Colony Deed",
    "status": "draft"
   },
@@ -83376,7 +83376,7 @@
    "status": "draft"
   },
   "/objects/events/landingfestival/landingteleporter/landingteleporter.object|/shortdescription": {
-   "cs": "Teleportér do Slavnostní síně",
+   "cs": "Teleportér do slavnostní síně",
    "en": "Festival Hall Teleporter",
    "status": "draft"
   },
@@ -86426,7 +86426,7 @@
    "status": "draft"
   },
   "/objects/generators/akkimarishieldgenerator/akkimarishieldgenerator-player.object|/shortdescription": {
-   "cs": "Akriský generátor štítu",
+   "cs": "Generátor štítu Akris",
    "en": "Akris Shield Generator",
    "status": "draft"
   },
@@ -86531,7 +86531,7 @@
    "status": "draft"
   },
   "/objects/generators/akkimarishieldgenerator/akkimarishieldgenerator.object|/shortdescription": {
-   "cs": "Akriský generátor štítu (NPC)",
+   "cs": "Generátor štítu Akris (NPC)",
    "en": "Akris Shield Generator(NPC)",
    "status": "draft"
   },
@@ -87501,7 +87501,7 @@
    "status": "draft"
   },
   "/objects/mission/kadavanrock/kadavanrock1.object|/shortdescription": {
-   "cs": "Kámen z Kadavanu",
+   "cs": "Hornina z Kadavanu",
    "en": "Kadavan Rock",
    "status": "draft"
   },
@@ -87536,7 +87536,7 @@
    "status": "draft"
   },
   "/objects/mission/kadavanrock/kadavanrock2.object|/shortdescription": {
-   "cs": "Kámen z Kadavanu",
+   "cs": "Hornina z Kadavanu",
    "en": "Kadavan Rock",
    "status": "draft"
   },
@@ -87571,7 +87571,7 @@
    "status": "draft"
   },
   "/objects/mission/kadavanrock/kadavanrock3.object|/shortdescription": {
-   "cs": "Kámen z Kadavanu",
+   "cs": "Hornina z Kadavanu",
    "en": "Kadavan Rock",
    "status": "draft"
   },
@@ -87606,7 +87606,7 @@
    "status": "draft"
   },
   "/objects/mission/kadavanrock/kadavanrock4.object|/shortdescription": {
-   "cs": "Kámen z Kadavanu",
+   "cs": "Hornina z Kadavanu",
    "en": "Kadavan Rock",
    "status": "draft"
   },
@@ -88236,7 +88236,7 @@
    "status": "draft"
   },
   "/objects/mission/wreckedavikanmech/wreckedavikanmech.object|/shortdescription": {
-   "cs": "Zničený avikanský mech",
+   "cs": "Zničený avikanský Mech",
    "en": "Wrecked Avikan Mech",
    "status": "draft"
   },
@@ -88931,7 +88931,7 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/shortdescription": {
-   "cs": "Vrata z Okraje",
+   "cs": "Pancéřové dveře Okraje",
    "en": "Rim Blast Door",
    "status": "draft"
   },
@@ -89211,7 +89211,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/shortdescription": {
-   "cs": "Kapitánské křeslo Aliance",
+   "cs": "Kapitánská židle Aliance",
    "en": "Alliance Captain's Chair",
    "status": "draft"
   },
@@ -90576,7 +90576,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoorbroken/akkimarishipdoorbroken.object|/shortdescription": {
-   "cs": "Zesílené dveře z Akrisu",
+   "cs": "Zesílené dveře Akris",
    "en": "Akris Reinforced Door",
    "status": "draft"
   },
@@ -91521,7 +91521,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/shortdescription": {
-   "cs": "Kapitánská židle Avikanů",
+   "cs": "Avikanská kapitánská židle",
    "en": "Avikan Captain's Chair",
    "status": "draft"
   },
@@ -103136,7 +103136,7 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock3.questtemplate|/title": {
-   "cs": "^green;Osobní válečnictví III",
+   "cs": "^green;Válka na míru III",
    "en": "^green;Personalized Warfare III",
    "status": "draft"
   },
@@ -103156,7 +103156,7 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock4.questtemplate|/title": {
-   "cs": "^green;Osobní válečnictví IV",
+   "cs": "^green;Válka na míru IV",
    "en": "^green;Personalized Warfare IV",
    "status": "draft"
   },
@@ -103226,7 +103226,7 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/alliancemanipulator.questtemplate|/title": {
-   "cs": "^green;Osobní manipulace",
+   "cs": "^green;Manipulace na míru",
    "en": "^green;Personalized Manipulation",
    "status": "draft"
   },
@@ -103246,7 +103246,7 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/alliancemechparts.questtemplate|/title": {
-   "cs": "^green;Součásti mechů Aliance",
+   "cs": "^green;Součásti Mechů Aliance",
    "en": "^green;Alliance Mech Parts",
    "status": "draft"
   },
@@ -103426,7 +103426,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanmanipulator.questtemplate|/title": {
-   "cs": "^green;Osobní manipulace",
+   "cs": "^green;Manipulace na míru",
    "en": "^green;Personalized Manipulation",
    "status": "draft"
   },
@@ -103446,7 +103446,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanmechparts.questtemplate|/title": {
-   "cs": "^green;Součásti mechů Předvoje",
+   "cs": "^green;Součásti Mechů Předvoje",
    "en": "^green;Vanguard Mech Parts",
    "status": "draft"
   },
@@ -104251,7 +104251,7 @@
    "status": "draft"
   },
   "/quests/techquests/thea-stealthtechunlock1.questtemplate|/title": {
-   "cs": "^orange;Chacharřin Stealth tech I",
+   "cs": "^orange;Chacharřin stealth tech I",
    "en": "^orange;Chacharra's Stealth Tech I",
    "status": "draft"
   },
@@ -104281,7 +104281,7 @@
    "status": "draft"
   },
   "/quests/techquests/thea-stealthtechunlock2.questtemplate|/title": {
-   "cs": "^orange;Chacharřin Stealth tech II",
+   "cs": "^orange;Chacharřin stealth tech II",
    "en": "^orange;Chacharra's Stealth Tech II",
    "status": "draft"
   },
@@ -105046,7 +105046,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink.questtemplate|/title": {
-   "cs": "^orange;Prvotní okruh",
+   "cs": "^orange;Prvotní obvod",
    "en": "^orange;Prime Circuit",
    "status": "draft"
   },
@@ -105061,7 +105061,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink2.questtemplate|/title": {
-   "cs": "^orange;Prvotní okruh II",
+   "cs": "^orange;Prvotní obvod II",
    "en": "^orange;Prime Circuit II",
    "status": "draft"
   },
@@ -105076,7 +105076,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink3.questtemplate|/title": {
-   "cs": "^orange;Prvotní okruh III",
+   "cs": "^orange;Prvotní obvod III",
    "en": "^orange;Prime Circuit III",
    "status": "draft"
   },
@@ -105091,7 +105091,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink4.questtemplate|/title": {
-   "cs": "^orange;Primární obvod IV",
+   "cs": "^orange;Prvotní obvod IV",
    "en": "^orange;Prime Circuit IV",
    "status": "draft"
   },
@@ -106661,7 +106661,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancebackpanel.material|/shortdescription": {
-   "cs": "Zadní panel aliance",
+   "cs": "Zadní panel Aliance",
    "en": "Alliance Backpanel",
    "status": "draft"
   },
@@ -106696,7 +106696,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceborderlessglass.material|/shortdescription": {
-   "cs": "Bezokrajové sklo aliance",
+   "cs": "Bezokrajové sklo Aliance",
    "en": "Borderless Alliance Glass",
    "status": "draft"
   },
@@ -106731,7 +106731,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancedoublepanel.material|/shortdescription": {
-   "cs": "Dvojitý panel aliance",
+   "cs": "Dvojitý panel Aliance",
    "en": "Double Alliance Panel",
    "status": "draft"
   },
@@ -106766,7 +106766,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancefarmpanel.material|/shortdescription": {
-   "cs": "Pěstební blok aliance",
+   "cs": "Pěstební blok Aliance",
    "en": "Alliance Farming Block",
    "status": "draft"
   },
@@ -106801,7 +106801,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancefence.material|/shortdescription": {
-   "cs": "Plot aliance",
+   "cs": "Plot Aliance",
    "en": "Alliance Fence",
    "status": "draft"
   },
@@ -106836,7 +106836,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceglass.material|/shortdescription": {
-   "cs": "Sklo aliance",
+   "cs": "Sklo Aliance",
    "en": "Alliance Glass",
    "status": "draft"
   },
@@ -106871,7 +106871,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancegroundpanel.material|/shortdescription": {
-   "cs": "Podlahový panel aliance",
+   "cs": "Podlahový panel Aliance",
    "en": "Alliance Ground Panel",
    "status": "draft"
   },
@@ -106906,7 +106906,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancehullpanel.material|/shortdescription": {
-   "cs": "Panel trupu aliance",
+   "cs": "Panel trupu Aliance",
    "en": "Alliance Hull Panel",
    "status": "draft"
   },
@@ -106941,7 +106941,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceinterfacewall.material|/shortdescription": {
-   "cs": "Rozhraní stěny aliance",
+   "cs": "Stěna Aliance (rozhraní)",
    "en": "Alliance Interface Wall",
    "status": "draft"
   },
@@ -106976,7 +106976,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancepavementstone.material|/shortdescription": {
-   "cs": "Dlažební desky aliance",
+   "cs": "Dlažební desky Aliance",
    "en": "Alliance Pavement Slabs",
    "status": "draft"
   },
@@ -107011,7 +107011,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancepipe.material|/shortdescription": {
-   "cs": "Roura aliance",
+   "cs": "Roura Aliance",
    "en": "Alliance Pipe",
    "status": "draft"
   },
@@ -107046,7 +107046,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancepipehollow.material|/shortdescription": {
-   "cs": "Roura aliance (dutá)",
+   "cs": "Roura Aliance (dutá)",
    "en": "Alliance Pipe (Hollow)",
    "status": "draft"
   },
@@ -107081,7 +107081,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceprefabwall.material|/shortdescription": {
-   "cs": "Prefabrikovaná stěna aliance",
+   "cs": "Prefabrikovaná stěna Aliance",
    "en": "Alliance Prefab Wall",
    "status": "draft"
   },
@@ -107116,7 +107116,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancereinforcement.material|/shortdescription": {
-   "cs": "Výztuž aliance",
+   "cs": "Výztuž Aliance",
    "en": "Alliance Reinforcement",
    "status": "draft"
   },
@@ -107151,7 +107151,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancesewagebars.material|/shortdescription": {
-   "cs": "Kanalizační mříž aliance",
+   "cs": "Kanalizační mříž Aliance",
    "en": "Alliance Sewage Bars",
    "status": "draft"
   },
@@ -107186,7 +107186,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceslopedglass.material|/shortdescription": {
-   "cs": "Šikmé sklo aliance",
+   "cs": "Šikmé sklo Aliance",
    "en": "Alliance Sloped Glass",
    "status": "draft"
   },
@@ -107221,7 +107221,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceslopedpanel.material|/shortdescription": {
-   "cs": "Šikmý panel aliance",
+   "cs": "Šikmý panel Aliance",
    "en": "Alliance Sloped Panel",
    "status": "draft"
   },
@@ -107256,7 +107256,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancesmoothpanel.material|/shortdescription": {
-   "cs": "Panel aliance",
+   "cs": "Panel Aliance",
    "en": "Alliance Panel",
    "status": "draft"
   },
@@ -107291,7 +107291,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancestonebrick.material|/shortdescription": {
-   "cs": "Kamenné cihly aliance",
+   "cs": "Kamenné cihly Aliance",
    "en": "Alliance Stone Bricks",
    "status": "draft"
   },
@@ -107326,7 +107326,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancestonebrickrough.material|/shortdescription": {
-   "cs": "Hrubé cihly aliance",
+   "cs": "Hrubé cihly Aliance",
    "en": "Alliance Rough Bricks",
    "status": "draft"
   },
@@ -107361,7 +107361,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancestripedpanel.material|/shortdescription": {
-   "cs": "Pruhovaný panel aliance",
+   "cs": "Pruhovaný panel Aliance",
    "en": "Striped Alliance Panel",
    "status": "draft"
   },
@@ -107396,7 +107396,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancesupport.material|/shortdescription": {
-   "cs": "Nosník aliance",
+   "cs": "Nosník Aliance",
    "en": "Alliance Support Beam",
    "status": "draft"
   },
@@ -107431,7 +107431,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancethinsupport.material|/shortdescription": {
-   "cs": "Podpůrná mřížka aliance",
+   "cs": "Podpůrná mřížka Aliance",
    "en": "Alliance Support Grid",
    "status": "draft"
   },
@@ -108161,7 +108161,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel2.material|/shortdescription": {
-   "cs": "Avikanský panel (svítí)",
+   "cs": "Avikanský energetický panel (svítí)",
    "en": "Avikan Power Panel (Glow)",
    "status": "draft"
   },
@@ -109166,7 +109166,7 @@
    "status": "draft"
   },
   "/tiles/materials/remnant/remnantglowrock.material|/shortdescription": {
-   "cs": "Zářící kámen",
+   "cs": "Zářící hornina",
    "en": "Glowing Rock",
    "status": "draft"
   },
@@ -109686,7 +109686,7 @@
    "status": "draft"
   },
   "/tiles/platforms/allianceplatform.material|/shortdescription": {
-   "cs": "Plošina aliance",
+   "cs": "Plošina Aliance",
    "en": "Alliance Platform",
    "status": "draft"
   },
@@ -109721,7 +109721,7 @@
    "status": "draft"
   },
   "/tiles/platforms/alliancestairsplatform.material|/shortdescription": {
-   "cs": "Schody aliance",
+   "cs": "Schody Aliance",
    "en": "Alliance Stairs",
    "status": "draft"
   },
@@ -109791,7 +109791,7 @@
    "status": "draft"
   },
   "/tiles/platforms/alliancethickplatform.material|/shortdescription": {
-   "cs": "Tlustá plošina aliance",
+   "cs": "Tlustá plošina Aliance",
    "en": "Thick Alliance Platform",
    "status": "draft"
   },
@@ -109826,7 +109826,7 @@
    "status": "draft"
   },
   "/tiles/platforms/alliancethickstairsplatform.material|/shortdescription": {
-   "cs": "Tlusté schody aliance",
+   "cs": "Tlusté schody Aliance",
    "en": "Thick Alliance Stairs",
    "status": "draft"
   },
@@ -110106,7 +110106,7 @@
    "status": "draft"
   },
   "/tiles/platforms/theagreenscreenplatform.material|/shortdescription": {
-   "cs": "Plošina Green Screen",
+   "cs": "Plošina zeleného plátna",
    "en": "Green Screen Platform",
    "status": "draft"
   },
@@ -110176,7 +110176,7 @@
    "status": "draft"
   },
   "/tiles/rails/akkimarirail.material|/shortdescription": {
-   "cs": "Kolej Akris",
+   "cs": "Kolejnice Akris",
    "en": "Akris Rail",
    "status": "draft"
   },
@@ -110211,7 +110211,7 @@
    "status": "draft"
   },
   "/tiles/rails/alliancerail.material|/shortdescription": {
-   "cs": "Kolejnice aliance",
+   "cs": "Kolejnice Aliance",
    "en": "Alliance Rail",
    "status": "draft"
   },

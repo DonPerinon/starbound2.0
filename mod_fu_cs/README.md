@@ -62,7 +62,7 @@ Update FU:
 ## Ručně udržiavané súbory: S.A.I.L., questy a upgrade table (+ `sb2_fu_cs_strings/ui.config`)
 
 Rovnaký mechanizmus ako výskumný strom, ale texty sú v jednom spoločnom configu
-`/sb2_fu_cs_strings/ui.config` (kľúče s prefixom `sail_`, `questlist_`, `upgrade_`). Pomocná funkcia
+`/sb2_fu_cs_strings/ui.config` (kľúče s prefixom `sail_`, `questlist_`, `upgrade_`, `mechfuel_`, `station_`). Pomocná funkcia
 `sb2_fu_cs_t(kľúč, anglický_fallback)` je vo všetkých kópiách rovnaká a config načíta lenivo pri prvom
 volaní (chýbajúci súbor alebo kľúč = angličtina). Kópie FU 6.5.8 (CC BY 4.0, autor zimberzimber / tím FU),
 každá zmena je označená `-- sb2_fu_cs:`:
@@ -72,6 +72,8 @@ každá zmena je označená `-- sb2_fu_cs:`:
 | `zb/newSail/newSail.lua` (nové S.A.I.L.) | `287b04d646eb4913c4191851fbac9d605e1a2e31` | tlačidlá CONFIRM, DISMISS, CRAFT, Loading Crew, Active/Inactive, Primary/Secondary, Customisable A.I. Panel; „GO! >“ sa číta z už preloženého `gui.buttonScreenRight.caption` |
 | `zb/questList/questList.lua` | `2dc341b9ffbc8a30b73319218837bd043dea1b31` | Select, Receive, Select a questline/quest, chybové hlášky (s `%s`) |
 | `interface/scripted/fu_upgradetable/fu_upgradetable.lua` | `cd893ebf7c9417b0590bca251d67c0aeeb96f4cf` | Infuse, Error:/Warning:, dôvody „equipped in … slot“, hláška o preťaženom UI; „Upgrade“ sa číta z preloženého `gui.btnUpgrade.caption` |
+| `interface/mechfuel/mechfuel.lua` (palivo mecha) | `26b8f7551774731a94553714d9cd5a8db5d1e2b1` | Unauthorized user, `<Loading>`, hlášky o plnej/inom palive, Emptying Fuel, „CURRENT FUEL:“ + EMPTY, šablóna „Detected fuel type … Efficiency“ (zachovať `<color>`, `<fuelName>`, `<fuelMultiplier>`) |
+| `interface/scripted/spaceStation/spaceStation.lua` (stanice) | `36fdbe68ccf6a4bc1e0112d19d34fc4f066c710e` | Your pixels, Lvl, Required, Fully upgraded!, chyba „No station object“, popisky tlačidiel (cez `sb2_fu_cs_button`, `data` ostáva anglicky, lebo podľa nej sa rozhoduje `commandProcessor`), „Station stock/Your stock“ sa čítajú z preloženého JSON (`sb2_fu_cs_stockLabel`, zlyhá bez cesty `gui.goodsTradeList…listTemplate` na angličtinu) |
 
 `build_patches.py` tieto súbory nemaže (maže iba vygenerované `.patch` zo svojho zoznamu).
 

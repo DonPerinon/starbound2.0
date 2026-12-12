@@ -14,9 +14,12 @@ require("/scripts/sb2_migrations.lua")
 require("/scripts/sb2_economy_tags.lua")
 require("/scripts/sb2_market_state.lua")
 require("/scripts/sb2_fu_check.lua")
+require("/scripts/sb2_faction_state.lua")
+require("/scripts/sb2_faction_panel.lua")
 
 local ECONOMY_CONFIG = "/configs/sb2_economy.config"
 local TAGS_CONFIG = "/configs/sb2_economy_tags.config"
+local FACTIONS_CONFIG = "/configs/sb2_factions.config"
 
 local function log(msg)
   sb.logInfo("[SB2_MARKET] " .. msg)
@@ -59,6 +62,37 @@ local function handleGetBreakdown()
   return result
 end
 
+-- Message: sb2_market.getFactions() -> { ok, day, state, stations } | { ok=false, reason }
+-- Vracia SUROVE data (frakcny stav + zoznam stanic); riadky a texty stavia pane
+-- podla jazyka hraca (server nepozna jazyk). Cita iba world property, nic nezapisuje.
+local function handleGetFactions()
+  local ok, result = pcall(function()
+    local backend = sb2_storage.newWorldPropertyBackend()
+    local state = backend.load(sb2_faction_panel.STATE_KEY)
+    local stations = backend.load(sb2_faction_panel.STATIONS_KEY)
+    if state == nil or stations == nil then
+      return { ok = false, reason = "no_state" }
+    end
+    local data = { state = state, stations = stations.stations, day = state.day }
+    sb2_faction_panel.validateData(data)
+    return { ok = true, day = state.day, state = state, stations = stations.stations }
+  end)
+  if not ok then
+    log("getFactions failed: " .. tostring(result))
+    return { ok = false, reason = "error", detail = tostring(result) }
+  end
+  return result
+end
+
+-- Internal: DEV demo frakcny stav (sb2_faction_state schema v1) + zoznam stanic
+local function _seedFactionDemo(backend)
+  local fcfg = sb2_config.load(FACTIONS_CONFIG)
+  local state, stations = sb2_faction_panel.buildDemo(fcfg)
+  sb2_storage.saveState(backend, sb2_faction_panel.STATE_KEY, state)
+  backend.save(sb2_faction_panel.STATIONS_KEY,
+    { schema_version = sb2_faction_panel.SCHEMA_VERSION, stations = stations })
+end
+
 -- Message: sb2_market.seedDemo() – DEV: vytvori ukazkovy stav stanice, aby sa dal
 -- terminal otestovat skor, ako existuje merchant hook. Iba pre admina (kontroluje pane).
 local function handleSeedDemo()
@@ -88,6 +122,7 @@ local function handleSeedDemo()
       sb2_market_state.applyTransaction(state, "liquidwater", 150, true, cfg)
     end
     sb2_storage.saveState(backend, sb2_storage.marketKey(station_id), state)
+    _seedFactionDemo(backend)
     log("demo state seeded for " .. station_id .. " (" .. #names .. " items)")
     return { ok = true, station_id = station_id }
   end)
@@ -102,5 +137,6 @@ function init()
   sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
   object.setInteractive(true)
   message.setHandler("sb2_market.getBreakdown", function(_, _, args) return handleGetBreakdown(args) end)
+  message.setHandler("sb2_market.getFactions", function() return handleGetFactions() end)
   message.setHandler("sb2_market.seedDemo", function() return handleSeedDemo() end)
 end

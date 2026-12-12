@@ -1,5 +1,7 @@
 -- objects/sb2_market/sb2_market_pane.lua
 -- Klientsky ScriptPane skript terminalu sb2_market (economy-system.md 5.4).
+-- Dva pohlady: "market" (rozpis cien) a "factions" (frakcny panel, data z servera ako
+-- surovy stav, riadky sa stavaju lazy az pri otvoreni/obnoveni pohladu).
 -- Pyta si riadky od objektu (server) cez entity message, filtruje a formatuje
 -- ich cez sb2_market_view. Read-only, ziadny obchod. Vsetky texty cez sb2_i18n
 -- (jazykove baliky /configs/lang/), tlacidlo langButton prepina jazyk za behu.
@@ -12,10 +14,13 @@ require("/scripts/sb2_config.lua")
 require("/scripts/sb2_market_view.lua")
 require("/scripts/sb2_i18n.lua")
 require("/scripts/sb2_fu_check.lua")
+require("/scripts/sb2_faction_state.lua")
+require("/scripts/sb2_faction_view.lua")
+require("/scripts/sb2_faction_panel.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
-local pending_kind = nil  -- "breakdown" | "seed"
+local pending_kind = nil  -- "breakdown" | "factions" | "seed"
 local all_rows = {}
 local shown_rows = {}
 local filter_category = "all"
@@ -23,6 +28,10 @@ local changed_only = false
 local reason_labels = {}
 local faction_labels = {}
 local show_font_check = false
+local current_view = "market"  -- "market" | "factions"
+local fac_data = nil        -- posledne data z sb2_market.getFactions (alebo nil)
+local fac_lines = {}        -- riadky listu z sb2_faction_panel.toLines
+local fac_configs = nil     -- { fcfg, vcfg } nacitane lazy pri prvom otvoreni Factions
 local T = nil             -- sb2_i18n.t (skratka)
 
 local function log(msg)
@@ -39,6 +48,69 @@ local function requestBreakdown()
   pending = world.sendEntityMessage(entity, "sb2_market.getBreakdown")
   pending_kind = "breakdown"
   setText("statusLabel", T("market.loading"))
+end
+
+local function requestFactions()
+  pending = world.sendEntityMessage(pane.sourceEntity(), "sb2_market.getFactions")
+  pending_kind = "factions"
+  setText("statusLabel", T("market.loading"))
+end
+
+local function requestCurrent()
+  if current_view == "factions" then requestFactions() else requestBreakdown() end
+end
+
+-- Internal: postavi riadky frakcneho pohladu z fac_data (lazy, iba ked je pohlad otvoreny).
+-- Chyba v datach = error (zachytena volajucim, zobrazi market.error + log).
+local function renderFactions()
+  widget.clearListItems("facArea.facList")
+  fac_lines = {}
+  if fac_data == nil then return end
+  if fac_configs == nil then
+    fac_configs = { fcfg = sb2_config.load("/configs/sb2_factions.config"), vcfg = sb2_faction_view.loadConfig() }
+  end
+  local r = sb2_faction_view.build(fac_data.state, fac_data.stations, fac_data.day,
+    fac_configs.fcfg, fac_configs.vcfg, T)
+  fac_lines = sb2_faction_panel.toLines(r, T)
+  for i = 1, #fac_lines do
+    local item = widget.addListItem("facArea.facList")
+    widget.setData("facArea.facList." .. item, i)
+    widget.setText("facArea.facList." .. item .. ".label", fac_lines[i].text)
+    widget.setText("facArea.facList." .. item .. ".reason", fac_lines[i].reason or "")
+  end
+  setText("reasonLabel", T("factionpanel.selectHint"))
+  setText("statusLabel", T("factionpanel.status", fac_data.day, #r.systems + r.hidden.systems,
+    #r.blockades + r.hidden.blockades, #r.wars + r.hidden.wars))
+  if r.skipped_stations > 0 then log("faction view: " .. r.skipped_stations .. " influence records for unknown stations") end
+end
+
+-- Internal: renderFactions s pcall – chyba sa zaloguje a ukaze ako market.error
+local function safeRenderFactions()
+  local ok, err = pcall(renderFactions)
+  if not ok then
+    log("faction view failed: " .. tostring(err))
+    setText("statusLabel", T("market.error"))
+  end
+end
+
+local function onFactions(result)
+  if type(result) ~= "table" then
+    setText("statusLabel", T("market.error"))
+    return
+  end
+  if result.ok ~= true then
+    fac_data = nil
+    safeRenderFactions()
+    if result.reason == "no_state" then
+      setText("statusLabel", T("factionpanel.noState"))
+    else
+      setText("statusLabel", T("market.error"))
+      log("factions error: " .. tostring(result.detail))
+    end
+    return
+  end
+  fac_data = { state = result.state, stations = result.stations, day = result.day }
+  safeRenderFactions()
 end
 
 local function render()
@@ -91,6 +163,7 @@ local function applyLanguage()
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("refreshButton", T("market.refresh"))
   setText("seedButton", T("market.seedDemo"))
+  setText("viewButton", current_view == "factions" and T("market.viewMarket") or T("market.viewFactions"))
   setText("langButton", T("market.language", string.upper(sb2_i18n.getLanguage())))
   for widget_name, category in pairs(ui.categoryButtons) do
     setText(widget_name, T("market.cat." .. category))
@@ -124,12 +197,14 @@ function update(dt)
   end
   if kind == "breakdown" then
     onBreakdown(promise:result())
+  elseif kind == "factions" then
+    onFactions(promise:result())
   elseif kind == "seed" then
     local result = promise:result()
     if type(result) == "table" and result.ok then
       setText("statusLabel", T("market.seeded"))
       show_font_check = true
-      requestBreakdown()
+      requestCurrent()
     else
       setText("statusLabel", T("market.error"))
     end
@@ -161,10 +236,11 @@ function cycleLanguage()
   sb2_i18n.setLanguage(sb2_i18n.nextLanguage())
   applyLanguage()
   render()
+  if current_view == "factions" then safeRenderFactions() end
 end
 
 function refresh()
-  if pending == nil then requestBreakdown() end
+  if pending == nil then requestCurrent() end
 end
 
 function seedDemo()
@@ -172,6 +248,39 @@ function seedDemo()
   pending = world.sendEntityMessage(pane.sourceEntity(), "sb2_market.seedDemo")
   pending_kind = "seed"
   setText("statusLabel", T("market.loading"))
+end
+
+-- Internal: prepne viditelnost widgetov podla pohladu
+local function applyViewVisibility()
+  local market = current_view == "market"
+  for widget_name in pairs(ui.categoryButtons) do widget.setVisible(widget_name, market) end
+  for _, widget_name in ipairs({ "changedToggle", "headerLabel", "formulaLabel", "scrollArea" }) do
+    widget.setVisible(widget_name, market)
+  end
+  widget.setVisible("facArea", not market)
+end
+
+function toggleView()
+  if pending ~= nil then return end
+  current_view = current_view == "market" and "factions" or "market"
+  applyViewVisibility()
+  applyLanguage()
+  if current_view == "factions" then
+    requestFactions()   -- lazy: data aj riadky az teraz
+  else
+    render()
+    requestBreakdown()
+  end
+end
+
+-- Vyber riadku vo Factions: cely text + dovod do reasonLabel
+function facSelected()
+  local selected = widget.getListSelected("facArea.facList")
+  if selected == nil then return end
+  local index = tonumber(widget.getData("facArea.facList." .. selected))
+  local line = index and fac_lines[index] or nil
+  if line == nil then return end
+  setText("reasonLabel", line.reason and (line.text .. "  |  " .. line.reason) or line.text)
 end
 
 function rowSelected()

@@ -178,6 +178,27 @@ Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny da
 | Matter Manipulator / Bounty Board / Mech Bay | Manipulátor hmoty / Nástěnka odměn / Hangár mechů |
 | Glitch emotion prefix ("Excited.", "Sad.") | vždy příslovce: „Nadšeně.“, „Smutně.“ (nikdy „Nadšený.“) |
 
+## Dohodnuté pojmy po korektuře (závazné)
+
+Rozhodnuto s autorem modu při korektuře dialogů, kodexu a popisů. Platí pro všechny další dávky.
+
+| EN | CS | Poznámka |
+|---|---|---|
+| HP (health points) | HP | ne „ZP“; „zdraví“ jen v běžné větě |
+| Jumpgate / Vehicle Jumpgate | skoková brána / skoková brána pro vozidla | ne „jumpgate“ |
+| Airlock | přechodová komora | „Airlock Door/Hatch“ = vzduchotěsné dveře / poklop |
+| Vanguard (Skath) | Předvoj (ve větě skloňovat: Předvoje, Předvojem, o Předvoji) | v názvech zbraní zůstává značka „… Vanguard“ |
+| [REDACTED] | [VYMAZÁNO] / [Vymazáno] | |
+| Bar (kov) | ingot | „bars“ u dveří/mříží = tyče, „candy bar“ = tyčinka |
+| Armor / Chestpiece | zbroj / kyrys | ne „brnění“ |
+| Tech(s) | tech / techy | ne „technika/technologie“ |
+| Turret | věž | |
+| The label reads, … | Na štítku stojí: … | |
+| Cooldown | prodleva | |
+| Seeker (Arcana) | Hledač | |
+| Alien | mimozemšťan | ne „vetřelec“ |
+| Tier N | Stupeň N | |
+
 ## Plodiny (záväzné)
 
 Jeden názov pre každú plodinu: plod, semienko, jedlá aj popisy. Semienko je vždy „Semínko <genitív>“.

@@ -32836,7 +32836,7 @@
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint3.activeitem|/shortdescription": {
-   "cs": "Plány jednoduchého mechu",
+   "cs": "Plány jednoduchého Mechu",
    "en": "Simple Mech Blueprint",
    "status": "draft"
   },
@@ -32846,7 +32846,7 @@
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint4.activeitem|/shortdescription": {
-   "cs": "Plány pokročilého mechu",
+   "cs": "Plány pokročilého Mechu",
    "en": "Advanced Mech Blueprint",
    "status": "draft"
   },
@@ -32856,7 +32856,7 @@
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint5.activeitem|/shortdescription": {
-   "cs": "Plány hi-tech mechu",
+   "cs": "Plány hi-tech Mechu",
    "en": "High-Tech Mech Blueprint",
    "status": "draft"
   },
@@ -32866,7 +32866,7 @@
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint6.activeitem|/shortdescription": {
-   "cs": "Plány experimentálního mechu",
+   "cs": "Plány experimentálního Mechu",
    "en": "Experimental Mech Blueprint",
    "status": "draft"
   },
@@ -33156,7 +33156,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/stationtram.activeitem|/shortdescription": {
-   "cs": "Kolejová tramvaj",
+   "cs": "Tramvaj",
    "en": "Rail Tram",
    "status": "draft"
   },
@@ -33656,7 +33656,7 @@
    "status": "draft"
   },
   "/items/active/weapons/fist/brassknuckles.activeitem|/shortdescription": {
-   "cs": "Boxer",
+   "cs": "Kastet",
    "en": "Brass Knuckles",
    "status": "draft"
   },
@@ -34241,7 +34241,7 @@
    "status": "draft"
   },
   "/items/active/weapons/novakid/tungstenmagnum.activeitem|/shortdescription": {
-   "cs": "Wolframový magnum",
+   "cs": "Wolframové magnum",
    "en": "Tungsten Magnum",
    "status": "draft"
   },
@@ -36196,7 +36196,7 @@
    "status": "draft"
   },
   "/items/armors/avian/avian-tier6accelerator/aviantier6accelerator.chest|/shortdescription": {
-   "cs": "Arina košile",
+   "cs": "Arí košile",
    "en": "Macaw Shirt",
    "status": "draft"
   },
@@ -36206,7 +36206,7 @@
    "status": "draft"
   },
   "/items/armors/avian/avian-tier6accelerator/aviantier6accelerator.head|/shortdescription": {
-   "cs": "Arina čelenka",
+   "cs": "Arí čelenka",
    "en": "Macaw Headdress",
    "status": "draft"
   },
@@ -36216,7 +36216,7 @@
    "status": "draft"
   },
   "/items/armors/avian/avian-tier6accelerator/aviantier6accelerator.legs|/shortdescription": {
-   "cs": "Arina legíny",
+   "cs": "Arí legíny",
    "en": "Macaw Leggings",
    "status": "draft"
   },
@@ -36316,7 +36316,7 @@
    "status": "draft"
   },
   "/items/armors/backerhats/coolshades/coolshades.head|/shortdescription": {
-   "cs": "Cool brýle",
+   "cs": "Skvělé brýle",
    "en": "Cool Shades",
    "status": "draft"
   },
@@ -36506,7 +36506,7 @@
    "status": "draft"
   },
   "/items/armors/backerhats/tricornhat/tricornhat.head|/shortdescription": {
-   "cs": "Rohatý tricorn",
+   "cs": "Rohatý trikorn",
    "en": "Horned Tricorn",
    "status": "draft"
   },
@@ -36516,7 +36516,7 @@
    "status": "draft"
   },
   "/items/armors/backerhats/uncathat/uncathat.head|/shortdescription": {
-   "cs": "Un-Cat Hat",
+   "cs": "Nekočičí klobouk",
    "en": "The Un-Cat Hat",
    "status": "draft"
   },
@@ -36596,7 +36596,7 @@
    "status": "draft"
   },
   "/items/armors/backitems/bonewings/bonewings.back|/shortdescription": {
-   "cs": "Kostlivá křídla",
+   "cs": "Kostěná křídla",
    "en": "Skeletal Wings",
    "status": "draft"
   },
@@ -36856,7 +36856,7 @@
    "status": "draft"
   },
   "/items/armors/biome/alpine/alpaca/alpaca.legs|/shortdescription": {
-   "cs": "Mimozemské alpačí nohy",
+   "cs": "Mimozemské alpačí nohavice",
    "en": "Alien Alpaca Legs",
    "status": "draft"
   },
@@ -36886,7 +36886,7 @@
    "status": "draft"
   },
   "/items/armors/biome/alpine/alpaca/alpacaguard/alpacaguard.legs|/shortdescription": {
-   "cs": "Nohy skutečné alpačí stráže",
+   "cs": "Nohavice skutečné alpačí stráže",
    "en": "Alpaca Real Guard Legs",
    "status": "draft"
   },
@@ -36916,7 +36916,7 @@
    "status": "draft"
   },
   "/items/armors/biome/alpine/alpaca/alpacavillager/alpacavillager.legs|/shortdescription": {
-   "cs": "Skutečné mimozemské alpačí nohy",
+   "cs": "Skutečné mimozemské alpačí nohavice",
    "en": "Alien Alpaca Real Legs",
    "status": "draft"
   },
@@ -37256,7 +37256,7 @@
    "status": "draft"
   },
   "/items/armors/biome/foundry/foundrylegs/foundrylegs.legs|/shortdescription": {
-   "cs": "Slévárenské kalhoty",
+   "cs": "Nohavice slévárny",
    "en": "Foundry Legs",
    "status": "draft"
   },
@@ -37406,7 +37406,7 @@
    "status": "draft"
   },
   "/items/armors/biome/hive/larva.chest|/shortdescription": {
-   "cs": "Larvální hruď",
+   "cs": "Larvální kyrys",
    "en": "Larva Chest",
    "status": "draft"
   },
@@ -37426,7 +37426,7 @@
    "status": "draft"
   },
   "/items/armors/biome/hive/larva.legs|/shortdescription": {
-   "cs": "Larvální nohy",
+   "cs": "Larvální nohavice",
    "en": "Larva Legs",
    "status": "draft"
   },
@@ -37436,7 +37436,7 @@
    "status": "draft"
   },
   "/items/armors/biome/hive/larvanpc/larva.chest|/shortdescription": {
-   "cs": "Larvální hruď",
+   "cs": "Larvální kyrys",
    "en": "Larva Chest",
    "status": "draft"
   },
@@ -37456,7 +37456,7 @@
    "status": "draft"
   },
   "/items/armors/biome/hive/larvanpc/larva.legs|/shortdescription": {
-   "cs": "Larvální nohy",
+   "cs": "Larvální nohavice",
    "en": "Larva Legs",
    "status": "draft"
   },
@@ -37496,7 +37496,7 @@
    "status": "draft"
   },
   "/items/armors/biome/ice/survivalgear/survivalgear.back|/shortdescription": {
-   "cs": "Přežívací batoh",
+   "cs": "Batoh pro přežití",
    "en": "Survival Gear Backpack",
    "status": "draft"
   },
@@ -37556,7 +37556,7 @@
    "status": "draft"
   },
   "/items/armors/biome/jungle/tough/tough.chest|/shortdescription": {
-   "cs": "Tvrdý hrudník",
+   "cs": "Tvrdý kyrys",
    "en": "Tough Chest",
    "status": "draft"
   },
@@ -37856,7 +37856,7 @@
    "status": "draft"
   },
   "/items/armors/biome/scorchedcity/deadbeatnerd/deadbeatnerd.head|/shortdescription": {
-   "cs": "Povalečská šprtí maska",
+   "cs": "Povalečská šprtská maska",
    "en": "Deadbeat Nerd Mask",
    "status": "draft"
   },
@@ -38056,7 +38056,7 @@
    "status": "draft"
   },
   "/items/armors/biome/swamp/froggmerchant/froggmerchant.chest|/shortdescription": {
-   "cs": "Hruď Frogga",
+   "cs": "Kyrys Frogga",
    "en": "Frogg Chest",
    "status": "draft"
   },
@@ -38076,7 +38076,7 @@
    "status": "draft"
   },
   "/items/armors/biome/swamp/froggmerchant/froggmerchant.legs|/shortdescription": {
-   "cs": "Nohy obchodníka Frogga",
+   "cs": "Nohavice obchodníka Frogga",
    "en": "Frogg Merchant Legs",
    "status": "draft"
   },
@@ -38086,7 +38086,7 @@
    "status": "draft"
   },
   "/items/armors/biome/swamp/froggsuit/frogg.chest|/shortdescription": {
-   "cs": "Hruď Frogga",
+   "cs": "Kyrys Frogga",
    "en": "Frogg Chest",
    "status": "draft"
   },
@@ -38106,7 +38106,7 @@
    "status": "draft"
   },
   "/items/armors/biome/swamp/froggsuit/frogg.legs|/shortdescription": {
-   "cs": "Nohy Frogga",
+   "cs": "Nohavice Frogga",
    "en": "Frogg Legs",
    "status": "draft"
   },
@@ -38246,7 +38246,7 @@
    "status": "draft"
   },
   "/items/armors/biome/toxic/mutant.chest|/shortdescription": {
-   "cs": "Mutantní hruď",
+   "cs": "Mutantní kyrys",
    "en": "Mutant Chest",
    "status": "draft"
   },
@@ -38266,7 +38266,7 @@
    "status": "draft"
   },
   "/items/armors/biome/toxic/mutant.legs|/shortdescription": {
-   "cs": "Mutantní nohy",
+   "cs": "Mutantní nohavice",
    "en": "Mutant Legs",
    "status": "draft"
   },
@@ -39036,7 +39036,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/penguin/penguin.chest|/shortdescription": {
-   "cs": "Hruď tučňáčího obleku",
+   "cs": "Vršek tučňáčího obleku",
    "en": "Penguin Suit Chest",
    "status": "draft"
   },
@@ -39056,7 +39056,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/penguin/penguin.legs|/shortdescription": {
-   "cs": "Nohy tučňáčího obleku",
+   "cs": "Nohavice tučňáčího obleku",
    "en": "Penguin Suit Legs",
    "status": "draft"
   },
@@ -39176,7 +39176,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/predatory/predatory.chest|/shortdescription": {
-   "cs": "Dravčí hruď",
+   "cs": "Dravčí kyrys",
    "en": "Predatory Chest",
    "status": "draft"
   },
@@ -39376,7 +39376,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/strap/strap.chest|/shortdescription": {
-   "cs": "Popruhový hrudník",
+   "cs": "Popruhový kyrys",
    "en": "Strap Chest",
    "status": "draft"
   },
@@ -39386,7 +39386,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/strap/strap.legs|/shortdescription": {
-   "cs": "Popruhové nohy",
+   "cs": "Popruhové nohavice",
    "en": "Strap Legs",
    "status": "draft"
   },
@@ -39586,7 +39586,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/berry/berry.head|/shortdescription": {
-   "cs": "Bobule",
+   "cs": "Bobulová čepice",
    "en": "Berry Hat",
    "status": "draft"
   },
@@ -40056,7 +40056,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/mechpilot/mechpilot.head|/shortdescription": {
-   "cs": "Helma pilota mecha",
+   "cs": "Helma pilota Mecha",
    "en": "Mech Pilot Helmet",
    "status": "draft"
   },
@@ -40156,7 +40156,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/rock/rockhat.head|/shortdescription": {
-   "cs": "Kamenáč",
+   "cs": "Kamenný klobouk",
    "en": "Rock Hat",
    "status": "draft"
   },
@@ -40206,7 +40206,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/shroomhead/shroom.head|/shortdescription": {
-   "cs": "Agaran: voskovka",
+   "cs": "Agaranský klobouk voskovky",
    "en": "Agaran Waxcap Hat",
    "status": "draft"
   },
@@ -40226,7 +40226,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/shroomhead3/shroom.head|/shortdescription": {
-   "cs": "Agaran: muchomůrka",
+   "cs": "Agaranský klobouk muchomůrky",
    "en": "Agaran Agaric Hat",
    "status": "draft"
   },
@@ -40316,7 +40316,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/teddy/teddy.head|/shortdescription": {
-   "cs": "Medvídek",
+   "cs": "Medvídkový klobouk",
    "en": "Teddy Hat",
    "status": "draft"
   },
@@ -40396,7 +40396,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/vicious/vicious.head|/shortdescription": {
-   "cs": "Zlá maska",
+   "cs": "Krutá maska",
    "en": "Vicious Mask",
    "status": "draft"
   },
@@ -40436,7 +40436,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-furnivour/floranfurnivor.chest|/shortdescription": {
-   "cs": "Kožojedův hrudník",
+   "cs": "Kožojedův kyrys",
    "en": "Furnivour Chest",
    "status": "draft"
   },
@@ -40456,7 +40456,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-hunter/floranhunter.chest|/shortdescription": {
-   "cs": "Divošský hrudník",
+   "cs": "Divošský kyrys",
    "en": "Savage Chest",
    "status": "draft"
   },
@@ -40466,7 +40466,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-hunter/floranhunter.legs|/shortdescription": {
-   "cs": "Divošské nohy",
+   "cs": "Divošské nohavice",
    "en": "Savage Legs",
    "status": "draft"
   },
@@ -40476,7 +40476,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-leaf/floranleaf.chest|/shortdescription": {
-   "cs": "Listový hrudník",
+   "cs": "Listový kyrys",
    "en": "Leaf Chest",
    "status": "draft"
   },
@@ -40486,7 +40486,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-leaf/floranleaf.legs|/shortdescription": {
-   "cs": "Listové nohy",
+   "cs": "Listové nohavice",
    "en": "Leaf Legs",
    "status": "draft"
   },
@@ -40506,7 +40506,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-pelt/floranpelt.legs|/shortdescription": {
-   "cs": "Kožešinové nohy",
+   "cs": "Kožešinové nohavice",
    "en": "Pelt Legs",
    "status": "draft"
   },
@@ -40516,7 +40516,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-survivalist/floransurvivalist.chest|/shortdescription": {
-   "cs": "Hrudník přeživšího",
+   "cs": "Kyrys přeživšího",
    "en": "Survivalist Chest",
    "status": "draft"
   },
@@ -40526,7 +40526,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-survivalist/floransurvivalist.legs|/shortdescription": {
-   "cs": "Nohy přeživšího",
+   "cs": "Nohavice přeživšího",
    "en": "Survivalist Legs",
    "status": "draft"
   },
@@ -40546,7 +40546,7 @@
    "status": "draft"
   },
   "/items/armors/floran/floran-tier1/florantier1.head|/shortdescription": {
-   "cs": "Výhonkův kruh",
+   "cs": "Výhonkova čelenka",
    "en": "Sprout's Circlet",
    "status": "draft"
   },
@@ -41586,7 +41586,7 @@
    "status": "draft"
   },
   "/items/armors/human/human-workout/workout.chest|/shortdescription": {
-   "cs": "Top bez rukávů",
+   "cs": "Tílko bez rukávů",
    "en": "Sleeveless Top",
    "status": "draft"
   },
@@ -42046,7 +42046,7 @@
    "status": "draft"
   },
   "/items/armors/novakid/nova-tier3/novatier3.chest|/shortdescription": {
-   "cs": "Psanecký hrudník",
+   "cs": "Psanecký kyrys",
    "en": "Outlaw Chest",
    "status": "draft"
   },
@@ -42746,7 +42746,7 @@
    "status": "draft"
   },
   "/items/armors/other/miniknog/miniknog.chest|/shortdescription": {
-   "cs": "Hrudník Miniknogu",
+   "cs": "Kyrys Miniknogu",
    "en": "Miniknog Chest",
    "status": "draft"
   },
@@ -42936,7 +42936,7 @@
    "status": "draft"
   },
   "/items/armors/other/snowinfantry/snowinfantry.chest|/shortdescription": {
-   "cs": "Hrudník sněžné pěchoty",
+   "cs": "Kyrys sněžné pěchoty",
    "en": "Snow Infantry Chest",
    "status": "draft"
   },
@@ -43006,7 +43006,7 @@
    "status": "draft"
   },
   "/items/armors/other/spacesuit/spacesuit.chest|/shortdescription": {
-   "cs": "Hruď skafandru",
+   "cs": "Kyrys skafandru",
    "en": "Spacesuit Chest",
    "status": "draft"
   },
@@ -43046,7 +43046,7 @@
    "status": "draft"
   },
   "/items/armors/other/t2helm2/t2helm2.head|/shortdescription": {
-   "cs": "Skvělá svářečská helma",
+   "cs": "Úhledná svářečská helma",
    "en": "Neat Welder's Helmet",
    "status": "draft"
   },
@@ -43301,7 +43301,7 @@
    "status": "draft"
   },
   "/items/augments/back/damageaugment1.augment|/shortdescription": {
-   "cs": "Augment Poškození I",
+   "cs": "Augment poškození I",
    "en": "Damage I Augment",
    "status": "draft"
   },
@@ -43316,7 +43316,7 @@
    "status": "draft"
   },
   "/items/augments/back/damageaugment2.augment|/shortdescription": {
-   "cs": "Augment Poškození II",
+   "cs": "Augment poškození II",
    "en": "Damage II Augment",
    "status": "draft"
   },
@@ -43331,7 +43331,7 @@
    "status": "draft"
   },
   "/items/augments/back/damageaugment3.augment|/shortdescription": {
-   "cs": "Augment Poškození III",
+   "cs": "Augment poškození III",
    "en": "Damage III Augment",
    "status": "draft"
   },
@@ -43346,7 +43346,7 @@
    "status": "draft"
   },
   "/items/augments/back/electricblockaugment.augment|/shortdescription": {
-   "cs": "Augment Odolnost proti elektřině",
+   "cs": "Augment odolnosti proti elektřině",
    "en": "Electric Resist Augment",
    "status": "draft"
   },
@@ -43361,7 +43361,7 @@
    "status": "draft"
   },
   "/items/augments/back/energyaugment1.augment|/shortdescription": {
-   "cs": "Augment Energie I",
+   "cs": "Augment energie I",
    "en": "Energy I Augment",
    "status": "draft"
   },
@@ -43376,7 +43376,7 @@
    "status": "draft"
   },
   "/items/augments/back/energyaugment2.augment|/shortdescription": {
-   "cs": "Augment Energie II",
+   "cs": "Augment energie II",
    "en": "Energy II Augment",
    "status": "draft"
   },
@@ -43391,7 +43391,7 @@
    "status": "draft"
   },
   "/items/augments/back/energyaugment3.augment|/shortdescription": {
-   "cs": "Augment Energie III",
+   "cs": "Augment energie III",
    "en": "Energy III Augment",
    "status": "draft"
   },
@@ -43406,7 +43406,7 @@
    "status": "draft"
   },
   "/items/augments/back/fireblockaugment.augment|/shortdescription": {
-   "cs": "Augment Odolnost proti ohni",
+   "cs": "Augment odolnosti proti ohni",
    "en": "Fire Resist Augment",
    "status": "draft"
   },
@@ -43421,7 +43421,7 @@
    "status": "draft"
   },
   "/items/augments/back/gravityaugment.augment|/shortdescription": {
-   "cs": "Augment Gravitace",
+   "cs": "Augment gravitace",
    "en": "Gravity Augment",
    "status": "draft"
   },
@@ -43436,7 +43436,7 @@
    "status": "draft"
   },
   "/items/augments/back/healingaugment1.augment|/shortdescription": {
-   "cs": "Augment Léčení I",
+   "cs": "Augment léčení I",
    "en": "Healing I Augment",
    "status": "draft"
   },
@@ -43451,7 +43451,7 @@
    "status": "draft"
   },
   "/items/augments/back/healingaugment2.augment|/shortdescription": {
-   "cs": "Augment Léčení II",
+   "cs": "Augment léčení II",
    "en": "Healing II Augment",
    "status": "draft"
   },
@@ -43466,7 +43466,7 @@
    "status": "draft"
   },
   "/items/augments/back/healingaugment3.augment|/shortdescription": {
-   "cs": "Augment Léčení III",
+   "cs": "Augment léčení III",
    "en": "Healing III Augment",
    "status": "draft"
   },
@@ -43481,7 +43481,7 @@
    "status": "draft"
   },
   "/items/augments/back/healthaugment1.augment|/shortdescription": {
-   "cs": "Augment Zdraví I",
+   "cs": "Augment zdraví I",
    "en": "Health I Augment",
    "status": "draft"
   },
@@ -43496,7 +43496,7 @@
    "status": "draft"
   },
   "/items/augments/back/healthaugment2.augment|/shortdescription": {
-   "cs": "Augment Zdraví II",
+   "cs": "Augment zdraví II",
    "en": "Health II Augment",
    "status": "draft"
   },
@@ -43511,7 +43511,7 @@
    "status": "draft"
   },
   "/items/augments/back/healthaugment3.augment|/shortdescription": {
-   "cs": "Augment Zdraví III",
+   "cs": "Augment zdraví III",
    "en": "Health III Augment",
    "status": "draft"
   },
@@ -43526,7 +43526,7 @@
    "status": "draft"
   },
   "/items/augments/back/iceblockaugment.augment|/shortdescription": {
-   "cs": "Augment Odolnost proti ledu",
+   "cs": "Augment odolnosti proti ledu",
    "en": "Ice Resist Augment",
    "status": "draft"
   },
@@ -43541,7 +43541,7 @@
    "status": "draft"
   },
   "/items/augments/back/jumpaugment.augment|/shortdescription": {
-   "cs": "Augment Skok",
+   "cs": "Augment skoku",
    "en": "Jump Augment",
    "status": "draft"
   },
@@ -43556,7 +43556,7 @@
    "status": "draft"
   },
   "/items/augments/back/lightaugment1.augment|/shortdescription": {
-   "cs": "Augment Světlo I",
+   "cs": "Augment světla I",
    "en": "Light I Augment",
    "status": "draft"
   },
@@ -43571,7 +43571,7 @@
    "status": "draft"
   },
   "/items/augments/back/lightaugment2.augment|/shortdescription": {
-   "cs": "Augment Světlo II",
+   "cs": "Augment světla II",
    "en": "Light II Augment",
    "status": "draft"
   },
@@ -43586,7 +43586,7 @@
    "status": "draft"
   },
   "/items/augments/back/lightaugment3.augment|/shortdescription": {
-   "cs": "Augment Světlo III",
+   "cs": "Augment světla III",
    "en": "Light III Augment",
    "status": "draft"
   },
@@ -43601,7 +43601,7 @@
    "status": "draft"
   },
   "/items/augments/back/mobilityaugment.augment|/shortdescription": {
-   "cs": "Augment Mobilita",
+   "cs": "Augment mobility",
    "en": "Mobility Augment",
    "status": "draft"
   },
@@ -43616,7 +43616,7 @@
    "status": "draft"
   },
   "/items/augments/back/peacekeeper1.augment|/shortdescription": {
-   "cs": "Augment Strážce míru I",
+   "cs": "Augment strážce míru I",
    "en": "Peacekeeper I Augment",
    "status": "draft"
   },
@@ -43631,7 +43631,7 @@
    "status": "draft"
   },
   "/items/augments/back/peacekeeper2.augment|/shortdescription": {
-   "cs": "Augment Strážce míru II",
+   "cs": "Augment strážce míru II",
    "en": "Peacekeeper II Augment",
    "status": "draft"
   },
@@ -43646,7 +43646,7 @@
    "status": "draft"
   },
   "/items/augments/back/peacekeeper3.augment|/shortdescription": {
-   "cs": "Augment Strážce míru III",
+   "cs": "Augment strážce míru III",
    "en": "Peacekeeper III Augment",
    "status": "draft"
   },
@@ -43661,7 +43661,7 @@
    "status": "draft"
   },
   "/items/augments/back/poisonblockaugment.augment|/shortdescription": {
-   "cs": "Augment Odolnost proti jedu",
+   "cs": "Augment odolnosti proti jedu",
    "en": "Poison Resist Augment",
    "status": "draft"
   },
@@ -43676,7 +43676,7 @@
    "status": "draft"
   },
   "/items/augments/back/speedaugment.augment|/shortdescription": {
-   "cs": "Augment Rychlost",
+   "cs": "Augment rychlosti",
    "en": "Speed Augment",
    "status": "draft"
   },
@@ -43691,7 +43691,7 @@
    "status": "draft"
   },
   "/items/augments/back/swimaugment.augment|/shortdescription": {
-   "cs": "Augment Plavání",
+   "cs": "Augment plavání",
    "en": "Swimming Augment",
    "status": "draft"
   },
@@ -43706,7 +43706,7 @@
    "status": "draft"
   },
   "/items/augments/back/thornsaugment.augment|/shortdescription": {
-   "cs": "Augment Trny",
+   "cs": "Augment trnů",
    "en": "Thorns Augment",
    "status": "draft"
   },
@@ -43796,7 +43796,7 @@
    "status": "draft"
   },
   "/items/augments/pet/damagecollar1.augment|/shortdescription": {
-   "cs": "Obojek Poškození I",
+   "cs": "Obojek poškození I",
    "en": "Damage I Collar",
    "status": "draft"
   },
@@ -43811,7 +43811,7 @@
    "status": "draft"
   },
   "/items/augments/pet/damagecollar2.augment|/shortdescription": {
-   "cs": "Obojek Poškození II",
+   "cs": "Obojek poškození II",
    "en": "Damage II Collar",
    "status": "draft"
   },
@@ -43826,7 +43826,7 @@
    "status": "draft"
   },
   "/items/augments/pet/damagecollar3.augment|/shortdescription": {
-   "cs": "Obojek Poškození III",
+   "cs": "Obojek poškození III",
    "en": "Damage III Collar",
    "status": "draft"
   },
@@ -43841,7 +43841,7 @@
    "status": "draft"
   },
   "/items/augments/pet/electricbombcollar.augment|/shortdescription": {
-   "cs": "Obojek Elektrická bomba",
+   "cs": "Obojek s elektrickou bombou",
    "en": "Electric Bomb Collar",
    "status": "draft"
   },
@@ -43856,7 +43856,7 @@
    "status": "draft"
   },
   "/items/augments/pet/firebombcollar.augment|/shortdescription": {
-   "cs": "Obojek Ohnivá bomba",
+   "cs": "Obojek s ohnivou bombou",
    "en": "Fire Bomb Collar",
    "status": "draft"
   },
@@ -43886,7 +43886,7 @@
    "status": "draft"
   },
   "/items/augments/pet/healingcollar1.augment|/shortdescription": {
-   "cs": "Obojek Léčení I",
+   "cs": "Obojek léčení I",
    "en": "Healing I Collar",
    "status": "draft"
   },
@@ -43901,7 +43901,7 @@
    "status": "draft"
   },
   "/items/augments/pet/healingcollar2.augment|/shortdescription": {
-   "cs": "Obojek Léčení II",
+   "cs": "Obojek léčení II",
    "en": "Healing II Collar",
    "status": "draft"
   },
@@ -43916,7 +43916,7 @@
    "status": "draft"
   },
   "/items/augments/pet/healingcollar3.augment|/shortdescription": {
-   "cs": "Obojek Léčení III",
+   "cs": "Obojek léčení III",
    "en": "Healing III Collar",
    "status": "draft"
   },
@@ -43931,7 +43931,7 @@
    "status": "draft"
   },
   "/items/augments/pet/healthcollar1.augment|/shortdescription": {
-   "cs": "Obojek Zdraví I",
+   "cs": "Obojek zdraví I",
    "en": "Health I Collar",
    "status": "draft"
   },
@@ -43946,7 +43946,7 @@
    "status": "draft"
   },
   "/items/augments/pet/healthcollar2.augment|/shortdescription": {
-   "cs": "Obojek Zdraví II",
+   "cs": "Obojek zdraví II",
    "en": "Health II Collar",
    "status": "draft"
   },
@@ -43961,7 +43961,7 @@
    "status": "draft"
   },
   "/items/augments/pet/healthcollar3.augment|/shortdescription": {
-   "cs": "Obojek Zdraví III",
+   "cs": "Obojek zdraví III",
    "en": "Health III Collar",
    "status": "draft"
   },
@@ -43976,7 +43976,7 @@
    "status": "draft"
   },
   "/items/augments/pet/icebombcollar.augment|/shortdescription": {
-   "cs": "Obojek Ledová bomba",
+   "cs": "Obojek s ledovou bombou",
    "en": "Ice Bomb Collar",
    "status": "draft"
   },
@@ -44021,7 +44021,7 @@
    "status": "draft"
   },
   "/items/augments/pet/poisonbombcollar.augment|/shortdescription": {
-   "cs": "Obojek Jedová bomba",
+   "cs": "Obojek s jedovou bombou",
    "en": "Poison Bomb Collar",
    "status": "draft"
   },
@@ -44771,7 +44771,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/froggfossil3.item|/shortdescription": {
-   "cs": "Nohy Frogga",
+   "cs": "Nohavice Frogga",
    "en": "Frogg Legs",
    "status": "draft"
   },
@@ -45011,7 +45011,7 @@
    "status": "draft"
   },
   "/items/fossils/large/ophidauntfossil/ophidauntfossil1.item|/shortdescription": {
-   "cs": "Lebka Ophidaunta;",
+   "cs": "Lebka Ophidaunta",
    "en": "Ophidaunt Skull;",
    "status": "draft"
   },
@@ -45451,7 +45451,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/cog.item|/shortdescription": {
-   "cs": "Měděné kolečko",
+   "cs": "Měděné ozubené kolo",
    "en": "Copper Cog",
    "status": "draft"
   },
@@ -45681,7 +45681,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/gnome.item|/shortdescription": {
-   "cs": "Trpaslík",
+   "cs": "Gnóm",
    "en": "Gnome",
    "status": "draft"
   },
@@ -45941,7 +45941,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/moonstoneore.item|/shortdescription": {
-   "cs": "Měsíční kámen (ruda)",
+   "cs": "Ruda měsíčního kamene",
    "en": "Moonstone Ore",
    "status": "draft"
   },
@@ -45961,7 +45961,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/petalblue.item|/shortdescription": {
-   "cs": "Modrý lístek",
+   "cs": "Modrý okvětní lístek",
    "en": "Blue Petal",
    "status": "draft"
   },
@@ -45971,7 +45971,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/petalred.item|/shortdescription": {
-   "cs": "Červený lístek",
+   "cs": "Červený okvětní lístek",
    "en": "Red Petal",
    "status": "draft"
   },
@@ -45981,7 +45981,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/petalyellow.item|/shortdescription": {
-   "cs": "Žlutý lístek",
+   "cs": "Žlutý okvětní lístek",
    "en": "Yellow Petal",
    "status": "draft"
   },
@@ -46181,7 +46181,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/seaweed.item|/shortdescription": {
-   "cs": "Mořská řasa",
+   "cs": "Mimozemská mořská řasa",
    "en": "Alien Seaweed",
    "status": "draft"
   },
@@ -46431,7 +46431,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/wildvines.item|/shortdescription": {
-   "cs": "Divoké úponky",
+   "cs": "Divoké liány",
    "en": "Wild Vines",
    "status": "draft"
   },
@@ -46541,7 +46541,7 @@
    "status": "draft"
   },
   "/items/generic/dyes/reddye.augment|/shortdescription": {
-   "cs": "Rudé barvivo",
+   "cs": "Červené barvivo",
    "en": "Red Dye",
    "status": "draft"
   },
@@ -47091,7 +47091,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/mushroomquiche.consumable|/shortdescription": {
-   "cs": "Houbový quiche",
+   "cs": "Houbová quiche",
    "en": "Mushroom Quiche",
    "status": "draft"
   },
@@ -47301,7 +47301,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/2kbpotage.consumable|/shortdescription": {
-   "cs": "Wattový potáž",
+   "cs": "Wattová potáž",
    "en": "Wattage Potage",
    "status": "draft"
   },
@@ -47551,7 +47551,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/snowcone.consumable|/shortdescription": {
-   "cs": "Kornout",
+   "cs": "Sněhový kornout",
    "en": "Snowcone",
    "status": "draft"
   },
@@ -47621,7 +47621,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/alienfruitjam.consumable|/shortdescription": {
-   "cs": "Džem z cizího ovoce",
+   "cs": "Džem z mimozemského ovoce",
    "en": "Alien Fruit Jam",
    "status": "draft"
   },
@@ -47631,7 +47631,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/alienfruitjuice.consumable|/shortdescription": {
-   "cs": "Džus z cizího ovoce",
+   "cs": "Džus z mimozemského ovoce",
    "en": "Alien Fruit Juice",
    "status": "draft"
   },
@@ -47811,7 +47811,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/ricecake.consumable|/shortdescription": {
-   "cs": "Rýžový koláček",
+   "cs": "Rýžový dortík",
    "en": "Rice Cake",
    "status": "draft"
   },
@@ -48091,7 +48091,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier6/ultimatejuice.consumable|/shortdescription": {
-   "cs": "Dokonalý džus",
+   "cs": "Ultimátní džus",
    "en": "Ultimate Juice",
    "status": "draft"
   },
@@ -48251,7 +48251,7 @@
    "status": "draft"
   },
   "/items/generic/meat/cookedalienmeat.consumable|/shortdescription": {
-   "cs": "Uvařený steak",
+   "cs": "Upečený steak",
    "en": "Cooked Steak",
    "status": "draft"
   },
@@ -48621,7 +48621,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmteslastream.item|/shortdescription": {
-   "cs": "Paže Mechu: Tesla proud",
+   "cs": "Paže Mechu: Teslův proud",
    "en": "Tesla Stream Mech Arm",
    "status": "draft"
   },
@@ -48901,7 +48901,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyprotector.item|/shortdescription": {
-   "cs": "Tělo Mechu: Protektorův",
+   "cs": "Tělo Mechu: Protektorovo",
    "en": "Protector's Mech Body",
    "status": "draft"
   },
@@ -49661,7 +49661,7 @@
    "status": "draft"
   },
   "/items/generic/other/yellowstim.consumable|/shortdescription": {
-   "cs": "Žlutý stimulační balíček",
+   "cs": "Žlutý stim",
    "en": "Yellow Stim Pack",
    "status": "draft"
   },
@@ -50561,7 +50561,7 @@
    "status": "draft"
   },
   "/items/instruments/squareorgan.instrument|/shortdescription": {
-   "cs": "Pulzní vlna",
+   "cs": "Obdélníková vlna",
    "en": "Square Wave",
    "status": "draft"
   },
@@ -51956,7 +51956,7 @@
    "status": "draft"
   },
   "/items/materials/dermisblock.matitem|/shortdescription": {
-   "cs": "Dermis Zkázy",
+   "cs": "Dermis Ruin",
    "en": "Ruin Dermis",
    "status": "draft"
   },
@@ -53196,7 +53196,7 @@
    "status": "draft"
   },
   "/items/materials/moonrock.matitem|/shortdescription": {
-   "cs": "Měsíční kámen",
+   "cs": "Měsíční hornina",
    "en": "Moonrock",
    "status": "draft"
   },
@@ -54636,7 +54636,7 @@
    "status": "draft"
   },
   "/items/materials/sewerpipe.matitem|/shortdescription": {
-   "cs": "Kanalizace",
+   "cs": "Kanalizační roura",
    "en": "Sewer Pipe",
    "status": "draft"
   },
@@ -54736,7 +54736,7 @@
    "status": "draft"
   },
   "/items/materials/shojiscreenpanel.matitem|/shortdescription": {
-   "cs": "Panel šódži",
+   "cs": "Panel shoji",
    "en": "Shoji Screen Panel",
    "status": "draft"
   },
@@ -55211,7 +55211,7 @@
    "status": "draft"
   },
   "/items/materials/supermatter.matitem|/shortdescription": {
-   "cs": "Krystal erchia",
+   "cs": "Erchiový krystal",
    "en": "Erchius Crystal",
    "status": "draft"
   },
@@ -56246,7 +56246,7 @@
    "status": "draft"
   },
   "/items/throwables/snowflakeshuriken.thrownitem|/shortdescription": {
-   "cs": "Sněhulkový shuriken",
+   "cs": "Vločkový shuriken",
    "en": "Snowflake Shuriken",
    "status": "draft"
   },
@@ -56346,7 +56346,7 @@
    "status": "draft"
   },
   "/items/throwables/throwinggnome.thrownitem|/shortdescription": {
-   "cs": "Koule skřítků",
+   "cs": "Koule gnómů",
    "en": "Ball of Gnomes",
    "status": "draft"
   },
@@ -56786,7 +56786,7 @@
    "status": "draft"
   },
   "/items/tools/miningtools/superfishaxedrop.miningtool|/shortdescription": {
-   "cs": "Rybosekera (s drahy)",
+   "cs": "Rybosekera (s dropy)",
    "en": "Fishaxe (Drops)",
    "status": "draft"
   },
@@ -57576,7 +57576,7 @@
    "status": "draft"
   },
   "/monsters/fishing/medium/nose/fishingnose.monstertype|/shortdescription": {
-   "cs": "Čumák zvěd",
+   "cs": "Čumácký zvěd",
    "en": "Nosy Scoutier",
    "status": "draft"
   },
@@ -57666,7 +57666,7 @@
    "status": "draft"
   },
   "/monsters/fishing/medium/whisker/fishingwhisker.monstertype|/shortdescription": {
-   "cs": "Vousatý parmice",
+   "cs": "Vousatý jelec",
    "en": "Whiskered Chub",
    "status": "draft"
   },
@@ -71811,7 +71811,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/gosmet/gosmetAF.object|/shortdescription": {
-   "cs": "Figurka Gosmet",
+   "cs": "Figurka gosmeta",
    "en": "Gosmet Figurine",
    "status": "draft"
   },
@@ -71821,7 +71821,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/hemogoblin/hemogoblinAF.object|/shortdescription": {
-   "cs": "Figurka Hemogoblin",
+   "cs": "Figurka hemogoblina",
    "en": "Hemogoblin Figurine",
    "status": "draft"
   },
@@ -71831,7 +71831,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/hypnare/hypnareAF.object|/shortdescription": {
-   "cs": "Figurka Hypnare",
+   "cs": "Figurka hypnare",
    "en": "Hypnare Figurine",
    "status": "draft"
   },
@@ -71841,7 +71841,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ignome/ignomeAF.object|/shortdescription": {
-   "cs": "Figurka Ignome",
+   "cs": "Figurka ignome",
    "en": "Ignome Figurine",
    "status": "draft"
   },
@@ -71851,7 +71851,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/iguarmor/iguarmorAF.object|/shortdescription": {
-   "cs": "Figurka Iguarmor",
+   "cs": "Figurka iguarmora",
    "en": "Iguarmor Figurine",
    "status": "draft"
   },
@@ -71861,7 +71861,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ixodoom/ixodoomAF.object|/shortdescription": {
-   "cs": "Figurka Ixodoom",
+   "cs": "Figurka Ixodooma",
    "en": "Ixodoom Figurine",
    "status": "draft"
   },
@@ -71871,7 +71871,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ixoling/ixolingAF.object|/shortdescription": {
-   "cs": "Figurka Ixoling",
+   "cs": "Figurka ixolinga",
    "en": "Ixoling Figurine",
    "status": "draft"
   },
@@ -71901,7 +71901,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/lilodon/lilodonAF.object|/shortdescription": {
-   "cs": "Figurka Lilodon",
+   "cs": "Figurka lilodona",
    "en": "Lilodon Figurine",
    "status": "draft"
   },
@@ -71911,7 +71911,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/lumoth/lumothAF.object|/shortdescription": {
-   "cs": "Figurka Lumoth",
+   "cs": "Figurka lumotha",
    "en": "Lumoth Figurine",
    "status": "draft"
   },
@@ -71921,7 +71921,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/mandraflora/mandrafloraAF.object|/shortdescription": {
-   "cs": "Figurka Mandraflora",
+   "cs": "Figurka mandraflory",
    "en": "Mandraflora Figurine",
    "status": "draft"
   },
@@ -71931,7 +71931,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/miasmop/miasmopAF.object|/shortdescription": {
-   "cs": "Figurka Miasmop",
+   "cs": "Figurka miasmopa",
    "en": "Miasmop Figurine",
    "status": "draft"
   },
@@ -71941,7 +71941,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/monopus/monopusAF.object|/shortdescription": {
-   "cs": "Figurka Monopus",
+   "cs": "Figurka monopa",
    "en": "Monopus Figurine",
    "status": "draft"
   },
@@ -71951,7 +71951,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/narfin/narfinAF.object|/shortdescription": {
-   "cs": "Figurka Narfin",
+   "cs": "Figurka narfina",
    "en": "Narfin Figurine",
    "status": "draft"
   },
@@ -71961,7 +71961,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/nutmidge/nutmidgeAF.object|/shortdescription": {
-   "cs": "Figurka Nutmidge",
+   "cs": "Figurka nutmidge",
    "en": "Nutmidge Figurine",
    "status": "draft"
   },
@@ -71971,7 +71971,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/oculob/oculobAF.object|/shortdescription": {
-   "cs": "Figurka Oculob",
+   "cs": "Figurka oculoba",
    "en": "Oculob Figurine",
    "status": "draft"
   },
@@ -71981,7 +71981,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/oogler/ooglerAF.object|/shortdescription": {
-   "cs": "Figurka Oogler",
+   "cs": "Figurka ooglera",
    "en": "Oogler Figurine",
    "status": "draft"
   },
@@ -71991,7 +71991,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/orbide/orbideAF.object|/shortdescription": {
-   "cs": "Figurka Orbide",
+   "cs": "Figurka orbide",
    "en": "Orbide Figurine",
    "status": "draft"
   },
@@ -72001,7 +72001,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/parasprite/paraspriteaf.object|/shortdescription": {
-   "cs": "Figurka Parasprite",
+   "cs": "Figurka parasprite",
    "en": "Parasprite Figurine",
    "status": "draft"
   },
@@ -72011,7 +72011,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/paratail/paratailAF.object|/shortdescription": {
-   "cs": "Figurka Paratail",
+   "cs": "Figurka paratailu",
    "en": "Paratail Figurine",
    "status": "draft"
   },
@@ -72021,7 +72021,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/peblit/peblitAF.object|/shortdescription": {
-   "cs": "Figurka Peblit",
+   "cs": "Figurka peblita",
    "en": "Peblit Figurine",
    "status": "draft"
   },
@@ -72031,7 +72031,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/petricub/petricubAF.object|/shortdescription": {
-   "cs": "Figurka Petricub",
+   "cs": "Figurka petricuba",
    "en": "Petricub Figurine",
    "status": "draft"
   },
@@ -72041,7 +72041,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pipkin/pipkinAF.object|/shortdescription": {
-   "cs": "Figurka Pipkin",
+   "cs": "Figurka pipkina",
    "en": "Pipkin Figurine",
    "status": "draft"
   },
@@ -72051,7 +72051,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/poptop/poptopaf.object|/shortdescription": {
-   "cs": "Figurka Poptop",
+   "cs": "Figurka poptopa",
    "en": "Poptop Figurine",
    "status": "draft"
   },
@@ -72061,7 +72061,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pteropod/pteropodAF.object|/shortdescription": {
-   "cs": "Figurka Pteropod",
+   "cs": "Figurka pteropoda",
    "en": "Pteropod Figurine",
    "status": "draft"
   },
@@ -72071,7 +72071,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pulpin/pulpinAF.object|/shortdescription": {
-   "cs": "Figurka Pulpin",
+   "cs": "Figurka pulpina",
    "en": "Pulpin Figurine",
    "status": "draft"
   },
@@ -72081,7 +72081,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pyromantle/pyromantleAF.object|/shortdescription": {
-   "cs": "Figurka Pyromantle",
+   "cs": "Figurka pyromantle",
    "en": "Pyromantle Figurine",
    "status": "draft"
   },
@@ -72091,7 +72091,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/quagmutt/quagmuttAF.object|/shortdescription": {
-   "cs": "Figurka Quagmutt",
+   "cs": "Figurka quagmutta",
    "en": "Quagmutt Figurine",
    "status": "draft"
   },
@@ -72101,7 +72101,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ringram/ringramAF.object|/shortdescription": {
-   "cs": "Figurka Ringram",
+   "cs": "Figurka ringrama",
    "en": "Ringram Figurine",
    "status": "draft"
   },
@@ -72111,7 +72111,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/scandroid/scandroidAF.object|/shortdescription": {
-   "cs": "Figurka Scandroid",
+   "cs": "Figurka scandroida",
    "en": "Scandroid Figurine",
    "status": "draft"
   },
@@ -72121,7 +72121,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/scaveran/scaveranAF.object|/shortdescription": {
-   "cs": "Figurka Scaveran",
+   "cs": "Figurka scaverana",
    "en": "Scaveran Figurine",
    "status": "draft"
   },
@@ -72141,7 +72141,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/skimbus/skimbusAF.object|/shortdescription": {
-   "cs": "Figurka Skimbus",
+   "cs": "Figurka skimbusa",
    "en": "Skimbus Figurine",
    "status": "draft"
   },
@@ -72151,7 +72151,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/smoglin/smoglinAF.object|/shortdescription": {
-   "cs": "Figurka Smoglin",
+   "cs": "Figurka smoglina",
    "en": "Smoglin Figurine",
    "status": "draft"
   },
@@ -72161,7 +72161,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/snaggler/snagglerAF.object|/shortdescription": {
-   "cs": "Figurka Snaggler",
+   "cs": "Figurka snagglera",
    "en": "Snaggler Figurine",
    "status": "draft"
   },
@@ -72171,7 +72171,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/snaunt/snauntAF.object|/shortdescription": {
-   "cs": "Figurka Snaunt",
+   "cs": "Figurka snaunta",
    "en": "Snaunt Figurine",
    "status": "draft"
   },
@@ -72181,7 +72181,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/snuffish/snuffishAF.object|/shortdescription": {
-   "cs": "Figurka Snuffish",
+   "cs": "Figurka snuffishe",
    "en": "Snuffish Figurine",
    "status": "draft"
   },
@@ -72191,7 +72191,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/spookit/spookitAF.object|/shortdescription": {
-   "cs": "Figurka Spookit",
+   "cs": "Figurka spookita",
    "en": "Spookit Figurine",
    "status": "draft"
   },
@@ -72201,7 +72201,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/sporgus/sporgusAF.object|/shortdescription": {
-   "cs": "Figurka Sporgus",
+   "cs": "Figurka sporgusa",
    "en": "Sporgus Figurine",
    "status": "draft"
   },
@@ -72211,7 +72211,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/squeem/squeemAF.object|/shortdescription": {
-   "cs": "Figurka Squeem",
+   "cs": "Figurka squeema",
    "en": "Squeem Figurine",
    "status": "draft"
   },
@@ -72221,7 +72221,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/swansong/swansongaf.object|/shortdescription": {
-   "cs": "Figurka Swansong",
+   "cs": "Figurka Labutí písně",
    "en": "Swansong Figurine",
    "status": "draft"
   },
@@ -72231,7 +72231,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/taroni/taroniAF.object|/shortdescription": {
-   "cs": "Figurka Taroni",
+   "cs": "Figurka taroni",
    "en": "Taroni Figurine",
    "status": "draft"
   },
@@ -72241,7 +72241,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/tintic/tinticAF.object|/shortdescription": {
-   "cs": "Figurka Tintic",
+   "cs": "Figurka tintica",
    "en": "Tintic Figurine",
    "status": "draft"
   },
@@ -72251,7 +72251,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/toumingo/toumingoAF.object|/shortdescription": {
-   "cs": "Figurka Toumingo",
+   "cs": "Figurka toumingo",
    "en": "Toumingo Figurine",
    "status": "draft"
   },
@@ -72261,7 +72261,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/trictus/trictusAF.object|/shortdescription": {
-   "cs": "Figurka Trictus",
+   "cs": "Figurka trictusa",
    "en": "Trictus Figurine",
    "status": "draft"
   },
@@ -72271,7 +72271,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/triplod/triplodAF.object|/shortdescription": {
-   "cs": "Figurka Triplod",
+   "cs": "Figurka triploda",
    "en": "Triplod Figurine",
    "status": "draft"
   },
@@ -72281,7 +72281,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/voltip/voltipAF.object|/shortdescription": {
-   "cs": "Figurka Voltip",
+   "cs": "Figurka voltipa",
    "en": "Voltip Figurine",
    "status": "draft"
   },
@@ -72291,7 +72291,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/wisper/wisperAF.object|/shortdescription": {
-   "cs": "Figurka Wisper",
+   "cs": "Figurka wispera",
    "en": "Wisper Figurine",
    "status": "draft"
   },
@@ -72301,7 +72301,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/yokat/yokatAF.object|/shortdescription": {
-   "cs": "Figurka Yokat",
+   "cs": "Figurka yokata",
    "en": "Yokat Figurine",
    "status": "draft"
   },
@@ -72571,7 +72571,7 @@
    "status": "draft"
   },
   "/objects/alpaca/alpacaruinrune/alpacaruinrune.object|/shortdescription": {
-   "cs": "Runa zkázy",
+   "cs": "Runa Ruin",
    "en": "Ruin Rune",
    "status": "draft"
   },
@@ -73561,7 +73561,7 @@
    "status": "draft"
   },
   "/objects/ancient/ancientpot3/ancientpot3.object|/shortdescription": {
-   "cs": "Široká starobylá nádoba",
+   "cs": "Široký starobylý hrnec",
    "en": "Wide Ancient Pot",
    "status": "draft"
   },
@@ -75266,7 +75266,7 @@
    "status": "draft"
   },
   "/objects/ancient/sawblade2/sawblade2.object|/shortdescription": {
-   "cs": "Prastará pila-past",
+   "cs": "Prastará pilová past",
    "en": "Ancient Saw Trap",
    "status": "draft"
   },
@@ -76251,7 +76251,7 @@
    "status": "draft"
   },
   "/objects/apex/apexcooldesk/apexcooldesk.object|/shortdescription": {
-   "cs": "Skvělý stůl",
+   "cs": "Skvělý psací stůl",
    "en": "Cool Desk",
    "status": "draft"
   },
@@ -76881,7 +76881,7 @@
    "status": "draft"
   },
   "/objects/apex/apexhdtv/apexhdtv.object|/shortdescription": {
-   "cs": "HDTV Opičáka",
+   "cs": "HDTV Velkého Opičáka",
    "en": "Big Ape HDTV",
    "status": "draft"
   },
@@ -77286,7 +77286,7 @@
    "status": "draft"
   },
   "/objects/apex/apexobeysign/apexobeysign.object|/shortdescription": {
-   "cs": "Poslouchej",
+   "cs": "Cedule Poslouchej",
    "en": "Obey Sign",
    "status": "draft"
   },
@@ -77431,7 +77431,7 @@
    "status": "draft"
   },
   "/objects/apex/apexpainting1/apexpainting1.object|/shortdescription": {
-   "cs": "Obraz Slavného Vůdce",
+   "cs": "Obraz slavného vůdce",
    "en": "Glorious Leader Painting",
    "status": "draft"
   },
@@ -78106,7 +78106,7 @@
    "status": "draft"
   },
   "/objects/apex/apexstatue1/apexstatue1.object|/shortdescription": {
-   "cs": "Busta Opičáka",
+   "cs": "Busta Velkého Opičáka",
    "en": "Big Ape Bust",
    "status": "draft"
   },
@@ -78241,7 +78241,7 @@
    "status": "draft"
   },
   "/objects/apex/apexstoragelocker/apexstoragelocker.object|/shortdescription": {
-   "cs": "Apexová skříňka",
+   "cs": "Apexská skladovací skříňka",
    "en": "Apex Storage Locker",
    "status": "draft"
   },
@@ -78601,7 +78601,7 @@
    "status": "draft"
   },
   "/objects/apex/apextv/apextv.object|/shortdescription": {
-   "cs": "Opičákova TV",
+   "cs": "TV Velkého Opičáka",
    "en": "Big Ape TV",
    "status": "draft"
   },
@@ -80906,7 +80906,7 @@
    "status": "draft"
   },
   "/objects/apex/turret/turret.object|/avianDescription": {
-   "cs": "Musím se pohybovat jako vítr, abych zůstal před touto střílnou neviděn.",
+   "cs": "Musím se pohybovat jako vítr, abych zůstal před touto věží neviděn.",
    "en": "I must move like the wind to remain unseen by this turret.",
    "status": "draft"
   },
@@ -80941,7 +80941,7 @@
    "status": "draft"
   },
   "/objects/apex/turret/turret.object|/shortdescription": {
-   "cs": "Hi-tech střílna",
+   "cs": "Hi-tech střelecká věž",
    "en": "Hi-tech Turret",
    "status": "draft"
   },
@@ -83246,7 +83246,7 @@
    "status": "draft"
   },
   "/objects/avian/avianbanner1/avianbanner1.object|/shortdescription": {
-   "cs": "Barevný prapor Avianů",
+   "cs": "Avianský barevný prapor",
    "en": "Avian Colourful Banner",
    "status": "draft"
   },
@@ -83291,7 +83291,7 @@
    "status": "draft"
   },
   "/objects/avian/avianbanner2/avianbanner2.object|/shortdescription": {
-   "cs": "Měsíční prapor Avianů",
+   "cs": "Avianský měsíční prapor",
    "en": "Avian Lunar Banner",
    "status": "draft"
   },
@@ -83336,7 +83336,7 @@
    "status": "draft"
   },
   "/objects/avian/avianbanner3/avianbanner3.object|/shortdescription": {
-   "cs": "Vzorovaný prapor Avianů",
+   "cs": "Avianský vzorovaný prapor",
    "en": "Avian Patterned Banner",
    "status": "draft"
   },
@@ -83381,7 +83381,7 @@
    "status": "draft"
   },
   "/objects/avian/avianbanner4/avianbanner4.object|/shortdescription": {
-   "cs": "Malý prapor Avianů",
+   "cs": "Malý avianský prapor",
    "en": "Avian Small Banner",
    "status": "draft"
   },
@@ -83561,7 +83561,7 @@
    "status": "draft"
   },
   "/objects/avian/avianstoragelocker/avianstoragelocker.object|/shortdescription": {
-   "cs": "Skladovací skříňka Avianů",
+   "cs": "Avianská skladovací skříňka",
    "en": "Avian Storage Locker",
    "status": "draft"
   },
@@ -84146,7 +84146,7 @@
    "status": "draft"
   },
   "/objects/avian/birdgong2/birdgong2.object|/shortdescription": {
-   "cs": "Ozdobný gong Avianů",
+   "cs": "Ozdobný avianský gong",
    "en": "Fancy Avian Gong",
    "status": "draft"
   },
@@ -84236,7 +84236,7 @@
    "status": "draft"
   },
   "/objects/avian/birdjar1/birdjar1.object|/shortdescription": {
-   "cs": "Ozdobná chrámová nádoba",
+   "cs": "Ozdobná chrámová sklenice",
    "en": "Fancy Temple Jar",
    "status": "draft"
   },
@@ -84281,7 +84281,7 @@
    "status": "draft"
   },
   "/objects/avian/birdjar2/birdjar2.object|/shortdescription": {
-   "cs": "Ošklivá chrámová nádoba",
+   "cs": "Ošklivá chrámová sklenice",
    "en": "Ugly Temple Jar",
    "status": "draft"
   },
@@ -84641,7 +84641,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribal2/consoletribal2.object|/shortdescription": {
-   "cs": "Konzole s vyřezaným vejcem",
+   "cs": "Konzole s vyřezávaným vejcem",
    "en": "Carved Egg Console",
    "status": "draft"
   },
@@ -84686,7 +84686,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribal3/consoletribal3.object|/shortdescription": {
-   "cs": "Konzole s vyřezaným plamenem",
+   "cs": "Konzole s vyřezávaným plamenem",
    "en": "Carved Flame Console",
    "status": "draft"
   },
@@ -85226,7 +85226,7 @@
    "status": "draft"
   },
   "/objects/avian/goldenjar1/goldenjar1.object|/shortdescription": {
-   "cs": "Zlatá ptačí nádoba",
+   "cs": "Zlatá ptačí sklenice",
    "en": "Golden Bird Jar",
    "status": "draft"
   },
@@ -85901,7 +85901,7 @@
    "status": "draft"
   },
   "/objects/avian/midjar1/midjar1.object|/shortdescription": {
-   "cs": "Stará nádoba",
+   "cs": "Starý hrnec",
    "en": "Old Pot",
    "status": "draft"
   },
@@ -87431,7 +87431,7 @@
    "status": "draft"
   },
   "/objects/avian/tombthing1/tombthing1.object|/shortdescription": {
-   "cs": "Nazdobená kamenná hrobka",
+   "cs": "Nezdobená kamenná hrobka",
    "en": "Undecorated Stone Tomb",
    "status": "draft"
   },
@@ -88286,7 +88286,7 @@
    "status": "draft"
   },
   "/objects/biome/alien/alienbed/alienbed.object|/shortdescription": {
-   "cs": "Cizí postel",
+   "cs": "Mimozemská postel",
    "en": "Alien Bed",
    "status": "draft"
   },
@@ -88791,7 +88791,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbed/glowbed.object|/shortdescription": {
-   "cs": "Zářící postel",
+   "cs": "Zářivá postel",
    "en": "Glow Bed",
    "status": "draft"
   },
@@ -88836,7 +88836,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbush/glowbush1.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -88881,7 +88881,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbush/glowbush2.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -88926,7 +88926,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbush/glowbush3.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -88971,7 +88971,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbush/glowbush4.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -89016,7 +89016,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbush/glowbush5.object|/shortdescription": {
-   "cs": "Keř zářících květin",
+   "cs": "Keř zářivých květin",
    "en": "Glow Flower Bush",
    "status": "draft"
   },
@@ -89061,7 +89061,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbushlamp/glowbushlamp.object|/shortdescription": {
-   "cs": "Lampa ze zářícího keře",
+   "cs": "Lampa ze zářivého keře",
    "en": "Glow Bush Lamp",
    "status": "draft"
   },
@@ -90761,7 +90761,7 @@
    "status": "draft"
   },
   "/objects/biome/bone/bonechest/bonechest.object|/shortdescription": {
-   "cs": "Kostěná truhla",
+   "cs": "Kostěný kyrys",
    "en": "Bone Chest",
    "status": "draft"
   },
@@ -93111,7 +93111,7 @@
    "status": "draft"
   },
   "/objects/biome/dark/shadowrock1/shadowrock1.object|/shortdescription": {
-   "cs": "Tmavý kámen",
+   "cs": "Tmavá hornina",
    "en": "Dark rock",
    "status": "draft"
   },
@@ -93156,7 +93156,7 @@
    "status": "draft"
   },
   "/objects/biome/dark/shadowrock2/shadowrock2.object|/shortdescription": {
-   "cs": "Tmavý kámen",
+   "cs": "Tmavá hornina",
    "en": "Dark rock",
    "status": "draft"
   },
@@ -93201,7 +93201,7 @@
    "status": "draft"
   },
   "/objects/biome/dark/shadowrock3/shadowrock3.object|/shortdescription": {
-   "cs": "Tmavý kámen",
+   "cs": "Tmavá hornina",
    "en": "Dark rock",
    "status": "draft"
   },
@@ -93246,7 +93246,7 @@
    "status": "draft"
   },
   "/objects/biome/dark/shadowrock4/shadowrock4.object|/shortdescription": {
-   "cs": "Tmavý kámen",
+   "cs": "Tmavá hornina",
    "en": "Dark rock",
    "status": "draft"
   },
@@ -93291,7 +93291,7 @@
    "status": "draft"
   },
   "/objects/biome/dark/shadowrock5/shadowrock5.object|/shortdescription": {
-   "cs": "Tmavý kámen",
+   "cs": "Tmavá hornina",
    "en": "Dark rock",
    "status": "draft"
   },
@@ -101956,7 +101956,7 @@
    "status": "draft"
   },
   "/objects/biome/ocean/oshroom1/oshroom1.object|/shortdescription": {
-   "cs": "Zářící oshroom",
+   "cs": "Zářící houba",
    "en": "Glowing Oshroom",
    "status": "draft"
   },
@@ -102001,7 +102001,7 @@
    "status": "draft"
   },
   "/objects/biome/ocean/oshroom2/oshroom2.object|/shortdescription": {
-   "cs": "Zářící oshroom",
+   "cs": "Zářící houba",
    "en": "Glowing Oshroom",
    "status": "draft"
   },
@@ -102046,7 +102046,7 @@
    "status": "draft"
   },
   "/objects/biome/ocean/oshroom3/oshroom3.object|/shortdescription": {
-   "cs": "Zářící oshroom",
+   "cs": "Zářící houba",
    "en": "Glowing Oshroom",
    "status": "draft"
   },
@@ -102091,7 +102091,7 @@
    "status": "draft"
   },
   "/objects/biome/ocean/oshroom4/oshroom4.object|/shortdescription": {
-   "cs": "Zářící oshroom",
+   "cs": "Zářící houba",
    "en": "Glowing Oshroom",
    "status": "draft"
   },
@@ -102136,7 +102136,7 @@
    "status": "draft"
   },
   "/objects/biome/ocean/oshroom5/oshroom5.object|/shortdescription": {
-   "cs": "Zářící oshroom",
+   "cs": "Zářící houba",
    "en": "Glowing Oshroom",
    "status": "draft"
   },
@@ -103961,7 +103961,7 @@
    "status": "draft"
   },
   "/objects/biome/savannah/dustybed/dustybed.object|/shortdescription": {
-   "cs": "Prašná postel",
+   "cs": "Zaprášená postel",
    "en": "Dusty Bed",
    "status": "draft"
   },
@@ -104096,7 +104096,7 @@
    "status": "draft"
   },
   "/objects/biome/scorchedcity/bombsheltershelf1/bombsheltershelf1.object|/shortdescription": {
-   "cs": "Úkrytová police",
+   "cs": "Police do úkrytu",
    "en": "Shelter Shelf",
    "status": "draft"
   },
@@ -104321,7 +104321,7 @@
    "status": "draft"
   },
   "/objects/biome/scorchedcity/metallictrapdoor/metallictrapdoor.object|/shortdescription": {
-   "cs": "Kovová padací plošina",
+   "cs": "Kovový padací poklop",
    "en": "Metal Trap Door",
    "status": "draft"
   },
@@ -106166,7 +106166,7 @@
    "status": "draft"
   },
   "/objects/biome/slime/slimechest/slimehide.object|/shortdescription": {
-   "cs": "Slizová truhla",
+   "cs": "Slizový kyrys",
    "en": "Slime Chest",
    "status": "draft"
   },
@@ -106211,7 +106211,7 @@
    "status": "draft"
   },
   "/objects/biome/slime/slimetorch/slimetorch.object|/shortdescription": {
-   "cs": "Slizová pochodeň",
+   "cs": "Dehtová postel",
    "en": "Slime Torch",
    "status": "draft"
   },
@@ -106571,7 +106571,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/copperrock/copperrock.object|/shortdescription": {
-   "cs": "Měděný kámen",
+   "cs": "Měděná hornina",
    "en": "Copper Rock",
    "status": "draft"
   },
@@ -106616,7 +106616,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/copperrocksmall/copperrocksmall.object|/shortdescription": {
-   "cs": "Malý měděný kámen",
+   "cs": "Malá měděná hornina",
    "en": "Small Copper Rock",
    "status": "draft"
   },
@@ -106661,7 +106661,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/diamondrock/diamondrock.object|/shortdescription": {
-   "cs": "Diamantový kámen",
+   "cs": "Diamantová hornina",
    "en": "Diamond Rock",
    "status": "draft"
   },
@@ -106706,7 +106706,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/diamondrocksmall/diamondrocksmall.object|/shortdescription": {
-   "cs": "Malý diamantový kámen",
+   "cs": "Malá diamantová hornina",
    "en": "Small Diamond Rock",
    "status": "draft"
   },
@@ -106751,7 +106751,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/goldrock/goldrock.object|/shortdescription": {
-   "cs": "Zlatý kámen",
+   "cs": "Zlatá hornina",
    "en": "Gold Rock",
    "status": "draft"
   },
@@ -106796,7 +106796,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/goldrocksmall/goldrocksmall.object|/shortdescription": {
-   "cs": "Malý zlatý kámen",
+   "cs": "Malá zlatá hornina",
    "en": "Small Gold Rock",
    "status": "draft"
   },
@@ -106841,7 +106841,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/platinumrock/platinumrock.object|/shortdescription": {
-   "cs": "Platinový kámen",
+   "cs": "Platinová hornina",
    "en": "Platinum Rock",
    "status": "draft"
   },
@@ -106886,7 +106886,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/platinumrocksmall/platinumrocksmall.object|/shortdescription": {
-   "cs": "Malý platinový kámen",
+   "cs": "Malá platinová hornina",
    "en": "Small Platinum Rock",
    "status": "draft"
   },
@@ -106976,7 +106976,7 @@
    "status": "draft"
   },
   "/objects/biome/smashablerocks/silverrocksmall/silverrocksmall.object|/shortdescription": {
-   "cs": "Malý stříbrný kámen",
+   "cs": "Malá stříbrná hornina",
    "en": "Small Silver Rock",
    "status": "draft"
   },
@@ -107876,7 +107876,7 @@
    "status": "draft"
   },
   "/objects/biome/spring/vibrantplant/vibrantplant.object|/shortdescription": {
-   "cs": "Zářivá rostlina",
+   "cs": "Pestrá rostlina",
    "en": "Vibrant Plant",
    "status": "draft"
   },
@@ -107966,7 +107966,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/brasslamppost1/brasslamppost1.object|/shortdescription": {
-   "cs": "Mosazný sloup lampy",
+   "cs": "Mosazný lampový sloup",
    "en": "Brass Lamp Post",
    "status": "draft"
   },
@@ -108596,7 +108596,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/cavebed/cavebed.object|/shortdescription": {
-   "cs": "Kamenná postel",
+   "cs": "Skalní postel",
    "en": "Rock Bed",
    "status": "draft"
   },
@@ -108641,7 +108641,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/cavechair/cavechair.object|/shortdescription": {
-   "cs": "Kamenná židle",
+   "cs": "Skalní židle",
    "en": "Rock Chair",
    "status": "draft"
   },
@@ -108776,7 +108776,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/ceilingstalactite1/ceilingstalactite1.object|/shortdescription": {
-   "cs": "Kamenný krápník",
+   "cs": "Skalní krápník",
    "en": "Rock Stalactite",
    "status": "draft"
   },
@@ -108821,7 +108821,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/ceilingstalactite2/ceilingstalactite2.object|/shortdescription": {
-   "cs": "Kamenný krápník",
+   "cs": "Skalní krápník",
    "en": "Rock Stalactite",
    "status": "draft"
   },
@@ -108866,7 +108866,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/ceilingstalactite3/ceilingstalactite3.object|/shortdescription": {
-   "cs": "Kamenný krápník",
+   "cs": "Skalní krápník",
    "en": "Rock Stalactite",
    "status": "draft"
   },
@@ -108911,7 +108911,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/ceilingstalactite4/ceilingstalactite4.object|/shortdescription": {
-   "cs": "Kamenný krápník",
+   "cs": "Skalní krápník",
    "en": "Rock Stalactite",
    "status": "draft"
   },
@@ -108956,7 +108956,7 @@
    "status": "draft"
   },
   "/objects/biome/stonecave/ceilingstalactite5/ceilingstalactite5.object|/shortdescription": {
-   "cs": "Kamenný krápník",
+   "cs": "Skalní krápník",
    "en": "Rock Stalactite",
    "status": "draft"
   },
@@ -112201,7 +112201,7 @@
    "status": "draft"
   },
   "/objects/clues/apex/bigapedoll/bigapedoll.object|/shortdescription": {
-   "cs": "Panenka Opičáka",
+   "cs": "Panenka Velkého Opičáka",
    "en": "Big Ape Doll",
    "status": "draft"
   },
@@ -113636,7 +113636,7 @@
    "status": "draft"
   },
   "/objects/crafting/mechcraftingtable/mechcraftingtable.object|/shortdescription": {
-   "cs": "^orange;Výrobní stůl součástí mechů^white;",
+   "cs": "^orange;Výrobní stůl součástí Mechů^white;",
    "en": "^orange;Mech Part Crafting Table^white;",
    "status": "draft"
   },
@@ -115326,7 +115326,7 @@
    "status": "draft"
   },
   "/objects/cultist/cultistairlockdoor/cultistairlockbossdoor.object|/shortdescription": {
-   "cs": "Kultistické dveře průlezu",
+   "cs": "Kultistické dveře přechodové komory",
    "en": "Cultist Airlock Door",
    "status": "draft"
   },
@@ -115371,7 +115371,7 @@
    "status": "draft"
   },
   "/objects/cultist/cultistairlockdoor/cultistairlockdoor.object|/shortdescription": {
-   "cs": "Kultistické dveře průlezu",
+   "cs": "Kultistické dveře přechodové komory",
    "en": "Cultist Airlock Door",
    "status": "draft"
   },
@@ -115416,7 +115416,7 @@
    "status": "draft"
   },
   "/objects/cultist/cultistairlockhatch/cultistairlockhatch.object|/shortdescription": {
-   "cs": "Kultistický poklop průlezu",
+   "cs": "Kultistický poklop přechodové komory",
    "en": "Cultist Airlock Hatch",
    "status": "draft"
   },
@@ -118926,7 +118926,7 @@
    "status": "draft"
   },
   "/objects/farmables/tomato/tomatoseed.object|/shortdescription": {
-   "cs": "Semínko rajčat",
+   "cs": "Semínko rajčete",
    "en": "Tomato Seed",
    "status": "draft"
   },
@@ -118971,7 +118971,7 @@
    "status": "draft"
   },
   "/objects/farmables/tomato/wildtomatoseed.object|/shortdescription": {
-   "cs": "Semínko rajčat",
+   "cs": "Semínko rajčete",
    "en": "Tomato Seed",
    "status": "draft"
   },
@@ -123526,7 +123526,7 @@
    "status": "draft"
   },
   "/objects/floran/plantcabinet1/plantcabinet1.object|/shortdescription": {
-   "cs": "Malá skříňka",
+   "cs": "Malá skříň",
    "en": "Small Cabinet",
    "status": "draft"
   },
@@ -128791,7 +128791,7 @@
    "status": "draft"
   },
   "/objects/generic/mechassemblystation/mechassemblystation.object|/shortdescription": {
-   "cs": "Montážní stanice mechů",
+   "cs": "Montážní stanice Mechů",
    "en": "Mech Assembly Station",
    "status": "draft"
   },
@@ -129431,7 +129431,7 @@
    "status": "draft"
   },
   "/objects/generic/pethouse/pethouse.object|/shortdescription": {
-   "cs": "Bouda",
+   "cs": "Domek mazlíčka",
    "en": "Pet House",
    "status": "draft"
   },
@@ -131631,7 +131631,7 @@
    "status": "draft"
   },
   "/objects/generic/weaponchest/weaponchest.object|/shortdescription": {
-   "cs": "Truhla na zbraně",
+   "cs": "Zbrojní truhla",
    "en": "Weapon Chest",
    "status": "draft"
   },
@@ -132261,7 +132261,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenceilingcabinet1/woodenceilingcabinet1.object|/shortdescription": {
-   "cs": "Dvojitá nástěnná skříňka",
+   "cs": "Dvojitá nástěnná skříň",
    "en": "Double Wall Cabinet",
    "status": "draft"
   },
@@ -132306,7 +132306,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenceilingcabinet2/woodenceilingcabinet2.object|/shortdescription": {
-   "cs": "Jednoduchá nástěnná skříňka",
+   "cs": "Jednoduchá nástěnná skříň",
    "en": "Single Wall Cabinet",
    "status": "draft"
   },
@@ -132846,7 +132846,7 @@
    "status": "draft"
   },
   "/objects/generic/woodengate/woodengate.object|/shortdescription": {
-   "cs": "Dřevěná branka",
+   "cs": "Dřevěná brána",
    "en": "Wooden Gate",
    "status": "draft"
   },
@@ -137291,7 +137291,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievalsworddisplay/medievalsworddisplay.object|/shortdescription": {
-   "cs": "Vystavené meče",
+   "cs": "Vitrína na meče",
    "en": "Sword Display",
    "status": "draft"
   },
@@ -139091,7 +139091,7 @@
    "status": "draft"
   },
   "/objects/glitch/wallshield/wallshield.object|/shortdescription": {
-   "cs": "Vystavený štít Glitchů",
+   "cs": "Vitrína se štítem Glitchů",
    "en": "Glitch Shield Display",
    "status": "draft"
   },
@@ -142076,7 +142076,7 @@
    "status": "draft"
   },
   "/objects/human/alertlight/alertlight.object|/shortdescription": {
-   "cs": "Výstražné světlo",
+   "cs": "Poplachové světlo",
    "en": "Alert Light",
    "status": "draft"
   },
@@ -142921,7 +142921,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerdisplay1/bunkerdisplay1.object|/shortdescription": {
-   "cs": "Zobrazení plánu",
+   "cs": "Displej s plánem",
    "en": "Blueprint Display",
    "status": "draft"
   },
@@ -143011,7 +143011,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerdisplay3/bunkerdisplay3.object|/shortdescription": {
-   "cs": "Zobrazení mapy",
+   "cs": "Displej s mapou",
    "en": "Map Display",
    "status": "draft"
   },
@@ -144361,7 +144361,7 @@
    "status": "draft"
   },
   "/objects/human/humanstoragelocker/humanstoragelocker.object|/shortdescription": {
-   "cs": "Lidská skříňka na úložiště",
+   "cs": "Lidská úložná skříňka",
    "en": "Human Storage Locker",
    "status": "draft"
   },
@@ -144876,7 +144876,7 @@
    "status": "draft"
   },
   "/objects/human/prisoncabinet1/prisoncabinet1.object|/shortdescription": {
-   "cs": "Rozbitá skříňka se zásobami",
+   "cs": "Rozbitá skříň se zásobami",
    "en": "Broken Supply Cabinet",
    "status": "draft"
   },
@@ -146761,7 +146761,7 @@
    "status": "draft"
   },
   "/objects/human/prisontoilet/prisontoilet.object|/shortdescription": {
-   "cs": "Špinavá toaleta",
+   "cs": "Špinavý záchod",
    "en": "Dirty Toilet",
    "status": "draft"
   },
@@ -148386,7 +148386,7 @@
    "status": "draft"
   },
   "/objects/hylotl/eventlight/eventlight.object|/shortdescription": {
-   "cs": "Malý reflektor",
+   "cs": "Malý bodový reflektor",
    "en": "Small Spotlight",
    "status": "draft"
   },
@@ -148431,7 +148431,7 @@
    "status": "draft"
   },
   "/objects/hylotl/floodlightsmall/floodlightsmall.object|/shortdescription": {
-   "cs": "Malý vodotěsný reflektor",
+   "cs": "Malý široký reflektor",
    "en": "Small Flood Light",
    "status": "draft"
   },
@@ -148476,7 +148476,7 @@
    "status": "draft"
   },
   "/objects/hylotl/floodlightsmallflickering/floodlightsmallflickering.object|/shortdescription": {
-   "cs": "Malý blikající vodotěsný reflektor",
+   "cs": "Malý blikající široký reflektor",
    "en": "Small Flickering Flood Light",
    "status": "draft"
   },
@@ -151411,7 +151411,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlstoragelocker/hylotlstoragelocker.object|/shortdescription": {
-   "cs": "Hylotlská skříňka na věci",
+   "cs": "Hylotlská úložná skříňka",
    "en": "Hylotl Storage Locker",
    "status": "draft"
   },
@@ -151546,7 +151546,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsupportbeam/hylotlsupportbeam.object|/shortdescription": {
-   "cs": "Tlakový nosník",
+   "cs": "Přetlakový nosník",
    "en": "Pressurised Support",
    "status": "draft"
   },
@@ -151996,7 +151996,7 @@
    "status": "draft"
   },
   "/objects/hylotl/index/index.object|/shortdescription": {
-   "cs": "Kartotéka",
+   "cs": "Lístkovnice",
    "en": "Card Index",
    "status": "draft"
   },
@@ -152086,7 +152086,7 @@
    "status": "draft"
   },
   "/objects/hylotl/librarybookcaseG2/librarybookcaseG2.object|/shortdescription": {
-   "cs": "Velká zdobená knihovna",
+   "cs": "Velkolepá zdobená knihovna",
    "en": "Grand Ornate Bookcase",
    "status": "draft"
   },
@@ -152266,7 +152266,7 @@
    "status": "draft"
   },
   "/objects/hylotl/librarybookcaseN2empty/librarybookcaseN2empty.object|/shortdescription": {
-   "cs": "Ochuzená knihovna",
+   "cs": "Ošuntělá knihovna",
    "en": "Deprived Bookcase",
    "status": "draft"
   },
@@ -152356,7 +152356,7 @@
    "status": "draft"
   },
   "/objects/hylotl/librarybookcaseS1empty/librarybookcaseS1empty.object|/shortdescription": {
-   "cs": "Malá ochuzená knihovna",
+   "cs": "Malá ošuntělá knihovna",
    "en": "Small Deprived Bookcase",
    "status": "draft"
   },
@@ -152401,7 +152401,7 @@
    "status": "draft"
   },
   "/objects/hylotl/mindwurmplush/mindwurmplush.object|/shortdescription": {
-   "cs": "Plyšový Mozkočerv",
+   "cs": "Plyšový mozkočerv",
    "en": "Mindwurm Plushie",
    "status": "draft"
   },
@@ -152446,7 +152446,7 @@
    "status": "draft"
   },
   "/objects/hylotl/molemanposter/molemanposter.object|/shortdescription": {
-   "cs": "Plakát Krtčího muže",
+   "cs": "Plakát krtčího muže",
    "en": "Moleman Poster",
    "status": "draft"
   },
@@ -152896,7 +152896,7 @@
    "status": "draft"
   },
   "/objects/hylotl/pressuredoor/pressuredoor.object|/shortdescription": {
-   "cs": "Tlakové dveře",
+   "cs": "Přetlakové dveře",
    "en": "Pressurised Door",
    "status": "draft"
   },
@@ -153711,7 +153711,7 @@
    "status": "draft"
   },
   "/objects/microformer/alpine/microformeralpine.object|/shortdescription": {
-   "cs": "Horský Mikroformer",
+   "cs": "Horský mikroformer",
    "en": "Mountainous Microformer",
    "status": "draft"
   },
@@ -153721,7 +153721,7 @@
    "status": "draft"
   },
   "/objects/microformer/bioluminescence/microformerbioluminescence.object|/shortdescription": {
-   "cs": "Zářivý Mikroformer",
+   "cs": "Zářící mikroformer",
    "en": "Glowing Microformer",
    "status": "draft"
   },
@@ -153731,7 +153731,7 @@
    "status": "draft"
   },
   "/objects/microformer/bones/microformerbones.object|/shortdescription": {
-   "cs": "Kostrový Mikroformer",
+   "cs": "Kostrový mikroformer",
    "en": "Skeletal Microformer",
    "status": "draft"
   },
@@ -153741,7 +153741,7 @@
    "status": "draft"
   },
   "/objects/microformer/eyepatch/microformereyepatch.object|/shortdescription": {
-   "cs": "Oční Mikroformer",
+   "cs": "Oční mikroformer",
    "en": "Ocular Microformer",
    "status": "draft"
   },
@@ -153751,7 +153751,7 @@
    "status": "draft"
   },
   "/objects/microformer/flesh/microformerflesh.object|/shortdescription": {
-   "cs": "Masitý Mikroformer",
+   "cs": "Masitý mikroformer",
    "en": "Fleshy Microformer",
    "status": "draft"
   },
@@ -153761,7 +153761,7 @@
    "status": "draft"
   },
   "/objects/microformer/geode/microformergeode.object|/shortdescription": {
-   "cs": "Krystalický Mikroformer",
+   "cs": "Krystalický mikroformer",
    "en": "Crystalline Microformer",
    "status": "draft"
   },
@@ -153771,7 +153771,7 @@
    "status": "draft"
   },
   "/objects/microformer/giantflowers/microformergiantflowers.object|/shortdescription": {
-   "cs": "Květinový Mikroformer",
+   "cs": "Květinový mikroformer",
    "en": "Floral Microformer",
    "status": "draft"
   },
@@ -153781,7 +153781,7 @@
    "status": "draft"
   },
   "/objects/microformer/hive/microformerhive.object|/shortdescription": {
-   "cs": "Broučí Mikroformer",
+   "cs": "Broučí mikroformer",
    "en": "Buggy Microformer",
    "status": "draft"
   },
@@ -153791,7 +153791,7 @@
    "status": "draft"
   },
   "/objects/microformer/luminouscaves/microformerluminouscaves.object|/shortdescription": {
-   "cs": "Mikroformer zářících hub",
+   "cs": "Mikroformer zářivých hub",
    "en": "Glowshroom Microformer",
    "status": "draft"
   },
@@ -153801,7 +153801,7 @@
    "status": "draft"
   },
   "/objects/microformer/mushrooms/microformermushrooms.object|/shortdescription": {
-   "cs": "Houbový Mikroformer",
+   "cs": "Houbový mikroformer",
    "en": "Fungal Microformer",
    "status": "draft"
   },
@@ -153811,7 +153811,7 @@
    "status": "draft"
   },
   "/objects/microformer/rust/microformerrust.object|/shortdescription": {
-   "cs": "Rezavý Mikroformer",
+   "cs": "Rezavý mikroformer",
    "en": "Rusty Microformer",
    "status": "draft"
   },
@@ -153821,7 +153821,7 @@
    "status": "draft"
   },
   "/objects/microformer/slimecaves/microformerslimecaves.object|/shortdescription": {
-   "cs": "Slizový Mikroformer",
+   "cs": "Slizový mikroformer",
    "en": "Slimy Microformer",
    "status": "draft"
   },
@@ -153831,7 +153831,7 @@
    "status": "draft"
   },
   "/objects/microformer/steamspring/microformersteamspring.object|/shortdescription": {
-   "cs": "Parní Mikroformer",
+   "cs": "Parní mikroformer",
    "en": "Steamy Microformer",
    "status": "draft"
   },
@@ -153841,7 +153841,7 @@
    "status": "draft"
   },
   "/objects/microformer/tar/microformertar.object|/shortdescription": {
-   "cs": "Dehtový Mikroformer",
+   "cs": "Dehtový mikroformer",
    "en": "Tarry Microformer",
    "status": "draft"
   },
@@ -153851,7 +153851,7 @@
    "status": "draft"
   },
   "/objects/microformer/wilderness/microformerwilderness.object|/shortdescription": {
-   "cs": "Divoký Mikroformer",
+   "cs": "Divoký mikroformer",
    "en": "Wild Microformer",
    "status": "draft"
   },
@@ -154606,7 +154606,7 @@
    "status": "draft"
   },
   "/objects/mission/deathwarning/deathwarning.object|/shortdescription": {
-   "cs": "Staré výstražné znamení",
+   "cs": "Stará výstražná cedule",
    "en": "Old Warning Sign",
    "status": "draft"
   },
@@ -154651,7 +154651,7 @@
    "status": "draft"
   },
   "/objects/mission/deathwarningmodern/deathwarningmodern.object|/shortdescription": {
-   "cs": "Výstražné znamení smrti",
+   "cs": "Cedule varování před smrtí",
    "en": "Death Warning Sign",
    "status": "draft"
   },
@@ -154696,7 +154696,7 @@
    "status": "draft"
   },
   "/objects/mission/dirttrapdoor/dirttrapdoor.object|/shortdescription": {
-   "cs": "Hliněný propad",
+   "cs": "Hliněné padací dveře",
    "en": "Dirt Trapdoor",
    "status": "draft"
   },
@@ -155241,7 +155241,7 @@
    "status": "draft"
   },
   "/objects/mission/hylotlmission/librarybookcaseG2damage/librarybookcaseG2damage.object|/shortdescription": {
-   "cs": "Poškozená velká knihovna",
+   "cs": "Poškozená velkolepá knihovna",
    "en": "Damaged Grand Bookcase",
    "status": "draft"
   },
@@ -155556,7 +155556,7 @@
    "status": "draft"
   },
   "/objects/mission/lunarbasebunk/lunarbasebunk.object|/shortdescription": {
-   "cs": "Lunární palanda",
+   "cs": "Palanda lunární základny",
    "en": "Lunar Base Bunk",
    "status": "draft"
   },
@@ -156006,7 +156006,7 @@
    "status": "draft"
   },
   "/objects/mission/mechplatform/mechplatform.object|/shortdescription": {
-   "cs": "Plošina mecha",
+   "cs": "Plošina Mecha",
    "en": "Mech Platform",
    "status": "draft"
   },
@@ -157761,7 +157761,7 @@
    "status": "draft"
   },
   "/objects/mission/trapchest/trapchest.object|/shortdescription": {
-   "cs": "Pastová truhla",
+   "cs": "Truhla s pastí",
    "en": "Trap Chest",
    "status": "draft"
   },
@@ -157926,7 +157926,7 @@
    "status": "draft"
   },
   "/objects/neon/neonlight/neonlight.object|/shortdescription": {
-   "cs": "Neonově purpurové světlo",
+   "cs": "Neonové purpurové světlo",
    "en": "Neon Magenta Light",
    "status": "draft"
   },
@@ -158891,7 +158891,7 @@
    "status": "draft"
   },
   "/objects/novakid/novakidstoragelocker/novakidstoragelocker.object|/shortdescription": {
-   "cs": "Novakidská skladovací skříňka",
+   "cs": "Novakidská úložná skříňka",
    "en": "Novakid Storage Locker",
    "status": "draft"
   },
@@ -159071,7 +159071,7 @@
    "status": "draft"
   },
   "/objects/novakid/salooncabinet/salooncabinet.object|/shortdescription": {
-   "cs": "Saloonová skříňka",
+   "cs": "Saloonová skříň",
    "en": "Saloon Cabinet",
    "status": "draft"
   },
@@ -161951,7 +161951,7 @@
    "status": "draft"
   },
   "/objects/office/officedesk/officedesk.object|/shortdescription": {
-   "cs": "Kancelářský stůl",
+   "cs": "Kancelářský psací stůl",
    "en": "Office Desk",
    "status": "draft"
   },
@@ -163206,7 +163206,7 @@
    "status": "draft"
   },
   "/objects/outpost/mechsign/mechsign.object|/shortdescription": {
-   "cs": "Cedule mecha",
+   "cs": "Cedule Mecha",
    "en": "Mech Sign",
    "status": "draft"
   },
@@ -163701,7 +163701,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostairlock/outpostairlock.object|/shortdescription": {
-   "cs": "Malé dveře komory",
+   "cs": "Malé dveře přechodové komory",
    "en": "Small Airlock Door",
    "status": "draft"
   },
@@ -163746,7 +163746,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostairlocklarge/outpostairlocklarge.object|/shortdescription": {
-   "cs": "Velké dveře komory",
+   "cs": "Velké dveře přechodové komory",
    "en": "Large Airlock Door",
    "status": "draft"
   },
@@ -163791,7 +163791,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostairlocklarge/outpostrailairlock.object|/shortdescription": {
-   "cs": "Dveře kolejové komory",
+   "cs": "Kolejové dveře přechodové komory",
    "en": "Rail Airlock Door",
    "status": "draft"
   },
@@ -164341,7 +164341,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostdesk/outpostdesk.object|/shortdescription": {
-   "cs": "Základní kovový stůl",
+   "cs": "Základní kovový psací stůl",
    "en": "Basic Metal Desk",
    "status": "draft"
   },
@@ -164476,7 +164476,7 @@
    "status": "draft"
   },
   "/objects/outpost/outposthatchlarge/outposthatchlarge.object|/shortdescription": {
-   "cs": "Velký poklop komory",
+   "cs": "Velký poklop přechodové komory",
    "en": "Large Airlock Hatch",
    "status": "draft"
   },
@@ -164521,7 +164521,7 @@
    "status": "draft"
   },
   "/objects/outpost/outposthatchlarge/outpostrailhatch.object|/shortdescription": {
-   "cs": "Poklop kolejové komory",
+   "cs": "Kolejový poklop přechodové komory",
    "en": "Rail Airlock Hatch",
    "status": "draft"
   },
@@ -165161,7 +165161,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostsmallmonitor/outpostsmallmonitor.object|/shortdescription": {
-   "cs": "Malý nástěnný monitor",
+   "cs": "Malý upevněný monitor",
    "en": "Small Mounted Monitor",
    "status": "draft"
   },
@@ -165206,7 +165206,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpoststandingdesk/outpoststandingdesk.object|/shortdescription": {
-   "cs": "Stojací stůl",
+   "cs": "Stojací psací stůl",
    "en": "Standing Desk",
    "status": "draft"
   },
@@ -166281,7 +166281,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlab.object|/shortdescription": {
-   "cs": "Tech laboratoř",
+   "cs": "Laboratoř techů",
    "en": "Tech Lab",
    "status": "draft"
   },
@@ -166326,7 +166326,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": "Automat na technické konzole",
+   "cs": "Automat na konzole techů",
    "en": "Tech Console Dispenser",
    "status": "draft"
   },
@@ -166336,7 +166336,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/shortdescription": {
-   "cs": "Automat na technické konzole",
+   "cs": "Automat na konzole techů",
    "en": "Tech Console Dispenser",
    "status": "draft"
   },
@@ -166381,7 +166381,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1offline.object|/shortdescription": {
-   "cs": "Automat na technické konzole",
+   "cs": "Automat na konzole techů",
    "en": "Tech Console Dispenser",
    "status": "draft"
   },
@@ -166426,7 +166426,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole2.object|/shortdescription": {
-   "cs": "Konzole technik",
+   "cs": "Konzole výbavy techů",
    "en": "Equip Tech Console",
    "status": "draft"
   },
@@ -166471,7 +166471,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/shortdescription": {
-   "cs": "Rozhraní tech laboratoře",
+   "cs": "Rozhraní laboratoře techů",
    "en": "Tech Lab Interface",
    "status": "draft"
   },
@@ -166491,7 +166491,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabscientist.object|/shortdescription": {
-   "cs": "Vědec z tech laboratoře",
+   "cs": "Vědec z laboratoře techů",
    "en": "Tech Lab Scientist",
    "status": "draft"
   },
@@ -166511,7 +166511,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabscientistshop.object|/shortdescription": {
-   "cs": "Obchod tech laboratoře",
+   "cs": "Obchod techů",
    "en": "Tech Lab Shop",
    "status": "draft"
   },
@@ -166656,7 +166656,7 @@
    "status": "draft"
   },
   "/objects/outpost/terramart/terramartclosed.object|/shortdescription": {
-   "cs": "Zavřený Terra Mart",
+   "cs": "Zavřený Terramart",
    "en": "Closed Terra Mart",
    "status": "draft"
   },
@@ -166996,7 +166996,7 @@
    "status": "draft"
   },
   "/objects/peacekeeper/peacekeeperdesk/peacekeeperdesk.object|/shortdescription": {
-   "cs": "Stůl strážců míru",
+   "cs": "Psací stůl strážců míru",
    "en": "Peacekeeper Desk",
    "status": "draft"
   },
@@ -167231,7 +167231,7 @@
    "status": "draft"
   },
   "/objects/peacekeeper/peacekeeperlamppost/peacekeeperlamppost.object|/shortdescription": {
-   "cs": "Pouliční lampa strážců míru",
+   "cs": "Lampový sloup strážců míru",
    "en": "Peacekeeper Lamp Post",
    "status": "draft"
   },
@@ -167851,12 +167851,12 @@
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundmechbay.object|/description": {
-   "cs": "Pozadí dílu hangáru mechů",
+   "cs": "Pozadí dílu hangáru Mechů",
    "en": "Mech bay piece background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundmechbay.object|/shortdescription": {
-   "cs": "Pozadí dílu hangáru mechů",
+   "cs": "Pozadí dílu hangáru Mechů",
    "en": "Mech bay piece background",
    "status": "draft"
   },
@@ -168876,7 +168876,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratebrokenlight/protectoratebrokenlight.object|/shortdescription": {
-   "cs": "Rozbité zářivkové světlo",
+   "cs": "Rozbitá zářivka",
    "en": "Broken Fluorescent Light",
    "status": "draft"
   },
@@ -169461,7 +169461,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratedormtoilet/protectoratedormtoilet.object|/shortdescription": {
-   "cs": "Kolejní toaleta Protektorátu",
+   "cs": "Kolejní záchod Protektorátu",
    "en": "Protectorate Dorm Toilet",
    "status": "draft"
   },
@@ -170696,7 +170696,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratelight/protectoratelight.object|/shortdescription": {
-   "cs": "Rozbité zářivkové světlo",
+   "cs": "Rozbitá zářivka",
    "en": "Broken Fluorescent Light",
    "status": "draft"
   },
@@ -170741,7 +170741,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratelightrays/protectoratelightrays.object|/shortdescription": {
-   "cs": "paprsky protektorátního světla",
+   "cs": "Paprsky protektorátního světla",
    "en": "protractorate light rays",
    "status": "draft"
   },
@@ -171156,7 +171156,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratelobbyvending/protectoratelobbyvending.object|/shortdescription": {
-   "cs": "Automat Protektorátu",
+   "cs": "Prodejní automat Protektorátu",
    "en": "Protectorate Vending Machine",
    "status": "draft"
   },
@@ -178536,7 +178536,7 @@
    "status": "draft"
   },
   "/objects/space/astrostoragelocker/astrostoragelocker.object|/shortdescription": {
-   "cs": "Astro skladovací skříňka",
+   "cs": "Astro úložná skříňka",
    "en": "Astro Storage Locker",
    "status": "draft"
   },
@@ -179166,7 +179166,7 @@
    "status": "draft"
   },
   "/objects/space/industrialstoragelocker/industrialstoragelocker.object|/shortdescription": {
-   "cs": "Průmyslová skladovací skříňka",
+   "cs": "Průmyslová úložná skříňka",
    "en": "Industrial Storage Locker",
    "status": "draft"
   },
@@ -181401,7 +181401,7 @@
    "status": "draft"
   },
   "/objects/teleporter/peacekeeperteleporter/peacekeeperteleporter.object|/shortdescription": {
-   "cs": "Teleportér Strážců míru",
+   "cs": "Teleportér strážců míru",
    "en": "Peacekeeper Teleporter",
    "status": "draft"
   },
@@ -183681,7 +183681,7 @@
    "status": "draft"
   },
   "/objects/themed/farm/kitchencabinet1/kitchencabinet1.object|/shortdescription": {
-   "cs": "Kuchyňská skříňka",
+   "cs": "Kuchyňská skříň",
    "en": "Kitchen Cabinet",
    "status": "draft"
   },
@@ -183726,7 +183726,7 @@
    "status": "draft"
   },
   "/objects/themed/farm/kitchencabinet2/kitchencabinet2.object|/shortdescription": {
-   "cs": "Vysoká kuchyňská skříňka",
+   "cs": "Vysoká kuchyňská skříň",
    "en": "Tall Kitchen Cabinet",
    "status": "draft"
   },
@@ -183771,7 +183771,7 @@
    "status": "draft"
   },
   "/objects/themed/farm/kitchenceilingcabinet1/kitchenceilingcabinet1.object|/shortdescription": {
-   "cs": "Nástěnná kuchyňská skříňka",
+   "cs": "Nástěnná kuchyňská skříň",
    "en": "Kitchen Wall Cabinet",
    "status": "draft"
   },
@@ -183816,7 +183816,7 @@
    "status": "draft"
   },
   "/objects/themed/farm/kitchenceilingcabinet2/kitchenceilingcabinet2.object|/shortdescription": {
-   "cs": "Malá nástěnná kuchyňská skříňka",
+   "cs": "Malá nástěnná kuchyňská skříň",
    "en": "Small Kitchen Wall Cabinet",
    "status": "draft"
   },
@@ -184591,7 +184591,7 @@
    "status": "draft"
   },
   "/objects/themed/island/islandcabinet/islandcabinet.object|/shortdescription": {
-   "cs": "Ostrovní skříňka",
+   "cs": "Ostrovní skříň",
    "en": "Island Cabinet",
    "status": "draft"
   },
@@ -185086,7 +185086,7 @@
    "status": "draft"
   },
   "/objects/themed/outdoor/lamppost1/lamppost1.object|/shortdescription": {
-   "cs": "Základní pouliční lampa",
+   "cs": "Základní lampový sloup",
    "en": "Basic Lamp Post",
    "status": "draft"
   },
@@ -185131,7 +185131,7 @@
    "status": "draft"
   },
   "/objects/themed/outdoor/lamppost2/lamppost2.object|/shortdescription": {
-   "cs": "Trojitá pouliční lampa",
+   "cs": "Trojitý lampový sloup",
    "en": "Triple Lamp Post",
    "status": "draft"
   },
@@ -185176,7 +185176,7 @@
    "status": "draft"
   },
   "/objects/themed/outdoor/lamppost3/lamppost3.object|/shortdescription": {
-   "cs": "Dvojitá pouliční lampa",
+   "cs": "Dvojitý lampový sloup",
    "en": "Double Lamp Post",
    "status": "draft"
   },
@@ -185221,7 +185221,7 @@
    "status": "draft"
   },
   "/objects/themed/outdoor/outdoorbench/outdoorbench.object|/shortdescription": {
-   "cs": "Venkovní lavička",
+   "cs": "Venkovní lavice",
    "en": "Outdoor Bench",
    "status": "draft"
   },
@@ -185491,7 +185491,7 @@
    "status": "draft"
   },
   "/objects/themed/pastel/pastelcabinet/pastelcabinet.object|/shortdescription": {
-   "cs": "Pastelová skříňka",
+   "cs": "Pastelová skříň",
    "en": "Pastel Cabinet",
    "status": "draft"
   },
@@ -185851,7 +185851,7 @@
    "status": "draft"
   },
   "/objects/themed/retroscifi/retroscificabinet/retroscificabinet.object|/shortdescription": {
-   "cs": "Retro skříňka",
+   "cs": "Retro skříň",
    "en": "Retro Cabinet",
    "status": "draft"
   },
@@ -186616,7 +186616,7 @@
    "status": "draft"
   },
   "/objects/themed/spooky/spookybed/spookybed.object|/shortdescription": {
-   "cs": "Děsivá postel",
+   "cs": "Strašidelná postel",
    "en": "Spooky Bed",
    "status": "draft"
   },
@@ -189306,7 +189306,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/and.object|/shortdescription": {
-   "cs": "Spínač AND",
+   "cs": "Hradlo AND",
    "en": "AND Switch",
    "status": "draft"
   },
@@ -189396,7 +189396,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/invisibleand.object|/shortdescription": {
-   "cs": "Neviditelný spínač AND",
+   "cs": "Neviditelné hradlo AND",
    "en": "Invisible AND Switch",
    "status": "draft"
   },
@@ -189436,7 +189436,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/invisiblenot.object|/shortdescription": {
-   "cs": "Neviditelný spínač NOT",
+   "cs": "Neviditelné hradlo NOT",
    "en": "Invisible NOT Switch",
    "status": "draft"
   },
@@ -189446,7 +189446,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/invisibleor.object|/shortdescription": {
-   "cs": "Neviditelný spínač OR",
+   "cs": "Neviditelné hradlo OR",
    "en": "Invisible OR Switch",
    "status": "draft"
   },
@@ -189466,7 +189466,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/invisiblexor.object|/shortdescription": {
-   "cs": "Neviditelný spínač XOR",
+   "cs": "Neviditelné hradlo XOR",
    "en": "Invisible XOR Switch",
    "status": "draft"
   },
@@ -189476,7 +189476,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/not.object|/shortdescription": {
-   "cs": "Spínač NOT",
+   "cs": "Hradlo NOT",
    "en": "NOT Switch",
    "status": "draft"
   },
@@ -189496,7 +189496,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/or.object|/shortdescription": {
-   "cs": "Spínač OR",
+   "cs": "Hradlo OR",
    "en": "OR Switch",
    "status": "draft"
   },
@@ -189636,7 +189636,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/xor.object|/shortdescription": {
-   "cs": "Spínač XOR",
+   "cs": "Hradlo XOR",
    "en": "XOR Switch",
    "status": "draft"
   },
@@ -190106,7 +190106,7 @@
    "status": "draft"
   },
   "/objects/wired/standingturret/standingturret.object|/description": {
-   "cs": "Střílna pro tvou ochranu! Lze umístit jen jednou.",
+   "cs": "Věž pro tvou ochranu! Lze umístit jen jednou.",
    "en": "Turret for your protection! Can only be placed once.",
    "status": "draft"
   },
@@ -190136,7 +190136,7 @@
    "status": "draft"
   },
   "/objects/wired/standingturret/standingturret.object|/shortdescription": {
-   "cs": "Obranná střílna",
+   "cs": "Obranná věž",
    "en": "Defense Turret",
    "status": "draft"
   },
@@ -190951,7 +190951,7 @@
    "status": "draft"
   },
   "/objects/wreck/wrecksupport/wrecksupport.object|/shortdescription": {
-   "cs": "Zdemolovaná podpěra",
+   "cs": "Zdemolovaný nosník",
    "en": "Wrecked Support",
    "status": "draft"
   },
@@ -191266,7 +191266,7 @@
    "status": "draft"
   },
   "/objects/wreck/wreckvent/wreckvent.object|/shortdescription": {
-   "cs": "Rozbitá ventilace",
+   "cs": "Zdemolovaný průduch",
    "en": "Wrecked Vent",
    "status": "draft"
   },
@@ -200201,7 +200201,7 @@
    "status": "draft"
   },
   "/tiles/materials/dermisblock.material|/shortdescription": {
-   "cs": "Dermis Zkázy",
+   "cs": "Dermis Ruin",
    "en": "Ruin Dermis",
    "status": "draft"
   },
@@ -201341,7 +201341,7 @@
    "status": "draft"
   },
   "/tiles/materials/moonrock.material|/shortdescription": {
-   "cs": "Měsíční kámen",
+   "cs": "Měsíční hornina",
    "en": "Moonrock",
    "status": "draft"
   },
@@ -202561,7 +202561,7 @@
    "status": "draft"
   },
   "/tiles/materials/sewerpipe.material|/shortdescription": {
-   "cs": "Kanalizace",
+   "cs": "Kanalizační roura",
    "en": "Sewer Pipe",
    "status": "draft"
   },
@@ -202661,7 +202661,7 @@
    "status": "draft"
   },
   "/tiles/materials/shojiscreenpanel.material|/shortdescription": {
-   "cs": "Panel šódži",
+   "cs": "Panel shoji",
    "en": "Shoji Screen Panel",
    "status": "draft"
   },
@@ -203106,7 +203106,7 @@
    "status": "draft"
   },
   "/tiles/materials/supermatter.material|/shortdescription": {
-   "cs": "Krystal erchia",
+   "cs": "Erchiový krystal",
    "en": "Erchius Crystal",
    "status": "draft"
   },
