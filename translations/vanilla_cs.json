@@ -3401,7 +3401,7 @@
    "status": "draft"
   },
   "/dialog/airship.config|/hail/default/default/2": {
-   "cs": "Nechtěj mě přivést na hloupé myšlenky.",
+   "cs": "Ať tě nenapadnou nějaké hlouposti.",
    "en": "Don't go getting any funny ideas now.",
    "status": "draft"
   },
@@ -3456,7 +3456,7 @@
    "status": "draft"
   },
   "/dialog/alpaca.config|/attack/default/default/0": {
-   "cs": "Pojď si pro to!",
+   "cs": "Jdu si pro tebe!",
    "en": "Have at ye!",
    "status": "draft"
   },
@@ -3551,7 +3551,7 @@
    "status": "draft"
   },
   "/dialog/alpaca.config|/converse/default/default/12": {
-   "cs": "Bez kožichu jako mám já ti musí být zima.",
+   "cs": "Bez kožichu, jako mám já, ti musí být zima.",
    "en": "Ye must be cold without a fur coat like me.",
    "status": "draft"
   },
@@ -3586,7 +3586,7 @@
    "status": "draft"
   },
   "/dialog/alpaca.config|/converse/default/default/3": {
-   "cs": "Jsem válečník od doby, co jsem byla malá alpaka.",
+   "cs": "Jsem válečník od doby, co jsem byl malou alpakou.",
    "en": "I've been a warrior since I was a wee Alpaca.",
    "status": "draft"
   },
@@ -3696,7 +3696,7 @@
    "status": "draft"
   },
   "/dialog/alpaca.config|/reattack/default/default/1": {
-   "cs": "Zase jsi tady? Jdi na ně!",
+   "cs": "Zase jsi tady? Jdu na tebe!",
    "en": "Ye back? Have at ye!",
    "status": "draft"
   },
@@ -3796,17 +3796,17 @@
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/beacon/floran/default/0": {
-   "cs": "Ty potřebuješ Florana?",
+   "cs": "Ty potřebuješss Florana?",
    "en": "You need Floran?",
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/beacon/floran/default/1": {
-   "cs": "Ty potřebuješ Florana na něco?",
+   "cs": "Ty potřebuješss Florana na něssco?",
    "en": "You need Floran for sssomething?",
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/beacon/floran/default/2": {
-   "cs": "Překvapení, Floran je tady!",
+   "cs": "Překvapení, Floran je tady, sss!",
    "en": "Sssurprise, Floran is here!",
    "status": "draft"
   },
@@ -3981,22 +3981,22 @@
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/rent/floran/default/1": {
-   "cs": "Floran pro tebe něco má! Vezmi si to!",
+   "cs": "Floran ti sssehnal věc! Vezmi si ji!",
    "en": "Floran got you a thing! Take it!",
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/rent/floran/default/2": {
-   "cs": "Floran ti to přinesl na poděkování.",
+   "cs": "Floran ti to přinesl na poděkovánísss.",
    "en": "Floran got you this to ssay thank you.",
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/rent/floran/default/3": {
-   "cs": "Floran pro tebe má věc!",
+   "cs": "Floran pro tebe má věc, sss!",
    "en": "Floran has a thing for you!",
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/rent/floran/default/4": {
-   "cs": "Floran má rád dům, Floran říká děkuju dárkem.",
+   "cs": "Floran má rád dům, Floran říká děkujusss dárkem.",
    "en": "Floran likes house, Floran ssay thank you with present.",
    "status": "draft"
   },
@@ -4156,7 +4156,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeAccepted/floran/default/1": {
-   "cs": "Floran věděl, že tě jde podplatit! Čas, aby Floran zmizzzel!",
+   "cs": "Floran věděl, že tě jde podplatit! Čas, aby Floran ssskluzl pryč!",
    "en": "Floran knew you could be bribed! Time for Floran to ssslip away!",
    "status": "draft"
   },
@@ -4231,7 +4231,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeDeclined/floran/default/2": {
-   "cs": "Floran je ohromen tvou morální silou!",
+   "cs": "Floran je ohromen tvou morální ssilou!",
    "en": "Floran isss impressed with your moral fortitude!",
    "status": "draft"
   },
@@ -4246,12 +4246,12 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeDeclined/novakid/default/0": {
-   "cs": "No není to zklamání!",
+   "cs": "No, to je ale zklamání!",
    "en": "Well ain't that a disappointment!",
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeDeclined/novakid/default/1": {
-   "cs": "Měls ty nabídku přijmout!",
+   "cs": "Měls tu nabídku přijmout!",
    "en": "Yer should have taken the offer!",
    "status": "draft"
   },
@@ -4326,7 +4326,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeMysteryItem/floran/default/0": {
-   "cs": "Jestli Florana přestaneš zatýkat, Floran ti dá tuhle ^orange;lesklou ssokrovici^reset;!",
+   "cs": "Jestli Florana přestaneš zatýkat, Floran ti dá tenhle ^orange;lesklý poklad^reset;, sss!",
    "en": "If you stop trying to arrest Floran, Floran can give you thisss ^orange;shiny treasure^reset;!",
    "status": "draft"
   },
@@ -4421,17 +4421,17 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeWait/floran/default/0": {
-   "cs": "Stůj! Floran chce s tebou uzavřít dohodu!",
+   "cs": "Stůj! Floran chcesss s tebou uzavřít dohodu!",
    "en": "Stop! Floran wantsss to make deal with you!",
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeWait/floran/default/1": {
-   "cs": "Než Florana zatkneš, Floran chce uzavřít dohodu!",
+   "cs": "Než Florana zatkneš, Floran chcesss uzavřít dohodu!",
    "en": "Before you arrest Floran, Floran wantsss to make deal!",
    "status": "draft"
   },
   "/dialog/bounty.config|/bribeWait/glitch/default/0": {
-   "cs": "Vyděšeně. Než mě zatkneš, poslechni si prosím mou nabídku!",
+   "cs": "Zpanikařeně. Než mě zatkneš, poslechni si prosím mou nabídku!",
    "en": "Panicked. Before you arrest me, please listen to my offer!",
    "status": "draft"
   },
@@ -4626,12 +4626,12 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/apex/default/0": {
-   "cs": "NENÍ TO MOJE VINA, ŽE JSEM ZMATENÝ, MINIKNOG MI NĚCO UDĚLAL!",
+   "cs": "NENÍ TO MOJE VINA, ŽE JSEM ŠÍLENÝ, MINIKNOG MI NĚCO UDĚLAL!",
    "en": "IT'S NOT MY FAULT I'M MAD, THE MINIKNOG DID THINGS TO ME!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/apex/default/1": {
-   "cs": "OBVIŇUJTE MINIKNOG ZA MÉ ČINY, PO JEJICH EXPERIMENTECH JSEM JINÝ, JASNÝ?!",
+   "cs": "OBVIŇUJ MINIKNOG ZA MÉ ČINY, PO JEJICH EXPERIMENTECH JSEM JINÝ, JASNÝ?!",
    "en": "BLAME THE MINIKNOG FOR MY ACTIONS, I'VE NEVER BEEN THE SAME AFTER THEIR EXPERIMENTS, OKAY?!",
    "status": "draft"
   },
@@ -4646,7 +4646,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/apex/default/4": {
-   "cs": "Oblečení jsou okovy establishmentu - bez něj mi je líp!",
+   "cs": "Oblečení je okovy establishmentu - bez něj mi je líp!",
    "en": "Clothes are shackles of the establishment - I'm better without them!",
    "status": "draft"
   },
@@ -4661,22 +4661,22 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/avian/default/2": {
-   "cs": "VŠECHNO JSOU ČTVERCE! VŠECHNO JSOU ČTVERCE, NEVIDÍTE TO?!",
+   "cs": "VŠECHNO JSOU ČTVERCE! VŠECHNO JSOU ČTVERCE, NEVIDÍŠ TO?!",
    "en": "EVERYTHING IS SQUARES! EVERYTHING IS SQUARES, DON'T YOU SEE?!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/avian/default/3": {
-   "cs": "NESAHEJTE NA NIC! JE TU PŘÍLIŠ MNOHO OSTRÝCH ROHŮ!",
+   "cs": "NESAHEJ NA NIC! JE TU PŘÍLIŠ MNOHO OSTRÝCH ROHŮ!",
    "en": "DON'T TOUCH ANYTHING! THERE'S TOO MANY SHARP CORNERS!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/avian/default/4": {
-   "cs": "NEJSEM ZMATENÝ, JEN VIDÍM PRAVDU! VŠICHNI ŽIJEME V SIMULACI!",
+   "cs": "NEJSEM ŠÍLENÝ, JEN VIDÍM PRAVDU! VŠICHNI ŽIJEME V SIMULACI!",
    "en": "I'M NOT MAD, I JUST SEE THE TRUTH! WE'RE ALL LIVING IN A SIMULATION!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/avian/default/5": {
-   "cs": "VIDÍM ZA OPONU! NIC Z TOHO NENÍ REÁLNÉ, JE TO JEN HRA, NEVIDÍTE TO?!",
+   "cs": "VIDÍM ZA OPONU! NIC Z TOHO NENÍ REÁLNÉ, JE TO JEN HRA, NEVIDÍŠ TO?!",
    "en": "I SEE BEHIND THE CURTAIN! NONE OF THIS IS REAL, IT'S ALL JUST A GAME, DON'T YOU SEE?!",
    "status": "draft"
   },
@@ -4716,22 +4716,22 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/default/default/3": {
-   "cs": "VŠECHNO JSOU ČTVERCE! VŠECHNO JSOU ČTVERCE, NEVIDÍTE TO?!",
+   "cs": "VŠECHNO JSOU ČTVERCE! VŠECHNO JSOU ČTVERCE, NEVIDÍŠ TO?!",
    "en": "EVERYTHING IS SQUARES! EVERYTHING IS SQUARES, DON'T YOU SEE?!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/default/default/4": {
-   "cs": "VŠICHNI ŽIJEME UVNITŘ POČÍTAČE! PROBUĎTE SE!",
+   "cs": "VŠICHNI ŽIJEME UVNITŘ POČÍTAČE! PROBUĎ SE!",
    "en": "WE'RE ALL LIVING INSIDE A COMPUTER! WAKE UP!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/default/default/5": {
-   "cs": "NEJSEM ZMATENÝ, JEN VIDÍM PRAVDU! VŠICHNI ŽIJEME V SIMULACI!",
+   "cs": "NEJSEM ŠÍLENÝ, JEN VIDÍM PRAVDU! VŠICHNI ŽIJEME V SIMULACI!",
    "en": "I'M NOT MAD, I JUST SEE THE TRUTH! WE'RE ALL LIVING IN A SIMULATION!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/default/default/6": {
-   "cs": "VIDÍM ZA OPONU! NIC Z TOHO NENÍ REÁLNÉ, JE TO JEN HRA, NEVIDÍTE TO?!",
+   "cs": "VIDÍM ZA OPONU! NIC Z TOHO NENÍ REÁLNÉ, JE TO JEN HRA, NEVIDÍŠ TO?!",
    "en": "I SEE BEHIND THE CURTAIN! NONE OF THIS IS REAL, IT'S ALL JUST A GAME, DON'T YOU SEE?!",
    "status": "draft"
   },
@@ -4741,7 +4741,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/default/default/8": {
-   "cs": "Oblečení jsou okovy establishmentu - bez něj mi je líp! HA HA!",
+   "cs": "Oblečení je okovy establishmentu - bez něj mi je líp! HA HA!",
    "en": "Clothes are shackles of the establishment - I'm better without them! HA HA!",
    "status": "draft"
   },
@@ -4766,7 +4766,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/floran/default/3": {
-   "cs": "FLORAN JEDL HLÍNU! NEBERTE FLORANOVI JEHO CHUTNOU HLÍNU!",
+   "cs": "FLORAN JEDL HLÍNU! NEBER FLORANOVI JEHO CHUTNOU HLÍNU!",
    "en": "FLORAN HASSS BEEN EATING DIRT! DON'T TAKE FLORAN'S DELICIOUSSS DIRT AWAY!",
    "status": "draft"
   },
@@ -4776,7 +4776,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/glitch/default/0": {
-   "cs": "Procitnutě. Teď si vzpomínám, k čemu jsme byli stvořeni! POSTAVILI NÁS, ABYCHOM SE SETKALI S ^orange;TÍM^reset;! NEVIDÍTE TO?!",
+   "cs": "Procitnutě. Teď si vzpomínám, k čemu jsme byli stvořeni! POSTAVILI NÁS, ABYCHOM SE SETKALI S ^orange;TÍM^reset;! NEVIDÍŠ TO?!",
    "en": "Awoken. I remember now what we were made for! THEY BUILT US TO MEET ^orange;IT^reset;! DON'T YOU SEE?!",
    "status": "draft"
   },
@@ -4816,17 +4816,17 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/hylotl/default/2": {
-   "cs": "VŠECHNO JSOU ČTVERCE! VŠECHNO JSOU ČTVERCE, NEVIDÍTE TO?!",
+   "cs": "VŠECHNO JSOU ČTVERCE! VŠECHNO JSOU ČTVERCE, NEVIDÍŠ TO?!",
    "en": "EVERYTHING IS SQUARES! EVERYTHING IS SQUARES, DON'T YOU SEE?!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/hylotl/default/3": {
-   "cs": "NESAHEJTE NA NIC! JE TU PŘÍLIŠ MNOHO OSTRÝCH ROHŮ!",
+   "cs": "NESAHEJ NA NIC! JE TU PŘÍLIŠ MNOHO OSTRÝCH ROHŮ!",
    "en": "DON'T TOUCH ANYTHING! THERE'S TOO MANY SHARP CORNERS!",
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/hylotl/default/4": {
-   "cs": "NEJSEM ZMATENÝ, JEN VIDÍM PRAVDU! VŠICHNI ŽIJEME V SIMULACI!",
+   "cs": "NEJSEM ŠÍLENÝ, JEN VIDÍM PRAVDU! VŠICHNI ŽIJEME V SIMULACI!",
    "en": "I'M NOT MAD, I JUST SEE THE TRUTH! WE'RE ALL LIVING IN A SIMULATION!",
    "status": "draft"
   },
@@ -4851,7 +4851,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/crazy/novakid/default/0": {
-   "cs": "Zase mám ty sny! Byl jsem zlatý bůh! Všichni jsme byli, říkám vám!",
+   "cs": "Zase mám ty sny! Byl jsem zlatý bůh! Všichni jsme byli, říkám ti!",
    "en": "I'm havin' those dreams! I was a golden god! We all were, I'm tellin' yer!",
    "status": "draft"
   },
@@ -4986,7 +4986,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/deceptive/glitch/default/1": {
-   "cs": "V panice. Odměna? Kdo tu mluvil o odměně? Jsem tu jen proto, abych si užíval přírody!",
+   "cs": "Zpanikařeně. Odměna? Kdo tu mluvil o odměně? Jsem tu jen proto, abych si užíval přírody!",
    "en": "Panicking. Bounty? Who said anything about a bounty? I am just here to enjoy nature!",
    "status": "draft"
   },
@@ -5346,7 +5346,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/flee/glitch/default/1": {
-   "cs": "V panice. Musím odsud pryč!",
+   "cs": "Zpanikařeně. Musím odsud pryč!",
    "en": "Panicked. I need to get out of here!",
    "status": "draft"
   },
@@ -5401,7 +5401,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/tricked/apex/default/0": {
-   "cs": "Haha, vlastně jsi mě nechytil. Ty želízka jsem si nasadil sám a byla falešná!",
+   "cs": "Haha, vlastně jsi mě nechytil. Ta želízka byla falešná a nasadil jsem si je sám!",
    "en": "Haha, you haven't actually caught me. Those were fake handcuffs I put on myself!",
    "status": "draft"
   },
@@ -5421,7 +5421,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/tricked/avian/default/0": {
-   "cs": "Haha, vlastně jsi mě nechytil. Ty želízka jsem si nasadil sám a byla falešná!",
+   "cs": "Haha, vlastně jsi mě nechytil. Ta želízka byla falešná a nasadil jsem si je sám!",
    "en": "Haha, you haven't actually caught me. Those were fake handcuffs I put on myself!",
    "status": "draft"
   },
@@ -5441,7 +5441,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/tricked/default/default/0": {
-   "cs": "Haha, vlastně jsi mě nechytil. Ty želízka jsem si nasadil sám a byla falešná!",
+   "cs": "Haha, vlastně jsi mě nechytil. Ta želízka byla falešná a nasadil jsem si je sám!",
    "en": "Haha, you haven't actually caught me. Those were fake handcuffs I put on myself!",
    "status": "draft"
   },
@@ -5486,7 +5486,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/tricked/hylotl/default/0": {
-   "cs": "Haha, vlastně jsi mě nechytil. Ty želízka jsem si nasadil sám a byla falešná!",
+   "cs": "Haha, vlastně jsi mě nechytil. Ta želízka byla falešná a nasadil jsem si je sám!",
    "en": "Haha, you haven't actually caught me. Those were fake handcuffs I put on myself!",
    "status": "draft"
   },
@@ -5506,7 +5506,7 @@
    "status": "draft"
   },
   "/dialog/bounty.config|/tricked/novakid/default/0": {
-   "cs": "Haha, vlastně jsi mě nechytil. Ta želízka jsem si nasadil sám a byla falešná!",
+   "cs": "Haha, vlastně jsi mě nechytil. Ta želízka byla falešná a nasadil jsem si je sám!",
    "en": "Haha, you haven't actually caught me. Those were fake handcuffs I put on!",
    "status": "draft"
   },
@@ -5551,7 +5551,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/arrested/apex/default/4": {
-   "cs": "Sundej to ze mě!",
+   "cs": "Sundej mi je!",
    "en": "Take these off me!",
    "status": "draft"
   },
@@ -5636,7 +5636,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/arrested/default/default/0": {
-   "cs": "Sundej to ze mě!",
+   "cs": "Sundej ze mě ty věci!",
    "en": "Get these things off me!",
    "status": "draft"
   },
@@ -5726,17 +5726,17 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/arrested/floran/default/5": {
-   "cs": "Floran připraven uzavřít dohodu o vině!",
+   "cs": "Floran připraven uzavřít dohodu o vině a trestu!",
    "en": "Floran ready to ssstrike a plea deal!",
    "status": "draft"
   },
   "/dialog/bountytarget.config|/arrested/floran/default/6": {
-   "cs": "Když Floran řekne omluva, pustíš Florana?",
+   "cs": "Když Floran řekne promiňsss, pustíš Florana?",
    "en": "If Floran sssays sorry, will you let Floran go?",
    "status": "draft"
   },
   "/dialog/bountytarget.config|/arrested/glitch/default/0": {
-   "cs": "Zuřivě. Sundej to ze mě!",
+   "cs": "Zuřivě. Sundej ze mě ty věci!",
    "en": "Furious. Get these things off me!",
    "status": "draft"
   },
@@ -5761,7 +5761,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/arrested/glitch/default/5": {
-   "cs": "Znepokojeně. Jsem ti vydán na milost! Prosím, nevěz mě!",
+   "cs": "Znepokojeně. Jsem ti vydán na milost! Prosím, nezavírej mě!",
    "en": "Worried. I am at your mercy! Please do not imprison me!",
    "status": "draft"
   },
@@ -5876,7 +5876,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/apex/default/5": {
-   "cs": "Jsem členem ^orange;<gangName>^reset; - to ses nepoznal?",
+   "cs": "Jsem členem ^orange;<gangName>^reset; - to jsi nepoznal?",
    "en": "I'm a member of the ^orange;<gangName>^reset; - couldn't you tell?",
    "status": "draft"
   },
@@ -5911,7 +5911,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/avian/default/5": {
-   "cs": "Jsem členem ^orange;<gangName>^reset; - to ses nepoznal?",
+   "cs": "Jsem členem ^orange;<gangName>^reset; - to jsi nepoznal?",
    "en": "I'm a member of the ^orange;<gangName>^reset; - couldn't you tell?",
    "status": "draft"
   },
@@ -5921,7 +5921,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/default/default/0": {
-   "cs": "Myslíš, že mě dostaneš, ale to ty budeš dostaven!",
+   "cs": "Myslíš, že mě dostaneš, ale to TY budeš dopaden!",
    "en": "You think to get me, but it is YOU who will be got!",
    "status": "draft"
   },
@@ -5951,7 +5951,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/default/default/6": {
-   "cs": "Jsem členem ^orange;<gangName>^reset; - to ses nepoznal?",
+   "cs": "Jsem členem ^orange;<gangName>^reset; - to jsi nepoznal?",
    "en": "I'm a member of the ^orange;<gangName>^reset; - couldn't you tell?",
    "status": "draft"
   },
@@ -5966,7 +5966,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/floran/default/1": {
-   "cs": "Floran je hrdý člen ^orange;<gangName>^reset;! Floran neklesne snadno!",
+   "cs": "Floran je hrdý člen ^orange;<gangName>^reset;! Floran se nevzdá snadno!",
    "en": "Floran isss proud member of the ^orange;<gangName>^reset;! Floran won't go down easssy!",
    "status": "draft"
   },
@@ -5996,7 +5996,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/glitch/default/3": {
-   "cs": "Výhružně. Jsi blázen, když zkřížíš čepel s ^orange;<gangName>^reset;!",
+   "cs": "Výhružně. Jsi blázen, když křížíš čepel s ^orange;<gangName>^reset;!",
    "en": "Intimidating. You are a fool to cross blades with the ^orange;<gangName>^reset;!",
    "status": "draft"
   },
@@ -6031,7 +6031,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/hylotl/default/6": {
-   "cs": "Jsem členem ^orange;<gangName>^reset; - to ses nepoznal?",
+   "cs": "Jsem členem ^orange;<gangName>^reset; - to jsi nepoznal?",
    "en": "I'm a member of the ^orange;<gangName>^reset; - couldn't you tell?",
    "status": "draft"
   },
@@ -6071,7 +6071,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/attack/novakid/default/6": {
-   "cs": "Nejsi moc chytrý, když myslíš na vyzvání ^orange;<gangName>^reset;!",
+   "cs": "Nejsi moc chytrý, když uvažuješ o vyzvání ^orange;<gangName>^reset;!",
    "en": "You ain't smart if yer thinkin' o' challengin' the ^orange;<gangName>^reset;!",
    "status": "draft"
   },
@@ -6221,7 +6221,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/completeArrest/default/default/6": {
-   "cs": "Tebe a policii proklínám!",
+   "cs": "Zatraceni buďte, strážci zákona!",
    "en": "Curse you, law enforcement!",
    "status": "draft"
   },
@@ -6621,7 +6621,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/lostTarget/glitch/default/1": {
-   "cs": "Nenadšeně. Zdá se, že strážce míru zbaběle utekl! Přesně jak jsem myslel.",
+   "cs": "Nezaujatě. Zdá se, že strážce míru zbaběle utekl! Přesně jak jsem myslel.",
    "en": "Unimpressed. It appears to be that the Peacekeeper has fled in cowardice! Just as I thought.",
    "status": "draft"
   },
@@ -6726,7 +6726,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/reattack/floran/default/0": {
-   "cs": "Vrátil ses bojovat s Floranem? Nejsi ssssi moc chytrý!",
+   "cs": "Vrátil ses bojovat s Floranem? Nejsssi moc chytrý!",
    "en": "You came back to fight Floran? You aren't ssso smart!",
    "status": "draft"
   },
@@ -6976,7 +6976,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/resistArrest/glitch/default/0": {
-   "cs": "Zuřivě. Nenechám se napadat!",
+   "cs": "Zuřivě. Nenechám se obtěžovat!",
    "en": "Enraged. I will not be accosted!",
    "status": "draft"
   },
@@ -7081,7 +7081,7 @@
    "status": "draft"
   },
   "/dialog/bountytarget.config|/resistArrest/hylotl/floran/3": {
-   "cs": "Floran strážce míru? Váš druh PŘECE nemůže být mírumilovný!",
+   "cs": "Floran strážce míru? Tvůj druh přece NEMŮŽE být mírumilovný!",
    "en": "A Floran Peacekeeper? Your kind can't BE peaceful!",
    "status": "draft"
   },
@@ -7206,7 +7206,7 @@
    "status": "draft"
   },
   "/dialog/clues.config|/apex/default/default/8": {
-   "cs": "Miniknog hraje s kartami u těla - málokdo ví, co všechno mají a dělají.",
+   "cs": "Miniknog hraje s kartami u těla - málokdo ví, co všechno má a dělá.",
    "en": "The Miniknog play their cards close to their chest - few know the extent of what they have and do.",
    "status": "draft"
   },
@@ -7261,7 +7261,7 @@
    "status": "draft"
   },
   "/dialog/clues.config|/avian/default/default/9": {
-   "cs": "Doufám, že jednou navštívím Velký suverénní chrám, ale sotva kdo ví, kde je.",
+   "cs": "Doufám, že jednou navštívím Velký chrám Panovníka, ale sotva kdo ví, kde je.",
    "en": "I hope to one day visit the Great Sovereign Temple, but barely anyone knows where it is.",
    "status": "draft"
   },
@@ -7276,12 +7276,12 @@
    "status": "draft"
   },
   "/dialog/clues.config|/floran/default/default/2": {
-   "cs": "Floran chce být jednou Krotitel!",
+   "cs": "Floran chce být jednou honákem!",
    "en": "Floran wantss to be a Wrangler one day!",
    "status": "draft"
   },
   "/dialog/clues.config|/floran/default/default/3": {
-   "cs": "Floran je nejlepší! No, ssstrašně dobrý druhý. Slyšel jsi o Nuru?",
+   "cs": "Floran je nejlepší! No, druhý nejlepssší. Slyšel jsi o Nuru?",
    "en": "Floran is the best! Well, sssecond best. You heard of Nuru?",
    "status": "draft"
   },
@@ -7291,7 +7291,7 @@
    "status": "draft"
   },
   "/dialog/clues.config|/floran/default/default/5": {
-   "cs": "Floran moc chce ten parádní lovecký trofej!",
+   "cs": "Floran moc chce tu parádní lovecká trofej!",
    "en": "Floran really wants the fancy Hunt trophy!",
    "status": "draft"
   },
@@ -7326,12 +7326,12 @@
    "status": "draft"
   },
   "/dialog/clues.config|/glitch/default/default/2": {
-   "cs": "Zasněně. Zajímalo by mě, jaké poklady bych nasbíral, kdybych cestoval vesmírem. Slyší se o tom takové příběhy...",
+   "cs": "Zasněně. Zajímalo by mě, jaké poklady bych nasbíral, kdybych cestoval vesmírem. Člověk slýchá takové příběhy...",
    "en": "Dreamy. I wonder what treasures I could amass if I travelled the universe. You hear such stories...",
    "status": "draft"
   },
   "/dialog/clues.config|/glitch/default/default/3": {
-   "cs": "Bájivě. Jednou jsem slyšel o tvrzi, kterou vlastní podivín a je plná divů.",
+   "cs": "Rozmarně. Jednou jsem slyšel o tvrzi, kterou vlastní podivín a je plná divů.",
    "en": "Fanciful. I once heard of a keep owned by an oddball and filled with wonders.",
    "status": "draft"
   },
@@ -7466,17 +7466,17 @@
    "status": "draft"
   },
   "/dialog/colourful.config|/cantReach/default/default/0": {
-   "cs": "Rozladěně. Kéž bych si s sebou vzal Duhovou kuši!",
+   "cs": "Rozladěně. Kéž bych si s sebou vzal duhovou kuši!",
    "en": "Frustrated. If only I brought a Rainbow Crossbow with me!",
    "status": "draft"
   },
   "/dialog/colourful.config|/cantReach/default/default/1": {
-   "cs": "Rozladěně. Přistup blíž, ať tě mohu zasáhnout svým Duhovým mečem!",
+   "cs": "Rozladěně. Přistup blíž, ať tě mohu zasáhnout svým duhovým mečem!",
    "en": "Frustrated. Come closer so I may strike you with my Rainbow sword!",
    "status": "draft"
   },
   "/dialog/colourful.config|/cheerOn/default/default/0": {
-   "cs": "Podpůrně. Poražte síly, které nás ohrožují!",
+   "cs": "Podpůrně. Poraž síly, které nás ohrožují!",
    "en": "Supportive. Defeat the forces that threaten us!",
    "status": "draft"
   },
@@ -7486,7 +7486,7 @@
    "status": "draft"
   },
   "/dialog/colourful.config|/cheerOn/default/default/2": {
-   "cs": "Podpůrně. Přineste našemu nepříteli spektrum porážky!",
+   "cs": "Podpůrně. Přines našemu nepříteli spektrum porážky!",
    "en": "Supportive. Bring a spectrum of defeat upon our foe!",
    "status": "draft"
   },
@@ -7616,12 +7616,12 @@
    "status": "draft"
   },
   "/dialog/combat.config|/attack/apex/default/6": {
-   "cs": "Nepřítel zasažen!",
+   "cs": "Napadám nepřítele!",
    "en": "Enemy engaged!",
    "status": "draft"
   },
   "/dialog/combat.config|/attack/floran/default/1": {
-   "cs": "Čas píchat! Čas střílet!",
+   "cs": "Čas ssspíchat! Čas střílet!",
    "en": "Time to ssstab! Time to shoot!",
    "status": "draft"
   },
@@ -7636,7 +7636,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/attack/floran/default/4": {
-   "cs": "Píchej to! Střílej to!",
+   "cs": "Ssspíchej to! Střílej to!",
    "en": "Ssstab it! Shoot it!",
    "status": "draft"
   },
@@ -7681,7 +7681,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/attack/glitch/default/6": {
-   "cs": "Agresivně. Připrav se o život přijít!",
+   "cs": "Agresivně. Připrav se, že přijdeš o život!",
    "en": "Aggressive. Prepare to lose your life!",
    "status": "draft"
   },
@@ -7751,7 +7751,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/attack/hylotl/default/3": {
-   "cs": "Líp uděláš, když se postavíš maelströmu než mně.",
+   "cs": "Líp uděláš, když budeš bojovat s maelströmem než se mnou.",
    "en": "You'd do better to fight the maelstrom than to fight me.",
    "status": "draft"
   },
@@ -7766,7 +7766,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/attack/hylotl/default/6": {
-   "cs": "Budu bojovat ctí!",
+   "cs": "Budu bojovat s ctí!",
    "en": "I will fight with honour!",
    "status": "draft"
   },
@@ -7866,7 +7866,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/cantReach/floran/default/0": {
-   "cs": "Jsou příliš daleko na píchnutí!",
+   "cs": "Jsou příliš daleko na ssspíchnutí!",
    "en": "They're too far away to ssstab!",
    "status": "draft"
   },
@@ -7941,7 +7941,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/cheerOn/floran/default/0": {
-   "cs": "Nechte i na mě!",
+   "cs": "Nechte i na mě, sss!",
    "en": "Sssave some for me!",
    "status": "draft"
   },
@@ -8171,7 +8171,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/killedTarget/glitch/default/2": {
-   "cs": "Nadšeně. To bylo povzbuzující!",
+   "cs": "Nadšeně. To bylo opojné!",
    "en": "Excited. That was exhilarating!",
    "status": "draft"
   },
@@ -8241,7 +8241,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/killedTarget/novakid/default/2": {
-   "cs": "No není to hotový starý rodeo?",
+   "cs": "No, nebylo to snad pořádné rodeo?",
    "en": "Well wasn't that a right ol' rodeo?",
    "status": "draft"
   },
@@ -8321,12 +8321,12 @@
    "status": "draft"
   },
   "/dialog/combat.config|/lostTarget/glitch/default/3": {
-   "cs": "Kysele. Dobrý vítr za ním.",
+   "cs": "Kysele. Dobře, že je pryč.",
    "en": "Sour. Good riddance.",
    "status": "draft"
   },
   "/dialog/combat.config|/lostTarget/glitch/default/4": {
-   "cs": "S nadějí. Ehm... Vrať se?",
+   "cs": "Nadějně. Ehm... Vrať se?",
    "en": "Hopeful. Um... Come back?",
    "status": "draft"
   },
@@ -8376,7 +8376,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/outOfSight/floran/default/4": {
-   "cs": "Kde je ta ssssnivá věc?",
+   "cs": "Kde je ta záludná věc, sss?",
    "en": "Where is the ssneaky thing?",
    "status": "draft"
   },
@@ -8456,7 +8456,7 @@
    "status": "draft"
   },
   "/dialog/combat.config|/reattack/glitch/default/1": {
-   "cs": "Agresivní. Tentokrát neunikneš.",
+   "cs": "Agresivně. Tentokrát neunikneš.",
    "en": "Aggressive. This time you will not escape.",
    "status": "draft"
   },
@@ -8521,7 +8521,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/apex/4": {
-   "cs": "Opustil jsi Apexy tak mladý? Jak ses dostal ven?",
+   "cs": "Odešel jsi od Apexů tak mladý? Jak ses dostal ven?",
    "en": "You left the Apex so young? How did you get out?",
    "status": "draft"
   },
@@ -8601,7 +8601,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/avian/18": {
-   "cs": "Přeji ti hezký den, aviansky příteli.",
+   "cs": "Přeji ti hezký den, avianský příteli.",
    "en": "Good day to you, Avian friend.",
    "status": "draft"
   },
@@ -8761,7 +8761,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/floran/21": {
-   "cs": "Takže, kdybys měl vybrat, jaké je tvé oblíbené maso?",
+   "cs": "Takže, kdybys musel vybrat, které maso je tvé oblíbené?",
    "en": "So, if you had to choose, what would be your favourite type of meat?",
    "status": "draft"
   },
@@ -8811,7 +8811,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/floran/4": {
-   "cs": "Nauč mě lovit, Floran. Musím složit jednu velkou bestii podobnou opici.",
+   "cs": "Nauč mě lovit, Floran. Musím skolit jednu velkou bestii podobnou opici.",
    "en": "Teach me to hunt, Floran. I have a certain big, ape-like beast I need to take down.",
    "status": "draft"
   },
@@ -8891,7 +8891,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/107": {
-   "cs": "Že jsem tě viděl, mě v ponurém dni rozveselilo.",
+   "cs": "Setkání s tebou mě v tomhle ponurém dni rozveselilo.",
    "en": "Seeing you has cheered me up on a gloomy day.",
    "status": "draft"
   },
@@ -8931,12 +8931,12 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/18": {
-   "cs": "Přetlačuješ se rukama?",
+   "cs": "Zápasíš v páce?",
    "en": "Do you arm wrestle?",
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/19": {
-   "cs": "Naše druhy nejsou tak odlišné, možná by se naši mohli i zamilovat...",
+   "cs": "Naše druhy nejsou tak odlišné, možná by se mezi sebou mohli i zamilovat...",
    "en": "Our species are not so dissimilar, maybe our kind could even fall in love...",
    "status": "draft"
   },
@@ -9001,7 +9001,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/30": {
-   "cs": "Jsem nejvěrnější Velkému Opičákovi, tomu velikému.",
+   "cs": "Jsem nanejvýš věrný velkému Velkému Opičákovi.",
    "en": "I am most loyal to the great Big Ape.",
    "status": "draft"
   },
@@ -9166,7 +9166,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/60": {
-   "cs": "Nepřej si zkřížit cestu s Miniknogem.",
+   "cs": "Nezahrávej si s Miniknogem.",
    "en": "Do not cross the Miniknog.",
    "status": "draft"
   },
@@ -9236,7 +9236,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/73": {
-   "cs": "Nikdy nesuď knihu podle obalu, to je moje.",
+   "cs": "Nikdy nesuď knihu podle obalu, to říkám já.",
    "en": "Never judge a book by its cover, that's what I say.",
    "status": "draft"
   },
@@ -9256,7 +9256,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/77": {
-   "cs": "Promiň, že ti nevěřím, dokud nebudeme lepší přátelé.",
+   "cs": "Promiň, ale budu k tobě podezřívavý, dokud nebudeme lepší přátelé.",
    "en": "Excuse me if I remain suspicious of you until we are better friends.",
    "status": "draft"
   },
@@ -9366,7 +9366,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/generic/97": {
-   "cs": "Předpokládám, že jsi tu šířit mír, přeji ti všechno štěstí světa.",
+   "cs": "Předpokládám, že jsi tu, abys šířil mír, přeji ti všechno štěstí světa.",
    "en": "I suppose you are here to spread peace, I wish you all the luck in the world.",
    "status": "draft"
   },
@@ -9446,7 +9446,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/glitch/20": {
-   "cs": "Když jsem byl malý, kamarád mi říkal, že jeho táta jednomu Glitchovi jedním úderem urazil hlavu. Určitě jen pomluva.",
+   "cs": "Když jsem byl malý, kamarád mi říkal, že jeho táta jednomu Glitchovi jedním úderem urazil hlavu. Určitě jen smyšlenka.",
    "en": "When I was young, my friend told me his dad punched a Glitch's head clean off. Apocryphal I'm sure.",
    "status": "draft"
   },
@@ -9856,7 +9856,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/apex/13": {
-   "cs": "Mám rád Apexe. Tak chlupatí.",
+   "cs": "Mám rád Apexe. Jsou tak huňatí.",
    "en": "I like Apex. So fluffy.",
    "status": "draft"
   },
@@ -10061,7 +10061,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/floran/21": {
-   "cs": "Děsíš mě, Floran.",
+   "cs": "Děsíš mě, Florane.",
    "en": "You worry me, Floran.",
    "status": "draft"
   },
@@ -10151,7 +10151,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/15": {
-   "cs": "Nemáme tu moc pořadí klování.",
+   "cs": "Žádné klovací pořadí tu moc neřešíme.",
    "en": "We don't have much of a pecking order here.",
    "status": "draft"
   },
@@ -10231,7 +10231,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/3": {
-   "cs": "Dnes jsem tak pozdě.",
+   "cs": "Dneska se strašně zpožďuji.",
    "en": "I'm running so late today.",
    "status": "draft"
   },
@@ -10271,7 +10271,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/37": {
-   "cs": "Máš pěkný outfit.",
+   "cs": "Máš pěkné oblečení.",
    "en": "Nice outfit you've got there.",
    "status": "draft"
   },
@@ -10291,7 +10291,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/40": {
-   "cs": "Pěkný outfit.",
+   "cs": "Pěkné oblečení.",
    "en": "Nice outfit.",
    "status": "draft"
   },
@@ -10326,7 +10326,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/47": {
-   "cs": "Celý mě svědí! Asi se chystám pelichat.",
+   "cs": "Všude mě svědí! Asi se chystám pelichat.",
    "en": "I'm all itchy! I think I might be about to moult.",
    "status": "draft"
   },
@@ -10391,7 +10391,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/59": {
-   "cs": "Potkal jsem někoho, kdo se mi líbí, ale nenacházím odvahu ho pozvat ven.",
+   "cs": "Potkal jsem někoho, kdo se mi líbí, ale nemůžu sebrat odvahu ho pozvat ven.",
    "en": "I've met someone I like, but I can't pluck up the courage to ask them out.",
    "status": "draft"
   },
@@ -10486,7 +10486,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/76": {
-   "cs": "Buďme přáteli v dopisech.",
+   "cs": "Pojďme si dopisovat.",
    "en": "Let's be pen-pals.",
    "status": "draft"
   },
@@ -10561,7 +10561,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/glitch/0": {
-   "cs": "Jsi sebevědomý?",
+   "cs": "Jsi si vědom sebe sama?",
    "en": "Are you self aware?",
    "status": "draft"
   },
@@ -10711,7 +10711,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/human/15": {
-   "cs": "Všichni moji lidští přátelé jsou ze Země tak zničení. Jsem si jistý, že ty také.",
+   "cs": "Všichni moji lidští přátelé jsou kvůli Zemi úplně zdrcení. Jsem si jistý, že ty také.",
    "en": "All my human friends are so cut up about Earth. I'm sure you are too.",
    "status": "draft"
   },
@@ -10721,7 +10721,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/human/17": {
-   "cs": "Vítej, člověče. Cítíš se jako doma.",
+   "cs": "Vítej, člověče. Buď tu jako doma.",
    "en": "Welcome, human. Make yourself at home.",
    "status": "draft"
   },
@@ -10996,7 +10996,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/apex/0": {
-   "cs": "Floran má rád vůni opičáka.",
+   "cs": "Floran má rád opičákovu vůni, sss.",
    "en": "Floran like monkey man's sscent.",
    "status": "draft"
   },
@@ -11126,7 +11126,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/apex/7": {
-   "cs": "Jsou tvé zuby tak sssstré jako Floranovy?",
+   "cs": "Jsou tvé zuby tak ssstré jako Floranovy?",
    "en": "Are your teeth as sssharp as Florans?",
    "status": "draft"
   },
@@ -11146,7 +11146,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/avian/1": {
-   "cs": "Floran miluje avianské peřísska.",
+   "cs": "Floran miluje avianské peřssí.",
    "en": "Floran love Avian featherss.",
    "status": "draft"
   },
@@ -11341,7 +11341,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/floran/15": {
-   "cs": "Ahoj, Floranův příteli!",
+   "cs": "Ahoj, příteli Florane!",
    "en": "Hello Floran friend!",
    "status": "draft"
   },
@@ -11356,7 +11356,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/floran/18": {
-   "cs": "Floran je tady velká ssstřelba.",
+   "cs": "Floran je tady velké zvíře, sss.",
    "en": "Floran big ssshot around here.",
    "status": "draft"
   },
@@ -11451,7 +11451,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/generic/19": {
-   "cs": "Floran miluje dobrodružství, jsme spřízněné ssssdušky.",
+   "cs": "Floran miluje dobrodružství, jsme spřízněné dussše.",
    "en": "Floran loves adventure - we are kindred sspirits.",
    "status": "draft"
   },
@@ -11486,7 +11486,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/generic/25": {
-   "cs": "Floran se tu líbí bydlet.",
+   "cs": "Floranovi se tu líbí bydlet.",
    "en": "Floran likes living here.",
    "status": "draft"
   },
@@ -11541,7 +11541,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/generic/35": {
-   "cs": "Máš nějaké Floranovy přátele?",
+   "cs": "Máš nějaké floranské přátele?",
    "en": "Do you have any Floran friends?",
    "status": "draft"
   },
@@ -11566,7 +11566,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/generic/4": {
-   "cs": "Včera v noci zelenoprstý vyprávěl děsivý příběh o ohni. Nikdy si nehrajte se sirkami!",
+   "cs": "Včera v noci zelenoprstý vyprávěl děsivý příběh o ohni. Nikdy si nehraj se sirkami!",
    "en": "Last night greenfinger tell sscary sstory about fire. Never play with matches!",
    "status": "draft"
   },
@@ -11691,7 +11691,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/generic/63": {
-   "cs": "Sekat, bodat.",
+   "cs": "Sssekat, bodat.",
    "en": "Sslashy sstabby.",
    "status": "draft"
   },
@@ -11976,7 +11976,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/human/17": {
-   "cs": "Jsou tvé zuby tak sssstré jako Floranovy?",
+   "cs": "Jsou tvé zuby tak ssstré jako Floranovy?",
    "en": "Are your teeth as sssharp as Florans?",
    "status": "draft"
   },
@@ -12136,7 +12136,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/hylotl/25": {
-   "cs": "Floran tě cítí zdaleka! Pozor, díky tomu je tvůj druh snadné lovit!",
+   "cs": "Floran tě cítí zdaleka! Pozor, díky tomu se tvůj druh snadno loví!",
    "en": "Floran smell you from far away! Be careful, makesss your kind easy to hunt!",
    "status": "draft"
   },
@@ -12206,7 +12206,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/novakid/0": {
-   "cs": "Světlaa! Světelný člověk! Jsi oheň?",
+   "cs": "Sssvětla! Světelný člověče! Jsi oheň?",
    "en": "Lightsss! Lightsss person! Are you fire?",
    "status": "draft"
   },
@@ -12301,7 +12301,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/novakid/8": {
-   "cs": "Tvá barva je jasnější než jakákoli květina.",
+   "cs": "Tvá barva je jasnější než barva jakékoli květiny.",
    "en": "Your colour iss brighter than any flower's.",
    "status": "draft"
   },
@@ -12341,7 +12341,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/apex/14": {
-   "cs": "Chvalně. Tvá srst vypadá nádherně! Kéž bych byl Apex.",
+   "cs": "Lichotivě. Tvá srst vypadá nádherně! Kéž bych byl Apex.",
    "en": "Complimentary. Your fur looks wonderful! Would that I were an Apex.",
    "status": "draft"
   },
@@ -12511,7 +12511,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/avian/28": {
-   "cs": "Veseleji. Dobře se potkáváme, můj opeřený příteli.",
+   "cs": "Jovialně. Buď zdráv, můj opeřený příteli.",
    "en": "Jovial. Well met, my feathered friend.",
    "status": "draft"
   },
@@ -12551,7 +12551,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/avian/9": {
-   "cs": "Fascinovaně. Pocházejí vaši z kuřat?",
+   "cs": "Fascinovaně. Pocházíte z kuřat?",
    "en": "Fascinated. Are your kind descended from chickens?",
    "status": "draft"
   },
@@ -12616,7 +12616,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/floran/19": {
-   "cs": "Vyděšeně. Ach! Nevšiml jsem si tě, myslel jsem, že jsi bylinka v květináči.",
+   "cs": "Polekaně. Ach! Nevšiml jsem si tě, myslel jsem, že jsi bylinka v květináči.",
    "en": "Startled. Oh! I didn't notice you there, I thought you were a potted herb.",
    "status": "draft"
   },
@@ -12711,7 +12711,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/floran/7": {
-   "cs": "Upřímně. Vypadáš děsivě, Floran.",
+   "cs": "Upřímně. Vypadáš děsivě, Florane.",
    "en": "Honest. You have a frightening appearance Floran.",
    "status": "draft"
   },
@@ -12746,7 +12746,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/generic/12": {
-   "cs": "Veseleji. Miluji svůj domov.",
+   "cs": "Vesele. Miluji svůj domov.",
    "en": "Cheerful. I love my home.",
    "status": "draft"
   },
@@ -12811,7 +12811,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/generic/24": {
-   "cs": "Sklíčeně. Utekla mi prasnice.",
+   "cs": "Sklíčeně. Uteklo mi prase.",
    "en": "Woebegone. My pig ran away.",
    "status": "draft"
   },
@@ -12986,7 +12986,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/generic/56": {
-   "cs": "Nezaujatě. No, to jsi ale fascinující, že?",
+   "cs": "Nezaujatě. No, ty jsi ale fascinující.",
    "en": "Underwhelmed. Well aren't you fascinating?",
    "status": "draft"
   },
@@ -13036,7 +13036,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/generic/65": {
-   "cs": "Unaveně. Bolí mě nohy, bolí mě záda, moje očnice slábnou.",
+   "cs": "Unaveně. Bolí mě nohy, bolí mě záda, oční žárovky mi tmavnou.",
    "en": "Tired. My feet ache, my back hurts, my eye bulbs feel dim.",
    "status": "draft"
   },
@@ -13141,12 +13141,12 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/glitch/0": {
-   "cs": "Koketní. Tvoje optika je tak krásně osvětlená!",
+   "cs": "Koketně. Tvoje optika je tak krásně osvětlená!",
    "en": "Flirtatious. Your optics are so well lit!",
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/glitch/1": {
-   "cs": "Ohromeně. Tolik se lesknete.",
+   "cs": "Ohromeně. Jsi tak lesklý.",
    "en": "Impressed. You're so shiny.",
    "status": "draft"
   },
@@ -13196,7 +13196,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/glitch/6": {
-   "cs": "Soustředěně. Myslím, že máš v pravé očnici čip.",
+   "cs": "Soustředěně. Myslím, že máš odštípnutou pravou oční žárovku.",
    "en": "Intent. I think you have a chip in your right eye bulb.",
    "status": "draft"
   },
@@ -13281,7 +13281,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/human/8": {
-   "cs": "Jovální. Člověk!",
+   "cs": "Jovialně. Člověk!",
    "en": "Jovial. A human!",
    "status": "draft"
   },
@@ -13291,7 +13291,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/0": {
-   "cs": "Štědrý. Možná by sis chtěl prohlédnout glitchské stavby, abys vylepšil své návrhy.",
+   "cs": "Štědře. Možná by sis chtěl prohlédnout glitchské stavby, abys vylepšil své návrhy.",
    "en": "Charitable. Perhaps you would like to examine some Glitch constructions to advance your own designs.",
    "status": "draft"
   },
@@ -13336,7 +13336,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/17": {
-   "cs": "Plachý. Mohl bych ti uvařit čaj? Myslím, že vařím docela dobrý.",
+   "cs": "Plaše. Mohl bych ti uvařit čaj? Myslím, že vařím docela dobrý.",
    "en": "Shy. Could I make you some tea? I think I brew quite a good cup.",
    "status": "draft"
   },
@@ -13391,12 +13391,12 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/27": {
-   "cs": "Doufající. Možná bys mě, nebudeš-li příliš zaneprázdněn, někdy mohl vzít na plavbu.",
+   "cs": "S nadějí. Možná bys mě, pokud nejsi příliš zaneprázdněný, někdy mohl vzít na plavbu.",
    "en": "Hopeful. Perhaps, if you are not too busy, you could take me sailing one day.",
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/3": {
-   "cs": "Plachý. Vždycky jsem obdivoval umělecké schopnosti vašeho druhu.",
+   "cs": "Plaše. Vždycky jsem obdivoval umělecké schopnosti vašeho druhu.",
    "en": "Shy. I've always been a fan of your species' superior artistic skills.",
    "status": "draft"
   },
@@ -13446,7 +13446,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/novakid/11": {
-   "cs": "Přátelsky. Ty jistě nikdy nemusíš kupovat lampový olej.",
+   "cs": "Přátelsky. Ty jistě nikdy nemusíš kupovat olej do pochodní.",
    "en": "Friendly. You must never have to buy torch oil.",
    "status": "draft"
   },
@@ -13616,7 +13616,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/apex/3": {
-   "cs": "Jak velká vlastně ta Velký Opičák JE?",
+   "cs": "Jak velký ten Velký Opičák vlastně JE?",
    "en": "Just how big IS Big Ape?",
    "status": "draft"
   },
@@ -13696,7 +13696,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/avian/17": {
-   "cs": "Kdyby měl Avian a had dítě, byl by to péřový boa?",
+   "cs": "Kdyby Avian a had měli dítě, byl by to péřový boa?",
    "en": "If an Avian and a snake had a baby, would it be a feather boa?",
    "status": "draft"
   },
@@ -13861,7 +13861,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/floran/8": {
-   "cs": "Jednou jsem potkal zahradníka - fakt hodný chlap... Nebo holka... Nebo ani jedno?",
+   "cs": "Jednou jsem potkal zelenoprsta - fakt hodný chlap... Nebo holka... Nebo ani jedno?",
    "en": "I met a greenfinger once - real nice guy... Or girl... Or neither?",
    "status": "draft"
   },
@@ -13896,7 +13896,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/generic/13": {
-   "cs": "Teď bych si úplně dal pečené nedělní jídlo.",
+   "cs": "Teď bych si úplně dal nedělní pečínku.",
    "en": "I could totally go for a roast dinner right now.",
    "status": "draft"
   },
@@ -13911,7 +13911,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/generic/16": {
-   "cs": "Právě teď mám chuť na cornwallskou pirohu.",
+   "cs": "Právě teď mám chuť na cornwallský masový koláč.",
    "en": "I'm craving a Cornish pasty right now.",
    "status": "draft"
   },
@@ -13936,7 +13936,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/generic/20": {
-   "cs": "Byl to dlouhý den, potřebuju obejmout.",
+   "cs": "Byl to dlouhý den, potřebuju pořádné objetí.",
    "en": "It's been a long day; I need a hug.",
    "status": "draft"
   },
@@ -14061,7 +14061,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/generic/43": {
-   "cs": "Někdy se spolu sejdeme!",
+   "cs": "Někdy se sejděme!",
    "en": "Let's hang out sometime!",
    "status": "draft"
   },
@@ -14211,7 +14211,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/generic/8": {
-   "cs": "Jednou chci mít vesmírnou loď jako ty.",
+   "cs": "Jednou chci mít vesmírnou loď jako ta tvoje.",
    "en": "One day I want a spaceship like yours.",
    "status": "draft"
   },
@@ -14316,7 +14316,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/glitch/5": {
-   "cs": "Bez kostí, roboti jsou prostě úžasní.",
+   "cs": "Bez diskuse - a bez kostí - roboti jsou prostě úžasní.",
    "en": "No bones about it, robots are just awesome.",
    "status": "draft"
   },
@@ -14436,7 +14436,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/hylotl/12": {
-   "cs": "Býval jsem meditoval, ale nevydržel jsem to ticho.",
+   "cs": "Dřív jsem meditoval, ale nevydržel jsem to ticho.",
    "en": "I used to meditate, but I couldn't stand the quiet.",
    "status": "draft"
   },
@@ -14581,7 +14581,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/novakid/1": {
-   "cs": "Ó, to je ale úžas, nikoho takového jsem ještě neviděl!",
+   "cs": "Ó, to je úžasné, nikoho takového jsem ještě neviděl!",
    "en": "Oh wow, I've never seen anyone like you before!",
    "status": "draft"
   },
@@ -14716,7 +14716,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/apex/18": {
-   "cs": "Život jako ten tvůj by byl u nevzdělaných promarněn.",
+   "cs": "Život jako ten tvůj by byl na nezvídavé promarněn.",
    "en": "A life like yours would be wasted on the uninquisitive.",
    "status": "draft"
   },
@@ -14731,7 +14731,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/apex/20": {
-   "cs": "Máš příšerně hrozivý vzhled.",
+   "cs": "Jakou máš děsivou tvář.",
    "en": "What a fearsome visage you have.",
    "status": "draft"
   },
@@ -14836,7 +14836,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/avian/2": {
-   "cs": "Nepředpokládám, že by Avianové byli nějak zruční v plavání.",
+   "cs": "Nepředpokládám, že by Aviani byli nějak zruční v plavání.",
    "en": "I don't suppose Avians are very adept at swimming.",
    "status": "draft"
   },
@@ -14886,7 +14886,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/avian/8": {
-   "cs": "Vím, že Avianové jsou přirození válečníci, ale boj je mimo možnosti mnohých z nás Hylotlů.",
+   "cs": "Vím, že Aviani jsou přirození válečníci, ale boj je mimo možnosti mnohých z nás Hylotlů.",
    "en": "I know you Avians are natural warriors, but fighting is beyond many of us Hylotl.",
    "status": "draft"
   },
@@ -14946,7 +14946,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/floran/17": {
-   "cs": "Slyšel jsem, že Floranové nemají knihovny. Jak to zvládáte!? Měli byste používat naše.",
+   "cs": "Slyšel jsem, že Floranové nemají knihovny. Jak to zvládáš!? Měl bys používat naše.",
    "en": "I've heard the Floran don't have libraries. How do you cope!? You should use ours.",
    "status": "draft"
   },
@@ -14966,7 +14966,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/floran/20": {
-   "cs": "Ach, ehm, ahoj, Floran.",
+   "cs": "Ach, ehm, ahoj, Florane.",
    "en": "Oh, um, hello there Floran.",
    "status": "draft"
   },
@@ -14996,7 +14996,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/floran/26": {
-   "cs": "Jsi uctivý. To je úleva.",
+   "cs": "Jsi slušný. To je úleva.",
    "en": "You are civil. That is a relief.",
    "status": "draft"
   },
@@ -15046,7 +15046,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/floran/8": {
-   "cs": "Pokusím se být k tobě uctivý, strach to ztěžuje.",
+   "cs": "Pokusím se k tobě chovat slušně, strach to ztěžuje.",
    "en": "I'll try to be civil with you, fear makes it hard.",
    "status": "draft"
   },
@@ -15191,7 +15191,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/generic/33": {
-   "cs": "Četl jsi díla velkých hylotlských myslitelů? Často se u nich hledám vedení.",
+   "cs": "Četl jsi díla velkých hylotlských myslitelů? Často u nich hledám vedení.",
    "en": "Have you read the works of the great Hylotl thinkers? I often look to them for guidance.",
    "status": "draft"
   },
@@ -15411,7 +15411,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/generic/73": {
-   "cs": "Ale ale, ty jsi ale stylový, že?",
+   "cs": "Hleďme, ty jsi ale stylový, že?",
    "en": "My my, aren't you a stylish one?",
    "status": "draft"
   },
@@ -15471,7 +15471,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/generic/84": {
-   "cs": "Čím delší cesta, tím zasloužilejší cíl.",
+   "cs": "Čím delší cesta, tím zaslouženější cíl.",
    "en": "The longer the journey the more deserved the destination.",
    "status": "draft"
   },
@@ -15646,7 +15646,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/glitch/7": {
-   "cs": "Četl jsem několik glitchských sonetů, nejsou to hylotlská poezie, ale byly docela krásné.",
+   "cs": "Četl jsem několik glitchských sonetů, není to hylotlská poezie, ale byly docela krásné.",
    "en": "I've read some Glitch sonnets, they're not Hylotl poetry, but they were quite beautiful.",
    "status": "draft"
   },
@@ -15656,7 +15656,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/glitch/9": {
-   "cs": "\"Žijí\" Glitchové, nebo jen existují?",
+   "cs": "„Žijí“ Glitchové, nebo jen existují?",
    "en": "Do the Glitch \"live\", or do they simply exist?",
    "status": "draft"
   },
@@ -15696,7 +15696,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/human/2": {
-   "cs": "Z lidské kultury jsem neviděl nic, smutní mě, že už možná nikdy nebudu mít příležitost.",
+   "cs": "Z lidské kultury jsem neviděl nic, mrzí mě, že už možná nikdy nebudu mít příležitost.",
    "en": "I've seen nothing of human culture, it saddens me that I might now never have the chance.",
    "status": "draft"
   },
@@ -15721,7 +15721,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/human/7": {
-   "cs": "Jednou jsem ochutnal lidskou pochoutku \"burgery\". Báječné.",
+   "cs": "Jednou jsem ochutnal lidskou pochoutku „burgery“. Báječné.",
    "en": "I tried the human delicacy \"burgers\" once. Delightful.",
    "status": "draft"
   },
@@ -15756,7 +15756,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/hylotl/12": {
-   "cs": "Jsou Floranové opravdu tak špatní, jak se člověk dozvídá?",
+   "cs": "Jsou Floranové opravdu tak špatní, jak se o nich říká?",
    "en": "Are Florans really as bad as one is lead to think?",
    "status": "draft"
   },
@@ -15831,7 +15831,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/novakid/12": {
-   "cs": "Bytost, která září jako hvězda! Nebo možná jako úplněk... Která alegorie je příhodnější?",
+   "cs": "Bytost, která září jako hvězda! Nebo možná jako úplněk... Které přirovnání je příhodnější?",
    "en": "A being who shines like a star! Or perhaps like a full moon... Which is the more fitting allusion?",
    "status": "draft"
   },
@@ -15851,7 +15851,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/novakid/2": {
-   "cs": "Je dobré rozsvítit trochu světla ve tmavém vesmíru.",
+   "cs": "Je dobré rozsvítit trochu světla v temném vesmíru.",
    "en": "It's good to cast a little light in a dark universe.",
    "status": "draft"
   },
@@ -15921,7 +15921,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/novakid/apex/6": {
-   "cs": "Fakt bych si přál, abych mohl pěstovat vousy. Sakra, já nemůžu pěstovat žádné chlupy.",
+   "cs": "Fakt bych si přál, abych mohl pěstovat vousy. Sakra, mně nenarostou vůbec žádné chlupy.",
    "en": "I sure wish I could grow a beard. Shucks, I can't even grow ANY hair.",
    "status": "draft"
   },
@@ -15941,7 +15941,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/novakid/avian/2": {
-   "cs": "Ty tvoje peří musí být na čištění pořádně dlouhá práce!",
+   "cs": "To tvoje peří musí být na čištění pořádná dřina!",
    "en": "Those feathers o' yours must take a long time to clean!",
    "status": "draft"
   },
@@ -16031,7 +16031,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/novakid/generic/12": {
-   "cs": "Pro pořádný flám jsem vždycky k mání!",
+   "cs": "Na pořádný flám jsem vždycky pro!",
    "en": "I'm always rootin' for a jamboree!",
    "status": "draft"
   },
@@ -16206,7 +16206,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/novakid/hylotl/2": {
-   "cs": "Vypadáš nadšeně pro tvoření. Jsi umělec nebo co?",
+   "cs": "Máš v očích jiskru inspirace. Jsi umělec nebo co?",
    "en": "You got a look of inspiration about you. Are you an artist or somethin'?",
    "status": "draft"
   },
@@ -16241,7 +16241,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/novakid/novakid/1": {
-   "cs": "Zář dál a silně, parťáku!",
+   "cs": "Zář dál, a pořádně, parťáku!",
    "en": "Keep glowin' strong, partner!",
    "status": "draft"
   },
@@ -16571,7 +16571,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/floran/default/10": {
-   "cs": "Jak sse máš, sstrannej člověče?",
+   "cs": "Jak sse máš, cizí člověče?",
    "en": "How is sstranger person?",
    "status": "draft"
   },
@@ -16591,12 +16591,12 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/floran/default/15": {
-   "cs": "Je sstranger v pořádku?",
+   "cs": "Je cizinec v pořádku?",
    "en": "Is sstranger ok?",
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/floran/default/17": {
-   "cs": "Rád tě poznávám!",
+   "cs": "Rád tě poznávám, masíčko!",
    "en": "Nice to meat you!",
    "status": "draft"
   },
@@ -16651,7 +16651,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/floran/default/28": {
-   "cs": "Žádné sstrkání, jen ahoj.",
+   "cs": "Žádné bodání, jen ahoj, sss.",
    "en": "No sstab, just say hey.",
    "status": "draft"
   },
@@ -16661,7 +16661,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/floran/default/3": {
-   "cs": "Sstrkání je zábava!",
+   "cs": "Bodání je zábava, sss!",
    "en": "Sstabbing is fun!",
    "status": "draft"
   },
@@ -16676,7 +16676,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/floran/default/7": {
-   "cs": "Floran zdraví sstrannýho.",
+   "cs": "Floran zdraví cizince.",
    "en": "Floran greets stranger.",
    "status": "draft"
   },
@@ -16736,7 +16736,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/glitch/default/17": {
-   "cs": "Štědrý. Mohu ti pomoci?",
+   "cs": "Štědře. Mohu ti pomoci?",
    "en": "Generous. Can I help you?",
    "status": "draft"
   },
@@ -16831,7 +16831,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/glitch/default/8": {
-   "cs": "Přívětivě. Krásně, že jsi tady.",
+   "cs": "Přívětivě. Je krásné, že jsi tady.",
    "en": "Welcoming. Lovely to have you here.",
    "status": "draft"
   },
@@ -17131,7 +17131,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/greeting/novakid/default/16": {
-   "cs": "Máte nějaké zkušenosti s pasením mooshi?",
+   "cs": "Máš nějaké zkušenosti s pasením mooshi?",
    "en": "Y'all have any experience herdin' mooshi?",
    "status": "draft"
   },
@@ -17196,7 +17196,7 @@
    "status": "draft"
   },
   "/dialog/crewmember.config|/converse/avian/default/2": {
-   "cs": "Plachtím hvězdami, ne na peřím, ale ve společnosti přátel.",
+   "cs": "Plachtím mezi hvězdami, ne na opeřených křídlech, ale ve společnosti přátel.",
    "en": "I soar across the stars, not on feather wings but among the company of friends.",
    "status": "draft"
   },
@@ -17221,7 +17221,7 @@
    "status": "draft"
   },
   "/dialog/crewmember.config|/converse/floran/default/2": {
-   "cs": "Floran sse nemůže dočkat, až bude sstrkat!",
+   "cs": "Floran sse nemůže dočkat, až zase něco sssbodne!",
    "en": "Floran isss eager to sstab things soon!",
    "status": "draft"
   },
@@ -17236,7 +17236,7 @@
    "status": "draft"
   },
   "/dialog/crewmember.config|/converse/glitch/default/2": {
-   "cs": "Nadšeně. Je tolik úkolů k splnění!",
+   "cs": "Nadšeně. Je tolik úkolů ke splnění!",
    "en": "Excited. There is so much questing to be done!",
    "status": "draft"
   },
@@ -17256,7 +17256,7 @@
    "status": "draft"
   },
   "/dialog/crewmember.config|/converse/human/default/2": {
-   "cs": "Život na vesmírné lodi... Je něco vzrušujícího?",
+   "cs": "Život na vesmírné lodi... Existuje něco napínavějšího?",
    "en": "Life aboard a spaceship... Is anything more exciting?",
    "status": "draft"
   },
@@ -17346,7 +17346,7 @@
    "status": "draft"
   },
   "/dialog/crewmember.config|/converse/penguin/default/4": {
-   "cs": "Jsem k nezaplacení! Vlastně spíš jsem hoden TVÉ váhy ve zlatě.",
+   "cs": "Jsem na váhu zlata! Vlastně jsem na TVOJI váhu zlata.",
    "en": "I'm worth my weight in gold! Actually, I'm worth YOUR weight in gold.",
    "status": "draft"
   },
@@ -18546,7 +18546,7 @@
    "status": "draft"
   },
   "/dialog/devoutavian.config|/converse/avian/floran/11": {
-   "cs": "Dobrý den, Floran. Kéž Kluex vede tvou čepel.",
+   "cs": "Dobrý den, Florane. Kéž Kluex vede tvou čepel.",
    "en": "Good day to you, Floran. May Kluex guide your blade.",
    "status": "draft"
   },
@@ -18761,7 +18761,7 @@
    "status": "draft"
   },
   "/dialog/devoutavian.config|/converse/avian/floran/8": {
-   "cs": "Nebojím se tě, Floran, ne s Kluexem po boku.",
+   "cs": "Nebojím se tě, Florane, ne s Kluexem po boku.",
    "en": "I don't fear you Floran, not with Kluex by my side.",
    "status": "draft"
   },
@@ -19021,7 +19021,7 @@
    "status": "draft"
   },
   "/dialog/devoutavian.config|/converse/avian/human/10": {
-   "cs": "Mohl by člověk vystoupat?",
+   "cs": "Mohl by člověk Vzestoupit?",
    "en": "Could a human Ascend?",
    "status": "draft"
   },
@@ -19261,7 +19261,7 @@
    "status": "draft"
   },
   "/dialog/devoutavian.config|/converse/avian/hylotl/10": {
-   "cs": "Žehnej ti Kluex, ať nalezneš sílu.",
+   "cs": "Požehnaný buď, kéž nalezneš sílu.",
    "en": "Bless you, may you find strength.",
    "status": "draft"
   },
@@ -19601,7 +19601,7 @@
    "status": "draft"
   },
   "/dialog/devoutavian.config|/converse/avian/novakid/3": {
-   "cs": "Zářiš jako Avolit!",
+   "cs": "Zářiš jako avolit!",
    "en": "You shine like Avolite!",
    "status": "draft"
   },
@@ -19736,7 +19736,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/attack/default/default/0": {
-   "cs": "Agresivní. VIDÍM TĚ!",
+   "cs": "Agresivně. VIDÍM TĚ!",
    "en": "Aggressive. I SEE YOU!",
    "status": "draft"
   },
@@ -19751,7 +19751,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/attack/default/default/11": {
-   "cs": "Agresivní. Budeš litovat, že jsi vstoupil na naše území!",
+   "cs": "Agresivně. Budeš litovat, že jsi vstoupil na naše území!",
    "en": "Aggressive. You shall regret stepping on our territory!",
    "status": "draft"
   },
@@ -19766,7 +19766,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/attack/default/default/4": {
-   "cs": "Zlovolně. Nikdo neunikne Vševiduncům!",
+   "cs": "Zlovolně. Nikdo neunikne Vševidoucím křižákům!",
    "en": "Malevolent. None escape the All-Seeing Crusaders!",
    "status": "draft"
   },
@@ -19791,7 +19791,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/attack/default/default/9": {
-   "cs": "Zuřivě. Tahle země patří Vševiduncům!",
+   "cs": "Zuřivě. Tahle země patří Vševidoucím křižákům!",
    "en": "Furious. This land belongs to the All-Seeing Crusaders!",
    "status": "draft"
   },
@@ -19816,7 +19816,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/cheerOn/default/default/1": {
-   "cs": "Podpůrně. Vševidunci jistě přinesou vítězství!",
+   "cs": "Podpůrně. Vševidoucí křižáci jistě přinesou vítězství!",
    "en": "Supportive. The All-Seeing Crusaders will surely bring victory!",
    "status": "draft"
   },
@@ -19826,7 +19826,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/killedTarget/default/default/0": {
-   "cs": "Spokojeně. Vševidunci opět uspěli!",
+   "cs": "Spokojeně. Vševidoucí křižáci opět uspěli!",
    "en": "Satisfied. The All-Seeing Crusaders succeed once more!",
    "status": "draft"
   },
@@ -19871,7 +19871,7 @@
    "status": "draft"
   },
   "/dialog/eyeguard.config|/reattack/default/default/0": {
-   "cs": "Agresivní. ZAS TADY JSI!",
+   "cs": "Agresivně. ZAS TADY JSI!",
    "en": "Aggressive. THERE YOU ARE AGAIN!",
    "status": "draft"
   },
@@ -19896,12 +19896,12 @@
    "status": "draft"
   },
   "/dialog/eyepatch.config|/attack/default/default/0": {
-   "cs": "Agresivní. VIDÍM TĚ!",
+   "cs": "Agresivně. VIDÍM TĚ!",
    "en": "Aggressive. I SEE YOU!",
    "status": "draft"
   },
   "/dialog/eyepatch.config|/attack/default/default/1": {
-   "cs": "Pozorně. Špehuji blížícího se nepřítele!",
+   "cs": "Pozorně. Zahlédl jsem blížícího se nepřítele!",
    "en": "Observant. I spy a foe approaching!",
    "status": "draft"
   },
@@ -20031,12 +20031,12 @@
    "status": "draft"
   },
   "/dialog/eyepatch.config|/reattack/default/default/0": {
-   "cs": "Agresivní. VIDÍM TĚ!",
+   "cs": "Agresivně. VIDÍM TĚ!",
    "en": "Aggressive. I SEE YOU!",
    "status": "draft"
   },
   "/dialog/eyepatch.config|/reattack/default/default/1": {
-   "cs": "Pozorně. Špehuji blížícího se nepřítele!",
+   "cs": "Pozorně. Zahlédl jsem blížícího se nepřítele!",
    "en": "Observant. I spy a foe approaching!",
    "status": "draft"
   },
@@ -20086,7 +20086,7 @@
    "status": "draft"
   },
   "/dialog/fenerox.config|/accuse/default/default/2": {
-   "cs": "Svědek loupeže. Velmi vyděšen. Hrozné chování!",
+   "cs": "Svědek loupeže. Velmi znepokojen. Hrozné chování!",
    "en": "Witnessing robbery. Very concerned. Awful behaviour!",
    "status": "draft"
   },
@@ -20751,7 +20751,7 @@
    "status": "draft"
   },
   "/dialog/flee.config|/helpme/floran/default/1": {
-   "cs": "Sstop, nebolet Floran!",
+   "cs": "Přessstaň ubližovat Floranovi!",
    "en": "Sstop hurting Floran!",
    "status": "draft"
   },
@@ -20796,7 +20796,7 @@
    "status": "draft"
   },
   "/dialog/flee.config|/helpme/glitch/default/4": {
-   "cs": "Zděšeně. Zachraňte mě!",
+   "cs": "Zděšeně. Zachraň mě!",
    "en": "Terrified. Save me!",
    "status": "draft"
   },
@@ -20866,7 +20866,7 @@
    "status": "draft"
   },
   "/dialog/flee.config|/safe/floran/default/2": {
-   "cs": "Ti šťastní Floran nemít zbraň...",
+   "cs": "Floran mít štěstí, nemít zbraň...",
    "en": "Them lucky Floran not have weapon...",
    "status": "draft"
   },
@@ -21056,7 +21056,7 @@
    "status": "draft"
   },
   "/dialog/grumble.config|/enclosedArea/floran/default/0": {
-   "cs": "Spravit Floranovy zdi, prosím.",
+   "cs": "Spravit Floranovy zdi, prosssím.",
    "en": "Please fix Floran's wallsss.",
    "status": "draft"
   },
@@ -21081,7 +21081,7 @@
    "status": "draft"
   },
   "/dialog/grumble.config|/enclosedArea/glitch/default/2": {
-   "cs": "Doufající. Spravíš můj domov? Jistě se dá zachránit.",
+   "cs": "Nadějně. Spravíš můj domov? Jistě se dá zachránit.",
    "en": "Hopeful. Can you fix my home? I'm sure it's salvageable.",
    "status": "draft"
   },
@@ -21406,7 +21406,7 @@
    "status": "draft"
   },
   "/dialog/grumble.config|/severe/glitch/default/1": {
-   "cs": "Frustrovaně. Kéž by se k mým žádostem přihlíželo.",
+   "cs": "Frustrovaně. Kéž by se na mé žádosti bral ohled.",
    "en": "Frustrated. I wish my requests were listened to.",
    "status": "draft"
   },
@@ -21451,7 +21451,7 @@
    "status": "draft"
   },
   "/dialog/grumble.config|/severe/novakid/default/1": {
-   "cs": "No není to tu moc zklamání... Spravíš to, nebo co?",
+   "cs": "No není to tu pěkné zklamání... Hodláš to spravit, nebo co?",
    "en": "Well ain't this place mighty disappointin'... You fixin' to fix it or what?",
    "status": "draft"
   },
@@ -21726,7 +21726,7 @@
    "status": "draft"
   },
   "/dialog/guard.config|/hail/floran/default/7": {
-   "cs": "Nepokoušej Floran.",
+   "cs": "Nepokoušej Florana.",
    "en": "Don't tempt Floran.",
    "status": "draft"
   },
@@ -21961,7 +21961,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/beacon/floran/default/1": {
-   "cs": "Potřebuješ mě k něčemu?",
+   "cs": "Potřebuješ mě k něčemusss?",
    "en": "Do you need me for sssomething?",
    "status": "draft"
   },
@@ -22006,7 +22006,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/beacon/hylotl/default/1": {
-   "cs": "Srdečné pozdravy. Doufal jsi, že se mnou obchodovat?",
+   "cs": "Srdečné pozdravy. Chtěl jsi se mnou obchodovat?",
    "en": "Warm greetings. Were you hoping to trade with me?",
    "status": "draft"
   },
@@ -22066,7 +22066,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/enclosedArea/floran/default/0": {
-   "cs": "Spravit Floranovy zdi, prosím.",
+   "cs": "Spravit Floranovy zdi, prosssím.",
    "en": "Please fix Floran's wallsss.",
    "status": "draft"
   },
@@ -22076,7 +22076,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/enclosedArea/floran/default/2": {
-   "cs": "Floran mít rád pixely, nemůže získat pixely se zdmi takhle. Spravíš zdi?",
+   "cs": "Floran mít rád pixely, s takovými zdmi žádné pixely. Spravíš zdi?",
    "en": "Floran likess pixels, can't get pixelss with walls like this. Can you fix walls?",
    "status": "draft"
   },
@@ -22091,7 +22091,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/enclosedArea/glitch/default/2": {
-   "cs": "Doufající. Spravíš můj obchod? Pak by se zákazníci mohli vrátit.",
+   "cs": "Nadějně. Spravíš můj obchod? Pak by se zákazníci mohli vrátit.",
    "en": "Hopeful. Can you fix my shop? Then my customers might come back.",
    "status": "draft"
   },
@@ -22136,7 +22136,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/enclosedArea/novakid/default/2": {
-   "cs": "Žádné zákazníky mít nebudu, když má obchod díry!",
+   "cs": "Žádné zákazníky nezískám, když má obchod díry!",
    "en": "I ain't gonna get no customers with a store that has holes in it!",
    "status": "draft"
   },
@@ -22281,12 +22281,12 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/follow/floran/default/0": {
-   "cs": "Následuj Floran do obchodu.",
+   "cs": "Následuj Florana do obchodu.",
    "en": "Follow Floran to shop.",
    "status": "draft"
   },
   "/dialog/merchant.config|/follow/floran/default/1": {
-   "cs": "Obchod tudy, následuj Floran.",
+   "cs": "Obchod tudy, následuj Florana.",
    "en": "Sstore is thisss way, follow Floran.",
    "status": "draft"
   },
@@ -22771,7 +22771,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/rent/floran/default/1": {
-   "cs": "Floran ti to přinesl na poděkování.",
+   "cs": "Floran ti to přinesl na poděkovánísss.",
    "en": "Floran got you this to ssay thank you.",
    "status": "draft"
   },
@@ -22906,7 +22906,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/severe/glitch/default/1": {
-   "cs": "Frustrovaně. Kéž by se k mým žádostem přihlíželo.",
+   "cs": "Frustrovaně. Kéž by se na mé žádosti bral ohled.",
    "en": "Frustrated. I wish my requests were listened to.",
    "status": "draft"
   },
@@ -22951,7 +22951,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/severe/novakid/default/1": {
-   "cs": "No není to tu moc zklamání... Spravíš to, nebo co?",
+   "cs": "No není to tu pěkné zklamání... Hodláš to spravit, nebo co?",
    "en": "Well ain't this place mighty disappointin'... You fixin' to fix it or what?",
    "status": "draft"
   },
@@ -23356,7 +23356,7 @@
    "status": "draft"
   },
   "/dialog/miniknogthreats.config|/attack/apex/default/4": {
-   "cs": "Nepřítel spatřen! Palte, jak chcete!",
+   "cs": "Nepřítel spatřen! Palba volně!",
    "en": "Enemy sighted! Fire at will!",
    "status": "draft"
   },
@@ -23371,7 +23371,7 @@
    "status": "draft"
   },
   "/dialog/miniknogthreats.config|/attack/default/default/0": {
-   "cs": "Stůj pevně, vojáku!",
+   "cs": "Stůj v pozoru, vojáku!",
    "en": "Stand sharp, soldier!",
    "status": "draft"
   },
@@ -23421,7 +23421,7 @@
    "status": "draft"
   },
   "/dialog/oremerchant.config|/beacon/floran/default/1": {
-   "cs": "Potřebuješ mě k něčemu?",
+   "cs": "Potřebuješ mě k něčemusss?",
    "en": "Do you need me for sssomething?",
    "status": "draft"
   },
@@ -23516,7 +23516,7 @@
    "status": "draft"
   },
   "/dialog/oremerchant.config|/enclosedArea/floran/default/0": {
-   "cs": "Tady jsou škodyyysss na zdech!",
+   "cs": "Na zdech jsou škodysss!",
    "en": "There's damagesss to the walls here!",
    "status": "draft"
   },
@@ -23851,7 +23851,7 @@
    "status": "draft"
   },
   "/dialog/oremerchant.config|/otherDeed/floran/default/0": {
-   "cs": "Sssomeone jiný se tu nastěhovat nemůže!",
+   "cs": "Někdo jiný sssem nastěhovat nemůže!",
    "en": "Sssomeone else can't move here!",
    "status": "draft"
   },
@@ -23971,7 +23971,7 @@
    "status": "draft"
   },
   "/dialog/oremerchant.config|/rent/glitch/default/2": {
-   "cs": "Doufající. Snad se ti bude líbit dárek, který jsem pro tebe při obchodování sehnal!",
+   "cs": "Nadějně. Snad se ti bude líbit dárek, který jsem pro tebe při obchodování sehnal!",
    "en": "Hopeful. I hope you like the gift I picked up for you whilst trading!",
    "status": "draft"
   },
@@ -24076,7 +24076,7 @@
    "status": "draft"
   },
   "/dialog/oremerchant.config|/severe/glitch/default/1": {
-   "cs": "Frustrovaně. Kéž by se k mým žádostem přihlíželo.",
+   "cs": "Frustrovaně. Kéž by se na mé žádosti bral ohled.",
    "en": "Frustrated. I wish my requests were listened to.",
    "status": "draft"
   },
@@ -24301,7 +24301,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/converse/apex/apex/0": {
-   "cs": "Riskuješ, že ses sem vrátil, vyvrhelu.",
+   "cs": "Riskuješ, když ses sem vrátil, vyvrhelu.",
    "en": "You take a risk coming back here, pariah.",
    "status": "draft"
   },
@@ -24341,7 +24341,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/converse/avian/avian/0": {
-   "cs": "Zdravím, spolu-Aviane.",
+   "cs": "Zdravím, bratře Aviane.",
    "en": "Greetings, fellow Avian.",
    "status": "draft"
   },
@@ -24396,7 +24396,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/converse/glitch/avian/0": {
-   "cs": "Dotaz. Peří ti narůstá samo, nebo ho vyrábějí řemeslníci?",
+   "cs": "Tázavě. Peří ti narůstá samo, nebo ho vyrábějí řemeslníci?",
    "en": "Query. Does your plumage self-assemble, or is it constructed by artisans?",
    "status": "draft"
   },
@@ -24526,12 +24526,12 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/encourage/glitch/default/0": {
-   "cs": "Povzbuzení. Meč na ně!",
+   "cs": "Povzbudivě. Meč na ně!",
    "en": "Encourage. Put 'em to the sword!",
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/encourage/glitch/default/1": {
-   "cs": "Nadšení. Pomsti mě!",
+   "cs": "Nadšeně. Pomsti mě!",
    "en": "Excitement. Avenge me!",
    "status": "draft"
   },
@@ -24571,7 +24571,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/helpme/glitch/default/0": {
-   "cs": "Strach. Pomoc!",
+   "cs": "Vyděšeně. Pomoc!",
    "en": "Fear. Help me!",
    "status": "draft"
   },
@@ -24591,7 +24591,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/helpme/glitch/default/4": {
-   "cs": "Zděšeně. Zachraňte mě!",
+   "cs": "Zděšeně. Zachraň mě!",
    "en": "Terrified. Save me!",
    "status": "draft"
   },
@@ -24621,7 +24621,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/helpthem/glitch/default/0": {
-   "cs": "Strach. Pomozte někdo!",
+   "cs": "Vyděšeně. Pomozte někdo!",
    "en": "Fear. Somebody help!",
    "status": "draft"
   },
@@ -24636,7 +24636,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/helpthem/glitch/default/3": {
-   "cs": "Zděšeně. Zachraňte mě!",
+   "cs": "Zděšeně. Zachraň mě!",
    "en": "Terrified. Save me!",
    "status": "draft"
   },
@@ -24676,7 +24676,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/safe/floran/default/2": {
-   "cs": "Ti šťastní, že Floran nemá zbraň.",
+   "cs": "Oni mít sssstěstí, Floran nemá zbraň.",
    "en": "Them lucky Floran not have weapon.",
    "status": "draft"
   },
@@ -24706,12 +24706,12 @@
    "status": "draft"
   },
   "/dialog/peacekeeper.config|/attack/default/default/0": {
-   "cs": "Stůj, kde jsi, zákonolamný hlupáku!",
+   "cs": "Stůj, kde jsi, zákonolamný póvle!",
    "en": "Hold right where you are, law breaking dreg!",
    "status": "draft"
   },
   "/dialog/peacekeeper.config|/attack/glitch/default/0": {
-   "cs": "Poslušně. Odvedu tě do vesmírné díry!",
+   "cs": "Poslušně. Odvedu tě do vesmírného vězení!",
    "en": "Dutiful. I will take you to space jail!",
    "status": "draft"
   },
@@ -24741,7 +24741,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeper.config|/cheerOn/glitch/default/0": {
-   "cs": "Povzbuzující. Nasaďte jim pouta!",
+   "cs": "Povzbudivě. Nasaďte jim pouta!",
    "en": "Encouraging. Handcuff them!",
    "status": "draft"
   },
@@ -24751,7 +24751,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeper.config|/killedTarget/floran/default/0": {
-   "cs": "Zločinci sss měli se vzdát...",
+   "cs": "Zločinci sss se měli vzdát...",
    "en": "Criminalsss should have surrendered...",
    "status": "draft"
   },
@@ -24801,7 +24801,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeper.config|/reattack/glitch/default/0": {
-   "cs": "Agresivní. Tentokrát neunikneš.",
+   "cs": "Agresivně. Tentokrát neunikneš.",
    "en": "Aggressive. This time you will not escape.",
    "status": "draft"
   },
@@ -24921,7 +24921,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/default/default/13": {
-   "cs": "Je to jen mnou, nebo znak strážců míru vypadá jako velký usmívající se obličej? Už to nedokážu přestat vidět!",
+   "cs": "Jsem to jen já, nebo znak strážců míru vypadá jako velký usmívající se obličej? Už to nedokážu přestat vidět!",
    "en": "Is it just me, or does the Peacekeeper emblem look like a big smiling face? I can't unsee it!",
    "status": "draft"
   },
@@ -24936,7 +24936,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/default/default/3": {
-   "cs": "Vyšetřuju korporaci Letheia pro rozsáhlý podvod! Je to... velký případ.",
+   "cs": "Vyšetřuju korporaci Letheia kvůli masivnímu podvodu! Je to... velký případ.",
    "en": "I'm investigating the Letheia Corporation for massive fraud! It's a... Big case.",
    "status": "draft"
   },
@@ -25031,7 +25031,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/glitch/default/5": {
-   "cs": "Dychtivě. Kapitán vyzařuje sebevědomí. Jednou doufám, že budu aspoň poloviční inspirací jako on!",
+   "cs": "Dychtivě. Kapitán vyzařuje sebevědomí. Jednou doufám být aspoň napůl tak inspirující jako on!",
    "en": "Eager. The Captain exudes confidence. I one day hope to be even half as inspirational as he is!",
    "status": "draft"
   },
@@ -25086,7 +25086,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/novakid/default/0": {
-   "cs": "Jsem tady v okolí šerif... Vlastně jsem hodnost šerifa ještě nedosáhl.",
+   "cs": "Jsem tady v okolí šerif... Vlastně jsem hodnosti šerifa ještě nedosáhl.",
    "en": "I'm the Sheriff around these here parts.... Actually, I haven't quite reached Sheriff rank yet.",
    "status": "draft"
   },
@@ -25151,7 +25151,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/barter/trade/floran/default/0": {
-   "cs": "Díkysss za ssstuff, tady je <receivedItems> pro <questGiver>.",
+   "cs": "Díkysss za sssvěci, tady je <receivedItems> pro <questGiver>.",
    "en": "Thanksss for the ssstuff, here's <questGiver>'s <receivedItems>.",
    "status": "draft"
   },
@@ -25376,37 +25376,37 @@
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/avian/default/1": {
-   "cs": "Jaký hezký dar! Mohl bys ho dát někam k nám domů?",
+   "cs": "Jaký hezký dar! Mohl bys ho dát někam ke mně domů?",
    "en": "What a nice gift! Would you be able to put it somewhere in my home?",
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/default/default/0": {
-   "cs": "Tenhle dar by se mi hodil domů. Můžeš ho tam pro mě postavit?",
+   "cs": "Tenhle dar by u mě doma vypadal dobře. Můžeš ho tam pro mě umístit?",
    "en": "This gift would look good in my home. Can you place it in there for me?",
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/floran/default/0": {
-   "cs": "Floran má rád dar! Můžeš dát do Floranova domu, prosím?",
+   "cs": "Floran má rád dar! Můžeš ho dát do Floranova domu, prosím?",
    "en": "Floran likesss gift! Can you put it in Floran's house please?",
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/floran/default/1": {
-   "cs": "Dar je pro Florana dokonalý! Můžeš dát do Floranova domu?",
+   "cs": "Dar je pro Florana dokonalý! Můžeš ho dát do Floranova domu?",
    "en": "Gift is perfect for Floran! Can you put it in Floran's home?",
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/glitch/default/0": {
-   "cs": "Potěšeně. Jaký nádherný dar! Možná bys mi ho mohl umístit domů?",
+   "cs": "Potěšeně. Jaký nádherný dar! Možná bys mi ho mohl umístit u mě doma?",
    "en": "Delighted. What a wonderful gift! Perhaps you could place it in my home for me?",
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/glitch/default/1": {
-   "cs": "Vděčně. Ten dar je tak krásný, že ho musím vystavit. Mohl bys ho pro mě umístit domů?",
+   "cs": "Vděčně. Ten dar je tak krásný, že ho musím vystavit. Mohl bys ho pro mě umístit u mě doma?",
    "en": "Appreciative. This gift is so nice, I should show it off. Could you place it in my home for me?",
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/human/default/0": {
-   "cs": "Tenhle dar by se mi hodil domů. Můžeš ho tam pro mě postavit?",
+   "cs": "Tenhle dar by u mě doma vypadal dobře. Můžeš ho tam pro mě umístit?",
    "en": "This gift would look good in my home. Can you place it in there for me?",
    "status": "draft"
   },
@@ -25416,7 +25416,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/hylotl/default/0": {
-   "cs": "To je od tebe milé, že jsi mi ten dar doručil! Mohl bys ho pro mě umístit domů?",
+   "cs": "To je od tebe milé, že jsi mi ten dar doručil! Mohl bys ho pro mě umístit u mě doma?",
    "en": "How kind of you to deliver this gift! Could you place it in my home for me?",
    "status": "draft"
   },
@@ -25431,7 +25431,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/bribe/requestAdditionToHouse/novakid/default/1": {
-   "cs": "Jaké to báječné gesto! Mohl bys ho pro mě umístit domů?",
+   "cs": "Jaké to báječné gesto! Mohl bys ho pro mě umístit u mě doma?",
    "en": "What a mighty fine gesture this gift is! Could you place it in my home for me?",
    "status": "draft"
   },
@@ -25766,7 +25766,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/extort/giftProvided/glitch/default/0": {
-   "cs": "Zkamenělý strachy. Nechci být zraněn! Vezmi si můj <item>, jestli ho potřebuješ!",
+   "cs": "Strnule. Nechci být zraněn! Vezmi si můj <item>, jestli ho potřebuješ!",
    "en": "Petrified. I don't want to get hurt! Take my <item> if that's what you need!",
    "status": "draft"
   },
@@ -25971,37 +25971,37 @@
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/avian/default/1": {
-   "cs": "Jaký hezký dar! Mohl bys ho dát někam k nám domů?",
+   "cs": "Jaký hezký dar! Mohl bys ho dát někam ke mně domů?",
    "en": "What a nice gift! Would you be able to put it somewhere in my home?",
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/default/default/0": {
-   "cs": "Tenhle dar by se mi hodil domů. Můžeš ho tam pro mě postavit?",
+   "cs": "Tenhle dar by u mě doma vypadal dobře. Můžeš ho tam pro mě umístit?",
    "en": "This gift would look good in my home. Can you place it in there for me?",
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/floran/default/0": {
-   "cs": "Floran má rád dar! Můžeš dát do Floranova domu, prosím?",
+   "cs": "Floran má rád dar! Můžeš ho dát do Floranova domu, prosím?",
    "en": "Floran likesss gift! Can you put it in Floran's house please?",
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/floran/default/1": {
-   "cs": "Dar je pro Florana dokonalý! Můžeš dát do Floranova domu?",
+   "cs": "Dar je pro Florana dokonalý! Můžeš ho dát do Floranova domu?",
    "en": "Gift is perfect for Floran! Can you put it in Floran's home?",
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/glitch/default/0": {
-   "cs": "Potěšeně. Jaký nádherný dar! Možná bys mi ho mohl umístit domů?",
+   "cs": "Potěšeně. Jaký nádherný dar! Možná bys mi ho mohl umístit u mě doma?",
    "en": "Delighted. What a wonderful gift! Perhaps you could place it in my home for me?",
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/glitch/default/1": {
-   "cs": "Vděčně. Ten dar je tak krásný, že ho musím vystavit. Mohl bys ho pro mě umístit domů?",
+   "cs": "Vděčně. Ten dar je tak krásný, že ho musím vystavit. Mohl bys ho pro mě umístit u mě doma?",
    "en": "Appreciative. This gift is so nice, I should show it off. Could you place it in my home for me?",
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/human/default/0": {
-   "cs": "Tenhle dar by se mi hodil domů. Můžeš ho tam pro mě umístit?",
+   "cs": "Tenhle dar by u mě doma vypadal dobře. Můžeš ho tam pro mě umístit?",
    "en": "This gift would look good in my house. Can you place it in there for me?",
    "status": "draft"
   },
@@ -26011,7 +26011,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/hylotl/default/0": {
-   "cs": "To je od tebe milé, že jsi mi ten dar doručil! Mohl bys ho pro mě umístit domů?",
+   "cs": "To je od tebe milé, že jsi mi ten dar doručil! Mohl bys ho pro mě umístit u mě doma?",
    "en": "How kind of you to deliver this gift! Could you place it in my home for me?",
    "status": "draft"
   },
@@ -26026,7 +26026,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/gift/requestAdditionToHouse/novakid/default/1": {
-   "cs": "Jaké to báječné gesto! Mohl bys ho pro mě umístit domů?",
+   "cs": "Jaké to báječné gesto! Mohl bys ho pro mě umístit u mě doma?",
    "en": "What a mighty fine gesture this gift is! Could you place it in my home for me?",
    "status": "draft"
   },
@@ -26056,7 +26056,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/hat/crafted/floran/default/0": {
-   "cs": "Hotovo! Odnessseš prosím balík k <questGiver> za Florana.",
+   "cs": "Hotovo! Odnes prosssím balík k <questGiver> za Florana.",
    "en": "Finished! Pleasse take parcel to <questGiver> for Floran.",
    "status": "draft"
   },
@@ -26091,7 +26091,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/hat/crafted/hylotl/default/1": {
-   "cs": "Báječné! Nekocháš se mou řemeslnou prací? Teď, mohl bys odnést balík k <questGiver>?",
+   "cs": "Báječné! Nekocháš se mou řemeslnou prací? Teď bys mohl odnést balík k <questGiver>?",
    "en": "Wonderful! Don't you admire my craftsmanship? Now, could you take the parcel to <questGiver>?",
    "status": "draft"
   },
@@ -26206,7 +26206,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/helmet/crafted/floran/default/0": {
-   "cs": "Hotovo! Odnessseš prosím balík k <questGiver> za Florana.",
+   "cs": "Hotovo! Odnes prosssím balík k <questGiver> za Florana.",
    "en": "Finished! Pleasse take parcel to <questGiver> for Floran.",
    "status": "draft"
   },
@@ -26241,7 +26241,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/helmet/crafted/hylotl/default/1": {
-   "cs": "Báječné! Nekocháš se mou řemeslnou prací? Teď, mohl bys odnést balík k <questGiver>?",
+   "cs": "Báječné! Nekocháš se mou řemeslnou prací? Teď bys mohl odnést balík k <questGiver>?",
    "en": "Wonderful! Don't you admire my craftsmanship? Now, could you take the parcel to <questGiver>?",
    "status": "draft"
   },
@@ -26761,7 +26761,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/kill_npcs/assistantIntro/hylotl/default/1": {
-   "cs": "Zdravím tě, budeme bojovat bok po boku, <questGiver> mě požádal, abych ti na výpravě pomohl.",
+   "cs": "Zdravím tě! Budeme bojovat bok po boku, <questGiver> mě totiž požádal, abych ti na výpravě pomohl.",
    "en": "Hello there - we are to battle side-by-side, as <questGiver> requested I help you on your quest.",
    "status": "draft"
   },
@@ -26791,7 +26791,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/new_stock/trade/floran/default/0": {
-   "cs": "Děkuji za ssstuff. Tady je balík pro <questGiver>, neztrať ho!",
+   "cs": "Díky za sssvěci. Tady je balík pro <questGiver>, neztrať ho!",
    "en": "Thank you for the sstuff. Here's <questGiver>'s parcel, don't lose it!",
    "status": "draft"
   },
@@ -27006,12 +27006,12 @@
    "status": "draft"
   },
   "/dialog/rebel.config|/attack/default/default/0": {
-   "cs": "Stůj pevně, vojáku!",
+   "cs": "Stůj v pozoru, vojáku!",
    "en": "Stand sharp, soldier!",
    "status": "draft"
   },
   "/dialog/scientist.config|/attack/apex/default/0": {
-   "cs": "Rebelští vojáci se infiltrují! Poplach!",
+   "cs": "Rebelští vojáci pronikají dovnitř! Poplach!",
    "en": "Rebel soldiers are infiltrating! Alert!",
    "status": "draft"
   },
@@ -27281,7 +27281,7 @@
    "status": "draft"
   },
   "/dialog/shipcrew.config|/converse/floran/floran/0": {
-   "cs": "Další Floran přítel pro Florana! Ve vesmíru je sameček osamělý, Floran by měl zůstat!",
+   "cs": "Další Floran přítel pro Florana! Ve vesmíru je osamělo, Floran by měl zůstat!",
    "en": "Another Floran friend for Floran! Ssspace gets lonely, Floran should ssstay!",
    "status": "draft"
   },
@@ -27401,7 +27401,7 @@
    "status": "draft"
   },
   "/dialog/shipcrew.config|/converse/hylotl/hylotl/0": {
-   "cs": "Vždycky uklidní vidět přátelskou tvář se třemi očima. Cítěte se tu jako doma.",
+   "cs": "Vždycky uklidní vidět přátelskou tvář se třemi očima. Udělej si tu pohodlí.",
    "en": "It is always calming to see a friendly, three-eyed face. Make yourself at home.",
    "status": "draft"
   },
@@ -27561,7 +27561,7 @@
    "status": "draft"
   },
   "/dialog/shipcrew.config|/converse/penguin/default/7": {
-   "cs": "Nenarazi si hlavu o strop, kámo!",
+   "cs": "Nenaraz si hlavu o strop, kámo!",
    "en": "Don't bump your head on the ceiling, pal!",
    "status": "draft"
   },
@@ -27996,7 +27996,7 @@
    "status": "draft"
   },
   "/dialog/sniper.config|/attack/floran/default/2": {
-   "cs": "Floran tě prosssdírkuje dírami!",
+   "cs": "Floran tě prosssdírkuje!",
    "en": "Floran fill you with holesss!",
    "status": "draft"
   },
@@ -28131,7 +28131,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/apex/apex/5": {
-   "cs": "Máš v sobě něco... touhu po cestách?",
+   "cs": "Něco na tobě je... touha po cestách?",
    "en": "You have a look about you - A look of... Wanderlust?",
    "status": "draft"
   },
@@ -28186,7 +28186,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/apex/default/4": {
-   "cs": "Máš v sobě něco... touhu po cestách?",
+   "cs": "Něco na tobě je... touha po cestách?",
    "en": "You have a look about you - A look of... Wanderlust?",
    "status": "draft"
   },
@@ -28351,7 +28351,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/default/default/9": {
-   "cs": "Ve vesmíru tě nikdo neuslyší... stěžovat si, že se nudíš.",
+   "cs": "Ve vesmíru tě nikdo neuslyší... jak si stěžuješ, že se nudíš.",
    "en": "In space, no one can hear you... Complain that you're bored.",
    "status": "draft"
   },
@@ -28371,7 +28371,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/default/human/11": {
-   "cs": "Ve vesmíru tě nikdo neuslyší... stěžovat si, že se nudíš.",
+   "cs": "Ve vesmíru tě nikdo neuslyší... jak si stěžuješ, že se nudíš.",
    "en": "In space, no one can hear you... Complain that you're bored.",
    "status": "draft"
   },
@@ -28431,7 +28431,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/floran/default/1": {
-   "cs": "Floranův zelenoprst naučil Florana o cestování vesmírem. Teď Floran žijesss na nebi!",
+   "cs": "Floranův zelenoprst naučil Florana cestovat vesmírem. Teď Floran žijesss na nebi!",
    "en": "Floran's Greenfinger taught Floran about ssspace travel. Now Floran livesss in sssky!",
    "status": "draft"
   },
@@ -28476,7 +28476,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/floran/floran/2": {
-   "cs": "Floranův zelenoprst naučil Florana o cestování vesmírem. Teď Floran žijesss na nebi!",
+   "cs": "Floranův zelenoprst naučil Florana cestovat vesmírem. Teď Floran žijesss na nebi!",
    "en": "Floran's Greenfinger taught Floran about ssspace travel. Now Floran livesss in sssky!",
    "status": "draft"
   },
@@ -28581,7 +28581,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/glitch/glitch/5": {
-   "cs": "Přátelsky. Vítej, druhu Glitchi! Jsem <selfname>. Přeji ti šťastnou cestu.",
+   "cs": "Přátelsky. Vítej, bratře Glitchi! Jsem <selfname>. Přeji ti šťastnou cestu.",
    "en": "Amicable. Welcome, fellow Glitch! I am <selfname>. I wish you well on your travels.",
    "status": "draft"
   },
@@ -28636,7 +28636,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/hylotl/default/3": {
-   "cs": "Přišel jsem do vesmíru hledat umělecké inspirace mezi hvězdami...",
+   "cs": "Přišel jsem do vesmíru hledat uměleckou inspiraci mezi hvězdami...",
    "en": "I have come to space to find artistic inspiration among the stars...",
    "status": "draft"
   },
@@ -28651,7 +28651,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/hylotl/default/6": {
-   "cs": "Možná jsem už nesmírně inteligentní, ale tady ve vesmíru se možná dá naučit ještě víc!",
+   "cs": "Už teď jsem nesmírně inteligentní, ale tady ve vesmíru se snad dá naučit ještě víc!",
    "en": "I may already be incredibly intelligent, but there is potentially even more to learn out here in space!",
    "status": "draft"
   },
@@ -28721,7 +28721,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/hylotl/hylotl/5": {
-   "cs": "Přišel jsem do vesmíru hledat umělecké inspirace mezi hvězdami...",
+   "cs": "Přišel jsem do vesmíru hledat uměleckou inspiraci mezi hvězdami...",
    "en": "I have come to space to find artistic inspiration among the stars...",
    "status": "draft"
   },
@@ -28736,7 +28736,7 @@
    "status": "draft"
   },
   "/dialog/spaceconverse.config|/converse/hylotl/hylotl/8": {
-   "cs": "Možná jsem už nesmírně inteligentní, ale tady ve vesmíru se možná dá naučit ještě víc!",
+   "cs": "Už teď jsem nesmírně inteligentní, ale tady ve vesmíru se snad dá naučit ještě víc!",
    "en": "I may already be incredibly intelligent, but there is potentially even more to learn out here in space!",
    "status": "draft"
   },
@@ -28836,7 +28836,7 @@
    "status": "draft"
   },
   "/dialog/spacehero.config|/attack/default/default/0": {
-   "cs": "BOJOVÉ... PRŮRAZ! ZA VELKOU SPRAVEDLNOST!",
+   "cs": "BOJOVÝ... PRŮRAZ! ZA VELKOU SPRAVEDLNOST!",
    "en": "BATTLE... BREAK! FOR GREAT JUSTICE!",
    "status": "draft"
   },
@@ -29026,7 +29026,7 @@
    "status": "draft"
   },
   "/dialog/thief.config|/accuse/human/default/1": {
-   "cs": "Co to hraješ? Nemůžeš jen tak krást!",
+   "cs": "Co to vyvádíš? Nemůžeš jen tak krást!",
    "en": "What're you playing at? You can't go about stealing!",
    "status": "draft"
   },
@@ -59301,7 +59301,7 @@
    "status": "draft"
   },
   "/npcs/arena/arenapyro.npctype|/scriptConfig/dialog/lostTarget/default/default/0": {
-   "cs": "Není místa, kam bys šel a mé plameny by tam nedosáhly!",
+   "cs": "Není místa, kam bys utekl, aby tam mé plameny nedosáhly!",
    "en": "There is no where you go my flames cannot reach!",
    "status": "draft"
   },
@@ -59381,7 +59381,7 @@
    "status": "draft"
   },
   "/npcs/bandit.npctype|/scriptConfig/dialog/attack/human/default/6": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -59466,7 +59466,7 @@
    "status": "draft"
   },
   "/npcs/biome/forestvillager.npctype|/scriptConfig/dialog/converse/floran/human/1": {
-   "cs": "Žít jedno s přírodou, to je život pro mě!",
+   "cs": "Žít v souladu s přírodou, to je život pro mě!",
    "en": "Living one with nature iss the life for me!",
    "status": "draft"
   },
@@ -59481,7 +59481,7 @@
    "status": "draft"
   },
   "/npcs/biome/foundryguard.npctype|/scriptConfig/dialog/converse/apex/default/0": {
-   "cs": "Tak zesílil jsem, že mě v páce neporazí ani Velký Opičák!",
+   "cs": "Zesílil jsem tak, že mě v páce neporazí ani Velký Opičák!",
    "en": "I have gotten so strong that not even Big Ape could beat me in an arm wrestle!",
    "status": "draft"
   },
@@ -59581,7 +59581,7 @@
    "status": "draft"
   },
   "/npcs/biome/foundryworker.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Nemiluješ ten zdejší zápach? Je to trochu jako pálený toast.",
+   "cs": "Nemáš rád tu zdejší vůni? Je to trochu jako připálený toast.",
    "en": "Don't you love the smell here? It's kind of like burning toast.",
    "status": "draft"
   },
@@ -59616,7 +59616,7 @@
    "status": "draft"
   },
   "/npcs/biome/greenfinger.npctype|/scriptConfig/dialog/converse/default/apex/0": {
-   "cs": "Ahoj, opičáku, já jsem Zelenoprst tohoto kmene. Neviň je, když se trochu rozjaří, takové Floranové prossstě jsou!",
+   "cs": "Ahoj, opičáku, já jsem zelenoprst tohoto kmene. Neviň je, když se trochu rozjaří, takové Floranové prossstě jsou!",
    "en": "Hello ape, I am thisss tribe's Greenfinger. Don't blame them if they get a bit exciteable, that's jussst how Floran are!",
    "status": "draft"
   },
@@ -59661,7 +59661,7 @@
    "status": "draft"
   },
   "/npcs/biome/greenfinger.npctype|/scriptConfig/dialog/converse/default/floran/0": {
-   "cs": "Floran, bratře! Já jsem zelenoprst tohoto kmene. Vypadáš, že jsi hodně daleko od svého kmene, příteli.",
+   "cs": "Floran, bratře! Já jsem zelenoprst tohoto kmene. Vypadáš, jako bys byl hodně daleko od svého kmene, příteli.",
    "en": "Fellow Floran! I am thisss tribe's Greenfinger. You look like you a long way from your own tribe, friend.",
    "status": "draft"
   },
@@ -59706,7 +59706,7 @@
    "status": "draft"
   },
   "/npcs/biome/greenfinger.npctype|/scriptConfig/dialog/converse/default/hylotl/0": {
-   "cs": "Ahoj, Hylotle, já jsem zelenoprst tohoto kmene. Chápu, že se váš lid naší rasy bojí, ale tady se nemáš čeho bát.",
+   "cs": "Ahoj, Hylotle, já jsem zelenoprst tohoto kmene. Chápu, že se váš lid našeho druhu bojí, ale tady se nemáš čeho bát.",
    "en": "Hello Hylotl, I am thisss tribe's Greenfinger. It iss my understanding that your people fear our kind, but you have nothing to fear here.",
    "status": "draft"
   },
@@ -59816,7 +59816,7 @@
    "status": "draft"
   },
   "/npcs/biome/maskedguard.npctype|/scriptConfig/dialog/converse/apex/default/0": {
-   "cs": "Tak zesílil jsem, že mě v páce neporazí ani Velký Opičák!",
+   "cs": "Zesílil jsem tak, že mě v páce neporazí ani Velký Opičák!",
    "en": "I have gotten so strong that not even Big Ape could beat me in an arm wrestle!",
    "status": "draft"
   },
@@ -59926,7 +59926,7 @@
    "status": "draft"
   },
   "/npcs/biome/snowvillager.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Venku je pěkná zima, ale někdy je ještě větší!",
+   "cs": "Venku je pěkná zima, ale někdy bývá ještě větší zima!",
    "en": "It's pretty cold out, but it sometimes gets even colder than this!",
    "status": "draft"
   },
@@ -60061,7 +60061,7 @@
    "status": "draft"
   },
   "/npcs/blacksmith.npctype|/scriptConfig/dialog/attack/glitch/default/0": {
-   "cs": "Zasmušile. Vy mladí vždycky působíte potíže!",
+   "cs": "Zasmušile. Vy mladí vždycky děláte potíže!",
    "en": "Curmudgeonly. You young'uns are always causin' trouble!",
    "status": "draft"
   },
@@ -60071,7 +60071,7 @@
    "status": "draft"
   },
   "/npcs/blacksmith.npctype|/scriptConfig/dialog/attack/glitch/default/2": {
-   "cs": "Rozmrzele. Ze mě si legraci dělat nebudeš!",
+   "cs": "Rozzlobeně. Ze mě si legraci dělat nebudeš!",
    "en": "Cross. You'll not make a mockery o' me!",
    "status": "draft"
   },
@@ -60096,7 +60096,7 @@
    "status": "draft"
   },
   "/npcs/blacksmith.npctype|/scriptConfig/dialog/attack/glitch/default/7": {
-   "cs": "Rozmrzelý. Vypadá to, že tě budu muset naučit lekci.",
+   "cs": "Podrážděně. Vypadá to, že ti budu muset dát lekci.",
    "en": "Bad-tempered. Looks like I'll have to teach ye a lesson.",
    "status": "draft"
   },
@@ -60276,7 +60276,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/follow/penguin/default/0": {
-   "cs": "Dobře, jsem připraven, kolébám se.",
+   "cs": "Dobře, připraven, kolébej se.",
    "en": "Okay, I'm ready, waddle on.",
    "status": "draft"
   },
@@ -60296,7 +60296,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/offer/apex/default/0": {
-   "cs": "Pokud se přidám k tvé posádce, ochráníš mě před Velkou opicí?",
+   "cs": "Pokud se přidám k tvé posádce, ochráníš mě před Velkým Opičákem?",
    "en": "If I join your crew, can you protect me from Big Ape?",
    "status": "draft"
   },
@@ -60356,12 +60356,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/offer/floran/default/0": {
-   "cs": "Floran chce se přidat k posádce lodi!",
+   "cs": "Floran se chce přidat k posádce lodi!",
    "en": "Floran wantss to join ship crew!",
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/offer/floran/default/1": {
-   "cs": "Floran zajímá dlouhodobé zaměssstnání. Dáš Floranovi práci?",
+   "cs": "Floran by měl zájem o dlouhodobé zaměssstnání. Dáš Floranovi práci?",
    "en": "Floran interesssted in long term employment. Can you give Floran a job?",
    "status": "draft"
   },
@@ -60441,7 +60441,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/offer/penguin/default/4": {
-   "cs": "Nemáte taky pocit, že v poslední době byly nějaké kosmické turbulence?",
+   "cs": "Nemáš taky pocit, že v poslední době byly nějaké kosmické turbulence?",
    "en": "Anyone else feel like there's been some cosmic turbulence lately?",
    "status": "draft"
   },
@@ -60646,7 +60646,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/0": {
-   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlounem!",
+   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlými chlapy!",
    "en": "I'll be here for you if you need someone to help you fight bad guys!",
    "status": "draft"
   },
@@ -60771,17 +60771,17 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/0": {
-   "cs": "Floran by měl sstát tady?",
+   "cs": "Floran by měl zůsssstat tady?",
    "en": "Floran should sstay here?",
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/1": {
-   "cs": "Floran tu sstane.",
+   "cs": "Floran tu zůsssstane.",
    "en": "Floran will sstay here.",
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/2": {
-   "cs": "Floran sstane tedy...",
+   "cs": "Floran tedy zůsssstane...",
    "en": "Floran will sstay, then...",
    "status": "draft"
   },
@@ -60796,12 +60796,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/2": {
-   "cs": "Přívětivě. Zůstanu tady, jestli chceš, kapitáne.",
+   "cs": "Přátelsky. Zůstanu tady, jestli chceš, kapitáne.",
    "en": "Amicable.  I will remain here if you want me to, captain.",
    "status": "draft"
   },
   "/npcs/crew/crewmember.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/3": {
-   "cs": "Přívětivě. Mohu tu zůstat, jestli chceš, kapitáne.",
+   "cs": "Vstřícně. Mohu tu zůstat, jestli chceš, kapitáne.",
    "en": "Agreeable. I can stay here if you prefer, captain.",
    "status": "draft"
   },
@@ -60906,7 +60906,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberchemist.npctype|/scriptConfig/dialog/crewmember/combatBenefit/novakid/default/2": {
-   "cs": "Vypadá to, že se chystáš pro pomocnou ruku!",
+   "cs": "Vypadá to, že ti pomocná ruka přijde vhod!",
    "en": "Looks like yer fixin' for a helpin' hand!",
    "status": "draft"
   },
@@ -61076,7 +61076,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/apex/default/0": {
-   "cs": "Potřebuju se někde schovat. Prosím, nevyděj mě! Můžu se místo toho přidat k tvé posádce?",
+   "cs": "Potřebuju se někde schovat. Prosím, nevydávej mě! Můžu se místo toho přidat k tvé posádce?",
    "en": "I need to lay low. Please don't turn me in! Can I join your crew instead?",
    "status": "draft"
   },
@@ -61091,7 +61091,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/apex/default/3": {
-   "cs": "Nechci ti ublížit, jenom se potřebuju schovat. Můžu se k tobě zdarma svézt?",
+   "cs": "Nechci ti ublížit, jenom se potřebuju schovat. Můžu se s tebou tajně svézt?",
    "en": "I don't want to hurt you, I just need to lay low. Can I stow away with you?",
    "status": "draft"
   },
@@ -61111,7 +61111,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/avian/default/0": {
-   "cs": "Potřebuju se schovat! Prosím, nevyděj mě, můžu se místo toho přidat k tvé posádce?",
+   "cs": "Potřebuju se schovat! Prosím, nevydávej mě, můžu se místo toho přidat k tvé posádce?",
    "en": "I need to lay low! Please don't turn me in, can I join your crew instead?",
    "status": "draft"
   },
@@ -61126,7 +61126,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/avian/default/3": {
-   "cs": "Nechci ti ublížit, jenom se potřebuju schovat! Můžu se k tobě zdarma svézt?",
+   "cs": "Nechci ti ublížit, jenom se potřebuju schovat! Můžu se s tebou tajně svézt?",
    "en": "I don't want to hurt you, I just need to lay low! Can I stow away with you?",
    "status": "draft"
   },
@@ -61146,7 +61146,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/default/default/0": {
-   "cs": "Potřebuju se schovat! Prosím, nevyděj mě, můžu se místo toho přidat k tvé posádce?",
+   "cs": "Potřebuju se schovat! Prosím, nevydávej mě, můžu se místo toho přidat k tvé posádce?",
    "en": "I need to lay low! Please don't turn me in, can I join your crew instead?",
    "status": "draft"
   },
@@ -61161,7 +61161,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/default/default/3": {
-   "cs": "Nechci ti ublížit, jenom se potřebuju schovat! Můžu se k tobě zdarma svézt?",
+   "cs": "Nechci ti ublížit, jenom se potřebuju schovat! Můžu se s tebou tajně svézt?",
    "en": "I don't want to hurt you, I just need to lay low! Can I stow away with you?",
    "status": "draft"
   },
@@ -61191,7 +61191,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/floran/default/2": {
-   "cs": "Floran se sssschovává před nějakými lidmi! Pomůžeš Floranovi, nechceš ho nechat schovat se na lodi?",
+   "cs": "Floran se ssschovává před nějakými lidmi! Pomůžeš Floranovi, nechceš ho nechat schovat se na lodi?",
    "en": "Floran isss laying low from some people! Can you help Floran out, maybe let Floran ssstow away on your ship?",
    "status": "draft"
   },
@@ -61211,12 +61211,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/floran/default/6": {
-   "cs": "Floran se potřebuje schovat! Prosím, nevyděj Florana... Floran bude pro tebe pracovat.",
+   "cs": "Floran se potřebuje schovat! Prosím, nevydávej Florana... Floran bude pro tebe pracovat.",
    "en": "Floran needs to lay low! Please don't turn Floran in... Floran will work for you.",
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/0": {
-   "cs": "Zoufale. Potřebuju se schovat! Prosím, nevyděj mě, můžu se místo toho přidat k tvé posádce?",
+   "cs": "Zoufale. Potřebuju se schovat! Prosím, nevydávej mě, můžu se místo toho přidat k tvé posádce?",
    "en": "Desperate. I need to lay low! Please don't turn me in, can I join your crew instead?",
    "status": "draft"
   },
@@ -61231,7 +61231,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Zoufale. Nechci ti ublížit, jenom se potřebuju schovat! Můžu se k tobě zdarma svézt?",
+   "cs": "Zoufale. Nechci ti ublížit, jenom se potřebuju schovat! Můžu se s tebou tajně svézt?",
    "en": "Desperate. I don't want to hurt you, I just need to lay low! Can I stow away with you?",
    "status": "draft"
   },
@@ -61251,7 +61251,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/hylotl/default/0": {
-   "cs": "Potřebuju se schovat! Prosím, nevyděj mě, můžu se místo toho přidat k tvé posádce?",
+   "cs": "Potřebuju se schovat! Prosím, nevydávej mě, můžu se místo toho přidat k tvé posádce?",
    "en": "I need to lay low! Please don't turn me in, can I join your crew instead?",
    "status": "draft"
   },
@@ -61266,7 +61266,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberoutlaw.npctype|/scriptConfig/dialog/crewmember/offer/hylotl/default/3": {
-   "cs": "Nechci ti ublížit, jenom se potřebuju schovat! Můžu se k tobě zdarma svézt?",
+   "cs": "Nechci ti ublížit, jenom se potřebuju schovat! Můžu se s tebou tajně svézt?",
    "en": "I don't want to hurt you, I just need to lay low! Can I stow away with you?",
    "status": "draft"
   },
@@ -61431,7 +61431,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembertailor.npctype|/scriptConfig/dialog/converse/floran/default/1": {
-   "cs": "Floran je ohromen tvým smyslem pro sssstyl!",
+   "cs": "Floran je ohromen tvým smyslem pro ssstyl!",
    "en": "Floran impressed with your sense of ssstyle!",
    "status": "draft"
   },
@@ -61456,7 +61456,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembertailor.npctype|/scriptConfig/dialog/converse/novakid/default/0": {
-   "cs": "Vypadáš ostrý jak ocelová třmenová, parťáku!",
+   "cs": "Vypadáš ostře jak ocelový třmen, parťáku!",
    "en": "Yer lookin' as sharp as a steel stirrup, partner!",
    "status": "draft"
   },
@@ -62131,7 +62131,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/aviannativevillage/stargazer.npctype|/dialog/converse/avian/avian/0": {
-   "cs": "Poslouchej, Aviane, slovo Kluexovo! Třes se před jeho okřídlenou mocí! Žasni nad jeho pařátatým soucitem!",
+   "cs": "Poslouchej, Aviane, slovo Kluexovo! Třes se před jeho okřídlenou mocí! Žasni nad jeho pařátnatým soucitem!",
    "en": "Listen, fellow Avian, to the word of Kluex! Tremble at his winged might! Marvel at his clawed compassion!",
    "status": "draft"
   },
@@ -62156,7 +62156,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/aviannativevillage/stargazer.npctype|/dialog/converse/avian/default/0": {
-   "cs": "Poslouchej, cizinče, slovo Kluexovo! Třes se před jeho okřídlenou mocí! Žasni nad jeho pařátatým soucitem!",
+   "cs": "Poslouchej, cizinče, slovo Kluexovo! Třes se před jeho okřídlenou mocí! Žasni nad jeho pařátnatým soucitem!",
    "en": "Listen, stranger, to the word of Kluex! Tremble at his winged might! Marvel at his clawed compassion!",
    "status": "draft"
   },
@@ -62336,7 +62336,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/evilfortress/evilknight.npctype|/scriptConfig/dialog/attack/glitch/default/2": {
-   "cs": "Agresivní. Díval ses na mě nějak divně?",
+   "cs": "Agresivně. Díval ses na mě nějak divně?",
    "en": "Aggressive. Did you just look at me funny?",
    "status": "draft"
   },
@@ -62381,7 +62381,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/evilfortress/executioner.npctype|/scriptConfig/dialog/attack/glitch/default/1": {
-   "cs": "Agresivní. Díval ses na mě nějak divně?",
+   "cs": "Agresivně. Díval ses na mě nějak divně?",
    "en": "Aggressive. Did you just look at me funny?",
    "status": "draft"
   },
@@ -62411,7 +62411,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/glitchcastle/castlelord.npctype|/scriptConfig/dialog/attack/glitch/2": {
-   "cs": "Zděšeně. Jsem moc mladý na smrt!",
+   "cs": "Strnule. Jsem moc mladý na smrt!",
    "en": "Petrified. I'm too young to die!",
    "status": "draft"
   },
@@ -62436,7 +62436,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/glitchcastle/castlelord.npctype|/scriptConfig/dialog/attack/glitch/7": {
-   "cs": "Agresivní. Z tohoto místa odejdeš... po kouskách!",
+   "cs": "Agresivně. Z tohoto místa odejdeš... po kouskách!",
    "en": "Aggressive. You will leave this place... in pieces!",
    "status": "draft"
   },
@@ -62456,7 +62456,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/glitchcastle/friendlycastlelord.npctype|/scriptConfig/dialog/attack/glitch/2": {
-   "cs": "Zděšeně. Jsem moc mladý na smrt!",
+   "cs": "Strnule. Jsem moc mladý na smrt!",
    "en": "Petrified. I'm too young to die!",
    "status": "draft"
   },
@@ -62481,7 +62481,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/glitchcastle/friendlycastlelord.npctype|/scriptConfig/dialog/attack/glitch/7": {
-   "cs": "Agresivní. Z tohoto místa odejdeš... po kouskách!",
+   "cs": "Agresivně. Z tohoto místa odejdeš... po kouskách!",
    "en": "Aggressive. You will leave this place... in pieces!",
    "status": "draft"
   },
@@ -62596,7 +62596,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/humanprison/prisonbruiser.npctype|/scriptConfig/dialog/attack/human/default/4": {
-   "cs": "Šel jsi sem? Velká chyba.",
+   "cs": "Žes sem lezl? Velká chyba.",
    "en": "Comin' ere? Big Mistake.",
    "status": "draft"
   },
@@ -62646,7 +62646,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/hylotloceancity/chefmerchant.npctype|/scriptConfig/dialog/merchant/end/avian/default/1": {
-   "cs": "Vždy potěšení. Užij si jídlo!",
+   "cs": "Vždy je to potěšení. Užij si jídlo!",
    "en": "Always a pleasure. Enjoy the food!",
    "status": "draft"
   },
@@ -62681,7 +62681,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/hylotloceancity/chefmerchant.npctype|/scriptConfig/dialog/merchant/end/glitch/default/1": {
-   "cs": "Povzbuzení. Jdi a nech si vyhládnout.",
+   "cs": "Povzbudivě. Jdi a nech si vyhládnout.",
    "en": "Encouraging. Go forth and become hungry.",
    "status": "draft"
   },
@@ -62806,7 +62806,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/hylotloceancity/chefmerchant.npctype|/scriptConfig/dialog/merchant/start/floran/default/3": {
-   "cs": "Vypadáš jako sslabý lovec, tak Floran prodá ti večeři.",
+   "cs": "Vypadáš jako sslabý lovec, tak Floran ti sssprodá večeři.",
    "en": "You look like poor hunter, so Floran ssell you dinner.",
    "status": "draft"
   },
@@ -62836,7 +62836,7 @@
    "status": "draft"
   },
   "/npcs/dungeon/hylotloceancity/chefmerchant.npctype|/scriptConfig/dialog/merchant/start/glitch/default/4": {
-   "cs": "Hrdost. Glitch pěstuje nejlepší úrodu.",
+   "cs": "Hrdě. Glitch pěstuje nejlepší úrodu.",
    "en": "Proud. Glitch grow the best produce.",
    "status": "draft"
   },
@@ -63111,7 +63111,7 @@
    "status": "draft"
   },
   "/npcs/friendlyguard.npctype|/scriptConfig/dialog/hail/apex/default/2": {
-   "cs": "Nebojte se, oblast je zabezpečená.",
+   "cs": "Neboj se, oblast je zabezpečená.",
    "en": "Do not worry, the area is secure.",
    "status": "draft"
   },
@@ -63251,7 +63251,7 @@
    "status": "draft"
   },
   "/npcs/furniture/astronaut.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Touha skočit do neznáma vesmírného letce, jako jsem já, nikdy neopustí...",
+   "cs": "Touha skočit do neznáma nikdy neopustí vesmírného letce, jako jsem já...",
    "en": "That urge to leap into the unknown never leaves an astronaut like myself...",
    "status": "draft"
   },
@@ -63336,12 +63336,12 @@
    "status": "draft"
   },
   "/npcs/furniture/egyptian.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Až konečně vystoupím z tohoto smrtelného těla, prosím, pohřběte mě s množstvím drahých věcí.",
+   "cs": "Až konečně vystoupím z tohoto smrtelného těla, prosím, pohřbi mě s množstvím drahých věcí.",
    "en": "When I finally ascend from this mortal form, please bury me with lots of expensive belongings.",
    "status": "draft"
   },
   "/npcs/furniture/egyptian.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Chceš-li znát tajemství mé nekonečné sebejistoty, je to tím, že jsem v tajnosti nesmrtelné božstvo vtělené do těla.",
+   "cs": "Jestli chceš znát tajemství mé nekonečné sebejistoty, je to tím, že jsem tajně nesmrtelné božstvo, které se vtělilo.",
    "en": "If you want to know the secret behind my boundless confidence, it is that I am secretly an immortal deity made flesh.",
    "status": "draft"
   },
@@ -63406,7 +63406,7 @@
    "status": "draft"
   },
   "/npcs/furniture/gothic.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Ponurý. Tento vesmír je síť utkaná ze skryté temnoty.",
+   "cs": "Ponuře. Tento vesmír je síť utkaná ze skryté temnoty.",
    "en": "Gloomy. This universe is a web woven of hidden darkness.",
    "status": "draft"
   },
@@ -63466,7 +63466,7 @@
    "status": "draft"
   },
   "/npcs/furniture/island.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Život je párty! Až na to, když ti zničí domovskou planetu...",
+   "cs": "Život je párty! Až na chvíle, kdy ti zničí domovskou planetu...",
    "en": "Life is a party! Except for when your home planet is destroyed...",
    "status": "draft"
   },
@@ -63516,7 +63516,7 @@
    "status": "draft"
   },
   "/npcs/furniture/pastel.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Procházím hvězdy a ponižuju soupeřící tanečníky svým nezastavitelným baletem. Vzrušující, ne?",
+   "cs": "Putuju mezi hvězdami a ponižuju soupeřící tanečníky svým nezastavitelným baletem. Vzrušující, ne?",
    "en": "I roam the stars, humiliating rival dancers with my unstoppable ballet. Exciting, right?",
    "status": "draft"
   },
@@ -63926,7 +63926,7 @@
    "status": "draft"
   },
   "/npcs/mission/floranpredator.npctype|/scriptConfig/dialog/attack/floran/default/6": {
-   "cs": "Neuteč mi!",
+   "cs": "Přede mnou neutečeš!",
    "en": "You can't run from me!",
    "status": "draft"
   },
@@ -64196,7 +64196,7 @@
    "status": "draft"
   },
   "/npcs/mission/miner.npctype|/scriptConfig/dialog/converse/default/default/18": {
-   "cs": "Vypadá to, že jsme to tu nechali řešit sami.",
+   "cs": "Vypadá to, že nás tu nechali, ať si s tím poradíme sami.",
    "en": "Looks like we've been left to deal with this ourselves.",
    "status": "draft"
   },
@@ -64261,7 +64261,7 @@
    "status": "draft"
   },
   "/npcs/mission/miner.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Proč bys chodil na tohle místo? Měl bys odejít, než bude pozdě!",
+   "cs": "Proč ses sem vydal? Měl bys odejít, než bude pozdě!",
    "en": "Why would you come to this place? You should go before it's too late!",
    "status": "draft"
   },
@@ -64461,7 +64461,7 @@
    "status": "draft"
   },
   "/npcs/mission/minersurvivor.npctype|/scriptConfig/dialog/follower/join/default/default/0": {
-   "cs": "Zachránil jsi mě! Myslel jsem, že jsem po mně, když mě ta věc zajala. Jsi můj hrdina!",
+   "cs": "Zachránil jsi mě! Myslel jsem, že už je po mně, když mě ta věc zajala. Jsi můj hrdina!",
    "en": "You saved me! I thought I was done for when that thing captured me. You're my hero!",
    "status": "draft"
   },
@@ -64586,7 +64586,7 @@
    "status": "draft"
   },
   "/npcs/mission/protectoratehallstudent2.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Nervózní. Nevypadají mi v tomhle šrouby moc velké?",
+   "cs": "Nervózně. Nevypadají mi v tomhle šrouby moc velké?",
    "en": "Nervous. Do my bolts look big in this?",
    "status": "draft"
   },
@@ -64596,12 +64596,12 @@
    "status": "draft"
   },
   "/npcs/mission/protectoratehallstudent3.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Nervózní. Vypadám v pořádku? Dnes ráno jsem si vyleštil hlavu.",
+   "cs": "Nervózně. Vypadám v pořádku? Dnes ráno jsem si vyleštil hlavu.",
    "en": "Nervous. Do I look ok? I polished my head this morning.",
    "status": "draft"
   },
   "/npcs/mission/protectoratehallstudent3.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Litující. Možná jsem si dnes ráno měl naolejovat klouby.",
+   "cs": "Lítostivě. Možná jsem si dnes ráno měl naolejovat klouby.",
    "en": "Regretful. Maybe I should have oiled my joints this morning.",
    "status": "draft"
   },
@@ -64736,7 +64736,7 @@
    "status": "draft"
   },
   "/npcs/mission/survivor.npctype|/scriptConfig/dialog/follower/attack/default/default/12": {
-   "cs": "Naučme je lekci!",
+   "cs": "Dejme jim lekci!",
    "en": "Let's teach these guys a lesson!",
    "status": "draft"
   },
@@ -64841,7 +64841,7 @@
    "status": "draft"
   },
   "/npcs/mission/survivor.npctype|/scriptConfig/dialog/follower/returnFromCombat/default/default/4": {
-   "cs": "Jsem tu příliš dlouho, než abych se nechal zastavit.",
+   "cs": "Jsem tu příliš dlouho na to, abych se nechal zastavit.",
    "en": "I've been here too long to let them stop me.",
    "status": "draft"
   },
@@ -65316,7 +65316,7 @@
    "status": "draft"
   },
   "/npcs/outpost/outposthylotlwarrior.npctype|/scriptConfig/dialog/converse/hylotl/floran/0": {
-   "cs": "Mnozí z mého lidu váš druh pohrdají, ale myslím, že houževnatost Floranů si zaslouží chválu.",
+   "cs": "Mnozí z mého lidu pohrdají vaším druhem, ale myslím, že houževnatost Floranů si zaslouží chválu.",
    "en": "Many among my people despise your kind, but I think the tenacity of the Floran is worthy of praise.",
    "status": "draft"
   },
@@ -65411,7 +65411,7 @@
    "status": "draft"
   },
   "/npcs/outpost/tonauacoutpost.npctype|/scriptConfig/dialog/bless/default/default/0": {
-   "cs": "A Kluex pravil: „Nechť jsou na mé bojovníky seslána požehnání!“",
+   "cs": "A Kluex pravil: „Nechť na mé bojovníky sestoupí požehnání!“",
    "en": "And Kluex said, 'Let there be boons upon my warriors!'",
    "status": "draft"
   },
@@ -65426,7 +65426,7 @@
    "status": "draft"
   },
   "/npcs/outpost/tonauacoutpost.npctype|/scriptConfig/dialog/bless/default/default/3": {
-   "cs": "Tohle místo vypadá ještě starší než Chrám Vládce! Tady, přijmi požehnání!",
+   "cs": "Tohle místo vypadá ještě starší než Chrám Panovníka! Tady, přijmi požehnání!",
    "en": "This place is even older looking than the Sovereign Temple! Here, take a blessing!",
    "status": "draft"
   },
@@ -65901,7 +65901,7 @@
    "status": "draft"
   },
   "/npcs/outpost/visitors/socialitevisitor.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Má neocenitelná sbírka mincí byla na Zemi, když... Se to stalo. Teď jsem zruinován!",
+   "cs": "Má neocenitelná sbírka mincí byla na Zemi, když... se to stalo. Teď jsem zruinován!",
    "en": "My priceless coin collection was on Earth when... It happened. Now I'm ruined!",
    "status": "draft"
   },
@@ -65951,7 +65951,7 @@
    "status": "draft"
   },
   "/npcs/outpost/visitors/wizardvisitor.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Nervózní. Tyhle róby jsou elegantní, ale se v nich opravdu špatně chodí.",
+   "cs": "Nervózně. Tyhle róby jsou elegantní, ale se v nich opravdu špatně chodí.",
    "en": "Nervous. These robes are elegant, but they are indeed difficult to walk in.",
    "status": "draft"
   },
@@ -66011,7 +66011,7 @@
    "status": "draft"
   },
   "/npcs/space/medicalgoodstrader.npctype|/scriptConfig/guiConfig/gui/windowtitle/title": {
-   "cs": " Obchodník se zdravotnictvím",
+   "cs": " Zdravotnický obchodník",
    "en": " Medical Goods Trader",
    "status": "draft"
   },
@@ -66711,7 +66711,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/dumb/20": {
-   "cs": "Cítí se nevědomě",
+   "cs": "Cítí se neznalý",
    "en": "Feeling ignorant",
    "status": "draft"
   },
@@ -66876,7 +66876,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/easilyspooked/23": {
-   "cs": "Je nervózní",
+   "cs": "Je plachý",
    "en": "Feeling jumpy",
    "status": "draft"
   },
@@ -67046,7 +67046,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/emo/25": {
-   "cs": "Povoluje",
+   "cs": "Ustupuje",
    "en": "Giving in",
    "status": "draft"
   },
@@ -67126,12 +67126,12 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/excited/13": {
-   "cs": "Má motýli v břiše",
+   "cs": "Má motýly v břiše",
    "en": "Has butterflies in their tummy",
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/excited/14": {
-   "cs": "Nemůže přestat chichotat",
+   "cs": "Nemůže se přestat chichotat",
    "en": "Can't stop giggling",
    "status": "draft"
   },
@@ -67331,7 +67331,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/fast/25": {
-   "cs": "Staví vozík před koně",
+   "cs": "Zapřahá vůz před koně",
    "en": "Putting the cart before the horse",
    "status": "draft"
   },
@@ -67406,7 +67406,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/flirty/10": {
-   "cs": "Rozhlíží se po okolí",
+   "cs": "Nechce se vázat",
    "en": "Playing the field",
    "status": "draft"
   },
@@ -67546,7 +67546,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/generic/1": {
-   "cs": "Dříve zakopl o kámen",
+   "cs": "Před chvílí zakopl o kámen",
    "en": "Tripped over a rock earlier",
    "status": "draft"
   },
@@ -67556,7 +67556,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/generic/11": {
-   "cs": "Nechce, aby někdo odhalil jejich tajemství",
+   "cs": "Nechce, aby někdo odhalil jeho tajemství",
    "en": "Doesn't want anyone to discover their secret",
    "status": "draft"
   },
@@ -67801,7 +67801,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/generic/56": {
-   "cs": "Přemýšlí, jestli broukům vadí, že je chytáme",
+   "cs": "Přemýšlí, jestli broukům vadí, že je někdo chytá",
    "en": "Wondering if bugs mind being caught",
    "status": "draft"
   },
@@ -67931,7 +67931,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/intrusive/18": {
-   "cs": "Oblékl se nevhodně",
+   "cs": "Obléká se nevhodně",
    "en": "Dressing inappropriately",
    "status": "draft"
   },
@@ -68151,7 +68151,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/jerk/30": {
-   "cs": "Oslovuje lidi druhým jménem",
+   "cs": "Oslovuje lidi příjmením",
    "en": "Referring to people by their second name",
    "status": "draft"
   },
@@ -68241,7 +68241,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/nocturnal/19": {
-   "cs": "Cítí se napůl ospale",
+   "cs": "Je v polospánku",
    "en": "Feeling half asleep",
    "status": "draft"
   },
@@ -68391,7 +68391,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/socialite/19": {
-   "cs": "Řadí své přátele podle pořadí",
+   "cs": "Sestavuje žebříček svých přátel",
    "en": "Ranking their friendships",
    "status": "draft"
   },
@@ -68406,12 +68406,12 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/socialite/21": {
-   "cs": "Udržuje pořádek",
+   "cs": "Udržuje mír",
    "en": "Keeping the peace",
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/socialite/23": {
-   "cs": "Odhaluje svůj úsměv",
+   "cs": "Předvádí svůj úsměv",
    "en": "Flashing their smile",
    "status": "draft"
   },
@@ -68436,7 +68436,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/socialite/28": {
-   "cs": "Cítí se otevřeně",
+   "cs": "Je otevřený novým věcem",
    "en": "Feeling open minded",
    "status": "draft"
   },
@@ -68486,12 +68486,12 @@
    "status": "draft"
   },
   "/npcs/story/baron.npctype|/scriptConfig/dialog/baron/alerted/default/default/0": {
-   "cs": "Vyděšeně. Slyšíš to taky?",
+   "cs": "Polekaně. Slyšíš to taky?",
    "en": "Startled. Do you hear that?",
    "status": "draft"
   },
   "/npcs/story/baron.npctype|/scriptConfig/dialog/baron/alerted/default/default/1": {
-   "cs": "Ti zahalení trosečníci! Zase tu jsou! To je už počtvrté!",
+   "cs": "Ti zahalení tuláci! Zase tu jsou! To je už počtvrté!",
    "en": "Those cloaked vagrants! Back again! This is the fourth time!",
    "status": "draft"
   },
@@ -68501,7 +68501,7 @@
    "status": "draft"
   },
   "/npcs/story/baron.npctype|/scriptConfig/dialog/baron/beamOut/default/default/0": {
-   "cs": "Povzbuzeně. Ven do velké neznáma!",
+   "cs": "Povzbuzeně. Ven do velkého neznáma!",
    "en": "Invigorated. Out into the great unknown!",
    "status": "draft"
   },
@@ -68621,7 +68621,7 @@
    "status": "draft"
   },
   "/npcs/story/koichihologram.npctype|/scriptConfig/dialog/koichihologram/2/default/default/0": {
-   "cs": "Tahle knihovna trpí politováníhodným zanedbáním. Obávám se, že půjdeš muset oklikou.",
+   "cs": "Tahle knihovna trpí politováníhodným zanedbáním. Obávám se, že budeš muset jít oklikou.",
    "en": "This library is suffering from sorry neglect. I'm afraid you might need to take the long way round.",
    "status": "draft"
   },
@@ -68646,7 +68646,7 @@
    "status": "draft"
   },
   "/npcs/story/koichihologram.npctype|/scriptConfig/dialog/koichihologram/4/default/default/2": {
-   "cs": "Věděl jsi, že zdejší texty předcházejí naše téměř vyhubení floranskými hordami?",
+   "cs": "Věděl jsi, že zdejší texty pocházejí z doby před naším téměř úplným vyhubením floranskými hordami?",
    "en": "Did you know the texts here predate our near-extinction at the hands of the Floran hordes?",
    "status": "draft"
   },
@@ -68766,7 +68766,7 @@
    "status": "draft"
   },
   "/npcs/story/nuru.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Lovím od mládí a vyhrávám od puberty.",
+   "cs": "Lovím od klíčku a vyhrávám od poupěte.",
    "en": "I've been hunting since I was a ssprout and winning since I was a bud.",
    "status": "draft"
   },
@@ -68776,7 +68776,7 @@
    "status": "draft"
   },
   "/npcs/story/nuru.npctype|/scriptConfig/dialog/converse/default/default/11": {
-   "cs": "Je mi sedmnáct letních let.",
+   "cs": "Prožil jsem sedmnáct lét.",
    "en": "I am seventeen ssummers old.",
    "status": "draft"
   },
@@ -68911,7 +68911,7 @@
    "status": "draft"
   },
   "/npcs/story/nurufight.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Tohle je moje parta!",
+   "cs": "Tohle je moje parketa!",
    "en": "Thiss is my kind of party!",
    "status": "draft"
   },
@@ -68946,7 +68946,7 @@
    "status": "draft"
   },
   "/npcs/story/tonauac.npctype|/scriptConfig/dialog/tonauac/altarDescription/default/default/2": {
-   "cs": "Ach jo! Je mocný a úžasný, že ano?",
+   "cs": "Panečku! Je mocný a úžasný, že ano?",
    "en": "Gosh! He is mighty and wondrous, isn't he?",
    "status": "draft"
   },
@@ -69011,7 +69011,7 @@
    "status": "draft"
   },
   "/npcs/story/tonauac.npctype|/scriptConfig/dialog/tonauac/giveRelic/default/default/0": {
-   "cs": "... Vidím, co jsi chtěl! Celou dobu!!",
+   "cs": "... Vím, co jsi chystal! Celou dobu!!",
    "en": "... I see what you were up to! The whole time!!",
    "status": "draft"
   },
@@ -69251,7 +69251,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/foundry.npctype|/scriptConfig/dialog/merchant/end/default/default/2": {
-   "cs": "Vrať se kdykoli, budeš-li potřebovat surové kovy!",
+   "cs": "Vrať se kdykoli, jestli budeš potřebovat surové kovy!",
    "en": "Come back anytime you need some raw metals!",
    "status": "draft"
   },
@@ -69501,7 +69501,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/glow.npctype|/scriptConfig/dialog/merchant/start/default/default/2": {
-   "cs": "Neboj se tmy, svit!",
+   "cs": "Neboj se tmy, rozzař se!",
    "en": "Don't fear the dark, go bright!",
    "status": "draft"
   },
@@ -69776,7 +69776,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/scorched.npctype|/scriptConfig/dialog/merchant/end/default/default/0": {
-   "cs": "Vrať se kdykoli, budeš-li potřebovat nějakou... Ochranu...",
+   "cs": "Vrať se kdykoli, jestli budeš potřebovat nějakou... Ochranu...",
    "en": "Come back anytime if you need some... Protection...",
    "status": "draft"
   },
@@ -69796,7 +69796,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/scorched.npctype|/scriptConfig/dialog/merchant/start/default/default/1": {
-   "cs": "Potřebuješ... Ochránit... Svůj majetek? Hledej dál než u mě...",
+   "cs": "Potřebuješ... Ochránit... Svůj majetek? Nemusíš hledat dál...",
    "en": "You need to... Protect... Your property? Look no further...",
    "status": "draft"
   },
@@ -69856,7 +69856,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/spring.npctype|/scriptConfig/dialog/merchant/end/default/default/2": {
-   "cs": "Brzy se vrať, pokud budeš chtít nějaké květináče!",
+   "cs": "Brzy se vrať, pokud budeš chtít nějaké rostliny v květináčích!",
    "en": "Come back soon if you'd like some potted plants!",
    "status": "draft"
   },
@@ -69881,7 +69881,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/spring.npctype|/scriptConfig/dialog/merchant/follow/default/default/3": {
-   "cs": "Chtěl bys prohlédnout moje rostliny v květináčích? Následuj mě.",
+   "cs": "Chtěl by sis prohlédnout moje rostliny v květináčích? Následuj mě.",
    "en": "Would you like to browse my potted plants? Follow me.",
    "status": "draft"
   },
@@ -69926,7 +69926,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/steamspring.npctype|/scriptConfig/dialog/merchant/end/default/default/0": {
-   "cs": "Panikařící. Prosím, nezapomeň mě zase navštívit!",
+   "cs": "Panicky. Prosím, nezapomeň mě zase navštívit!",
    "en": "Panicking. Please don't forget to come and visit again!",
    "status": "draft"
   },
@@ -69951,7 +69951,7 @@
    "status": "draft"
   },
   "/npcs/subbiometenants/steamspring.npctype|/scriptConfig/dialog/merchant/start/default/default/0": {
-   "cs": "Doufající. Chtěl bys koupit nějaké z mých vynálezů? Prosím?",
+   "cs": "Nadějně. Chtěl bys koupit nějaké z mých vynálezů? Prosím?",
    "en": "Hopeful. Would you like to buy some of my inventions? Please?",
    "status": "draft"
   },
@@ -70376,7 +70376,7 @@
    "status": "draft"
   },
   "/npcs/tenants/glitchcastle.npctype|/scriptConfig/dialog/converse/glitch/default/0": {
-   "cs": "Domýšlivý. Jsem nižší šlechtic! Bylo by moudré chovat se ke mně dobře.",
+   "cs": "Domýšlivě. Jsem nižší šlechtic! Bylo by moudré chovat se ke mně dobře.",
    "en": "Self-important. I am minor royalty! It would be wise to treat me well.",
    "status": "draft"
   },
@@ -70686,7 +70686,7 @@
    "status": "draft"
   },
   "/npcs/tenants/office.npctype|/scriptConfig/dialog/converse/human/default/2": {
-   "cs": "Věřím, že máš můj sešívač?",
+   "cs": "Myslím, že máš můj sešívač?",
    "en": "I believe you have my stapler?",
    "status": "draft"
   },
@@ -70696,12 +70696,12 @@
    "status": "draft"
   },
   "/npcs/tenants/peacekeepertenant.npctype|/scriptConfig/dialog/converse/apex/default/1": {
-   "cs": "Život Strážce míru je... Klidnější než život, v jakém jsem vyrůstal.",
+   "cs": "Život strážce míru je... Klidnější než život, v jakém jsem vyrůstal.",
    "en": "The life of the Peacekeeper is... Quieter than the life I grew up with.",
    "status": "draft"
   },
   "/npcs/tenants/peacekeepertenant.npctype|/scriptConfig/dialog/converse/apex/default/2": {
-   "cs": "Snad život Strážce míru pomůže přinést do vesmíru něco dobrého.",
+   "cs": "Snad život strážce míru pomůže přinést do vesmíru něco dobrého.",
    "en": "Hopefully the life of a Peacekeeper can help me bring some good to the universe.",
    "status": "draft"
   },
@@ -70761,17 +70761,17 @@
    "status": "draft"
   },
   "/npcs/tenants/peacekeepertenant.npctype|/scriptConfig/dialog/converse/glitch/default/1": {
-   "cs": "Galantní. Můj zrak je přesný - každý zlosyn, který sem vkročí, brzy bude litovat!",
+   "cs": "Galantně. Mířím přesně - každý zlosyn, který sem vkročí, brzy bude litovat!",
    "en": "Gallant. My aim is true - any evildoers that step foot here will be swiftly sorry!",
    "status": "draft"
   },
   "/npcs/tenants/peacekeepertenant.npctype|/scriptConfig/dialog/converse/glitch/default/2": {
-   "cs": "Nervózní. Terénní práci jsem ještě nedělal - co když neuspěju?",
+   "cs": "Nervózně. Terénní práci jsem ještě nedělal - co když neuspěju?",
    "en": "Nervous. I haven't done field work before - what if I do not succeed?",
    "status": "draft"
   },
   "/npcs/tenants/peacekeepertenant.npctype|/scriptConfig/dialog/converse/hylotl/default/0": {
-   "cs": "Mé povinnosti Strážce míru jsou nadevše. Jistě chápeš.",
+   "cs": "Mé povinnosti strážce míru jsou nadevše. Jistě chápeš.",
    "en": "My duties as a Peacekeeper come before all else. I'm sure you understand.",
    "status": "draft"
   },
@@ -70891,17 +70891,17 @@
    "status": "draft"
   },
   "/npcs/tenants/socialite.npctype|/scriptConfig/dialog/converse/floran/default/0": {
-   "cs": "Floran je v téhle parukě vždycky středem pozornosti.",
+   "cs": "Floran je v téhle parukě vždycky středem pozornosssti.",
    "en": "Floran is always center of attention in thisss wig.",
    "status": "draft"
   },
   "/npcs/tenants/socialite.npctype|/scriptConfig/dialog/converse/floran/default/1": {
-   "cs": "Když Floran nosí parruku, lidé s Floranem mluví. Floran neví proč.",
+   "cs": "Když Floran nosí paruku, lidé s Floranem mluví. Floran neví proč.",
    "en": "When Floran wearsss wig, people talk to Floran. Floran doesn't know why.",
    "status": "draft"
   },
   "/npcs/tenants/socialite.npctype|/scriptConfig/dialog/converse/floran/default/2": {
-   "cs": "Floran nosí tuhle parruku jednou a teď si všichni myslí, že Floran je fajnovej.",
+   "cs": "Floran nosí tuhle paruku jednou a teď si všichni myslí, že Floran je fajnovej.",
    "en": "Floran wearsss this wig once and now everyone thinks Floran is fancy.",
    "status": "draft"
   },
@@ -71011,27 +71011,27 @@
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/1": {
-   "cs": "Floran má hlad!",
+   "cs": "Floran začíná mít hladsss!",
    "en": "Floran isss getting hungry!",
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/2": {
-   "cs": "Floran zahlédl večeři!",
+   "cs": "Floran ssspatřil večeři!",
    "en": "Floran hasss spotted dinner!",
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/3": {
-   "cs": "Floran vidí jídlo!",
+   "cs": "Floran vidí jídlo, sss!",
    "en": "Floran can ssssee food!",
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/4": {
-   "cs": "Floran hladový!",
+   "cs": "Floran hladovýsss!",
    "en": "Floran hungry!",
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/5": {
-   "cs": "Neuteč mi!",
+   "cs": "Přede mnou neutečeš!",
    "en": "You can't run from me!",
    "status": "draft"
   },
@@ -71041,12 +71041,12 @@
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/7": {
-   "cs": "Jídlo dorazilo!",
+   "cs": "Jídlo dorazilosss!",
    "en": "Food hasss arrived!",
    "status": "draft"
   },
   "/npcs/threats/florancannibal.npctype|/scriptConfig/dialog/attack/floran/default/8": {
-   "cs": "Floran ví, kdo je k večeři!",
+   "cs": "Floran ví, kdo je k večeři, sss!",
    "en": "Floran knows who isss for dinner!",
    "status": "draft"
   },
@@ -71061,7 +71061,7 @@
    "status": "draft"
   },
   "/npcs/threats/glitchthief.npctype|/scriptConfig/dialog/attack/glitch/default/2": {
-   "cs": "Agresivní. Díval ses na mě nějak divně?",
+   "cs": "Agresivně. Díval ses na mě nějak divně?",
    "en": "Aggressive. Did you just look at me funny?",
    "status": "draft"
   },
@@ -71096,22 +71096,22 @@
    "status": "draft"
   },
   "/npcs/threats/outlawbarbarian.npctype|/scriptConfig/dialog/attack/floran/default/0": {
-   "cs": "Floran připraven lovit dál!",
+   "cs": "Floran připravensss lovit dál!",
    "en": "Floran ready to hunt sssome more!",
    "status": "draft"
   },
   "/npcs/threats/outlawbarbarian.npctype|/scriptConfig/dialog/attack/floran/default/1": {
-   "cs": "Přišel jsi bojovat s Floranem? Floran nadšený!",
+   "cs": "Přišel jsi bojovat s Floranem? Floran nadšenýsss!",
    "en": "Are you here to fight Floran? Floran excited!",
    "status": "draft"
   },
   "/npcs/threats/outlawbarbarian.npctype|/scriptConfig/dialog/attack/floran/default/2": {
-   "cs": "Připrav se na napíchnutí!",
+   "cs": "Připrav se na napíchnutí, sss!",
    "en": "Prepare to be ssskewered!",
    "status": "draft"
   },
   "/npcs/threats/outlawbarbarian.npctype|/scriptConfig/dialog/attack/floran/default/3": {
-   "cs": "Floran je nejzručnější ze všech lovců!",
+   "cs": "Floran je nejssszručnější ze všech lovců!",
    "en": "Floran is most ssskilled of all hunters!",
    "status": "draft"
   },
@@ -71121,7 +71121,7 @@
    "status": "draft"
   },
   "/npcs/threats/outlawknight.npctype|/scriptConfig/dialog/attack/glitch/default/1": {
-   "cs": "Agresivní. Nechám tě v kusech!",
+   "cs": "Agresivně. Nechám tě v kusech!",
    "en": "Aggressive. I'll leave you in pieces!",
    "status": "draft"
   },
@@ -71336,7 +71336,7 @@
    "status": "draft"
   },
   "/npcs/tutorial.npctype|/scriptConfig/dialog/flee/safe/default/default/0": {
-   "cs": "Přežil jsem další těsný souboj!",
+   "cs": "Zase jsem jen o chlup unikl smrti!",
    "en": "I survived another close shave!",
    "status": "draft"
   },

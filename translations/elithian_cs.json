@@ -1376,7 +1376,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/aegi/generic/50": {
-   "cs": "Viděl jsem na velvyslanectví podivného vetřelce, myslím Akkimari. Bylo mi z něj nepříjemně.",
+   "cs": "Viděl jsem na velvyslanectví podivného mimozemšťana, myslím Akkimari. Bylo mi z něj nepříjemně.",
    "en": "I saw this strange alien in the embassy, an Akkimari I think. Made me feel uneasy.",
    "status": "draft"
   },
@@ -1396,7 +1396,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/aegi/generic/54": {
-   "cs": "Někde jsem ztratil klíče. Možná mi pomůže ztráty a nálezy.",
+   "cs": "Někde jsem ztratil klíče. Možná mi pomůže stánek ztrát a nálezů.",
    "en": "I lost my keys somewhere. Perhaps the lost and found booth can help me.",
    "status": "draft"
   },
@@ -1411,7 +1411,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/aegi/generic/57": {
-   "cs": "Půjdeš se mnou k stánku s Hütbrodem?",
+   "cs": "Půjdeš se mnou ke stánku s Hötbrodem?",
    "en": "Want to come with me and visit the Hötbrod stand?",
    "status": "draft"
   },
@@ -1426,7 +1426,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/aegi/generic/6": {
-   "cs": "Kéž bych byl taky ambasador. Kam bych se všude podíval...",
+   "cs": "Kéž bych byl taky velvyslanec. Kam bych se všude podíval...",
    "en": "I wish I was an ambassador too. The places I'd get to visit...",
    "status": "draft"
   },
@@ -1586,7 +1586,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/trink/generic/6": {
-   "cs": "Velvyslanectví vždy nabízí výjimečné připojení k Spojené mezihvězdné síti.",
+   "cs": "Velvyslanectví vždy nabízí výjimečné připojení ke Spojené mezihvězdné síti.",
    "en": "The embassy always offers exceptional connection to the Allied Interstellar Network.",
    "status": "draft"
   },
@@ -1601,7 +1601,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/trink/generic/9": {
-   "cs": "Aegiové jsou velcí fanoušci Hütbrodu, ale já tu fascinaci moc nechápu.",
+   "cs": "Aegiové jsou velcí fanoušci Hötbrodu, ale já tu fascinaci moc nechápu.",
    "en": "The Aegi are big fans of Hötbrod, but I don't really get the fascination.",
    "status": "draft"
   },
@@ -1621,7 +1621,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/aegi/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -1641,7 +1641,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/aegi/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -1706,7 +1706,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/akkimari/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -1726,7 +1726,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/akkimari/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -1791,7 +1791,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/apex/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -1811,7 +1811,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/apex/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -1866,7 +1866,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avian/1": {
-   "cs": "Ty tvoje peří trochu připomíná naše lalůčky.",
+   "cs": "To tvoje peří trochu připomíná naše lalůčky.",
    "en": "Those feathers of yours look a bit like our flaps.",
    "status": "draft"
   },
@@ -1876,7 +1876,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avian/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -1896,7 +1896,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avian/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -1921,7 +1921,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avian/5": {
-   "cs": "Dělá mi dojem, že s tím zobákem mluvíš naším jazykem.",
+   "cs": "Obdivuju, že s tím zobákem mluvíš naším jazykem.",
    "en": "I'm impressed that you can speak our language with that beak of yours.",
    "status": "draft"
   },
@@ -1971,7 +1971,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avikan/13": {
-   "cs": "Rada tě uznala za hodna vlastní lodi? No, když tě považují za schopného, budu i já.",
+   "cs": "Rada tě uznala za hodného vlastní lodi? No, když tě považují za schopného, budu i já.",
    "en": "The council deemed you worthy of your own ship? Well, if they believe you capable, then so will I.",
    "status": "draft"
   },
@@ -2151,7 +2151,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avikan/46": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -2176,7 +2176,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/avikan/50": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2231,7 +2231,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/default/13": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2261,7 +2261,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/default/9": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -2381,7 +2381,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/droden/31": {
-   "cs": "Asi nemáš na pití žádné využití, ale Hostinec Starsight možná nabízí i jiné věci, které můžeš použít.",
+   "cs": "Asi nemáš na pití žádné využití, ale hostinec Starsight možná nabízí i jiné věci, které můžeš použít.",
    "en": "I guess you don't have any use for a drink, but the Starsight Inn might have other things you can use.",
    "status": "draft"
   },
@@ -2401,7 +2401,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/droden/35": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2446,7 +2446,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/floran/1": {
-   "cs": "Je tvůj druh opravdu masožravý? Spíš bych věřil, že jste to vy, kdo bývá snědený.",
+   "cs": "Je tvůj druh opravdu masožravý? Spíš bych věřil, že jste to vy, kdo je požírán.",
    "en": "Is your kind really carnivorous? I'd be more inclined to believe you are the ones being eaten.",
    "status": "draft"
   },
@@ -2456,7 +2456,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/floran/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -2476,7 +2476,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/floran/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2536,7 +2536,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/glitch/11": {
-   "cs": "Pochybuju, že Hostinec Starsight nabízí cokoli, co bys mohl pít, stroji.",
+   "cs": "Pochybuju, že hostinec Starsight nabízí cokoli, co bys mohl pít, stroji.",
    "en": "I doubt the Starsight Inn offers anything you can even drink, machine.",
    "status": "draft"
   },
@@ -2621,7 +2621,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/human/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -2641,7 +2641,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/human/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2706,7 +2706,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/hylotl/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -2726,7 +2726,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/hylotl/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2791,7 +2791,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/novakid/11": {
-   "cs": "Proč si nezajdeš na pití do Hostince Starsight?",
+   "cs": "Proč si nezajdeš na pití do hostince Starsight?",
    "en": "Why don't you go and get a drink at the Starsight Inn?",
    "status": "draft"
   },
@@ -2811,7 +2811,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/novakid/15": {
-   "cs": "Máš-li nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
+   "cs": "Pokud máš nějaké přebytečné materiály, můžeš je vyměnit za žetony vedle obchodu s teleportéry.",
    "en": "If you have some leftover materials, you can trade them for tokens next to the teleporter shop.",
    "status": "draft"
   },
@@ -2871,7 +2871,7 @@
    "status": "draft"
   },
   "/dialog/avikanoutpost.config|/converse/avikan/trink/11": {
-   "cs": "Pochybuju, že Hostinec Starsight nabízí cokoli, co bys mohl pít, stroji.",
+   "cs": "Pochybuju, že hostinec Starsight nabízí cokoli, co bys mohl pít, stroji.",
    "en": "I doubt the Starsight Inn offers anything you can even drink, machine.",
    "status": "draft"
   },
@@ -21956,7 +21956,7 @@
    "status": "draft"
   },
   "/npcs/aegi/space/aegispacenavigator.npctype|/scriptConfig/dialog/converse/aegi/default/1": {
-   "cs": "Navigují loď. Nemám čas mluvit, promiň.",
+   "cs": "Naviguji loď. Nemám čas mluvit, promiň.",
    "en": "I'm navigating the ship. I don't have time to talk, sorry.",
    "status": "draft"
   },
@@ -21971,7 +21971,7 @@
    "status": "draft"
   },
   "/npcs/aegi/space/aegispacenavigator.npctype|/scriptConfig/dialog/converse/aegi/default/4": {
-   "cs": "Létání s loděmi jsem miloval odjakživa.",
+   "cs": "Pilotovat lodě jsem miloval odjakživa.",
    "en": "I've always loved flying ships.",
    "status": "draft"
   },
@@ -22126,7 +22126,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/eo-engineer.npctype|/scriptConfig/dialog/converse/aegi/default/3": {
-   "cs": "Líbí se mi Azurii, ale neříkej jí to!",
+   "cs": "Jsem zabouchnutý do Azurii, ale neříkej jí to!",
    "en": "I've got a crush on Azurii, but don't tell her!",
    "status": "draft"
   },
@@ -22226,7 +22226,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/eo-humanrefugee.npctype|/scriptConfig/dialog/converse/default/default/8": {
-   "cs": "Je zvláštní vidět druh, který pochází od nás, lidí.",
+   "cs": "Je zvláštní vidět druh, který pochází z nás, lidí.",
    "en": "It's strange to see a species that's descended from us humans.",
    "status": "draft"
   },
@@ -22416,7 +22416,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/eo-vehicleassistant.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Vypadáš, že máš rád vznášedla. Tady máme ta nejlepší.",
+   "cs": "Vypadáš, že máš rád hoverauta. Tady máme ta nejlepší.",
    "en": "You look like you like hovercars. We've got the best ones right here.",
    "status": "draft"
   },
@@ -22516,7 +22516,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/merchants/eo-bookmerchant.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "  Pro všechny vaše čtenářské potřeby",
+   "cs": "  Pro všechny tvé čtenářské potřeby",
    "en": "  For all your reading needs",
    "status": "draft"
   },
@@ -22751,7 +22751,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/merchants/eo-vehiclemerchant.npctype|/scriptConfig/dialog/merchant/tout/default/default/0": {
-   "cs": "Hledáš nějaký ten vůz? Přišel jsi na správné místo!",
+   "cs": "Hledáš nějaký vůz? Přišel jsi na správné místo!",
    "en": "Looking for a ride? You've come to the right place!",
    "status": "draft"
   },
@@ -22906,7 +22906,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/unique/eo-avikanvisitor.npctype|/scriptConfig/dialog/converse/default/droden/0": {
-   "cs": "Droden mi moc k srdci nepřirostli, ale vidět jednoho z vás je po tak dlouhé době v cizím území přesto úleva.",
+   "cs": "Droden mi moc k srdci nepřirostli, ale vidět jednoho z vás je po tak dlouhé době na cizím území přesto úleva.",
    "en": "I'm not the biggest fan of the Droden, but seeing one of your kind is still a relief after so long in alien territory.",
    "status": "draft"
   },
@@ -22966,7 +22966,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/unique/eo-embassysecretary.npctype|/scriptConfig/dialog/converse/default/default/11": {
-   "cs": "Přijď kdykoli, budeš-li mít další otázky!",
+   "cs": "Přijď kdykoli, když budeš mít další otázky!",
    "en": "Come back any time you have more questions!",
    "status": "draft"
   },
@@ -23021,7 +23021,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/unique/eo-scientist.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Promiň, jsem trochu zaneprázdněn zkoumáním svého výzkumu.",
+   "cs": "Promiň, jsem trochu zaneprázdněn procházením svého výzkumu.",
    "en": "I'm sorry, I'm a bit busy looking over my research.",
    "status": "draft"
   },
@@ -23126,7 +23126,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikancolonyelder.npctype|/scriptConfig/dialog/converse/avikan/floran/1": {
-   "cs": "Chodící rostlina? Tvých druhů se v naší kolonii moc nevidí.",
+   "cs": "Chodící rostlina? Tvůj druh u nás v kolonii moc nevídáme.",
    "en": "A walking plant? We do not get many of your kind in our colony.",
    "status": "draft"
   },
@@ -23226,7 +23226,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikancrafter.npctype|/scriptConfig/dialog/converse/avikan/apex/3": {
-   "cs": "Všechny ty chlupy musí být pěkně teplé, když nosíš brnění.",
+   "cs": "Všechny ty chlupy musí být pěkně teplé, když nosíš zbroj.",
    "en": "All that hair must be pretty warm if you're wearing armor.",
    "status": "draft"
   },
@@ -23286,7 +23286,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikancrafter.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Jsi opravárenská schránka, nebo bojová schránka? Nikdy nepoznám rozdíl.",
+   "cs": "Jsi opravárenské, nebo bojové tělo? Nikdy nepoznám rozdíl.",
    "en": "Are you a repair frame, or a war frame? I can never tell the difference.",
    "status": "draft"
   },
@@ -23476,7 +23476,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikanelder.npctype|/scriptConfig/dialog/converse/avikan/droden/1": {
-   "cs": "Avikanské tábory navštěvuje málo Droden. Váš druh se obvykle drží v bunkrech.",
+   "cs": "Avikanské tábory navštěvuje málo Droden. Tvůj druh se obvykle drží v bunkrech.",
    "en": "Few Droden visit the Avikan camps. Your kind usually stick to the bunkers.",
    "status": "draft"
   },
@@ -23491,7 +23491,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikanelder.npctype|/scriptConfig/dialog/converse/avikan/floran/1": {
-   "cs": "Chodící rostlina? Tvých druhů se v našem táboře moc nevidí.",
+   "cs": "Chodící rostlina? Tvůj druh v našem táboře moc nevídáme.",
    "en": "A walking plant? We do not get many of your kind in our camp.",
    "status": "draft"
   },
@@ -23691,7 +23691,7 @@
    "status": "draft"
   },
   "/npcs/avikan/merchants/avikangadhurherder.npctype|/scriptConfig/dialog/merchant/start/default/default/1": {
-   "cs": "Možná by tě zajímalo koupit si zvíře k jízdě?",
+   "cs": "Možná bys měl zájem koupit si zvíře k jízdě?",
    "en": "Perhaps you'd be interested in purchasing a mount?",
    "status": "draft"
   },
@@ -23781,7 +23781,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanguard.npctype|/scriptConfig/dialog/converse/avikan/avikan/1": {
-   "cs": "Útočiště Hvězdoplavců je bezpečným útočištěm pro všechny, kapitáne.",
+   "cs": "Útočiště hvězdoplavců je bezpečným útočištěm pro všechny, kapitáne.",
    "en": "The Starfarer's Refuge is a safe haven for all, Captain.",
    "status": "draft"
   },
@@ -23801,7 +23801,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanguard.npctype|/scriptConfig/dialog/converse/avikan/default/2": {
-   "cs": "Tohle je bezpečné útočiště pro všechny Hvězdoplavce.",
+   "cs": "Tohle je bezpečné útočiště pro všechny hvězdoplavce.",
    "en": "This is a safe haven for all Starfarers.",
    "status": "draft"
   },
@@ -23831,7 +23831,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanguard.npctype|/scriptConfig/dialog/converse/avikan/glitch/2": {
-   "cs": "Tohle je bezpečné útočiště pro všechny Hvězdoplavce.",
+   "cs": "Tohle je bezpečné útočiště pro všechny hvězdoplavce.",
    "en": "This is a safe haven for all Starfarers.",
    "status": "draft"
   },
@@ -23846,7 +23846,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanguard.npctype|/scriptConfig/dialog/converse/avikan/trink/2": {
-   "cs": "Tohle je bezpečné útočiště pro všechny Hvězdoplavce.",
+   "cs": "Tohle je bezpečné útočiště pro všechny hvězdoplavce.",
    "en": "This is a safe haven for all Starfarers.",
    "status": "draft"
   },
@@ -23861,7 +23861,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanguard.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Tohle je bezpečné útočiště pro všechny Hvězdoplavce.",
+   "cs": "Tohle je bezpečné útočiště pro všechny hvězdoplavce.",
    "en": "This is a safe haven for all Starfarers.",
    "status": "draft"
   },
@@ -23931,12 +23931,12 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanwatcher.npctype|/scriptConfig/dialog/converse/avikan/droden/1": {
-   "cs": "Přišel ses nahlásit s novou zprávou?",
+   "cs": "Přišel jsi předat novou zprávu?",
    "en": "Come to deliver a new report?",
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-avikanwatcher.npctype|/scriptConfig/dialog/converse/avikan/droden/2": {
-   "cs": "Přišel ses za velitelem?",
+   "cs": "Přišel jsi za velitelem?",
    "en": "Have you come to see the Commander?",
    "status": "draft"
   },
@@ -23956,12 +23956,12 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-drodenworker.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Jsem chyba! Prosím, nahlaste mě. Pípíp.",
+   "cs": "Jsem chyba! Prosím, nahlas mě. Pípíp.",
    "en": "I am a bug! Please report me. Beep beep.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-drodenworker.npctype|/scriptConfig/dialog/converse/droden/avikan/0": {
-   "cs": "Vítej v Útočišti Hvězdoplavců, kapitáne. Jsem ti k službám.",
+   "cs": "Vítej v Útočišti hvězdoplavců, kapitáne. Jsem ti k službám.",
    "en": "Welcome to the Starfarer's Refuge, Captain. I am at your service.",
    "status": "draft"
   },
@@ -24016,7 +24016,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/ao-drodenworker.npctype|/scriptConfig/dialog/converse/droden/droden/3": {
-   "cs": "Nerušte, prosím. Tato jednotka je zaneprázdněna.",
+   "cs": "Neruš, prosím. Tato jednotka je zaneprázdněna.",
    "en": "Please do not interrupt. This unit is busy.",
    "status": "draft"
   },
@@ -24501,7 +24501,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-avikanscribe.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Nemáš náhodou nějaké starobylé texty zapamatované v tom svém jádru schránky?",
+   "cs": "Nemáš náhodou nějaké starobylé texty zapamatované v jádru svého těla?",
    "en": "Do you happen to have any ancient texts memorized in that frame core of yours?",
    "status": "draft"
   },
@@ -24576,7 +24576,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-avikanwelder.npctype|/scriptConfig/dialog/converse/avikan/droden/2": {
-   "cs": "Jsi opravárenská schránka? Nebo tě postavili pro válku?",
+   "cs": "Jsi opravárenské tělo? Nebo tě postavili pro válku?",
    "en": "Are you a repair frame? Or were you built for war?",
    "status": "draft"
   },
@@ -24636,17 +24636,17 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-deepdesertdweller.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "I váš robotický druh nepochopí strach, dokud nebude bydlet v nejhlubších pouštích jako já.",
+   "cs": "I tvůj robotický druh nepochopí strach, dokud nebudeš bydlet v nejhlubších pouštích jako já.",
    "en": "Even your robotic kind won't understand fear until you have dwelled in the deepest deserts as I have.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-deepdesertdweller.npctype|/scriptConfig/dialog/converse/avikan/glitch/0": {
-   "cs": "I váš robotický druh nepochopí strach, dokud nebude bydlet v nejhlubších pouštích jako já.",
+   "cs": "I tvůj robotický druh nepochopí strach, dokud nebudeš bydlet v nejhlubších pouštích jako já.",
    "en": "Even your robotic kind won't understand fear until you have dwelled in the deepest deserts as I have.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-deepdesertdweller.npctype|/scriptConfig/dialog/converse/avikan/trink/0": {
-   "cs": "I váš robotický druh nepochopí strach, dokud nebude bydlet v nejhlubších pouštích jako já.",
+   "cs": "I tvůj robotický druh nepochopí strach, dokud nebudeš bydlet v nejhlubších pouštích jako já.",
    "en": "Even your robotic kind won't understand fear until you have dwelled in the deepest deserts as I have.",
    "status": "draft"
   },
@@ -24861,7 +24861,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-mechpilot.npctype|/scriptConfig/dialog/converse/avikan/default/0": {
-   "cs": "Nic není vzrušující jako pilotování mecha na zakázku.",
+   "cs": "Nic není tak vzrušující jako pilotování mecha na zakázku.",
    "en": "Nothing's more exiciting than piloting a custom-built mech.",
    "status": "draft"
   },
@@ -24871,17 +24871,17 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-mechpilot.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Nic není vzrušující jako pilotování mecha na zakázku.",
+   "cs": "Nic není tak vzrušující jako pilotování mecha na zakázku.",
    "en": "Nothing's more exiciting than piloting a custom-built mech.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/apex/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/avian/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
@@ -24891,17 +24891,17 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/default/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců, Droden.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců, Droden.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge, Droden.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/floran/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
@@ -24911,17 +24911,17 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/human/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/hylotl/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/avikan/novakid/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
@@ -24931,7 +24931,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-nomadarepresentative.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Rada starších tě vítá v Útočišti Hvězdoplavců.",
+   "cs": "Rada starších tě vítá v Útočišti hvězdoplavců.",
    "en": "The Council of Elders welcomes you to the Starfarer's Refuge.",
    "status": "draft"
   },
@@ -24966,22 +24966,22 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-starfarer.npctype|/scriptConfig/dialog/converse/avikan/avikan/0": {
-   "cs": "Zdravím, kolego Hvězdoplavče.",
+   "cs": "Zdravím, kolego hvězdoplavče.",
    "en": "Greetings, my fellow Starfarer.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-starfarer.npctype|/scriptConfig/dialog/converse/avikan/default/0": {
-   "cs": "Být Hvězdoplavcem znamená být svobodný.",
+   "cs": "Být hvězdoplavcem znamená být svobodný.",
    "en": "To be a Starfarer is to be free.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-starfarer.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Svobodný Droden, a ještě k tomu Hvězdoplavec. Vítej.",
+   "cs": "Svobodný Droden, a ještě k tomu hvězdoplavec. Vítej.",
    "en": "A free Droden, and a Starfarer at that. Welcome.",
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-starfarer.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Být Hvězdoplavcem znamená být svobodný.",
+   "cs": "Být hvězdoplavcem znamená být svobodný.",
    "en": "To be a Starfarer is to be free.",
    "status": "draft"
   },
@@ -25006,7 +25006,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-vanguardrecruiter.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Předvoj využívá mnoho Droden, ale žádný se nepřidal z vlastní vůle. Budeš první ty?",
+   "cs": "Předvoj využívá mnoho Droden, ale žádný se nepřidal z vlastní vůle. Budeš první?",
    "en": "The Vanguard uses many Droden, but none have enlisted out of their free will. Will you be the first?",
    "status": "draft"
   },
@@ -25976,7 +25976,7 @@
    "status": "draft"
   },
   "/npcs/crew/avikan/crewmemberavikanrogue.npctype|/scriptConfig/dialog/crewmember/cantreach/avikan/default/3": {
-   "cs": "Jak se mám dostat tam?",
+   "cs": "Jak se tam mám dostat?",
    "en": "How am I supposed to get there?",
    "status": "draft"
   },
@@ -26001,7 +26001,7 @@
    "status": "draft"
   },
   "/npcs/crew/avikan/crewmemberavikanrogue.npctype|/scriptConfig/dialog/crewmember/offer/avikan/default/0": {
-   "cs": "Potřebuju se někde schovat! Budu pro tebe pracovat, když mě pokryješ.",
+   "cs": "Potřebuju se někde schovat! Budu pro tebe pracovat, když mi budeš krýt záda.",
    "en": "I need a place to hide! I'll work for you if you cover for me.",
    "status": "draft"
   },
@@ -26096,7 +26096,7 @@
    "status": "draft"
   },
   "/npcs/crew/avikan/crewmemberavikanroguecaptain.npctype|/scriptConfig/dialog/crewmember/cantreach/avikan/default/3": {
-   "cs": "Jak se mám dostat tam?",
+   "cs": "Jak se tam mám dostat?",
    "en": "How am I supposed to get there?",
    "status": "draft"
   },
@@ -26121,7 +26121,7 @@
    "status": "draft"
   },
   "/npcs/crew/avikan/crewmemberavikanroguecaptain.npctype|/scriptConfig/dialog/crewmember/offer/avikan/default/0": {
-   "cs": "Potřebuju se někde schovat! Budu pro tebe pracovat, když mě pokryješ.",
+   "cs": "Potřebuju se někde schovat! Budu pro tebe pracovat, když mi budeš krýt záda.",
    "en": "I need a place to hide! I'll work for you if you cover for me.",
    "status": "draft"
   },
@@ -26561,7 +26561,7 @@
    "status": "draft"
   },
   "/npcs/crew/droden/crewmemberdroden.npctype|/scriptConfig/dialog/crewmember/unfollow/droden/default/3": {
-   "cs": "Režim odpočinku.",
+   "cs": "Jdu do klidu.",
    "en": "Entering rest mode.",
    "status": "draft"
   },
@@ -26781,7 +26781,7 @@
    "status": "draft"
   },
   "/npcs/crew/thelean/crewmemberthelean.npctype|/scriptConfig/dialog/crewmember/unfollow/thelean/default/0": {
-   "cs": "Nebuď pryč dlouho. Nemůžu se dočkat, až s něčím bojuju.",
+   "cs": "Nebuď pryč dlouho. Nemůžu se dočkat, až s něčím budu bojovat.",
    "en": "Do not be gone for long. I am eager to fight something.",
    "status": "draft"
   },
@@ -27101,7 +27101,7 @@
    "status": "draft"
   },
   "/npcs/events/harrowing/harrowing-civilian.npctype|/scriptConfig/dialog/converse/trink/default/2": {
-   "cs": "Co říkáš na můj kostým? Ušil mi ho ten Aeg v dýňové masce!",
+   "cs": "Co říkáš na můj kostým? Ušil mi ho ten Aegi v dýňové masce!",
    "en": "What do you think of my costume? That Aegi wearing a pumpkin mask made it for me!",
    "status": "draft"
   },
@@ -27141,7 +27141,7 @@
    "status": "draft"
   },
   "/npcs/events/harrowing/harrowing-vendor.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "  Pro všechny vaše potřeby k Harrowingu!",
+   "cs": "  Pro všechny tvé potřeby k Harrowingu!",
    "en": "  For all your Harrowing needs!",
    "status": "draft"
   },
@@ -27276,7 +27276,7 @@
    "status": "draft"
   },
   "/npcs/events/landingfestival/landing-pathfinder.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "  Pro všechny vaše potřeby ke Svátku přistání!",
+   "cs": "  Pro všechny tvé potřeby ke Svátku přistání!",
    "en": "  For all your Landing Festival needs!",
    "status": "draft"
   },
@@ -27371,7 +27371,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimfighter.npctype|/scriptConfig/dialog/attack/default/aegi/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27396,7 +27396,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimfighter.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27421,7 +27421,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimfighter.npctype|/scriptConfig/dialog/attack/default/trink/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27446,7 +27446,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimrailgunner.npctype|/scriptConfig/dialog/attack/default/aegi/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27471,7 +27471,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimrailgunner.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27496,7 +27496,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimrailgunner.npctype|/scriptConfig/dialog/attack/default/trink/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27521,7 +27521,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimrioter.npctype|/scriptConfig/dialog/attack/default/aegi/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27546,7 +27546,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimrioter.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27571,7 +27571,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimrioter.npctype|/scriptConfig/dialog/attack/default/trink/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27596,7 +27596,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimsoldier.npctype|/scriptConfig/dialog/attack/default/aegi/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27621,7 +27621,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimsoldier.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -27646,7 +27646,7 @@
    "status": "draft"
   },
   "/npcs/threats/aegi/aegirimsoldier.npctype|/scriptConfig/dialog/attack/default/trink/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -28036,7 +28036,7 @@
    "status": "draft"
   },
   "/npcs/threats/droden/drodenviolated.npctype|/scriptConfig/dialog/attack/droden/default/6": {
-   "cs": "Zjištěno narušení rámu. Integrita systému porušena.",
+   "cs": "Zjištěno narušení těla. Integrita systému porušena.",
    "en": "Frame breach detected. System integrity violated.",
    "status": "draft"
   },
@@ -28186,7 +28186,7 @@
    "status": "draft"
   },
   "/npcs/threats/trink/trinkrimfighter.npctype|/scriptConfig/dialog/attack/default/aegi/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -28211,7 +28211,7 @@
    "status": "draft"
   },
   "/npcs/threats/trink/trinkrimfighter.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -28236,7 +28236,7 @@
    "status": "draft"
   },
   "/npcs/threats/trink/trinkrimfighter.npctype|/scriptConfig/dialog/attack/default/trink/3": {
-   "cs": "Drž se z Okraje!",
+   "cs": "Drž se od Okraje dál!",
    "en": "Stay out of the Rim!",
    "status": "draft"
   },
@@ -28276,7 +28276,7 @@
    "status": "draft"
   },
   "/npcs/trink/trinkcrafter.npctype|/scriptConfig/dialog/converse/trink/default/1": {
-   "cs": "Byl by z tebe dobrý inženýrská jednotka.",
+   "cs": "Byla by z tebe dobrá inženýrská jednotka.",
    "en": "You would make for a fine engineering unit.",
    "status": "draft"
   },

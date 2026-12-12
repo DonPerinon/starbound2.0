@@ -21071,7 +21071,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_chemlord.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/0": {
-   "cs": "Gruhaha. Dáme jim lekcccci.",
+   "cs": "Gruhaha. Dáme jim lekcesss.",
    "en": "Gruhaha. Let's teach them a lesssson.",
    "status": "draft"
   },
@@ -21081,7 +21081,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_chemlord.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/2": {
-   "cs": "Gruhaha. Zničím tyhle ubohé kryssssy.",
+   "cs": "Gruhaha. Zničím tyhle ubohé krysssy.",
    "en": "Gruhaha. I will dessstroy thessse patheic ratsss.",
    "status": "draft"
   },
@@ -21266,7 +21266,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_priest.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/2": {
-   "cs": "Nechť zvuk nebeského ssvětla zazní celou tvou bytostí.",
+   "cs": "Nechť sssvuk nebeského světla zazní celou tvou bytostí.",
    "en": "Let the sssound of heavenly light echo through your every being.",
    "status": "draft"
   },
@@ -21341,7 +21341,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_scavenger.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/1": {
-   "cs": "Floran z tebe uvaří výborrrnou večeři!",
+   "cs": "Floran z tebe uvaří výbornou večeři, sss!",
    "en": "Floran will cook you into a deliciousss meal!",
    "status": "draft"
   },
@@ -21366,12 +21366,12 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_shaman.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/0": {
-   "cs": "Nech Florana probodnout tomu tady srdssssce...",
+   "cs": "Nech Florana tomuhle probodnout sssrdce...",
    "en": "Let floran pierce through this one'sss heart...",
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_shaman.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/1": {
-   "cs": "Bodnout! Floran bude bodat sssssi!",
+   "cs": "Bodat! Floran bude bodat a bodat, sss!",
    "en": "Ssstab! Floran will do lots of ssstabs!",
    "status": "draft"
   },
@@ -21511,7 +21511,7 @@
    "status": "draft"
   },
   "/npcs/factions/anarkyons/arcana_npc_anarkyons_elite.npctype|/scriptConfig/dialog/attack/default/default/9": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -21556,7 +21556,7 @@
    "status": "draft"
   },
   "/npcs/factions/anarkyons/arcana_npc_anarkyons_goon.npctype|/scriptConfig/dialog/attack/default/default/9": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -21701,7 +21701,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_cryoHoplite/arcana_npc_horizon_cryoHoplite.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -21736,7 +21736,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_cryoHoplite/arcana_npc_horizon_cryomancer.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -21771,7 +21771,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_erexenoFencer/arcana_npc_horizon_erexenoFencer.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -21806,7 +21806,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_erexenoHunter/arcana_npc_horizon_erexenoHunter.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -21901,7 +21901,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonLiberator/arcana_npc_horizon_horizonLiberator.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -21951,7 +21951,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_pyroHoplite/arcana_npc_horizon_pyroHoplite.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -21986,7 +21986,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_voltabolt/arcana_npc_horizon_voltabolt.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -22021,7 +22021,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_voltabolt/arcana_npc_horizon_voltaboltmission.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Horizon na tebe svede soud!",
+   "cs": "Horizon na tebe sešle soud!",
    "en": "The Horizon will bring down judgement upon you!",
    "status": "draft"
   },
@@ -22161,7 +22161,7 @@
    "status": "draft"
   },
   "/npcs/factions/orion/arcana_npc_orion_sensor_hostile.npctype|/scriptConfig/dialog/attack/default/default/0": {
-   "cs": "Stůj! Beze boje mě nepřejdeš!",
+   "cs": "Stůj! Bez boje mě nepřejdeš!",
    "en": "Halt! You are not getting past me without a fight!",
    "status": "draft"
   },
@@ -22196,7 +22196,7 @@
    "status": "draft"
   },
   "/npcs/factions/orion/arcana_npc_orion_shipcrew.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Lidé se už dávno vzdali soukromí kvůli službám Orionu a dalších megakorporací. Možná byla Koalice nevyhnutelná budoucnost, po které jsme všichni toužili.",
+   "cs": "Lidé se už dávno vzdali soukromí kvůli službám Orionu a dalších megakorporací. Možná byla Koalice nevyhnutelnou budoucností, po které jsme všichni toužili.",
    "en": "People have forsaken their privacy long ago for Orion and other megacorp's services. Perhaps the Coalition was an inevitable future that we all desired.",
    "status": "draft"
   },
@@ -22606,7 +22606,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_glitchChampion/arcana_npc_glitchChampion.npctype|/scriptConfig/dialog/attack/glitch/default/0": {
-   "cs": "Výhrůžně. Zaplatíš za to, že jsi sem přišel.",
+   "cs": "Výhružně. Zaplatíš za to, že jsi sem přišel.",
    "en": "Menacing. You will pay for coming here.",
    "status": "draft"
   },
@@ -22681,7 +22681,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_lykoiRecruit/arcana_npc_misc_lykoiRecruit.npctype|/scriptConfig/dialog/attack/default/default/6": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -22691,7 +22691,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_pirate/arcana_npc_misc_pirate.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Skončíš špatně!",
+   "cs": "Je s tebou konec!",
    "en": "You're going down!",
    "status": "draft"
   },
@@ -22726,7 +22726,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_pirate/arcana_npc_misc_pirate.npctype|/scriptConfig/dialog/attack/default/default/9": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -22771,7 +22771,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_raider/arcana_npc_misc_raider.npctype|/scriptConfig/dialog/attack/default/default/9": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -22956,7 +22956,7 @@
    "status": "draft"
   },
   "/npcs/outpostnpcs/arcana_dungeon_novaStation_npc_cindy.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Chceš si tu odpočinout se mnou? Můžeme se dívat na mraky spolu!",
+   "cs": "Chceš si tu odpočinout se mnou? Můžeme se na mraky dívat spolu!",
    "en": "Want to rest here with me? We can watch clouds together!",
    "status": "draft"
   },
@@ -22971,7 +22971,7 @@
    "status": "draft"
   },
   "/npcs/outpostnpcs/arcana_dungeon_zhushiPond_npc_bingjiu.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Panda Oreo je taky strašně rozkošná! Už když na ni myslím, chce se mi ji pohladit.",
+   "cs": "Panda Oreo je taky strašně rozkošný! Už když na něj myslím, chce se mi ho pohladit.",
    "en": "Oreo the panda is super adorable too! Just thinking about it makes me want to pet him.",
    "status": "draft"
   },
@@ -23021,7 +23021,7 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_npc_arcanian_astralCrew.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Slyšel jsem, že naše uniformy vyrobil Řád Aurea. Vypadají tak hladce!",
+   "cs": "Slyšel jsem, že naše uniformy vyrobil Řád Aurea. Vypadají tak elegantně!",
    "en": "I heard that our uniform was made by the Aurea Order, it looks so smooth!",
    "status": "draft"
   },
@@ -23121,7 +23121,7 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_npc_arcanian_astralVillager.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Jsme vděční za pouštní prameny, bez nich bychom nikdy nepovzrostli.",
+   "cs": "Jsme vděční za pouštní prameny, bez nich bychom nikdy nevzkvétali.",
    "en": "We are grateful for the desert springs, without them we would have never flourished.",
    "status": "draft"
   },
@@ -23146,7 +23146,7 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_npc_arcanian_guard.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Zdravím, jaké nadsvětské vědomosti nám přinášíš?",
+   "cs": "Zdravím, jaké vědění z jiných světů nám přinášíš?",
    "en": "Hello there, what otherworldly knowledge have you to share?",
    "status": "draft"
   },
@@ -23176,7 +23176,7 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_npc_arcanian_villager.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Zdravím, jaké nadsvětské vědomosti nám přinášíš?",
+   "cs": "Zdravím, jaké vědění z jiných světů nám přinášíš?",
    "en": "Hello there, what otherworldly knowledge have you to share?",
    "status": "draft"
   },
@@ -23541,7 +23541,7 @@
    "status": "draft"
   },
   "/npcs/races/gilten/arcana_npc_gilten_priest.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Věříš ve svůj osud, Poutníku? My jsme ten svůj už dávno svěřili zlatým paprskům Světla, věčně zářícím na vysokých nebesích.",
+   "cs": "Věříš ve svůj osud, poutníku? My jsme ten svůj už dávno svěřili zlatým paprskům Světla, věčně zářícím na vysokých nebesích.",
    "en": "Do you believe in your fate, Traveler? We've long entrusted ours to the golden rays of the Light, eternally shining in the high heavens.",
    "status": "draft"
   },
@@ -23831,7 +23831,7 @@
    "status": "draft"
   },
   "/npcs/races/spectwing/arcana_spectwingguard1.npctype|/scriptConfig/dialog/greeting/default/novakid/3": {
-   "cs": "Tvé světlo, uchvacuje...",
+   "cs": "Tvé světlo... uchvacuje...",
    "en": "Your light, entrancing...",
    "status": "draft"
   },
@@ -23916,7 +23916,7 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_arcanianStarfarer.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Jsme vděční za pouštní prameny, bez nich bychom nikdy nepovzrostli.",
+   "cs": "Jsme vděční za pouštní prameny, bez nich bychom nikdy nevzkvétali.",
    "en": "We are grateful for the desert springs, without them we would have never flourished.",
    "status": "draft"
   },
@@ -23961,7 +23961,7 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_giltenPriest.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Věříš ve svůj osud, Poutníku? My jsme ten svůj už dávno svěřili zlatým paprskům Světla, věčně zářícím na vysokých nebesích.",
+   "cs": "Věříš ve svůj osud, poutníku? My jsme ten svůj už dávno svěřili zlatým paprskům Světla, věčně zářícím na vysokých nebesích.",
    "en": "Do you believe in your fate, Traveler? We've long entrusted ours to the golden rays of the Light, eternally shining in the high heavens.",
    "status": "draft"
   },
@@ -24006,7 +24006,7 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_orionEmployee.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Lidé se už dávno vzdali soukromí kvůli službám Orionu a dalších megakorporací. Možná byla Koalice nevyhnutelná budoucnost, po které jsme všichni toužili.",
+   "cs": "Lidé se už dávno vzdali soukromí kvůli službám Orionu a dalších megakorporací. Možná byla Koalice nevyhnutelnou budoucností, po které jsme všichni toužili.",
    "en": "People have forsaken their privacy long ago for Orion and other megacorp's services. Perhaps the Coalition was an inevitable future that we all desired.",
    "status": "draft"
   },
@@ -24016,7 +24016,7 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_scorpioHacker.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Jasně, mojí prací je zneužívat zranitelnosti systémů a tak, ale to taky znamená, že umím dobře systémy zabezpečit.",
+   "cs": "Jasně, mou prací je zneužívat zranitelnosti systémů a tak, ale to taky znamená, že umím dobře systémy zabezpečit.",
    "en": "Sure, my job is to exploit vulnerabilities in systems and all that, but that also means I'm pretty good at securing em.",
    "status": "draft"
   },
@@ -24061,7 +24061,7 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_titancorpEngineer.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Po letech v Titancorpu spravím skoro cokoli. Staré zvyky nerezavějí, myslím.",
+   "cs": "Po letech v Titancorpu spravím skoro cokoli. Staré zvyky se těžko odkládají, myslím.",
    "en": "After years at Titancorp, I can fix just about anything. Old habits die hard, I guess.",
    "status": "draft"
   },

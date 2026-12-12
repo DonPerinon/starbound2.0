@@ -11436,7 +11436,7 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/accuse/default/default/4": {
-   "cs": "Jestli jsi něco ukradl, měj se na pozoru, nakrknu ti zuby, až ti půjde mráz po zádech.",
+   "cs": "Jestli jsi něco ukradl, měj se na pozoru, rozbrní se ti z toho zuby.",
    "en": "If you stole something, beware, I am going to set your teeth on edge.",
    "status": "draft"
   },
@@ -11571,7 +11571,7 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/converse/default/human/3": {
-   "cs": "Býval jsem Ochránce, ale pak jsem našel své pravé povolání - zakládající a jediný člen Klubu nesmírně opilých a vzdělaných pánů!",
+   "cs": "Býval jsem protektor, ale pak jsem našel své pravé povolání - zakládající a jediný člen Klubu nesmírně opilých a vzdělaných pánů!",
    "en": "I used to be a Protector, but then found my true calling - as a founding sole member of the Club of Extremely Inebriated and Erudite Gentlemen!",
    "status": "draft"
   },
@@ -11596,7 +11596,7 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/converse/default/human/8": {
-   "cs": "Dejte opojný nápoj tomu, kdo hyne, a víno těm, kdo mají těžké srdce.",
+   "cs": "Dej opojný nápoj tomu, kdo hyne, a víno těm, kdo mají těžké srdce.",
    "en": "Give strong drink unto him that is ready to perish, and wine unto those heavy of heart.",
    "status": "draft"
   },
@@ -11746,7 +11746,7 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/helpme/default/default/3": {
-   "cs": "Vezmi si všechnu chlastačku a hotovost, co mám, jen mě nech být!",
+   "cs": "Vezmi si všechen chlast a hotovost, co mám, jen mě nech být!",
    "en": "Take all the booze and cash I've got, just leave me alone!",
    "status": "draft"
   },
@@ -11801,12 +11801,12 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/reattack/default/default/1": {
-   "cs": "@#$@$#@ *!!!ŠKUK!!!*",
+   "cs": "@#$@$#@ *!!!ŠKYT!!!*",
    "en": "@#$@$#@ *!!!HIC!!!*",
    "status": "draft"
   },
   "/dialog/brewmaster.config|/reattack/default/default/3": {
-   "cs": "Chceš sví pixely? Tady, kic kic kic!",
+   "cs": "Chceš tvý pixely? Tady, čiči čiči čiči!",
    "en": "Wantsh yer pixhels? Here, kitty kitty kitty!",
    "status": "draft"
   },
@@ -11896,7 +11896,7 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/severe/default/default/5": {
-   "cs": "Moje obvykle neotřesitelná trpělivost začíná docházet.",
+   "cs": "Moje obvykle neotřesitelná trpělivost se začíná tenčit.",
    "en": "My usually resilient patience is beginning to wear thin.",
    "status": "draft"
   },
@@ -11926,7 +11926,7 @@
    "status": "draft"
   },
   "/dialog/brewmaster.config|/tagCriteria/default/default/5": {
-   "cs": "Jestli jsi něco ukradl, měj se na pozoru, nakrknu ti zuby, až ti půjde mráz po zádech.",
+   "cs": "Jestli jsi něco ukradl, měj se na pozoru, rozbrní se ti z toho zuby.",
    "en": "If you stole something, beware, I am going to set your teeth on edge.",
    "status": "draft"
   },
@@ -12011,7 +12011,7 @@
    "status": "draft"
   },
   "/dialog/catconverse.config|/converse/cat/avian/2": {
-   "cs": "Mňau. Jak blízce vlastně příbuzní jsou s normálními ptáky?",
+   "cs": "Mňau. Jak blízce jsi vlastně příbuzný s normálními ptáky?",
    "en": "Meow. Exactly how closely-related are mew to normal birds?",
    "status": "draft"
   },
@@ -12246,7 +12246,7 @@
    "status": "draft"
   },
   "/dialog/catconverse.config|/converse/cat/human/0": {
-   "cs": "Mňau. Chceš mě pomazlit, že jo? Tak nechceš. Nejsem tvoje domácí kočka!",
+   "cs": "Mňau. Chceš mě pomazlit, že jo? Tak to nedělej. Nejsem tvoje domácí kočka!",
    "en": "Meow. Mew want to pet me, don't mew? Well, don't. I'm not your pet cat!",
    "status": "draft"
   },
@@ -12476,7 +12476,7 @@
    "status": "draft"
   },
   "/dialog/catflee.config|/helpme/cat/default/0": {
-   "cs": "Sykot! Cítím nepřátelské úmysly! Někdo mi pomozte, mňau!",
+   "cs": "Fšš! Cítím nepřátelské úmysly! Někdo mi pomozte, mňau!",
    "en": "Hiss! Hostile intentions sensed! Somebody help meowt!",
    "status": "draft"
   },
@@ -12486,7 +12486,7 @@
    "status": "draft"
   },
   "/dialog/catflee.config|/helpme/cat/default/2": {
-   "cs": "Sykot! Příšermňau! Pomoc!",
+   "cs": "Fšš! Příšermňau! Pomoc!",
    "en": "Hiss! Meownster! Help!",
    "status": "draft"
   },
@@ -12936,7 +12936,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/apex/3": {
-   "cs": "Jak velká vlastně ta Velký Opičák JE?",
+   "cs": "Jak velký ten Velký Opičák vlastně JE?",
    "en": "Just how big IS Big Ape?",
    "status": "draft"
   },
@@ -13016,7 +13016,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/avian/17": {
-   "cs": "Kdyby měl Avian a had dítě, byl by to péřový boa?",
+   "cs": "Kdyby Avian a had měli dítě, byl by to péřový boa?",
    "en": "If an Avian and a snake had a baby, would it be a feather boa?",
    "status": "draft"
   },
@@ -13291,7 +13291,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/floran/8": {
-   "cs": "Jednou jsem potkal zahradníka - fakt hodný chlap... Nebo holka... Nebo ani jedno?",
+   "cs": "Jednou jsem potkal zelenoprsta - fakt hodný chlap... Nebo holka... Nebo ani jedno?",
    "en": "I met a greenfinger once - real nice guy... Or girl... Or neither?",
    "status": "draft"
   },
@@ -13446,7 +13446,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/glitch/4": {
-   "cs": "Bez kostí, roboti jsou prostě úžasní.",
+   "cs": "Bez diskuse - a bez kostí - roboti jsou prostě úžasní.",
    "en": "No bones about it, robots are just awesome.",
    "status": "draft"
   },
@@ -13496,7 +13496,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/hylotl/12": {
-   "cs": "Býval jsem meditoval, ale nevydržel jsem to ticho.",
+   "cs": "Dřív jsem meditoval, ale nevydržel jsem to ticho.",
    "en": "I used to meditate, but I couldn't stand the quiet.",
    "status": "draft"
   },
@@ -13631,7 +13631,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/hylotl/9": {
-   "cs": "Hylotlové usilují o mír, ne? Stejně jako lidé. Není divu, že jsi Ochránce.",
+   "cs": "Hylotlové usilují o mír, ne? Stejně jako lidé. Není divu, že jsi protektor.",
    "en": "The Hylotl strive for peace, right? Same as humans. No wonder you're a Protector.",
    "status": "draft"
   },
@@ -13641,7 +13641,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/converse/default/novakid/1": {
-   "cs": "Ó, to je ale úžas, nikoho takového jsem ještě neviděl!",
+   "cs": "Ó, to je úžasné, nikoho takového jsem ještě neviděl!",
    "en": "Oh wow, I've never seen anyone like you before!",
    "status": "draft"
   },
@@ -13781,7 +13781,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/final/default/default/3": {
-   "cs": "Doufám, že s vašimi budoucími nájemníky budou zacházet líp než tady.",
+   "cs": "Doufám, že s tvými budoucími nájemníky budou zacházet líp než tady.",
    "en": "I hope your future tenants are treated better than this.",
    "status": "draft"
   },
@@ -13831,7 +13831,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/helpthem/default/default/3": {
-   "cs": "Prosím, pomozte jim!!",
+   "cs": "Prosím, pomoz jim!!",
    "en": "Please, help them!!",
    "status": "draft"
   },
@@ -13881,7 +13881,7 @@
    "status": "draft"
   },
   "/dialog/fuslimeperson.config|/safe/default/default/3": {
-   "cs": "Přežil jsem další den.  Fuj...",
+   "cs": "Přežil jsem další den.  Uf...",
    "en": "Survived another day.  Whew...",
    "status": "draft"
   },
@@ -14646,7 +14646,7 @@
    "status": "draft"
   },
   "/dialog/plurcombat.config|/reattack/default/default/2": {
-   "cs": "Dělejte lásku, ne válku. Ježíšmarjá.",
+   "cs": "Dělej lásku, ne válku. Ježíšmarjá.",
    "en": "Make love, not war. Jeez.",
    "status": "draft"
   },
@@ -14811,7 +14811,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/apex/3": {
-   "cs": "Jak velká vlastně ta Velký Opičák JE?",
+   "cs": "Jak velký ten Velký Opičák vlastně JE?",
    "en": "Just how big IS Big Ape?",
    "status": "draft"
   },
@@ -14891,7 +14891,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/avian/17": {
-   "cs": "Kdyby měl Avian a had dítě, byl by to péřový boa?",
+   "cs": "Kdyby Avian a had měli dítě, byl by to péřový boa?",
    "en": "If an Avian and a snake had a baby, would it be a feather boa?",
    "status": "draft"
   },
@@ -15166,7 +15166,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/floran/8": {
-   "cs": "Jednou jsem potkal zahradníka - fakt hodný chlap... Nebo holka... Nebo ani jedno?",
+   "cs": "Jednou jsem potkal zelenoprsta - fakt hodný chlap... Nebo holka... Nebo ani jedno?",
    "en": "I met a greenfinger once - real nice guy... Or girl... Or neither?",
    "status": "draft"
   },
@@ -15261,7 +15261,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/glitch/4": {
-   "cs": "Bez kostí, roboti jsou prostě úžasní.",
+   "cs": "Bez diskuse - a bez kostí - roboti jsou prostě úžasní.",
    "en": "No bones about it, robots are just awesome.",
    "status": "draft"
   },
@@ -15311,7 +15311,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/hylotl/12": {
-   "cs": "Býval jsem meditoval, ale nevydržel jsem to ticho.",
+   "cs": "Dřív jsem meditoval, ale nevydržel jsem to ticho.",
    "en": "I used to meditate, but I couldn't stand the quiet.",
    "status": "draft"
   },
@@ -15446,7 +15446,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/hylotl/9": {
-   "cs": "Hylotlové usilují o mír, ne? Stejně jako lidé. Není divu, že jsi Ochránce.",
+   "cs": "Hylotlové usilují o mír, ne? Stejně jako lidé. Není divu, že jsi protektor.",
    "en": "The Hylotl strive for peace, right? Same as humans. No wonder you're a Protector.",
    "status": "draft"
   },
@@ -15456,7 +15456,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/converse/default/novakid/1": {
-   "cs": "Ó, to je ale úžas, nikoho takového jsem ještě neviděl!",
+   "cs": "Ó, to je úžasné, nikoho takového jsem ještě neviděl!",
    "en": "Oh wow, I've never seen anyone like you before!",
    "status": "draft"
   },
@@ -15656,7 +15656,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/final/default/default/3": {
-   "cs": "Doufám, že s vašimi budoucími nájemníky budou zacházet líp než tady.",
+   "cs": "Doufám, že s tvými budoucími nájemníky budou zacházet líp než tady.",
    "en": "I hope your future tenants are treated better than this.",
    "status": "draft"
   },
@@ -15706,7 +15706,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/helpthem/default/default/3": {
-   "cs": "Prosím, pomozte jim!!",
+   "cs": "Prosím, pomoz jim!!",
    "en": "Please, help them!!",
    "status": "draft"
   },
@@ -15756,7 +15756,7 @@
    "status": "draft"
   },
   "/dialog/slimenpchuman.config|/safe/default/default/3": {
-   "cs": "Přežil jsem další den.  Fuj...",
+   "cs": "Přežil jsem další den.  Uf...",
    "en": "Survived another day.  Whew...",
    "status": "draft"
   },
@@ -15806,7 +15806,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/accuse/default/default/2": {
-   "cs": "Nevím, cos to řikal o nekrádeži, ale tvoje vymluvy jsou chudší než tahle místnost!",
+   "cs": "Nevím, cos to říkal o nekrádeži, ale tvoje vymluvy jsou chudší než tahle místnost!",
    "en": "Dunno what yer saysh 'bout not shtealin', but you spin it poorer than this here room doesh!",
    "status": "draft"
   },
@@ -15816,7 +15816,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/accuse/default/default/4": {
-   "cs": "Cos právě něco šlohnul?",
+   "cs": "Šlohnul jsi právě něco?",
    "en": "Did ya jusht nick shome-thing?",
    "status": "draft"
   },
@@ -15866,7 +15866,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/beacon/default/default/3": {
-   "cs": "Zavolej mi, až budeš střízlivý. Děkuju, přijďte zas!",
+   "cs": "Zavolej mi, až budeš střízlivý. Děkuju, přijď zas!",
    "en": "Call me when you're sober. Thank you, come again!",
    "status": "draft"
   },
@@ -15906,7 +15906,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/cantReach/default/default/2": {
-   "cs": "Vy-*ŠKUK* se a nevracej se, dokud nebudeš mít pivo pro mě!",
+   "cs": "Vypa-*ŠKUK*dni a nevracej se, dokud nebudeš mít pivo pro mě!",
    "en": "F--*HIC* off, and don't come back until you've got a beer for me!",
    "status": "draft"
   },
@@ -15951,7 +15951,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/default/default/8": {
-   "cs": "Votevři klapačku a dej mi už další pivo!",
+   "cs": "Jusht zavři klapačku a dej mi už další pivo!",
    "en": "Jusht shut it and gimme more beer already!",
    "status": "draft"
   },
@@ -15966,7 +15966,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/apex/1": {
-   "cs": "Jestli chlast dělá lidi hezčími, proč jsi tak oškliví že j-- *ŠKUK*",
+   "cs": "Jestli chlast dělá lidi hezčími, proč seš ošklivej jak k-- *ŠKUK*",
    "en": "If boozhe makesh people look prettier, why do yoush show ugly as f-- *HIC*",
    "status": "draft"
   },
@@ -15986,7 +15986,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/apex/5": {
-   "cs": "Na zdraví *ŠKUK* --Velkému Opičákovi a jejímu granátometu, juchů! *ŘIGL*",
+   "cs": "Přípitek na toho *ŠKUK* --zatraceného Velkého Opičáka a jeho granátomet, juchů! *ŘIGL*",
    "en": "Here's a toasht to *HIC*--ing Big Ape, and hish grenade launcher, woo hoo! *BURP*",
    "status": "draft"
   },
@@ -16026,12 +16026,12 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/default/6": {
-   "cs": "Chceš vědět, jak být dobrý rodič? Easy *ŠKUK* - nemít děti a nadlábnout se maminčiny šťávy!",
+   "cs": "Chceš vědět, jak být dobrý rodič? Snadno *ŠKUK* - nemít děti a nadlábnout se maminčiny šťávy!",
    "en": "Wanna know how to be a good parent? eashy *HIC* - have no kidsh, and maxh out the mummy juice!",
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/default/7": {
-   "cs": "K čemu je šest piv? Easy - přestaneš se starat o všechno!",
+   "cs": "K čemu je šest piv? Snadno - přestaneš se starat o všechno!",
    "en": "What are sixh beer good for? eashy - it shtops you from givin' a shi' 'bout everything!",
    "status": "draft"
   },
@@ -16051,7 +16051,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/felin/1": {
-   "cs": "Jestli chlast dělá lidi hezčími, proč jsi tak oškliví že j-- *ŠKUK*",
+   "cs": "Jestli chlast dělá lidi hezčími, proč seš ošklivej jak k-- *ŠKUK*",
    "en": "If boozhe makesh people look prettier, why do yoush show ugly as f-- *HIC*",
    "status": "draft"
   },
@@ -16071,7 +16071,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/felin/5": {
-   "cs": "Na zdraví *ŠKUK* --Velkému Opičákovi a jejímu granátometu, juchů! *ŘIGL*",
+   "cs": "Přípitek na toho *ŠKUK* --zatraceného Velkého Opičáka a jeho granátomet, juchů! *ŘIGL*",
    "en": "Here's a toasht to *HIC*--ing Big Ape, and hish grenade launcher, woo hoo! *BURP*",
    "status": "draft"
   },
@@ -16081,7 +16081,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/fenerox/1": {
-   "cs": "Jestli chlast dělá lidi hezčími, proč jsi tak oškliví že j-- *ŠKUK*",
+   "cs": "Jestli chlast dělá lidi hezčími, proč seš ošklivej jak k-- *ŠKUK*",
    "en": "If boozhe makesh people look prettier, why do yoush show ugly as f-- *HIC*",
    "status": "draft"
   },
@@ -16101,7 +16101,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/fenerox/5": {
-   "cs": "Na zdraví *ŠKUK* --Velkému Opičákovi a jejímu granátometu, juchů! *ŘIGL*",
+   "cs": "Přípitek na toho *ŠKUK* --zatraceného Velkého Opičáka a jeho granátomet, juchů! *ŘIGL*",
    "en": "Here's a toasht to *HIC*--ing Big Ape, and hish grenade launcher, woo hoo! *BURP*",
    "status": "draft"
   },
@@ -16121,7 +16121,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/floran/3": {
-   "cs": "Vy zelení jste v obličeji nějací bledí. Musíte se naučit držet pivo.",
+   "cs": "Jsi nějak zelenej v obličeji. Musíš se naučit držet pivo.",
    "en": "Y'allsh look green i' th' fash. Be needin' to learn t' hold yer beer.",
    "status": "draft"
   },
@@ -16131,7 +16131,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/glitch/1": {
-   "cs": "Možná jsem opilý jak duha, ale ty jsi sm--*ŠKUK*--rdutej jako smradlavej opilec!",
+   "cs": "Možná jsem opilý jako dělo, ale ty jsi sm--*ŠKUK*--rdutej jako smradlavej opilec!",
    "en": "I may be drunk ash a lord, but youshe sh--*HIC*--tty ash a shtinking drunk!",
    "status": "draft"
   },
@@ -16191,7 +16191,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/hylotl/0": {
-   "cs": "Čaj? Fuj, jak se z toho sakra *ŠKUK* --ne opít?",
+   "cs": "Čaj? Fuj, jak se z toho sakra *ŠKUK* dá opít?",
    "en": "Tea? yeach, how do you *HIC* --king get drunk on that?",
    "status": "draft"
   },
@@ -16211,7 +16211,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/mawg/1": {
-   "cs": "Jestli chlast dělá lidi hezčími, proč jsi tak oškliví že j-- *ŠKUK*",
+   "cs": "Jestli chlast dělá lidi hezčími, proč seš ošklivej jak k-- *ŠKUK*",
    "en": "If boozhe makesh people look prettier, why do yoush show ugly as f-- *HIC*",
    "status": "draft"
   },
@@ -16231,7 +16231,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/mawg/5": {
-   "cs": "Na zdraví *ŠKUK* --Velkému Opičákovi a jejímu granátometu, juchů! *ŘIGL*",
+   "cs": "Přípitek na toho *ŠKUK* --zatraceného Velkého Opičáka a jeho granátomet, juchů! *ŘIGL*",
    "en": "Here's a toasht to *HIC*--ing Big Ape, and hish grenade launcher, woo hoo! *BURP*",
    "status": "draft"
   },
@@ -16256,7 +16256,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/wookie/1": {
-   "cs": "Jestli chlast dělá lidi hezčími, proč jsi tak oškliví že j-- *ŠKUK*",
+   "cs": "Jestli chlast dělá lidi hezčími, proč seš ošklivej jak k-- *ŠKUK*",
    "en": "If boozhe makesh people look prettier, why do yoush show ugly as f-- *HIC*",
    "status": "draft"
   },
@@ -16276,7 +16276,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/converse/human/wookie/5": {
-   "cs": "Na zdraví *ŠKUK* --Velkému Opičákovi a jejímu granátometu, juchů! *ŘIGL*",
+   "cs": "Přípitek na toho *ŠKUK* --zatraceného Velkého Opičáka a jeho granátomet, juchů! *ŘIGL*",
    "en": "Here's a toasht to *HIC*--ing Big Ape, and hish grenade launcher, woo hoo! *BURP*",
    "status": "draft"
   },
@@ -16296,7 +16296,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/final/default/default/1": {
-   "cs": "Hrome, tohle místo je sušší než povrch Venuše! Radši si jdu najít novou napajedlo.",
+   "cs": "Hrome, tohle místo je sušší než povrch Venuše! Radši si jdu najít nové napajedlo.",
    "en": "Zooks, thish plash drier than the shurfash of Venush! besht get goin' to fin' me a new waterin' hole.",
    "status": "draft"
   },
@@ -16331,7 +16331,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/killedTarget/default/default/1": {
-   "cs": "Prohledejte jim peněženky! Možná mají Pixely na... pivo!",
+   "cs": "Prohledej jim peněženky! Možná mají Pixely na... pivo!",
    "en": "Check their wallets! maybe they've got Pixels for ... beer!",
    "status": "draft"
   },
@@ -16346,7 +16346,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/killedTarget/default/default/4": {
-   "cs": "Jestli chlast dělá lidi hezčími, proč jsi tak oškliví že j-- *ŠKUK*",
+   "cs": "Jestli chlast dělá lidi hezčími, proč seš ošklivej jak k-- *ŠKUK*",
    "en": "If boozhe makesh people look prettier, why do yoush show ugly as f-- *HIC*",
    "status": "draft"
   },
@@ -16391,12 +16391,12 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/reattack/default/default/1": {
-   "cs": "@#$@$#@ *!!!ŠKUK!!!*",
+   "cs": "@#$@$#@ *!!!ŠKYT!!!*",
    "en": "@#$@$#@ *!!!HIC!!!*",
    "status": "draft"
   },
   "/dialog/towndrunk.config|/reattack/default/default/3": {
-   "cs": "Chceš sví pixely? Tady, kic kic kic!",
+   "cs": "Chceš tvý pixely? Tady, čiči čiči čiči!",
    "en": "Wantsh yer pixhels? Here, kitty kitty kitty!",
    "status": "draft"
   },
@@ -16411,7 +16411,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/rent/default/default/1": {
-   "cs": "Chceš sví pixely? Tady, kic kic kic!",
+   "cs": "Chceš tvý pixely? Tady, čiči čiči čiči!",
    "en": "Wantsh yer pixhels? Here, kitty kitty kitty!",
    "status": "draft"
   },
@@ -16441,7 +16441,7 @@
    "status": "draft"
   },
   "/dialog/towndrunk.config|/tagCriteria/default/default/3": {
-   "cs": "Cos právě něco šlohnul?",
+   "cs": "Šlohnul jsi právě něco?",
    "en": "Did ya jusht nick shome-thing?",
    "status": "draft"
   },
@@ -77581,7 +77581,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/emo/30": {
-   "cs": "Povoluje",
+   "cs": "Ustupuje",
    "en": "Giving in",
    "status": "draft"
   },
@@ -77796,7 +77796,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/generic/29": {
-   "cs": "Dříve zakopl o kámen",
+   "cs": "Před chvílí zakopl o kámen",
    "en": "Tripped over a rock earlier",
    "status": "draft"
   },
@@ -77851,7 +77851,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/generic/39": {
-   "cs": "Nechce, aby někdo odhalil jejich tajemství",
+   "cs": "Nechce, aby někdo odhalil jeho tajemství",
    "en": "Doesn't want anyone to discover their secret",
    "status": "draft"
   },
@@ -78101,7 +78101,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/generic/84": {
-   "cs": "Přemýšlí, jestli broukům vadí, že je chytáme",
+   "cs": "Přemýšlí, jestli broukům vadí, že je někdo chytá",
    "en": "Wondering if bugs mind being caught",
    "status": "draft"
   },
@@ -80221,12 +80221,12 @@
    "status": "draft"
   },
   "/npcs/alienjungle/alienjunglethornhide.npctype|/scriptConfig/dialog/attack/floran/default/1": {
-   "cs": "Třpytivé věccci patří kmeni! Ne tobě!",
+   "cs": "Třpytivé věcssi patří kmeni! Ne tobě!",
    "en": "Sshiny thingss belongss to tribe! Not you!",
    "status": "draft"
   },
   "/npcs/alienjungle/alienjunglethornhide.npctype|/scriptConfig/dialog/attack/floran/default/2": {
-   "cs": "Kmen tu žije věkyyy!",
+   "cs": "Kmen tu žije věkysss!",
    "en": "Tribe hass lived here for aeonss!",
    "status": "draft"
   },
@@ -80236,7 +80236,7 @@
    "status": "draft"
   },
   "/npcs/ancienttemple/battlepriest.npctype|/scriptConfig/dialog/attack/avian/default/0": {
-   "cs": "Špinavá pozemská verbeži! Dnes umřeš!",
+   "cs": "Špinavá přízemní verbeži! Dnes umřeš!",
    "en": "Filthy Grounded scum! Today, you die!",
    "status": "draft"
   },
@@ -80406,7 +80406,7 @@
    "status": "draft"
   },
   "/npcs/ancienttemple/templehighpriest.npctype|/scriptConfig/dialog/attack/avian/default/0": {
-   "cs": "Špinavá pozemská verbeži! Dnes umřeš!",
+   "cs": "Špinavá přízemní verbeži! Dnes umřeš!",
    "en": "Filthy Grounded scum! Today, you die!",
    "status": "draft"
   },
@@ -80501,7 +80501,7 @@
    "status": "draft"
   },
   "/npcs/apexslave.npctype|/scriptConfig/dialog/converse/apex/apex/5": {
-   "cs": "Nikdy neunikne pohledu Velkého Opičáka.",
+   "cs": "Nikdy neuniknu pohledu Velkého Opičáka.",
    "en": "I'll never escape the gaze of Big Ape.",
    "status": "draft"
   },
@@ -80551,7 +80551,7 @@
    "status": "draft"
   },
   "/npcs/apexslave.npctype|/scriptConfig/dialog/converse/apex/default/5": {
-   "cs": "Nikdy neunikne pohledu Velkého Opičáka.",
+   "cs": "Nikdy neuniknu pohledu Velkého Opičáka.",
    "en": "I'll never escape the gaze of Big Ape.",
    "status": "draft"
   },
@@ -80741,17 +80741,17 @@
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/end/glitch/default/0": {
-   "cs": "Konstatování. Přijď kdykoli.",
+   "cs": "Věcně. Přijď kdykoli.",
    "en": "Statement. Come back any time.",
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/end/glitch/default/1": {
-   "cs": "Povzbuzení. Jdi a nech si vyhládnout.",
+   "cs": "Povzbudivě. Jdi a nech si vyhládnout.",
    "en": "Encouraging. Go forth and become hungry.",
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/end/glitch/default/2": {
-   "cs": "Hrdost. Má úroda ti bude chutnat.",
+   "cs": "Hrdě. Má úroda ti bude chutnat.",
    "en": "Proud. You will enjoy my produce.",
    "status": "draft"
   },
@@ -80846,7 +80846,7 @@
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/floran/default/1": {
-   "cs": "Floran hodit jídlo do misky, podpálit, uvařit!",
+   "cs": "Floran hodit jídlo do misssky, podpálit, uvařit!",
    "en": "Floran throw food in bowl, ssset on fire, cook!",
    "status": "draft"
   },
@@ -80866,27 +80866,27 @@
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/glitch/default/0": {
-   "cs": "Konstatování. Vše, co potřebuješ k vaření, najdeš tady.",
+   "cs": "Věcně. Vše, co potřebuješ k vaření, najdeš tady.",
    "en": "Statement. All your cooking needs, right here.",
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/glitch/default/1": {
-   "cs": "Hrdost. Má úroda je prvotřídní.",
+   "cs": "Hrdě. Má úroda je prvotřídní.",
    "en": "Proud. My produce is top class.",
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/glitch/default/2": {
-   "cs": "Přívětivě. Máš-li hlad, přišel jsi na správné místo.",
+   "cs": "Přátelsky. Máš-li hlad, přišel jsi na správné místo.",
    "en": "Friendly. If you're hungry, you came to the right place.",
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/glitch/default/3": {
-   "cs": "Vítá tě. Dovol mi podělit se s tebou o svou úrodu, příteli.",
+   "cs": "Vstřícně. Dovol mi podělit se s tebou o svou úrodu, příteli.",
    "en": "Welcoming. Allow me to share my produce with you, friend.",
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/glitch/default/4": {
-   "cs": "Chlubí se. Glitch pěstuje nejlepší úrodu.",
+   "cs": "Chlubivě. Glitch pěstuje nejlepší úrodu.",
    "en": "Bragging. Glitch grow the best produce.",
    "status": "draft"
   },
@@ -80896,7 +80896,7 @@
    "status": "draft"
   },
   "/npcs/avianchef.npctype|/scriptConfig/dialog/merchant/start/human/default/1": {
-   "cs": "Dobrý den, šéfe! Dáte si moje automata?",
+   "cs": "Čau, šéfe! Dáš si moje automata?",
    "en": "Alright guv'nor? Want some 'a me automatoes?",
    "status": "draft"
   },
@@ -80996,7 +80996,7 @@
    "status": "draft"
   },
   "/npcs/banditrocket.npctype|/scriptConfig/dialog/attack/human/default/6": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -81031,7 +81031,7 @@
    "status": "draft"
   },
   "/npcs/banditsniper.npctype|/scriptConfig/dialog/attack/human/default/6": {
-   "cs": "Překvapení, za chvíli tě podělám dírami!",
+   "cs": "Překvapení, za chvíli z tebe bude řešeto!",
    "en": "Surprise, you're about to get poked full of holes!",
    "status": "draft"
   },
@@ -81061,7 +81061,7 @@
    "status": "draft"
   },
   "/npcs/barista.npctype|/scriptConfig/dialog/merchant/end/novakid/default/0": {
-   "cs": "Přijďte zase, slyšíte?",
+   "cs": "Přijď zase, slyšíš?",
    "en": "Y'all come back now, ya hear?",
    "status": "draft"
   },
@@ -81096,7 +81096,7 @@
    "status": "draft"
   },
   "/npcs/barista.npctype|/scriptConfig/dialog/merchant/start/felin/default/3": {
-   "cs": "Kopi luwak? Promiň, ten nemáme... z nasnadě ležících důvodů. Ale máme jiné dobroty!",
+   "cs": "Kopi luwak? Promiň, ten nemáme... z pochopitelných důvodů. Ale máme jiné dobroty!",
    "en": "Kopi luwak? sorry, we don't have that ... for obvious reasons. But we do serve other tasty treats!",
    "status": "draft"
   },
@@ -81211,7 +81211,7 @@
    "status": "draft"
   },
   "/npcs/barista.npctype|/scriptConfig/dialog/merchant/welcome/glitch/default/2": {
-   "cs": "Vítá tě. Ó! Štamgast!",
+   "cs": "Vstřícně. Ó! Štamgast!",
    "en": "Welcoming. Oh! A patron!",
    "status": "draft"
   },
@@ -81281,7 +81281,7 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/converse/dialog/default/1": {
-   "cs": "Zachraňte včely!",
+   "cs": "Zachraň včely!",
    "en": "Save the bees!",
    "status": "draft"
   },
@@ -81326,12 +81326,12 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/encourage/glitch/0": {
-   "cs": "Povzbuzení. Meč na ně!",
+   "cs": "Povzbudivě. Meč na ně!",
    "en": "Encourage. Put 'em to the sword!",
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/encourage/glitch/1": {
-   "cs": "Nadšení. Pomsti mě!",
+   "cs": "Nadšeně. Pomsti mě!",
    "en": "Excitement. Avenge me!",
    "status": "draft"
   },
@@ -81381,7 +81381,7 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/helpme/glitch/0": {
-   "cs": "Strach. Stráže! Pomozte mi!",
+   "cs": "Ustrašeně. Stráže! Pomozte mi!",
    "en": "Fear. Guards! Help me!",
    "status": "draft"
   },
@@ -81401,7 +81401,7 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/helpme/glitch/4": {
-   "cs": "Zděšeně. Zachraňte mě!",
+   "cs": "Zděšeně. Zachraň mě!",
    "en": "Terrified. Save me!",
    "status": "draft"
   },
@@ -81436,7 +81436,7 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/helpthem/glitch/0": {
-   "cs": "Strach. Stráže!",
+   "cs": "Ustrašeně. Stráže!",
    "en": "Fear. Guards!",
    "status": "draft"
   },
@@ -81451,7 +81451,7 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/helpthem/glitch/3": {
-   "cs": "Zděšeně. Zachraňte mě!",
+   "cs": "Zděšeně. Zachraň mě!",
    "en": "Terrified. Save me!",
    "status": "draft"
   },
@@ -81491,7 +81491,7 @@
    "status": "draft"
   },
   "/npcs/beekeeper.npctype|/scriptConfig/flee/dialog/safe/floran/2": {
-   "cs": "Ti šťastní, že Floran nemá zbraň.",
+   "cs": "Oni mít sssstěstí, Floran nemá zbraň.",
    "en": "Them lucky Floran not have weapon.",
    "status": "draft"
   },
@@ -81576,7 +81576,7 @@
    "status": "draft"
   },
   "/npcs/biome/colourfulvillager.npctype|/scriptConfig/dialog/converse/apex/default/3": {
-   "cs": "Můj sny straší obří opice. Co to znamená?",
+   "cs": "Mé sny straší obří opice. Co to znamená?",
    "en": "My dreams are haunted by a giant ape. What does this mean?",
    "status": "draft"
   },
@@ -81631,7 +81631,7 @@
    "status": "draft"
   },
   "/npcs/catchefmerchant.npctype|/scriptConfig/dialog/merchant/end/avian/default/1": {
-   "cs": "Vždy potěšení. Užij si jídlo!",
+   "cs": "Vždy je to potěšení. Užij si jídlo!",
    "en": "Always a pleasure. Enjoy the food!",
    "status": "draft"
   },
@@ -81666,7 +81666,7 @@
    "status": "draft"
   },
   "/npcs/catchefmerchant.npctype|/scriptConfig/dialog/merchant/end/glitch/default/1": {
-   "cs": "Povzbuzení. Jdi a nech si vyhládnout.",
+   "cs": "Povzbudivě. Jdi a nech si vyhládnout.",
    "en": "Encouraging. Go forth and become hungry.",
    "status": "draft"
   },
@@ -81791,7 +81791,7 @@
    "status": "draft"
   },
   "/npcs/catchefmerchant.npctype|/scriptConfig/dialog/merchant/start/floran/default/3": {
-   "cs": "Vypadáš jako sslabý lovec, tak Floran prodá ti večeři.",
+   "cs": "Vypadáš jako sslabý lovec, tak Floran ti sssprodá večeři.",
    "en": "You look like poor hunter, so Floran ssell you dinner.",
    "status": "draft"
   },
@@ -81821,7 +81821,7 @@
    "status": "draft"
   },
   "/npcs/catchefmerchant.npctype|/scriptConfig/dialog/merchant/start/glitch/default/4": {
-   "cs": "Hrdost. Glitch pěstuje nejlepší úrodu.",
+   "cs": "Hrdě. Glitch pěstuje nejlepší úrodu.",
    "en": "Proud. Glitch grow the best produce.",
    "status": "draft"
   },
@@ -82291,7 +82291,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberLoveliusSmythe.npctype|/scriptConfig/dialog/crewmember/offer/default/default/1": {
-   "cs": "Slavný, báječný kyslík. Udělej si laskavost: nekamarád se s Avian. To byla hrůza. Teď tě budu následovat, jestli mě vezmeš.",
+   "cs": "Nádherný, báječný kyslík. Udělej si laskavost: nekamarád se s Aviany. To byla hrůza. Teď tě budu následovat, jestli mě vezmeš.",
    "en": "Glorious, wonderful oxygen. Do yourself a favor: Don't be friends with Avians. That sucked. I'll follow you now, if you'll have me.",
    "status": "draft"
   },
@@ -82471,7 +82471,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/offer/default/default/0": {
-   "cs": "Rád střílím věci, které mě nevidí. Je to bžunda zábava!",
+   "cs": "Rád střílím věci, které mě nevidí. Je to fakt super zábava!",
    "en": "I like shooting things that can't see me. It's super fun!",
    "status": "draft"
   },
@@ -82506,12 +82506,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -82556,7 +82556,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -82621,12 +82621,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -82686,12 +82686,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -82721,7 +82721,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationassassin.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -82901,12 +82901,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -82936,7 +82936,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -83001,12 +83001,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -83066,12 +83066,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -83101,7 +83101,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcaptain.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -83276,12 +83276,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -83311,7 +83311,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -83376,12 +83376,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -83441,12 +83441,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -83476,7 +83476,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationcommander.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -83656,12 +83656,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -83691,7 +83691,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -83756,12 +83756,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -83821,12 +83821,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -83856,7 +83856,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationdevastator.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -83991,7 +83991,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/offer/default/default/1": {
-   "cs": "ZBRANĚ? ČE JSOU! SPOUSTA! POJĎME SPOLU ZABÍJET!",
+   "cs": "ZBRANĚ? TY MÁM! SPOUSTU! POJĎME SPOLU ZABÍJET!",
    "en": "GUNS? I'VE GOT THOSE. LOTS OF EM! LET'S KILL THINGS TOGETHER!",
    "status": "draft"
   },
@@ -84036,12 +84036,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -84071,7 +84071,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -84136,12 +84136,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -84201,12 +84201,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -84236,7 +84236,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationmercenary.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -84376,7 +84376,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/offer/default/default/2": {
-   "cs": "Někde poblíž je někdo, kdo potřebuje zastřelit. Najděme ho spolu.",
+   "cs": "Někde poblíž je někdo, koho je třeba zastřelit. Najděme ho spolu.",
    "en": "There is someone, somewhere nearby, that needs to be shot. Let us find them together.",
    "status": "draft"
   },
@@ -84416,12 +84416,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -84451,7 +84451,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -84516,12 +84516,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -84581,12 +84581,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -84616,7 +84616,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmember_spacestationwarmonger.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -85021,12 +85021,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/2": {
-   "cs": "Konstatování. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
+   "cs": "Věcně. JSEM VŠECHNO ZLÝ, VŽDYCKY! CHCEŠ MĚ NAJMOUT, ŽE JO, TY SLABOCHU?!?!?!",
    "en": "Statement. I'M ALL ANGRY, ALL THE TIME! YOU WANT TO HIRE ME, DON'T YOU, YOU WEAK SISSY?!?!?!",
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/offer/glitch/default/3": {
-   "cs": "Konstatování. Najmi mě. To není žádost.",
+   "cs": "Věcně. Najmi mě. To není žádost.",
    "en": "Statement. Hire me. That is not a request.",
    "status": "draft"
   },
@@ -85056,7 +85056,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "SAKRA! DALŠÍ SLAVNÁ SMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
+   "cs": "SAKRA! DALŠÍ SLAVNÁ SSSMRT? TO JE UŽ 42 ZA TENHLE TÝDEN!",
    "en": "CRAP! ANOTHER GLORIOUSSSS DEATH? THAT'SSS 42 THISS WEEK!",
    "status": "draft"
   },
@@ -85121,12 +85121,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
+   "cs": "Věcně. JSEM PŘIPRAVEN SEKAT, STŘÍLET A ZABÍJET, CO MI ŘEKNEŠ!",
    "en": "Statement. I'M READY TO STAB, SHOOT AND KILL WHATEVER YOU ASK ME TO!",
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/1": {
-   "cs": "Žádost. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
+   "cs": "Prosebně. Nemáš náhodou burrito? Dostal jsem celkem hlad.",
    "en": "Request. Do you happen to have a burrito? I've grown rather peckish.",
    "status": "draft"
   },
@@ -85186,12 +85186,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/4": {
-   "cs": "Dobře. Floran sstane. Jen... bude sssedět a nesssekat. Jak chceš.",
+   "cs": "Dobře. Floran zůsssstane. Jen... bude sssedět a nesssekat. Jak chceš.",
    "en": "Fine. Floran sstay. Jusst...sssit here and no stab. Whatever.",
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/5": {
-   "cs": "Floran sstane tady.",
+   "cs": "Floran zůsssstane tady.",
    "en": "Floran stay here.",
    "status": "draft"
   },
@@ -85221,7 +85221,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberbountyhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/5": {
-   "cs": "Konstatování. Zůstanu tady.",
+   "cs": "Věcně. Zůstanu tady.",
    "en": "Statement. I'll stay here.",
    "status": "draft"
   },
@@ -85486,7 +85486,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/3": {
-   "cs": "Uklidňuje. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
+   "cs": "Konejšivě. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
    "en": "Reassuring. This isn't the first time I've been exposed to this, it's okay to open up.",
    "status": "draft"
   },
@@ -85546,7 +85546,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor.npctype|/scriptConfig/dialog/crewmember/fieldBenefit/glitch/default/3": {
-   "cs": "Uklidňuje. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
+   "cs": "Konejšivě. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
    "en": "Reassuring. This isn't the first time I've been exposed to this, it's okay to open up.",
    "status": "draft"
   },
@@ -85561,7 +85561,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Uklidňuje. Pověz mi své problémy a pomůžu ti zmírnit starosti. Vědou!",
+   "cs": "Konejšivě. Pověz mi své problémy a pomůžu ti zmírnit starosti. Vědou!",
    "en": "Reassuring. Tell me your problems and I'll help soothe your worries. With science!",
    "status": "draft"
   },
@@ -85621,7 +85621,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor2.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/3": {
-   "cs": "Uklidňuje. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
+   "cs": "Konejšivě. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
    "en": "Reassuring. This isn't the first time I've been exposed to this, it's okay to open up.",
    "status": "draft"
   },
@@ -85681,7 +85681,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor2.npctype|/scriptConfig/dialog/crewmember/fieldBenefit/glitch/default/3": {
-   "cs": "Uklidňuje. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
+   "cs": "Konejšivě. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
    "en": "Reassuring. This isn't the first time I've been exposed to this, it's okay to open up.",
    "status": "draft"
   },
@@ -85696,7 +85696,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor2.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Uklidňuje. Pověz mi své problémy a pomůžu ti zmírnit starosti. Vědou!",
+   "cs": "Konejšivě. Pověz mi své problémy a pomůžu ti zmírnit starosti. Vědou!",
    "en": "Reassuring. Tell me your problems and I'll help soothe your worries. With science!",
    "status": "draft"
   },
@@ -85756,7 +85756,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor3.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/3": {
-   "cs": "Uklidňuje. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
+   "cs": "Konejšivě. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
    "en": "Reassuring. This isn't the first time I've been exposed to this, it's okay to open up.",
    "status": "draft"
   },
@@ -85816,7 +85816,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor3.npctype|/scriptConfig/dialog/crewmember/fieldBenefit/glitch/default/3": {
-   "cs": "Uklidňuje. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
+   "cs": "Konejšivě. Není to poprvé, co se s tím setkávám, můžeš se otevřít.",
    "en": "Reassuring. This isn't the first time I've been exposed to this, it's okay to open up.",
    "status": "draft"
   },
@@ -85831,7 +85831,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercounsellor3.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Uklidňuje. Pověz mi své problémy a pomůžu ti zmírnit starosti. Vědou!",
+   "cs": "Konejšivě. Pověz mi své problémy a pomůžu ti zmírnit starosti. Vědou!",
    "en": "Reassuring. Tell me your problems and I'll help soothe your worries. With science!",
    "status": "draft"
   },
@@ -85856,7 +85856,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercultist.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/0": {
-   "cs": "Floran použít idoly, aby pomoct!",
+   "cs": "Floran použít idoly, aby pomohl!",
    "en": "Floran use idolss to help you out!",
    "status": "draft"
   },
@@ -86036,7 +86036,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/follow/penguin/default/0": {
-   "cs": "Dobře, jsem připraven, kolébám se.",
+   "cs": "Dobře, připraven, kolébej se.",
    "en": "Okay, I'm ready, waddle on.",
    "status": "draft"
   },
@@ -86126,7 +86126,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/respawned/floran/default/1": {
-   "cs": "Obvodyyy resetovány. Zahajuji program.",
+   "cs": "Obvodysss resetovány. Zahajuji program.",
    "en": "Circuitss reset. Commencing program.",
    "status": "draft"
   },
@@ -86196,17 +86196,17 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/0": {
-   "cs": "Floran by měl sstát tady?",
+   "cs": "Floran by měl zůsssstat tady?",
    "en": "Floran should sstay here?",
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/1": {
-   "cs": "Floran tu sstane.",
+   "cs": "Floran tu zůsssstane.",
    "en": "Floran will sstay here.",
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/2": {
-   "cs": "Floran sstane tedy...",
+   "cs": "Floran tedy zůsssstane...",
    "en": "Floran will sstay, then...",
    "status": "draft"
   },
@@ -86221,12 +86221,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/2": {
-   "cs": "Přívětivě. Zůstanu tady, jestli chceš, kapitáne.",
+   "cs": "Přátelsky. Zůstanu tady, jestli chceš, kapitáne.",
    "en": "Amicable.  I will remain here if you want me to, captain.",
    "status": "draft"
   },
   "/npcs/crew/crewmembercyborg.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/3": {
-   "cs": "Přívětivě. Mohu tu zůstat, jestli chceš, kapitáne.",
+   "cs": "Vstřícně. Mohu tu zůstat, jestli chceš, kapitáne.",
    "en": "Agreeable. I can stay here if you prefer, captain.",
    "status": "draft"
   },
@@ -86326,7 +86326,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/combatBenefit/default/default/2": {
-   "cs": "Ochrana proti včelám!",
+   "cs": "Tady máš ochranu proti včelám!",
    "en": "Have some bee-proofing!",
    "status": "draft"
   },
@@ -86366,7 +86366,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/2": {
-   "cs": "Nápomocně. Ochrana proti včelám!",
+   "cs": "Nápomocně. Tady máš ochranu proti včelám!",
    "en": "Helpful. Have some bee-proofing!",
    "status": "draft"
   },
@@ -86381,7 +86381,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/follow/default/default/2": {
-   "cs": "Jdeme a háže po lidech včely!",
+   "cs": "Jdeme a hážeme po lidech včely!",
    "en": "Let's get going and hurl bees!",
    "status": "draft"
   },
@@ -86696,17 +86696,17 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/0": {
-   "cs": "Floran by měl sstát tady?",
+   "cs": "Floran by měl zůsssstat tady?",
    "en": "Floran should sstay here?",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/1": {
-   "cs": "Floran tu sstane.",
+   "cs": "Floran tu zůsssstane.",
    "en": "Floran will sstay here.",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/2": {
-   "cs": "Floran sstane tedy...",
+   "cs": "Floran tedy zůsssstane...",
    "en": "Floran will sstay, then...",
    "status": "draft"
   },
@@ -86721,12 +86721,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/2": {
-   "cs": "Přívětivě. Zůstanu tady, jestli chceš, kapitáne.",
+   "cs": "Přátelsky. Zůstanu tady, jestli chceš, kapitáne.",
    "en": "Amicable.  I will remain here if you want me to, captain.",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfubees.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/3": {
-   "cs": "Přívětivě. Mohu tu zůstat, jestli chceš, kapitáne.",
+   "cs": "Vstřícně. Mohu tu zůstat, jestli chceš, kapitáne.",
    "en": "Agreeable. I can stay here if you prefer, captain.",
    "status": "draft"
   },
@@ -86836,7 +86836,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/0": {
-   "cs": "Konstatování. Můj výcvik tvrdý jako ocel tě ochrání před džunglí.",
+   "cs": "Věcně. Můj výcvik tvrdý jako ocel tě ochrání před džunglí.",
    "en": "Statement. My tough-as-nails training will protect you from jungles.",
    "status": "draft"
   },
@@ -86941,7 +86941,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/offer/apex/default/0": {
-   "cs": "Pokud se přidám k tvé posádce, ochráníš mě před Velkou opicí?",
+   "cs": "Pokud se přidám k tvé posádce, ochráníš mě před Velkým Opičákem?",
    "en": "If I join your crew, can you protect me from Big Ape?",
    "status": "draft"
   },
@@ -87001,12 +87001,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/offer/floran/default/0": {
-   "cs": "Floran chce se přidat k posádce lodi!",
+   "cs": "Floran se chce přidat k posádce lodi!",
    "en": "Floran wantss to join ship crew!",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/offer/floran/default/1": {
-   "cs": "Floran zajímá dlouhodobé zaměssstnání. Dáš Floranovi práci?",
+   "cs": "Floran by měl zájem o dlouhodobé zaměssstnání. Dáš Floranovi práci?",
    "en": "Floran interesssted in long term employment. Can you give Floran a job?",
    "status": "draft"
   },
@@ -87086,7 +87086,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/offer/penguin/default/4": {
-   "cs": "Nemáte taky pocit, že v poslední době byly nějaké kosmické turbulence?",
+   "cs": "Nemáš taky pocit, že v poslední době byly nějaké kosmické turbulence?",
    "en": "Anyone else feel like there's been some cosmic turbulence lately?",
    "status": "draft"
   },
@@ -87276,7 +87276,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/0": {
-   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlounem!",
+   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlými chlapy!",
    "en": "I'll be here for you if you need someone to help you fight bad guys!",
    "status": "draft"
   },
@@ -87386,17 +87386,17 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/0": {
-   "cs": "Floran by měl sstát tady?",
+   "cs": "Floran by měl zůsssstat tady?",
    "en": "Floran should sstay here?",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/1": {
-   "cs": "Floran tu sstane.",
+   "cs": "Floran tu zůsssstane.",
    "en": "Floran will sstay here.",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/floran/default/2": {
-   "cs": "Floran sstane tedy...",
+   "cs": "Floran tedy zůsssstane...",
    "en": "Floran will sstay, then...",
    "status": "draft"
   },
@@ -87411,12 +87411,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/2": {
-   "cs": "Přívětivě. Zůstanu tady, jestli chceš, kapitáne.",
+   "cs": "Přátelsky. Zůstanu tady, jestli chceš, kapitáne.",
    "en": "Amicable.  I will remain here if you want me to, captain.",
    "status": "draft"
   },
   "/npcs/crew/crewmemberfuhunter.npctype|/scriptConfig/dialog/crewmember/unfollow/glitch/default/3": {
-   "cs": "Přívětivě. Mohu tu zůstat, jestli chceš, kapitáne.",
+   "cs": "Vstřícně. Mohu tu zůstat, jestli chceš, kapitáne.",
    "en": "Agreeable. I can stay here if you prefer, captain.",
    "status": "draft"
   },
@@ -87546,7 +87546,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberfullama.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/0": {
-   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlounama!",
+   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zloduchy!",
    "en": "Oi'll be here for you if ye need someone to help ye fight baddies!",
    "status": "draft"
   },
@@ -87641,12 +87641,12 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembergeologist.npctype|/scriptConfig/dialog/crewmember/roleDescription/floran/default/0": {
-   "cs": "Floran prodává ti věccci.",
+   "cs": "Floran sssprodá ti věcssi.",
    "en": "Floran sssell thingss to you.",
    "status": "draft"
   },
   "/npcs/crew/crewmembergeologist.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. Mám věci na prodej.",
+   "cs": "Věcně. Mám věci na prodej.",
    "en": "Statement. I've got things to sell.",
    "status": "draft"
   },
@@ -87876,17 +87876,17 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberhobo.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/0": {
-   "cs": "Hej! Můj chlast ti může pomoct s palivem pro loď! Je to bžunda dobrý! *škyt*",
+   "cs": "Hej! Můj chlast ti může pomoct s palivem pro loď! Je to hrozně dobrý! *škyt*",
    "en": "Hey! My booze kin help fuel yer ship! Itsh shuuuper good! *hic*",
    "status": "draft"
   },
   "/npcs/crew/crewmemberhobo.npctype|/scriptConfig/dialog/crewmember/roleDescription/floran/default/0": {
-   "cs": "Floranův chlast může pomoct s palivem! Je to bžunda dobrý! *škyt*",
+   "cs": "Floranův chlast může pomoct s palivem! Je to hrozně dobrý! *škyt*",
    "en": "Floran booze kin fuel ship! Itsh shuuuper good! *hic*",
    "status": "draft"
   },
   "/npcs/crew/crewmemberhobo.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Konstatování. Můj chlast ti může pomoct s palivem pro loď. Je to super dobré.",
+   "cs": "Věcně. Můj chlast ti může pomoct s palivem pro loď. Je to hodně dobré.",
    "en": "Statement. My booze can help fuel your ship. It is super good.",
    "status": "draft"
   },
@@ -88191,7 +88191,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembermetalhead.npctype|/scriptConfig/dialog/crewmember/combatBenefit/default/default/5": {
-   "cs": "Dav dneska večer zblázní!",
+   "cs": "Dav se dneska večer zblázní!",
    "en": "The crowd will be insane tonight!",
    "status": "draft"
   },
@@ -88436,7 +88436,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberplur.npctype|/scriptConfig/dialog/crewmember/combatBenefit/default/default/3": {
-   "cs": "ŘEKL JSI PARTY? JSEM NA 300 % SI JISTÝ, ŽE JO!",
+   "cs": "ŘEKL JSI PARTY? JSEM SI NA 300 % JISTÝ, ŽE JO!",
    "en": "DID YOU SAY PARTY? I'M 300% POSITIVE THAT YOU DID!",
    "status": "draft"
   },
@@ -88516,7 +88516,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberplur.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/1": {
-   "cs": "ŘEKL JSI PARTY? JSEM NA 300 % SI JISTÝ, ŽE JO!",
+   "cs": "ŘEKL JSI PARTY? JSEM SI NA 300 % JISTÝ, ŽE JO!",
    "en": "DID YOU SAY PARTY? I'M 300% POSITIVE THAT YOU DID!",
    "status": "draft"
   },
@@ -88576,7 +88576,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberradien.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/0": {
-   "cs": "Kdykoli budeme na lodi, dám ti masivní 20% slevu na spotřebu paliva!",
+   "cs": "Kdykoli budeme na lodi, dám ti masivní 20% snížení nákladů na palivo!",
    "en": "I'll give you a massive 20% fuel cost reduction whenever we're on the ship!",
    "status": "draft"
   },
@@ -88596,17 +88596,17 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberresearcher.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/0": {
-   "cs": "Floran sss zapisujess poznámky!",
+   "cs": "Floran sssi zapisuje poznámky!",
    "en": "Floran iss taking notess!",
    "status": "draft"
   },
   "/npcs/crew/crewmemberresearcher.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/1": {
-   "cs": "Floran chce bodnout skalpelemss!",
+   "cs": "Floran chce bodat skalpelem!",
    "en": "Floran wantss to sstab with sscalpel!",
    "status": "draft"
   },
   "/npcs/crew/crewmemberresearcher.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/2": {
-   "cs": "Floran se tolik učíss!",
+   "cs": "Floran se učí tolik věcssí!",
    "en": "Floran learning sso much!",
    "status": "draft"
   },
@@ -88871,7 +88871,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmemberstealth.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Oznamuji. Přihodím do palivové nádrže trochu pašovaného paliva.",
+   "cs": "Věcně. Přihodím do palivové nádrže trochu pašovaného paliva.",
    "en": "Statement. I'll put some contraband fuel into the fuel tank.",
    "status": "draft"
   },
@@ -88906,7 +88906,7 @@
    "status": "draft"
   },
   "/npcs/crew/crewmembervolcanologist.npctype|/scriptConfig/dialog/crewmember/roleDescription/glitch/default/0": {
-   "cs": "Oznamuji. S mými speciálními materiály bude tvoje loď mnohem lehčí a bude spotřebovávat méně paliva.",
+   "cs": "Věcně. S mými speciálními materiály bude tvoje loď mnohem lehčí a bude spotřebovávat méně paliva.",
    "en": "Statement. With my special materials, your ship will be much lighter and use less fuel.",
    "status": "draft"
   },
@@ -89136,12 +89136,12 @@
    "status": "draft"
   },
   "/npcs/crew/fu_crewmember.npctype|/scriptConfig/dialog/crewmember/respawned/default/default/9": {
-   "cs": "Doufám, že jsem se správně respawnul. Vypadám v pořádku?",
+   "cs": "Doufám, že jsem se správně vzkřísil. Vypadám v pořádku?",
    "en": "I hope I respawned properly. Do I look alright?",
    "status": "draft"
   },
   "/npcs/crew/fu_crewmember.npctype|/scriptConfig/dialog/crewmember/roleDescription/default/default/0": {
-   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlounem!",
+   "cs": "Budu tu pro tebe, kdybys potřeboval někoho, kdo ti pomůže bojovat se zlými chlapy!",
    "en": "I'll be here for you if you need someone to help you fight bad guys!",
    "status": "draft"
   },
@@ -89251,7 +89251,7 @@
    "status": "draft"
   },
   "/npcs/crystalminer.npctype|/scriptConfig/dialog/attack/glitch/default/0": {
-   "cs": "Zasmušile. Vy mladí vždycky působíte potíže!",
+   "cs": "Zasmušile. Vy mladí vždycky děláte potíže!",
    "en": "Curmudgeonly. You young'uns are always causin' trouble!",
    "status": "draft"
   },
@@ -89266,7 +89266,7 @@
    "status": "draft"
   },
   "/npcs/crystalminer.npctype|/scriptConfig/dialog/attack/glitch/default/3": {
-   "cs": "Drsně. Copak ti neřekli, že se nikdy nemá zlobit kovář?",
+   "cs": "Drsně. Copak ti neřekli, že kováře se nikdy nemá dráždit?",
    "en": "Gruff. Didn't they tell ye, never aggro a smith?",
    "status": "draft"
   },
@@ -89286,7 +89286,7 @@
    "status": "draft"
   },
   "/npcs/crystalminer.npctype|/scriptConfig/dialog/attack/glitch/default/7": {
-   "cs": "Naštvaně. Vypadá to, že ti budu muset dát lekci.",
+   "cs": "Zamračeně. Vypadá to, že ti budu muset dát lekci.",
    "en": "Grumpy. Looks like I'll have to teach yeh a lesson.",
    "status": "draft"
   },
@@ -89471,12 +89471,12 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/start/default/default/1": {
-   "cs": "Nezaujatě. Vítejte v Burger Fool, kde i blázni jedí jako králové.",
+   "cs": "Nezaujatě. Vítej v Burger Fool, kde i blázni jedí jako králové.",
    "en": "Uninterested. Welcome to Burger Fool, where even the fools eat like kings.",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/start/default/default/2": {
-   "cs": "Trpně. Ach, milorde! Co může tento pokorný blázen pro vás dnes udělat?",
+   "cs": "Bolestně. Ach, milorde! Co může tento pokorný blázen dnes udělat pro tebe?",
    "en": "Pained. Oh, milord! What can this humble fool do for you today?",
    "status": "draft"
   },
@@ -89486,12 +89486,12 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/start/glitch/default/1": {
-   "cs": "Nezaujatě. Vítejte v Burger Fool, kde i blázni jedí jako králové.",
+   "cs": "Nezaujatě. Vítej v Burger Fool, kde i blázni jedí jako králové.",
    "en": "Uninterested. Welcome to Burger Fool, where even the fools eat like kings.",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/start/glitch/default/2": {
-   "cs": "Trpně. Ach, milorde! Co může tento pokorný blázen pro vás dnes udělat?",
+   "cs": "Bolestně. Ach, milorde! Co může tento pokorný blázen dnes udělat pro tebe?",
    "en": "Pained. Oh, milord! What can this humble fool do for you today?",
    "status": "draft"
   },
@@ -89506,17 +89506,17 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/default/default/2": {
-   "cs": "Neupřímně. Smím vám nabídnout vynikající jídlo, můj pane?",
+   "cs": "Neupřímně. Smím ti nabídnout vynikající jídlo, můj pane?",
    "en": "Insincere. Can I interest you in a fine meal, my liege?",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/default/end/default/default/0": {
-   "cs": "Zoufale. Prosím, napište nám dobré hodnocení – můj šéf mě zabije...",
+   "cs": "Zoufale. Prosím, napiš nám dobré hodnocení – můj šéf mě zabije...",
    "en": "Desperate. Please give us a good review - my manager will kill me...",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/default/end/glitch/default/0": {
-   "cs": "Zoufale. Prosím, napište nám dobré hodnocení – můj šéf mě zabije...",
+   "cs": "Zoufale. Prosím, napiš nám dobré hodnocení – můj šéf mě zabije...",
    "en": "Desperate. Please give us a good review - my manager will kill me...",
    "status": "draft"
   },
@@ -89531,7 +89531,7 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/default/glitch/default/2": {
-   "cs": "Neupřímně. Smím vám nabídnout vynikající jídlo, můj pane?",
+   "cs": "Neupřímně. Smím ti nabídnout vynikající jídlo, můj pane?",
    "en": "Insincere. Can I interest you in a fine meal, my liege?",
    "status": "draft"
   },
@@ -89541,7 +89541,7 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/default/tout/default/default/1": {
-   "cs": "Ve stresu. Pojďte se najíst do Burger Fool, kde děláme burgery a vy pravidla!",
+   "cs": "Vystresovaně. Pojď se najíst do Burger Fool, kde děláme burgery a ty pravidla!",
    "en": "Stressed. Come dine at Burger Fool, where we make burgers and you the rules!",
    "status": "draft"
   },
@@ -89556,7 +89556,7 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/default/tout/glitch/default/1": {
-   "cs": "Ve stresu. Pojďte se najíst do Burger Fool, kde děláme burgery a vy pravidla!",
+   "cs": "Vystresovaně. Pojď se najíst do Burger Fool, kde děláme burgery a ty pravidla!",
    "en": "Stressed. Come dine at Burger Fool, where we make burgers and you the rules!",
    "status": "draft"
   },
@@ -89566,37 +89566,37 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/beacon/default/default/0": {
-   "cs": "Nezaujatě. Vítejte v Burger Fool, kde i blázni jedí jako králové.",
+   "cs": "Nezaujatě. Vítej v Burger Fool, kde i blázni jedí jako králové.",
    "en": "Uninterested. Welcome to Burger Fool, where even the fools eat like kings.",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/beacon/default/default/1": {
-   "cs": "Trpně. Ach, milorde! Co může tento pokorný blázen pro vás dnes udělat?",
+   "cs": "Bolestně. Ach, milorde! Co může tento pokorný blázen dnes udělat pro tebe?",
    "en": "Pained. Oh, milord! What can this humble fool do for you today?",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/beacon/default/default/2": {
-   "cs": "Neupřímně. Smím vám nabídnout vynikající jídlo, můj pane?",
+   "cs": "Neupřímně. Smím ti nabídnout vynikající jídlo, můj pane?",
    "en": "Insincere. Can I interest you in a fine meal, my liege?",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/beacon/glitch/default/0": {
-   "cs": "Nezaujatě. Vítejte v Burger Fool, kde i blázni jedí jako králové.",
+   "cs": "Nezaujatě. Vítej v Burger Fool, kde i blázni jedí jako králové.",
    "en": "Uninterested. Welcome to Burger Fool, where even the fools eat like kings.",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/beacon/glitch/default/1": {
-   "cs": "Trpně. Ach, milorde! Co může tento pokorný blázen pro vás dnes udělat?",
+   "cs": "Bolestně. Ach, milorde! Co může tento pokorný blázen dnes udělat pro tebe?",
    "en": "Pained. Oh, milord! What can this humble fool do for you today?",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/beacon/glitch/default/2": {
-   "cs": "Neupřímně. Smím vám nabídnout vynikající jídlo, můj pane?",
+   "cs": "Neupřímně. Smím ti nabídnout vynikající jídlo, můj pane?",
    "en": "Insincere. Can I interest you in a fine meal, my liege?",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/rent/default/default/0": {
-   "cs": "Ustaraně. Nemáme Pixely nazbyt, tak doufám, že tohle vezmete – jednou to může být sběratelský kousek!",
+   "cs": "Ustaraně. Nemáme Pixely nazbyt, tak doufám, že tohle vezmeš – jednou to může být sběratelský kousek!",
    "en": "Worried. We don't have Pixels to spare, so I hope you'd have this - it might be a collectible some day!",
    "status": "draft"
   },
@@ -89606,12 +89606,12 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/rent/default/default/2": {
-   "cs": "Neupřímně. Tady máte něco za vaše potíže, jistě se vám to bude líbit!",
+   "cs": "Neupřímně. Tady máš něco za potíže, jistě se ti to bude líbit!",
    "en": "Insincere. Here's something for your troubles, I'm sure you'd like it!",
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/rent/glitch/default/0": {
-   "cs": "Ustaraně. Nemáme Pixely nazbyt, tak doufám, že tohle vezmete – jednou to může být sběratelský kousek!",
+   "cs": "Ustaraně. Nemáme Pixely nazbyt, tak doufám, že tohle vezmeš – jednou to může být sběratelský kousek!",
    "en": "Worried. We don't have Pixels to spare, so I hope you'd have this - it might be a collectible some day!",
    "status": "draft"
   },
@@ -89621,7 +89621,7 @@
    "status": "draft"
   },
   "/npcs/foolcook.npctype|/scriptConfig/dialog/merchant/welcome/tenant/arrivedHome/rent/glitch/default/2": {
-   "cs": "Neupřímně. Tady máte něco za vaše potíže, jistě se vám to bude líbit!",
+   "cs": "Neupřímně. Tady máš něco za potíže, jistě se ti to bude líbit!",
    "en": "Insincere. Here's something for your troubles, I'm sure you'd like it!",
    "status": "draft"
   },
@@ -89651,7 +89651,7 @@
    "status": "draft"
   },
   "/npcs/forestoffae/armoredgrimdarkcultist.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Vyslovte stínová slova bolesti!",
+   "cs": "Vyslov stínová slova bolesti!",
    "en": "Speak the shadow words of pain!",
    "status": "draft"
   },
@@ -89676,7 +89676,7 @@
    "status": "draft"
   },
   "/npcs/forestoffae/grimdarkcultist.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Vyslovte stínová slova bolesti!",
+   "cs": "Vyslov stínová slova bolesti!",
    "en": "Speak the shadow words of pain!",
    "status": "draft"
   },
@@ -89751,7 +89751,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chcete popovídat.",
+   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chceš popovídat.",
    "en": "Wotcher, chum. I oughta get off just afore moonspeak if yous wants to chinwag then.",
    "status": "draft"
   },
@@ -89761,7 +89761,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Zdravím, příteli. Doufám, že se vám vede líp než nám.",
+   "cs": "Zdravím, příteli. Doufám, že se ti vede líp než nám.",
    "en": "Hail, mate. I hope things are goin' better for you lot than it is for us.",
    "status": "draft"
   },
@@ -89771,7 +89771,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/converse/fumantizi/default/1": {
-   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chcete popovídat.",
+   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním vrcholem, jestli si chceš popovídat.",
    "en": "Wotcher, chum. I oughta get off just afore moonpeak if you wants to chinwag then.",
    "status": "draft"
   },
@@ -89781,7 +89781,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/converse/fumantizi/default/3": {
-   "cs": "Zdravím, příteli. Doufám, že se vám vede líp než nám.",
+   "cs": "Zdravím, příteli. Doufám, že se ti vede líp než nám.",
    "en": "Hail, mate. I hope things are goin' better for you lot than it is for us.",
    "status": "draft"
   },
@@ -89791,7 +89791,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/greeting/default/default/1": {
-   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chcete popovídat.",
+   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chceš popovídat.",
    "en": "Wotcher, chum. I oughta get off just afore moonspeak if yous wants to chinwag then.",
    "status": "draft"
   },
@@ -89801,7 +89801,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/greeting/default/default/3": {
-   "cs": "Zdravím, příteli. Doufám, že se vám vede líp než nám.",
+   "cs": "Zdravím, příteli. Doufám, že se ti vede líp než nám.",
    "en": "Hail, mate. I hope things are goin' better for you lot than it is for us.",
    "status": "draft"
   },
@@ -89811,7 +89811,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/greeting/fumantizi/default/1": {
-   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chcete popovídat.",
+   "cs": "Zdar, kámo. Měl bych vypadnout hned před měsíčním hovorem, jestli si chceš popovídat.",
    "en": "Wotcher, chum. I oughta get off just afore moonspeak if yous wants to chinwag then.",
    "status": "draft"
   },
@@ -89821,7 +89821,7 @@
    "status": "draft"
   },
   "/npcs/fumantiziservant.npctype|/scriptConfig/dialog/greeting/fumantizi/default/3": {
-   "cs": "Zdravím, příteli. Doufám, že se vám vede líp než nám.",
+   "cs": "Zdravím, příteli. Doufám, že se ti vede líp než nám.",
    "en": "Hail, mate. I hope things are goin' better for you lot than it is for us.",
    "status": "draft"
   },
@@ -89916,12 +89916,12 @@
    "status": "draft"
   },
   "/npcs/fuspaceguard.npctype|/scriptConfig/dialog/converse/human/default/2": {
-   "cs": "Hej, ty jsi Protektor? Myslel jsem, že jste šli ke dnu s lodí. Asi jsi měl ten den něco jiného.",
+   "cs": "Hej, ty jsi protektor? Myslel jsem, že jste šli ke dnu s lodí. Asi jsi měl ten den něco jiného.",
    "en": "Hey, are you a Protector? I thought you all went down with the ship. Guess you were too busy that day",
    "status": "draft"
   },
   "/npcs/fuspaceguard.npctype|/scriptConfig/dialog/converse/novakid/default/0": {
-   "cs": "Čau, parťáku. Dej pozor, ať neruší mé stádo, jinak si spolu trochu promluvíme, jestli chápeš, co tím myslím.",
+   "cs": "Čau, parťáku. Dej pozor, ať nerušíš mé stádo, jinak si spolu trochu promluvíme, jestli chápeš, co tím myslím.",
    "en": "Howdy partner. Take care you don't disturb my flock here or we'll have a little fallin' out, if you catch my drift.",
    "status": "draft"
   },
@@ -89986,12 +89986,12 @@
    "status": "draft"
   },
   "/npcs/fuspaceguard.npctype|/scriptConfig/dialog/greeting/human/default/2": {
-   "cs": "Hej, ty jsi Protektor? Myslel jsem, že jste šli ke dnu s lodí. Asi jsi měl ten den něco jiného.",
+   "cs": "Hej, ty jsi protektor? Myslel jsem, že jste šli ke dnu s lodí. Asi jsi měl ten den něco jiného.",
    "en": "Hey, are you a Protector? I thought you all went down with the ship. Guess you were too busy that day",
    "status": "draft"
   },
   "/npcs/fuspaceguard.npctype|/scriptConfig/dialog/greeting/novakid/default/0": {
-   "cs": "Čau, parťáku. Dej pozor, ať neruší mé stádo, jinak si spolu trochu promluvíme, jestli chápeš, co tím myslím.",
+   "cs": "Čau, parťáku. Dej pozor, ať nerušíš mé stádo, jinak si spolu trochu promluvíme, jestli chápeš, co tím myslím.",
    "en": "Howdy partner. Take care you don't disturb my flock here or we'll have a little fallin' out, if you catch my drift.",
    "status": "draft"
   },
@@ -90096,7 +90096,7 @@
    "status": "draft"
   },
   "/npcs/infiltration/infiltrationelite.npctype|/scriptConfig/dialog/attack/default/apex/1": {
-   "cs": "Postavit se Velkému opu je chyba!",
+   "cs": "Postavit se Velkému Opičákovi je chyba!",
    "en": "Opposing Big Ape is a mistake!",
    "status": "draft"
   },
@@ -90456,7 +90456,7 @@
    "status": "draft"
   },
   "/npcs/magickaforest/magickaalpaca.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nájezdnická doba přišla dnes brzy!",
+   "cs": "Čas na nájezd přišel dnes dřív!",
    "en": "Raidin' time came early today!",
    "status": "draft"
   },
@@ -90486,7 +90486,7 @@
    "status": "draft"
   },
   "/npcs/magickaforest/magickaberserker.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nájezdnická doba přišla dnes brzy!",
+   "cs": "Čas na nájezd přišel dnes dřív!",
    "en": "Raidin' time came early today!",
    "status": "draft"
   },
@@ -90541,7 +90541,7 @@
    "status": "draft"
   },
   "/npcs/magickaforest/magickaguard.npctype|/scriptConfig/dialog/converse/glitch/default/6": {
-   "cs": "Doufejme. Možná zkušený dobrodruh jako ty vyřeší problém, aniž bychom museli zasahovat.",
+   "cs": "Nadějně. Možná zkušený dobrodruh jako ty vyřeší problém, aniž bychom museli zasahovat.",
    "en": "Hopeful. Perhaps a seasoned adventurer like you will deal with the problem without us needing to intervene.",
    "status": "draft"
   },
@@ -90626,7 +90626,7 @@
    "status": "draft"
   },
   "/npcs/mobs/castleguard.npctype|/scriptConfig/dialog/hail/default/default/1": {
-   "cs": "Zastrašujícím tónem. Padni na kolena a škemři o milost!",
+   "cs": "Zastrašivě. Padni na kolena a škemři o milost!",
    "en": "Intimidating. Fall to your knees and beg for mercy!",
    "status": "draft"
   },
@@ -90681,7 +90681,7 @@
    "status": "draft"
   },
   "/npcs/mobs/castleguardbasic.npctype|/scriptConfig/dialog/hail/default/default/1": {
-   "cs": "Zastrašujícím tónem. Padni na kolena a škemři o milost!",
+   "cs": "Zastrašivě. Padni na kolena a škemři o milost!",
    "en": "Intimidating. Fall to your knees and beg for mercy!",
    "status": "draft"
   },
@@ -90736,7 +90736,7 @@
    "status": "draft"
   },
   "/npcs/mobs/castleguardlookout.npctype|/scriptConfig/dialog/hail/default/default/1": {
-   "cs": "Zastrašujícím tónem. Padni na kolena a škemři o milost!",
+   "cs": "Zastrašivě. Padni na kolena a škemři o milost!",
    "en": "Intimidating. Fall to your knees and beg for mercy!",
    "status": "draft"
   },
@@ -90791,7 +90791,7 @@
    "status": "draft"
   },
   "/npcs/mobs/castleroyalguard.npctype|/scriptConfig/dialog/hail/default/default/1": {
-   "cs": "Zastrašujícím tónem. Padni na kolena a škemři o milost!",
+   "cs": "Zastrašivě. Padni na kolena a škemři o milost!",
    "en": "Intimidating. Fall to your knees and beg for mercy!",
    "status": "draft"
   },
@@ -91191,12 +91191,12 @@
    "status": "draft"
   },
   "/npcs/oremerchant.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "  Pro všechny tvé výrobní potřeby",
+   "cs": "  Pro všechny tvé výrobní potřeby!",
    "en": "  For all your crafting needs!",
    "status": "draft"
   },
   "/npcs/oremerchant.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Obchodník s rudou",
+   "cs": "  Obchodník s rudou",
    "en": "  Ore Merchant",
    "status": "draft"
   },
@@ -91211,7 +91211,7 @@
    "status": "draft"
   },
   "/npcs/outpost/visitors/catvisitor.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Mňau... Základna je trochu studená, co? Kočky mají raději teplá místa, to je jisté!",
+   "cs": "Mňau... Na základně je trochu zima, co? Kočky mají raději teplá místa, to je jisté!",
    "en": "Mew... The outpost is a bit chilly, huh? Cats prefer warm places, for sure!",
    "status": "draft"
   },
@@ -91251,7 +91251,7 @@
    "status": "draft"
   },
   "/npcs/parlorvendor.npctype|/scriptConfig/dialog/merchant/welcome/default/default/0": {
-   "cs": "Mohu tě zaujmout sardinkovým pohárem?",
+   "cs": "Můžu tě zlákat na sardinkový pohár?",
    "en": "Can I interest you in a sardine sundae?",
    "status": "draft"
   },
@@ -91261,7 +91261,7 @@
    "status": "draft"
   },
   "/npcs/parlorvendor.npctype|/scriptConfig/dialog/merchant/welcome/default/default/2": {
-   "cs": "Pojďme k věci. ... K ZMRZLINOVÉMU obchodu, pamatuj.",
+   "cs": "Pojďme k věci. ... K ZMRZLINOVÉMU obchodu, to si pamatuj.",
    "en": "Let's talk business. ... ICE CREAM business, mind you.",
    "status": "draft"
   },
@@ -91276,7 +91276,7 @@
    "status": "draft"
   },
   "/npcs/parlorvendor.npctype|/scriptConfig/dialog/merchant/welcome/default/penguin/default/0": {
-   "cs": "Mohu tě zaujmout sardinkovým pohárem?",
+   "cs": "Můžu tě zlákat na sardinkový pohár?",
    "en": "Can I interest you in a sardine sundae?",
    "status": "draft"
   },
@@ -91286,7 +91286,7 @@
    "status": "draft"
   },
   "/npcs/parlorvendor.npctype|/scriptConfig/dialog/merchant/welcome/default/penguin/default/2": {
-   "cs": "Pojďme k věci. ... K ZMRZLINOVÉMU obchodu, pamatuj.",
+   "cs": "Pojďme k věci. ... K ZMRZLINOVÉMU obchodu, to si pamatuj.",
    "en": "Let's talk business. ... ICE CREAM business, mind you.",
    "status": "draft"
   },
@@ -91296,7 +91296,7 @@
    "status": "draft"
   },
   "/npcs/parlorvendor.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Prodavač zmrzliny",
+   "cs": "  Prodavač zmrzliny",
    "en": "  Ice Cream Vendor",
    "status": "draft"
   },
@@ -91316,7 +91316,7 @@
    "status": "draft"
   },
   "/npcs/pavillion/pavillionarcher.npctype|/scriptConfig/dialog/attack/hylotl/default/4": {
-   "cs": "A-ale já jsem jen branec...",
+   "cs": "A-ale já jsem jen odvedenec...",
    "en": "B-But I'm just a conscript...",
    "status": "draft"
   },
@@ -91336,22 +91336,22 @@
    "status": "draft"
   },
   "/npcs/pavillion/pavillionguard.npctype|/scriptConfig/dialog/attack/default/default/4": {
-   "cs": "A-ale já jsem jen branec...",
+   "cs": "A-ale já jsem jen odvedenec...",
    "en": "B-But I'm just a conscript...",
    "status": "draft"
   },
   "/npcs/pavillion/pavillionprincess.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Děkuji! Ale tvoje princezna je v jiném hradu!",
+   "cs": "Děkuji! Ale tvoje princezna je v jiném hradě!",
    "en": "Thank you! Sorry, but your princess is in another castle!",
    "status": "draft"
   },
   "/npcs/pavillion/pavillionprincess.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Eh... ano, to byl špatný vtip. Promiň, jen jsem chtěl trochu odlehčit atmosféru.",
+   "cs": "Eh... ano, to byl špatný vtip. Promiň, jen jsem chtěla trochu odlehčit atmosféru.",
    "en": "Eh...yes, that was a bad joke. Pardon me, I just thought to lighten the mood a little.",
    "status": "draft"
   },
   "/npcs/pavillion/pavillionprincess.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Dostat se sem muselo být docela utrpení. Ne, nejsem zraněný.",
+   "cs": "Dostat se sem muselo být docela utrpení. Ne, nejsem zraněná.",
    "en": "It must have been something of an ordeal to get here. No, I'm not hurt.",
    "status": "draft"
   },
@@ -91386,7 +91386,7 @@
    "status": "draft"
   },
   "/npcs/pavillion/pavillionshogun.npctype|/scriptConfig/dialog/attack/hylotl/default/0": {
-   "cs": "Jeden z princeznin psíků! Čas vyzkoušet na tobě svou čepel!",
+   "cs": "Jeden z princezniných psíků! Čas vyzkoušet na tobě svou čepel!",
    "en": "One of the princess' lapdogs! Time to test my blade on you!",
    "status": "draft"
   },
@@ -91461,12 +91461,12 @@
    "status": "draft"
   },
   "/npcs/penguinhighway/highwayzeldia.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Říkáš Protektor? No, to je dost blízko Strážci... možná nejsi ze SMASH, ale potřebujeme každou pomoc.",
+   "cs": "Protektor, říkáš? No, to má ke Strážci dost blízko... možná nejsi ze SMASH, ale potřebujeme každou pomoc, jakou můžeme získat.",
    "en": "A Protector, you say? Well, that's close enough to being a Guardian...you might not be with SMASH, but we need all the help we can get.",
    "status": "draft"
   },
   "/npcs/penguinhighway/highwayzeldia.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Tučňáci se hemží po celé dálnici a působí všelijaký chaos. Jsme tu v přesile, budeš čelit hrozným šancím.",
+   "cs": "Tučňáci se hemží po celé dálnici a působí všelijaký chaos. Jsme tu v přesile, šance budeš mít mizerné.",
    "en": "The penguins are swarming all over the highway, causing all sorts of chaos. We're heavily outnumbered here, you'll be facing awful odds.",
    "status": "draft"
   },
@@ -91476,7 +91476,7 @@
    "status": "draft"
   },
   "/npcs/penguinhighway/highwayzeldia.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Tučňáci s tebou nebudou mít slitování, tak je nemaj ani ty! Musíme obnovit pořádek v tomto městě!",
+   "cs": "Tučňáci s tebou nebudou mít slitování, tak jim ho neprokazuj ani ty! Musíme obnovit pořádek v tomto městě!",
    "en": "The penguins won't show you any mercy, so show them none! We've got to restore order to this city!",
    "status": "draft"
   },
@@ -91556,17 +91556,17 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/floran/default/0": {
-   "cs": "Rád bych stáhl z kůže ponexe a vycpal jeho hnijící mršinu. Preparování je můj koníček.",
+   "cs": "Rád bych ssstáhl z kůže ponexe a vycpal jeho hnijící mršinussss. Preparování je můj koníček.",
    "en": "I'd love to ssskin a ponex and ssstuff its rotting carcassss. Taxidermy isss a hobby of mine.",
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/floran/default/1": {
-   "cs": "Váhám, zda zveřejnit tyto poznatky. Některé věci by neměly být sdíleny, ale spíš... ubodány!",
+   "cs": "Váhám, zda zveřejnit tyto poznatky. Některé věci by se nesssměly sssdílet, ale ssspíš... ubodat!",
    "en": "I'm hesssitant to publisssh these findings. Sssome things should not be shared, but instead...ssstabbed!",
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/floran/default/2": {
-   "cs": "Přísahám, že jsem se napravil a už nejím maso rozumných bytostí. Většinou.",
+   "cs": "Floran ssslibuje, že ssse napravil a už nejí maso rozumných bytossstí. Většinou.",
    "en": "I ssswears I am reformified and no longer eatsss fleshes of sssentients. Mostly.",
    "status": "draft"
   },
@@ -91721,7 +91721,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/fukirhos/default/5": {
-   "cs": "Vsadil bych peníze na téměř jakoukoli sázku, pokud jsou sázky správné. Minulé úterý jsem vyhrál od Kevina 4 miliony pixelů. Asi bych se tím měl víc znepokojovat, než se znepokojuji.",
+   "cs": "Vsadil bych peníze na téměř jakoukoli sázku, pokud sázka stojí za to. Minulé úterý jsem vyhrál od Kevina 4 miliony pixelů. Asi bych se tím měl víc znepokojovat, než se znepokojuji.",
    "en": "I'd bet money on just about any wager if the stakes are right. Why, last Tuesday I made 4 million pixels from Kevin. I should probably be more concerned about this than I am.",
    "status": "draft"
   },
@@ -91751,7 +91751,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/fumantis/default/2": {
-   "cs": "Napadlo tě někdy, proč lidé natáčejí svůj páření pro zábavu? Je to zarážející. Brzy to může být jediné, co po nich zbyde.",
+   "cs": "Napadlo tě někdy, proč lidé natáčejí své páření pro zábavu? Je to zarážející. Brzy to může být jediné, co po nich zbyde.",
    "en": "Ever wonder why humans record their acts of mating for entertainment? It is baffling. Soon, it may be all that remains of them.",
    "status": "draft"
   },
@@ -91846,7 +91846,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/fumantizi/default/26": {
-   "cs": "Jsem si naprosto jistý, že existují lékařské využití bodání.",
+   "cs": "Jsem si naprosto jistý, že bodání má lékařské využití.",
    "en": "I'm absolutely positive that there are medical applications to stabbing.",
    "status": "draft"
   },
@@ -91896,7 +91896,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/fumantizi/default/35": {
-   "cs": "Objala tě už někdy střeva? Zvláštně uklidňující, vážně.",
+   "cs": "Objaly tě už někdy střeva? Zvláštně uklidňující, vážně.",
    "en": "Have you ever been hugged by intestines? Oddly comforting, really.",
    "status": "draft"
   },
@@ -91931,7 +91931,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/fumantizi/default/41": {
-   "cs": "Divil jsem se, proč lidé vypadali nepříjemně, když jsem se zeptal, jestli na nich můžu použít louskáček. Později jsem zjistil, že lidský jazyk má... zajímavé zákoutí.",
+   "cs": "Divil jsem se, proč se lidé tvářili nepříjemně, když jsem se zeptal, jestli na nich můžu použít louskáček. Později jsem zjistil, že lidský jazyk má... zajímavá zákoutí.",
    "en": "I wondered why humans looked uncomfortably when I asked if I could use a nutcracker on them. I later found out that human language has...interesting intricacies",
    "status": "draft"
   },
@@ -92011,7 +92011,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/human/default/1": {
-   "cs": "Doufejme, že toto místo bude dobré pro můj výzkum toho, co se stalo se Zemí.",
+   "cs": "Doufám, že toto místo bude dobré pro můj výzkum toho, co se stalo se Zemí.",
    "en": "Hopefully this location will be a good place for my research into what happened to Earth.",
    "status": "draft"
   },
@@ -92051,7 +92051,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/novakid/default/1": {
-   "cs": "Je mi líto lidí, co nemají nikoho k lásce. Zármutek nepřeju nikomu.",
+   "cs": "Je mi líto lidí, kteří nemají koho milovat. Zármutek nepřeju nikomu.",
    "en": "I kin' feel fer the people with nobody to love. Grief ain't nothin' to wish on anyone.",
    "status": "draft"
   },
@@ -92096,7 +92096,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/slimeperson/default/4": {
-   "cs": "My Slizi musíme držet pohromadě. Jsme vzácní, rozptýlení a jedineční.",
+   "cs": "My, Slizové, musíme držet pohromadě. Jsme vzácní, rozptýlení a jedineční.",
    "en": "Us Slimes need to stick together. We are rare, fractured, and unique.",
    "status": "draft"
   },
@@ -92106,7 +92106,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian.npctype|/scriptConfig/dialog/converse/slimeperson/default/6": {
-   "cs": "Život Slize je plný zhrozených pohledů, výhrůžného šeptání a nenávisti za něco, co nemůžeme ovlivnit.",
+   "cs": "Život Sliza je plný zhrozených pohledů, výhrůžného šeptání a nenávisti za něco, co nemůžeme ovlivnit.",
    "en": "Life for a Slime is one of horrified looks, threatened whispers and being hated for something we cannot help.",
    "status": "draft"
   },
@@ -92216,17 +92216,17 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/floran/default/0": {
-   "cs": "Rád bych stáhl z kůže ponexe a vycpal jeho hnijící mršinu. Preparování je můj koníček.",
+   "cs": "Rád bych ssstáhl z kůže ponexe a vycpal jeho hnijící mršinussss. Preparování je můj koníček.",
    "en": "I'd love to ssskin a ponex and ssstuff its rotting carcassss. Taxidermy isss a hobby of mine.",
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/floran/default/1": {
-   "cs": "Váhám, zda zveřejnit tyto poznatky. Některé věci by neměly být sdíleny, ale spíš... ubodány!",
+   "cs": "Váhám, zda zveřejnit tyto poznatky. Některé věci by se nesssměly sssdílet, ale ssspíš... ubodat!",
    "en": "I'm hesssitant to publisssh these findings. Sssome things should not be shared, but instead...ssstabbed!",
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/floran/default/2": {
-   "cs": "Přísahám, že jsem se napravil a už nejím maso rozumných bytostí. Většinou.",
+   "cs": "Floran ssslibuje, že ssse napravil a už nejí maso rozumných bytossstí. Většinou.",
    "en": "I ssswears I am reformified and no longer eatsss fleshes of sssentients. Mostly.",
    "status": "draft"
   },
@@ -92366,7 +92366,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/fukirhos/default/2": {
-   "cs": "Vsadil bych peníze na téměř jakoukoli sázku, pokud jsou sázky správné. Minulé úterý jsem vyhrál 4 miliony pixelů!",
+   "cs": "Vsadil bych peníze na téměř jakoukoli sázku, pokud sázka stojí za to. Minulé úterý jsem vyhrál 4 miliony pixelů!",
    "en": "I'd bet money on just about any wager if the stakes are right. Why, last Tuesday I made 4 million pixels!",
    "status": "draft"
   },
@@ -92391,7 +92391,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/fumantis/default/2": {
-   "cs": "Napadlo tě někdy, proč lidé natáčejí svůj páření pro zábavu? Je to zarážející. Brzy to může být jediné, co po nich zbyde.",
+   "cs": "Napadlo tě někdy, proč lidé natáčejí své páření pro zábavu? Je to zarážející. Brzy to může být jediné, co po nich zbyde.",
    "en": "Ever wonder why humans record their acts of mating for entertainment? It is baffling. Soon, it may be all that remains of them.",
    "status": "draft"
   },
@@ -92436,7 +92436,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/human/default/1": {
-   "cs": "Doufejme, že toto místo bude dobré pro můj výzkum toho, co se stalo se Zemí.",
+   "cs": "Doufám, že toto místo bude dobré pro můj výzkum toho, co se stalo se Zemí.",
    "en": "Hopefully this location will be a good place for my research into what happened to Earth.",
    "status": "draft"
   },
@@ -92476,7 +92476,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/novakid/default/1": {
-   "cs": "Je mi líto lidí, co nemají nikoho k lásce. Zármutek nepřeju nikomu.",
+   "cs": "Je mi líto lidí, kteří nemají koho milovat. Zármutek nepřeju nikomu.",
    "en": "I kin' feel fer the people with nobody to love. Grief ain't nothin' to wish on anyone.",
    "status": "draft"
   },
@@ -92521,7 +92521,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/slimeperson/default/4": {
-   "cs": "My Slizi musíme držet pohromadě. Jsme vzácní, rozptýlení a jedineční.",
+   "cs": "My, Slizové, musíme držet pohromadě. Jsme vzácní, rozptýlení a jedineční.",
    "en": "Us Slimes need to stick together. We are rare, fractured, and unique.",
    "status": "draft"
   },
@@ -92531,7 +92531,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian2.npctype|/scriptConfig/dialog/converse/slimeperson/default/6": {
-   "cs": "Život Slize je plný zhrozených pohledů, výhrůžného šeptání a nenávisti za něco, co nemůžeme ovlivnit.",
+   "cs": "Život Sliza je plný zhrozených pohledů, výhrůžného šeptání a nenávisti za něco, co nemůžeme ovlivnit.",
    "en": "Life for a Slime is one of horrified looks, threatened whispers and being hated for something we cannot help.",
    "status": "draft"
   },
@@ -92616,17 +92616,17 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/floran/default/0": {
-   "cs": "Rád bych stáhl z kůže ponexe a vycpal jeho hnijící mršinu. Preparování je můj koníček.",
+   "cs": "Rád bych ssstáhl z kůže ponexe a vycpal jeho hnijící mršinussss. Preparování je můj koníček.",
    "en": "I'd love to ssskin a ponex and ssstuff its rotting carcassss. Taxidermy isss a hobby of mine.",
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/floran/default/1": {
-   "cs": "Váhám, zda zveřejnit tyto poznatky. Některé věci by neměly být sdíleny, ale spíš... ubodány!",
+   "cs": "Váhám, zda zveřejnit tyto poznatky. Některé věci by se nesssměly sssdílet, ale ssspíš... ubodat!",
    "en": "I'm hesssitant to publisssh these findings. Sssome things should not be shared, but instead...ssstabbed!",
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/floran/default/2": {
-   "cs": "Přísahám, že jsem se napravil a už nejím maso rozumných bytostí. Většinou.",
+   "cs": "Floran ssslibuje, že ssse napravil a už nejí maso rozumných bytossstí. Většinou.",
    "en": "I ssswears I am reformified and no longer eatsss fleshes of sssentients. Mostly.",
    "status": "draft"
   },
@@ -92736,7 +92736,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/fukirhos/default/2": {
-   "cs": "Vsadil bych peníze na téměř jakoukoli sázku, pokud jsou sázky správné. Minulé úterý jsem vyhrál 4 miliony pixelů!",
+   "cs": "Vsadil bych peníze na téměř jakoukoli sázku, pokud sázka stojí za to. Minulé úterý jsem vyhrál 4 miliony pixelů!",
    "en": "I'd bet money on just about any wager if the stakes are right. Why, last Tuesday I made 4 million pixels!",
    "status": "draft"
   },
@@ -92761,7 +92761,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/fumantis/default/2": {
-   "cs": "Napadlo tě někdy, proč lidé natáčejí svůj páření pro zábavu? Je to zarážející. Brzy to může být jediné, co po nich zbyde.",
+   "cs": "Napadlo tě někdy, proč lidé natáčejí své páření pro zábavu? Je to zarážející. Brzy to může být jediné, co po nich zbyde.",
    "en": "Ever wonder why humans record their acts of mating for entertainment? It is baffling. Soon, it may be all that remains of them.",
    "status": "draft"
   },
@@ -92801,7 +92801,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/human/default/1": {
-   "cs": "Doufejme, že toto místo bude dobré pro můj výzkum toho, co se stalo se Zemí.",
+   "cs": "Doufám, že toto místo bude dobré pro můj výzkum toho, co se stalo se Zemí.",
    "en": "Hopefully this location will be a good place for my research into what happened to Earth.",
    "status": "draft"
   },
@@ -92866,7 +92866,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/slimeperson/default/4": {
-   "cs": "My Slizi musíme držet pohromadě. Jsme vzácní, rozptýlení a jedineční.",
+   "cs": "My, Slizové, musíme držet pohromadě. Jsme vzácní, rozptýlení a jedineční.",
    "en": "Us Slimes need to stick together. We are rare, fractured, and unique.",
    "status": "draft"
   },
@@ -92876,7 +92876,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostcivilian3.npctype|/scriptConfig/dialog/converse/slimeperson/default/6": {
-   "cs": "Život Slize je plný zhrozených pohledů, výhrůžného šeptání a nenávisti za něco, co nemůžeme ovlivnit.",
+   "cs": "Život Sliza je plný zhrozených pohledů, výhrůžného šeptání a nenávisti za něco, co nemůžeme ovlivnit.",
    "en": "Life for a Slime is one of horrified looks, threatened whispers and being hated for something we cannot help.",
    "status": "draft"
   },
@@ -92926,7 +92926,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostfloranscientist.npctype|/scriptConfig/converse/dialog/default/0": {
-   "cs": "Chceš pro mě bodnout strom? Ssss.",
+   "cs": "Chceš pro mě bodnout ssstrom?",
    "en": "Wanna ssstab a tree for me?",
    "status": "draft"
   },
@@ -92956,7 +92956,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/fuoutpostnovakidscientist.npctype|/scriptConfig/converse/dialog/default/0": {
-   "cs": "Počkej, kolego vědátore!",
+   "cs": "Zadrž koně, kolego vědátore!",
    "en": "Hold your horses, fellow scientist!",
    "status": "draft"
   },
@@ -93001,7 +93001,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/lostandfoundnpc.npctype|/scriptConfig/dialog/merchant/tout/default/default/0": {
-   "cs": "Lesklé věci na prodej! Něco ztraceno? Něco chceš? Něco máš!",
+   "cs": "Lesklé věci na prodej! Ztratil jsi něco? Chceš něco? Kup si to!",
    "en": "Shinies for sale! Lost some? Want some? Get some!",
    "status": "draft"
   },
@@ -93021,7 +93021,7 @@
    "status": "draft"
   },
   "/npcs/scienceoutpost/lostandfoundnpc.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Kheovy třinkety",
+   "cs": "Kheovy třpytky",
    "en": "Khe's Shinies",
    "status": "draft"
   },
@@ -93521,7 +93521,7 @@
    "status": "draft"
   },
   "/npcs/sunsetriders/sunsetsheriff.npctype|/scriptConfig/dialog/converse/novakid/default/0": {
-   "cs": "Čau, cizinče. Jsi tu kvůli odměně, že? Místo Hawkeye Hanka je na druhé straně kopce... jeho muži se tam ale hemží jako zloději. Můžeš si probojovat cestu přes ně, nebo projít dolů... volba je na tobě. Jen se vrať zdravý, jo?",
+   "cs": "Čau, cizinče. Jsi tu kvůli odměně, že? Místo Hawkeye Hanka je na druhé straně kopce... jeho muži se tam ale hemží jako zloději. Můžeš si probojovat cestu přes ně, nebo projít doly... volba je na tobě. Jen se vrať zdravý, jo?",
    "en": "Howdy, stranger. You're after the bounty, aren't you? Hawkeye Hank's place is on the other side of the hill...his men are thick as thieves on it, though. You could fight your way through them, or you could make your way through the mines...choice's up to you. Just come back safely, okay?",
    "status": "draft"
   },
@@ -93661,7 +93661,7 @@
    "status": "draft"
   },
   "/npcs/sunsetriders/sunsetvillager.npctype|/scriptConfig/dialog/converse/novakid/default/12": {
-   "cs": "Jsme hodně daleko na hranici. Měl bys koupit nějaké cestovní příděly od kuchaře v saloonu.",
+   "cs": "Jsme hodně daleko na pohraničí. Měl bys koupit nějaké cestovní příděly od kuchaře v saloonu.",
    "en": "We're pretty far out along the frontier. You might want to buy some trail rations from the chef in the saloon.",
    "status": "draft"
   },
@@ -93716,7 +93716,7 @@
    "status": "draft"
   },
   "/npcs/svetlana.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Ahoj! Jmenuji se Svetlana Twofeather. Můžu se říct hlavní postava Pozorovatele.",
+   "cs": "Ahoj! Jmenuji se Svetlana Twofeather. Dalo by se říct, že jsem hlavní postava Pozorovatele.",
    "en": "Hello! My name is Svetlana Twofeather. I'm The Observer's main character, so to speak.",
    "status": "draft"
   },
@@ -93751,7 +93751,7 @@
    "status": "draft"
   },
   "/npcs/tenants/fucultistart.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Umělec",
+   "cs": "  Umělec",
    "en": "  Artist",
    "status": "draft"
   },
@@ -93761,7 +93761,7 @@
    "status": "draft"
   },
   "/npcs/tenants/fucultistbuilder.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Stavba zlověstného chrámu",
+   "cs": "  Stavba zlověstného chrámu",
    "en": "  Eldritch Temple Construction",
    "status": "draft"
   },
@@ -93856,7 +93856,7 @@
    "status": "draft"
   },
   "/npcs/unsorted-anid/aviangravedigger.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Avianský hrobník",
+   "cs": "  Avianský hrobník",
    "en": "  Avian Gravedigger",
    "status": "draft"
   },
@@ -93876,7 +93876,7 @@
    "status": "draft"
   },
   "/npcs/unsorted-anid/humanlumberjack.npctype|/scriptConfig/dialog/merchant/start/human/default/0": {
-   "cs": "Dobré dřevo! Tady máte dobré dřevo!",
+   "cs": "Dobré dřevo! Tady dostaneš dobré dřevo!",
    "en": "Good wood! Get good wood here!",
    "status": "draft"
   },
@@ -93911,7 +93911,7 @@
    "status": "draft"
   },
   "/npcs/unsorted-anid/humanlumberjack.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Dřevorubec",
+   "cs": "  Dřevorubec",
    "en": "  Lumberjack",
    "status": "draft"
   },
@@ -94001,7 +94001,7 @@
    "status": "draft"
   },
   "/npcs/unsorted-anid/humansmuggler.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Pašerák",
+   "cs": "  Pašerák",
    "en": "  Smuggler",
    "status": "draft"
   },
@@ -94071,7 +94071,7 @@
    "status": "draft"
   },
   "/npcs/unsorted-anid/nightarblacksmith.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Nightarský kovář",
+   "cs": "  Nightarský kovář",
    "en": "  Nightar Blacksmith",
    "status": "draft"
   },
@@ -94231,7 +94231,7 @@
    "status": "draft"
   },
   "/npcs/volcanobase/volcanobasehostage.npctype|/scriptConfig/dialog/converse/glitch/default/2": {
-   "cs": "Povzbuzující. Zabij válečníka a osvoboď nás!",
+   "cs": "Povzbudivě. Zabij válečníka a osvoboď nás!",
    "en": "Encouraging. Slay the warlord and free us!",
    "status": "draft"
   },
@@ -94266,12 +94266,12 @@
    "status": "draft"
   },
   "/npcs/volcanobase/volcanobaselord.npctype|/scriptConfig/dialog/attack/glitch/default/2": {
-   "cs": "Povýšeně. Ochránce k porážce, jen pro mě! To bude korunovace mé kariéry; dnes moje legenda znovu vzroste!",
+   "cs": "Povýšeně. Protektor k porážce, jen pro mě! To bude korunovace mé kariéry; dnes moje legenda znovu vzroste!",
    "en": "Haughty. A protector to slaughter, just for me! This will be a crowning achievement; today my legend grows ever larger!",
    "status": "draft"
   },
   "/npcs/volcanobase/volcanobaselord.npctype|/scriptConfig/dialog/attack/glitch/default/3": {
-   "cs": "Samolibě. Tak tak! Pokud se mi ochránce cítí povinen vzepřít, musím dělat něco správně. Přistup blíž a půjč svou hlavu na jeden z mých mnoha kůlů.",
+   "cs": "Samolibě. Tak tak! Pokud se mi protektor cítí nucen postavit, musím dělat něco správně. Přistup blíž a půjč svou hlavu na jeden z mých mnoha kůlů.",
    "en": "Smug. My, my! If a protector feels the need to challenge me, I must be doing something right. Step up and lend your head to one of my many pikes.",
    "status": "draft"
   },
