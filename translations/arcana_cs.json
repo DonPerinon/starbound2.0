@@ -5076,7 +5076,7 @@
    "status": "draft"
   },
   "/items/active/itemblacklist/itemblacklist.activeitem|/description": {
-   "cs": "Pohodlně se zbav nechtěných předmětů! ^orange;Použij to k otevření funkce automatického mazání.^reset;",
+   "cs": "Pohodlně se zbav nechtěných předmětů! ^orange;Použij to k otevření funkce automatického vyhazování.^reset;",
    "en": "Conveniently remove any unwanted items! ^orange;Use this to open the Auto Trash feature.^reset;",
    "status": "draft"
   },
@@ -5401,7 +5401,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_axe_1/animus_axe_1.activeitem|/description": {
-   "cs": "Sekera vykovaná z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které působí časem skutečné poškození.^reset;",
+   "cs": "Sekera vykovaná z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
    "en": "An axe forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5416,7 +5416,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_bow_1/animus_bow_1.activeitem|/description": {
-   "cs": "Luk vykovaný z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které působí časem skutečné poškození.^reset;",
+   "cs": "Luk vykovaný z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
    "en": "A bow forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5431,7 +5431,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_broadsword_1/animus_broadsword_1.activeitem|/description": {
-   "cs": "Meč vykovaný z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které působí časem skutečné poškození.^reset;",
+   "cs": "Meč vykovaný z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
    "en": "A sword forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5441,7 +5441,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_spear_1/animus_spear_1.activeitem|/description": {
-   "cs": "Kopí vykované z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které působí časem skutečné poškození.^reset;",
+   "cs": "Kopí vykované z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
    "en": "An spear forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5461,7 +5461,7 @@
    "status": "draft"
   },
   "/items/active/weapons/arcana_boss_cosmoNemesis_weapons/arcana_boss_cosmoNemesis_blastRifle_1/arcana_boss_cosmoNemesis_blastRifle_1.activeitem|/description": {
-   "cs": "Odstřelovací puška, která chrlí soustředěné ohnivé střely.",
+   "cs": "Výbušná puška, která chrlí soustředěné ohnivé střely.",
    "en": "A blast-rifle that shoots concentrated fire rounds.",
    "status": "draft"
   },
@@ -5511,7 +5511,7 @@
    "status": "draft"
   },
   "/items/active/weapons/arcana_boss_evolapis_weapons/arcana_boss_evolapis_spear_1/arcana_boss_evolapis_spear_1.activeitem|/description": {
-   "cs": "Nefritové plazmové kopí s vidlicí vykované z prapůvodních sil. ^green;Při zásahu způsobuje otravu.^reset;",
+   "cs": "Nefritové plazmové vidlicové kopí vykované z prapůvodních sil. ^green;Při zásahu způsobuje otravu.^reset;",
    "en": "A jade plasma fork-spear forged from the primordial powers. ^green;Inflicts Poisoned on hit.^reset;",
    "status": "draft"
   },
@@ -6056,7 +6056,7 @@
    "status": "draft"
   },
   "/items/active/weapons/azure_weapons/azure_pistol_1/azure_pistol_1.activeitem|/description": {
-   "cs": "Azuriová pistole se zvýšenou přesností, odrazem a poškozením.",
+   "cs": "Azuriová pistole se zvýšenou přesností, odhozením a poškozením.",
    "en": "An azurium pistol, has increased accuracy, knockback and damage.",
    "status": "draft"
   },
@@ -6236,7 +6236,7 @@
    "status": "draft"
   },
   "/items/active/weapons/detritus_weapons/detritus_greatsword_1/detritus_greatsword_1.activeitem|/description": {
-   "cs": "Hrubý velký meč sestavený z různých zachráněných dílů.",
+   "cs": "Hrubý velký meč sestavený z různých dílů ze šrotu.",
    "en": "A crude greatsword made with various salvaged parts.",
    "status": "draft"
   },
@@ -6251,7 +6251,7 @@
    "status": "draft"
   },
   "/items/active/weapons/detritus_weapons/detritus_katana_1/detritus_katana_1.activeitem|/description": {
-   "cs": "Hrubá tachi sestavená z různých zachráněných dílů.",
+   "cs": "Hrubá tachi sestavená z různých dílů ze šrotu.",
    "en": "A crude tachi made with various salvaged parts.",
    "status": "draft"
   },
@@ -6581,7 +6581,7 @@
    "status": "draft"
   },
   "/items/active/weapons/gaea_weapons/gaea_boomerang_1/gaea_boomerang_1.activeitem|/description": {
-   "cs": "Bumerang nalezený v Svěžích svatyních. ^green;Způsobuje otravu.^reset;",
+   "cs": "Bumerang nalezený ve Svěžích svatyních. ^green;Způsobuje otravu.^reset;",
    "en": "A boomerang found in Verdant Sanctums. ^green;Inflicts poisoned.^reset;",
    "status": "draft"
   },
@@ -6591,7 +6591,7 @@
    "status": "draft"
   },
   "/items/active/weapons/gaea_weapons/gaea_chakram_1/gaea_chakram_1.activeitem|/description": {
-   "cs": "Zvláštní čakram nalezený v Svěžích svatyních. ^green;Způsobuje otravu.^reset;",
+   "cs": "Zvláštní čakram nalezený ve Svěžích svatyních. ^green;Způsobuje otravu.^reset;",
    "en": "A special chakram found in Verdant Sanctums. ^green;Inflicts poisoned.^reset;",
    "status": "draft"
   },
@@ -7466,7 +7466,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/cryptspurnaxe/arcana_cryptspurnaxe.activeitem|/description": {
-   "cs": "Obnošená sekera kdysi hrdých vojáků ztraceného města.",
+   "cs": "Opotřebovaná sekera kdysi hrdých vojáků ztraceného města.",
    "en": "A worn axe, used by once proud soldiers of a lost city.",
    "status": "draft"
   },
@@ -7476,7 +7476,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/cryptspurnbow/arcana_cryptspurnbow.activeitem|/description": {
-   "cs": "Luk upravený Doktorem, kdysi hrdých vojáků ztraceného města.",
+   "cs": "Luk upravený Doktorem, kdysi používaný hrdými vojáky ztraceného města.",
    "en": "A bow modified by the Doctor, used by once proud soldiers of a lost city.",
    "status": "draft"
   },
@@ -7486,7 +7486,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/cryptspurnspear/arcana_cryptspurnspear.activeitem|/description": {
-   "cs": "Obnošené kopí kdysi hrdých vojáků ztraceného města.",
+   "cs": "Opotřebované kopí kdysi hrdých vojáků ztraceného města.",
    "en": "A worn spear, used by once proud soldiers of a lost city.",
    "status": "draft"
   },
@@ -7836,7 +7836,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/scraplauncher/scraplauncher.activeitem|/description": {
-   "cs": "Zachráněný raketomet z verrostinu.",
+   "cs": "Recyklovaný raketomet z verrostinu.",
    "en": "A salvaged rocket launcher made from Verrostin.",
    "status": "draft"
   },
@@ -7846,7 +7846,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/scraprifle/scraprifle.activeitem|/description": {
-   "cs": "Zachráněná puška z verrostinu.",
+   "cs": "Recyklovaná puška z verrostinu.",
    "en": "A salvaged rifle made from Verrostin.",
    "status": "draft"
   },
@@ -7866,7 +7866,7 @@
    "status": "draft"
   },
   "/items/active/weapons/monarch_weapons/monarch_doubleBlade_1/monarch_doubleBlade_1.activeitem|/description": {
-   "cs": "Bledá dvojitá čepel.",
+   "cs": "Bledá zbraň s dvojitou čepelí.",
    "en": "A pale double bladed weapon.",
    "status": "draft"
   },
@@ -8236,7 +8236,7 @@
    "status": "draft"
   },
   "/items/active/weapons/splendor_weapons/splendor_katana_1/splendor_katana_1.activeitem|/description": {
-   "cs": "Zrakově zářivá a pestrobarevná katana.",
+   "cs": "Zářivá a pestrobarevná katana.",
    "en": "A visually bright and colorful katana.",
    "status": "draft"
   },
@@ -8301,7 +8301,7 @@
    "status": "draft"
   },
   "/items/active/weapons/steelblades_weapons/steelblades_blastRifle_1/steelblades_blastRifle_1.activeitem|/description": {
-   "cs": "Odstřelovací puška z verrostinu. Používají ji Steelblades.",
+   "cs": "Výbušná puška z verrostinu. Používají ji Steelblades.",
    "en": "A blast-rifle made from verrostin. Used by the Steelblades.",
    "status": "draft"
   },
@@ -8696,7 +8696,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_alchemilla/arcana_armor_alchemilla.legs|/description": {
-   "cs": "Kus rostlinných nohavic. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+30% rychlosti regenerace energie^reset; a ^green;+15% odol. proti jedu^reset;.",
+   "cs": "Nohavice spletené z rostlin. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+30% rychlosti regenerace energie^reset; a ^green;+15% odol. proti jedu^reset;.",
    "en": "A piece of plant made greaves. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+30% Energy Regen Rate^reset; and ^green;+15% Poison RES^reset;.",
    "status": "draft"
   },
@@ -8986,7 +8986,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_catalytic/arcana_armor_catalytic.chest|/description": {
-   "cs": "Součást zbroje s slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
+   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
    "en": "An armor piece exhibiting a faint cosmic aura. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+12% Fire RES^reset;, and ^green;+8% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -8996,7 +8996,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_catalytic/arcana_armor_catalytic.head|/description": {
-   "cs": "Součást zbroje s slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
+   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
    "en": "An armor piece exhibiting a faint cosmic aura. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+12% Fire RES^reset;, and ^green;+8% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -9006,7 +9006,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_catalytic/arcana_armor_catalytic.legs|/description": {
-   "cs": "Součást zbroje s slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
+   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
    "en": "An armor piece exhibiting a faint cosmic aura. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+12% Fire RES^reset;, and ^green;+8% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -9106,7 +9106,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_embryonic/arcana_armor_embryonic.chest|/description": {
-   "cs": "Součást zbroje s slabou zelenou aurou. ^green;+5% odol. proti jedu.^reset;",
+   "cs": "Součást zbroje se slabou zelenou aurou. ^green;+5% odol. proti jedu.^reset;",
    "en": "An armor piece exhibiting a faint green aura. ^green;+5% Poison Res.^reset;",
    "status": "draft"
   },
@@ -9116,7 +9116,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_embryonic/arcana_armor_embryonic.head|/description": {
-   "cs": "Součást zbroje s slabou zelenou aurou. ^green;+5% odol. proti jedu.^reset;",
+   "cs": "Součást zbroje se slabou zelenou aurou. ^green;+5% odol. proti jedu.^reset;",
    "en": "An armor piece exhibiting a faint green aura. ^green;+5% Poison Res.^reset;",
    "status": "draft"
   },
@@ -9126,7 +9126,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_embryonic/arcana_armor_embryonic.legs|/description": {
-   "cs": "Součást zbroje s slabou zelenou aurou. ^green;+5% odol. proti jedu.^reset;",
+   "cs": "Součást zbroje se slabou zelenou aurou. ^green;+5% odol. proti jedu.^reset;",
    "en": "An armor piece exhibiting a faint green aura. ^green;+5% Poison Res.^reset;",
    "status": "draft"
   },
@@ -9996,7 +9996,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_nanoweaveCape/arcana_back_nanoweaveCape.back|/description": {
-   "cs": "Plášť, který nosí exousianští vojenští důstojníci.",
+   "cs": "Plášť, který nosí exousijští vojenští důstojníci.",
    "en": "A cape worn by Exousian military officers.",
    "status": "draft"
   },
@@ -10096,7 +10096,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_whiteNanoweaveCape/arcana_back_whiteNanoweaveCape.back|/description": {
-   "cs": "Plášť, který nosí exousianští policisté.",
+   "cs": "Plášť, který nosí exousijští policisté.",
    "en": "A cape worn by Exousian police officers.",
    "status": "draft"
   },
@@ -10156,7 +10156,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/arcana_head_infinityHelm/arcana_head_infinityHelm.head|/description": {
-   "cs": "Kdysi ji nosil strážce času, nyní helma nekonečna spočívá věčně.",
+   "cs": "Kdysi ji nosil strážce času, nyní tato helma nekonečna spočívá navěky.",
    "en": "Once worn by the guardian of time, the infinity helm rests eternal.",
    "status": "draft"
   },
@@ -10186,7 +10186,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/arcana_head_nightmistGuise/arcana_head_nightmistGuise.head|/description": {
-   "cs": "Maska, kterou nosí azurové šamany číhající v hrobech.",
+   "cs": "Maska, kterou nosí azuroví šamani číhající v hrobech.",
    "en": "A mask worn by the grave-lurking azure shamans.",
    "status": "draft"
   },
@@ -10286,7 +10286,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_catwitchhat/arcana_head_catwitchhat.head|/description": {
-   "cs": "Fialový čarodějnický klobouk s ušima. Nevíš, že černé kočky nosí smůlu? ^orange;[Kazoo kid]^reset;",
+   "cs": "Fialový čarodějnický klobouk s ušima. Nevíš, že černé kočky přinášejí smůlu? ^orange;[Kazoo kid]^reset;",
    "en": "A purple witch hat with ears. Don't you know black cats are bad luck? ^orange;[Kazoo kid]^reset;",
    "status": "draft"
   },
@@ -10346,7 +10346,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_darkwitchhat/arcana_head_darkwitchhat.head|/description": {
-   "cs": "Zlověstný a zlomyslný čarodějnický klobouk. Visí z něj půlměsíc. ^orange;[Kazoo kid]^reset;",
+   "cs": "Zlověstný a děsivý čarodějnický klobouk. Visí z něj půlměsíc. ^orange;[Kazoo kid]^reset;",
    "en": "An ominous and foreboding witch hat. A crescent moon dangles from it. ^orange;[Kazoo kid]^reset;",
    "status": "draft"
   },
@@ -10376,7 +10376,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_energyorb/arcana_head_energyorb.head|/description": {
-   "cs": "Pohodlná a praktická pokrývka hlavy, která nad tebou promítá kouli čisté energie!",
+   "cs": "Pohodlná a praktická pokrývka hlavy, která nad tvou hlavou promítá kouli čisté energie!",
    "en": "A convenient and comfortable headpiece that projects a ball of pure energy above your head!",
    "status": "draft"
   },
@@ -10596,7 +10596,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_neonskull/arcana_head_neonskull.head|/description": {
-   "cs": "Cyberpunková maska pro cyberpunkové Halloweenské hody. ^orange;[Minewithhim]^reset;",
+   "cs": "Cyberpunková maska pro cyberpunkový Halloween. ^orange;[Minewithhim]^reset;",
    "en": "A Cyberpunk mask for a Cyberpunk Halloween. ^orange;[Minewithhim]^reset;",
    "status": "draft"
   },
@@ -10846,7 +10846,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_arcka/arcana_armor_arcka.chest|/description": {
-   "cs": "Oděv posádky arcanianských lodí. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Oděv posádky arcanianských lodí. ^green;+5% odol. proti Azuru.^reset;",
    "en": "An Arcanian ship crew outfit. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10856,7 +10856,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_arcka/arcana_armor_arcka.head|/description": {
-   "cs": "Oděv posádky arcanianských lodí. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Oděv posádky arcanianských lodí. ^green;+5% odol. proti Azuru.^reset;",
    "en": "An Arcanian ship crew outfit. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10866,7 +10866,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_arcka/arcana_armor_arcka.legs|/description": {
-   "cs": "Oděv posádky arcanianských lodí. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Oděv posádky arcanianských lodí. ^green;+5% odol. proti Azuru.^reset;",
    "en": "An Arcanian ship crew outfit. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10926,7 +10926,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_magnate/arcana_armor_magnate.chest|/description": {
-   "cs": "Látkový oděv, který nosí arcanianští obchodníci. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Látkový oděv, který nosí arcanianští obchodníci. ^green;+5% odol. proti Azuru.^reset;",
    "en": "A fabric clothing worn by Arcanian merchants. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10936,7 +10936,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_magnate/arcana_armor_magnate.head|/description": {
-   "cs": "Látkový oděv, který nosí arcanianští obchodníci. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Látkový oděv, který nosí arcanianští obchodníci. ^green;+5% odol. proti Azuru.^reset;",
    "en": "A fabric clothing worn by Arcanian merchants. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10946,7 +10946,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_magnate/arcana_armor_magnate.legs|/description": {
-   "cs": "Látkový oděv, který nosí arcanianští obchodníci. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Látkový oděv, který nosí arcanianští obchodníci. ^green;+5% odol. proti Azuru.^reset;",
    "en": "A fabric clothing worn by Arcanian merchants. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10966,7 +10966,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_oceanite/arcana_armor_oceanite.head|/description": {
-   "cs": "Zbroj prosáklá vůní azurového moře. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Zbroj prosáklá vůní azurového moře. ^green;+5% odol. proti Azuru.^reset;",
    "en": "An armor soaked with the scent of the azure sea. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -10976,7 +10976,7 @@
    "status": "draft"
   },
   "/items/armors/arcanian/arcana_armor_oceanite/arcana_armor_oceanite.legs|/description": {
-   "cs": "Zbroj prosáklá vůní azurového moře. ^green;+5% odol. proti Azure^reset;",
+   "cs": "Zbroj prosáklá vůní azurového moře. ^green;+5% odol. proti Azuru.^reset;",
    "en": "An armor soaked with the scent of the azure sea. ^green;+5% Azure res.^reset;",
    "status": "draft"
   },
@@ -11206,7 +11206,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.chest|/description": {
-   "cs": "Zbroj z hlubin, kterou nosí elita Horizon.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11216,7 +11216,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.head|/description": {
-   "cs": "Zbroj z hlubin, kterou nosí elita Horizon.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11226,7 +11226,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.legs|/description": {
-   "cs": "Zbroj z hlubin, kterou nosí elita Horizon.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11296,7 +11296,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_wachter/arcana_armor_exousia_wachter.chest|/description": {
-   "cs": "Standardní zbroj, kterou nosí exousijští policisté. ^green;+4% odol. proti fyzickému^reset;",
+   "cs": "Standardní zbroj, kterou nosí exousijští policisté. ^green;+4% odol. proti fyzickému poškození.^reset;",
    "en": "A standard armor worn by Exousian police officers. ^green;+4% Physical res.^reset;",
    "status": "draft"
   },
@@ -11306,7 +11306,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_wachter/arcana_armor_exousia_wachter.head|/description": {
-   "cs": "Standardní zbroj, kterou nosí exousijští policisté. ^green;+2% odol. proti fyzickému^reset;",
+   "cs": "Standardní zbroj, kterou nosí exousijští policisté. ^green;+2% odol. proti fyzickému poškození.^reset;",
    "en": "A standard armor worn by Exousian police officers. ^green;+2% Physical res.^reset;",
    "status": "draft"
   },
@@ -11316,7 +11316,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_wachter/arcana_armor_exousia_wachter.legs|/description": {
-   "cs": "Standardní zbroj, kterou nosí exousijští policisté. ^green;+4% odol. proti fyzickému^reset;",
+   "cs": "Standardní zbroj, kterou nosí exousijští policisté. ^green;+4% odol. proti fyzickému poškození.^reset;",
    "en": "A standard armor worn by Exousian police officers. ^green;+4% Physical res.^reset;",
    "status": "draft"
   },
@@ -11346,7 +11346,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_aureaguarduniform/arcana_armor_aureaguarduniform.chest|/description": {
-   "cs": "Uniforma vysoce postavených Hledačů. I přes to je většinou jen na parádu.",
+   "cs": "Uniforma vysoce postavených Hledačů. I přesto je většinou jen na parádu.",
    "en": "A uniform worn by high rank Seekers. Despite this, it's mostly for cosmetics.",
    "status": "draft"
   },
@@ -11366,7 +11366,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_aureaguarduniform/arcana_armor_aureaguarduniform.legs|/description": {
-   "cs": "Uniforma vysoce postavených Hledačů. I přes to je většinou jen na parádu.",
+   "cs": "Uniforma vysoce postavených Hledačů. I přesto je většinou jen na parádu.",
    "en": "A uniform worn by high rank Seekers. Despite this, it's mostly for cosmetics.",
    "status": "draft"
   },
@@ -11466,7 +11466,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_devotee/arcana_armor_devotee.chest|/description": {
-   "cs": "Oděv, který kdysi nosili prastaří svatí oddanci. ^green;+2% odol. proti světlu^reset; ^red;-2% odol. proti fyzickému^reset;",
+   "cs": "Oděv, který kdysi nosili prastaří svatí oddanci. ^green;+2% odol. proti Světlu.^reset; ^red;-2% odol. proti fyzickému poškození.^reset;",
    "en": "Clothing once worn by the ancient holy devotees. ^green;+2% Light Res.^reset; ^red;-2% Physical Res.^reset;",
    "status": "draft"
   },
@@ -11476,7 +11476,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_devotee/arcana_armor_devotee.head|/description": {
-   "cs": "Oděv, který kdysi nosili prastaří svatí oddanci. ^green;+2% odol. proti světlu^reset; ^red;-2% odol. proti fyzickému^reset;",
+   "cs": "Oděv, který kdysi nosili prastaří svatí oddanci. ^green;+2% odol. proti Světlu.^reset; ^red;-2% odol. proti fyzickému poškození.^reset;",
    "en": "Clothing once worn by the ancient holy devotees. ^green;+2% Light Res.^reset; ^red;-2% Physical Res.^reset;",
    "status": "draft"
   },
@@ -11486,7 +11486,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_devotee/arcana_armor_devotee.legs|/description": {
-   "cs": "Oděv, který kdysi nosili prastaří svatí oddanci. ^green;+2% odol. proti světlu^reset; ^red;-2% odol. proti fyzickému^reset;",
+   "cs": "Oděv, který kdysi nosili prastaří svatí oddanci. ^green;+2% odol. proti Světlu.^reset; ^red;-2% odol. proti fyzickému poškození.^reset;",
    "en": "Clothing once worn by the ancient holy devotees. ^green;+2% Light Res.^reset; ^red;-2% Physical Res.^reset;",
    "status": "draft"
   },
@@ -11536,7 +11536,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_gralsigh/arcana_armor_gralsigh.chest|/description": {
-   "cs": "Třpytivá zlatá zbroj z dávných dob. ^green;+4% odol. proti ohni a ledu^reset;",
+   "cs": "Třpytivá zlatá zbroj z dávných dob. ^green;+4% odol. proti ohni a ledu.^reset;",
    "en": "A glinting golden armor from the ancient times. ^green;+4% Fire and Ice Res.^reset;",
    "status": "draft"
   },
@@ -11546,7 +11546,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_gralsigh/arcana_armor_gralsigh.head|/description": {
-   "cs": "Třpytivá zlatá zbroj z dávných dob. ^green;+4% odol. proti ohni a ledu^reset;",
+   "cs": "Třpytivá zlatá zbroj z dávných dob. ^green;+4% odol. proti ohni a ledu.^reset;",
    "en": "A glinting golden armor from the ancient times. ^green;+4% Fire and Ice Res.^reset;",
    "status": "draft"
   },
@@ -11556,7 +11556,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_gralsigh/arcana_armor_gralsigh.legs|/description": {
-   "cs": "Třpytivá zlatá zbroj z dávných dob. ^green;+4% odol. proti ohni a ledu^reset;",
+   "cs": "Třpytivá zlatá zbroj z dávných dob. ^green;+4% odol. proti ohni a ledu.^reset;",
    "en": "A glinting golden armor from the ancient times. ^green;+4% Fire and Ice Res.^reset;",
    "status": "draft"
   },
@@ -11566,7 +11566,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_inquisitor/arcana_armor_inquisitor.chest|/description": {
-   "cs": "Uniforma, kterou nosí inkvizitoři Gilten. ^green;+4% odol. proti světlu^reset;",
+   "cs": "Uniforma, kterou nosí inkvizitoři Gilten. ^green;+4% odol. proti Světlu.^reset;",
    "en": "Uniform worn by Gilten Inquisitors. ^green;+4% Light Res.^reset;",
    "status": "draft"
   },
@@ -11576,7 +11576,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_inquisitor/arcana_armor_inquisitor.head|/description": {
-   "cs": "Uniforma, kterou nosí inkvizitoři Gilten. ^green;+4% odol. proti světlu^reset;",
+   "cs": "Uniforma, kterou nosí inkvizitoři Gilten. ^green;+4% odol. proti Světlu.^reset;",
    "en": "Uniform worn by Gilten Inquisitors. ^green;+4% Light Res.^reset;",
    "status": "draft"
   },
@@ -11586,7 +11586,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_inquisitor/arcana_armor_inquisitor.legs|/description": {
-   "cs": "Uniforma, kterou nosí inkvizitoři Gilten. ^green;+2% odol. proti světlu^reset;",
+   "cs": "Uniforma, kterou nosí inkvizitoři Gilten. ^green;+2% odol. proti Světlu.^reset;",
    "en": "Uniform worn by Gilten Inquisitors. ^green;+2% Light Res.^reset;",
    "status": "draft"
   },
@@ -11596,7 +11596,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_seraph/arcana_armor_seraph.chest|/description": {
-   "cs": "Posvátná zbroj andělů z dračí krve. ^green;+4% odol. proti světlu^reset; ^red;-4% odol. proti fyzickému^reset;",
+   "cs": "Posvátná zbroj andělů z dračí krve. ^green;+4% odol. proti Světlu.^reset; ^red;-4% odol. proti fyzickému poškození.^reset;",
    "en": "Sacred armor of the dragonborn angels. ^green;+4% Light Res.^reset; ^red;-4% Physical Res.^reset;",
    "status": "draft"
   },
@@ -11606,7 +11606,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_seraph/arcana_armor_seraph.head|/description": {
-   "cs": "Posvátná zbroj andělů z dračí krve. ^green;+4% odol. proti světlu^reset; ^red;-4% odol. proti fyzickému^reset;",
+   "cs": "Posvátná zbroj andělů z dračí krve. ^green;+4% odol. proti Světlu.^reset; ^red;-4% odol. proti fyzickému poškození.^reset;",
    "en": "Sacred armor of the dragonborn angels. ^green;+4% Light Res.^reset; ^red;-4% Physical Res.^reset;",
    "status": "draft"
   },
@@ -11616,7 +11616,7 @@
    "status": "draft"
   },
   "/items/armors/gilten/arcana_armor_seraph/arcana_armor_seraph.legs|/description": {
-   "cs": "Posvátná zbroj andělů z dračí krve. ^green;+4% odol. proti světlu^reset; ^red;-4% odol. proti fyzickému^reset;",
+   "cs": "Posvátná zbroj andělů z dračí krve. ^green;+4% odol. proti Světlu.^reset; ^red;-4% odol. proti fyzickému poškození.^reset;",
    "en": "Sacred armor of the dragonborn angels. ^green;+4% Light Res.^reset; ^red;-4% Physical Res.^reset;",
    "status": "draft"
   },
@@ -11656,7 +11656,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.chest|/description": {
-   "cs": "Bojový oblek, který nosí kryohoplité Horizon. ^green;Dává +5% odol. proti ledu^reset;",
+   "cs": "Bojový oblek, který nosí kryohoplité Horizontu. ^green;Uděluje +5% odol. proti ledu.^reset;",
    "en": "A battle suit armor worn by Horizon Cryo Hoplites. ^green;Grants +5% Ice Res.^reset;",
    "status": "draft"
   },
@@ -11666,7 +11666,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.head|/description": {
-   "cs": "Bojový oblek, který nosí kryohoplité Horizon. ^green;Dává +5% odol. proti ledu^reset;",
+   "cs": "Bojový oblek, který nosí kryohoplité Horizontu. ^green;Uděluje +5% odol. proti ledu.^reset;",
    "en": "A battle suit armor worn by Horizon Cryo Hoplites. ^green;Grants +5% Ice Res.^reset;",
    "status": "draft"
   },
@@ -11676,7 +11676,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.legs|/description": {
-   "cs": "Bojový oblek, který nosí kryohoplité Horizon. ^green;Dává +5% odol. proti ledu^reset;",
+   "cs": "Bojový oblek, který nosí kryohoplité Horizontu. ^green;Uděluje +5% odol. proti ledu.^reset;",
    "en": "A battle suit armor worn by Horizon Cryo Hoplites. ^green;Grants +5% Ice Res.^reset;",
    "status": "draft"
   },
@@ -11686,7 +11686,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_demise/arcana_armor_demise.chest|/description": {
-   "cs": "Tmavá bunda s několika fialově zářícími částmi, vyrobená z necroia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Horizon^reset;, ^green;+10% odol. proti Abyss^reset;.",
+   "cs": "Tmavá bunda s několika fialově zářícími částmi, vyrobená z necroia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Horizon^reset;, ^green;+10% odol. proti Propasti^reset;.",
    "en": "A dark jacket with a few purple glowing bits, crafted from necroium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+10% Horizon Weapon damage^reset;, ^green;+10% Abyss RES^reset;.",
    "status": "draft"
   },
@@ -11696,7 +11696,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_demise/arcana_armor_demise.head|/description": {
-   "cs": "Tmavá helma vyrobená z necroia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Horizon^reset;, ^green;+10% odol. proti Abyss^reset;.",
+   "cs": "Tmavá helma vyrobená z necroia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Horizon^reset;, ^green;+10% odol. proti Propasti^reset;.",
    "en": "A dark helm, crafted from necroium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+10% Horizon Weapon damage^reset;, ^green;+10% Abyss RES^reset;.",
    "status": "draft"
   },
@@ -11706,7 +11706,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_demise/arcana_armor_demise.legs|/description": {
-   "cs": "Kus tmavé nohavicové zbroje vyrobený z necroia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Horizon^reset;, ^green;+10% odol. proti Abyss^reset;.",
+   "cs": "Tmavé nohavice vyrobené z necroia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Horizon^reset;, ^green;+10% odol. proti Propasti^reset;.",
    "en": "A piece of dark leg armor, crafted from necroium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+10% Horizon Weapon damage^reset;, ^green;+10% Abyss RES^reset;.",
    "status": "draft"
   },
@@ -11716,7 +11716,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.chest|/description": {
-   "cs": "Zbroj z hlubin, kterou nosí elita Horizon.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11726,7 +11726,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.head|/description": {
-   "cs": "Zbroj z hlubin, kterou nosí elita Horizon.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11736,7 +11736,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.legs|/description": {
-   "cs": "Zbroj z hlubin, kterou nosí elita Horizon.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11746,7 +11746,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDisciple/arcana_armor_horizonDisciple.chest|/description": {
-   "cs": "Bojový oblek, který nosí učedníci Horizon.",
+   "cs": "Bojový oblek, který nosí učedníci Horizontu.",
    "en": "A battle suit armor worn by Horizon Disciples.",
    "status": "draft"
   },
@@ -11756,7 +11756,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDisciple/arcana_armor_horizonDisciple.head|/description": {
-   "cs": "Bojový oblek, který nosí učedníci Horizon.",
+   "cs": "Bojový oblek, který nosí učedníci Horizontu.",
    "en": "A battle suit armor worn by Horizon Disciples.",
    "status": "draft"
   },
@@ -11766,7 +11766,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDisciple/arcana_armor_horizonDisciple.legs|/description": {
-   "cs": "Bojový oblek, který nosí učedníci Horizon.",
+   "cs": "Bojový oblek, který nosí učedníci Horizontu.",
    "en": "A battle suit armor worn by Horizon Disciples.",
    "status": "draft"
   },
@@ -11776,7 +11776,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDiscipleLeader/arcana_armor_horizonDiscipleLeader.chest|/description": {
-   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizon.",
+   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizontu.",
    "en": "A battle suit armor worn by Horizon Disciples squad leaders.",
    "status": "draft"
   },
@@ -11786,7 +11786,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDiscipleLeader/arcana_armor_horizonDiscipleLeader.head|/description": {
-   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizon.",
+   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizontu.",
    "en": "A battle suit armor worn by Horizon Disciple squad leaders.",
    "status": "draft"
   },
@@ -11796,7 +11796,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDiscipleLeader/arcana_armor_horizonDiscipleLeader.legs|/description": {
-   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizon.",
+   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizontu.",
    "en": "A battle suit armor worn by Horizon Disciples squad leaders.",
    "status": "draft"
   },
@@ -11806,7 +11806,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.chest|/description": {
-   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizon. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
+   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizontu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
    "en": "A full heavy-armor worn by the Horizon Liberators. ^green;Grants +3% Electric Res & +3% Poison Res.^reset;",
    "status": "draft"
   },
@@ -11816,7 +11816,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.head|/description": {
-   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizon. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
+   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizontu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
    "en": "A full heavy-armor worn by the Horizon Liberators. ^green;Grants +3% Electric Res & +3% Poison Res.^reset;",
    "status": "draft"
   },
@@ -11826,7 +11826,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.legs|/description": {
-   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizon. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
+   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizontu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
    "en": "A full heavy-armor worn by the Horizon Liberators. ^green;Grants +3% Electric Res & +3% Poison Res.^reset;",
    "status": "draft"
   },
@@ -11836,7 +11836,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.chest|/description": {
-   "cs": "Zbroj prosycená Abyssem, kterou nosí omenkýrie Horizon. ^green;+5% odol. proti Abyss^reset;",
+   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizontu. ^green;+5% odol. proti Propasti.^reset;",
    "en": "An Abyss-infused armor worn by Horizon's Omenkyries. ^green;+5% Abyss res.^reset;",
    "status": "draft"
   },
@@ -11846,7 +11846,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.head|/description": {
-   "cs": "Zbroj prosycená Abyssem, kterou nosí omenkýrie Horizon. ^green;+5% odol. proti Abyss^reset;",
+   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizontu. ^green;+5% odol. proti Propasti.^reset;",
    "en": "An Abyss-infused armor worn by Horizon's Omenkyries. ^green;+5% Abyss res.^reset;",
    "status": "draft"
   },
@@ -11856,7 +11856,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.legs|/description": {
-   "cs": "Zbroj prosycená Abyssem, kterou nosí omenkýrie Horizon. ^green;+5% odol. proti Abyss^reset;",
+   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizontu. ^green;+5% odol. proti Propasti.^reset;",
    "en": "An Abyss-infused armor worn by Horizon's Omenkyries. ^green;+5% Abyss res.^reset;",
    "status": "draft"
   },
@@ -11886,7 +11886,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_onyx/arcana_armor_onyx.legs|/description": {
-   "cs": "Kus tmavé nohavicové zbroje vyrobený z necroia.",
+   "cs": "Tmavé nohavice vyrobené z necroia.",
    "en": "A piece of dark leg armor, crafted from necroium.",
    "status": "draft"
   },
@@ -11896,7 +11896,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.chest|/description": {
-   "cs": "Bojový oblek, který nosí pyrohoplité Horizon. ^green;Dává +5% odol. proti ohni^reset;",
+   "cs": "Bojový oblek, který nosí pyrohoplité Horizontu. ^green;Uděluje +5% odol. proti ohni.^reset;",
    "en": "A battle suit armor worn by Horizon Pyro Hoplites. ^green;Grants +5% Fire Res.^reset;",
    "status": "draft"
   },
@@ -11906,7 +11906,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.head|/description": {
-   "cs": "Bojový oblek, který nosí pyrohoplité Horizon. ^green;Dává +5% odol. proti ohni^reset;",
+   "cs": "Bojový oblek, který nosí pyrohoplité Horizontu. ^green;Uděluje +5% odol. proti ohni.^reset;",
    "en": "A battle suit armor worn by Horizon Pyro Hoplites. ^green;Grants +5% Fire Res.^reset;",
    "status": "draft"
   },
@@ -11916,7 +11916,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.legs|/description": {
-   "cs": "Bojový oblek, který nosí pyrohoplité Horizon. ^green;Dává +5% odol. proti ohni^reset;",
+   "cs": "Bojový oblek, který nosí pyrohoplité Horizontu. ^green;Uděluje +5% odol. proti ohni.^reset;",
    "en": "A battle suit armor worn by Horizon Pyro Hoplites. ^green;Grants +5% Fire Res.^reset;",
    "status": "draft"
   },
@@ -11926,7 +11926,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.chest|/description": {
-   "cs": "Bojový oblek, který nosí voltabolti Horizon. ^green;Dává +5% odol. proti elektřině^reset;",
+   "cs": "Bojový oblek, který nosí voltabolti Horizontu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
    "en": "A battle suit armor worn by Horizon Voltabolts. ^green;Grants +5% Electric Res.^reset;",
    "status": "draft"
   },
@@ -11936,7 +11936,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.head|/description": {
-   "cs": "Bojový oblek, který nosí voltabolti Horizon. ^green;Dává +5% odol. proti elektřině^reset;",
+   "cs": "Bojový oblek, který nosí voltabolti Horizontu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
    "en": "A battle suit armor worn by Horizon Voltabolts. ^green;Grants +5% Electric Res.^reset;",
    "status": "draft"
   },
@@ -11946,7 +11946,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.legs|/description": {
-   "cs": "Bojový oblek, který nosí voltabolti Horizon. ^green;Dává +5% odol. proti elektřině^reset;",
+   "cs": "Bojový oblek, který nosí voltabolti Horizontu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
    "en": "A battle suit armor worn by Horizon Voltabolts. ^green;Grants +5% Electric Res.^reset;",
    "status": "draft"
   },
@@ -12076,7 +12076,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_lushe/arcana_armor_lushe.chest|/description": {
-   "cs": "Běžný oděv, který nosí Gelsemisové. ^green;+10% odol. proti jedu^reset;",
+   "cs": "Běžný oděv, který nosí Gelsemisové. ^green;+10% odol. proti jedu.^reset;",
    "en": "A casual clothing piece worn by the Gelsemis. ^green;+10% Poison res.^reset;",
    "status": "draft"
   },
@@ -12086,7 +12086,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_lushe/arcana_armor_lushe.head|/description": {
-   "cs": "Běžný oděv, který nosí Gelsemisové. ^green;+10% odol. proti jedu^reset;",
+   "cs": "Běžný oděv, který nosí Gelsemisové. ^green;+10% odol. proti jedu.^reset;",
    "en": "A casual clothing piece worn by the Gelsemis. ^green;+10% Poison res.^reset;",
    "status": "draft"
   },
@@ -12096,7 +12096,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_lushe/arcana_armor_lushe.legs|/description": {
-   "cs": "Běžný oděv, který nosí Gelsemisové. ^green;+10% odol. proti jedu^reset;",
+   "cs": "Běžný oděv, který nosí Gelsemisové. ^green;+10% odol. proti jedu.^reset;",
    "en": "A casual clothing piece worn by the Gelsemis. ^green;+10% Poison res.^reset;",
    "status": "draft"
   },
@@ -12176,7 +12176,7 @@
    "status": "draft"
   },
   "/items/armors/scavengers/arcana_armor_verrostin/arcana_armor_verrostin.chest|/description": {
-   "cs": "Zbroj vykovaná z haken-verrostinu. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Verrostin, raketomety a blast puškami.^reset;",
+   "cs": "Zbroj vykovaná z haken-verrostinu. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Verrostin, raketomety a výbušnými puškami.^reset;",
    "en": "A haken-verrostin forged armor. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+10% Verrostin Weapon, Rocket Launcher and Blast Rifle damage.^reset;",
    "status": "draft"
   },
@@ -12186,7 +12186,7 @@
    "status": "draft"
   },
   "/items/armors/scavengers/arcana_armor_verrostin/arcana_armor_verrostin.head|/description": {
-   "cs": "Zbroj vykovaná z haken-verrostinu. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Verrostin, raketomety a blast puškami.^reset;",
+   "cs": "Zbroj vykovaná z haken-verrostinu. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Verrostin, raketomety a výbušnými puškami.^reset;",
    "en": "A haken-verrostin forged armor. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+10% Verrostin Weapon, Rocket Launcher and Blast Rifle damage.^reset;",
    "status": "draft"
   },
@@ -12196,7 +12196,7 @@
    "status": "draft"
   },
   "/items/armors/scavengers/arcana_armor_verrostin/arcana_armor_verrostin.legs|/description": {
-   "cs": "Zbroj vykovaná z haken-verrostinu. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Verrostin, raketomety a blast puškami.^reset;",
+   "cs": "Zbroj vykovaná z haken-verrostinu. \n\n^orange;Bonus sady:^reset; \nDává ^green;+10% poškození zbraněmi Verrostin, raketomety a výbušnými puškami.^reset;",
    "en": "A haken-verrostin forged armor. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+10% Verrostin Weapon, Rocket Launcher and Blast Rifle damage.^reset;",
    "status": "draft"
   },
@@ -12326,7 +12326,7 @@
    "status": "draft"
   },
   "/items/armors/spectwing/greyshell/arcana_greyshell.head|/description": {
-   "cs": "Základní ochranné pokrývky hlavy.",
+   "cs": "Základní ochranná pokrývka hlavy.",
    "en": "A basic protective headwear.",
    "status": "draft"
   },
@@ -12456,7 +12456,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_gearsS8E/arcana_armor_gearsS8E.chest|/description": {
-   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a +40% rychlost na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;odpočinek 120 s^reset;.",
+   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a dá +40% rychlosti na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;prodleva 120 s^reset;.",
    "en": "Titancorp elite's uniform. \n\n^orange;Set Bonus:^reset; \n^green;+10% Titancorp weapon damage^reset;. ^green;Recover Health to max and +40% Speed for 30s when Health drops below 60%^reset;, ^orange;Cooldown 120s^reset;.",
    "status": "draft"
   },
@@ -12466,7 +12466,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_gearsS8E/arcana_armor_gearsS8E.head|/description": {
-   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a +40% rychlost na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;odpočinek 120 s^reset;.",
+   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a dá +40% rychlosti na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;prodleva 120 s^reset;.",
    "en": "Titancorp elite's uniform. \n\n^orange;Set Bonus:^reset; \n^green;+10% Titancorp weapon damage^reset;. ^green;Recover Health to max and +40% Speed for 30s when Health drops below 60%^reset;, ^orange;Cooldown 120s^reset;.",
    "status": "draft"
   },
@@ -12476,7 +12476,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_gearsS8E/arcana_armor_gearsS8E.legs|/description": {
-   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a +40% rychlost na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;odpočinek 120 s^reset;.",
+   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a dá +40% rychlosti na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;prodleva 120 s^reset;.",
    "en": "Titancorp elite's uniform. \n\n^orange;Set Bonus:^reset; \n^green;+10% Titancorp weapon damage^reset;. ^green;Recover Health to max and +40% Speed for 30s when Health drops below 60%^reset;, ^orange;Cooldown 120s^reset;.",
    "status": "draft"
   },
@@ -12486,7 +12486,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_titancorp1/arcana_armor_titancorp1.chest|/description": {
-   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a +40% rychlost na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;odpočinek 120 s^reset;.",
+   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a dá +40% rychlosti na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;prodleva 120 s^reset;.",
    "en": "Titancorp elite's uniform. \n\n^orange;Set Bonus:^reset; \n^green;+10% Titancorp weapon damage^reset;. ^green;Recover Health to max and +40% Speed for 30s when Health drops below 60%^reset;, ^orange;Cooldown 120s^reset;.",
    "status": "draft"
   },
@@ -12496,7 +12496,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_titancorp1/arcana_armor_titancorp1.head|/description": {
-   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a +40% rychlost na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;odpočinek 120 s^reset;.",
+   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a dá +40% rychlosti na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;prodleva 120 s^reset;.",
    "en": "Titancorp elite's uniform. \n\n^orange;Set Bonus:^reset; \n^green;+10% Titancorp weapon damage^reset;. ^green;Recover Health to max and +40% Speed for 30s when Health drops below 60%^reset;, ^orange;Cooldown 120s^reset;.",
    "status": "draft"
   },
@@ -12506,7 +12506,7 @@
    "status": "draft"
   },
   "/items/armors/workshop/arcana_armor_titancorp1/arcana_armor_titancorp1.legs|/description": {
-   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a +40% rychlost na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;odpočinek 120 s^reset;.",
+   "cs": "Uniforma elity Titancorp. \n\n^orange;Bonus sady:^reset; \n^green;+10% poškození zbraněmi Titancorp^reset;. ^green;Obnoví zdraví na maximum a dá +40% rychlosti na 30 s, když zdraví klesne pod 60 %^reset;, ^orange;prodleva 120 s^reset;.",
    "en": "Titancorp elite's uniform. \n\n^orange;Set Bonus:^reset; \n^green;+10% Titancorp weapon damage^reset;. ^green;Recover Health to max and +40% Speed for 30s when Health drops below 60%^reset;, ^orange;Cooldown 120s^reset;.",
    "status": "draft"
   },
@@ -12686,7 +12686,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_radiance.augment|/description": {
-   "cs": "^green;Dává imunitu vůči Radiance. Hodí se jako náhrada Pale EPP.^reset;",
+   "cs": "^green;Dává imunitu vůči Záření. Hodí se jako náhrada Pale EPP.^reset;",
    "en": "^green;Grants Radiance immunity. Useful as an Pale EPP replacement.^reset;",
    "status": "draft"
   },
@@ -12716,7 +12716,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_ruinous.augment|/description": {
-   "cs": "^green;Dává imunitu vůči Cataclysm a Ruinous. Hodí se k brodění zkázonosnou vodou.^reset;",
+   "cs": "^green;Dává imunitu vůči Kataklyzmatu a Zkáze. Hodí se k brodění zkázonosnou vodou.^reset;",
    "en": "^green;Grants Cataclysm & Ruinous immunity. Useful for navigating through ruinous water.^reset;",
    "status": "draft"
   },
@@ -12731,7 +12731,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_supercharged.augment|/description": {
-   "cs": "^green;Dává imunitu vůči Supercharged. Hodí se jako náhrada Superstorm EPP.^reset;",
+   "cs": "^green;Dává imunitu vůči Přebuzení. Hodí se jako náhrada Superstorm EPP.^reset;",
    "en": "^green;Grants Supercharged immunity. Useful as a Superstorm EPP replacement.^reset;",
    "status": "draft"
   },
@@ -12771,7 +12771,7 @@
    "status": "draft"
   },
   "/items/blueprints/arcana_blueprint_exousia.activeitem|/description": {
-   "cs": "Plány na výrobu nábytku a bloků ve stylu Exousia.",
+   "cs": "Plány na výrobu nábytku a bloků ve stylu Exousie.",
    "en": "A blueprint for crafting Exousian themed furniture and blocks.",
    "status": "draft"
   },
@@ -12901,7 +12901,7 @@
    "status": "draft"
   },
   "/items/currency/arcana_seekerlevel.currency|/description": {
-   "cs": "Zvyš si úroveň Seekera pomocí Atlasu!",
+   "cs": "Zvyš si úroveň Hledače pomocí Atlasu!",
    "en": "Increase your seeker level by using the Atlas!",
    "status": "draft"
   },
@@ -13101,7 +13101,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_bars/arcana_bar_refinedAspirite.item|/description": {
-   "cs": "Rafinovaný aspirit, jeho rudu najdeš v podzemí planet Polar star.",
+   "cs": "Rafinovaný aspirit, jeho rudu najdeš v podzemí planet Polární hvězdy.",
    "en": "A refined aspirite, its ore can be found in Polar star planet undergrounds.",
    "status": "draft"
   },
@@ -13111,7 +13111,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_bars/arcana_bar_refinedImmorite.item|/description": {
-   "cs": "Rafinovaný immorit, jeho rudu najdeš v podzemí planet Polar star.",
+   "cs": "Rafinovaný immorit, jeho rudu najdeš v podzemí planet Polární hvězdy.",
    "en": "A refined immorite, its ore can be found in Polar star planet undergrounds.",
    "status": "draft"
   },
@@ -13121,7 +13121,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_bars/arcana_bar_refinedNoxion.item|/description": {
-   "cs": "Rafinovaný noxion, jeho rudu najdeš v podzemí planet Polar star.",
+   "cs": "Rafinovaný noxion, jeho rudu najdeš v podzemí planet Polární hvězdy.",
    "en": "A refined noxion, its ore can be found in Polar star planet undergrounds.",
    "status": "draft"
   },
@@ -13281,7 +13281,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_elemental/elemental_crafting_dryPlate.item|/description": {
-   "cs": "Oranžovohnědé pláty.",
+   "cs": "Oranžovohnědý plát.",
    "en": "An orange-brown plating.",
    "status": "draft"
   },
@@ -13411,7 +13411,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_essence/arcana_essence_iceEssence.item|/description": {
-   "cs": "Úlomek esence čistých krystalických polymerů, získaný z exotických kapalin, jako je Illuminated a Ruinous voda.",
+   "cs": "Úlomek esence čistých krystalických polymerů, získaný z exotických kapalin, jako je voda Illuminated a Ruinous.",
    "en": "An essence fragment of pure crystalline polymers, extracted from exotic liquids such as Illuminated and Ruinous water.",
    "status": "draft"
   },
@@ -13831,7 +13831,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/arcana_food_beer.consumable|/description": {
-   "cs": "Osvěžující půllitr zlatého pěnivého piva ve čiré sklenici.",
+   "cs": "Osvěžující půllitr zlatého pěnivého piva v čiré sklenici.",
    "en": "A refreshing pint of golden, frothy beer in a clear glass.",
    "status": "draft"
   },
@@ -13881,7 +13881,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/arcana_food_flamingBao.consumable|/description": {
-   "cs": "Pálivá pařená houska s plněním z grilovaného masa a zeleniny. ^green;+20% maximálního zdraví a +20% útoku na 90 s.^reset;",
+   "cs": "Horká pařená houska s náplní z grilovaného masa a zeleniny. ^green;+20% maximálního zdraví a +20% útoku na 90 s.^reset;",
    "en": "A burning steamed bun with barbeque meat and vegetable fillings. ^green;+20% max health and +20% attack for 90s.^reset;",
    "status": "draft"
   },
@@ -13901,7 +13901,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/arcana_food_mangoTea.consumable|/description": {
-   "cs": "Plechovka nesycené mangové čajové limonády.",
+   "cs": "Plechovka nesyceného mangového čajového nápoje.",
    "en": "A can of non-carbonated mango tea drink.",
    "status": "draft"
   },
@@ -14071,7 +14071,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/pestilenttoast.consumable|/description": {
-   "cs": "Proč by sis to, proboha Kultivátore, dával do pusy? ^orange;[Shroomie]^reset;\n\n^green;+Imunita vůči kyselému žhnutí^reset; 5 min.\n^green;+Imunita vůči kyselému tavení^reset; 5 min.\n^green;+20% maximální energie^reset; 10 min.\n^red;+Otrava^reset; 10 s.^reset;",
+   "cs": "Proč by sis to, ve jménu Kultivátora, dával do pusy? ^orange;[Shroomie]^reset;\n\n^green;+Imunita vůči kyselému žhnutí^reset; 5 min.\n^green;+Imunita vůči kyselému tavení^reset; 5 min.\n^green;+20% maximální energie^reset; 10 min.\n^red;+Otrava^reset; 10 s.^reset;",
    "en": "Why in the Cultivators name would you put this in your mouth? ^orange;[Shroomie]^reset;\n\n^green;+Acidic Burn Immunity^reset; 5 min.\n^green;+Acidic Melting Immunity^reset; 5 min.\n^green;+20% Max Energy^reset; 10 min.\n^red;+Poisoned^reset; 10 sec.^reset;",
    "status": "draft"
   },
@@ -14081,7 +14081,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/richhospitality.consumable|/description": {
-   "cs": "Klasické jídlo z Impéria, ukazující opravdovou laskavost Exousiánů. ^orange;[Minewithhim]^reset;\n\n^green;+20% maximální zdraví^reset; 20 min.^reset;",
+   "cs": "Klasické jídlo z Impéria, které ukazuje opravdovou laskavost Exousijců. ^orange;[Minewithhim]^reset;\n\n^green;+20% maximální zdraví^reset; 20 min.^reset;",
    "en": "A classic dish from the Empire, showing the genuine kindness of Exousians. ^orange;[Minewithhim]^reset;\n\n^green;+20% Max Health^reset; 20 min.^reset;",
    "status": "draft"
   },
@@ -14091,7 +14091,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/sanguinesmoothie.consumable|/description": {
-   "cs": "Jemná směs rozdrceného krvavého klenotu, džunglového manga a jednoho dvou čajových lístků. ^orange;[Ewok]^reset;\n\n^green;+20% maximální energie^reset; 2 min.\n^green;+20% maximální zdraví^reset; 4 min.\n^green;+20% poškození^reset; 4 min.\n^green;+Nova^reset; 4 min.\n^red;+Hoření^reset; 5 s.^reset;",
+   "cs": "Jemná směs rozdrceného krvavého klenotu, džunglového manga a jednoho či dvou čajových lístků. ^orange;[Ewok]^reset;\n\n^green;+20% maximální energie^reset; 2 min.\n^green;+20% maximální zdraví^reset; 4 min.\n^green;+20% poškození^reset; 4 min.\n^green;+Nova^reset; 4 min.\n^red;+Hoření^reset; 5 s.^reset;",
    "en": "A fine blend of a crushed bloody gem, a jungle mango and one or two tea leaves. ^orange;[Ewok]^reset;\n\n^green;+20% Max Energy^reset; 2 min.\n^green;+20% Max Health^reset; 4 min.\n^green;+20% Damage^reset; 4 min.\n^green;+Nova^reset; 4 min.\n^red;+Burning^reset; 5 sec.^reset;",
    "status": "draft"
   },
@@ -14491,7 +14491,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_horizonDiscipleBadge.item|/description": {
-   "cs": "Odznak, který nosí agenti Horizon ve výcviku.",
+   "cs": "Odznak, který nosí agenti Horizontu ve výcviku.",
    "en": "A badge worn by the Horizon's trainee operatives.",
    "status": "draft"
   },
@@ -14501,7 +14501,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_horizonEliteBadge.item|/description": {
-   "cs": "Odznak, který nosí elita Horizon.",
+   "cs": "Odznak, který nosí elita Horizontu.",
    "en": "A badge worn by the Horizon's elites.",
    "status": "draft"
   },
@@ -14511,7 +14511,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_horizonSpecialistBadge.item|/description": {
-   "cs": "Odznak, který nosí speciální agenti Horizon.",
+   "cs": "Odznak, který nosí speciální agenti Horizontu.",
    "en": "A badge worn by the Horizon's special operatives.",
    "status": "draft"
   },
@@ -14601,7 +14601,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_oceaniteComposite.item|/description": {
-   "cs": "Kompozitní materiál vhodný k výrobě vybavení.",
+   "cs": "Kompozitní materiál vhodný k výrobě nábytku a zařízení.",
    "en": "A composite material that is suited for making furnishing objects.",
    "status": "draft"
   },
@@ -14721,7 +14721,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_scarletPatch.item|/description": {
-   "cs": "Záplata šarlatových rostlin, původních v biomech Sanguine.",
+   "cs": "Porost šarlatových rostlin, původních v biomech Sanguine.",
    "en": "A patch of scarlet plants, native to Sanguine biomes.",
    "status": "draft"
   },
@@ -15041,7 +15041,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_ores/arcana_ore_phantasmaShard.item|/description": {
-   "cs": "Střep nepolapitelného Abyssu.",
+   "cs": "Střep iluzorní Propasti.",
    "en": "A shard of the illusive abyss.",
    "status": "draft"
   },
@@ -15121,7 +15121,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_orion/orion_crafting_ursaplate.item|/description": {
-   "cs": "Zesílený plát, ze kterého se vyrábí většina zboží Orion.",
+   "cs": "Zesílený plát, ze kterého se vyrábí většina zboží Orionu.",
    "en": "A reinforced plate material used to manufacture most of Orion's goods.",
    "status": "draft"
   },
@@ -15261,7 +15261,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_airDash.activeitem|/description": {
-   "cs": "Tato technologie ti umožní rychlý výpad ve vzduchu! ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Tento tech ti umožní rychlý dash ve vzduchu! ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "This tech allows you to do a quick dash in the air! ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15271,7 +15271,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_burningDash.activeitem|/description": {
-   "cs": "Informace o kusu mimozemské technologie. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Informace o kusu mimozemské technologie. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Information about a piece of alien technology. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15281,7 +15281,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_cinderCore.activeitem|/description": {
-   "cs": "Pasivně dává +5% útoku a +10% rychlosti běhu. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Pasivně dává +5% útoku a +10% rychlosti běhu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +5% attack and +10% run speed. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15291,7 +15291,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_cinderSurge.activeitem|/description": {
-   "cs": "Dává +10% útoku a +20% rychlosti běhu na 30 s. Odpočinek 50 s. ^green;[F]^reset; ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává +10% útoku a +20% rychlosti běhu na 30 s. Prodleva 50 s. ^green;[F]^reset; ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Grants +10% attack and +20% run speed for 30s. 50s cooldown. ^green;[F]^reset; ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15301,7 +15301,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_cinderWalkers.activeitem|/description": {
-   "cs": "Pasivně dává +5% maximálního zdraví, útoku a rychlosti běhu. Dvojitým stiskem ^green;[A]^white; nebo ^green;[D] ^white;provedeš výpad. ^orange;[Použij pro získání této technologie!]^reset;",
+   "cs": "Pasivně dává +5% maximálního zdraví, útoku a rychlosti běhu. Dvojitým stiskem ^green;[A]^white; nebo ^green;[D] ^white;provedeš dash. ^orange;[Použij k získání tohoto techu!]^reset;",
    "en": "Passively grants +5% max HP, ATK and run speed. Double tap ^green;[A]^white; or ^green;[D] ^white;to dash. ^orange;[Use to gain this tech!]^reset;",
    "status": "draft"
   },
@@ -15311,7 +15311,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_doubleJump.activeitem|/description": {
-   "cs": "Tato technologie ti umožní další skok ve vzduchu! ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Tento tech ti umožní další skok ve vzduchu! ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "This tech allows you to do an extra jump in the air! ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15321,7 +15321,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_goldenFlight.activeitem|/description": {
-   "cs": "Informace o kusu mimozemské technologie. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Informace o kusu mimozemské technologie. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Information about a piece of alien technology. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15331,7 +15331,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_jungleVest.activeitem|/description": {
-   "cs": "Pasivně dává +10% maximálního zdraví a +5% odol. proti jedu. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Pasivně dává +10% maximálního zdraví a +5% odol. proti jedu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +10% max HP and +5% poison RES. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15341,7 +15341,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_nobleWalkers.activeitem|/description": {
-   "cs": "Pasivně dává +20% maximálního zdraví a -30% rychlosti běhu. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Pasivně dává +20% maximálního zdraví a -30% rychlosti běhu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +20% max HP and -30% run speed. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15351,7 +15351,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_quadJump.activeitem|/description": {
-   "cs": "Dává ti ^orange;čtyři^reset; běžné skoky, které můžeš použít ve vzduchu! ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává ti ^orange;čtyři^reset; běžné skoky, které můžeš použít ve vzduchu! ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Gives you ^orange;four^reset; regular jumps you can use in the air! ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15361,7 +15361,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_quickFlight.activeitem|/description": {
-   "cs": "Informace o kusu mimozemské technologie. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Informace o kusu mimozemské technologie. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Information about a piece of alien technology. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15371,7 +15371,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_quintJump.activeitem|/description": {
-   "cs": "Dává ti ^orange;pět^reset; běžných skoků, které můžeš použít ve vzduchu! ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává ti ^orange;pět^reset; běžných skoků, které můžeš použít ve vzduchu! ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Gives you ^orange;five^reset; regular jumps you can use in the air! ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15381,7 +15381,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_shadowStep.activeitem|/description": {
-   "cs": "Dává ^green;imunitu vůči poškození pádem^reset;. Dvojitým stiskem ^green;[A]^white; nebo ^green;[D] ^white;provedeš výpad. Výpady se dají použít k uhýbání před útoky, což má samostatný odpočinek 3 s. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává ^green;imunitu vůči poškození pádem^reset;. Dvojitým stiskem ^green;[A]^white; nebo ^green;[D] ^white;provedeš dash. Dashe lze použít k uhýbání před útoky, což má samostatnou prodlevu 3 s. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Grants ^green;immunity to fall damage^reset;. Double tap ^green;[A]^white; or ^green;[D] ^white;to dash. Dashes can dodge attacks, which has a separate 3s cooldown. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15391,7 +15391,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_stormDrive.activeitem|/description": {
-   "cs": "Dává +20% maximální energie, +10% maximálního zdraví a ^orange;pět^reset; skoků! ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává +20% maximální energie, +10% maximálního zdraví a ^orange;pět^reset; skoků! ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Grants +20% Max Energy, +10% Max Health, and gives you ^orange;five^reset; jumps! ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15401,7 +15401,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_tripleJump.activeitem|/description": {
-   "cs": "Dává ti ^orange;tři^reset; běžné skoky, které můžeš použít ve vzduchu! ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává ti ^orange;tři^reset; běžné skoky, které můžeš použít ve vzduchu! ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Gives you ^orange;three^reset; regular jumps you can use in the air! ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15411,7 +15411,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_tundraVest.activeitem|/description": {
-   "cs": "Pasivně dává +10% maximálního zdraví a +5% odol. proti ledu. ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Pasivně dává +10% maximálního zdraví a +5% odol. proti ledu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +10% max HP and +5% ice RES. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15421,7 +15421,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_voltaicSurge.activeitem|/description": {
-   "cs": "Dává neomezenou energii a +10% útoku na 20 s. Odpočinek 50 s. ^green;[F]^reset; ^orange;[Použij pro získání nového druhu technologie!]^reset;",
+   "cs": "Dává neomezenou energii a +10% útoku na 20 s. Prodleva 50 s. ^green;[F]^reset; ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Grants unlimited energy and +10% attack for 20s. 50s cooldown. ^green;[F]^reset; ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15481,7 +15481,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/arcana_mech_anubis_body.item|/description": {
-   "cs": "Otevřené tělo mecha, improvizované z Venturera Řádem Aurea.",
+   "cs": "Otevřené tělo mecha, které Řád Aurea vyrobil improvizací z Venturera.",
    "en": "An open-top mech body, improvised from the Venturer by the Aurea Order.",
    "status": "draft"
   },
@@ -15491,7 +15491,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_chargeflowPotion.consumable|/description": {
-   "cs": "Lektvar rušící přebytečnou energii vyzařovanou Superstorm hvězdami.\n^green;+10% odol. proti elektřině a ochrana proti Supercharged na 2 minuty.^reset;",
+   "cs": "Lektvar rušící přebytečnou energii vyzařovanou hvězdami supervichřice.\n^green;+10% odol. proti elektřině a ochrana proti Přebuzení na 2 minuty.^reset;",
    "en": "A potion for negating the overflowing energy discharged by the Superstorm Stars.\n^green;+10% Electric RES and Supercharged prot. for 2 minutes.^reset;",
    "status": "draft"
   },
@@ -15501,7 +15501,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_energizedNanopack.consumable|/description": {
-   "cs": "Nanopack vylepšený energizovanými nanity.\n^green;Obnoví 300 zdraví během 2 sekund.^reset;\n^yellow;Odpočinek: 28 s^reset;",
+   "cs": "Nanopack vylepšený energizovanými nanity.\n^green;Obnoví 300 zdraví během 2 sekund.^reset;\n^yellow;Prodleva: 28 s^reset;",
    "en": "A nanopack that has been improved by energized nanites.\n^green;Restores 300 Health over 2 seconds.^reset;\n^yellow;Cooldown: 28s^reset;",
    "status": "draft"
   },
@@ -15511,7 +15511,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_evoNanopack.consumable|/description": {
-   "cs": "Nanopack vyvinutý Ecolife, který dokáže plně obnovit většinu forem života.\n^green;Obnoví 450 zdraví během 1 sekundy.^reset;\n^yellow;Odpočinek: 24 s^reset;",
+   "cs": "Nanopack vyvinutý Ecolife, který dokáže plně obnovit většinu forem života.\n^green;Obnoví 450 zdraví během 1 sekundy.^reset;\n^yellow;Prodleva: 24 s^reset;",
    "en": "A nanopack developed by Ecolife that can fully restore most lifeforms.\n^green;Restores 450 Health over 1 second.^reset;\n^yellow;Cooldown: 24s^reset;",
    "status": "draft"
   },
@@ -15521,7 +15521,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_magiksensePotion.consumable|/description": {
-   "cs": "Lektvar pro splynutí s cizí energií přítomnou v Arcane hvězdách.\n^green;+20% maximální energie a ochrana proti Arcane Drain na 2 minuty.^reset;",
+   "cs": "Lektvar pro splynutí s cizí energií přítomnou v arkánních hvězdách.\n^green;+20% maximální energie a ochrana proti Vysávání energie na 2 minuty.^reset;",
    "en": "A potion for immersing with the alien energy present in Arcane Stars.\n^green;+20% Max Energy and Arcane Drain prot. for 2 minutes.^reset;",
    "status": "draft"
   },
@@ -15541,7 +15541,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_nanopack.consumable|/description": {
-   "cs": "Moderní řešení pro rychlé ošetření ran pomocí obnovujících nanitů.\n^green;Obnoví 200 zdraví během 2 sekund.^reset;\n^yellow;Odpočinek: 30 s^reset;",
+   "cs": "Moderní řešení pro rychlé ošetření ran pomocí obnovujících nanitů.\n^green;Obnoví 200 zdraví během 2 sekund.^reset;\n^yellow;Prodleva: 30 s^reset;",
    "en": "A modern solution for quick wound tending using restorative nanites.\n^green;Restores 200 Health over 2 seconds.^reset;\n^yellow;Cooldown: 30s^reset;",
    "status": "draft"
   },
@@ -15551,7 +15551,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_neoNanopack.consumable|/description": {
-   "cs": "Vysoce účinný nanopack, který zahojí i ty nejsmrtelnější rány během jediné sekundy.\n^green;Obnoví 350 zdraví během 1 sekundy.^reset;\n^yellow;Odpočinek: 26 s^reset;",
+   "cs": "Vysoce účinný nanopack, který zahojí i ty nejsmrtelnější rány během jediné sekundy.\n^green;Obnoví 350 zdraví během 1 sekundy.^reset;\n^yellow;Prodleva: 26 s^reset;",
    "en": "A highly efficient nanopack that heals even the most deadly wounds in a single second.\n^green;Restores 350 Health over 1 second.^reset;\n^yellow;Cooldown: 26s^reset;",
    "status": "draft"
   },
@@ -15571,7 +15571,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_voidphasePotion.consumable|/description": {
-   "cs": "Lektvar na ochranu před šířící se Radiance na Illuminated hvězdách.\n^green;+10% odol. proti světlu a ochrana proti Radiance na 2 minuty.^reset;",
+   "cs": "Lektvar na ochranu před šířícím se Zářením na Osvětlených hvězdách.\n^green;+10% odol. proti Světlu a ochrana proti Záření na 2 minuty.^reset;",
    "en": "A potion for protecting against the spreading Radiance in Illuminated Stars.\n^green;+10% Light RES and Radiance prot. for 2 minutes.^reset;",
    "status": "draft"
   },
@@ -15611,7 +15611,7 @@
    "status": "draft"
   },
   "/items/generic/workshop_crafting/workshop_crafting_GS8TechChip.item|/description": {
-   "cs": "Technologický čip z výzbroje používané Sekcí 8 Workshop of Gears.",
+   "cs": "Technologický čip ze zbraní používaných 8. sekcí Dílny ozubených kol.",
    "en": "A tech chip found in weapondry used by Section 8 of the Workshop of Gears.",
    "status": "draft"
   },
@@ -15821,7 +15821,7 @@
    "status": "draft"
   },
   "/items/materials/aeon_tile2.matitem|/description": {
-   "cs": "Nadčasová zeďová dlaždice s ozubenými vzory a zlatými nárožními kameny.",
+   "cs": "Nadčasová nástěnná dlaždice s ozubenými vzory a zlatými nárožními kameny.",
    "en": "A timeless wall tile with gear patterns and golden cornerstones.",
    "status": "draft"
   },
@@ -16021,7 +16021,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_platform_magiwoodPlatform.matitem|/description": {
-   "cs": "Leštěná plošina z magiwoodu z Arcane Wealds.",
+   "cs": "Leštěná plošina z magidřeva z Arcane Wealds.",
    "en": "A polished platform, made from magiwood found in Arcane Wealds.",
    "status": "draft"
   },
@@ -16161,7 +16161,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_spectwing_tile11.matitem|/description": {
-   "cs": "Hladké prkna v tmavých barvách Nether.",
+   "cs": "Hladká prkna v tmavých netherských barvách.",
    "en": "A smooth set of planks in dark, nether colors.",
    "status": "draft"
   },
@@ -16316,7 +16316,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_tile10.matitem|/description": {
-   "cs": "Magidřevěný trám. Vhodný na stavbu jednoduchých konstrukcí.",
+   "cs": "Trám z magidřeva. Vhodný na stavbu jednoduchých konstrukcí.",
    "en": "A magiwood beam. Good for building simple structures.",
    "status": "draft"
   },
@@ -16326,7 +16326,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_tile11.matitem|/description": {
-   "cs": "Magidřevěné poleno. Vhodné na stavbu jednoduchých konstrukcí.",
+   "cs": "Poleno z magidřeva. Vhodné na stavbu jednoduchých konstrukcí.",
    "en": "A magiwood log. Good for building simple structures.",
    "status": "draft"
   },
@@ -16606,7 +16606,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_tile5.matitem|/description": {
-   "cs": "Tohle dřevěné obložení bylo v dávné době hit.",
+   "cs": "Tohle dřevěné obložení bývalo v dávné době v módě.",
    "en": "This wood panelling was fashionable in a distant era.",
    "status": "draft"
   },
@@ -16736,7 +16736,7 @@
    "status": "draft"
   },
   "/items/materials/arcaneTundra_tile3.matitem|/description": {
-   "cs": "Mimozemský ledový materiál, na dotek mravenčí.",
+   "cs": "Mimozemský ledový materiál, který na dotek brní.",
    "en": "An alien ice material, tingly to the touch.",
    "status": "draft"
   },
@@ -18086,7 +18086,7 @@
    "status": "draft"
   },
   "/items/materials/geoelectra_tile4.matitem|/description": {
-   "cs": "Zpevněná zeď vykovaná z galvaocele.",
+   "cs": "Zpevněná zeď vykovaná z galvasteelu.",
    "en": "A reinforced wall forged from galvasteel.",
    "status": "draft"
   },
@@ -18136,7 +18136,7 @@
    "status": "draft"
   },
   "/items/materials/glowtear_tile2.matitem|/description": {
-   "cs": "Zářící azurový krystalový blok, vyzařuje světlo.",
+   "cs": "Zářící tyrkysový krystalový blok, vyzařuje světlo.",
    "en": "A glowing cyan crystal block, emits light.",
    "status": "draft"
   },
@@ -20191,7 +20191,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_cepheid/arcana_monster_cepheid.monstertype|/description": {
-   "cs": "Malý dron vyvinutý Arcanijci, poháněný azuriem.",
+   "cs": "Malý dron vyvinutý Arcaniany, poháněný azuriem.",
    "en": "A small drone developed by Arcanians, powered with Azurium.",
    "status": "draft"
   },
@@ -20201,7 +20201,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_cerueonCrab/arcana_monster_cerueonCrab.monstertype|/description": {
-   "cs": "Je pořád na nervy. Chodí bokem a při sebemenší konfrontaci vybuchne.",
+   "cs": "Je pořád jako na jehlách. Chodí bokem a při sebemenší konfrontaci vybuchne.",
    "en": "It's always on edge. It walks sideways and erupts at the slightest confrontation.",
    "status": "draft"
   },
@@ -20326,7 +20326,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_glacicub/arcana_monster_glacicub.monstertype|/description": {
-   "cs": "Upřeně a očekávavě na tebe zírá svýma korálkovýma očima.",
+   "cs": "Upřeně a s očekáváním na tebe zírá svýma korálkovýma očima.",
    "en": "It stares at you expectantly with its beady eyes.",
    "status": "draft"
   },
@@ -20346,7 +20346,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_horizonBasicTurret/arcana_monster_horizonBasicTurret.monstertype|/description": {
-   "cs": "Hromadná mysl červům podobných parazitů vetkaná do starého energetického kanónu.",
+   "cs": "Kolektivní mysl červům podobných parazitů vetkaná do starého energetického kanónu.",
    "en": "A hivemind of worm-like parasites interwoven into an old energy cannon.",
    "status": "draft"
   },
@@ -20356,7 +20356,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_horizonElectricTurret/arcana_monster_horizonElectricTurret.monstertype|/description": {
-   "cs": "Elektrická věž k obraně základen Horizon.",
+   "cs": "Elektrická věž k obraně základen Horizontu.",
    "en": "An electric turret used to defend Horizon bases.",
    "status": "draft"
   },
@@ -20396,7 +20396,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_lunarSpookit/arcana_monster_lunarSpookit.monstertype|/description": {
-   "cs": "Když zavře oči, stane se imunním vůči útokům tím, že vstoupí do jiné roviny existence.",
+   "cs": "Když zavře oči, stane se imunní vůči útokům tím, že vstoupí do jiné roviny existence.",
    "en": "When it closes its eyes it becomes immune to attacks by entering a different plane of existence.",
    "status": "draft"
   },
@@ -20456,7 +20456,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_orionDrone1/arcana_monster_orionDrone1.monstertype|/description": {
-   "cs": "Bezpečnostní dron Orion, obvykle nasazovaný jen k hlídkování.",
+   "cs": "Bezpečnostní dron Orionu, obvykle nasazovaný jen k hlídkování.",
    "en": "An Orion security drone, typically only deployed for surveillance.",
    "status": "draft"
   },
@@ -20466,7 +20466,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_orionDrone2/arcana_monster_orionDrone2.monstertype|/description": {
-   "cs": "Bezpečnostní dron Orion, obvykle nasazovaný jen k hlídkování.",
+   "cs": "Bezpečnostní dron Orionu, obvykle nasazovaný jen k hlídkování.",
    "en": "An Orion security drone, typically only deployed for surveillance.",
    "status": "draft"
   },
@@ -20476,7 +20476,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_orionDrone3/arcana_monster_orionDrone3.monstertype|/description": {
-   "cs": "Těžký dron Orion, jen zřídka nasazovaný k likvidaci vysoce nebezpečných cílů.",
+   "cs": "Těžký dron Orionu, jen zřídka nasazovaný k likvidaci vysoce nebezpečných cílů.",
    "en": "A Orion heavy drone, only rarely deployed to eliminate high threat targets.",
    "status": "draft"
   },
@@ -24141,7 +24141,7 @@
    "status": "draft"
   },
   "/objects/arcana/abyssal/deco_2/arcana_abyssal_deco_2.object|/description": {
-   "cs": "Hrst pupenům podobné cizí hmoty visící na laně.",
+   "cs": "Svazek pupenům podobné cizí hmoty visící na laně.",
    "en": "A bunch of bud-like alien material hanging on a rope.",
    "status": "draft"
   },
@@ -26246,7 +26246,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/description": {
-   "cs": "Na téhle konzoli si vybavíš svou techniku.",
+   "cs": "Na téhle konzoli si vybavíš své techy.",
    "en": "Equip your tech on this console.",
    "status": "draft"
   },
@@ -27046,7 +27046,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/smoke_ashen/arcana_biome_smoke_ashen.object|/description": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
@@ -27056,7 +27056,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/smoke_lunar/arcana_biome_smoke_lunar.object|/description": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
@@ -27066,7 +27066,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/smoke_nightmist/arcana_biome_smoke_nightmist.object|/description": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
@@ -27076,7 +27076,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/spark_cerueon/arcana_biome_spark_cerueon.object|/description": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
@@ -27596,7 +27596,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/light_4/bleuark_light_4.object|/description": {
-   "cs": "Rozcestník poháněný tajemnou magií.",
+   "cs": "Rozcestník poháněný arkánní magií.",
    "en": "A signpost powered by arcane magic.",
    "status": "draft"
   },
@@ -27971,7 +27971,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolchair/arcana_carnival_apexcoolchair.object|/description": {
-   "cs": "Je to výjimečně cool židle.",
+   "cs": "Je to výjimečně skvělá židle.",
    "en": "It's an exceptionally cool chair.",
    "status": "draft"
   },
@@ -28971,7 +28971,7 @@
    "status": "draft"
   },
   "/objects/arcana/cyberpunk/chair_1/arcana_cyberpunk_chair_1.object|/description": {
-   "cs": "Cool kyberpunková stolička.",
+   "cs": "Vychytaná kyberpunková stolička.",
    "en": "A cool cyberpunk stool.",
    "status": "draft"
   },
@@ -28981,7 +28981,7 @@
    "status": "draft"
   },
   "/objects/arcana/cyberpunk/chair_2/arcana_cyberpunk_chair_2.object|/description": {
-   "cs": "Cool kyberpunková stolička.",
+   "cs": "Vychytaná kyberpunková stolička.",
    "en": "A cool cyberpunk stool.",
    "status": "draft"
   },
@@ -29031,7 +29031,7 @@
    "status": "draft"
   },
   "/objects/arcana/cyberpunk/table_1/arcana_cyberpunk_table_1.object|/description": {
-   "cs": "Cool kyberpunkově vyhlížející stůl.",
+   "cs": "Vychytaný stůl v kyberpunkovém stylu.",
    "en": "A cool cyberpunk looking table.",
    "status": "draft"
   },
@@ -29041,7 +29041,7 @@
    "status": "draft"
   },
   "/objects/arcana/cyberpunk/table_2/arcana_cyberpunk_table_2.object|/description": {
-   "cs": "Cool kyberpunkově vyhlížející stůl.",
+   "cs": "Vychytaný stůl v kyberpunkovém stylu.",
    "en": "A cool cyberpunk looking table.",
    "status": "draft"
   },
@@ -29141,7 +29141,7 @@
    "status": "draft"
   },
   "/objects/arcana/elysia/deco_3/elysia_deco_3.object|/description": {
-   "cs": "Vysoká skleněná vitrína, nechtěl bys ji omylem rozbít.",
+   "cs": "Vysoká skleněná vitrína, kterou bys nechtěl omylem rozbít.",
    "en": "A tall glass display, wouldn't want to accidentally break it.",
    "status": "draft"
   },
@@ -29151,7 +29151,7 @@
    "status": "draft"
   },
   "/objects/arcana/elysia/deco_4/elysia_deco_4.object|/description": {
-   "cs": "Vysoká skleněná vitrína, nechtěl bys ji omylem rozbít.",
+   "cs": "Vysoká skleněná vitrína, kterou bys nechtěl omylem rozbít.",
    "en": "A tall glass display, wouldn't want to accidentally break it.",
    "status": "draft"
   },
@@ -29311,7 +29311,7 @@
    "status": "draft"
   },
   "/objects/arcana/empress/display_1/empress_display_1.object|/description": {
-   "cs": "Vitrína s zlatým prstenem.",
+   "cs": "Vitrína se zlatým prstenem.",
    "en": "A glassed display of a golden ring.",
    "status": "draft"
   },
@@ -29481,7 +29481,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/crafting/crafting_1/arcana_exousia_crafting_1.object|/description": {
-   "cs": "Speciální dílna na výrobu nábytku a různých předmětů Exousia, ve verzi kiosku.",
+   "cs": "Speciální dílna na výrobu nábytku a různých předmětů Exousie, ve verzi kiosku.",
    "en": "A special workstation for crafting Exousia furniture and misc objects, in its kiosk version.",
    "status": "draft"
   },
@@ -29491,7 +29491,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/crafting/crafting_2/arcana_exousia_crafting_2.object|/description": {
-   "cs": "Speciální dílna na výrobu nábytku a různých předmětů Exousia.",
+   "cs": "Speciální dílna na výrobu nábytku a různých předmětů Exousie.",
    "en": "A special workstation for crafting Exousia furniture and misc objects.",
    "status": "draft"
   },
@@ -29501,7 +29501,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/crafting/crafting_3/arcana_exousia_crafting_3.object|/description": {
-   "cs": "Speciální zbrojnice na výrobu zbraní a částí zbroje Exousia.",
+   "cs": "Speciální zbrojnice na výrobu zbraní a částí zbroje Exousie.",
    "en": "A special armory for crafting Exousia weapon and armor parts.",
    "status": "draft"
   },
@@ -29541,7 +29541,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/engineering/light_1/arcana_exousia_engineering_light_1.object|/description": {
-   "cs": "Lampa, kterou obvykle používají lodní inženýři Exousia.",
+   "cs": "Lampa, kterou obvykle používají lodní inženýři Exousie.",
    "en": "A lamp typically used by Exousia's ship engineers.",
    "status": "draft"
   },
@@ -29711,7 +29711,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/crate_1/arcana_exousia_general_crate_1.object|/description": {
-   "cs": "Těžká exousijská bedna používaná Schwarzritterem.",
+   "cs": "Těžká exousijská bedna používaná Schwarzritery.",
    "en": "An Exousian heavy crate utilized by the Schwarzritters.",
    "status": "draft"
   },
@@ -29721,7 +29721,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/crate_2/arcana_exousia_general_crate_2.object|/description": {
-   "cs": "Těžká exousijská bedna používaná Schwarzritterem.",
+   "cs": "Těžká exousijská bedna používaná Schwarzritery.",
    "en": "An Exousian heavy crate utilized by the Schwarzritters.",
    "status": "draft"
   },
@@ -30591,7 +30591,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/props/deco_9/arcana_exousia_props_deco_9.object|/description": {
-   "cs": "Hromada rostlin ve starých sudech, překvapivě dobře to dohromady vypadá.",
+   "cs": "Hromada rostlin ve starých sudech, dohromady to vypadá překvapivě dobře.",
    "en": "A bunch of plants in used barrels, looks suprisingly well in composition.",
    "status": "draft"
   },
@@ -31261,7 +31261,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/ceruleanRollSeed/arcana_farmable_ceruleanRollSeed_wild.object|/description": {
-   "cs": "Houska, která roste na rostlinách? Sladké!",
+   "cs": "Závin, který roste na rostlinách? Sladké!",
    "en": "A roll that grows on plants? Sweet!.",
    "status": "draft"
   },
@@ -31351,7 +31351,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/nightmistFlower/arcana_farmable_nightmistFlowerSeed.object|/description": {
-   "cs": "Zářivě azurový květ, který ve tmě vyzařuje uklidňující záři.",
+   "cs": "Zářivě tyrkysový květ, který ve tmě vyzařuje uklidňující záři.",
    "en": "A bright cyan flower that emits a calming glow in the dark.",
    "status": "draft"
   },
@@ -31551,7 +31551,7 @@
    "status": "draft"
   },
   "/objects/arcana/foodObject/blackSesameRoll/arcana_foodObject_blackSesameRoll.object|/description": {
-   "cs": "Rohlík s černým sezamem.",
+   "cs": "Závin s černým sezamem.",
    "en": "A black sesame roll.",
    "status": "draft"
   },
@@ -31591,7 +31591,7 @@
    "status": "draft"
   },
   "/objects/arcana/foodObject/zhushiPlatter/arcana_foodObject_zhushiPlatter.object|/description": {
-   "cs": "Talíř zhushi",
+   "cs": "Talíř zhushi.",
    "en": "A plate of Zhushi platter.",
    "status": "draft"
   },
@@ -32286,7 +32286,7 @@
    "status": "draft"
   },
   "/objects/arcana/havencrest/deco_4/havencrest_deco_4.object|/description": {
-   "cs": "Dekorativní pískovcová podpůrná konstrukce poháněná tajemným krystalem.",
+   "cs": "Dekorativní pískovcová podpůrná konstrukce poháněná arkánním krystalem.",
    "en": "A decorative sandstone support structure, powered by an arcane crystal.",
    "status": "draft"
   },
@@ -32666,7 +32666,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/deco_7/horizon_deco_7.object|/description": {
-   "cs": "Dekorativní pec přepracovaná z Arcanium pece, kterou Horizon používá k efektivnímu tavení necroia.",
+   "cs": "Dekorativní pec přepracovaná z pece Arcanium, kterou Horizon používá k efektivnímu tavení necroia.",
    "en": "A decorative furnace redesigned from an Arcanium Furnace, used by the Horizon to efficiently smelt Necroium.",
    "status": "draft"
   },
@@ -33956,7 +33956,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/deco_1/arcana_luye_deco_1.object|/description": {
-   "cs": "Stojan na cool plazmové sekery Luye.",
+   "cs": "Stojan na drsné plazmové sekery Luye.",
    "en": "A rack for storing Luye's cool plasma axes.",
    "status": "draft"
   },
@@ -34131,7 +34131,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/storage_5/arcana_luye_storage_5.object|/description": {
-   "cs": "Psací stůl používaný zaměstnanci Luye, také dobré místo na vyplňování papírování.",
+   "cs": "Psací stůl používaný zaměstnanci Luye, také dobré místo na vyplňování formulářů.",
    "en": "A desk used by employees of the Luye, also a good place to fill out paperworks.",
    "status": "draft"
   },
@@ -34546,7 +34546,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/beer/arcana_misc_beer_1.object|/description": {
-   "cs": "Osvěžující půllitr zlatého pěnivého piva ve čiré sklenici.",
+   "cs": "Osvěžující půllitr zlatého pěnivého piva v čiré sklenici.",
    "en": "A refreshing pint of golden, frothy beer in a clear glass.",
    "status": "draft"
   },
@@ -34586,7 +34586,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/brokenCar/arcana_misc_brokenCar.object|/description": {
-   "cs": "Auto, které se pokazilo.",
+   "cs": "Porouchané auto.",
    "en": "A car that has broken down.",
    "status": "draft"
   },
@@ -34661,7 +34661,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/cerealBox/arcana_misc_cerealBox_1.object|/description": {
-   "cs": "Částečně otevřená krabice cereálií, kartonová křidélka odklopená tak, aby odhalila kousek křupavých cereálií uvnitř.",
+   "cs": "Částečně otevřená krabice cereálií, kartonové klopy odklopené tak, aby odhalily kousek křupavých cereálií uvnitř.",
    "en": "A partially opened cereal box, its cardboard flaps folded back to unveil a glimpse of crunchy cereal within.",
    "status": "draft"
   },
@@ -34671,7 +34671,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/cerealBox/arcana_misc_cerealBox_2.object|/description": {
-   "cs": "Částečně otevřená krabice cereálií, kartonová křidélka odklopená tak, aby odhalila kousek křupavých cereálií uvnitř.",
+   "cs": "Částečně otevřená krabice cereálií, kartonové klopy odklopené tak, aby odhalily kousek křupavých cereálií uvnitř.",
    "en": "A partially opened cereal box, its cardboard flaps folded back to unveil a glimpse of crunchy cereal within.",
    "status": "draft"
   },
@@ -34901,7 +34901,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/flyingCarCool/arcana_misc_flyingCarCool.object|/description": {
-   "cs": "Vlajková loď Corefieldu, vybavená slušnými letovými boostery a odolným pláštěm.",
+   "cs": "Vlajkový model Corefieldu, vybavený slušnými letovými boostery a odolným pancéřováním.",
    "en": "Corefield's flagship vehicle, equipped with decent flight boosters and durable plating.",
    "status": "draft"
   },
@@ -35901,7 +35901,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/urbanBookshelf/arcana_misc_urbanBookshelf.object|/description": {
-   "cs": "Police plná hojných vědomostí a podivných textů o dávné historii. Aspoň si to představuji.",
+   "cs": "Police plná rozsáhlých vědomostí a kuriózních textů o dávné historii. Aspoň si to představuji.",
    "en": "A shelf of abundant knowledge and curious texts of ancient history. Or so I imagine.",
    "status": "draft"
   },
@@ -35921,7 +35921,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/urbanCabinet_1/arcana_misc_urbanCabinet_1.object|/description": {
-   "cs": "Přístavek k nekonečně prostorné skříni. Jinými slovy krabice.",
+   "cs": "Přídavná přihrádka k nekonečně prostorné skříni. Jinými slovy krabice.",
    "en": "An extension compartment to the endlessly spacious cabinet. Or in other words, a box.",
    "status": "draft"
   },
@@ -35931,7 +35931,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/urbanCabinet_2/arcana_misc_urbanCabinet_2.object|/description": {
-   "cs": "Otevřený přístavek k nekonečně prostorné skříni, plný náhodných kuchyňských věcí.",
+   "cs": "Otevřená přídavná přihrádka k nekonečně prostorné skříni, plná náhodných kuchyňských věcí.",
    "en": "An open extension compartment to the endlessly spacious cabinet, filled with random kitchen things.",
    "status": "draft"
   },
@@ -36811,7 +36811,7 @@
    "status": "draft"
   },
   "/objects/arcana/musicbox/arcana_musicbox_1/arcana_musicbox_1.object|/description": {
-   "cs": "Neobyčejná hrací skříňka na hraní hudby Arcana.",
+   "cs": "Jinosvětská hrací skříňka na přehrávání hudby Arcana.",
    "en": "A outworldly music box for playing Arcana music.",
    "status": "draft"
   },
@@ -36971,7 +36971,7 @@
    "status": "draft"
   },
   "/objects/arcana/neonwave/storage_3/arcana_neonwave_storage_3.object|/description": {
-   "cs": "Elegantní knihovna Neonwave plná časopisů a sběratelských knih.",
+   "cs": "Elegantní knihovna v neonwave stylu plná časopisů a sběratelských knih.",
    "en": "A sleek neonwave bookcase, housing a collection of magazines and collector books.",
    "status": "draft"
   },
@@ -36991,7 +36991,7 @@
    "status": "draft"
   },
   "/objects/arcana/neonwave/table_1/arcana_neonwave_table_1.object|/description": {
-   "cs": "Neonwave nástěnná police.",
+   "cs": "Nástěnná neonwave police.",
    "en": "A neonwave wall shelf.",
    "status": "draft"
   },
@@ -37546,7 +37546,7 @@
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_astralObservatory/arcana_dungeon_astralObservatory_npc_ankhu/arcana_dungeon_astralObservatory_npc_ankhu.object|/description": {
-   "cs": "Zdá se, že arcanianský učenec.",
+   "cs": "Vypadá to na arcanianského učence.",
    "en": "An Arcanian scholar, it seems.",
    "status": "draft"
   },
@@ -37576,7 +37576,7 @@
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_astralObservatory/arcana_dungeon_astralObservatory_npc_cassidy/arcana_dungeon_astralObservatory_npc_cassidy.object|/description": {
-   "cs": "Záhadná postava Novakida.",
+   "cs": "Záhadná novakidská postava.",
    "en": "A mysterious Novakid figure.",
    "status": "draft"
   },
@@ -39081,7 +39081,7 @@
    "status": "draft"
   },
   "/objects/arcana/romantic/table_1/arcana_romantic_table_1.object|/description": {
-   "cs": "Malý stolek na stohování květináčů.",
+   "cs": "Malý stolek na poskládání květináčů do pater.",
    "en": "A small table for layering plant pots.",
    "status": "draft"
   },
@@ -40736,7 +40736,7 @@
    "status": "draft"
   },
   "/objects/arcana/springpalms/bed_1/arcana_springpalms_bed_1.object|/description": {
-   "cs": "Hladká dřevěná postel z vybroušeného magiwoodu.",
+   "cs": "Hladká dřevěná postel z jemně opracovaného magiwoodu.",
    "en": "A smooth wooden bed made from refined magiwood.",
    "status": "draft"
   },
@@ -41366,7 +41366,7 @@
    "status": "draft"
   },
   "/objects/arcana/studio/storage_6/arcana_studio_storage_6.object|/description": {
-   "cs": "Minimální dřevěný stůl.",
+   "cs": "Minimalistický dřevěný stůl.",
    "en": "A minimal wooden desk.",
    "status": "draft"
   },
@@ -41836,7 +41836,7 @@
    "status": "draft"
   },
   "/objects/arcana/vendor/2/arcana_vendor_2.object|/description": {
-   "cs": "Prodejce prodávající rozmanité knihy.",
+   "cs": "Prodavač rozmanitých knih.",
    "en": "A vendor selling a variety of books.",
    "status": "draft"
   },
@@ -44786,7 +44786,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_automated.object|/description": {
-   "cs": "Přemění planetu na průmyslový automat.",
+   "cs": "Přemění planetu na průmyslový mechanismus.",
    "en": "Transforms a planet into an industrial automaton.",
    "status": "draft"
   },
@@ -47706,7 +47706,7 @@
    "status": "draft"
   },
   "/tech/jump/arcana_tech_airDash.tech|/description": {
-   "cs": "Tato technika ti umožní rychlý dash ve vzduchu!",
+   "cs": "Tento tech ti umožní rychlý dash ve vzduchu!",
    "en": "This tech allows you to do a quick dash in the air!",
    "status": "draft"
   },
@@ -47716,7 +47716,7 @@
    "status": "draft"
   },
   "/tech/jump/arcana_tech_basicFlight.tech|/description": {
-   "cs": "Technika, která ti na krátkou dobu umožní let!",
+   "cs": "Tech, který ti na krátkou dobu umožní let!",
    "en": "A tech that grants you flight for a short period of time!",
    "status": "draft"
   },
@@ -47726,7 +47726,7 @@
    "status": "draft"
   },
   "/tech/jump/arcana_tech_doubleJump.tech|/description": {
-   "cs": "Tato technika ti umožní další skok ve vzduchu!",
+   "cs": "Tento tech ti umožní další skok ve vzduchu!",
    "en": "This tech allows you to do an extra jump in the air!",
    "status": "draft"
   },
@@ -47736,7 +47736,7 @@
    "status": "draft"
   },
   "/tech/jump/arcana_tech_goldenFlight.tech|/description": {
-   "cs": "Technika, která ti na krátkou dobu umožní let!",
+   "cs": "Tech, který ti na krátkou dobu umožní let!",
    "en": "A tech that grants you flight for a short period of time!",
    "status": "draft"
   },
@@ -47756,7 +47756,7 @@
    "status": "draft"
   },
   "/tech/jump/arcana_tech_quickFlight.tech|/description": {
-   "cs": "Dá ti rychlý vzdušný záběr v libovolném směru!",
+   "cs": "Dá ti rychlý vzdušný impulz v libovolném směru!",
    "en": "Gives you a quick air boost in any direction!",
    "status": "draft"
   },
@@ -48096,7 +48096,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/arcana_tile10.material|/description": {
-   "cs": "Magidřevěný trám. Vhodný na stavbu jednoduchých konstrukcí.",
+   "cs": "Trám z magidřeva. Vhodný na stavbu jednoduchých konstrukcí.",
    "en": "A magiwood beam. Good for building simple structures.",
    "status": "draft"
   },
@@ -48106,7 +48106,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/arcana_tile11.material|/description": {
-   "cs": "Magidřevěné poleno. Vhodné na stavbu jednoduchých konstrukcí.",
+   "cs": "Poleno z magidřeva. Vhodné na stavbu jednoduchých konstrukcí.",
    "en": "A magiwood log. Good for building simple structures.",
    "status": "draft"
   },
@@ -48436,7 +48436,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/arcana_tile9.material|/description": {
-   "cs": "Blok hrubého a nezpracovaného magidřeva.",
+   "cs": "Blok hrubého a nezpracovaného magiwoodu.",
    "en": "A block of rough and unrefined magiwood.",
    "status": "draft"
   },
@@ -48476,7 +48476,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/spectwing/arcana_spectwing_tile11.material|/description": {
-   "cs": "Hladké prkna v tmavých barvách Nether.",
+   "cs": "Hladká prkna v tmavých netherských barvách.",
    "en": "A smooth set of planks in dark, nether colors.",
    "status": "draft"
   },
@@ -48696,7 +48696,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcaneTundra/arcaneTundra_tile3.material|/description": {
-   "cs": "Mimozemský ledový materiál, na dotek mravenčí.",
+   "cs": "Mimozemský ledový materiál, který na dotek brní.",
    "en": "An alien ice material, tingly to the touch.",
    "status": "draft"
   },
@@ -50046,7 +50046,7 @@
    "status": "draft"
   },
   "/tiles/materials/geoelectra/geoelectra_tile3.material|/description": {
-   "cs": "Zpevněná zeď vykovaná z galvaocele.",
+   "cs": "Zpevněná zeď vykovaná z galvasteelu.",
    "en": "A reinforced wall forged from galvasteel.",
    "status": "draft"
   },
@@ -50056,7 +50056,7 @@
    "status": "draft"
   },
   "/tiles/materials/geoelectra/geoelectra_tile4.material|/description": {
-   "cs": "Zpevněná zeď vykovaná z galvaocele.",
+   "cs": "Zpevněná zeď vykovaná z galvasteelu.",
    "en": "A reinforced wall forged from galvasteel.",
    "status": "draft"
   },
@@ -50086,7 +50086,7 @@
    "status": "draft"
   },
   "/tiles/materials/glowtear/glowtear_tile2.material|/description": {
-   "cs": "Zářící azurový krystalový blok, vyzařuje světlo.",
+   "cs": "Zářící tyrkysový krystalový blok, vyzařuje světlo.",
    "en": "A glowing cyan crystal block, emits light.",
    "status": "draft"
   },
@@ -50556,7 +50556,7 @@
    "status": "draft"
   },
   "/tiles/materials/lunar/lunar_tile5.material|/description": {
-   "cs": "Tmavá dřevěná podlahová dlaždice z kuromatsu dřeva.",
+   "cs": "Tmavá dřevěná podlahová dlaždice ze dřeva kuromatsu.",
    "en": "A dark wooden flooring tile, made from kuromatsu wood.",
    "status": "draft"
   },
@@ -51216,7 +51216,7 @@
    "status": "draft"
   },
   "/tiles/materials/solar/solar_tile1.material|/description": {
-   "cs": "Prastarý stavební materiál z umberstone. Vysoce odolný.",
+   "cs": "Prastarý stavební materiál z umberstonu. Vysoce odolný.",
    "en": "An ancient construction material made from umberstone. Highly durable.",
    "status": "draft"
   },
@@ -52041,7 +52041,7 @@
    "status": "draft"
   },
   "/tiles/platforms/arcana_platform_magiwoodPlatform.material|/description": {
-   "cs": "Leštěná plošina z magiwoodu z Arcane Wealds.",
+   "cs": "Leštěná plošina z magidřeva z Arcane Wealds.",
    "en": "A polished platform, made from magiwood found in Arcane Wealds.",
    "status": "draft"
   },

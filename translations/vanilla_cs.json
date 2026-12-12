@@ -32881,7 +32881,7 @@
    "status": "draft"
   },
   "/items/active/shields/commonsmallshield.activeitem|/description": {
-   "cs": "Mezi námi je trochu něco zvláštního.",
+   "cs": "Mezi námi je tak trochu něco zvláštního.",
    "en": "There's a little something special between us.",
    "status": "draft"
   },
@@ -32991,7 +32991,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/broom/broom.activeitem|/description": {
-   "cs": "Nejužitečnější z metacích nástrojů.",
+   "cs": "Nejužitečnější ze všech zametacích nástrojů.",
    "en": "The most useful of sweeping tools.",
    "status": "draft"
   },
@@ -33001,7 +33001,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/bugnet/bugnet.activeitem|/description": {
-   "cs": "Síť na chytání hmyzu! Loviš hmyz, chytáš ho a rozšiřuješ svou sbírku!",
+   "cs": "Síť na chytání hmyzu! Lov hmyz, chytej ho a rozšiřuj svou sbírku!",
    "en": "A net for catching bugs! Hunt insects down, capture them, and grow your collection!",
    "status": "draft"
   },
@@ -33131,7 +33131,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/compositerailplatform.activeitem|/description": {
-   "cs": "Postav samohybnou plošinu, která jezdí po kolejích.",
+   "cs": "Polož samohybnou plošinu, která jezdí po kolejích.",
    "en": "Place a self-propelled platform that follows rails.",
    "status": "draft"
   },
@@ -33306,7 +33306,7 @@
    "status": "draft"
   },
   "/items/active/weapons/boomerang/boomerang.activeitem|/description": {
-   "cs": "Nejmodernější mikropohony zaručují, že se vždy vrátí.",
+   "cs": "Nejmodernější mikrotrysky zaručují, že se vždy vrátí.",
    "en": "State-of-the-art microthrusters guarantee that it will always return.",
    "status": "draft"
   },
@@ -34571,7 +34571,7 @@
    "status": "draft"
   },
   "/items/active/weapons/other/gnomegun/gnomegun.activeitem|/description": {
-   "cs": "Pozdravte mého malého kamaráda!",
+   "cs": "Pozdrav mého malého kamaráda!",
    "en": "Say hello to my little friend!",
    "status": "draft"
   },
@@ -35271,7 +35271,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unrand/paintgun/paintgungreen.activeitem|/description": {
-   "cs": "Tato barvopuška z ostatních udělá zelené závistí.",
+   "cs": "Tato barvopuška způsobí, že ostatní zezelenají závistí.",
    "en": "This paintgun will make others green with envy.",
    "status": "draft"
   },
@@ -35751,7 +35751,7 @@
    "status": "draft"
   },
   "/items/armors/apex/apex-tier6accelerator/apextier6accelerator.chest|/description": {
-   "cs": "Tato téměř neprůstřelná zbroj je pružná u krku, kloubů paží a v pase, aby umožnila obratnost v boji.",
+   "cs": "Tato téměř neprostupná zbroj je pružná u krku, kloubů paží a v pase, aby umožnila obratnost v boji.",
    "en": "This near-impenetrable armour is flexible at the neck, arm joints and midriff, to allow agility in combat.",
    "status": "draft"
   },
@@ -35771,7 +35771,7 @@
    "status": "draft"
   },
   "/items/armors/apex/apex-tier6accelerator/apextier6accelerator.legs|/description": {
-   "cs": "Sada chráničů nohou s violiem vyztuženými holeněmi, které jen tak něco neprorazí.",
+   "cs": "Sada chráničů nohou se solariem vyztuženými holeněmi, které jen tak něco neprorazí.",
    "en": "A set of leg armour with solarium-reinforced greaves that little can pierce.",
    "status": "draft"
   },
@@ -36161,7 +36161,7 @@
    "status": "draft"
   },
   "/items/armors/avian/avian-tier5separator/aviantier5separator.chest|/description": {
-   "cs": "Violiové pokovení tohoto kyrysu ho činí téměř neprůstřelným pro konvenční zbraně.",
+   "cs": "Violiové pokovení tohoto kyrysu ho činí téměř neprostupným pro konvenční zbraně.",
    "en": "The violium plating on this chestpiece makes it near-impenetrable by conventional weapons.",
    "status": "draft"
   },
@@ -36751,7 +36751,7 @@
    "status": "draft"
   },
   "/items/armors/backitems/toxicwaste/toxicwaste.back|/description": {
-   "cs": "Sud skutečného toxického odpadu. Proč bys to vůbec zvažoval nosit na zádech?",
+   "cs": "Sud skutečného toxického odpadu. Proč bys vůbec uvažoval o tom, že to budeš nosit na zádech?",
    "en": "A barrel of actual toxic waste. Why would you even consider wearing this on your back?",
    "status": "draft"
   },
@@ -37491,7 +37491,7 @@
    "status": "draft"
   },
   "/items/armors/biome/ice/survivalgear/survivalgear.back|/description": {
-   "cs": "Prázdný přežívací batoh... k ničemu!",
+   "cs": "Prázdný batoh na přežití... k ničemu!",
    "en": "An empty survival backpack... useless!",
    "status": "draft"
   },
@@ -37701,7 +37701,7 @@
    "status": "draft"
   },
   "/items/armors/biome/ocean/deepdiver/deepdiver.head|/description": {
-   "cs": "Rezavá stará potápěčská helma. Se zapnutou se moc dobře nevidí!",
+   "cs": "Rezavá stará potápěčská helma. S ní na hlavě se moc dobře nevidí!",
    "en": "A rusted, old diving helmet. It's not very easy to see with one of these on!",
    "status": "draft"
   },
@@ -38761,7 +38761,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/fairy/fairy.head|/description": {
-   "cs": "Párty klobouk posázený drahokamy. Vypadá pravě!",
+   "cs": "Párty klobouk posázený drahokamy. Vypadá jako pravý!",
    "en": "A jewel encrusted party hat. It looks real!",
    "status": "draft"
   },
@@ -39231,7 +39231,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/rainbowood/rainbowwood.chest|/description": {
-   "cs": "Z téhle dřevěné hrudi se cítím jako strom.",
+   "cs": "Z tohohle dřevěného kyrysu se cítím jako strom.",
    "en": "This wooden chest makes me feel like a tree.",
    "status": "draft"
   },
@@ -39241,7 +39241,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/rainbowood/rainbowwood.head|/description": {
-   "cs": "Jako by někdo stal hlavu duhovému stromu.",
+   "cs": "Jako by někdo setnul hlavu duhovému stromu.",
    "en": "It's like someone beheaded a rainbow tree.",
    "status": "draft"
   },
@@ -39291,7 +39291,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/scientist/scientist.chest|/description": {
-   "cs": "Chrání nositele před šmouhami z příšer.",
+   "cs": "Chrání nositele před příšerným slizem.",
    "en": "Keeps monster goop off the wearer.",
    "status": "draft"
   },
@@ -39311,7 +39311,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/costumes/scientist/scientist.legs|/description": {
-   "cs": "Chrání ti nohy při provádění vědy.",
+   "cs": "Chrání tvé nohy při dělání vědy.",
    "en": "Protects your legs while doing science.",
    "status": "draft"
   },
@@ -39531,7 +39531,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/bandithat1/bandithat1.head|/description": {
-   "cs": "Bandanu banditů.",
+   "cs": "Bandana banditů.",
    "en": "A bandit's bandana.",
    "status": "draft"
   },
@@ -39591,7 +39591,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/bev/bev.head|/description": {
-   "cs": "Pokrývka hlavy, která je pohodlná i tučná!",
+   "cs": "Pokrývka hlavy, která je pohodlná I vykrmující!",
    "en": "Headwear that's both convenient AND fattening!",
    "status": "draft"
   },
@@ -40041,7 +40041,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/m1helmetmedic/m1helmet.head|/description": {
-   "cs": "Standardní vojenská helma G.I. Tahle je určená pro zdravotníka.-NOT USED-",
+   "cs": "Standardní vojenská helma G.I. Tahle je určená pro zdravotníka.-NEPOUŽÍVÁ SE-",
    "en": "G.I. standard issue military helmet. This one is designed for a medic.-NOT USED-",
    "status": "draft"
   },
@@ -41171,7 +41171,7 @@
    "status": "draft"
   },
   "/items/armors/glitch/glitch-tier6manipulator/glitchtier6manipulator.head|/description": {
-   "cs": "Tvoji nepřátelé se přikrčí pod pohledem této šestiokté helmy.",
+   "cs": "Tvoji nepřátelé se přikrčí pod pohledem této šestioké helmy.",
    "en": "Your enemies will cower beneath the glare of this six-eyed helm.",
    "status": "draft"
   },
@@ -41661,7 +41661,7 @@
    "status": "draft"
   },
   "/items/armors/hylotl/hylotl-tier1/hylotltier1.legs|/description": {
-   "cs": "Tyto rafinované, pohodlné kalhoty z železa mají trapný název.",
+   "cs": "Tyto rafinované, pohodlné kalhoty ze železa mají trapný název.",
    "en": "Made from iron, these refined, comfortable trousers are embarrassingly named.",
    "status": "draft"
   },
@@ -41991,7 +41991,7 @@
    "status": "draft"
   },
   "/items/armors/novakid/nova-tier1/novatier1.head|/description": {
-   "cs": "V tomhle klobouku bys byl pěkný elegán zástupce.",
+   "cs": "V tomhle klobouku bys byl náramně švihácký zástupce.",
    "en": "You'd make a dashing deputy in this hat.",
    "status": "draft"
   },
@@ -42021,7 +42021,7 @@
    "status": "draft"
   },
   "/items/armors/novakid/nova-tier2/novatier2.head|/description": {
-   "cs": "Zachovej inkognito s touto bandanou s kloboukem.",
+   "cs": "Inkognito díky téhle kombinaci bandany a klobouku.",
    "en": "Go incognito in this bandana-hat combo.",
    "status": "draft"
   },
@@ -42031,7 +42031,7 @@
    "status": "draft"
   },
   "/items/armors/novakid/nova-tier2/novatier2.legs|/description": {
-   "cs": "Dokonale uteč v těchto banditských chaps.",
+   "cs": "Dokonale uteč v těchto banditských kožených návlecích na nohy.",
    "en": "Make the perfect getaway in these bandit's chaps.",
    "status": "draft"
   },
@@ -42171,7 +42171,7 @@
    "status": "draft"
   },
   "/items/armors/novakid/nova-tier5separator/novatier5separator.head|/description": {
-   "cs": "Chraň si oči před prachem a nepřátele za zády tímhle prvotřídním kloboukem.",
+   "cs": "Chraň si oči před prachem a nepřátele za zády tímhle prvotřídním krytím hlavy.",
    "en": "Keep the dust outta yer eyes and your enemies off yer back with this first-rate headgear.",
    "status": "draft"
   },
@@ -42181,7 +42181,7 @@
    "status": "draft"
   },
   "/items/armors/novakid/nova-tier5separator/novatier5separator.legs|/description": {
-   "cs": "Volné a odolné, pro všechny tvé škůdcovské potřeby.",
+   "cs": "Volné a odolné, pro každého lovce škodné.",
    "en": "Loose fitting and durable, for all your varmint needs.",
    "status": "draft"
   },
@@ -42441,7 +42441,7 @@
    "status": "draft"
   },
   "/items/armors/other/bonusarmor/bonusarmor.chest|/description": {
-   "cs": "Hrudní zbroj z tajemného materiálu.",
+   "cs": "Kyrys z tajemného materiálu.",
    "en": "An armour chestpiece made from a mysterious material.",
    "status": "draft"
   },
@@ -42961,7 +42961,7 @@
    "status": "draft"
   },
   "/items/armors/other/soldier/soldier.chest|/description": {
-   "cs": "Vycpaná uniformní hruď vojáka.",
+   "cs": "Vycpaný hrudní díl vojákovy uniformy.",
    "en": "A soldier's padded uniform chestpiece.",
    "status": "draft"
   },
@@ -43001,7 +43001,7 @@
    "status": "draft"
   },
   "/items/armors/other/spacesuit/spacesuit.chest|/description": {
-   "cs": "Staromódní hruď skafandru! Vypadá objemně.",
+   "cs": "Staromódní hrudní díl skafandru! Vypadá objemně.",
    "en": "An old fashioned spacesuit chest piece!  Looks bulky.",
    "status": "draft"
   },
@@ -43021,7 +43021,7 @@
    "status": "draft"
   },
   "/items/armors/other/spacesuit/spacesuit.legs|/description": {
-   "cs": "Nějaké staromódní kalhoty od skafandru!",
+   "cs": "Nějaké staromódní kalhoty ke skafandru!",
    "en": "Some old fashioned spacesuit trousers!",
    "status": "draft"
   },
@@ -43281,7 +43281,7 @@
    "status": "draft"
   },
   "/items/armors/protectorate/raggedprotectoratecape/raggedprotectoratecape.back|/description": {
-   "cs": "Potrhaná pláštěnka, vyrobená z vlajky Protektorátu.",
+   "cs": "Potrhaný plášť ušitý z vlajky Protektorátu.",
    "en": "A ragged cape, made with the protectorate flag.",
    "status": "draft"
   },
@@ -43551,7 +43551,7 @@
    "status": "draft"
   },
   "/items/augments/back/lightaugment1.augment|/description": {
-   "cs": "Modul EPP, který umožní přežitkovému batohu vydávat slabé světlo.",
+   "cs": "Modul EPP, který umožní batohu pro přežití vydávat slabé světlo.",
    "en": "An EPP module that enables a survival pack to emit a faint light.",
    "status": "draft"
   },
@@ -43566,7 +43566,7 @@
    "status": "draft"
   },
   "/items/augments/back/lightaugment2.augment|/description": {
-   "cs": "Modul EPP, který umožní přežitkovému batohu vydávat světlo.",
+   "cs": "Modul EPP, který umožní batohu pro přežití vydávat světlo.",
    "en": "An EPP module that enables a survival pack to emit light.",
    "status": "draft"
   },
@@ -43581,7 +43581,7 @@
    "status": "draft"
   },
   "/items/augments/back/lightaugment3.augment|/description": {
-   "cs": "Modul EPP, který umožní přežitkovému batohu vydávat silné světlo.",
+   "cs": "Modul EPP, který umožní batohu pro přežití vydávat silné světlo.",
    "en": "An EPP module that enables a survival pack to emit a strong light.",
    "status": "draft"
   },
@@ -44526,7 +44526,7 @@
    "status": "draft"
   },
   "/items/currency/money.currency|/description": {
-   "cs": "Pixely jsou univerzální měna. Dají se použít i pro 3D tisk.",
+   "cs": "Pixely jsou univerzální měna. Dají se použít i k 3D tisku.",
    "en": "Pixels are a universal currency. They can also be used for 3D Printing.",
    "status": "draft"
   },
@@ -45286,7 +45286,7 @@
    "status": "draft"
   },
   "/items/fossils/small/trackfossil.item|/description": {
-   "cs": "Zkamenělý otisk zvířecí stopy.",
+   "cs": "Zkamenělá zvířecí stopa.",
    "en": "A fossilised animal footprint.",
    "status": "draft"
   },
@@ -45426,7 +45426,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/cellmatter.item|/description": {
-   "cs": "Buněčná hmota, dá se z ní vyrobit nevýslovné věci.",
+   "cs": "Buněčná hmota. Dají se z ní vyrobit nevýslovné věci.",
    "en": "Cell Matter - it can be used to craft unspeakable things.",
    "status": "draft"
   },
@@ -45676,7 +45676,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/gnome.item|/description": {
-   "cs": "Je to trpaslík.",
+   "cs": "Je to skřítek.",
    "en": "It's a gnome.",
    "status": "draft"
   },
@@ -45816,7 +45816,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/metallic.item|/description": {
-   "cs": "Kovový povlak na dřevu podobném materiálu.",
+   "cs": "Kovový povlak na materiálu podobném dřevu.",
    "en": "A metal coating over a wood-like material.",
    "status": "draft"
   },
@@ -45826,7 +45826,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/moltencore.item|/description": {
-   "cs": "Velmi mocné roztavené jádro. Dá se z něj vyrobit stanice na zpracování kovů!",
+   "cs": "Velmi silné roztavené jádro. Dá se z něj vyrobit stanice na zpracování kovů!",
    "en": "A very powerful molten core. Can be used to craft a metalwork station!",
    "status": "draft"
   },
@@ -46036,7 +46036,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/polymer.item|/description": {
-   "cs": "Nějaký polymer z doby kosmického věku.",
+   "cs": "Nějaký polymer kosmického věku.",
    "en": "It's some space age polymer.",
    "status": "draft"
   },
@@ -46176,7 +46176,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/seaweed.item|/description": {
-   "cs": "Nějaká cizí mořská řasa.",
+   "cs": "Mimozemská mořská řasa.",
    "en": "Some alien seaweed.",
    "status": "draft"
   },
@@ -46346,7 +46346,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/toxicwaste.item|/description": {
-   "cs": "Takhle toxický kal by se neměl vyhodit!",
+   "cs": "Takhle toxický kal by neměl přijít nazmar!",
    "en": "Sludge this toxic shouldn't go to waste!",
    "status": "draft"
   },
@@ -46426,7 +46426,7 @@
    "status": "draft"
   },
   "/items/generic/crafting/wildvines.item|/description": {
-   "cs": "Kus divokých úponků.",
+   "cs": "Kus divokých lián.",
    "en": "A segment of some wild vines.",
    "status": "draft"
   },
@@ -46476,7 +46476,7 @@
    "status": "draft"
   },
   "/items/generic/dyes/dyeremover.augment|/description": {
-   "cs": "Použij tento odstraňovač barviva pravým klikem na jakékoli oblečení a obnov jeho základní barvu",
+   "cs": "Použij tento odstraňovač barviva pravým kliknutím na jakékoli oblečení a obnov jeho základní barvu",
    "en": "Apply this dye remover to any clothing with a right-click to restore its base colour",
    "status": "draft"
   },
@@ -46656,7 +46656,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier1/fishpie.consumable|/description": {
-   "cs": "Stargazy pie! Pečená ryba v omáčce, zakrytá krémovou kaší.",
+   "cs": "Stargazy pie! Pečená ryba v omáčce s krémovou kaší navrchu.",
    "en": "Stargazy pie! Baked fish in sauce, topped with creamy mash.",
    "status": "draft"
   },
@@ -46696,7 +46696,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier1/meatpie.consumable|/description": {
-   "cs": "Mleté maso v hutné omáčce, zakryté krémovou kaší.",
+   "cs": "Mleté maso v hutné omáčce s krémovou kaší navrchu.",
    "en": "Minced meat in a rich gravy, topped with creamy mash.",
    "status": "draft"
   },
@@ -46736,7 +46736,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier1/popcorn.consumable|/description": {
-   "cs": "Pop it like it's hot!",
+   "cs": "Popni to, jako by to hořelo!",
    "en": "Pop it like it's hot!",
    "status": "draft"
   },
@@ -46766,7 +46766,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier1/roastedmushrooms.consumable|/description": {
-   "cs": "Pečení z nich vyloží všechnu chuť.",
+   "cs": "Pečení z nich opravdu vyzdvihne všechnu chuť.",
    "en": "Roasting them really brings out all the flavour.",
    "status": "draft"
   },
@@ -46776,7 +46776,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier1/toast.consumable|/description": {
-   "cs": "Krajíc teplého vaječného chleba. Výborné.",
+   "cs": "Krajíc teplé vaječné topinky. Výborné.",
    "en": "A slice of warm, eggy bread. Delicious.",
    "status": "draft"
   },
@@ -46846,7 +46846,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/bonbons.consumable|/description": {
-   "cs": "Cukrářské dokonalosti.",
+   "cs": "Cukrářská dokonalost.",
    "en": "Confectionery perfection.",
    "status": "draft"
   },
@@ -46966,7 +46966,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/coffeecake.consumable|/description": {
-   "cs": "Vláčný koláč obohacený kávou. Chce to další!",
+   "cs": "Vláčný dort obohacený kávou. Chce to další!",
    "en": "A moist cake enriched with coffee. Moreish!",
    "status": "draft"
   },
@@ -47266,7 +47266,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/sweetpopcorn.consumable|/description": {
-   "cs": "Čerstvě vyfouklá kukuřice se sladkou máslovou polevou.",
+   "cs": "Čerstvě upražený popcorn se sladkou máslovou polevou.",
    "en": "Freshly popped corn, with a sweet, buttery coating.",
    "status": "draft"
   },
@@ -47316,7 +47316,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/apexfritter.consumable|/description": {
-   "cs": "Křupavé apexské jídlo. Smažený kukuřičný fritér, samozřejmě s banánem.",
+   "cs": "Křupavé apexské jídlo. Smažený kukuřičný placek, samozřejmě s banánem.",
    "en": "A crispy Apex dish. A fried corn fritter, with banana of course.",
    "status": "draft"
   },
@@ -47386,7 +47386,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/batteredbanana.consumable|/description": {
-   "cs": "Obyčejný banán obalený v těstíčku a usmažený v bohatém těstě.",
+   "cs": "Obyčejný banán obalený v bohatém těstíčku a usmažený.",
    "en": "Your standard banana, battered and fried in a rich dough.",
    "status": "draft"
   },
@@ -47536,7 +47536,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/pineapplepizzaslice.consumable|/description": {
-   "cs": "Víc zálivky!",
+   "cs": "Víc obložení!",
    "en": "More toppings!",
    "status": "draft"
   },
@@ -47746,7 +47746,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/pussplumjam.consumable|/description": {
-   "cs": "Džem z kočičí švestky. Je překvapivě hrudkovitý.",
+   "cs": "Marmeláda z kočičí švestky. Je překvapivě hrudkovitá.",
    "en": "Jam made from pussplum. It's surprisingly chunky.",
    "status": "draft"
   },
@@ -47896,7 +47896,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/toxictopjam.consumable|/description": {
-   "cs": "Džem z ovoce toxictop. Je ale opravdu jedovatý? Jediný způsob, jak to zjistit!",
+   "cs": "Marmeláda z plodů jedovatého vršku. Je ale opravdu jedovatá? Jediný způsob, jak to zjistit!",
    "en": "Jam made from toxictop fruit. But is it actually toxic to eat? Only one way to find out!",
    "status": "draft"
   },
@@ -47976,7 +47976,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier5/piodia.consumable|/description": {
-   "cs": "Obměna pizzapu, má výraznější měděnou kyselost.",
+   "cs": "Obměna pizzapu, má výraznější měděnou příchuť.",
    "en": "A variation on pizzap, it's got more of a coppery tang to it.",
    "status": "draft"
   },
@@ -48106,7 +48106,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier6/wartweedjam.consumable|/description": {
-   "cs": "Hrubý, semínkatý džem, který v ústech zanechá suchou pachuť.",
+   "cs": "Hrubá, semínkatá marmeláda, která v ústech zanechá suchou pachuť.",
    "en": "A coarse, seedy jam that leaves behind a dry taste in your mouth.",
    "status": "draft"
   },
@@ -48726,7 +48726,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyfloran.item|/description": {
-   "cs": "Tělo Mechu hodné Floran, vyrobené z úponků a recyklovaných dílů Mechu.",
+   "cs": "Tělo Mechu hodné Florana, vyrobené z lián a recyklovaných dílů Mechu.",
    "en": "A mech body fit for a Floran, made from vines and recycled mech parts.",
    "status": "draft"
   },
@@ -49136,7 +49136,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhorntrain.item|/description": {
-   "cs": "Nasaď si výpravčí čepici a vyraž za zábavou!",
+   "cs": "Nasaď si průvodčí čepici a vyraž za zábavou!",
    "en": "Put on your conductor's hat and get on track for fun!",
    "status": "draft"
   },
@@ -49546,7 +49546,7 @@
    "status": "draft"
   },
   "/items/generic/other/techcard.item|/description": {
-   "cs": "Prázdná technologická karta. S dostatkem těchto karet můžu vyvinout vylepšené techniky.",
+   "cs": "Prázdná karta techu. S dostatkem těchto karet můžu vyvinout vylepšené techy.",
    "en": "A blank tech card. With enough of these I can develop enhanced techs.",
    "status": "draft"
   },
@@ -49766,7 +49766,7 @@
    "status": "draft"
   },
   "/items/generic/produce/cocoa.item|/description": {
-   "cs": "Velký lusk plný bohatých kakaových bobů. Rozemelte ho a máte čokoládu!",
+   "cs": "Velký lusk plný bohatých kakaových bobů. Rozemel ho a máš čokoládu!",
    "en": "A large pod packed full of rich cocoa beans. Grind it up and you've got chocolate!",
    "status": "draft"
   },
@@ -49816,7 +49816,7 @@
    "status": "draft"
   },
   "/items/generic/produce/currentcorn.consumable|/description": {
-   "cs": "Pěstuje proudovou kukuřici plnou kyseliny. Pro masité tvory nic dobrého.",
+   "cs": "Roste z toho proudová kukuřice plná kyseliny. Pro masité tvory nic dobrého.",
    "en": "Grows currentcorn, full of acid. Not good for fleshy creatures.",
    "status": "draft"
   },
@@ -50306,7 +50306,7 @@
    "status": "draft"
   },
   "/items/instruments/bassguitar.instrument|/description": {
-   "cs": "Basová kytara. Nasaď rytmus.",
+   "cs": "Basová kytara. Dej tomu rytmus.",
    "en": "A bass guitar. Lay down some rhythm.",
    "status": "draft"
   },
@@ -50366,7 +50366,7 @@
    "status": "draft"
   },
   "/items/instruments/electricbass.instrument|/description": {
-   "cs": "Elektrická basová kytara. Nasaď rytmus.",
+   "cs": "Elektrická basová kytara. Dej tomu rytmus.",
    "en": "An electric bass guitar. Lay down some rhythm.",
    "status": "draft"
   },
@@ -51416,7 +51416,7 @@
    "status": "draft"
   },
   "/items/materials/cheapwallpaper.matitem|/description": {
-   "cs": "Levná, vkusu prostá tapeta.",
+   "cs": "Levná, nevkusná tapeta.",
    "en": "Cheap, tacky wallpaper.",
    "status": "draft"
   },
@@ -51936,7 +51936,7 @@
    "status": "draft"
   },
   "/items/materials/dermisblock.matitem|/description": {
-   "cs": "Masitá hmota s tlustou, houževnatě vypadající kůží.",
+   "cs": "Masitá hmota s tlustou, na pohled houževnatou kůží.",
    "en": "A fleshy mass with some thick, tough looking skin.",
    "status": "draft"
   },
@@ -52406,7 +52406,7 @@
    "status": "draft"
   },
   "/items/materials/goldenplatform.matitem|/description": {
-   "cs": "Pro skutečně nákladné vkusy plošina ze zlata.",
+   "cs": "Pro opravdu přepychové vkusy plošina ze zlata.",
    "en": "For the truly opulent, a platform made from gold.",
    "status": "draft"
   },
@@ -52526,7 +52526,7 @@
    "status": "draft"
   },
   "/items/materials/hazard.matitem|/description": {
-   "cs": "Tento vzor napovídá opatrnost.",
+   "cs": "Tento vzor vybízí k opatrnosti.",
    "en": "This pattern suggests caution.",
    "status": "draft"
   },
@@ -52601,7 +52601,7 @@
    "status": "draft"
   },
   "/items/materials/hellstone.matitem|/description": {
-   "cs": "Fuj, masitě vypadající materiál!",
+   "cs": "Fuj, materiál jako z masa!",
    "en": "Eww, a fleshy looking material!",
    "status": "draft"
   },
@@ -52651,7 +52651,7 @@
    "status": "draft"
   },
   "/items/materials/homewalls1.matitem|/description": {
-   "cs": "Pěkně natřená cihlová práce.",
+   "cs": "Pěkně natřené cihlové zdivo.",
    "en": "Nicely painted brickwork.",
    "status": "draft"
   },
@@ -53326,7 +53326,7 @@
    "status": "draft"
   },
   "/items/materials/ornateflooring.matitem|/description": {
-   "cs": "Líbezné zdobené podlahy.",
+   "cs": "Líbezná zdobená podlaha.",
    "en": "Delightful ornate flooring.",
    "status": "draft"
   },
@@ -54016,7 +54016,7 @@
    "status": "draft"
   },
   "/items/materials/redtoyblock.matitem|/description": {
-   "cs": "Velká stohovatelná hračka z kostek.",
+   "cs": "Velká stohovatelná stavebnicová kostka.",
    "en": "A large stackable toy block.",
    "status": "draft"
   },
@@ -55666,7 +55666,7 @@
    "status": "draft"
   },
   "/items/materials/wallpaper.matitem|/description": {
-   "cs": "Elegantní tapeta, dokonalá dokončovací vrstva.",
+   "cs": "Elegantní tapeta, dokonalý závěrečný dotek.",
    "en": "Some classy wallpaper, the perfect finishing touch.",
    "status": "draft"
   },
@@ -55891,7 +55891,7 @@
    "status": "draft"
   },
   "/items/materials/woodpanelling.matitem|/description": {
-   "cs": "Tohle dřevěné obložení bylo v dávné době hit.",
+   "cs": "Tohle dřevěné obložení bývalo v dávné době v módě.",
    "en": "This wood panelling was fashionable in a distant era.",
    "status": "draft"
   },
@@ -55941,7 +55941,7 @@
    "status": "draft"
   },
   "/items/throwables/beachball.thrownitem|/description": {
-   "cs": "Nafukovací plážový míč.",
+   "cs": "Je to nafukovací plážový míč.",
    "en": "It's an inflatable beachball.",
    "status": "draft"
   },
@@ -56211,7 +56211,7 @@
    "status": "draft"
   },
   "/items/throwables/snowballgigantic.thrownitem|/description": {
-   "cs": "Ta sněhová koule je obrovská! Stěží ji uhodím.",
+   "cs": "Ta sněhová koule je obrovská! Stěží ji dokážu hodit.",
    "en": "This snowball is huge! I can barely throw it.",
    "status": "draft"
   },
@@ -56421,7 +56421,7 @@
    "status": "draft"
   },
   "/items/tools/hoe.tillingtool|/description": {
-   "cs": "Tato motyka ti umožní kypřit půdu. Zorané půdě se pak dá pěstovat nejrůznější úroda!",
+   "cs": "Tato motyka ti umožní kypřit půdu. Na zorané půdě se pak dá pěstovat nejrůznější úroda!",
    "en": "This hoe lets you till soil. The tilled soil can then be used to grow all sorts of crops!",
    "status": "draft"
   },
@@ -56691,7 +56691,7 @@
    "status": "draft"
   },
   "/items/tools/miningtools/fossiltool.miningtool|/description": {
-   "cs": "Slouží k vykopávání fosilií. Cokoli jiného by je rozbilo. Tento nástroj má velmi nízkou odolnost.",
+   "cs": "Slouží k vykopávání fosilií. Cokoli jiného by je rozbilo. Tento nástroj má velmi nízkou trvanlivost.",
    "en": "Used to unearth fossils. Anything else would break them. This tool has very low durability.",
    "status": "draft"
   },
@@ -56801,7 +56801,7 @@
    "status": "draft"
   },
   "/items/tools/redflashlight.flashlight|/description": {
-   "cs": "Červená baterka! Všechno vypadá rozpáleně a naplněné vztekem.",
+   "cs": "Červená baterka! Všechno vypadá rozpáleně a plné vzteku.",
    "en": "A red flashlight! Everything looks hot and filled with rage.",
    "status": "draft"
   },
@@ -56841,7 +56841,7 @@
    "status": "draft"
   },
   "/liquids/healingliquid.liquid|/description": {
-   "cs": "Tato slabě zářící tekutina vypadá nepřirozeně osvěžujícím dojmem!",
+   "cs": "Tato slabě zářící tekutina vypadá nepřirozeně osvěžující!",
    "en": "This faintly glowing liquid looks unnaturally refreshing!",
    "status": "draft"
   },
@@ -57191,7 +57191,7 @@
    "status": "draft"
   },
   "/monsters/crawlers/snaggler/icesnaggler.monstertype|/description": {
-   "cs": "Jeho krunýř je nemožné proniknout, takže to může být záludný nepřítel.",
+   "cs": "Jeho krunýř je nemožné prorazit, takže to může být záludný nepřítel.",
    "en": "Its shell is impossible to penetrate which can make it a tricky foe.",
    "status": "draft"
   },
@@ -57201,7 +57201,7 @@
    "status": "draft"
   },
   "/monsters/crawlers/snaggler/snaggler.monstertype|/description": {
-   "cs": "Jeho krunýř je nemožné proniknout, takže to může být záludný nepřítel.",
+   "cs": "Jeho krunýř je nemožné prorazit, takže to může být záludný nepřítel.",
    "en": "Its shell is impossible to penetrate which can make it a tricky foe.",
    "status": "draft"
   },
@@ -57391,7 +57391,7 @@
    "status": "draft"
   },
   "/monsters/fishing/large/fan/fishingfan.monstertype|/description": {
-   "cs": "Tento ostnokožec používá zvláštní růžové končetiny k maskování za ozdobenou rybu podobnou tvorovi.",
+   "cs": "Tento ostnokožec používá zvláštní růžové končetiny k maskování za ozdobeného tvora podobného rybě.",
    "en": "This echinoderm uses curious pink limbs to disguise itself as a decorated fish-like creature.",
    "status": "draft"
   },
@@ -57411,7 +57411,7 @@
    "status": "draft"
   },
   "/monsters/fishing/large/mega/fishingmega.monstertype|/description": {
-   "cs": "Téměř legendární ryba, o níž se říká, že je to oživené magma. Opravdová výzva ulovit.",
+   "cs": "Téměř legendární ryba, o níž se říká, že je to oživené magma. Opravdová výzva k ulovení.",
    "en": "A near-legendary fish said to be magma brought to life. A true challenge to catch.",
    "status": "draft"
   },
@@ -57431,7 +57431,7 @@
    "status": "draft"
   },
   "/monsters/fishing/large/ray/fishingray.monstertype|/description": {
-   "cs": "Jeho hladká kůže je pokrytá žáruvzdornou vrstvou imperia.",
+   "cs": "Jeho hladká kůže je pokrytá žáruvzdornou vrstvou imperviu.",
    "en": "Its smooth skin is coated with a heat-resistant layer of Impervium.",
    "status": "draft"
   },
@@ -57461,7 +57461,7 @@
    "status": "draft"
   },
   "/monsters/fishing/large/sunbeam/fishingsunbeam.monstertype|/description": {
-   "cs": "Bezčelistná ryba, po které se často touží kvůli třpytu její šupin na slunci.",
+   "cs": "Bezčelistná ryba, která je často vyhledávaná pro třpyt svých šupin na slunci.",
    "en": "A jawless fish often sought after for the way its scales sparkle in sunlight.",
    "status": "draft"
   },
@@ -57511,7 +57511,7 @@
    "status": "draft"
   },
   "/monsters/fishing/medium/fang/fishingfang.monstertype|/description": {
-   "cs": "Tento pomalý obojživelník může hodiny přibližovat se ke kořisti, než ji ochromí jedovatými tesáky.",
+   "cs": "Tento pomalý obojživelník se může hodiny blížit ke kořisti, než ji ochromí jedovatými tesáky.",
    "en": "This slow moving amphibian can spend hours approaching prey before paralysing them with venomous fangs.",
    "status": "draft"
   },
@@ -57581,7 +57581,7 @@
    "status": "draft"
   },
   "/monsters/fishing/medium/redeye/fishingredeye.monstertype|/description": {
-   "cs": "Jeho děsivé oči znepokojí každého, kdo na něj v podvodě nečekaně narazí.",
+   "cs": "Jeho děsivé oči znepokojí každého, kdo na něj pod vodou nečekaně narazí.",
    "en": "Its creepy eyes unnerve anyone who unexpectedly meets it underwater.",
    "status": "draft"
   },
@@ -57801,7 +57801,7 @@
    "status": "draft"
   },
   "/monsters/fishing/small/swindle/fishingswindle.monstertype|/description": {
-   "cs": "Svou lesklou hlavovou ozdobou nalákává kořist. Mezi rybami je nechvalně známý jako pěkný šmejd.",
+   "cs": "Svým lesklým hlavovým přívěskem nalákává kořist. Mezi rybami je nechvalně známý jako pěkný šmejd.",
    "en": "Lures in prey with its shiny head bobble. Infamous among fish for being a bit of a jerk.",
    "status": "draft"
   },
@@ -58031,7 +58031,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/erchiusghost/erchiusghost.monstertype|/description": {
-   "cs": "Když zavře oči, stane se imunním vůči útokům tím, že vstoupí do jiné roviny existence.",
+   "cs": "Když zavře oči, stane se imunní vůči útokům tím, že vstoupí do jiné roviny existence.",
    "en": "When it closes its eyes it becomes immune to attacks by entering a different plane of existence.",
    "status": "draft"
   },
@@ -58151,7 +58151,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/spookit/firespookit.monstertype|/description": {
-   "cs": "Když zavře oči, stane se imunním vůči útokům tím, že vstoupí do jiné roviny existence.",
+   "cs": "Když zavře oči, stane se imunní vůči útokům tím, že vstoupí do jiné roviny existence.",
    "en": "When it closes its eyes it becomes immune to attacks by entering a different plane of existence.",
    "status": "draft"
   },
@@ -58161,7 +58161,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/spookit/spookit.monstertype|/description": {
-   "cs": "Když zavře oči, stane se imunním vůči útokům tím, že vstoupí do jiné roviny existence.",
+   "cs": "Když zavře oči, stane se imunní vůči útokům tím, že vstoupí do jiné roviny existence.",
    "en": "When it closes its eyes it becomes immune to attacks by entering a different plane of existence.",
    "status": "draft"
   },
@@ -58201,7 +58201,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/wisper/firewisper.monstertype|/description": {
-   "cs": "Někteří věří, že Wispeři jsou ztracené duchy. V noci jejich záře svádí průzkumníky z cesty.",
+   "cs": "Někteří věří, že Wispeři jsou ztracení duchové. V noci jejich záře svádí průzkumníky z cesty.",
    "en": "Some believe Wispers are lost spirits. At night their glow can lead explorers astray.",
    "status": "draft"
   },
@@ -58211,7 +58211,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/wisper/wisper.monstertype|/description": {
-   "cs": "Někteří věří, že Wispeři jsou ztracené duchy. V noci jejich záře svádí průzkumníky z cesty.",
+   "cs": "Někteří věří, že Wispeři jsou ztracení duchové. V noci jejich záře svádí průzkumníky z cesty.",
    "en": "Some believe Wispers are lost spirits. At night their glow can lead explorers astray.",
    "status": "draft"
   },
@@ -58406,7 +58406,7 @@
    "status": "draft"
   },
   "/monsters/walkers/crabcano/crabcano.monstertype|/description": {
-   "cs": "Je pořád na nervy. Chodí bokem a při sebemenší konfrontaci vybuchne.",
+   "cs": "Je pořád jako na jehlách. Chodí bokem a při sebemenší konfrontaci vybuchne.",
    "en": "It's always on edge. It walks sideways and erupts at the slightest confrontation.",
    "status": "draft"
   },
@@ -58416,7 +58416,7 @@
    "status": "draft"
   },
   "/monsters/walkers/crabcano/icecrabcano.monstertype|/description": {
-   "cs": "Je pořád na nervy. Chodí bokem a při sebemenší konfrontaci vybuchne.",
+   "cs": "Je pořád jako na jehlách. Chodí bokem a při sebemenší konfrontaci vybuchne.",
    "en": "It's always on edge. It walks sideways and erupts at the slightest confrontation.",
    "status": "draft"
   },
@@ -58766,7 +58766,7 @@
    "status": "draft"
   },
   "/monsters/walkers/petricub/electricpetricub.monstertype|/description": {
-   "cs": "Upřeně a očekávavě na tebe zírá svýma korálkovýma očima.",
+   "cs": "Upřeně a s očekáváním na tebe zírá svýma korálkovýma očima.",
    "en": "It stares at you expectantly with its beady eyes.",
    "status": "draft"
   },
@@ -58776,7 +58776,7 @@
    "status": "draft"
   },
   "/monsters/walkers/petricub/petricub.monstertype|/description": {
-   "cs": "Upřeně a očekávavě na tebe zírá svýma korálkovýma očima.",
+   "cs": "Upřeně a s očekáváním na tebe zírá svýma korálkovýma očima.",
    "en": "It stares at you expectantly with its beady eyes.",
    "status": "draft"
   },
@@ -71646,7 +71646,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/asranox/asranoxAF.object|/description": {
-   "cs": "Štítek říká: „Chladnokrevná lidská vůdkyně kultu Occasus. Ovládá katanu napuštěnou solariem.“",
+   "cs": "Štítek říká: „Bezcitná lidská vůdkyně kultu Occasus. Ovládá katanu napuštěnou solariem.“",
    "en": "The label reads, \"The cold-hearted human leader of the Occasus cult. She wields a solarium-infused katana.\"",
    "status": "draft"
   },
@@ -71736,7 +71736,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/crabcano/crabcanoAF.object|/description": {
-   "cs": "Štítek říká: „Je vždy ve střehu. Chodí bokem a při sebemenší konfrontaci vybuchne.“",
+   "cs": "Štítek říká: „Je pořád jako na jehlách. Chodí bokem a při sebemenší konfrontaci vybuchne.“",
    "en": "The label reads, \"It's always on edge. It walks sideways and erupts at the slightest confrontation.\"",
    "status": "draft"
   },
@@ -71806,7 +71806,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/gosmet/gosmetAF.object|/description": {
-   "cs": "Popisek říká: „Tato stvoření mají éterická těla, která při ohrožení tvarují do brnění.“",
+   "cs": "Štítek říká: „Tato stvoření mají éterická těla, která při ohrožení tvarují do brnění.“",
    "en": "The label reads, \"These creatures have ethereal bodies that they mould into armour when threatened.\"",
    "status": "draft"
   },
@@ -71816,7 +71816,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/hemogoblin/hemogoblinAF.object|/description": {
-   "cs": "Popisek říká: „Ve skutečnosti je pokrytý rudou kůží, ale pořád je dost hnusný.“",
+   "cs": "Štítek říká: „Ve skutečnosti je pokrytý rudou kůží, ale pořád je dost hnusný.“",
    "en": "The label reads, \"It's actually covered in red skin, but it's still pretty gross.\"",
    "status": "draft"
   },
@@ -71826,7 +71826,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/hypnare/hypnareAF.object|/description": {
-   "cs": "Popisek říká: „Zbožňuje dovádění v lesích a na loukách.“",
+   "cs": "Štítek říká: „Zbožňuje dovádění v lesích a na loukách.“",
    "en": "The label reads, \"It loves frolicking through forests and meadows.\"",
    "status": "draft"
   },
@@ -71836,7 +71836,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ignome/ignomeAF.object|/description": {
-   "cs": "Popisek říká: „Jeho ohořelý povrch je překvapivě příjemný na dotek. Jen se držte dál od plamenů!“",
+   "cs": "Štítek říká: „Jeho ohořelý povrch je překvapivě příjemný na dotek. Jen se drž dál od plamenů!“",
    "en": "The label reads, \"Its charred surface is surprisingly pleasant to touch. Just keep away from the flames!\"",
    "status": "draft"
   },
@@ -71846,7 +71846,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/iguarmor/iguarmorAF.object|/description": {
-   "cs": "Popisek říká: „Iguarmor není agresivní druh, ale bodce na jeho ocasu dokážou způsobit velké škody.“",
+   "cs": "Štítek říká: „Iguarmor není agresivní druh, ale bodce na jeho ocasu dokážou způsobit velké škody.“",
    "en": "The label reads, \"Iguarmor is not an aggressive species but the spikes on its tail can deal great damage.\"",
    "status": "draft"
   },
@@ -71856,7 +71856,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ixodoom/ixodoomAF.object|/description": {
-   "cs": "Popisek říká: „Gigantický členovec, který si dokáže během vteřin obnovit svůj pevný krunýř, když se poškodí.“",
+   "cs": "Štítek říká: „Gigantický členovec, který si dokáže během vteřin obnovit svůj pevný exoskelet, když se poškodí.“",
    "en": "The label reads, \"A gigantic arthropod which can regrow its tough exoskeleton in seconds if damaged.\"",
    "status": "draft"
   },
@@ -71866,7 +71866,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ixoling/ixolingAF.object|/description": {
-   "cs": "Popisek říká: „Pokud přežije 200 let, může se z něj stát Ixodoom.“",
+   "cs": "Štítek říká: „Pokud přežije 200 let, může se z něj stát Ixodoom.“",
    "en": "The label reads, \"If it survives for 200 years, it might become an Ixodoom.\"",
    "status": "draft"
   },
@@ -71876,7 +71876,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/kluexavatar/kluexavatarAF.object|/description": {
-   "cs": "Popisek říká: „Mocný okřídlený strážce stvořený k obrazu avianského boha Kluexe.“",
+   "cs": "Štítek říká: „Mocný okřídlený strážce stvořený k obrazu avianského boha Kluexe.“",
    "en": "The label reads, \"A powerful winged guardian built in the image of the Avian god Kluex.\"",
    "status": "draft"
   },
@@ -71886,7 +71886,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/kluexsentry/kluexsentryAF.object|/description": {
-   "cs": "Popisek říká: „Kamenný chrámový strážce oživený prastarou technologií.“",
+   "cs": "Štítek říká: „Kamenný chrámový strážce oživený prastarou technologií.“",
    "en": "The label reads, \"A stone temple guardian, animated with ancient technology.\"",
    "status": "draft"
   },
@@ -71896,7 +71896,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/lilodon/lilodonAF.object|/description": {
-   "cs": "Popisek říká: „Jeho předkové žili v moři. Může vypadat malý, ale kousne pořádně.“",
+   "cs": "Štítek říká: „Jeho předkové žili v moři. Může vypadat malý, ale kousne pořádně.“",
    "en": "The label reads, \"Its ancestors used to live in the sea. It might look small, but it's got a big bite.\"",
    "status": "draft"
   },
@@ -71906,7 +71906,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/lumoth/lumothAF.object|/description": {
-   "cs": "Popisek říká: „Baňka svítí, jen dokud Lumoth mává křídly.“",
+   "cs": "Štítek říká: „Žárovka svítí, jen dokud Lumoth mává křídly.“",
    "en": "The label reads, \"The bulb only stays lit while the Lumoth flaps its wings.\"",
    "status": "draft"
   },
@@ -71916,7 +71916,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/mandraflora/mandrafloraAF.object|/description": {
-   "cs": "Popisek říká: „Ospalý způsob života mu umožňuje prosperovat pod zemí a dorůst působivých rozměrů.“",
+   "cs": "Štítek říká: „Ospalý způsob života mu umožňuje prosperovat pod zemí a dorůst působivých rozměrů.“",
    "en": "The label reads, \"Its sleepy lifestyle allows it to flourish underground and reach impressive sizes.\"",
    "status": "draft"
   },
@@ -71926,7 +71926,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/miasmop/miasmopAF.object|/description": {
-   "cs": "Popisek říká: „Dlouhodobé vystavení jeho štiplavým výparům vás omámí.“",
+   "cs": "Štítek říká: „Dlouhodobé vystavení jeho štiplavým výparům tě omráčí.“",
    "en": "The label reads, \"Prolonged exposure to its pungent fumes will knock you out.\"",
    "status": "draft"
   },
@@ -71936,7 +71936,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/monopus/monopusAF.object|/description": {
-   "cs": "Popisek říká: „Prastarý druh, známý svou hbitostí a rošťáctvím. Mají v oku inteligentní jiskru.“",
+   "cs": "Štítek říká: „Prastarý druh, známý svou hbitostí a rošťáctvím. Mají v oku inteligentní jiskru.“",
    "en": "The label reads, \"An ancient species, know to be agile and mischievous. They have an intelligent look in their eye.\"",
    "status": "draft"
   },
@@ -71946,7 +71946,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/narfin/narfinAF.object|/description": {
-   "cs": "Popisek říká: „Rohy používá k přilákání partnera. Světelné show v době páření jsou velkolepé.“",
+   "cs": "Štítek říká: „Rohy používá k přilákání partnera. Světelné show v době páření jsou velkolepé.“",
    "en": "The label reads, \"It uses its horns to attract a partner. The light shows during mating season are spectacular.\"",
    "status": "draft"
   },
@@ -71956,7 +71956,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/nutmidge/nutmidgeAF.object|/description": {
-   "cs": "Popisek říká: „Král nutmidgelingů je jediný, kterému nebyl chocholík na hlavě ušlapán k smrti.“",
+   "cs": "Štítek říká: „Král nutmidgelingů je jediný, kterému nebyl chocholík na hlavě ušlapán k smrti.“",
    "en": "The label reads, \"The king nutmidgeling is the only one whose head tuft hasn't been trampled to death.\"",
    "status": "draft"
   },
@@ -71966,7 +71966,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/oculob/oculobAF.object|/description": {
-   "cs": "Popisek říká: „Je nepříjemné se na něj dívat. A taky je nepříjemné, když se dívá on na vás.“",
+   "cs": "Štítek říká: „Je nepříjemné se na něj dívat. A taky je nepříjemné, když se dívá on na tebe.“",
    "en": "The label reads, \"It's unpleasant to look at. It's also unpleasant when it looks at you.\"",
    "status": "draft"
   },
@@ -71976,7 +71976,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/oogler/ooglerAF.object|/description": {
-   "cs": "Popisek říká: „Při setkání s novými formami života působí zmateně. Nemůžeš se zbavit pocitu, že tě sleduje.“",
+   "cs": "Štítek říká: „Při setkání s novými formami života působí zmateně. Nemůžeš se zbavit pocitu, že tě sleduje.“",
    "en": "The label reads, \"It appears mystified when encountering new life forms. You can't help but feel watched.\"",
    "status": "draft"
   },
@@ -71986,7 +71986,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/orbide/orbideAF.object|/description": {
-   "cs": "Popisek říká: „Něco na tom, jak kulhá, ti nahání nepříjemné pocity.“",
+   "cs": "Štítek říká: „Něco na tom, jak kulhá, ti nahání nepříjemné pocity.“",
    "en": "The label reads, \"Something about the way it limps makes you feel uncomfortable.\"",
    "status": "draft"
   },
@@ -71996,7 +71996,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/parasprite/paraspriteaf.object|/description": {
-   "cs": "Popisek říká: „Pitomá biozbraň vytvořená nezodpovědnými lidskými vědci.“",
+   "cs": "Štítek říká: „Bezduchá biozbraň vytvořená nezodpovědnými lidskými vědci.“",
    "en": "The label reads, \"A braindead bioweapon created by irresponsible human scientists.\"",
    "status": "draft"
   },
@@ -72006,7 +72006,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/paratail/paratailAF.object|/description": {
-   "cs": "Popisek říká: „Za bouří se přichytí ke stromům, aby ho nesfoukl vítr.“",
+   "cs": "Štítek říká: „Za bouří se přichytí ke stromům, aby ho nesfoukl vítr.“",
    "en": "The label reads, \"During storms it attaches itself to trees so as not to blow away.\"",
    "status": "draft"
   },
@@ -72016,7 +72016,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/peblit/peblitAF.object|/description": {
-   "cs": "Popisek říká: „Kvůli velikosti hlavy v poměru k tělu nedokáže běhat na dlouhé vzdálenosti.“",
+   "cs": "Štítek říká: „Kvůli velikosti hlavy v poměru k tělu nedokáže běhat na dlouhé vzdálenosti.“",
    "en": "The label reads, \"Because of the size of its head in proportion to its body, it can't run long distances.\"",
    "status": "draft"
   },
@@ -72026,7 +72026,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/petricub/petricubAF.object|/description": {
-   "cs": "Popisek říká: „Upírá na tebe očekávající pohled svých korálkových oček.“",
+   "cs": "Štítek říká: „Upřeně a s očekáváním na tebe zírá svýma korálkovýma očima.“",
    "en": "The label reads, \"It stares at you expectantly with its beady eyes.\"",
    "status": "draft"
   },
@@ -72036,7 +72036,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pipkin/pipkinAF.object|/description": {
-   "cs": "Popisek říká: „Přestože působí přátelsky, jen zřídka ho vidíte, jak se baví s jinými Pipkiny.“",
+   "cs": "Štítek říká: „Přestože působí přátelsky, jen zřídka ho vidíš, jak se baví s jinými Pipkiny.“",
    "en": "The label reads, \"Despite appearing friendly, it is rarely seen interacting with other Pipkin.\"",
    "status": "draft"
   },
@@ -72046,7 +72046,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/poptop/poptopaf.object|/description": {
-   "cs": "Popisek říká: „Poptop krásně bzučí, aby zmátl svou kořist.“",
+   "cs": "Štítek říká: „Poptop krásně pobrukuje, aby zmátl svou kořist.“",
    "en": "The label reads, \"The Poptop hums beautifully to confuse its prey.\"",
    "status": "draft"
   },
@@ -72056,7 +72056,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pteropod/pteropodAF.object|/description": {
-   "cs": "Popisek říká: „V lusku vaří jedovatou pastu z kvašeného ovoce.“",
+   "cs": "Štítek říká: „V lusku vaří toxickou kaši z fermentovaného ovoce.“",
    "en": "The label reads, \"It brews a toxic paste in its pod made from fermented fruit.\"",
    "status": "draft"
   },
@@ -72066,7 +72066,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pulpin/pulpinAF.object|/description": {
-   "cs": "Popisek říká: „Má lepkavou pokožku, díky které bez potíží šplhá po površích.“",
+   "cs": "Štítek říká: „Má lepkavou pokožku, díky které bez potíží šplhá po površích.“",
    "en": "The label reads, \"It has a sticky texture that allows it to climb surfaces with ease.\"",
    "status": "draft"
   },
@@ -72076,7 +72076,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/pyromantle/pyromantleAF.object|/description": {
-   "cs": "Popisek říká: „Jeho žhavé jádro vytváří stálý proud lávy. Umí pořádně praštit.“",
+   "cs": "Štítek říká: „Jeho horké jádro neustále produkuje lávu. Pořádně praští.“",
    "en": "The label reads, \"Its hot core produces a constant flow of lava. It throws a good punch.\"",
    "status": "draft"
   },
@@ -72086,7 +72086,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/quagmutt/quagmuttAF.object|/description": {
-   "cs": "Popisek říká: „Jeho nehygienický způsob života nechává mnoho přát.“",
+   "cs": "Štítek říká: „Jeho nehygienický způsob života nechává mnoho přát.“",
    "en": "The label reads, \"Its unhygienic lifestyle leaves much to be desired.\"",
    "status": "draft"
   },
@@ -72096,7 +72096,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ringram/ringramAF.object|/description": {
-   "cs": "Popisek říká: „Rohy Ringrama rostou od narození a nikdy nepřestanou.“",
+   "cs": "Štítek říká: „Rohy Ringrama rostou od narození a nikdy nepřestanou.“",
    "en": "The label reads, \"The Ringram's horns start growing from birth and never stop.\"",
    "status": "draft"
   },
@@ -72106,7 +72106,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/scandroid/scandroidAF.object|/description": {
-   "cs": "Popisek říká: „Scandroid je na nekonečném hledání. Nikdo neví, čeho.“",
+   "cs": "Štítek říká: „Scandroid je na nekonečném hledání. Nikdo neví, čeho.“",
    "en": "The label reads, \"The scandroid is on an endless search. No one knows what for.\"",
    "status": "draft"
   },
@@ -72116,7 +72116,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/scaveran/scaveranAF.object|/description": {
-   "cs": "Popisek říká: „Vnitřek jeho zobáku je opravdu děsivý pohled.“",
+   "cs": "Štítek říká: „Vnitřek jeho zobáku je opravdu děsivý pohled.“",
    "en": "The label reads, \"The inside of its beak is a truly terrifying sight.\"",
    "status": "draft"
   },
@@ -72126,7 +72126,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/shockhoppermki/shockhoppermkiAF.object|/description": {
-   "cs": "Popisek říká: „Experimentální tučňáčí mech s plamenometem v jedné ruce a pneumatickou pěstí ve druhé.“",
+   "cs": "Štítek říká: „Experimentální tučňáčí Mech s plamenometem v jedné paži a pneumatickou pěstí ve druhé.“",
    "en": "The label reads, \"An experimental Penguin mech, wielding a flamethrower arm and a pneumatic fist.\"",
    "status": "draft"
   },
@@ -72136,7 +72136,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/skimbus/skimbusAF.object|/description": {
-   "cs": "Popisek říká: „Jeho lehké tělo pluje po směru větru.“",
+   "cs": "Štítek říká: „Jeho lehké tělo pluje po směru větru.“",
    "en": "The label reads, \"Its lightweight body flows in the direction of the wind.\"",
    "status": "draft"
   },
@@ -72146,7 +72146,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/smoglin/smoglinAF.object|/description": {
-   "cs": "Popisek říká: „Chemická reakce v jeho břiše činí jeho horký dech jedovatým.“",
+   "cs": "Štítek říká: „Chemická reakce v jeho břiše činí jeho horký dech toxickým.“",
    "en": "The label reads, \"A chemical reaction in its belly makes its hot breath toxic.\"",
    "status": "draft"
   },
@@ -72156,7 +72156,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/snaggler/snagglerAF.object|/description": {
-   "cs": "Popisek říká: „Jeho krunýř je nepropustný, takže z něj může být záludný protivník.“",
+   "cs": "Štítek říká: „Jeho krunýř je nepropustný, takže z něj může být záludný protivník.“",
    "en": "The label reads, \"Its shell is impossible to penetrate which can make it a tricky foe.\"",
    "status": "draft"
   },
@@ -72166,7 +72166,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/snaunt/snauntAF.object|/description": {
-   "cs": "Popisek říká: „Je proslulý krádežemi ze zeleninových záhonů.“",
+   "cs": "Štítek říká: „Je proslulý krádežemi ze zeleninových záhonů.“",
    "en": "The label reads, \"It's notorious for stealing from vegetable patches.\"",
    "status": "draft"
   },
@@ -72176,7 +72176,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/snuffish/snuffishAF.object|/description": {
-   "cs": "Popisek říká: „Napadnou každého, kdo je překvapí, a překvapit se nechají snadno.“",
+   "cs": "Štítek říká: „Napadnou každého, kdo je překvapí, a překvapit se nechají snadno.“",
    "en": "The label reads, \"They attack anyone that surprises them, and they're easily surprised.\"",
    "status": "draft"
   },
@@ -72186,7 +72186,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/spookit/spookitAF.object|/description": {
-   "cs": "Popisek říká: „Když zavře oči, stane se imunním vůči útokům, protože vstoupí do jiné roviny existence.“",
+   "cs": "Štítek říká: „Když zavře oči, stane se imunním vůči útokům, protože vstoupí do jiné roviny existence.“",
    "en": "The label reads, \"When it closes its eyes it becomes immune to attacks by entering a different plane of existence.\"",
    "status": "draft"
   },
@@ -72196,7 +72196,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/sporgus/sporgusAF.object|/description": {
-   "cs": "Popisek říká: „Dává přednost teplému a vlhkému podnebí, kde roste rychleji.“",
+   "cs": "Štítek říká: „Dává přednost teplému a vlhkému podnebí, kde roste rychleji.“",
    "en": "The label reads, \"It prefers warm and moist climates where it'll grow quicker.\"",
    "status": "draft"
   },
@@ -72206,7 +72206,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/squeem/squeemAF.object|/description": {
-   "cs": "Popisek říká: „Jeho pohyb je určován teplotními úrovněmi v atmosféře.“",
+   "cs": "Štítek říká: „Jeho pohyb je určován teplotními úrovněmi v atmosféře.“",
    "en": "The label reads, \"Its movement is determined by temperature levels in the atmosphere.\"",
    "status": "draft"
   },
@@ -72216,7 +72216,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/swansong/swansongaf.object|/description": {
-   "cs": "Popisek říká: „Experimentální obleková mechanická zbroj, kterou sestrojila a pilotovala Asra Nox.“",
+   "cs": "Štítek říká: „Experimentální oblek Mech, který sestrojila a pilotovala Asra Nox.“",
    "en": "The label reads, \"An experimental mech suit, built and piloted by Asra Nox.\"",
    "status": "draft"
   },
@@ -72226,7 +72226,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/taroni/taroniAF.object|/description": {
-   "cs": "Popisek říká: „Žije a živí se ve smole. Vypadá to, že smolu i vylučuje.“",
+   "cs": "Štítek říká: „Žere dehet a žije v něm. Stopy naznačují, že dehet i vylučuje.“",
    "en": "The label reads, \"It eats and lives in tar. Signs suggest it excretes tar as well.\"",
    "status": "draft"
   },
@@ -72236,7 +72236,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/tintic/tinticAF.object|/description": {
-   "cs": "Popisek říká: „Nezdá se, že by jedl nebo spal... Je to stroj?“",
+   "cs": "Štítek říká: „Nezdá se, že by jedl nebo spal... Je to stroj?“",
    "en": "The label reads, \"It doesn't seem to eat or sleep... Is it a machine?\"",
    "status": "draft"
   },
@@ -72246,7 +72246,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/toumingo/toumingoAF.object|/description": {
-   "cs": "Popisek říká: „Dlouhé nohy mu umožňují stát ve vodě a chytat ryby.“",
+   "cs": "Štítek říká: „Dlouhé nohy mu umožňují stát ve vodě a chytat ryby.“",
    "en": "The label reads, \"The long legs allow it to stand in water to catch fish.\"",
    "status": "draft"
   },
@@ -72256,7 +72256,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/trictus/trictusAF.object|/description": {
-   "cs": "Popisek říká: „Jeho strava se skládá z malého množství vody, kterou nachází hrabáním v zemi.“",
+   "cs": "Štítek říká: „Jeho strava se skládá z malého množství vody, kterou nachází hrabáním v zemi.“",
    "en": "The label reads, \"Its diet is made up of small amounts of water that it finds by digging into the ground.\"",
    "status": "draft"
   },
@@ -72266,7 +72266,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/triplod/triplodAF.object|/description": {
-   "cs": "Popisek říká: „Sleduje tě skrz svou velkou čočku.“",
+   "cs": "Štítek říká: „Sleduje tě skrz svou velkou čočku.“",
    "en": "The label reads, \"It watches you through its big lens.\"",
    "status": "draft"
   },
@@ -72276,7 +72276,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/voltip/voltipAF.object|/description": {
-   "cs": "Popisek říká: „Výsledek vědeckého experimentu, který se nepovedl.“",
+   "cs": "Štítek říká: „Výsledek vědeckého experimentu, který se nepovedl.“",
    "en": "The label reads, \"The result of a scientific experiment gone wrong.\"",
    "status": "draft"
   },
@@ -72286,7 +72286,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/wisper/wisperAF.object|/description": {
-   "cs": "Popisek říká: „Někteří věří, že Wispeři jsou ztracené duše. V noci jejich záře dokáže zavést objevitele na scestí.“",
+   "cs": "Štítek říká: „Někteří věří, že Wispeři jsou ztracení duchové. V noci jejich záře svádí průzkumníky z cesty.“",
    "en": "The label reads, \"Some believe Wispers are lost spirits. At night their glow can lead explorers astray.\"",
    "status": "draft"
   },
@@ -72296,7 +72296,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/yokat/yokatAF.object|/description": {
-   "cs": "Popisek říká: „Lakomý a prohnaný od přírody. Když ho při plížení vyrušíš, probodne tě zlým pohledem.“",
+   "cs": "Štítek říká: „Lakomý a prohnaný od přírody. Když ho při plížení vyrušíš, probodne tě zlým pohledem.“",
    "en": "The label reads, \"Greedy and sly in nature. If disturbed whilst sneaking it will give you the evil eye.\"",
    "status": "draft"
   },
@@ -72586,7 +72586,7 @@
    "status": "draft"
   },
   "/objects/ancient/airbooster/airbooster.object|/description": {
-   "cs": "Plyn unikající z těchto žlabů tě donutí cítit se lehký jako pírko.",
+   "cs": "Plyn unikající z těchto žlabů způsobí, že se budeš cítit lehký jako pírko.",
    "en": "The gas released from these chutes makes you feel light as a feather.",
    "status": "draft"
   },
@@ -73796,7 +73796,7 @@
    "status": "draft"
   },
   "/objects/ancient/ancientsmallconsole/ancientsmallconsole.object|/description": {
-   "cs": "Vypadá to jako prastarý ovládací panel. Pořád to vypadá funkčně.",
+   "cs": "Vypadá to jako prastarý ovládací panel. Pořád vypadá funkčně.",
    "en": "This looks like an ancient control panel. It still seems to work.",
    "status": "draft"
   },
@@ -75356,7 +75356,7 @@
    "status": "draft"
   },
   "/objects/ancientvault/terraforge/terraforge.object|/description": {
-   "cs": "Masivní prastarý stroj. K čemu by mohl sloužit?",
+   "cs": "Mohutný prastarý stroj. K čemu by mohl sloužit?",
    "en": "A massive ancient machine. What could it be used for?",
    "status": "draft"
   },
@@ -76086,7 +76086,7 @@
    "status": "draft"
   },
   "/objects/apex/apexcoolchair/apexcoolchair.object|/description": {
-   "cs": "Je to výjimečně cool židle.",
+   "cs": "Je to výjimečně skvělá židle.",
    "en": "It's an exceptionally cool chair.",
    "status": "draft"
   },
@@ -76491,7 +76491,7 @@
    "status": "draft"
   },
   "/objects/apex/apexcouch/apexcouch.object|/description": {
-   "cs": "Další oběť tohoto vkusného puntíkovaného vzoru.",
+   "cs": "Další oběť tohoto nevkusného puntíkovaného vzoru.",
    "en": "Another victim of this tacky polka dot print.",
    "status": "draft"
   },
@@ -78976,7 +78976,7 @@
    "status": "draft"
   },
   "/objects/apex/cider/cider.object|/description": {
-   "cs": "Vhodné ať už máš na sobě tepláky a čepici, nebo kalhoty do půli lýtek.",
+   "cs": "Vhodné ať už máš na sobě tepláky a čepici, nebo pumpky.",
    "en": "Acceptable whether you're wearing sweatpants and a beanie or pantaloons.",
    "status": "draft"
   },
@@ -79381,7 +79381,7 @@
    "status": "draft"
   },
   "/objects/apex/classicchandelier/classicchandelier.object|/description": {
-   "cs": "Tento lustr je z kované oceli. Vypadá drahý.",
+   "cs": "Tento lustr je z kovaného železa. Vypadá drahý.",
    "en": "This chandelier is made of wrought-iron. It looks expensive.",
    "status": "draft"
   },
@@ -79426,7 +79426,7 @@
    "status": "draft"
   },
   "/objects/apex/classicchest/classicchest.object|/description": {
-   "cs": "Nóbl truhla plná nóbl pokladu!",
+   "cs": "Nóbl truhla plná nóbl pokladů!",
    "en": "A classy chest filled with classy treasure!",
    "status": "draft"
   },
@@ -79786,7 +79786,7 @@
    "status": "draft"
   },
   "/objects/apex/classicdoor/classicdoor.object|/description": {
-   "cs": "Klasické dřevěné dveře prosycené banánem, se zlaceným madlem.",
+   "cs": "Klasické dveře z banánového dřeva se zlaceným madlem.",
    "en": "A classic banana-infused wood door with a gilded handle.",
    "status": "draft"
   },
@@ -80911,7 +80911,7 @@
    "status": "draft"
   },
   "/objects/apex/turret/turret.object|/description": {
-   "cs": "Nejlepší automatická bezpečnostní střílna široko daleko.",
+   "cs": "Nejlepší automatická bezpečnostní věž široko daleko.",
    "en": "The finest automated security turret around.",
    "status": "draft"
   },
@@ -81416,7 +81416,7 @@
    "status": "draft"
   },
   "/objects/arttrophies/genericpainting1/genericpainting1.object|/description": {
-   "cs": "Ach, Syn člověka, ty mi dáváš hlad!",
+   "cs": "Ach, Syn člověka, z tebe mi kručí v břiše!",
    "en": "Ahh The Son of Man, you make me hungry!",
    "status": "draft"
   },
@@ -81866,7 +81866,7 @@
    "status": "draft"
   },
   "/objects/arttrophies/paintingbirthofapevenus/paintingbirthofapevenus.object|/description": {
-   "cs": "Obraz blonďaté ženy stojící ve škeblí.",
+   "cs": "Obraz blonďaté ženy stojící ve škeble.",
    "en": "A painting of a blonde woman standing in a clam.",
    "status": "draft"
   },
@@ -81911,7 +81911,7 @@
    "status": "draft"
   },
   "/objects/arttrophies/paintingbirthofvenus/paintingbirthofvenus.object|/description": {
-   "cs": "Obraz blonďaté ženy stojící ve škeblí.",
+   "cs": "Obraz blonďaté ženy stojící ve škeble.",
    "en": "A painting of a blonde woman standing in a clam.",
    "status": "draft"
   },
@@ -82581,7 +82581,7 @@
    "status": "draft"
   },
   "/objects/arttrophies/sandstonestatueglitch/sandstonestatueglitch.object|/description": {
-   "cs": "Glitch z pískovce. Není vnímající.",
+   "cs": "Glitch z pískovce. Nemá vědomí.",
    "en": "A sandstone Glitch. It's not sentient.",
    "status": "draft"
   },
@@ -83261,7 +83261,7 @@
    "status": "draft"
   },
   "/objects/avian/avianbanner2/avianbanner2.object|/description": {
-   "cs": "Tlustý tkaný prapor se zobrazeným srpkem měsíce.",
+   "cs": "Tlustý tkaný prapor s vyobrazeným srpkem měsíce.",
    "en": "A thick woven banner depicting a crescent moon.",
    "status": "draft"
   },
@@ -85196,7 +85196,7 @@
    "status": "draft"
   },
   "/objects/avian/goldenjar1/goldenjar1.object|/description": {
-   "cs": "Tato nádoba s ptačíma očima je z ryzího zlata.",
+   "cs": "Tato ptačí nádoba s korálkovýma očima je z ryzího zlata.",
    "en": "This beady-eyed bird jar is made of solid gold.",
    "status": "draft"
   },
@@ -86456,7 +86456,7 @@
    "status": "draft"
   },
   "/objects/avian/shipwheel/shipwheel.object|/description": {
-   "cs": "Jóóó, parťáci!",
+   "cs": "Arrrr, moji chasníci!",
    "en": "Yarrrr, me hearties!",
    "status": "draft"
   },
@@ -86591,7 +86591,7 @@
    "status": "draft"
   },
   "/objects/avian/sundecor/sundecor.object|/description": {
-   "cs": "Ironicky, pohled na toto dekorativní slunce mi přejíždí po zádech mráz.",
+   "cs": "Ironicky mi z pohledu na toto dekorativní slunce běhá mráz po zádech.",
    "en": "Ironically, looking at this decorative sun sends a chill down my spine.",
    "status": "draft"
   },
@@ -86951,7 +86951,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone10/tombstone10.object|/description": {
-   "cs": "Tento náhrobek je ozdobený symbolem oka.",
+   "cs": "Na tomto náhrobku je vyryt symbol oka",
    "en": "This tombstone is engraved with an eye symbol",
    "status": "draft"
   },
@@ -87851,7 +87851,7 @@
    "status": "draft"
   },
   "/objects/avian/tribalcounter1/tribalcounter1.object|/description": {
-   "cs": "Hladká vařicí plocha.",
+   "cs": "Hladká varná plocha.",
    "en": "A smooth cooking surface.",
    "status": "draft"
   },
@@ -91036,7 +91036,7 @@
    "status": "draft"
   },
   "/objects/biome/brain/brainsynapse1/brainsynapse1.object|/description": {
-   "cs": "Zakončení nervu s chapadlem",
+   "cs": "Nervové zakončení chapadla",
    "en": "A tentacle nerve ending",
    "status": "draft"
   },
@@ -95536,7 +95536,7 @@
    "status": "draft"
   },
   "/objects/biome/foundry/lavatankcascade/lavatankcascade.object|/description": {
-   "cs": "Tahle nádrž roztavenou tekutinu uvnitř cyklicky obměňuje, aby neustála.",
+   "cs": "Tahle nádrž roztavenou tekutinu uvnitř cyklicky obměňuje, aby nestagnovala.",
    "en": "This tank cycles the molten liquid inside to keep it from becoming stagnant.",
    "status": "draft"
   },
@@ -96266,7 +96266,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodebnote/geodebnote.object|/description": {
-   "cs": "Tón vytesaný z oranžové hudební geody.",
+   "cs": "Nota vytesaná z oranžové hudební geody.",
    "en": "A note carved from an orange musical geode.",
    "status": "draft"
   },
@@ -96356,7 +96356,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodecnote/geodecnote.object|/description": {
-   "cs": "Tón vytesaný ze žluté hudební geody.",
+   "cs": "Nota vytesaná ze žluté hudební geody.",
    "en": "A note carved from a yellow musical geode.",
    "status": "draft"
   },
@@ -96446,7 +96446,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodednote/geodednote.object|/description": {
-   "cs": "Tón vytesaný ze zelené hudební geody.",
+   "cs": "Nota vytesaná ze zelené hudební geody.",
    "en": "A note carved from a green musical geode.",
    "status": "draft"
   },
@@ -96491,7 +96491,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodeenote/geodeenote.object|/description": {
-   "cs": "Tón vytesaný z modré hudební geody.",
+   "cs": "Nota vytesaná z modré hudební geody.",
    "en": "A note carved from a blue musical geode.",
    "status": "draft"
   },
@@ -96536,7 +96536,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodefnote/geodefnote.object|/description": {
-   "cs": "Tón vytesaný z fialové hudební geody.",
+   "cs": "Nota vytesaná z fialové hudební geody.",
    "en": "A note carved from a purple musical geode.",
    "status": "draft"
   },
@@ -96581,7 +96581,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodegnote/geodegnote.object|/description": {
-   "cs": "Tón vytesaný z růžové hudební geody.",
+   "cs": "Nota vytesaná z růžové hudební geody.",
    "en": "A note carved from a pink musical geode.",
    "status": "draft"
   },
@@ -96671,7 +96671,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodehighanote/geodehighanote.object|/description": {
-   "cs": "Tón vytesaný z bílé hudební geody.",
+   "cs": "Nota vytesaná z bílé hudební geody.",
    "en": "A note carved from a white musical geode.",
    "status": "draft"
   },
@@ -96761,7 +96761,7 @@
    "status": "draft"
   },
   "/objects/biome/geode/musicalgeodes/geodelowanote/geodelowanote.object|/description": {
-   "cs": "Tón vytesaný z červené hudební geody.",
+   "cs": "Nota vytesaná z červené hudební geody.",
    "en": "A note carved from a red musical geode.",
    "status": "draft"
   },
@@ -97446,7 +97446,7 @@
    "status": "draft"
   },
   "/objects/biome/giantflower/giantflowerbed/giantflowerbed.object|/description": {
-   "cs": "Květinová postel. Doufám, že nemáš senou rýmu.",
+   "cs": "Květinová postel. Doufám, že nemáš sennou rýmu.",
    "en": "A flower bed. Hope you don't have hayfever.",
    "status": "draft"
   },
@@ -97761,7 +97761,7 @@
    "status": "draft"
   },
   "/objects/biome/gnome/smallclocktower/smallclocktower.object|/description": {
-   "cs": "Drobná hodinová věž. Zachraňte hodinovou věž!",
+   "cs": "Drobná hodinová věž. Zachraň hodinovou věž!",
    "en": "A tiny clock tower. Save the clock tower!",
    "status": "draft"
   },
@@ -99156,7 +99156,7 @@
    "status": "draft"
   },
   "/objects/biome/ice/icedoor/icedoor.object|/description": {
-   "cs": "Ledové dveře. Nedržte se za kliku moc dlouho.",
+   "cs": "Ledové dveře. Nedrž kliku moc dlouho.",
    "en": "An ice door. Don't grip the handle for too long.",
    "status": "draft"
   },
@@ -100666,7 +100666,7 @@
    "status": "draft"
   },
   "/objects/biome/jungle/junglechest/junglechest.object|/description": {
-   "cs": "Truhla z révy, rozhodně není moc bezpečná.",
+   "cs": "Truhla z lián, rozhodně není moc bezpečná.",
    "en": "A chest made of vines, it's not really safe.",
    "status": "draft"
   },
@@ -101701,7 +101701,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass1/tallgrass1.object|/description": {
-   "cs": "Chuchvalec vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
+   "cs": "Trs vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
    "en": "A patch of tall grass. Be sure to check for critters!",
    "status": "draft"
   },
@@ -101746,7 +101746,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass2/tallgrass2.object|/description": {
-   "cs": "Chuchvalec vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
+   "cs": "Trs vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
    "en": "A patch of tall grass. Be sure to check for critters!",
    "status": "draft"
   },
@@ -101791,7 +101791,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass3/tallgrass3.object|/description": {
-   "cs": "Chuchvalec vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
+   "cs": "Trs vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
    "en": "A patch of tall grass. Be sure to check for critters!",
    "status": "draft"
   },
@@ -101836,7 +101836,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass4/tallgrass4.object|/description": {
-   "cs": "Chuchvalec vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
+   "cs": "Trs vysoké trávy. Nezapomeň zkontrolovat, jestli tam nejsou zvířata!",
    "en": "A patch of tall grass. Be sure to check for critters!",
    "status": "draft"
   },
@@ -102511,7 +102511,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismbed/prismbed.object|/description": {
-   "cs": "Minimalistická postel z lámavého skla.",
+   "cs": "Minimalistická postel z lomivého skla.",
    "en": "A minimalist bed made from a refractive glass.",
    "status": "draft"
   },
@@ -102556,7 +102556,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismchair/prismchair.object|/description": {
-   "cs": "Čistě řezaná židle z lámavého skla.",
+   "cs": "Čistě řezaná židle z lomivého skla.",
    "en": "A cleanly cut chair made from refractive glass.",
    "status": "draft"
   },
@@ -102601,7 +102601,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismdoor/prismdoor.object|/description": {
-   "cs": "Hladké dveře z refrakčního skla.",
+   "cs": "Hladké dveře z lámavého skla.",
    "en": "A smooth door made from a refractive glass.",
    "status": "draft"
   },
@@ -102781,7 +102781,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock1/prismrock1.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -102826,7 +102826,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock2/prismrock2.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -102871,7 +102871,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock3/prismrock3.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -102916,7 +102916,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock4/prismrock4.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -102961,7 +102961,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock5/prismrock5.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -103006,7 +103006,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock6/prismrock6.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -103051,7 +103051,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock7/prismrock7.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -103096,7 +103096,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrock8/prismrock8.object|/description": {
-   "cs": "Silně lámavý hranol.",
+   "cs": "Silně lomivý hranol.",
    "en": "A highly refractive prism.",
    "status": "draft"
   },
@@ -103141,7 +103141,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrockhumanoid/prismrockhumanoid.object|/description": {
-   "cs": "Silně lámavý hranol. Zdá se, že je něco uvnitř.",
+   "cs": "Silně lomivý hranol. Zdá se, že je něco uvnitř.",
    "en": "A highly refractive prism. There appears to be something inside.",
    "status": "draft"
   },
@@ -103186,7 +103186,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrockpenguin/prismrockpenguin.object|/description": {
-   "cs": "Silně lámavý hranol. Zdá se, že je něco uvnitř.",
+   "cs": "Silně lomivý hranol. Zdá se, že je něco uvnitř.",
    "en": "A highly refractive prism. There appears to be something inside.",
    "status": "draft"
   },
@@ -103231,7 +103231,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismrockrunes/prismrockrunes.object|/description": {
-   "cs": "Silně lámavý hranol s vyrytými runami.",
+   "cs": "Silně lomivý hranol s vyrytými runami.",
    "en": "A highly refractive prism with runes engraved into it.",
    "status": "draft"
   },
@@ -103276,7 +103276,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismtable/prismtable.object|/description": {
-   "cs": "Hladký stůl vyřezaný z lámavého skla.",
+   "cs": "Hladký stůl vyřezaný z lomivého skla.",
    "en": "A smooth table cut from a refractive glass.",
    "status": "draft"
   },
@@ -104106,12 +104106,12 @@
    "status": "draft"
   },
   "/objects/biome/scorchedcity/dumpster/dumpster.object|/avianDescription": {
-   "cs": "Kontejner na odpadky.",
+   "cs": "Popelnice.",
    "en": "A dumpster.",
    "status": "draft"
   },
   "/objects/biome/scorchedcity/dumpster/dumpster.object|/description": {
-   "cs": "Kontejner na odpadky.",
+   "cs": "Popelnice.",
    "en": "A dumpster.",
    "status": "draft"
   },
@@ -107081,7 +107081,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift1/snowdrift1.object|/description": {
-   "cs": "Sněhová jinovatka.",
+   "cs": "Sněhová závěj.",
    "en": "A snow drift.",
    "status": "draft"
   },
@@ -107126,7 +107126,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift2/snowdrift2.object|/description": {
-   "cs": "Sněhová jinovatka.",
+   "cs": "Sněhová závěj.",
    "en": "A snow drift.",
    "status": "draft"
   },
@@ -107171,7 +107171,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift3/snowdrift3.object|/description": {
-   "cs": "Sněhová jinovatka.",
+   "cs": "Sněhová závěj.",
    "en": "A snow drift.",
    "status": "draft"
   },
@@ -107216,7 +107216,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift4/snowdrift4.object|/description": {
-   "cs": "Sněhová jinovatka.",
+   "cs": "Sněhová závěj.",
    "en": "A snow drift.",
    "status": "draft"
   },
@@ -107306,7 +107306,7 @@
    "status": "draft"
   },
   "/objects/biome/spring/flowerbox/flowerbox.object|/description": {
-   "cs": "Podivné nadměrné květiny, můžeš se uvnitř schovat!",
+   "cs": "Podivné obrovské květiny, můžeš se v nich schovat!",
    "en": "Strange oversized flowers, you can hide inside!",
    "status": "draft"
   },
@@ -110296,7 +110296,7 @@
    "status": "draft"
   },
   "/objects/biome/tentacle/tentacleegg/tentacleegg.object|/description": {
-   "cs": "Někdo míchaná vajíčka z příšery?",
+   "cs": "Dá si někdo míchaná vejce z příšery?",
    "en": "Anyone for scrambled monster egg?",
    "status": "draft"
   },
@@ -110451,7 +110451,7 @@
    "status": "draft"
   },
   "/objects/biome/tentacle/tentaclepopbig/tentaclepopbig.object|/description": {
-   "cs": "Velký rozbitný výrůstek. Zajímá mě, co je uvnitř.",
+   "cs": "Velký rozbitný výrůstek. Zajímalo by mě, co je uvnitř.",
    "en": "A large breakable growth. Wonder what's inside.",
    "status": "draft"
   },
@@ -110496,7 +110496,7 @@
    "status": "draft"
   },
   "/objects/biome/tentacle/tentaclepopmed/tentaclepopmed.object|/description": {
-   "cs": "Rozbitný výrůstek. Zajímá mě, co je uvnitř.",
+   "cs": "Rozbitný výrůstek. Zajímalo by mě, co je uvnitř.",
    "en": "A breakable growth. Wonder what's inside.",
    "status": "draft"
   },
@@ -110541,7 +110541,7 @@
    "status": "draft"
   },
   "/objects/biome/tentacle/tentaclepopsmall/tentaclepopsmall.object|/description": {
-   "cs": "Rozbitný výrůstek. Zajímá mě, co je uvnitř.",
+   "cs": "Rozbitný výrůstek. Zajímalo by mě, co je uvnitř.",
    "en": "A breakable growth. Wonder what's inside.",
    "status": "draft"
   },
@@ -111116,42 +111116,42 @@
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/apexDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/avianDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/description": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/floranDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/glitchDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/humanDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/hylotlDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
   "/objects/biome/volcanic/smokegen/smokegen.object|/novakidDescription": {
-   "cs": "Základní nátěr kouře.",
+   "cs": "Roznětka kouře.",
    "en": "Smoke Primer.",
    "status": "draft"
   },
@@ -112621,7 +112621,7 @@
    "status": "draft"
   },
   "/objects/clues/floran/championspeardisplay/championspeardisplay.object|/description": {
-   "cs": "Vitrína připomínající kopí Floranu, který vyhrál lovecký obřad.",
+   "cs": "Vitrína připomínající kopí Florana, který vyhrál lovecký obřad.",
    "en": "A display commemorating the spear of a Floran who won a hunting ceremony.",
    "status": "draft"
   },
@@ -112711,7 +112711,7 @@
    "status": "draft"
   },
   "/objects/clues/floran/floranspinneret/floranspinneret.object|/description": {
-   "cs": "Tato trofej je snovací bradavka z nějakého velkého tvora, který přede pavučinu.",
+   "cs": "Tato trofej je snovací bradavka z nějakého velkého tvora, který tká pavučiny.",
    "en": "This trophy is a spinneret from some large, web spinning creature.",
    "status": "draft"
   },
@@ -113801,7 +113801,7 @@
    "status": "draft"
   },
   "/objects/crafting/refinery/refinery.object|/description": {
-   "cs": "Rafinérie slouží k výrobě surových pixelů z rud.",
+   "cs": "Rafinerie slouží k výrobě surových pixelů z rud.",
    "en": "The refinery is used to produce raw pixels from ores.",
    "status": "draft"
   },
@@ -115296,7 +115296,7 @@
    "status": "draft"
   },
   "/objects/cultist/cultistairlockdoor/cultistairlockbossdoor.object|/description": {
-   "cs": "Hrubě slepené dveře vzduchotěsné komory.",
+   "cs": "Hrubé dveře přechodové komory.",
    "en": "A crudely-made airlock door.",
    "status": "draft"
   },
@@ -115341,7 +115341,7 @@
    "status": "draft"
   },
   "/objects/cultist/cultistairlockdoor/cultistairlockdoor.object|/description": {
-   "cs": "Hrubě slepené dveře vzduchotěsné komory.",
+   "cs": "Hrubé dveře přechodové komory.",
    "en": "A crudely-made airlock door.",
    "status": "draft"
   },
@@ -115386,7 +115386,7 @@
    "status": "draft"
   },
   "/objects/cultist/cultistairlockhatch/cultistairlockhatch.object|/description": {
-   "cs": "Hrubě slepený poklop vzduchotěsné komory.",
+   "cs": "Hrubý poklop přechodové komory.",
    "en": "A crudely-made airlock hatch.",
    "status": "draft"
   },
@@ -116151,7 +116151,7 @@
    "status": "draft"
   },
   "/objects/farmables/carrot/carrotseed.object|/description": {
-   "cs": "Pěstuje báječnou mrkev, dovezenou přes celé hvězdy ze Země.",
+   "cs": "Pěstuje báječnou mrkev, dovezenou přes hvězdy až ze Země.",
    "en": "Grows delicious carrots, brought all the way across the stars from Earth.",
    "status": "draft"
   },
@@ -116196,7 +116196,7 @@
    "status": "draft"
   },
   "/objects/farmables/carrot/wildcarrotseed.object|/description": {
-   "cs": "Pěstuje báječnou mrkev, dovezenou přes celé hvězdy ze Země.",
+   "cs": "Pěstuje báječnou mrkev, dovezenou přes hvězdy až ze Země.",
    "en": "Grows delicious carrots, brought all the way across the stars from Earth.",
    "status": "draft"
   },
@@ -116691,7 +116691,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/cottonseed.object|/description": {
-   "cs": "Rostlina, na které rostou nadýchané bavlněné vlasce.",
+   "cs": "Rostlina, na které rostou nadýchané bavlněné chomáčky.",
    "en": "A plant which grows fluffy cotton buds.",
    "status": "draft"
   },
@@ -116736,7 +116736,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/wildcottonseed.object|/description": {
-   "cs": "Rostlina, na které rostou nadýchané bavlněné vlasce!",
+   "cs": "Rostlina, na které rostou nadýchané bavlněné chomáčky!",
    "en": "A plant which grows fluffy cotton buds!",
    "status": "draft"
   },
@@ -117051,7 +117051,7 @@
    "status": "draft"
   },
   "/objects/farmables/eggs/fluffaloegg/electricfluffaloegg.object|/description": {
-   "cs": "Vylíhne se z něj bezbranné tele elektrického fluffala, po vyrůstu dobrý zdroj statických článků.",
+   "cs": "Vylíhne se z něj bezbranné tele elektrického fluffala, po dospění dobrý zdroj statických článků.",
    "en": "Hatches into a vulnerable electric fluffalo calf - a good source of static cells once fully grown.",
    "status": "draft"
   },
@@ -117096,7 +117096,7 @@
    "status": "draft"
   },
   "/objects/farmables/eggs/fluffaloegg/firefluffaloegg.object|/description": {
-   "cs": "Vylíhne se z něj bezbranné tele ohnivého fluffala, po vyrůstu dobrý zdroj spálených jader.",
+   "cs": "Vylíhne se z něj bezbranné tele ohnivého fluffala, po dospění dobrý zdroj spálených jader.",
    "en": "Hatches into a vulnerable fire fluffalo calf - a good source of scorched cores once fully grown.",
    "status": "draft"
   },
@@ -117141,7 +117141,7 @@
    "status": "draft"
   },
   "/objects/farmables/eggs/fluffaloegg/fluffaloegg.object|/description": {
-   "cs": "Vylíhne se z něj bezbranné tele obyčejného fluffala, po vyrůstu dobrý zdroj rostlinných vláken.",
+   "cs": "Vylíhne se z něj bezbranné tele obyčejného fluffala, po dospění dobrý zdroj rostlinných vláken.",
    "en": "Hatches into a vulnerable common fluffalo calf - a good source of plant fibre once fully grown.",
    "status": "draft"
   },
@@ -117186,7 +117186,7 @@
    "status": "draft"
   },
   "/objects/farmables/eggs/fluffaloegg/icefluffaloegg.object|/description": {
-   "cs": "Vylíhne se z něj bezbranné tele ledového fluffala, po vyrůstu dobrý zdroj kryonického extraktu.",
+   "cs": "Vylíhne se z něj bezbranné tele ledového fluffala, po dospění dobrý zdroj kryonického extraktu.",
    "en": "Hatches into a vulnerable ice fluffalo calf - a good source of cryonic extract once fully grown.",
    "status": "draft"
   },
@@ -117231,7 +117231,7 @@
    "status": "draft"
   },
   "/objects/farmables/eggs/fluffaloegg/poisonfluffaloegg.object|/description": {
-   "cs": "Vylíhne se z něj bezbranné tele jedovatého fluffala, po vyrůstu dobrý zdroj vzorků jedu.",
+   "cs": "Vylíhne se z něj bezbranné tele jedovatého fluffala, po dospění dobrý zdroj vzorků jedu.",
    "en": "Hatches into a vulnerable poison fluffalo calf - a good source of venom samples once fully grown.",
    "status": "draft"
   },
@@ -117501,7 +117501,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/feathercrownseed.object|/description": {
-   "cs": "Z vrcholu pérokorunky vyrůstají pera a chytají se ve větru.",
+   "cs": "Z vrcholu pérokorunky vyrůstají pera a zachycují vítr.",
    "en": "Feathers sprout from the top of the feathercrown and catch in the wind.",
    "status": "draft"
   },
@@ -117546,7 +117546,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/wildfeathercrownseed.object|/description": {
-   "cs": "Z vrcholu pérokorunky vyrůstají pera a chytají se ve větru.",
+   "cs": "Z vrcholu pérokorunky vyrůstají pera a zachycují vítr.",
    "en": "Feathers sprout from the top of the feathercrown and catch in the wind.",
    "status": "draft"
   },
@@ -118221,7 +118221,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/pearlpeaseed.object|/description": {
-   "cs": "Perlohrách, budeš muset zabrat zuby.",
+   "cs": "Perlohrách, budeš se muset pořádně zakousnout.",
    "en": "Pearlpea, you'll need to bite down hard.",
    "status": "draft"
   },
@@ -118266,7 +118266,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/wildpearlpeaseed.object|/description": {
-   "cs": "Perlohrách, budu muset zabrat zuby.",
+   "cs": "Perlohrách, budu se muset pořádně zakousnout.",
    "en": "Pearlpea, I'll need to bite down hard.",
    "status": "draft"
   },
@@ -122236,7 +122236,7 @@
    "status": "draft"
   },
   "/objects/floran/huntinggroundtorch/huntinggroundtorch.object|/description": {
-   "cs": "Stojící pochodeň. Osvětluje obří bestii, která tě chystá sežrat.",
+   "cs": "Stojící pochodeň. Osvětluje obří bestii, která se tě chystá sežrat.",
    "en": "A standing torch. Illuminates the giant beast about to eat you.",
    "status": "draft"
   },
@@ -122461,7 +122461,7 @@
    "status": "draft"
   },
   "/objects/floran/huntingpike2/huntingpike2.object|/description": {
-   "cs": "Lebka na kůlu. Floranova oblíbenost.",
+   "cs": "Lebka na kůlu. Floranova oblíbená dekorace.",
    "en": "A skull on a pike. A Floran favourite.",
    "status": "draft"
   },
@@ -123406,7 +123406,7 @@
    "status": "draft"
   },
   "/objects/floran/plantbiolight/plantbiolight.object|/description": {
-   "cs": "Toto organické světlo jemně mihotá.",
+   "cs": "Toto organické světlo jemně poblikává.",
    "en": "This organic light flickers softly.",
    "status": "draft"
   },
@@ -124081,7 +124081,7 @@
    "status": "draft"
   },
   "/objects/floran/plantorb/plantorb.object|/description": {
-   "cs": "Zářící koule. Vypadá to, že je uvnitř místo na úložný prostor.",
+   "cs": "Zářící koule. Vypadá to, že se do ní dají ukládat věci.",
    "en": "A glowing orb. It looks like there's room to store things inside.",
    "status": "draft"
   },
@@ -124261,7 +124261,7 @@
    "status": "draft"
   },
   "/objects/floran/plantrack/plantrack.object|/description": {
-   "cs": "Vězeňský mučicí skřipec. Dá se říct, že to bolí.",
+   "cs": "Vězeňský mučicí skřipec. Není těžké uhodnout, že by to bolelo.",
    "en": "A prison torture rack. It's not a stretch to say this would hurt.",
    "status": "draft"
   },
@@ -124621,7 +124621,7 @@
    "status": "draft"
   },
   "/objects/floran/plantvolcano1/plantvolcano1.object|/description": {
-   "cs": "Malý sopečný gejzír. Vypadá horce.",
+   "cs": "Malý sopečný gejzír. Vypadá žhavě.",
    "en": "A small volcanic geyser. It looks hot.",
    "status": "draft"
   },
@@ -126611,7 +126611,7 @@
    "status": "draft"
   },
   "/objects/generic/darkcomputer/darkcomputer.object|/description": {
-   "cs": "Zastaralý počítačový terminál s sytě rudým displejem.",
+   "cs": "Zastaralý počítačový terminál se sytě rudým displejem.",
    "en": "An antiquated computer terminal, with a deep red display.",
    "status": "draft"
   },
@@ -126926,7 +126926,7 @@
    "status": "draft"
   },
   "/objects/generic/fairylights/fairylights.object|/description": {
-   "cs": "Řetěz drobných, blikotavých pohádkových světýlek.",
+   "cs": "Krm ta zvířata!",
    "en": "A string of small, twinkling fairy lights.",
    "status": "draft"
   },
@@ -127061,7 +127061,7 @@
    "status": "draft"
   },
   "/objects/generic/flagapex/flagapex.object|/description": {
-   "cs": "Apexská vlajka. Symbol Miniknogů. Stisknutím ^green;[E]^white; si uložíš místo pro teleportaci.",
+   "cs": "Apexská vlajka. Symbol Miniknogu. Stisknutím ^green;[E]^white; si uložíš místo pro teleportaci.",
    "en": "An Apex flag. The symbol of the Miniknog. Use ^green;[E]^white; to bookmark a teleportation location.",
    "status": "draft"
   },
@@ -127551,7 +127551,7 @@
    "status": "draft"
   },
   "/objects/generic/fountain1/fountain1.object|/description": {
-   "cs": "Krásná kamenná fontána. Voda vypadá osvěžujícím dojmem.",
+   "cs": "Krásná kamenná fontána. Voda vypadá osvěžující.",
    "en": "A beautiful stone fountain. The water looks refreshing.",
    "status": "draft"
   },
@@ -130636,7 +130636,7 @@
    "status": "draft"
   },
   "/objects/generic/teacup1/teacup1.object|/description": {
-   "cs": "Parný šálek Earl Greye.",
+   "cs": "Šálek Earl Greye, z něhož stoupá pára.",
    "en": "A steaming cup of Earl Grey.",
    "status": "draft"
   },
@@ -131161,7 +131161,7 @@
    "status": "draft"
   },
   "/objects/generic/trophybronze/trophybronze.object|/description": {
-   "cs": "Na plaketě stojí „Ne všechno, co je zlaté, se třpytí. Uděleno za hrdinné vítězství.“.",
+   "cs": "Na plaketě stojí „Ne všechno, co je zlaté, se třpytí. Uděleno za hrdinné vítězství.“",
    "en": "The plaque reads \"All that is gold does not glitter. Awarded for a heroic victory.\".",
    "status": "draft"
   },
@@ -131186,7 +131186,7 @@
    "status": "draft"
   },
   "/objects/generic/trophygold/trophygold.object|/description": {
-   "cs": "Na plaketě stojí „Uděleno těm, kdo projdou ohněm boje bez popálení.“.",
+   "cs": "Na plaketě stojí „Uděleno těm, kdo projdou ohněm boje bez popálení.“",
    "en": "The plaque reads \"Awarded to those who can pass through the fire of combat unburned.\".",
    "status": "draft"
   },
@@ -131211,7 +131211,7 @@
    "status": "draft"
   },
   "/objects/generic/trophysilver/trophysilver.object|/description": {
-   "cs": "Na plaketě stojí „Uděleno těm, kdo se dokážou postavit síle přírody.“.",
+   "cs": "Na plaketě stojí „Uděleno těm, kdo se dokážou postavit síle přírody.“",
    "en": "The plaque reads \"Awarded to those who can challenge nature's power.\".",
    "status": "draft"
   },
@@ -132681,7 +132681,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenelevator/woodenelevatorlong.object|/description": {
-   "cs": "Tento jednoduchý dřevěný výtah funguje na kladkový systém.",
+   "cs": "Tento jednoduchý dřevěný výtah funguje na principu kladek.",
    "en": "This simple wooden elevator operates on a pulley system.",
    "status": "draft"
   },
@@ -132726,7 +132726,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenelevator/woodenelevatorshort.object|/description": {
-   "cs": "Tento jednoduchý dřevěný výtah funguje na kladkový systém.",
+   "cs": "Tento jednoduchý dřevěný výtah funguje na principu kladek.",
    "en": "This simple wooden elevator operates on a pulley system.",
    "status": "draft"
   },
@@ -133221,7 +133221,7 @@
    "status": "draft"
   },
   "/objects/generic/woodsupport/woodsupport.object|/description": {
-   "cs": "Obnošený dřevěný nosník.",
+   "cs": "Opotřebovaný dřevěný nosník.",
    "en": "A worn wooden support.",
    "status": "draft"
   },
@@ -135031,7 +135031,7 @@
    "status": "draft"
   },
   "/objects/glitch/hayroll/hayroll.object|/description": {
-   "cs": "Svinutá balíková role sena.",
+   "cs": "Svinutá role sena.",
    "en": "A rolled up bale of hay.",
    "status": "draft"
   },
@@ -135481,7 +135481,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievalarmorswitch/medievalarmorswitch.object|/description": {
-   "cs": "Lesklá zbroj stojí odhodlaně. Hmm... Štít vypadá uvolněně.",
+   "cs": "Lesklá zbroj stojí odhodlaně. Hmm... Štít vypadá viklavě.",
    "en": "Shiny armour stands resolute. Hmm... The shield looks loose.",
    "status": "draft"
   },
@@ -136336,7 +136336,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievaldresser/medievaldresser.object|/description": {
-   "cs": "Tato komoda zatuchle voní. Nevypadá moc čistě.",
+   "cs": "Tato komoda zatuchle zapáchá. Nevypadá moc čistě.",
    "en": "This dresser has a musty smell. It doesn't look very clean.",
    "status": "draft"
   },
@@ -142666,7 +142666,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerconsole3/bunkerconsole3.object|/description": {
-   "cs": "Vypadá to jako obrazovka plná osobních poznámek.",
+   "cs": "Vypadá to jako obrazovka plná personálních poznámek.",
    "en": "It looks like a screen full of personnel memos.",
    "status": "draft"
   },
@@ -147011,7 +147011,7 @@
    "status": "draft"
   },
   "/objects/hylotl/airlockdoor/airlockdoor.object|/description": {
-   "cs": "Pevné dveře vzduchové komory.",
+   "cs": "Pevné dveře přechodové komory.",
    "en": "A sturdy airlock door.",
    "status": "draft"
   },
@@ -147031,7 +147031,7 @@
    "status": "draft"
   },
   "/objects/hylotl/airlockdoor/airlockdoor.object|/hylotlDescription": {
-   "cs": "Tyto dveře vzduchové komory poskytují prvotřídní zabezpečení.",
+   "cs": "Tyto dveře přechodové komory poskytují prvotřídní zabezpečení.",
    "en": "This airlock door provides top-notch security.",
    "status": "draft"
   },
@@ -147041,12 +147041,12 @@
    "status": "draft"
   },
   "/objects/hylotl/airlockdoor/airlockdoor.object|/shortdescription": {
-   "cs": "Přetlakové dveře vzduchové komory",
+   "cs": "Přetlakové dveře přechodové komory",
    "en": "Pressurised Airlock Door",
    "status": "draft"
   },
   "/objects/hylotl/airlockhatch/airlockhatch.object|/apexDescription": {
-   "cs": "Obrovský poklop vzduchové komory. Pevný.",
+   "cs": "Obrovský poklop přechodové komory. Pevný.",
    "en": "A great big airlock hatch. Sturdy.",
    "status": "draft"
   },
@@ -147056,7 +147056,7 @@
    "status": "draft"
   },
   "/objects/hylotl/airlockhatch/airlockhatch.object|/description": {
-   "cs": "Pevný poklop vzduchové komory.",
+   "cs": "Pevný poklop přechodové komory.",
    "en": "A sturdy airlock hatch.",
    "status": "draft"
   },
@@ -147076,7 +147076,7 @@
    "status": "draft"
   },
   "/objects/hylotl/airlockhatch/airlockhatch.object|/hylotlDescription": {
-   "cs": "Tento poklop vzduchové komory poskytuje prvotřídní zabezpečení.",
+   "cs": "Tento poklop přechodové komory poskytuje prvotřídní zabezpečení.",
    "en": "This airlock hatch provides top-notch security.",
    "status": "draft"
   },
@@ -147086,7 +147086,7 @@
    "status": "draft"
   },
   "/objects/hylotl/airlockhatch/airlockhatch.object|/shortdescription": {
-   "cs": "Přetlakový poklop vzduchové komory",
+   "cs": "Přetlakový poklop přechodové komory",
    "en": "Pressurised Airlock Hatch",
    "status": "draft"
   },
@@ -149256,7 +149256,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlclassicchair/hylotlclassicchair.object|/description": {
-   "cs": "Vysoce postavená dřevěná židle, je určena pro významné osobnosti?",
+   "cs": "Honosná dřevěná židle, nejspíš určená pro významné osobnosti.",
    "en": "A high-class wooden chair, is it intended for important figures.",
    "status": "draft"
   },
@@ -149346,7 +149346,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlclassicgong/hylotlclassicgong.object|/description": {
-   "cs": "Hele, ten gong má velkou skulinu... ach. Aha, už vidím. Je to leknín.",
+   "cs": "Hele, ten gong má velký ulomený kousek... ach. Aha, už vidím. Je to leknín.",
    "en": "Hey, this gong has a big chip in it... oh. Oh, I see. It's a lily pad.",
    "status": "draft"
   },
@@ -149571,7 +149571,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlconsole/hylotlconsole.object|/description": {
-   "cs": "Dotyková konzole s plno zábavnými tlačítky.",
+   "cs": "Dotyková konzole s hromadou zábavných tlačítek.",
    "en": "A touch-screen console with all sorts of fun buttons.",
    "status": "draft"
   },
@@ -149806,7 +149806,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlfloorornament/hylotlfloorornament.object|/description": {
-   "cs": "Nějaká podlahová ozdoba. Uvnitř se víří žabí potěr.",
+   "cs": "Nějaká podlahová ozdoba. Uvnitř se víří žabí jikry.",
    "en": "It's some sort of floor ornament. Frog spawn swirls inside.",
    "status": "draft"
   },
@@ -150391,7 +150391,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlmovieposter3/hylotlmovieposter3.object|/description": {
-   "cs": "Zarámovaný plakát ke kontroverzní romantické komedii „10 věcí, které nesnáším na Floranech“.",
+   "cs": "Zarámovaný plakát ke kontroverznímu romantickému filmu „10 věcí, které nesnáším na Floranech“.",
    "en": "A framed poster from the controversial romance film \"10 Things I Hate About Florans\".",
    "status": "draft"
   },
@@ -150751,7 +150751,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlshojidoor/hylotlshojidoor.object|/description": {
-   "cs": "Sítěné dveře šódži.",
+   "cs": "Posuvné dveře shoji.",
    "en": "A shoji screen door.",
    "status": "draft"
   },
@@ -151156,7 +151156,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsign2o/hylotlsign2o.object|/description": {
-   "cs": "Vypadá to jako slovo „kvok“, ale zjevně to znamená něco úplně jiného.",
+   "cs": "Vypadá to jako slovo „kuňk“, ale zjevně to znamená něco úplně jiného.",
    "en": "It looks like the word 'croak', but apparently it means something completely different.",
    "status": "draft"
   },
@@ -151291,7 +151291,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsign3o/hylotlsign3o.object|/description": {
-   "cs": "Cedule vyzývající Hylotly, aby sbírali potěr z povrchu.",
+   "cs": "Cedule vyzývající Hylotly, aby sbírali jikry z povrchu.",
    "en": "A sign seeking Hylotl to collect spawn from the surface.",
    "status": "draft"
   },
@@ -152686,7 +152686,7 @@
    "status": "draft"
   },
   "/objects/hylotl/ornatetorch/ornatetorch.object|/description": {
-   "cs": "Tato zdobená lampa jemně mihotá.",
+   "cs": "Tato zdobená lampa jemně poblikává.",
    "en": "This ornate lamp flickers softly.",
    "status": "draft"
   },
@@ -153766,7 +153766,7 @@
    "status": "draft"
   },
   "/objects/microformer/giantflowers/microformergiantflowers.object|/description": {
-   "cs": "Přemění oblast planety na záplatu obřích květin.",
+   "cs": "Přemění oblast planety na porost obřích květin.",
    "en": "Transforms an area of a planet into a patch of giant flowers.",
    "status": "draft"
   },
@@ -153786,7 +153786,7 @@
    "status": "draft"
   },
   "/objects/microformer/luminouscaves/microformerluminouscaves.object|/description": {
-   "cs": "Přemění oblast planety na lepkavou záplatu zářících hub.",
+   "cs": "Přemění oblast planety na lepkavý porost zářících hub.",
    "en": "Transforms an area of a planet into a sticky patch of glowing mushrooms.",
    "status": "draft"
   },
@@ -153796,7 +153796,7 @@
    "status": "draft"
   },
   "/objects/microformer/mushrooms/microformermushrooms.object|/description": {
-   "cs": "Přemění oblast planety na záplatu pórovité plísně a obřích muchomůrek.",
+   "cs": "Přemění oblast planety na porost houbovité hmoty a obřích muchomůrek.",
    "en": "Transforms an area of a planet into a patch of spongey fungus and giant toadstools.",
    "status": "draft"
   },
@@ -154186,7 +154186,7 @@
    "status": "draft"
   },
   "/objects/mission/bossweb/bossweb.object|/description": {
-   "cs": "Síť Ixodoomu.",
+   "cs": "Pavučina Ixodoomu.",
    "en": "The web of the Ixodoom.",
    "status": "draft"
   },
@@ -154486,7 +154486,7 @@
    "status": "draft"
   },
   "/objects/mission/caveart5/caveart5.object|/description": {
-   "cs": "Jeskynní umění zobrazující obět.",
+   "cs": "Jeskynní umění zobrazující oběť.",
    "en": "Cave art depicting an offering.",
    "status": "draft"
   },
@@ -154531,7 +154531,7 @@
    "status": "draft"
   },
   "/objects/mission/checkpoint/checkpoint.object|/description": {
-   "cs": "Pokud zemřeš, obživneš na tomto místě.",
+   "cs": "Pokud zemřeš, znovu se objevíš na tomto místě.",
    "en": "If you die, you will respawn at this location.",
    "status": "draft"
   },
@@ -155021,7 +155021,7 @@
    "status": "draft"
   },
   "/objects/mission/graffiti-thewayisblocked/thewayisblocked.object|/description": {
-   "cs": "Graffiti zpráva.",
+   "cs": "Graffiti se vzkazem.",
    "en": "A graffiti message.",
    "status": "draft"
   },
@@ -155066,7 +155066,7 @@
    "status": "draft"
   },
   "/objects/mission/graffiti-turnback/turnback.object|/description": {
-   "cs": "Graffiti cedule.",
+   "cs": "Graffiti jako cedule.",
    "en": "A graffiti sign.",
    "status": "draft"
   },
@@ -155111,7 +155111,7 @@
    "status": "draft"
   },
   "/objects/mission/hangingguardian/hangingguardian.object|/description": {
-   "cs": "Tento lustr je z kované oceli. Vypadá drahý.",
+   "cs": "Tento lustr je z kovaného železa. Vypadá drahý.",
    "en": "This chandelier is made of wrought-iron. It looks expensive.",
    "status": "draft"
   },
@@ -157851,7 +157851,7 @@
    "status": "draft"
   },
   "/objects/neon/neonlamppost/neonlamppost.object|/description": {
-   "cs": "Purpurový pouliční lampový sloup. Pro viditelnost to není nejlepší barva, ale vypadá skvěle.",
+   "cs": "Purpurový sloup pouliční lampy. Pro viditelnost to není nejlepší barva, ale vypadá skvěle.",
    "en": "A magenta street lamp post. Not the best colour for visibility, but it sure looks cool.",
    "status": "draft"
   },
@@ -158906,7 +158906,7 @@
    "status": "draft"
   },
   "/objects/novakid/picturestand/picturestand.object|/description": {
-   "cs": "Novinkový stojan na kovbojské fotky.",
+   "cs": "Kuriózní stojan na kovbojské fotky.",
    "en": "A novelty cowboy picture stand.",
    "status": "draft"
   },
@@ -159086,7 +159086,7 @@
    "status": "draft"
   },
   "/objects/novakid/saloondoor/saloondoor.object|/description": {
-   "cs": "Výklopné saloonové dveře, které drží protivné trsy stepního býlí venku.",
+   "cs": "Houpací saloonové dveře, které drží protivné trsy stepního býlí venku.",
    "en": "A swinging saloon door to keep those pesky tumbleweeds outside.",
    "status": "draft"
   },
@@ -159356,7 +159356,7 @@
    "status": "draft"
   },
   "/objects/novakid/saloontable/saloontable.object|/description": {
-   "cs": "Bohatě zašpiněný stůl hodný starého Západu.",
+   "cs": "Bohatě mořený stůl hodný starého Západu.",
    "en": "A richly-stained table fit for an old Western.",
    "status": "draft"
   },
@@ -162236,7 +162236,7 @@
    "status": "draft"
   },
   "/objects/outpost/2stopteleshop/2stopshop.object|/description": {
-   "cs": "Tenhle obchod nabízí osobní teleportéry v různých stylech.",
+   "cs": "Tenhle obchod nabízí osobní teleportéry v různých provedeních.",
    "en": "This shop offers personal teleporters in a variety of styles.",
    "status": "draft"
   },
@@ -163121,7 +163121,7 @@
    "status": "draft"
   },
   "/objects/outpost/infinityexpress/infinityexpress.object|/description": {
-   "cs": "Mezigalaktický obchod s potravinami. Vypadá jako ideální místo k zásobení.",
+   "cs": "Mezigalaktická večerka. Vypadá jako ideální místo k zásobení.",
    "en": "An intergalactic convenience store. It seems an ideal place to stock up.",
    "status": "draft"
   },
@@ -163986,7 +163986,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostcargocrate/outpostcargocrate.object|/description": {
-   "cs": "Bedna s nákladem. S jakým? Kdo ví.",
+   "cs": "Bedna s nákladem. Jakým? Kdo ví.",
    "en": "A crate containing cargo. What cargo? Who knows.",
    "status": "draft"
   },
@@ -164536,7 +164536,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostkeypad/outpostkeypad.object|/description": {
-   "cs": "Klávesnice.",
+   "cs": "Číselník.",
    "en": "A keypad.",
    "status": "draft"
   },
@@ -166251,7 +166251,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlab.object|/description": {
-   "cs": "Vybavení tech laboratoře.",
+   "cs": "Vybavení laboratoře techů.",
    "en": "Tech lab equipment.",
    "status": "draft"
   },
@@ -166296,7 +166296,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/description": {
-   "cs": "Technické konzole nakoupíš přes toto rozhraní.",
+   "cs": "Konzole techů nakoupíš přes toto rozhraní.",
    "en": "Purchase tech consoles using this interface.",
    "status": "draft"
   },
@@ -166351,7 +166351,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1offline.object|/description": {
-   "cs": "Automat na technické konzole mimo provoz.",
+   "cs": "Nefunkční automat na konzole techů.",
    "en": "Offline tech console dispenser.",
    "status": "draft"
   },
@@ -166396,7 +166396,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole2.object|/description": {
-   "cs": "Na téhle konzoli si vybavíš svou techniku.",
+   "cs": "Na téhle konzoli si vybavíš své techy.",
    "en": "Equip your tech on this console.",
    "status": "draft"
   },
@@ -166441,7 +166441,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/description": {
-   "cs": "Hologram tech laboratoře",
+   "cs": "Hologram laboratoře techů",
    "en": "Tech lab hologram",
    "status": "draft"
   },
@@ -166486,7 +166486,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabscientist.object|/description": {
-   "cs": "Vědec z tech laboratoře.",
+   "cs": "Vědec z laboratoře techů.",
    "en": "Tech lab scientist.",
    "status": "draft"
   },
@@ -166496,7 +166496,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabscientistshop.object|/description": {
-   "cs": "Obchod vědce z tech laboratoře.",
+   "cs": "Obchod vědce z laboratoře techů.",
    "en": "Tech lab scientist shop.",
    "status": "draft"
   },
@@ -169026,7 +169026,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratebrokenportrait4/protectoratebrokenportrait4.object|/description": {
-   "cs": "Esther Bright, bývalý Velký protektor.",
+   "cs": "Esther Bright, bývalá Velká protektorka.",
    "en": "Esther Bright, former Grand Protector.",
    "status": "draft"
   },
@@ -169071,7 +169071,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratebrokenportrait5/protectoratebrokenportrait5.object|/description": {
-   "cs": "Leda Portia, Velký protektor.",
+   "cs": "Leda Portia, Velká protektorka.",
    "en": "Leda Portia, The Grand Protector.",
    "status": "draft"
   },
@@ -169251,7 +169251,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectorateclock/protectorateclock.object|/description": {
-   "cs": "Mám velmi, velmi zpoždění!",
+   "cs": "Jsem hrozně, hrozně pozdě!",
    "en": "I'm very, very late!",
    "status": "draft"
   },
@@ -172261,7 +172261,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratestorage1/protectoratestorage1.object|/description": {
-   "cs": "Velký stojan se stázovými moduly.",
+   "cs": "Velký stojan se stavovými moduly.",
    "en": "It's a large rack of status pods.",
    "status": "draft"
   },
@@ -172306,7 +172306,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratestorage2/protectoratestorage2.object|/description": {
-   "cs": "Velký stojan se stázovými moduly.",
+   "cs": "Velký stojan se stavovými moduly.",
    "en": "It's a large rack of status pods.",
    "status": "draft"
   },
@@ -172351,7 +172351,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratestorage3/protectoratestorage3.object|/description": {
-   "cs": "Stojan se stázovými moduly a modulovými truhlami.",
+   "cs": "Stojan se stavovými moduly a modulovými truhlami.",
    "en": "It's a rack of status pods and pod chests.",
    "status": "draft"
   },
@@ -178911,7 +178911,7 @@
    "status": "draft"
   },
   "/objects/space/industrialcomputer/industrialcomputer.object|/description": {
-   "cs": "Starý kovový počítačový box. Z jeho zadní strany visí neupravené kabely.",
+   "cs": "Stará kovová počítačová skříň. Z jejích zad visí neupravené kabely.",
    "en": "An old metal computer tower. Untidy cables hang out of its back.",
    "status": "draft"
   },
@@ -180601,7 +180601,7 @@
    "status": "draft"
   },
   "/objects/spawner/pettether/pettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit kapsli na zachycení tvora, která pak připoutá mazlíčka uvnitř svého dosahu.",
+   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -181371,7 +181371,7 @@
    "status": "draft"
   },
   "/objects/teleporter/peacekeeperteleporter/peacekeeperteleporter.object|/description": {
-   "cs": "Tenhle teleportér tě vrátí na velitelství Strážců míru.",
+   "cs": "Tenhle teleportér tě vrátí na velitelství strážců míru.",
    "en": "This teleporter should get you back to the Peacekeeper HQ.",
    "status": "draft"
   },
@@ -181706,7 +181706,7 @@
    "status": "draft"
   },
   "/objects/terraformer/terraformergarden.object|/description": {
-   "cs": "Promění klima planety v svěží mozaiku otevřených luk.",
+   "cs": "Promění klima planety ve svěží mozaiku otevřených luk.",
    "en": "Transforms a planet's climate into a verdant patchwork of open meadows.",
    "status": "draft"
   },
@@ -181736,7 +181736,7 @@
    "status": "draft"
   },
   "/objects/terraformer/terraformersavannah.object|/description": {
-   "cs": "Promění klima planety v vyprahlou step.",
+   "cs": "Promění klima planety ve vyprahlou step.",
    "en": "Transforms a planet's climate into an arid grassland.",
    "status": "draft"
   },
@@ -181766,7 +181766,7 @@
    "status": "draft"
   },
   "/objects/terraformer/terraformertundra.object|/description": {
-   "cs": "Promění klima planety v zmrzlou krajinu sněhu a ledu.",
+   "cs": "Promění klima planety ve zmrzlou krajinu sněhu a ledu.",
    "en": "Transforms a planet's climate into a frozen landscape of snow and ice.",
    "status": "draft"
   },
@@ -182606,7 +182606,7 @@
    "status": "draft"
   },
   "/objects/themed/cabin/cabinstove/cabinstove.object|/description": {
-   "cs": "Malebná kovská kamna, jako stvořená k vaření.",
+   "cs": "Malebná kovová kamna, jako stvořená k vaření.",
    "en": "A quaint metal stove, perfect for cooking.",
    "status": "draft"
   },
@@ -185326,7 +185326,7 @@
    "status": "draft"
   },
   "/objects/themed/outdoor/outdoorstool/outdoorstool.object|/description": {
-   "cs": "Šikovná kovová stolička, vhodná do exteriéru.",
+   "cs": "Elegantní kovová stolička, vhodná do exteriéru.",
    "en": "A smart metal stool, suitable for the outdoors.",
    "status": "draft"
   },
@@ -189371,7 +189371,7 @@
    "status": "draft"
   },
   "/objects/wired/logic/dlatch.object|/description": {
-   "cs": "Západka. Lze ji použít k uložení stavu vodiče.",
+   "cs": "Datová západka. Lze ji použít k uložení stavu vodiče.",
    "en": "A Latch. Can be used to store a wire state.",
    "status": "draft"
   },
@@ -190381,7 +190381,7 @@
    "status": "draft"
   },
   "/objects/wreck/wreckconsole1/wreckconsole1.object|/description": {
-   "cs": "Nemá šanci, že by se tahle věc zapnula.",
+   "cs": "Šance, že se tahle věc zapne, je nulová.",
    "en": "No chance of this thing starting up.",
    "status": "draft"
   },
@@ -190561,7 +190561,7 @@
    "status": "draft"
   },
   "/objects/wreck/wreckdoor/wreckdoor.object|/description": {
-   "cs": "Tyto dveře jsou skoro zrezivělé na zavřeno.",
+   "cs": "Tyto dveře jsou skoro zarezlé zavřené.",
    "en": "This door is almost rusted shut.",
    "status": "draft"
   },
@@ -191146,7 +191146,7 @@
    "status": "draft"
   },
   "/objects/wreck/wreckvat1/wreckvat1.object|/description": {
-   "cs": "Rozbitá nádrž, uvnitř je všechno pokryté zaschlým slizem... Utekl odsud něco?",
+   "cs": "Rozbitá nádrž, uvnitř je všechno pokryté zaschlým slizem... Něco odsud uteklo?",
    "en": "A smashed vat, the inside is covered in dried slime... Did something break out?",
    "status": "draft"
   },
@@ -198896,7 +198896,7 @@
    "status": "draft"
   },
   "/tech/dash/airdash.tech|/description": {
-   "cs": "Úhyb, který lze použít ve vzduchu! Doba obnovy: 0,8 s",
+   "cs": "Dash, který lze použít ve vzduchu! Doba obnovy: 0,8 s",
    "en": "A dash that can be used in the air! Cooldown: 0.8s",
    "status": "draft"
   },
@@ -198906,7 +198906,7 @@
    "status": "draft"
   },
   "/tech/dash/blinkdash.tech|/description": {
-   "cs": "Úhyb, který se mihne kolem pastí a nepřátel! Doba obnovy: 2,5 s",
+   "cs": "Dash, který se mihne kolem pastí a nepřátel! Doba obnovy: 2,5 s",
    "en": "A dash that blinks past traps and enemies! Cooldown: 2.5s",
    "status": "draft"
   },
@@ -198916,7 +198916,7 @@
    "status": "draft"
   },
   "/tech/dash/dash.tech|/description": {
-   "cs": "Dvojitým klepnutím na ^green;[A]^white; nebo ^green;[D] ^white;rychle uhneš! Doba obnovy: 0,8 s",
+   "cs": "Dvojitým klepnutím na ^green;[A]^white; nebo ^green;[D] ^white;rychle provedeš dash! Doba obnovy: 0,8 s",
    "en": "Double tap ^green;[A]^white; or ^green;[D] ^white;to quickly dash! Cooldown: 0.8s",
    "status": "draft"
   },
@@ -198946,7 +198946,7 @@
    "status": "draft"
   },
   "/tech/distortionsphere/sonicsphere.tech|/description": {
-   "cs": "Podržením ^green;[F] ^white;se přeměníš a provedeš úhyb v podobě koule!",
+   "cs": "Podržením ^green;[F] ^white;se přeměníš a provedeš dash v podobě koule!",
    "en": "Perform a sphere dash by holding ^green;[F] ^white;to transform!",
    "status": "draft"
   },
@@ -199726,7 +199726,7 @@
    "status": "draft"
   },
   "/tiles/materials/cheapwallpaper.material|/description": {
-   "cs": "Levná, vkusu prostá tapeta.",
+   "cs": "Levná, nevkusná tapeta.",
    "en": "Cheap, tacky wallpaper.",
    "status": "draft"
   },
@@ -200181,7 +200181,7 @@
    "status": "draft"
   },
   "/tiles/materials/dermisblock.material|/description": {
-   "cs": "Masitá hmota s tlustou, houževnatě vypadající kůží.",
+   "cs": "Masitá hmota s tlustou, na pohled houževnatou kůží.",
    "en": "A fleshy mass with some thick, tough looking skin.",
    "status": "draft"
   },
@@ -200726,7 +200726,7 @@
    "status": "draft"
   },
   "/tiles/materials/hazard.material|/description": {
-   "cs": "Tento vzor napovídá opatrnost.",
+   "cs": "Tento vzor vybízí k opatrnosti.",
    "en": "This pattern suggests caution.",
    "status": "draft"
   },
@@ -200801,7 +200801,7 @@
    "status": "draft"
   },
   "/tiles/materials/hellstone.material|/description": {
-   "cs": "Fuj, masitě vypadající materiál!",
+   "cs": "Fuj, materiál jako z masa!",
    "en": "Eww, a fleshy looking material!",
    "status": "draft"
   },
@@ -200851,7 +200851,7 @@
    "status": "draft"
   },
   "/tiles/materials/homewalls1.material|/description": {
-   "cs": "Pěkně natřená cihlová práce.",
+   "cs": "Pěkně natřené cihlové zdivo.",
    "en": "Nicely painted brickwork.",
    "status": "draft"
   },
@@ -201471,7 +201471,7 @@
    "status": "draft"
   },
   "/tiles/materials/ornateflooring.material|/description": {
-   "cs": "Líbezné zdobené podlahy.",
+   "cs": "Líbezná zdobená podlaha.",
    "en": "Delightful ornate flooring.",
    "status": "draft"
   },
@@ -201991,7 +201991,7 @@
    "status": "draft"
   },
   "/tiles/materials/redtoyblock.material|/description": {
-   "cs": "Velká stohovatelná hračka z kostek.",
+   "cs": "Velká stohovatelná stavebnicová kostka.",
    "en": "A large stackable toy block.",
    "status": "draft"
   },
@@ -202841,7 +202841,7 @@
    "status": "draft"
   },
   "/tiles/materials/slopedpolygon.material|/description": {
-   "cs": "Zvláštní materiál z \"tvrdého světla\".",
+   "cs": "Zvláštní materiál z „tvrdého světla“.",
    "en": "A curious material made of \"Hard Light\".",
    "status": "draft"
   },
@@ -203536,7 +203536,7 @@
    "status": "draft"
   },
   "/tiles/materials/wallpaper.material|/description": {
-   "cs": "Elegantní tapeta, dokonalá dokončovací vrstva.",
+   "cs": "Elegantní tapeta, dokonalý závěrečný dotek.",
    "en": "Some classy wallpaper, the perfect finishing touch.",
    "status": "draft"
   },
@@ -203736,7 +203736,7 @@
    "status": "draft"
   },
   "/tiles/materials/woodpanelling.material|/description": {
-   "cs": "Tohle dřevěné obložení bylo v dávné době hit.",
+   "cs": "Tohle dřevěné obložení bývalo v dávné době v módě.",
    "en": "This wood panelling was fashionable in a distant era.",
    "status": "draft"
   },
@@ -203886,7 +203886,7 @@
    "status": "draft"
   },
   "/tiles/platforms/goldenplatform.material|/description": {
-   "cs": "Pro skutečně nákladné vkusy plošina ze zlata.",
+   "cs": "Pro opravdu přepychové vkusy plošina ze zlata.",
    "en": "For the truly opulent, a platform made from gold.",
    "status": "draft"
   },

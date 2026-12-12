@@ -6636,7 +6636,7 @@
    "status": "draft"
   },
   "/items/active/shields/rimdwellershield.activeitem|/description": {
-   "cs": "^gray;Plátový kovový štít vyrobený někde v Rim.",
+   "cs": "^gray;Plátový kovový štít vyrobený někde na Okraji.",
    "en": "^gray;A plated metal shield produced somewhere in the Rim.",
    "status": "draft"
   },
@@ -6826,7 +6826,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/alliancerailplatform.activeitem|/description": {
-   "cs": "Postav samohybnou plošinu, která jezdí po kolejích.",
+   "cs": "Polož samohybnou plošinu, která jezdí po kolejích.",
    "en": "Place a self-propelled platform that follows rails.",
    "status": "draft"
   },
@@ -6846,7 +6846,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/avikanrailplatform.activeitem|/description": {
-   "cs": "Postav samohybnou plošinu, která jezdí po kolejích.",
+   "cs": "Polož samohybnou plošinu, která jezdí po kolejích.",
    "en": "Place a self-propelled platform that follows rails.",
    "status": "draft"
   },
@@ -6866,7 +6866,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/railplatform/trinkrailplatform.activeitem|/description": {
-   "cs": "Postav samohybnou plošinu, která jezdí po kolejích.",
+   "cs": "Polož samohybnou plošinu, která jezdí po kolejích.",
    "en": "Place a self-propelled platform that follows rails.",
    "status": "draft"
   },
@@ -7461,7 +7461,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/alliance/generated/thea-wrench/thea-wrench.activeitem|/description": {
-   "cs": "^gray;Klíč.",
+   "cs": "^gray;Montážní klíč.",
    "en": "^gray;A wrench.",
    "status": "draft"
   },
@@ -7661,7 +7661,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/avikanprod.activeitem|/description": {
-   "cs": "^gray;Elektrický obušek vydávaný mírotvůrcům Vanguard.",
+   "cs": "^gray;Elektrický obušek vydávaný strážcům míru Vanguard.",
    "en": "^gray;An electric prod issued to Vanguard peacekeepers.",
    "status": "draft"
   },
@@ -7911,7 +7911,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/avikan/generated/avikan-wrench/avikan-wrench.activeitem|/description": {
-   "cs": "^gray;Avikanský klíč.",
+   "cs": "^gray;Avikanský montážní klíč.",
    "en": "^gray;An Avikan wrench.",
    "status": "draft"
   },
@@ -8246,7 +8246,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/thelean/tendril/thelean-tendril.activeitem|/description": {
-   "cs": "Theleané mohou vysunout své elektrické chapadla a útočit na nepřátele.",
+   "cs": "Theleané mohou vysunout svá elektrická chapadla a útočit na nepřátele.",
    "en": "Theleans can extend their electric tendrils to attack enemies.",
    "status": "draft"
   },
@@ -8416,7 +8416,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/trink/trink-wrench/trink-wrench.activeitem|/description": {
-   "cs": "^gray;Trinkijský klíč.",
+   "cs": "^gray;Trinkijský montážní klíč.",
    "en": "^gray;A Trinkian wrench.",
    "status": "draft"
   },
@@ -8616,7 +8616,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/unique/razaara/akkimari-razaara.activeitem|/description": {
-   "cs": "^orange;Žiletkově ostrá víricí čepel, která snadno prořízne maso i kost.",
+   "cs": "^orange;Žiletkově ostrá vířící čepel, která snadno prořízne maso i kost.",
    "en": "^orange;A razor-sharp whirlblade that slices through flesh and bone with ease.",
    "status": "draft"
   },
@@ -9236,7 +9236,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/alliance/manufactured/bow/aae/thea-aaebow1.activeitem|/description": {
-   "cs": "^gray;Získává z monster maso a další zboží.",
+   "cs": "^gray;Získává z příšer maso a další zboží.",
    "en": "^gray;Harvests meat and other goods from monsters.",
    "status": "draft"
   },
@@ -9246,7 +9246,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/alliance/manufactured/bow/aae/thea-aaebow2.activeitem|/description": {
-   "cs": "^gray;Získává z monster maso a další zboží.",
+   "cs": "^gray;Získává z příšer maso a další zboží.",
    "en": "^gray;Harvests meat and other goods from monsters.",
    "status": "draft"
   },
@@ -9576,7 +9576,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/alliance/tiered/bow/thea-tier1bow.activeitem|/description": {
-   "cs": "^gray;Získává z monster maso a další zboží.",
+   "cs": "^gray;Získává z příšer maso a další zboží.",
    "en": "^gray;Harvests meat and other goods from monsters.",
    "status": "draft"
   },
@@ -9826,7 +9826,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikan-harpoongun/avikan-harpoongun.activeitem|/description": {
-   "cs": "^gray;Získává z monster kosti a kůži.",
+   "cs": "^gray;Získává z příšer kosti a kůži.",
    "en": "^gray;Harvests monster bones and leather.",
    "status": "draft"
   },
@@ -9916,7 +9916,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-bonecrossbow/avikan-bonecrossbow.activeitem|/description": {
-   "cs": "^gray;Kuše vyrobená k lovu. Získává z monster kosti a kůže.^reset;",
+   "cs": "^gray;Kuše vyrobená k lovu. Získává z příšer kosti a kůže.^reset;",
    "en": "^gray;A crossbow made for hunting. It harvests monsters bones and hides.^reset;",
    "status": "draft"
   },
@@ -9926,7 +9926,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-clanbow/avikan-clanbow.activeitem|/description": {
-   "cs": "^gray;Chlouba klanu, slouží k získávání částí monster.",
+   "cs": "^gray;Chlouba klanu, slouží k získávání částí příšer.",
    "en": "^gray;The pride of the clan, used to harvest monster parts.",
    "status": "draft"
   },
@@ -9936,7 +9936,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-nomadabow/avikan-nomadabow.activeitem|/description": {
-   "cs": "^gray;Slouží k získávání kostí a kůží z monster.",
+   "cs": "^gray;Slouží k získávání kostí a kůží z příšer.",
    "en": "^gray;Used to harvest monster bones and hides.",
    "status": "draft"
   },
@@ -9946,7 +9946,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-nomadacrossbow/avikan-nomadacrossbow.activeitem|/description": {
-   "cs": "^gray;Kuše vyrobená Nomadou. Získává z monster kosti a kůže.",
+   "cs": "^gray;Kuše vyrobená Nomadou. Získává z příšer kosti a kůže.",
    "en": "^gray;A Nomada-built crossbow. It harvests monsters bones and hides.",
    "status": "draft"
   },
@@ -9956,7 +9956,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-nomadashortbow/avikan-nomadashortbow.activeitem|/description": {
-   "cs": "^gray;Lehký a rychlý luk k získávání částí monster.",
+   "cs": "^gray;Lehký a rychlý luk k získávání částí příšer.",
    "en": "^gray;A light and quick bow for harvesting monster parts.",
    "status": "draft"
   },
@@ -9966,7 +9966,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-tier1bow/avikan-tier1bow.activeitem|/description": {
-   "cs": "^gray;Slouží k získávání kostí a kůží z monster.",
+   "cs": "^gray;Slouží k získávání kostí a kůží z příšer.",
    "en": "^gray;Used to harvest monster bones and hides.",
    "status": "draft"
   },
@@ -9976,7 +9976,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/avikan/avikanbows/avikan-tier3bow/avikan-tier3bow.activeitem|/description": {
-   "cs": "^gray;Slouží k získávání kostí a kůží z monster.",
+   "cs": "^gray;Slouží k získávání kostí a kůží z příšer.",
    "en": "^gray;Used to harvest monster bones and hides.",
    "status": "draft"
   },
@@ -10086,7 +10086,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/droden/violated/droden-violatedrifle.activeitem|/description": {
-   "cs": "^gray;Hacknutá drodenská útočná puška.",
+   "cs": "^gray;Nabouraná drodenská útočná puška.",
    "en": "^gray;A hacked Droden Assault Rifle.",
    "status": "draft"
   },
@@ -12306,7 +12306,7 @@
    "status": "draft"
   },
   "/items/armors/akkimari/decorative/akkimari-rebreather/akkimari-rebreather.head|/description": {
-   "cs": "^green;Akkimari. ^white;Respirátor, který Akkimari umožňuje dýchat na cizích planetách.",
+   "cs": "^green;Akkimari. ^white;Respirátor, který umožňuje Akkimarům dýchat na cizích planetách.",
    "en": "^green;Akkimari. ^white;A rebreather built to allow the Akkimari to breathe on alien planets.",
    "status": "draft"
   },
@@ -12776,7 +12776,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-council/avikan-council.chest|/description": {
-   "cs": "^green;Avikané. ^white;Kožené obvazy, které nosí úředníci Nomada.",
+   "cs": "^green;Avikané. ^white;Kožená ovinutí, která nosí úředníci Nomady.",
    "en": "^green;Avikan. ^white;Leather wraps worn by Nomada officials.",
    "status": "draft"
   },
@@ -12786,7 +12786,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-council/avikan-council.head|/description": {
-   "cs": "^green;Avikané. ^white;Kožený plášť, který nosí úředníci Nomada.",
+   "cs": "^green;Avikané. ^white;Kožený plášť, který nosí úředníci Nomady.",
    "en": "^green;Avikan. ^white;A leather cloak worn by Nomada officials.",
    "status": "draft"
   },
@@ -12796,7 +12796,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-council/avikan-council.legs|/description": {
-   "cs": "^green;Avikané. ^white;Kožená sukně, kterou nosí úředníci Nomada.",
+   "cs": "^green;Avikané. ^white;Kožená sukně, kterou nosí úředníci Nomady.",
    "en": "^green;Avikan. ^white;A leather skirt worn by Nomada officials.",
    "status": "draft"
   },
@@ -12886,7 +12886,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-merchant/avikan-merchant.chest|/description": {
-   "cs": "^green;Avikané. ^white;Zdobená kožená košile, kterou preferují pouštní obchodníci.",
+   "cs": "^green;Avikané. ^white;Zdobená kožená košile, oblíbená u pouštních obchodníků.",
    "en": "^green;Avikan. ^white;A decorated leather shirt, preferred by the merchants of the desert.",
    "status": "draft"
   },
@@ -12906,7 +12906,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-merchant/avikan-merchant.legs|/description": {
-   "cs": "^green;Avikané. ^white;Zdobená kožená sukně, kterou preferují pouštní obchodníci.",
+   "cs": "^green;Avikané. ^white;Zdobená kožená sukně, oblíbená u pouštních obchodníků.",
    "en": "^green;Avikan. ^white;A decorated leather skirt, favoured by merchants of the desert.",
    "status": "draft"
   },
@@ -12916,7 +12916,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-modern/avikan-modern.chest|/description": {
-   "cs": "^green;Avikané. ^white;Kožené obvazy, které nosí civilisté Nomada.",
+   "cs": "^green;Avikané. ^white;Kožená ovinutí, která nosí civilisté Nomady.",
    "en": "^green;Avikan. ^white;Leather wraps worn by Nomada civilians.",
    "status": "draft"
   },
@@ -12926,7 +12926,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-modern/avikan-modern.head|/description": {
-   "cs": "^green;Avikané. ^white;Kožený plášť, který nosí civilisté Nomada.",
+   "cs": "^green;Avikané. ^white;Kožený plášť, který nosí civilisté Nomady.",
    "en": "^green;Avikan. ^white;A leather cloak worn by Nomada civilians.",
    "status": "draft"
   },
@@ -12936,7 +12936,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-modern/avikan-modern.legs|/description": {
-   "cs": "^green;Avikané. ^white;Kožená sukně, kterou nosí civilisté Nomada.",
+   "cs": "^green;Avikané. ^white;Kožená sukně, kterou nosí civilisté Nomady.",
    "en": "^green;Avikan. ^white;A leather skirt worn by Nomada civilians.",
    "status": "draft"
   },
@@ -12946,7 +12946,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-nomadic/avikan-nomadic.chest|/description": {
-   "cs": "^green;Avikané. ^white;Kožené obvazy chránící před pouštními větry. Oblíbené mezi nomády z kadavanských pouští.",
+   "cs": "^green;Avikané. ^white;Kožená ovinutí chránící před pouštními větry. Oblíbená mezi nomády z kadavanských pouští.",
    "en": "^green;Avikan. ^white;Leather wraps to protect against desert winds. Favoured by the nomads of the Kadavan deserts.",
    "status": "draft"
   },
@@ -12976,7 +12976,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-scribe/avikan-scribe.chest|/description": {
-   "cs": "^green;Avikané. ^white;Náhrdelník, který nosí písaři Nomada.",
+   "cs": "^green;Avikané. ^white;Náhrdelník, který nosí písaři Nomady.",
    "en": "^green;Avikan. ^white;A necklace worn by scribes of the Nomada.",
    "status": "draft"
   },
@@ -12986,7 +12986,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-scribe/avikan-scribe.head|/description": {
-   "cs": "^green;Avikané. ^white;Průhledné brýle, které nosí písaři Nomada.",
+   "cs": "^green;Avikané. ^white;Průhledné brýle, které nosí písaři Nomady.",
    "en": "^green;Avikan. ^white;A pair of clear goggles worn by scribes of the Nomada.",
    "status": "draft"
   },
@@ -12996,7 +12996,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/clothes/avikan-scribe/avikan-scribe.legs|/description": {
-   "cs": "^green;Avikané. ^white;Kožená sukně, kterou nosí písaři Nomada.",
+   "cs": "^green;Avikané. ^white;Kožená sukně, kterou nosí písaři Nomady.",
    "en": "^green;Avikan. ^white;A leather skirt worn by scribes of the Nomada.",
    "status": "draft"
   },
@@ -13076,7 +13076,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-captain/avikan-captain.chest|/description": {
-   "cs": "^green;Avikané. ^white;Pancéřové pláty, které nosí ctění kapitáni Nomada.",
+   "cs": "^green;Avikané. ^white;Pancéřové pláty, které nosí ctění kapitáni Nomady.",
    "en": "^green;Avikan. ^white;Armour plating worn by Honoured Captains of the Nomada.",
    "status": "draft"
   },
@@ -13086,7 +13086,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-captain/avikan-captain.head|/description": {
-   "cs": "^green;Avikané. ^white;Helma, kterou nosí ctění kapitáni Nomada.",
+   "cs": "^green;Avikané. ^white;Helma, kterou nosí ctění kapitáni Nomady.",
    "en": "^green;Avikan. ^white;A helmet worn by Honoured Captains of the Nomada.",
    "status": "draft"
   },
@@ -13156,7 +13156,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-engineer/avikan-engineer.chest|/description": {
-   "cs": "^green;Avikané. ^white;Přiléhavá vesta inženýrů Nomada.",
+   "cs": "^green;Avikané. ^white;Přiléhavá vesta inženýrů Nomady.",
    "en": "^green;Avikan. ^white;A tight-fitting vest worn by engineers of the Nomada.",
    "status": "draft"
   },
@@ -13196,7 +13196,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-hologram/avikan-hologram.chest|/description": {
-   "cs": "^green;Avikané. ^white;Budete vypadat jako avikanský hologram.",
+   "cs": "^green;Avikané. ^white;Budeš vypadat jako avikanský hologram.",
    "en": "^green;Avikan. ^white;Makes you appear like an Avikan hologram.",
    "status": "draft"
   },
@@ -13206,7 +13206,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-hologram/avikan-hologram.head|/description": {
-   "cs": "^green;Avikané. ^white;Budete vypadat jako avikanský hologram.",
+   "cs": "^green;Avikané. ^white;Budeš vypadat jako avikanský hologram.",
    "en": "^green;Avikan. ^white;Makes you appear like an Avikan hologram.",
    "status": "draft"
   },
@@ -13216,7 +13216,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-hologram/avikan-hologram.legs|/description": {
-   "cs": "^green;Avikané. ^white;Budete vypadat jako avikanský hologram.",
+   "cs": "^green;Avikané. ^white;Budeš vypadat jako avikanský hologram.",
    "en": "^green;Avikan. ^white;Makes you appear like an Avikan hologram.",
    "status": "draft"
   },
@@ -13376,7 +13376,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-roguecaptain/avikan-roguecaptain.chest|/description": {
-   "cs": "^green;Avikané. ^white;Pancéřové pláty, které často nosí kapitáni, již opustili Nomada.",
+   "cs": "^green;Avikané. ^white;Pancéřové pláty, které často nosí kapitáni, kteří opustili Nomadu.",
    "en": "^green;Avikan. ^white;Armour plating often worn by Captains who have left the Nomada.",
    "status": "draft"
   },
@@ -13386,7 +13386,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-roguecaptain/avikan-roguecaptain.head|/description": {
-   "cs": "^green;Avikané. ^white;Helma, kterou často nosí kapitáni, již opustili Nomada.",
+   "cs": "^green;Avikané. ^white;Helma, kterou často nosí kapitáni, kteří opustili Nomadu.",
    "en": "^green;Avikan. ^white;A helmet often worn by Captains who have left the Nomada.",
    "status": "draft"
   },
@@ -13506,7 +13506,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-vanguard/avikan-vanguard.chest|/description": {
-   "cs": "^green;Avikané. ^white;Pancéřové pláty vydávané vojákům avikanského Vanguardu.",
+   "cs": "^green;Avikané. ^white;Pancéřové pláty vydávané vojákům avikanského Předvoje.",
    "en": "^green;Avikan. ^white;Armor plating issued to soldiers of the Avikan Vanguard.",
    "status": "draft"
   },
@@ -13516,7 +13516,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-vanguard/avikan-vanguard.head|/description": {
-   "cs": "^green;Avikané. ^white;Odolná helma vydávaná vojákům avikanského Vanguardu.",
+   "cs": "^green;Avikané. ^white;Odolná helma vydávaná vojákům avikanského Předvoje.",
    "en": "^green;Avikan. ^white;A durable helmet issued to soldiers of the Avikan Vanguard.",
    "status": "draft"
   },
@@ -13526,7 +13526,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-vanguard/avikan-vanguard.legs|/description": {
-   "cs": "^green;Avikané. ^white;Sukně vydávaná vojákům avikanského Vanguardu.",
+   "cs": "^green;Avikané. ^white;Sukně vydávaná vojákům avikanského Předvoje.",
    "en": "^green;Avikan. ^white;A skirt issued to soldiers of the Avikan Vanguard.",
    "status": "draft"
   },
@@ -13896,7 +13896,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-fangedskull/avikan-fangedskull.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka monstra s tesáky, upravená jako helma. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka příšery s tesáky, upravená jako helma. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a fanged monster, modified to fit as a helmet. A nice trophy.",
    "status": "draft"
   },
@@ -13906,7 +13906,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-fullskull/avikan-fullskull.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka monstra, upravená jako helma. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka příšery, upravená jako helma. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a monster, modified to fit as a helmet. A nice trophy.",
    "status": "draft"
   },
@@ -13916,7 +13916,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-hornedskull/avikan-hornedskull.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka rohatého monstra, upravená jako helma. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka rohaté příšery, upravená jako helma. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a horned monster, modified to fit as a helmet. A nice trophy.",
    "status": "draft"
   },
@@ -13926,7 +13926,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-hornedskull2/avikan-hornedskull2.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka rohatého monstra, upravená jako helma. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka rohaté příšery, upravená jako helma. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a horned monster, modified to fit as a helmet. A nice trophy.",
    "status": "draft"
   },
@@ -13936,7 +13936,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-longskull/avikan-longskull.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka monstra, upravená jako helma. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka příšery, upravená jako helma. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a monster, modified to fit as a helmet. A nice trophy.",
    "status": "draft"
   },
@@ -13946,7 +13946,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-simpleskull/avikan-simpleskull.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka monstra, upravená jako helma. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka příšery, upravená jako helma. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a monster, modified to fit as a helmet. A nice trophy.",
    "status": "draft"
   },
@@ -13956,7 +13956,7 @@
    "status": "draft"
   },
   "/items/armors/avikan/trophies/avikan-skullmask/avikan-skullmask.head|/description": {
-   "cs": "^green;Avikané. ^white;Lebka monstra, upravená jako maska. Pěkná trofej.",
+   "cs": "^green;Avikané. ^white;Lebka příšery, upravená jako maska. Pěkná trofej.",
    "en": "^green;Avikan. ^white;The skull of a monster, modified to fit as a mask. A nice trophy.",
    "status": "draft"
   },
@@ -14036,7 +14036,7 @@
    "status": "draft"
   },
   "/items/armors/backitems/avikanmodernquiver/avikanmodernquiver.back|/description": {
-   "cs": "^green;Avikané. ^white;Moderní toulec Nomada s aktivní asistencí při napínání. Zvyšuje poškození avikanskými luky.",
+   "cs": "^green;Avikané. ^white;Moderní toulec Nomady s aktivní asistencí při napínání. Zvyšuje poškození avikanskými luky.",
    "en": "^green;Avikan. ^white;A modern Nomada quiver with active drawing assistance. Increases damage dealt using Avikan bows.",
    "status": "draft"
   },
@@ -14066,7 +14066,7 @@
    "status": "draft"
   },
   "/items/armors/backitems/drodenantennapack/drodenantennapack.back|/description": {
-   "cs": "^green;Droden. ^white;Soubor dálkových antén a komunikačního vybavení z nesentientních jednotek Droden.",
+   "cs": "^green;Droden. ^white;Soubor dálkových antén a komunikačního vybavení z jednotek Droden bez vlastního vědomí.",
    "en": "^green;Droden. ^white;A set of long range antennas and communications equipment found on non-sentient Droden units.",
    "status": "draft"
   },
@@ -14306,7 +14306,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-hacked/droden-hacked.chest|/description": {
-   "cs": "^green;Droden. ^white;Drodenské šasi, napadené Theleanem Vesomeyrem.",
+   "cs": "^green;Droden. ^white;Drodenské šasi nabourané Theleanem Vesomeyrem.",
    "en": "^green;Droden. ^white;A Droden frame chassis, hacked by Thelean Vesomeyr.",
    "status": "draft"
   },
@@ -14316,7 +14316,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-hacked/droden-hacked.head|/description": {
-   "cs": "^green;Droden. ^white;Drodenská hlava rámu, napadená Theleanem Vesomeyrem.",
+   "cs": "^green;Droden. ^white;Drodenská hlava rámu nabouraná Theleanem Vesomeyrem.",
    "en": "^green;Droden. ^white;A Droden frame head, hacked by Thelean Vesomeyr.",
    "status": "draft"
   },
@@ -14326,7 +14326,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-hacked/droden-hacked.legs|/description": {
-   "cs": "^green;Droden. ^white;Pár drodenských nohou rámu, napadených Theleanem Vesomeyrem.",
+   "cs": "^green;Droden. ^white;Pár drodenských nohou rámu nabouraných Theleanem Vesomeyrem.",
    "en": "^green;Droden. ^white;A pair of Droden frame legs, hacked by Thelean Vesomeyr.",
    "status": "draft"
   },
@@ -14606,7 +14606,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5m/droden-tier5m.chest|/description": {
-   "cs": "^green;Droden. ^white;Vylepšení šasi schválené Nomadou. Silná verze.",
+   "cs": "^green;Droden. ^white;Vylepšení šasi schválené Nomadou. Mocná verze.",
    "en": "^green;Droden. ^white;A Nomada-approved chassis upgrade. Powerful version.",
    "status": "draft"
   },
@@ -14616,7 +14616,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5m/droden-tier5m.head|/description": {
-   "cs": "^green;Droden. ^white;Vylepšení hlavy schválené Nomadou. Silná verze.",
+   "cs": "^green;Droden. ^white;Vylepšení hlavy schválené Nomadou. Mocná verze.",
    "en": "^green;Droden. ^white;A Nomada-approved head upgrade. Powerful version.",
    "status": "draft"
   },
@@ -14626,7 +14626,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier5m/droden-tier5m.legs|/description": {
-   "cs": "^green;Droden. ^white;Vylepšení nohou schválené Nomadou. Silná verze.",
+   "cs": "^green;Droden. ^white;Vylepšení nohou schválené Nomadou. Mocná verze.",
    "en": "^green;Droden. ^white;A Nomada-approved legs upgrade. Powerful version.",
    "status": "draft"
   },
@@ -14696,7 +14696,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6m/droden-tier6m.chest|/description": {
-   "cs": "^green;Droden. ^white;Vylepšení šasi pro elitní bojové jednotky. Silná verze.",
+   "cs": "^green;Droden. ^white;Vylepšení šasi pro elitní bojové jednotky. Mocná verze.",
    "en": "^green;Droden. ^white;A chassis upgrade for elite combat units. Powerful version.",
    "status": "draft"
   },
@@ -14706,7 +14706,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6m/droden-tier6m.head|/description": {
-   "cs": "^green;Droden. ^white;Vylepšení hlavy pro elitní bojové jednotky. Silná verze.",
+   "cs": "^green;Droden. ^white;Vylepšení hlavy pro elitní bojové jednotky. Mocná verze.",
    "en": "^green;Droden. ^white;A head upgrade for elite combat units. Powerful version.",
    "status": "draft"
   },
@@ -14716,7 +14716,7 @@
    "status": "draft"
   },
   "/items/armors/droden/tiered/tier6m/droden-tier6m.legs|/description": {
-   "cs": "^green;Droden. ^white;Vylepšení nohou pro elitní bojové jednotky. Silná verze.",
+   "cs": "^green;Droden. ^white;Vylepšení nohou pro elitní bojové jednotky. Mocná verze.",
    "en": "^green;Droden. ^white;A legs upgrade for elite combat units. Powerful version.",
    "status": "draft"
   },
@@ -15526,7 +15526,7 @@
    "status": "draft"
   },
   "/items/armors/trink/trink-alliance/trink-alliance.chest|/description": {
-   "cs": "^green;Trink. ^orange;SLOT HRUDI. ^white;Paže natřená v barvách Elithiánské aliance.",
+   "cs": "^green;Trink. ^orange;SLOT HRUDI. ^white;Paže natřená v barvách Elithijské aliance.",
    "en": "^green;Trink. ^orange;CHEST SLOT. ^white;An arm mod painted in the Elithian Alliance colours.",
    "status": "draft"
   },
@@ -15536,7 +15536,7 @@
    "status": "draft"
   },
   "/items/armors/trink/trink-alliance/trink-alliance.legs|/description": {
-   "cs": "^green;Trink. ^orange;SLOT NOHOU. ^white;Tělo natřené v barvách Elithiánské aliance.",
+   "cs": "^green;Trink. ^orange;SLOT NOHOU. ^white;Tělo natřené v barvách Elithijské aliance.",
    "en": "^green;Trink. ^orange;LEG SLOT. ^white;A body mod painted in the Elithian Alliance colours.",
    "status": "draft"
   },
@@ -16076,7 +16076,7 @@
    "status": "draft"
   },
   "/items/armors/unique/avikan-rhadeihan/avikan-rhadeihan.head|/description": {
-   "cs": "^green;Avikané. ^white;Helma exooblku, která rychle doplňuje nositelovy zásoby energie.",
+   "cs": "^green;Avikané. ^white;Helma exooblku, která rychle doplňuje zásoby energie nositele.",
    "en": "^green;Avikan. ^white;An exosuit helmet that quickly replenishes its wearer's energy reserves.",
    "status": "draft"
   },
@@ -16606,7 +16606,7 @@
    "status": "draft"
   },
   "/items/consumables/centensgravitystim.consumable|/description": {
-   "cs": "Vytvoří dočasné narušení gravitačního pole, které odráží projektily.",
+   "cs": "Vytvoří dočasné narušení gravitačního pole, které odpuzuje projektily.",
    "en": "Creates a temporary gravity field distortion that pushes away projectiles.",
    "status": "draft"
   },
@@ -16636,7 +16636,7 @@
    "status": "draft"
   },
   "/items/crafting/akkimaricircuitry.item|/description": {
-   "cs": "Univerzální obvody používané v většině akkimarského elektrického vybavení.",
+   "cs": "Univerzální obvody používané ve většině akkimarského elektrického vybavení.",
    "en": "All-purpose circuitry found in most Akkimari electrical equipment.",
    "status": "draft"
   },
@@ -16746,7 +16746,7 @@
    "status": "draft"
   },
   "/items/crafting/akkimarimetaltier6.item|/description": {
-   "cs": "Kvalitní kovový šrot integrovaný s akkimarskou technologií.",
+   "cs": "Kvalitní kovový šrot propojený s akkimarskou technologií.",
    "en": "High quality scrap metal integrated with Akkimari tech.",
    "status": "draft"
   },
@@ -16936,7 +16936,7 @@
    "status": "draft"
   },
   "/items/crafting/allianceplasmacore.item|/description": {
-   "cs": "Jádro každé plazmové pušky aliance.",
+   "cs": "Jádro každé plazmou nabité pušky aliance.",
    "en": "The core of any plasma-infused Alliance rifle.",
    "status": "draft"
   },
@@ -17036,7 +17036,7 @@
    "status": "draft"
   },
   "/items/crafting/avikandyes.item|/description": {
-   "cs": "Barevná žlutá a oranžová barviva používaná k výrobě avikanské látky.",
+   "cs": "Žlutá a oranžová barviva používaná k výrobě avikanské látky.",
    "en": "Colourful yellow and orange dyes, used to create Avikan cloth.",
    "status": "draft"
   },
@@ -17246,12 +17246,12 @@
    "status": "draft"
   },
   "/items/crafting/jumpgatecore.item|/description": {
-   "cs": "Tajemný centenský artefakt, jádro zařízení Jumpgate.",
+   "cs": "Tajemný centenský artefakt, jádro skokové brány.",
    "en": "A mysterious Centensian artefact, the core of a Jumpgate device.",
    "status": "draft"
   },
   "/items/crafting/jumpgatecore.item|/shortdescription": {
-   "cs": "Jádro Jumpgate",
+   "cs": "Jádro skokové brány",
    "en": "Jumpgate Core",
    "status": "draft"
   },
@@ -17426,12 +17426,12 @@
    "status": "draft"
   },
   "/items/crafting/remotejumpgatecontroller.item|/description": {
-   "cs": "Toto zařízení dokáže na dálku ovládat jumpgate nainstalovaný na tvé lodi.",
+   "cs": "Toto zařízení dokáže na dálku ovládat skokovou bránu nainstalovanou na tvé lodi.",
    "en": "This device can remotely control a jumpgate installed onto your ship.",
    "status": "draft"
   },
   "/items/crafting/remotejumpgatecontroller.item|/shortdescription": {
-   "cs": "Ovladač Jumpgate",
+   "cs": "Ovladač skokové brány",
    "en": "Jumpgate Controller",
    "status": "draft"
   },
@@ -18076,7 +18076,7 @@
    "status": "draft"
   },
   "/items/generic/food/alliancesodabottle4.consumable|/description": {
-   "cs": "Lahev chutné Valassy, vyrobené z nejlepších unijních vahlberries.",
+   "cs": "Lahev chutné Valassy, vyrobené z nejlepších unijních vahlových bobulí.",
    "en": "A bottle of tasty Valassa, made with the Union's best Vahlberries.",
    "status": "draft"
   },
@@ -18116,7 +18116,7 @@
    "status": "draft"
   },
   "/items/generic/food/alliancesodamix.consumable|/description": {
-   "cs": "Vahlberries smíchané s různými limonádami pro bizarní, ale báječnou chuť.",
+   "cs": "Vahlové bobule smíchané s různými limonádami pro bizarní, ale báječnou chuť.",
    "en": "Vahlberries mixed with various sodas for a bizarre but delightful taste.",
    "status": "draft"
   },
@@ -18196,7 +18196,7 @@
    "status": "draft"
   },
   "/items/generic/food/vahlberrybread.consumable|/description": {
-   "cs": "Loftbread plněný džemem z vahlové bobule pro svěží, lahodnou chuť.",
+   "cs": "Chléb z loftgrainu plněný džemem z vahlových bobulí pro svěží, lahodnou chuť.",
    "en": "Loftbread filled with vahlberry jam for a fresh, delicious taste.",
    "status": "draft"
   },
@@ -18266,7 +18266,7 @@
    "status": "draft"
   },
   "/items/generic/meat/sandcrawlermeat.consumable|/description": {
-   "cs": "Plátky masa písečného lezce. Nejdřív by ses měl dobře očistit...",
+   "cs": "Plátky masa písečného lezce. Nejdřív by to chtělo pořádně očistit...",
    "en": "Slices of Sandcrawler meat. It's better to clean it first...",
    "status": "draft"
   },
@@ -18736,7 +18736,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/allianceinterfacewall.matitem|/description": {
-   "cs": "Rozhraní s obrazovkou zabudované do stěnového panelu.",
+   "cs": "Obrazovka rozhraní zabudovaná do stěnového panelu.",
    "en": "An interface screen integrated into a wall panel.",
    "status": "draft"
   },
@@ -20116,7 +20116,7 @@
    "status": "draft"
   },
   "/items/other/securitypass/allianceambassadorpass.item|/description": {
-   "cs": "Bezpečnostní karta udělovaná všem velvyslancům Elithiánské aliance.",
+   "cs": "Bezpečnostní karta udělovaná všem velvyslancům Elithijské aliance.",
    "en": "A security card given to all ambassadors of the Elithian Alliance.",
    "status": "draft"
   },
@@ -20406,7 +20406,7 @@
    "status": "draft"
   },
   "/items/quest/legiontech.item|/description": {
-   "cs": "Unikátní spínací ozubení používané ve vzácných drodenských zbraních.",
+   "cs": "Unikátní rozvaděč používaný ve vzácných drodenských zbraních.",
    "en": "A unique switch gear used in rare Droden weaponry.",
    "status": "draft"
   },
@@ -20436,7 +20436,7 @@
    "status": "draft"
   },
   "/items/quest/oculuswardcasing.item|/description": {
-   "cs": "Štít postavený z centensijských součástí. Zdroj energie je pořád rozbitý...",
+   "cs": "Štít postavený z centenských součástí. Zdroj energie je pořád rozbitý...",
    "en": "A shield built with Centensian components. The power source is still busted...",
    "status": "draft"
   },
@@ -20596,7 +20596,7 @@
    "status": "draft"
   },
   "/items/throwables/allianceflare.thrownitem|/description": {
-   "cs": "Světlice, kterou Aliance často používá k označení důležitých míst nebo k osvětlení okolí.",
+   "cs": "Světlice, kterou aliance často používá k označení důležitých míst nebo k osvětlení okolí.",
    "en": "A flare often used by the Alliance to signal important locations, or to light an area.",
    "status": "draft"
   },
@@ -20626,7 +20626,7 @@
    "status": "draft"
   },
   "/items/tools/alliancehoe.tillingtool|/description": {
-   "cs": "Tato motyka ti umožní kypřit půdu. Zorané půdě se pak dá pěstovat nejrůznější úroda!",
+   "cs": "Tato motyka ti umožní kypřit půdu. Na zorané půdě se pak dá pěstovat nejrůznější úroda!",
    "en": "This hoe lets you till soil. The tilled soil can then be used to grow all sorts of crops!",
    "status": "draft"
   },
@@ -20636,7 +20636,7 @@
    "status": "draft"
   },
   "/items/tools/avikanhoe.tillingtool|/description": {
-   "cs": "Tato motyka ti umožní kypřit půdu. Zorané půdě se pak dá pěstovat nejrůznější úroda!",
+   "cs": "Tato motyka ti umožní kypřit půdu. Na zorané půdě se pak dá pěstovat nejrůznější úroda!",
    "en": "This hoe lets you till soil. The tilled soil can then be used to grow all sorts of crops!",
    "status": "draft"
   },
@@ -21066,7 +21066,7 @@
    "status": "draft"
   },
   "/items/tools/manipulator/centensbeamaxe.beamaxe|/description": {
-   "cs": "Centensijský artefakt schopný rychle rozkládat hmotu.",
+   "cs": "Centenský artefakt schopný rychle rozkládat hmotu.",
    "en": "A Centensian artefact capable of rapidly deconstructing matter.",
    "status": "draft"
   },
@@ -21216,7 +21216,7 @@
    "status": "draft"
   },
   "/items/tools/trinkhoe.tillingtool|/description": {
-   "cs": "Tato motyka ti umožní kypřit půdu. Zorané půdě se pak dá pěstovat nejrůznější úroda!",
+   "cs": "Tato motyka ti umožní kypřit půdu. Na zorané půdě se pak dá pěstovat nejrůznější úroda!",
    "en": "This hoe lets you till soil. The tilled soil can then be used to grow all sorts of crops!",
    "status": "draft"
   },
@@ -21236,7 +21236,7 @@
    "status": "draft"
   },
   "/items/upgradekits/akkimariupgradekit3.item|/description": {
-   "cs": "Vylepšená sada na vylepšení zbraní. Vylepší zbraně na úroveň 3.",
+   "cs": "Zdokonalená sada na vylepšení zbraní. Vylepší zbraně na úroveň 3.",
    "en": "An improved weapon upgrade kit. Upgrades weapons to level 3.",
    "status": "draft"
   },
@@ -21286,7 +21286,7 @@
    "status": "draft"
   },
   "/items/upgradekits/allianceupgradekit3.item|/description": {
-   "cs": "Vylepšená sada na vylepšení zbraní. Vylepší zbraně na úroveň 3.",
+   "cs": "Zdokonalená sada na vylepšení zbraní. Vylepší zbraně na úroveň 3.",
    "en": "An improved weapon upgrade kit. Upgrades weapons to level 3.",
    "status": "draft"
   },
@@ -21406,7 +21406,7 @@
    "status": "draft"
   },
   "/monsters/flyers/akkimaristriker/akkimaristriker.monstertype|/description": {
-   "cs": "Stealth bojový dron ve službách Akkimarů.",
+   "cs": "Maskovací bojový dron ve službách Akkimarů.",
    "en": "A stealth combat drone in employ of the Akkimari.",
    "status": "draft"
   },
@@ -21586,7 +21586,7 @@
    "status": "draft"
   },
   "/monsters/flyers/kadavanswarm/kadavanswarm.monstertype|/description": {
-   "cs": "Roje Stingwingů fungují jako jediný tvor a ke komunikaci a koordinaci používají specializované feromony.",
+   "cs": "Roje bodavých křídlatek fungují jako jediný tvor a ke komunikaci a koordinaci používají specializované feromony.",
    "en": "Stingwing swarms operate as a single creature, using specialized feromones to communicate and coordinate.",
    "status": "draft"
   },
@@ -21636,7 +21636,7 @@
    "status": "draft"
   },
   "/monsters/space/rimdwellerautocannon/rimdwellerautocannon.monstertype|/description": {
-   "cs": "Silná automatická obranná střílna vyráběná kdesi na Okraji.",
+   "cs": "Silná automatická obranná věž vyráběná kdesi na Okraji.",
    "en": "A powerful automated defense turret produced somewhere in the Rim.",
    "status": "draft"
   },
@@ -21646,7 +21646,7 @@
    "status": "draft"
   },
   "/monsters/space/rimdwellermissilelauncher/rimdwellermissilelauncher.monstertype|/description": {
-   "cs": "Silná automatická obranná střílna vyráběná kdesi na Okraji.",
+   "cs": "Silná automatická obranná věž vyráběná kdesi na Okraji.",
    "en": "A powerful automated defense turret produced somewhere in the Rim.",
    "status": "draft"
   },
@@ -21656,7 +21656,7 @@
    "status": "draft"
   },
   "/monsters/space/rimdwellerspaceturret/rimdwellerspaceturret.monstertype|/description": {
-   "cs": "Silná automatická obranná střílna vyráběná kdesi na Okraji.",
+   "cs": "Silná automatická obranná věž vyráběná kdesi na Okraji.",
    "en": "A powerful automated defense turret produced somewhere in the Rim.",
    "status": "draft"
   },
@@ -21736,7 +21736,7 @@
    "status": "draft"
   },
   "/monsters/walkers/largesandcrawler/largesandcrawler.monstertype|/description": {
-   "cs": "Sandcrawler se zahrabe a udeří téměř bez varování.",
+   "cs": "Písečný lezec se zahrabe a udeří téměř bez varování.",
    "en": "The Sandcrawler digs in and strikes with little warning.",
    "status": "draft"
   },
@@ -28356,7 +28356,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/akkimaristriker/akkimaristrikeraf.object|/description": {
-   "cs": "Štítek hlásí: „Maskovací bojový dron ve službách Akkimari.“",
+   "cs": "Na štítku stojí: „Maskovací bojový dron ve službách Akkimarů.“",
    "en": "The label reads, \"A stealth combat drone in employ of the Akkimari.\"",
    "status": "draft"
   },
@@ -28366,7 +28366,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikandrone/avikandroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Avikanský průzkumný dron schopný lehké bojové podpory.“",
+   "cs": "Na štítku stojí: „Avikanský průzkumný dron schopný poskytnout drobnou bojovou podporu.“",
    "en": "The label reads, \"An Avikan reconnaissance drone capable of minor combat support.\"",
    "status": "draft"
   },
@@ -28376,7 +28376,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanlargedrone/avikanlargedroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Mohutný bojový dron na podporu avikanských vojáků v poli.“",
+   "cs": "Na štítku stojí: „Obrovský bojový dron na podporu avikanských vojáků v poli.“",
    "en": "The label reads, \"A massive combat drone for supporting Avikan soldiers on the field.\"",
    "status": "draft"
   },
@@ -28386,7 +28386,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanlargeviolateddrone/avikanlargeviolateddroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Avikanský elitní Drahl, zkažený thelejským Vesomeyrem.“",
+   "cs": "Na štítku stojí: „Avikanský elitní Drahl pokřivený thelejským Vesomeyrem.“",
    "en": "The label reads, \"An Avikan Elite Drahl, corrupted by Thelean Vesomeyr.\"",
    "status": "draft"
   },
@@ -28396,7 +28396,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanminidrone/avikanminidroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Malý dron, který avikanští vojáci posílají na průzkum terénu před sebou.“",
+   "cs": "Na štítku stojí: „Malý dron, který avikanští vojáci posílají na průzkum terénu před sebou.“",
    "en": "The label reads, \"A small drone sent out by Avikan soldiers to scout the area ahead.\"",
    "status": "draft"
   },
@@ -28406,7 +28406,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanviolateddrone/avikanviolateddroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Avikanský Drahl, zkažený thelejským Vesomeyrem.“",
+   "cs": "Na štítku stojí: „Avikanský Drahl pokřivený thelejským Vesomeyrem.“",
    "en": "The label reads, \"An Avikan Drahl, corrupted by Thelean Vesomeyr.\"",
    "status": "draft"
   },
@@ -28416,7 +28416,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/centensguardian/centensguardianaf.object|/description": {
-   "cs": "Štítek hlásí: „Automatický obranný systém postavený Ce'Tennany.“",
+   "cs": "Na štítku stojí: „Automatický obranný systém postavený Ce'Tennany.“",
    "en": "The label reads, \"An automated defence system built by the Ce'Tennan.\"",
    "status": "draft"
   },
@@ -28426,7 +28426,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/centenskeeper/centenskeeperaf.object|/description": {
-   "cs": "Štítek hlásí: „Konstrukt Ce'Tennanů, který střeží jejich výtvory.“",
+   "cs": "Na štítku stojí: „Konstrukt Ce'Tennanů, který střeží jejich výtvory.“",
    "en": "The label reads, \"A Ce'Tennan construct built to safeguard their creations.\"",
    "status": "draft"
   },
@@ -28436,7 +28436,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/faryth/farythaf.object|/description": {
-   "cs": "Štítek hlásí: „Faryth, létající tvor z Elithie, je rychlý a hbitý predátor.“",
+   "cs": "Na štítku stojí: „Faryth, létající tvor z Elithie, je rychlý a hbitý predátor.“",
    "en": "The label reads, \"A flying creature from Elithia, the Faryth is a fast and nimble predator.\"",
    "status": "draft"
   },
@@ -28446,7 +28446,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/ghavorkan/ghavorkanaf.object|/description": {
-   "cs": "Štítek hlásí: „Zvrácený tvor stvořený Theleany.“",
+   "cs": "Na štítku stojí: „Zkroucený tvor stvořený Theleany.“",
    "en": "The label reads, \"A twisted creature created by the Theleans.\"",
    "status": "draft"
   },
@@ -28456,7 +28456,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/giantsandspitter/giantsandspitteraf.object|/description": {
-   "cs": "Štítek hlásí: „Sandspitter plive písek, aby své nepřátele zpomalil.“",
+   "cs": "Na štítku stojí: „Sandspitter plive písek, aby své nepřátele zpomalil.“",
    "en": "The label reads, \"The Sandspitter spits sand to slow down its foes.\"",
    "status": "draft"
   },
@@ -28466,7 +28466,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/kadavanswarm/kadavanswarmaf.object|/description": {
-   "cs": "Štítek hlásí: „Roje Stingwingů jednají jako jediný tvor a ke komunikaci a koordinaci používají specializované feromony.“",
+   "cs": "Na štítku stojí: „Roje bodavých křídlatek fungují jako jediný tvor a ke komunikaci a koordinaci používají specializované feromony.“",
    "en": "The label reads, \"Stingwing swarms operate as a single creature, using specialized feromones to communicate and coordinate.\"",
    "status": "draft"
   },
@@ -28476,7 +28476,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/kadavanvalahr/kadavanvalahraf.object|/description": {
-   "cs": "Štítek hlásí: „Val'ahr, vysoce agresivní obyvatel jeskyní, si vyvinul křídla, aby se lépe pohyboval v jeskynních systémech Kadavanu.“",
+   "cs": "Na štítku stojí: „Velmi agresivní obyvatel jeskyní. Val'ahr si vyvinul křídla, aby se lépe pohyboval v jeskynních systémech Kadavanu.“",
    "en": "The label reads, \"A highly aggressive cave dweller, the Val'ahr has evolved wings to help it navigate Kadavan's cave systems.\"",
    "status": "draft"
   },
@@ -28486,7 +28486,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/largesandcrawler/largesandcrawleraf.object|/description": {
-   "cs": "Štítek hlásí: „Sandcrawler se zahrabe a udeří téměř bez varování.“",
+   "cs": "Na štítku stojí: „Písečný lezec se zahrabe a udeří téměř bez varování.“",
    "en": "The label reads, \"The Sandcrawler digs in and strikes with little warning.\"",
    "status": "draft"
   },
@@ -28496,7 +28496,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/theleanminidrone/theleanminidroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Malý agresivní dron určený k drtivým útokům v rojích.“",
+   "cs": "Na štítku stojí: „Malý agresivní dron postavený k přemáhání nepřítele v rojích.“",
    "en": "The label reads, \"A small, aggressive drone built to overwhelm the enemy in swarms.\"",
    "status": "draft"
   },
@@ -28506,7 +28506,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/trinkdrone/trinkdroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Užitkový dron s drobnými bojovými schopnostmi.“",
+   "cs": "Na štítku stojí: „Užitkový dron s drobnými bojovými schopnostmi.“",
    "en": "The label reads, \"A utility drone with minor combat capabilities.\"",
    "status": "draft"
   },
@@ -28516,7 +28516,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/trinkminidrone/trinkminidroneaf.object|/description": {
-   "cs": "Štítek hlásí: „Malý dron používaný k hlídkování a průzkumu terénu před sebou.“",
+   "cs": "Na štítku stojí: „Malý dron používaný k hlídkování a průzkumu terénu před sebou.“",
    "en": "The label reads, \"A small drone used for patrolling and scouting ahead.\"",
    "status": "draft"
   },
@@ -30641,7 +30641,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimariarbiter/akkimariarbiter.object|/description": {
-   "cs": "Neaktivní dron typu Arbiter od Akkimari.",
+   "cs": "Neaktivní akkimarský dron typu Arbiter.",
    "en": "An inactive Akkimari Arbiter-type drone.",
    "status": "draft"
   },
@@ -31376,7 +31376,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimariflic/akkimariflic.object|/description": {
-   "cs": "Neaktivní dron typu Flic od Akkimari.",
+   "cs": "Neaktivní akkimarský dron typu Flic.",
    "en": "An inactive Akkimari Flic-type drone.",
    "status": "draft"
   },
@@ -31586,7 +31586,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimarijusticar/akkimarijusticar.object|/description": {
-   "cs": "Neaktivní dron typu Justicar od Akkimari.",
+   "cs": "Neaktivní akkimarský dron typu Justicar.",
    "en": "An inactive Akkimari Justicar-type drone.",
    "status": "draft"
   },
@@ -33891,7 +33891,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarifabricdoor/akkimarifabricdoor.object|/description": {
-   "cs": "Jednoduché dveře ze stanové kůže.",
+   "cs": "Jednoduché kožené stanové dveře.",
    "en": "A simple leather tent door.",
    "status": "draft"
   },
@@ -33996,7 +33996,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarifabricdoor2/akkimarifabricdoor2.object|/description": {
-   "cs": "Jednoduché dveře ze stanové kůže.",
+   "cs": "Jednoduché kožené stanové dveře.",
    "en": "A simple leather tent door.",
    "status": "draft"
   },
@@ -36306,7 +36306,7 @@
    "status": "draft"
   },
   "/objects/akkimari/other/akkimaripettether/akkimaripettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit kapsli na zachycení tvora, která pak připoutá mazlíčka uvnitř svého dosahu.",
+   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -37551,7 +37551,7 @@
    "status": "draft"
   },
   "/objects/akkimari/wired/akkimarisecuritycamera/akkimarisecuritycamera.object|/description": {
-   "cs": "Kamera, která vysílá signál, když zaznamená blízké entity.",
+   "cs": "Kamera, která vysílá signál, když zaznamená blízké bytosti.",
    "en": "A camera that sends out a signal when it detects nearby entities.",
    "status": "draft"
   },
@@ -40226,7 +40226,7 @@
    "status": "draft"
   },
   "/objects/alliance/crafting/alliancerailcrafting/alliancerailcrafting.object|/description": {
-   "cs": "Pokročilá kovová tiskárna na výrobu kolejí a jejich součástí.",
+   "cs": "Pokročilá kovová tiskárna na výrobu kolejnic a jejich součástí.",
    "en": "An advanced metal printer for crafting rails and rail components.",
    "status": "draft"
   },
@@ -43291,7 +43291,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/allianceserver/allianceserver.object|/description": {
-   "cs": "Rack plný datových serverů Aliance.",
+   "cs": "Stojan plný datových serverů aliance.",
    "en": "A rack filled with Alliance data servers.",
    "status": "draft"
   },
@@ -43811,7 +43811,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancetv/alliancetv.object|/description": {
-   "cs": "Televize zobrazující zpravodajský kanál Sítě Aliance.",
+   "cs": "Televize zobrazující zpravodajský kanál Sítě aliance.",
    "en": "A TV showing an Alliance Network news channel.",
    "status": "draft"
   },
@@ -43916,7 +43916,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancetv2/alliancetv2.object|/description": {
-   "cs": "Televize zobrazující zpravodajský kanál Sítě Aliance.",
+   "cs": "Televize zobrazující zpravodajský kanál Sítě aliance.",
    "en": "A TV showing an Alliance Network news channel.",
    "status": "draft"
   },
@@ -44236,7 +44236,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/banners/alliancebannertrink/alliancebannertrink.object|/description": {
-   "cs": "Prapor ozdobený znakem Trinkského okruhu.",
+   "cs": "Prapor ozdobený znakem Trinkijského okruhu.",
    "en": "A banner adorned with the emblem of the Trink Circuit.",
    "status": "draft"
   },
@@ -45846,7 +45846,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/posters/allianceposter/allianceposter.object|/description": {
-   "cs": "Plakát propagující Elithiánskou alianci.",
+   "cs": "Plakát propagující Elithijskou alianci.",
    "en": "A poster promoting the Elithian Alliance.",
    "status": "draft"
   },
@@ -47676,7 +47676,7 @@
    "status": "draft"
   },
   "/objects/alliance/furniture/alliancebunkbed/alliancebunkbed.object|/description": {
-   "cs": "Palanda, jaké se často vyskytují na palubách lodí Aliance.",
+   "cs": "Palanda, jaké se často vyskytují na palubách lodí aliance.",
    "en": "A bunk bed often found on board Alliance ships.",
    "status": "draft"
   },
@@ -50811,7 +50811,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle1-decorative.object|/description": {
-   "cs": "Láhev Frozy.",
+   "cs": "Lahev Frozy.",
    "en": "A bottle of Froza.",
    "status": "draft"
   },
@@ -50916,7 +50916,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle1.object|/description": {
-   "cs": "Láhev Frozy.",
+   "cs": "Lahev Frozy.",
    "en": "A bottle of Froza.",
    "status": "draft"
   },
@@ -51021,7 +51021,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle2-decorative.object|/description": {
-   "cs": "Láhev Le'maru.",
+   "cs": "Lahev Le'mar.",
    "en": "A bottle of Le'mar.",
    "status": "draft"
   },
@@ -51126,7 +51126,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle2.object|/description": {
-   "cs": "Láhev Le'maru.",
+   "cs": "Lahev Le'mar.",
    "en": "A bottle of Le'mar.",
    "status": "draft"
   },
@@ -51231,7 +51231,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle3-decorative.object|/description": {
-   "cs": "Láhev Corusu.",
+   "cs": "Lahev Corusu.",
    "en": "A bottle of Corus.",
    "status": "draft"
   },
@@ -51336,7 +51336,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle3.object|/description": {
-   "cs": "Láhev Corusu.",
+   "cs": "Lahev Corusu.",
    "en": "A bottle of Corus.",
    "status": "draft"
   },
@@ -51441,7 +51441,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle4-decorative.object|/description": {
-   "cs": "Láhev Frozy.",
+   "cs": "Lahev Frozy.",
    "en": "A bottle of Froza.",
    "status": "draft"
   },
@@ -51546,7 +51546,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancebottle/alliancebottle4.object|/description": {
-   "cs": "Láhev džusu z vahlové bobule Valassa.",
+   "cs": "Lahev džusu z vahlových bobulí Valassa.",
    "en": "A bottle of Valassa Vahlberry juice.",
    "status": "draft"
   },
@@ -51861,7 +51861,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancecan/alliancecan2-decorative.object|/description": {
-   "cs": "Plechovka Le'maru.",
+   "cs": "Plechovka Le'mar.",
    "en": "A can of Le'mar.",
    "status": "draft"
   },
@@ -51966,7 +51966,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancecan/alliancecan2.object|/description": {
-   "cs": "Plechovka Le'maru.",
+   "cs": "Plechovka Le'mar.",
    "en": "A can of Le'mar.",
    "status": "draft"
   },
@@ -52596,7 +52596,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancepettether/alliancepettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit kapsli na zachycení tvora, která pak připoutá mazlíčka uvnitř svého dosahu.",
+   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -52731,7 +52731,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancerecruitmentdesk/alliancerecruitmentdesk.object|/description": {
-   "cs": "Místo pro nábor nových členů posádky z celé Aliance.",
+   "cs": "Místo pro nábor nových členů posádky z celé aliance.",
    "en": "A place to recruit new crew members from all over the Alliance.",
    "status": "draft"
   },
@@ -52926,7 +52926,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/allianceteleportshop/allianceteleportshop.object|/description": {
-   "cs": "Tenhle obchod nabízí osobní teleportéry v různých stylech.",
+   "cs": "Tenhle obchod nabízí osobní teleportéry v různých provedeních.",
    "en": "This shop offers personal teleporters in a variety of styles.",
    "status": "draft"
   },
@@ -53326,7 +53326,7 @@
    "status": "draft"
   },
   "/objects/alliance/tenantobjects/alliancesoldierbeacon/alliancesoldierbeacon.object|/description": {
-   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka Aliance.",
+   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka aliance.",
    "en": "This beacon could attract an armed Alliance tenant in combination with a colony deed.",
    "status": "draft"
   },
@@ -53431,7 +53431,7 @@
    "status": "draft"
   },
   "/objects/alliance/tenantobjects/alliancetier2beacon/alliancetier2beacon.object|/description": {
-   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka Aliance.",
+   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka aliance.",
    "en": "This beacon could attract an armed Alliance tenant in combination with a colony deed.",
    "status": "draft"
   },
@@ -53536,7 +53536,7 @@
    "status": "draft"
   },
   "/objects/alliance/tenantobjects/alliancetier3beacon/alliancetier3beacon.object|/description": {
-   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka Aliance.",
+   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka aliance.",
    "en": "This beacon could attract an armed Alliance tenant in combination with a colony deed.",
    "status": "draft"
   },
@@ -53641,7 +53641,7 @@
    "status": "draft"
   },
   "/objects/alliance/tenantobjects/alliancetier4beacon/alliancetier4beacon.object|/description": {
-   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka Aliance.",
+   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka aliance.",
    "en": "This beacon could attract an armed Alliance tenant in combination with a colony deed.",
    "status": "draft"
   },
@@ -53746,7 +53746,7 @@
    "status": "draft"
   },
   "/objects/alliance/tenantobjects/alliancetier5beacon/alliancetier5beacon.object|/description": {
-   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka Aliance.",
+   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka aliance.",
    "en": "This beacon could attract an armed Alliance tenant in combination with a colony deed.",
    "status": "draft"
   },
@@ -53851,7 +53851,7 @@
    "status": "draft"
   },
   "/objects/alliance/tenantobjects/alliancetier6beacon/alliancetier6beacon.object|/description": {
-   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka Aliance.",
+   "cs": "Tento maják může v kombinaci s listinou kolonie přilákat ozbrojeného nájemníka aliance.",
    "en": "This beacon could attract an armed Alliance tenant in combination with a colony deed.",
    "status": "draft"
   },
@@ -53971,7 +53971,7 @@
    "status": "draft"
   },
   "/objects/alliance/vehicles/alliancedrone/alliancedrone.object|/drodenDescription": {
-   "cs": "Zjištěno mimozemské vozidlo. Zaznamenána podobnost s jednotkami Drahl z Vanguardu.",
+   "cs": "Zjištěno mimozemské vozidlo. Zaznamenána podobnost s jednotkami Drahl z Předvoje.",
    "en": "Detected alien vehicle. Similarities to Vanguard Drahl units noted.",
    "status": "draft"
   },
@@ -54061,7 +54061,7 @@
    "status": "draft"
   },
   "/objects/alliance/vehicles/alliancehoverbike/alliancehoverbike.object|/description": {
-   "cs": "Osobní dopravní vznášející se vozidlo.",
+   "cs": "Osobní dopravní vznášedlo.",
    "en": "A personal transportation hover vehicle.",
    "status": "draft"
   },
@@ -55211,7 +55211,7 @@
    "status": "draft"
   },
   "/objects/alliance/wired/alliancesecuritycamera/alliancesecuritycamera.object|/description": {
-   "cs": "Kamera, která vysílá signál, když zaznamená blízké entity.",
+   "cs": "Kamera, která vysílá signál, když zaznamená blízké bytosti.",
    "en": "A camera that sends out a signal when it detects nearby entities.",
    "status": "draft"
   },
@@ -57651,7 +57651,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanleathercrafting/avikanleathercrafting.object|/description": {
-   "cs": "Činící rám slouží k výrobě předmětů z kůže příšer.",
+   "cs": "Vyčiňovací rám slouží k výrobě předmětů z kůže příšer.",
    "en": "The tanning rack is used for constructing items made of monster leather.",
    "status": "draft"
   },
@@ -57766,7 +57766,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanleathercrafting/avikanleathercrafting.object|/upgradeStages/0/itemSpawnParameters/description": {
-   "cs": "Činící rám slouží k výrobě předmětů z kůže příšer.",
+   "cs": "Vyčiňovací rám slouží k výrobě předmětů z kůže příšer.",
    "en": "The tanning rack is used for constructing items made of monster leather.",
    "status": "draft"
   },
@@ -58326,7 +58326,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikantanningrack/avikantanningrack.object|/description": {
-   "cs": "Činící rám slouží k výrobě předmětů z kůže příšer.",
+   "cs": "Vyčiňovací rám slouží k výrobě předmětů z kůže příšer.",
    "en": "The tanning rack is used for constructing items made of monster leather.",
    "status": "draft"
   },
@@ -62476,7 +62476,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanpettether/avikanpettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit kapsli na zachycení tvora, která pak připoutá mazlíčka uvnitř svého dosahu.",
+   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -62581,7 +62581,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanshipturret/avikanshipturret.object|/description": {
-   "cs": "Střílna, kterou lze běžně najít na avikanských lodích.",
+   "cs": "Věž, kterou lze běžně najít na avikanských lodích.",
    "en": "A turret usually found on Avikan ships.",
    "status": "draft"
   },
@@ -63106,7 +63106,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/sandcrawleregg/sandcrawleregg.object|/description": {
-   "cs": "Kožovité vejce kadavanského sandcrawlera.",
+   "cs": "Kožovité vejce kadavanského písečného lezce.",
    "en": "The leathery egg of a Kadavan Sandcrawler.",
    "status": "draft"
   },
@@ -65691,7 +65691,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanmodernspearrack/avikanmodernspearrack.object|/drodenDescription": {
-   "cs": "Analýza dokončena. Detekovány zbraně schválené Vanguardem.",
+   "cs": "Analýza dokončena. Detekovány zbraně schválené Předvojem.",
    "en": "Analysis complete. Vanguard approved weapons detected.",
    "status": "draft"
   },
@@ -67941,7 +67941,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanweaponchest/avikanweaponchest.object|/aegiDescription": {
-   "cs": "Zásobovací bedna Vanguardu. Nejspíš obsahuje nějakou avikanskou zbraň.",
+   "cs": "Zásobovací bedna Předvoje. Nejspíš obsahuje nějakou avikanskou zbraň.",
    "en": "A Vanguard supply crate. It likely contains some for of Avikan-built weaponry.",
    "status": "draft"
   },
@@ -67961,7 +67961,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanweaponchest/avikanweaponchest.object|/avikanDescription": {
-   "cs": "Zásobovací bedna Vanguardu! Pojďme se podívat, co je uvnitř!",
+   "cs": "Zásobovací bedna Předvoje! Pojďme se podívat, co je uvnitř!",
    "en": "A Vanguard supply crate! Let's see what's inside!",
    "status": "draft"
   },
@@ -67986,7 +67986,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanweaponchest/avikanweaponchest.object|/drodenDescription": {
-   "cs": "Detekována zásobovací bedna Vanguardu.",
+   "cs": "Detekována zásobovací bedna Předvoje.",
    "en": "Detected Vanguard supply crate.",
    "status": "draft"
   },
@@ -68021,7 +68021,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanweaponchest/avikanweaponchest.object|/notixDescription": {
-   "cs": "Vypadá to na jednu z vojenských zásobovacích beden Vanguardu.",
+   "cs": "Vypadá to na jednu z vojenských zásobovacích beden Předvoje.",
    "en": "This looks like one of the Vanguard's military supply crates.",
    "status": "draft"
   },
@@ -68031,7 +68031,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanweaponchest/avikanweaponchest.object|/shortdescription": {
-   "cs": "Zásobovací bedna Vanguardu",
+   "cs": "Zásobovací bedna Předvoje",
    "en": "Vanguard Supply Crate",
    "status": "draft"
   },
@@ -68121,7 +68121,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanautomateddoor/avikanautomateddoor.object|/description": {
-   "cs": "Automatické pancéřové dveře.",
+   "cs": "Automatické protiexplozní dveře.",
    "en": "An automated blast door.",
    "status": "draft"
   },
@@ -68156,7 +68156,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanautomateddoorlocked/avikanautomateddoorlocked.object|/description": {
-   "cs": "Pancéřové dveře. Jsou zamčené.",
+   "cs": "Protiexplozní dveře. Jsou zamčené.",
    "en": "A blast door. It's locked.",
    "status": "draft"
   },
@@ -68786,7 +68786,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikangunrangeshop/avikangunrangeshop.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": "Výměna žetonů Vanguardu",
+   "cs": "Výměna žetonů Předvoje",
    "en": "Vanguard Token Exchange",
    "status": "draft"
   },
@@ -68796,7 +68796,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikangunrangeshop/avikangunrangeshop.object|/shortdescription": {
-   "cs": "Výměna žetonů Vanguardu",
+   "cs": "Výměna žetonů Předvoje",
    "en": "Vanguard Token Exchange",
    "status": "draft"
   },
@@ -68811,7 +68811,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikangunsmith/avikangunsmith.object|/drodenDescription": {
-   "cs": "Detekován zbrojíř certifikovaný Vanguardem. Jednotka tu může získat nová schémata zbraní.",
+   "cs": "Detekován zbrojíř certifikovaný Předvojem. Jednotka tu může získat nová schémata zbraní.",
    "en": "Detected Vanguard-certified gunsmith. Unit can acquire new schematics for weapons here.",
    "status": "draft"
   },
@@ -70406,7 +70406,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestrynomada/avikantapestrynomada.object|/description": {
-   "cs": "Kožený gobelín zobrazující znak Nomady.",
+   "cs": "Kožená tapiserie zobrazující znak Nomady.",
    "en": "A leather tapestry displaying the Nomada's emblem.",
    "status": "draft"
   },
@@ -70481,12 +70481,12 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/aegiDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/akkimariDescription": {
-   "cs": "Gobelín se symbolem. Symbol Vanguardu.",
+   "cs": "Gobelín se symbolem. Symbol Předvoje.",
    "en": "Tapestry with symbol. Symbol for Vanguard.",
    "status": "draft"
   },
@@ -70501,32 +70501,32 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/avikanDescription": {
-   "cs": "Tento gobelín zobrazuje znak naší velké vojenské flotily, Vanguardu.",
+   "cs": "Tento gobelín zobrazuje znak naší velké vojenské flotily, Předvoje.",
    "en": "This tapestry shows the emblem of our grand military fleet, the Vanguard.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/centensDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/description": {
-   "cs": "Jasný gobelín zobrazující znak Vanguardu.",
+   "cs": "Jasná tapiserie zobrazující znak Předvoje.",
    "en": "A bright tapestry displaying the Vanguard's emblem.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/draunaarDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/dremetonDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/drodenDescription": {
-   "cs": "Detekován znak Vanguardu.",
+   "cs": "Detekován znak Předvoje.",
    "en": "Detected Vanguard emblem.",
    "status": "draft"
   },
@@ -70551,22 +70551,22 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/hymidDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/hyvonDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/jorgasianDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/notixDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
@@ -70576,12 +70576,12 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/shortdescription": {
-   "cs": "Gobelín avikanského Vanguardu",
+   "cs": "Gobelín avikanského Předvoje",
    "en": "Avikan Vanguard Tapestry",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestryvanguard/avikantapestryvanguard.object|/trinkDescription": {
-   "cs": "Tento gobelín zobrazuje znak Vanguardu, avikanské vojenské flotily.",
+   "cs": "Tento gobelín zobrazuje znak Předvoje, avikanské vojenské flotily.",
    "en": "This tapestry shows the emblem of the Vanguard, the Avikian military fleet.",
    "status": "draft"
   },
@@ -70616,7 +70616,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikantapestrywatcher/avikantapestrywatcher.object|/description": {
-   "cs": "Černý gobelín zobrazující znak Hlídačů.",
+   "cs": "Černá tapiserie zobrazující znak Hlídačů.",
    "en": "A black tapestry displaying the Watchers' emblem.",
    "status": "draft"
   },
@@ -70696,7 +70696,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanteleportshop/avikanteleportshop.object|/description": {
-   "cs": "Tenhle obchod nabízí osobní teleportéry v různých stylech.",
+   "cs": "Tenhle obchod nabízí osobní teleportéry v různých provedeních.",
    "en": "This shop offers personal teleporters in a variety of styles.",
    "status": "draft"
   },
@@ -70826,7 +70826,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanvehicleshop/avikanvehicleshop.object|/description": {
-   "cs": "Zdá se, že tu se dají koupit vozidla.",
+   "cs": "Zdá se, že se tu dají koupit vozidla.",
    "en": "It seems that vehicles can be purchased here.",
    "status": "draft"
   },
@@ -70896,7 +70896,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanwatchertapestry/avikanwatchertapestry.object|/description": {
-   "cs": "Nástěnný gobelín zdobený ve stylu Hlídačů.",
+   "cs": "Nástěnná tapiserie zdobená ve stylu Hlídačů.",
    "en": "Wall tapestry decorated in the style of the Watchers.",
    "status": "draft"
   },
@@ -70976,12 +70976,12 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanweaponmerchant/avikanweaponmerchant.object|/description": {
-   "cs": "Odyin as-Rhadeis, distributor zbraní Vanguardu, nabízí jen to nejlepší zboží.",
+   "cs": "Odyin as-Rhadeis, distributor zbraní Předvoje, nabízí jen to nejlepší zboží.",
    "en": "A Vanguard weapons distributor, Odyin as-Rhadeis offers only the best goods.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanweaponmerchant/avikanweaponmerchant.object|/drodenDescription": {
-   "cs": "Detekován distributor zbraní schválený Vanguardem. Jméno: Odyin as-Rhadeis.",
+   "cs": "Detekován distributor zbraní schválený Předvojem. Jméno: Odyin as-Rhadeis.",
    "en": "Detected Vanguard-approved weapons distributor. Name: Odyin as-Rhadeis.",
    "status": "draft"
   },
@@ -71196,7 +71196,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostrhaiodtapestry1/avikanoutpostrhaiodtapestry1.object|/description": {
-   "cs": "Velký gobelín z purpurové látky. Znaky vypadají nábožensky.",
+   "cs": "Velká tapiserie z purpurové látky. Znaky vypadají nábožensky.",
    "en": "A large tapestry made of a purple fabric. The markings look religious.",
    "status": "draft"
   },
@@ -71236,7 +71236,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostrhaiodtapestry2/avikanoutpostrhaiodtapestry2.object|/description": {
-   "cs": "Velký gobelín z purpurové látky. Znaky vypadají nábožensky.",
+   "cs": "Velká tapiserie z purpurové látky. Znaky vypadají nábožensky.",
    "en": "A large tapestry made of a purple fabric. The markings look religious.",
    "status": "draft"
   },
@@ -71276,7 +71276,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostrhaiodtapestry3/avikanoutpostrhaiodtapestry3.object|/description": {
-   "cs": "Velký gobelín z purpurové látky. Znaky vypadají nábožensky.",
+   "cs": "Velká tapiserie z purpurové látky. Znaky vypadají nábožensky.",
    "en": "A large tapestry made of a purple fabric. The markings look religious.",
    "status": "draft"
   },
@@ -71976,7 +71976,7 @@
    "status": "draft"
   },
   "/objects/avikan/securityconsoles/avikangunrangesecurityconsole/avikangunrangesecurityconsole.object|/shortdescription": {
-   "cs": "Bezpečnostní konzole Vanguardu",
+   "cs": "Bezpečnostní konzole Předvoje",
    "en": "Vanguard Security Console",
    "status": "draft"
   },
@@ -72721,7 +72721,7 @@
    "status": "draft"
   },
   "/objects/avikan/tenantobjects/avikanvanguardbeacon/avikanvanguardbeacon.object|/shortdescription": {
-   "cs": "Maják avikanského Vanguardu",
+   "cs": "Maják avikanského Předvoje",
    "en": "Avikan Vanguard Beacon",
    "status": "draft"
   },
@@ -73066,7 +73066,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentobjects/avikanclothtapestry/avikanclothtapestry.object|/description": {
-   "cs": "Gobelín z pestrobarevné látky.",
+   "cs": "Tapiserie z pestrobarevné látky.",
    "en": "A tapestry made of colourful cloth.",
    "status": "draft"
   },
@@ -74381,7 +74381,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentobjects/avikantentdoor/avikantentdoor.object|/description": {
-   "cs": "Jednoduché dveře ze stanové kůže.",
+   "cs": "Jednoduché kožené stanové dveře.",
    "en": "A simple leather tent door.",
    "status": "draft"
   },
@@ -74416,7 +74416,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentobjects/avikantentdoor/avikantentdoor.object|/hylotlDescription": {
-   "cs": "Jednoduché dveře ze stanové kůže.",
+   "cs": "Jednoduché kožené stanové dveře.",
    "en": "A simple leather tent door.",
    "status": "draft"
   },
@@ -74436,7 +74436,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentobjects/avikantentdoor/avikantentdoor.object|/notixDescription": {
-   "cs": "Jednoduché dveře ze stanové kůže.",
+   "cs": "Jednoduché kožené stanové dveře.",
    "en": "A simple leather tent door.",
    "status": "draft"
   },
@@ -78671,7 +78671,7 @@
    "status": "draft"
   },
   "/objects/avikan/wired/avikansecuritycamera/avikansecuritycamera.object|/description": {
-   "cs": "Kamera, která vysílá signál, když zaznamená blízké entity.",
+   "cs": "Kamera, která vysílá signál, když zaznamená blízké bytosti.",
    "en": "A camera that sends out a signal when it detects nearby entities.",
    "status": "draft"
   },
@@ -79741,7 +79741,7 @@
    "status": "draft"
   },
   "/objects/centens/decorative/centensartefact/centensartefact.object|/description": {
-   "cs": "Prastarý artefakt vytvořený Centensy.",
+   "cs": "Prastarý artefakt vytvořený Centeny.",
    "en": "An ancient artefact, created by the Centens.",
    "status": "draft"
   },
@@ -84371,7 +84371,7 @@
    "status": "draft"
   },
   "/objects/farmables/borato/boratoseed.object|/description": {
-   "cs": "Plná rostlina bohatá na kalorie i chuť.",
+   "cs": "Buclatá rostlina bohatá na kalorie i chuť.",
    "en": "A plump plant rich in calories and taste both.",
    "status": "draft"
   },
@@ -84476,7 +84476,7 @@
    "status": "draft"
   },
   "/objects/farmables/borato/wildboratoseed.object|/description": {
-   "cs": "Plná rostlina bohatá na kalorie i chuť.",
+   "cs": "Buclatá rostlina bohatá na kalorie i chuť.",
    "en": "A plump plant rich in calories and taste both.",
    "status": "draft"
   },
@@ -85001,7 +85001,7 @@
    "status": "draft"
   },
   "/objects/farmables/sagrassa/sagrassaseed.object|/description": {
-   "cs": "Živý krystal, vysoce výživný, ale extrémně těžko se rozlousknout.",
+   "cs": "Živý krystal, vysoce výživný, ale extrémně těžko rozlousknutelný.",
    "en": "A living crystal, highly nutritious but extremely hard to crack.",
    "status": "draft"
   },
@@ -85106,7 +85106,7 @@
    "status": "draft"
   },
   "/objects/farmables/sagrassa/wildsagrassaseed.object|/description": {
-   "cs": "Živý krystal, vysoce výživný, ale extrémně těžko se rozlousknout.",
+   "cs": "Živý krystal, vysoce výživný, ale extrémně těžko rozlousknutelný.",
    "en": "A living crystal, highly nutritious but extremely hard to crack.",
    "status": "draft"
   },
@@ -86156,7 +86156,7 @@
    "status": "draft"
   },
   "/objects/flags/flagavikan/flagavikan.object|/description": {
-   "cs": "Vlajka avikanských Nomada. Stisknutím ^green;[E]^white; uložíš místo teleportace.",
+   "cs": "Vlajka avikanské Nomady. Stisknutím ^green;[E]^white; uložíš místo teleportace.",
    "en": "The flag of the Avikan Nomada. Use ^green;[E]^white; to bookmark a teleportation location.",
    "status": "draft"
   },
@@ -87296,7 +87296,7 @@
    "status": "draft"
   },
   "/objects/microformer/thea-desertwetlands/microformertheawetlands.object|/description": {
-   "cs": "Přemění oblast planety na mokřad plný bažinatého písku.",
+   "cs": "Přemění oblast planety na mokřad plný tekutých písků.",
    "en": "Transforms an area of a planet into a wetland full of quicksand.",
    "status": "draft"
   },
@@ -87646,7 +87646,7 @@
    "status": "draft"
   },
   "/objects/mission/returnallianceoutpostteleporter/returnallianceoutpostteleporter.object|/description": {
-   "cs": "Tento teleportér by mě měl vrátit do Velvyslanectví Creon.",
+   "cs": "Tento teleportér by mě měl vrátit na velvyslanectví Creon.",
    "en": "This teleporter should take me back to the Creon Embassy.",
    "status": "draft"
   },
@@ -87676,7 +87676,7 @@
    "status": "draft"
   },
   "/objects/mission/returnavikanoutpostteleporter/returnavikanoutpostteleporter.object|/description": {
-   "cs": "Tento teleportér by mě měl vrátit do Útočiště hvězdoplavců.",
+   "cs": "Tento teleportér by mě měl vrátit do Útočiště Hvězdoplavců.",
    "en": "This teleporter should take me back to the Starfarer's Refuge.",
    "status": "draft"
   },
@@ -98166,7 +98166,7 @@
    "status": "draft"
   },
   "/objects/trink/container/trinkshippingcontainer/trinkshippingcontainer.object|/description": {
-   "cs": "Velmi velký přepravní kontejner, který používá Okruh Trinků.",
+   "cs": "Velmi velký přepravní kontejner, který používá Trinkijský okruh.",
    "en": "A very large shipping container used by the Trink Circuit.",
    "status": "draft"
   },
@@ -102801,7 +102801,7 @@
    "status": "draft"
   },
   "/objects/trink/wired/trinksecuritycamera/trinksecuritycamera.object|/description": {
-   "cs": "Kamera, která vysílá signál, když zaznamená blízké entity.",
+   "cs": "Kamera, která vysílá signál, když zaznamená blízké bytosti.",
    "en": "A camera that sends out a signal when it detects nearby entities.",
    "status": "draft"
   },
@@ -103746,7 +103746,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider3.questtemplate|/completionText": {
-   "cs": "Pěkná práce, kapitáne! Zařídím, aby ti na loď byla nainstalována ^orange;Vehicle Jumpgate^white;. Poslední, co potřebuješ, je ^orange;Jumpgate Controller^white;, abys mohl svého Keffa přivolat kdykoli.",
+   "cs": "Pěkná práce, kapitáne! Zařídím, aby ti na loď byla nainstalována ^orange;skoková brána pro vozidla^white;. Poslední, co potřebuješ, je ^orange;Ovladač skokové brány^white;, abys mohl svého Keffa přivolat kdykoli.",
    "en": "Nice work, Captain! I'll arrange for that ^orange;Vehicle Jumpgate^white; to be installed onto your ship. The last thing you need is a ^orange;Jumpgate Controller^white;, so you can summon your Keff at any time.",
    "status": "draft"
   },
@@ -103756,7 +103756,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider3.questtemplate|/text": {
-   "cs": "Keffrider musí být vynalézavý. U nás se nic nedává snadno, a tak než dostaneš ^orange;licenci^white;, musíš si ^green;postavit vlastní ^orange;Vehicle Jumpgate^green; a přinést mi ji^white;. K její výrobě budeš potřebovat ^orange;avikanské jádro Jumpgate^white; - ^green;pár potulných obchodníků takové věci prodává, takže nejdřív najdi někoho z nich^white;.",
+   "cs": "Keffrider musí být vynalézavý. U nás se nic nedává snadno, a tak než dostaneš ^orange;licenci^white;, musíš si ^green;postavit vlastní ^orange;skokovou bránu pro vozidla^green; a přinést mi ji^white;. K její výrobě budeš potřebovat ^orange;avikanské jádro Jumpgate^white; - ^green;pár potulných obchodníků takové věci prodává, takže nejdřív najdi někoho z nich^white;.",
    "en": "A Keffrider must be resourceful. Nothing in our community is easily granted, so before you get your ^orange;license^white;, you must ^green;build your own ^orange;Vehicle Jumpgate^green; and bring it to me^white;. You'll need an ^orange;Avikan Jumpgate Core^white; to craft it - ^green;there's a few wandering merchants out there who sell such items, so find one of them first^white;.",
    "status": "draft"
   },
@@ -103776,7 +103776,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider4.questtemplate|/text": {
-   "cs": "Ta ^orange;Vehicle Jumpgate^white; dokáže přenést tvého Keffa z nákladového prostoru lodi do terénu, ale je k ničemu, když ji nemůžeš ovládat na dálku. ^green;Postav si ^orange;Jumpgate Controller^green; z ^orange;avikanského vysílače^green;, který jsem ti dal^white;, a budeš moci jezdit na svém vlastním Keffovi!",
+   "cs": "Ta ^orange;skoková brána pro vozidla^white; dokáže přenést tvého Keffa z nákladového prostoru lodi do terénu, ale je k ničemu, když ji nemůžeš ovládat na dálku. ^green;Postav si ^orange;Ovladač skokové brány^green; z ^orange;avikanského vysílače^green;, který jsem ti dal^white;, a budeš moci jezdit na svém vlastním Keffovi!",
    "en": "That ^orange;Vehicle Jumpgate^white; can transport your Keff from your ship's cargo hold to the field, but it's useless if you can't remotely control it. ^green;Build yourself a ^orange;Jumpgate Controller^green; using the ^orange;Avikan Transmitter^green; I gave you^white;, and you'll be ready to ride your very own Keff!",
    "status": "draft"
   },
@@ -104701,7 +104701,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/sundrainer3.questtemplate|/text": {
-   "cs": "Teď přichází to těžké: budeš muset reaktivovat to zbraňové jádro. Můžeš to udělat jen na ^orange;Spojovací stanici Jumpgate^reset;, ale těch už mnoho nezbylo. Slyšel jsem zvěsti o místě zvaném ^orange;Vhos Avha'las^reset;, které by mohlo takovou stanici ukrývat. ^green;Možná ho najdeš, když budeš prozkoumávat vesmír a hledat zvláštní anomálie.^reset;",
+   "cs": "Teď přichází to těžké: budeš muset reaktivovat to zbraňové jádro. Můžeš to udělat jen na ^orange;Spojovací stanici skokové brány^reset;, ale těch už mnoho nezbylo. Slyšel jsem zvěsti o místě zvaném ^orange;Vhos Avha'las^reset;, které by mohlo takovou stanici ukrývat. ^green;Možná ho najdeš, když budeš prozkoumávat vesmír a hledat zvláštní anomálie.^reset;",
    "en": "Now comes the hard part: you will need to reactivate that weapon core. You can only do so at a ^orange;Jumpgate Uplink Station^reset;, but few still exist. I have heard rumours of a place called ^orange;Vhos Avha'las ^reset;that might hold such a station. ^green;Perhaps you can find it by exploring space and looking for peculiar anomalies.^reset;",
    "status": "draft"
   },
@@ -106916,7 +106916,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceinterfacewall.material|/description": {
-   "cs": "Rozhraní s obrazovkou zabudované do stěnového panelu.",
+   "cs": "Obrazovka rozhraní zabudovaná do stěnového panelu.",
    "en": "An interface screen integrated into a wall panel.",
    "status": "draft"
   },
@@ -107581,7 +107581,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanbrokenpanel.material|/description": {
-   "cs": "Tento panel vypadá rozbitě. Možná se přes něj prorazím.",
+   "cs": "Tento panel vypadá rozbitě. Možná bych ho mohl prorazit.",
    "en": "This panel looks broken. Perhaps I can break through.",
    "status": "draft"
   },
@@ -108066,7 +108066,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanplating.material|/description": {
-   "cs": "Pevné kovové opláštění, když potřebuješ něco opravdu dobře ochránit.",
+   "cs": "Pevné kovové opláštění pro případy, kdy potřebuješ něco opravdu dobře ochránit.",
    "en": "Strong metal plating, for when you need to protect something very badly.",
    "status": "draft"
   },
@@ -108311,7 +108311,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshipwall.material|/description": {
-   "cs": "Pevné kovové opláštění, když potřebuješ něco opravdu dobře ochránit.",
+   "cs": "Pevné kovové opláštění pro případy, kdy potřebuješ něco opravdu dobře ochránit.",
    "en": "Strong metal plating, for when you need to protect something very badly.",
    "status": "draft"
   },
