@@ -38,7 +38,7 @@ Všetko (suroviny, frakcie, planéty) stavia na existujúcich FU dátach. Mod ni
 - Žiadny 3D vesmírny combat – ostávame v 2D arénach kompatibilných so Starbound rendererom.
 - Žiadne prepisovanie FU balance (ceny, recepty, damage hodnoty existujúcich itemov); meníme len to, čo FU nepokrýva.
 - Žiadne multiplayer-only mechaniky; všetko musí fungovať v singleplayer (MP je bonus, nie requirement).
-- Žiadny vlastný engine, fyzika, ani shaders – pracujeme výlučne v rámci toho, čo Starbound Lua API a JSON config systém ponúka.
+- Žiadny engine od nuly, žiadna vlastná fyzika ani shadery v v0.x. **Fork OpenStarboundu je v rozsahu** (rozhodnutie 2026-12-12, sekcia „Engine“ nižšie): engine funkcie, ktoré mod potrebuje, pridávame do vlastného forku a ponúkame upstream. Vanilla Starbound 1.4.4 nie je cieľový engine; kompatibilita s ním sa drží tam, kde je lacná (detekcia API za behu), nie je požiadavka.
 - Žiadne procedurálne questy s textom generovaným AI alebo šablónami; emergent príbeh vzniká zo systémov, nie z quest generátora.
 - Žiadna podpora pre vanilla Starbound bez FU – FU je tvrdá dependencia, nebudeme udržiavať dve verzie.
 - Žiadne RTS-style flotily (mikromanažment 20+ lodí naraz); combat scope je jedna hráčova loď + sprievod max. niekoľkých AI lodí.
@@ -48,19 +48,32 @@ Všetko (suroviny, frakcie, planéty) stavia na existujúcich FU dátach. Mod ni
 - Žiadny real-time adaptive alebo self-learning AI systém, ktorý mení váhy alebo pravidlá počas hry.
 - Žiadne persistent MMO-style servery (24/7 uptime, hundreds of concurrent users); coop scope je max 2–8 kamarátov v session.
 - Žiadne PvP-zamerané mechaniky a PvP balansovanie; ak sa dvaja hráči zabijú, je to ich problém, nie dizajnový.
-- Žiadna Steam Workshop integrácia v aktuálnom scope (zváži sa v1.0+, nie teraz; do tej doby manuálna inštalácia/GitHub releases).
+- Žiadna Steam Workshop integrácia v aktuálnom scope. Distribúcia je GitHub release: engine fork + mody v jednom balíku pre autora a jeho skupinu; Workshop má zmysel iba pre prípadnú vanilla-kompatibilnú podmnožinu modu, ak o ňu komunita prejaví záujem.
 - Žiadne hard backward compatibility guarantees pre saves zo starších verzií modu; savy z v0.x nemusia byť kompatibilné s v0.y, varujeme v `KNOWN_ISSUES.md` a release notes.
 
 ## Target player experience
 
-Mod cieli na štyri profily existujúcich Starbound/FU hráčov, v presne tomto poradí podľa priority pri dizajnových rozhodnutiach:
+**Primárny používateľ je autor a jeho co-op skupinka (2–8 kamarátov)** (rozhodnutie 2026-12-12). Mod sa stavia najprv pre nich: jeden hostiteľ, dôveryhodná skupina, všetci na rovnakom engine (fork OpenStarboundu), takže dizajn nemusí robiť kompromisy pre neznámych hráčov ani pre vanilla engine. Či ho bude chcieť širšia komunita, sa uvidí; nižšie profily sú kompas pre hĺbku mechaník, nie podmienka vydania.
+
+Profily komunitných hráčov, v tomto poradí podľa priority pri dizajnových rozhodnutiach o mechanikách:
 
 - **Primárny – FU veterán** (200+ h v FU): vyčerpal techtree, hľadá dôvod prečo navštevovať planéty inak než ako loot kontajnery. Toleruje a očakáva deep mechanics; learning curve v rádoch hodín je feature, nie bug. Referencia pre štýl hĺbky: Factorio/Stellaris (transparent depth) – nie Dwarf Fortress (opacitná hĺbka). Chce ekonomický a politický kontext nad existujúcim FU obsahom, ktorý dá zmysel ďalším 100 hodinám.
 - **Sekundárny – Strategy fanúšik** (Stellaris/X4 hráč): chce sledovať mapu vplyvu, predpovedať konflikty, podporovať favorizovanú frakciu a vidieť dlhodobé následky svojich rozhodnutí. Frakčná AI musí byť pre neho čitateľná – vidí stav frakcie, jej motivácie a plánované akcie, aby mohol robiť informované rozhodnutia.
 - **Terciárny – Trader/builder**: nepýta si viac bossov, chce profitovať z arbitrage medzi systémami, stavať trade posty a vidieť ako jeho rozhodnutia hýbu cenami v sektore. Pre neho je kľúčové, že každá cena má v UI viditeľný dôvod.
-- **Paralelný – Co-op skupinka** (2–8 kamarátov zdieľajúcich galaxiu): trust-based prostredie, kde eventual consistency je akceptovateľná. Cena môže byť 30 s stará oproti druhému hráčovi, nikto v skupinke to nerieši. NIE sú to neznámi hráči na verejnom serveri.
+- **Paralelný – Co-op skupinka** (2–8 kamarátov zdieľajúcich galaxiu): trust-based prostredie, kde eventual consistency je akceptovateľná. Cena môže byť 30 s stará oproti druhému hráčovi, nikto v skupinke to nerieši. NIE sú to neznámi hráči na verejnom serveri. Od 2026-12-12 je toto zároveň profil primárneho používateľa (autor + priatelia), viď úvod sekcie.
 
 Pocit, ktorý hra má vyvolávať naprieč všetkými profilmi: *"galaxia žije aj keď sa nepozerám"*. Hráč by mal mať pocit, že keď sa vráti po týždni, mapa vplyvu vyzerá inak, ceny sa pohli a vznikli nové príležitosti, ktoré nikto nenaskriptoval.
+
+## Engine
+
+Rozhodnutie 2026-12-12 (autor): **cieľový engine je vlastný fork OpenStarboundu**, nie vanilla Starbound 1.4.4.
+
+- **Prečo**: vanilla nemá universe úložisko pre mody (`world.setProperty` je per-world, `io` je blokované, viď `prototypes/results/`), nemá hook na ceny u obchodníka a jeho strop sa už nikdy nezmení. OpenStarbound má `root.setModStorage` (serverové úložisko 4 MiB per mod), asset skripty pri načítaní, širšie API a aktívny vývoj. Fork nám dovolí pridať, čo mod potrebuje (universe tick, merchant hook, nové okná), bez čakania na niekoho iného.
+- **Ako**: fork repozitára OpenStarbound pod účtom autora, zmeny ako malé, oddelené commity s testom, každá ponúknutá upstream ako PR. Čo upstream prijme, z forku zmizne. Fork sa drží čo najbližšie k upstream `main`, aby rebase nebol projekt sám o sebe.
+- **Čo sa nemení**: mod ostáva Lua 5.1 + JSON vrstva nad FU. Engine zmeny sú iba tam, kde Lua nestačí, a každá má design doc v `docs/` (`docs/engine-fork.md`). Herná logika do C++ nejde.
+- **Vanilla**: kompatibilita sa drží, kde je lacná (detekcia API za behu, vzor `sb2_fu_check`), ale nie je podmienka vydania. Feature smie vyžadovať fork.
+- **Právny rámec**: OpenStarbound stojí na zdrojovom kóde Starbound 1.4.4, ktorý nebol oficiálne otvorený. Fork je neziskový, vyžaduje vlastnú kópiu hry pre assety (ako OSB) a nedistribuuje herné assety. Rovnaká pozícia ako OpenStarbound, žiadna lepšia.
+- **Riziko**: údržba C++ enginu popri mode. Zmiernenie: engine fork je samostatná pracovná vetva E0–E2 v roadmape, s jasným „stop“ kritériom (ak buildy a rebase zoberú viac než 20 % času, feature sa vracia do Lua alebo čaká na upstream).
 
 ## Success criteria
 
@@ -135,8 +148,8 @@ Tieto míľniky sa používajú naprieč dokumentom ako reference body pre incre
 
 ## Status
 
-- **Verzia**: v3
-- **Dátum**: 2026-05-24
-- **Fáza projektu**: Pred-implementácia, prototypovanie storage vrstvy
-- **Nasledujúci míľnik**: výsledky prototypu Q1/Q2 zapísané do `docs/economy-system.md`, potom storage layer DPS
+- **Verzia**: v4 (2026-12-12: primárny používateľ autor + co-op skupinka; cieľový engine fork OpenStarboundu; vanilla už nie je podmienka)
+- **Dátum**: 2026-12-12
+- **Fáza projektu**: jadrá v0.1 hotové (723 kontrol), engine vrstva M4–M8 v práci na vanilla ceste S-B; engine fork E0–E2 pripravený v roadmape
+- **Nasledujúci míľnik**: druhý beh M0, test OpenStarbound úložiska (`docs/tasks/local-agent-openstarbound.md`), potom rozhodnutie S-B vs S-D a založenie forku (E1)
 - Tento dokument je živý – aktualizuje sa pri každej zmene scope alebo pillarov.

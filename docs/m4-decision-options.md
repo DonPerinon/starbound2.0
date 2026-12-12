@@ -300,7 +300,7 @@ Zdroj: `doc/lua/openstarbound/root.md` v repozitári OpenStarbound (prečítané
 
 Ďalšie OSB API relevantné pre M5–M8: `world.isServer()/isClient()` (dnes hádame z prítomnosti `player`), `world.callScriptContext` (volanie world skriptu bez entity message), `world.sendPacket` (nízkoúrovňové, nepoužiť). Pre preklad (`mod_fu_cs`): `onLoad`/`postLoad` skripty v `_metadata` s `assets.*` API vedia prepísať texty pri načítaní bez 12 000 JSON patchov, a `.patch.lua`.
 
-**Rozhodnutie**: S-D sa implementuje ako ďalší backend `sb2_storage` (`mod_storage`) až po tom, čo S-B alebo S-C beží na vanille, a iba ak autor OpenStarbound reálne používa. Overiť v hre: (1) `root.setModStorage` z serverového skriptu objektu na svete A je čitateľný na svete B, (2) prežije reštart, (3) 1 MB zápis prejde, (4) klient na vanilla engine sa pripojí na OSB server a terminál funguje. Zadanie: `docs/tasks/local-agent-openstarbound.md`.
+**Rozhodnutie (aktualizované 2026-12-12 po rozhodnutí o engine forku, `docs/vision.md` Engine)**: S-D je **preferovaný** universe backend, lebo cieľový engine je fork OpenStarboundu. S-B (už rozpracované ako M5 host glue) sa dokončí ako fallback pre vanilla a ako záchrana, ak test Q1d (E0) ukáže, že mod storage nefunguje podľa dokumentácie. Poradie: E0 test → ak PASS, `mod_storage` backend v `sb2_storage` a day tick v serverovom skripte (E2) → S-B ostáva za detekciou API. Overiť v hre: (1) `root.setModStorage` z serverového skriptu objektu na svete A je čitateľný na svete B, (2) prežije reštart, (3) 1 MB zápis prejde, (4) klient na vanilla engine sa pripojí na OSB server a terminál funguje. Zadanie: `docs/tasks/local-agent-openstarbound.md`.
 
 ---
 

@@ -25,10 +25,10 @@ Starbound 2.0 je vrstva nad Frackin' Universe, v ktorej galaxia žije aj keď sa
 - Nie je to questová kampaň. Príbeh vzniká z interakcie systémov.
 
 ### Pre koho
-FU veterán s 200+ hodinami, ktorý vyčerpal techtree a hľadá dôvod lietať medzi planétami. Druhotne Stellaris/X4 hráč a trader/builder. Learning curve rádovo hodín je zámer.
+Najprv autor a jeho co-op skupinka 2 až 8 kamarátov na spoločnom engine (rozhodnutie 2026-12-12). Profil, podľa ktorého sa ladí hĺbka mechaník, je FU veterán s 200+ hodinami, ktorý vyčerpal techtree a hľadá dôvod lietať medzi planétami; druhotne Stellaris/X4 hráč a trader/builder. Či mod bude chcieť širšia komunita, sa uvidí po v0.1. Learning curve rádovo hodín je zámer.
 
 ### Technický rámec
-Lua 5.1 a JSON v Starbound engine, žiadny vlastný engine ani fork. Tvrdá závislosť na FU. OpenStarbound (komunitný engine) sa nikdy nevyžaduje; ak jeho API za behu existuje, mod ho môže využiť ako rýchlejšiu cestu s povinným fallbackom na vanilla (vzor `sb2_fu_check`). Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
+Lua 5.1 a JSON pre celú hernú logiku, tvrdá závislosť na FU. Cieľový engine je vlastný fork OpenStarboundu (`docs/vision.md` Engine, `docs/engine-fork.md`): do C++ idú iba funkcie, ktoré Lua nedá, každá ponúknutá upstream. Vanilla Starbound nie je podmienka; kde je kompatibilita lacná (detekcia API za behu, vzor `sb2_fu_check`), drží sa. Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
 
 ---
 
@@ -131,6 +131,17 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | čisté jadro **hotové** (62 kontrol), napojenie na day tick čaká | M1, M5 | agent |
 | M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | čisté jadro `sb2_faction_economy` **hotové** (blokáda, vojna); záložka Frakcie v termináli `sb2_market` **hotová** (`sb2_faction_view`, `sb2_faction_panel`, demo dáta); napojenie na storage čaká | M2, M5 | agent |
 | M9 | `KNOWN_ISSUES.md` (založený), 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
+
+### Engine fork (paralelná vetva E, rozhodnutie 2026-12-12)
+
+| Balík | Obsah | Stav | Blokuje | Kto |
+|---|---|---|---|---|
+| E0 | OpenStarbound nainštalovaný u autora, test Q1d (`root.setModStorage` scope, limit, reload, vanilla klient na OSB serveri) | zadanie `docs/tasks/local-agent-openstarbound.md` | – | autor + lokálny agent |
+| E1 | Fork `OpenStarbound/OpenStarbound` pod účtom autora, lokálny build (Windows), CI build z GitHub Actions, `docs/engine-fork.md` so zoznamom prvých engine funkcií | design `docs/engine-fork.md` | E0 | autor (fork, build) + agent (CI, docs) |
+| E2 | Backend `mod_storage` v `sb2_storage` (S-D), day tick v serverovom skripte, prvá vlastná engine funkcia s PR upstream | nie | E1, M4 | agent + autor |
+| E3 | Release balík: engine fork + `sb2` + `sb2_fu_cs` v jednom zipe s inštalačným návodom pre skupinku (`tools/release.py --engine`) | nie | E2 | agent |
+
+Vanilla cesta S-B (M5 host glue) sa dokončí, lebo už existuje a slúži ako fallback; nové engine-závislé features po E2 už vanilla fallback mať nemusia.
 | T0 | Nástroj `tools/fu_i18n/` (extrakcia, generovanie patchov, test), skeleton `mod_fu_cs/` | **hotové** | – | agent |
 | T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | draft hotový (in-game kontrola čaká) | – | autor + agent |
 | T2 | Popisy itemov a rasové popisy (27 903 položiek) | draft hotový | – | agent |

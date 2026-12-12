@@ -10,10 +10,11 @@ Fanúšikovská nadstavba pre Starbound + Frackin' Universe, ktorá premieňa ga
 
 ## Cieľová skupina (poradie dôležitosti)
 
-1. **FU Veterán (primárny)** – 200+ hodín v FU, hľadá hĺbku a komplexitu, chce learning curve XY hodín, ocení mechaniku ktorú trvá pochopiť
+0. **Autor + jeho co-op skupinka (primárny používateľ, rozhodnutie 2026-12-12)** – 2-8 kamarátov, jeden hostiteľ, všetci na rovnakom engine (fork OpenStarboundu); mod sa stavia pre nich, komunita je bonus
+1. **FU Veterán (primárny profil pre hĺbku mechaník)** – 200+ hodín v FU, hľadá hĺbku a komplexitu, chce learning curve XY hodín, ocení mechaniku ktorú trvá pochopiť
 2. **Strategy fanúšik (sekundárny)** – Stellaris/X4 hráč, chce politickú mapu a konsekvencie
 3. **Trader/builder (terciárny)** – arbitrage, podnikanie, vizuálny progress
-4. **Co-op skupinka (paralelný)** – 2-8 kamarátov zdieľa galaxiu
+4. **Co-op skupinka (paralelný profil)** – 2-8 kamarátov zdieľa galaxiu, eventual consistency
 
 ## Kľúčové design principles
 
@@ -46,7 +47,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - **JSON** pre konfigy a content
 - **Sprites**: PNG, paleta a štýl Starbound (16x16 alebo násobky)
 - **Dependencia**: Frackin' Universe (tvrdá, nie optional)
-- **Engine**: výlučne Starbound Lua API a JSON config systém (žiadny vlastný engine, fork, fyzika, shaders); OpenStarbound API sa smie použiť iba s detekciou za behu a vanilla fallbackom (vzor `sb2_fu_check`), nikdy ako požiadavka (viď `docs/m4-decision-options.md` 2.6)
+- **Engine**: cieľový engine je **vlastný fork OpenStarboundu** (rozhodnutie 2026-12-12, `docs/vision.md` sekcia Engine, plán `docs/engine-fork.md`); herná logika ostáva v Lua 5.1 + JSON, do C++ idú iba funkcie, ktoré Lua nedá (universe úložisko, merchant hook, universe tick), každá s design docom a ponúknutá upstream; vanilla Starbound 1.4.4 nie je podmienka, kompatibilita sa drží kde je lacná (detekcia API za behu, vzor `sb2_fu_check`)
 
 ## Frakčná AI (incremental)
 - **v0.1**: pure rules-based (quick & dirty)
@@ -105,8 +106,8 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - LLM-driven NPC dialogue, ML, neural networks
 - Persistent MMO-style servery, stovky hráčov
 - PvP-zamerané mechaniky
-- Steam Workshop integrácia (v1.0+, nie teraz)
-- Vlastný engine, fyzika, shaders
+- Steam Workshop integrácia (distribúcia je GitHub release engine fork + mody; Workshop iba pre prípadnú vanilla podmnožinu)
+- Engine od nuly, vlastná fyzika a shadery (fork OpenStarboundu je v rozsahu, viď Engine)
 - Telemetria, mikrotransakcie, externé sieťové volania
 - Vanilla Starbound bez FU (FU je tvrdá závislosť)
 
