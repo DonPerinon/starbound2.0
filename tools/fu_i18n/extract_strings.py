@@ -17,7 +17,7 @@ English sources as "stale" and new ones as "todo", so the table survives FU upda
 
 Usage:
   python3 tools/fu_i18n/extract_strings.py <assets_dir> <table.json> [--source FU@6.4]
-      [--skip-files-in <dir>]   (vanilla: skip assets FU replaces whole, --skip-files-in <unpacked FU>)
+      [--skip-files-in <dir>]...   (repeatable; vanilla: skip assets FU replaces whole, --skip-files-in <unpacked FU>)
   python3 tools/fu_i18n/extract_strings.py tools/fu_i18n/fixture /tmp/t.json   (smoke test)
 """
 import json, os, re, sys
@@ -145,12 +145,14 @@ def iter_assets(root):
 
 
 def extract(root, skip_files_in=None):
-    """skip_files_in: assets that also exist as a file there are left out (another mod,
-    e.g. FU, replaces them whole and its own table covers them)."""
+    """skip_files_in: a dir or a list of dirs; assets that also exist as a file in one of
+    them are left out (another source, e.g. FU, has them and its own table covers them)."""
+    if isinstance(skip_files_in, str):
+        skip_files_in = [skip_files_in]
     entries = {}
     skipped = []
     for asset_path, full in iter_assets(root):
-        if skip_files_in and os.path.isfile(os.path.join(skip_files_in, asset_path.lstrip("/"))):
+        if skip_files_in and any(os.path.isfile(os.path.join(d, asset_path.lstrip("/"))) for d in skip_files_in):
             continue
         data = load_json_lenient(full)
         if data is None:
@@ -193,7 +195,7 @@ def main(argv):
         source = argv[argv.index("--source") + 1]
     if "--lang" in argv:
         lang = argv[argv.index("--lang") + 1]
-    skip_files_in = argv[argv.index("--skip-files-in") + 1] if "--skip-files-in" in argv else None
+    skip_files_in = [argv[i + 1] for i, a in enumerate(argv) if a == "--skip-files-in"]
     old = None
     if os.path.exists(table_path):
         with open(table_path, encoding="utf-8") as fh:

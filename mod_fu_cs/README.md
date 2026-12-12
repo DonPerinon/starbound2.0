@@ -13,6 +13,22 @@ python3 tools/local_dev.py install-fu-cs          # vygeneruje patche (aj draft)
 # alebo ručne: python3 tools/fu_i18n/build_patches.py translations/fu_cs.json mod_fu_cs [--include-draft]
 ```
 
+## Ďalšie tabuľky: základná hra a Workshop mody
+
+Okrem `fu_cs.json` mod skladá patche aj z voliteľných tabuliek (ak existujú), v tomto poradí:
+`vanilla_cs.json` (základná hra), `arcana_cs.json` (Arcana), `elithian_cs.json` (Elithian Races Mod).
+Zoznam je `EXTRA_TABLES` v `tools/local_dev.py` (a rovnaký v `tools/release.py`). Tabuľka modu
+vynecháva súbory, ktoré má aj FU alebo základná hra, aby sa kľúče neprekrývali:
+
+```
+python3 tools/fu_i18n/extract_strings.py <rozbalený mod> translations/arcana_cs.json --source Arcana@workshop \
+    --skip-files-in ../fu_unpacked --skip-files-in ../sb_vanilla_unpacked
+```
+
+`_metadata` má mody v `includes`, aby sa náš mod načítal až po nich. Ako sa hra správa k patchom
+na súbory modu, ktorý hráč nemá nainštalovaný (ignoruje ich, alebo píše chybu do logu), zatiaľ nie
+je overené v hre.
+
 Workflow, rozsah a pravidlá: `docs/fu-translation-cs.md`. Prekladová tabuľka `translations/fu_cs.json`
 vznikne prvým spustením extraktora nad lokálnou kópiou FU (FU assety nie sú v tomto repozitári).
 

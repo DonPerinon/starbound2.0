@@ -68,8 +68,9 @@ def main():
         run([sys.executable, "tools/run_lua_tests.py"], quiet=True)
         run([sys.executable, "tools/fu_i18n/test_fu_i18n.py"], quiet=True)
     tables = ["translations/fu_cs.json"]
-    if os.path.isfile(os.path.join(REPO, "translations", "vanilla_cs.json")):
-        tables.append("translations/vanilla_cs.json")
+    for name in ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json"):
+        if os.path.isfile(os.path.join(REPO, "translations", name)):
+            tables.append("translations/" + name)
     cmd = [sys.executable, "tools/fu_i18n/build_patches.py", *tables, "mod_fu_cs"]
     if a.include_draft:
         cmd.append("--include-draft")

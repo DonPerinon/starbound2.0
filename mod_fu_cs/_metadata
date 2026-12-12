@@ -4,6 +4,6 @@
   "description": "Český překlad textů Frackin' Universe (patch mod generovaný z překladové tabulky). Companion mod k Starbound 2.0.",
   "author": "Tvoje meno",
   "version": "0.0.1",
-  "includes": ["FrackinUniverse"],
+  "includes": ["FrackinUniverse", "Arcana", "Elithian_Races_Mod"],
   "priority": 9990
 }

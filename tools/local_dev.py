@@ -163,16 +163,23 @@ def _remove(dst):
         shutil.rmtree(dst)
 
 
+# Optional tables after fu_cs.json. Mod tables leave out files FU or the base game also
+# ship (extract with --skip-files-in), so their keys do not collide with the others.
+EXTRA_TABLES = ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json")
+
+
 def _build_fu_cs(final=False):
-    """Generate mod_fu_cs/ patches from translations/fu_cs.json (+ vanilla_cs.json if present).
+    """Generate mod_fu_cs/ patches from translations/fu_cs.json (+ the optional tables in
+    EXTRA_TABLES: base game and supported Workshop mods, if present).
     Returns False if there is no FU table."""
     table = os.path.join(REPO, "translations", "fu_cs.json")
     if not os.path.isfile(table):
         return False
     tables = [table]  # FU first: on the same key its text wins
-    vanilla = os.path.join(REPO, "translations", "vanilla_cs.json")
-    if os.path.isfile(vanilla):
-        tables.append(vanilla)
+    for name in EXTRA_TABLES:
+        extra = os.path.join(REPO, "translations", name)
+        if os.path.isfile(extra):
+            tables.append(extra)
     cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "build_patches.py"), *tables, os.path.join(REPO, "mod_fu_cs")]
     if not final:
         cmd.append("--include-draft")
