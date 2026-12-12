@@ -354,8 +354,10 @@ function sb2TestAtomicWrite.runAll()
     end
   end
 
-  -- Cleanup
-  _cleanupChunks()
+  -- Chunky sa tu NEMAZU: checkChunksAfterReload() ich po reloade musi najst
+  -- (1. server beh 2026-12-12 ich tu zmazal, takze reload test nic nedokazal).
+  -- Maze ich checkChunksAfterReload() alebo tlacidlo [8].
+  log("[SB2_TEST_Q2] chunks kept for the reload check: exit to menu, load the save, press [7]")
 
   -- Zaverecna tabulka
   log("[SB2_TEST_Q2] ========================================")
