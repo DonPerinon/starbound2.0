@@ -28,7 +28,7 @@ Starbound 2.0 je vrstva nad Frackin' Universe, v ktorej galaxia žije aj keď sa
 FU veterán s 200+ hodinami, ktorý vyčerpal techtree a hľadá dôvod lietať medzi planétami. Druhotne Stellaris/X4 hráč a trader/builder. Learning curve rádovo hodín je zámer.
 
 ### Technický rámec
-Lua 5.1 a JSON v Starbound engine, žiadny vlastný engine. Tvrdá závislosť na FU. Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
+Lua 5.1 a JSON v Starbound engine, žiadny vlastný engine ani fork. Tvrdá závislosť na FU. OpenStarbound (komunitný engine) sa nikdy nevyžaduje; ak jeho API za behu existuje, mod ho môže využiť ako rýchlejšiu cestu s povinným fallbackom na vanilla (vzor `sb2_fu_check`). Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
 
 ---
 
@@ -76,6 +76,8 @@ Features (všetky čistý výpočet nad dátami v0.1, bez combatu):
 | 02 | Dynamic Contract Board | iba šablóny z existujúcich eventov, bez quest generátora |
 | 13 | Colony Demand | prvá fáza: tenanti generujú dopyt, bez vlastného trade postu |
 | 18 | Station Siege & Relief | prvá fáza: timer, kapitulácia, relief kontrakty |
+
+Otvorená otázka v0.5, **OpenStarbound fast path**: OSB má `root.setModStorage` (4 MiB per mod, serverové universe úložisko), `world.isServer()`, `onLoad` asset skripty a `.patch.lua`. Môže dať backend S-D pre universe stav a jednoduchší český preklad. Podmienka: vanilla cesta ostáva povinná, OSB sa deteguje za behu. Fakty a test plan v `docs/m4-decision-options.md` 2.6, zadanie pre lokálnu session v `docs/tasks/local-agent-openstarbound.md`. Vlastný fork enginu je mimo rozsahu (CLAUDE.md), pri reálnej potrebe engine funkcie je cesta PR do OpenStarboundu.
 
 ### v1.0 – „Feature-complete platforma“
 **Cieľ**: combat uzavrie slučku ekonomika ↔ vplyv ↔ boj. Public Lua hooky.

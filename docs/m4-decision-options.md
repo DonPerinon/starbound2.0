@@ -20,6 +20,8 @@ Tento dokument nemení žiadny iný doc. Rozpory, ktoré som našiel, sú v sekc
 
 Naprieč variantmi platí vrstva **K** (sekciovanie a chunking s manifestom), ktorej prah určí nameraný limit z Q1.
 
+**Voliteľný backend S-D (OpenStarbound mod storage)**: nie je variant namiesto S-B/S-C, ale zásuvný backend navyše. Použije sa iba ak za behu existuje `root.setModStorage`; na vanilla engine sa nikdy nevyžaduje. Podrobne sekcia 2.6.
+
 **Ceny (Q3), dva varianty:**
 
 | Variant | Kedy | Nákup | Predaj | Dôvody ceny |
@@ -237,15 +239,34 @@ Chunking je **štrukturálny** (podľa kategórie, podľa rozsahu staníc), nie 
 
 ### 2.5 Porovnanie storage variantov
 
-| | S-A | S-B | S-C |
-|---|---|---|---|
-| Inbox bez prítomnosti hosta | áno | nie (doručí sa, keď host príde) | nie |
-| Co-op konzistencia cien | áno (server) | áno (server) | iba host |
-| Frakcie/konvoje u klienta | priamo | zrkadlo, ≤ 5 s | nie |
-| Viac postáv v jednom vesmíre | zdieľajú ekonomiku | oddelené cez `<uid>` | oddelené |
-| Zložitosť M5 | M+ | M+ (správy, agent) | M (bez agenta) |
-| Výkon tick | 0 (agent bez update) + host 0,01 ms | rovnako | host 0,01 ms |
-| Najväčšie riziko | súbežné world thready | latencia/strata správ, R6 | veľkosť player súboru |
+| | S-A | S-B | S-C | S-D (OSB, voliteľný) |
+|---|---|---|---|---|
+| Inbox bez prítomnosti hosta | áno | nie (doručí sa, keď host príde) | nie | áno (server) |
+| Co-op konzistencia cien | áno (server) | áno (server) | iba host | áno (server) |
+| Frakcie/konvoje u klienta | priamo | zrkadlo, ≤ 5 s | nie | cez správy zo servera |
+| Viac postáv v jednom vesmíre | zdieľajú ekonomiku | oddelené cez `<uid>` | oddelené | zdieľajú (kľúč bez uid) alebo oddelené (kľúč s uid) |
+| Zložitosť M5 | M+ | M+ (správy, agent) | M (bez agenta) | S (jeden backend súbor) |
+| Výkon tick | 0 (agent bez update) + host 0,01 ms | rovnako | host 0,01 ms | zápis do pamäte, disk po 2 s |
+| Najväčšie riziko | súbežné world thready | latencia/strata správ, R6 | veľkosť player súboru | vyžaduje OpenStarbound na hostiteľovi; nikdy nie je jediná cesta |
+
+### 2.6 Voliteľný backend S-D – OpenStarbound `root.*ModStorage`
+
+Zdroj: `doc/lua/openstarbound/root.md` v repozitári OpenStarbound (prečítané 2026-12-12). OpenStarbound je komunitný engine odvodený z uniknutého zdrojového kódu Starbound 1.4.4, samostatný spustiteľný súbor, načíta Workshop mody. Nie je oficiálny a náš mod ho **nikdy nevyžaduje**; CLAUDE.md pravidlo „výlučne Starbound Lua API“ platí, S-D je detekcia za behu ako pri `root.assetExists`.
+
+Čo API dáva (podľa dokumentácie, v hre neoverené):
+
+| Vlastnosť | Hodnota | Dôsledok pre nás |
+|---|---|---|
+| Scope | per mod a **per stroj**; server má vlastnú kópiu vo svojom `storage/` | v SP aj pre hostiteľa co-opu je to universe-scope úložisko na serveri, presne to, čo S-A sľuboval a vanilla nemá |
+| Limit | 4 MiB serializovaných dát per mod, väčší `set` skončí chybou a nič nezmení | vrstva K sa zjednoduší na sekcie, chunking netreba |
+| Dostupnosť | každý skript načítaný z assetov, aj `safeScripts: true`, `root` existuje v object aj pane kontexte | day tick môže bežať v serverovom skripte objektu alebo stagehandu, netreba player kontext |
+| Zápis | do pamäte okamžite, na disk ~2 s po zmene a pri ukončení; `root.flushModStorage()` zapíše hneď | pád hry stratí ≤ 2 s; manifest s checksumom ostáva, flush po dennom kroku |
+| Súbor | `storage/modstorage/<name>.json`, čitateľný JSON | debug a záloha bez nástrojov; migrácia schém rovnaká ako dnes |
+| Kľúče | ľubovoľné; odporúčané `player.uniqueId()..` alebo `world.id()..` pre per-postavu/per-svet dáta | universe stav pod `universe/<section>`, stanice môžu ostať vo world property (S-B) alebo ísť sem pod `station/<id>` |
+
+Ďalšie OSB API relevantné pre M5–M8: `world.isServer()/isClient()` (dnes hádame z prítomnosti `player`), `world.callScriptContext` (volanie world skriptu bez entity message), `world.sendPacket` (nízkoúrovňové, nepoužiť). Pre preklad (`mod_fu_cs`): `onLoad`/`postLoad` skripty v `_metadata` s `assets.*` API vedia prepísať texty pri načítaní bez 12 000 JSON patchov, a `.patch.lua`.
+
+**Rozhodnutie**: S-D sa implementuje ako ďalší backend `sb2_storage` (`mod_storage`) až po tom, čo S-B alebo S-C beží na vanille, a iba ak autor OpenStarbound reálne používa. Overiť v hre: (1) `root.setModStorage` z serverového skriptu objektu na svete A je čitateľný na svete B, (2) prežije reštart, (3) 1 MB zápis prejde, (4) klient na vanilla engine sa pripojí na OSB server a terminál funguje. Zadanie: `docs/tasks/local-agent-openstarbound.md`.
 
 ---
 
@@ -341,6 +362,7 @@ Veľkosti: **S** ≤ 0,5 dňa práce agenta (do ~150 riadkov Lua vrátane testov
 | S7 | RELOAD = mixed state | variant podľa riadkov vyššie, manifest **povinný** aj pre market stav | vždy manifest |
 | S8 | SCOPE = undefined (test neukončený) | zopakovať Q1 krok 4; dovtedy pripraviť spoločnú časť (4.3 M5-0) | – |
 | – | IO = available | bez vplyvu (`safeScripts`), zapísať do economy 10 | – |
+| – | `root.setModStorage` existuje (OpenStarbound) | **S-D** ako doplnkový backend k zvolenému S-x; vanilla cesta ostáva povinná | iba sekcie |
 
 ### 4.2 Ceny
 
@@ -489,5 +511,5 @@ Iba zoznam; opravy patria do M4 revízie (economy doc v2) a príslušných docov
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-12
-- **Stav**: čaká na výsledky M0 (Q1/Q2/Q3). Po vyplnení 1.4 sa zvolí riadok v sekcii 4 a dokument sa uzavrie poznámkou „rozhodnuté: S-x + P-y“.
+- **Stav**: čaká na výsledky M0 (Q1/Q2/Q3). Prvý beh (2026-12-12) potvrdil SCOPE = per-world, IO = blocked, zápis nie je atomický naprieč kľúčmi; L a RELOAD neplatné (klientský kontext), opakuje sa na serveri. S-A vylúčený. Po vyplnení 1.4 sa zvolí riadok v sekcii 4 a dokument sa uzavrie poznámkou „rozhodnuté: S-x + P-y (+ S-D voliteľne)“.
 - **Súvisiace docs**: `docs/economy-system.md`, `docs/trade-flow-v01.md`, `docs/influence-system.md`, `docs/roadmap.md`, `docs/planned-features-analysis.md`

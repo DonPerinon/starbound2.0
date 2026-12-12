@@ -46,7 +46,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - **JSON** pre konfigy a content
 - **Sprites**: PNG, paleta a štýl Starbound (16x16 alebo násobky)
 - **Dependencia**: Frackin' Universe (tvrdá, nie optional)
-- **Engine**: výlučne Starbound Lua API a JSON config systém (žiadny vlastný engine, fyzika, shaders)
+- **Engine**: výlučne Starbound Lua API a JSON config systém (žiadny vlastný engine, fork, fyzika, shaders); OpenStarbound API sa smie použiť iba s detekciou za behu a vanilla fallbackom (vzor `sb2_fu_check`), nikdy ako požiadavka (viď `docs/m4-decision-options.md` 2.6)
 
 ## Frakčná AI (incremental)
 - **v0.1**: pure rules-based (quick & dirty)
