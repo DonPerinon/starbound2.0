@@ -45,25 +45,16 @@ local function _safeRequire(path)
   return mod
 end
 
--- Interne: vola funkciu z globálnej tabulky s pcall, vracia "PASS"/"FAIL"/"SEE LOG"
+-- Interne: posle testu na server objektu (sb2_test_terminal_server.lua) a tam ho spusti.
+-- Na klientovi world.setProperty zapisuje asynchronne, okamzite citanie vrati nil,
+-- takze testy musia bezat na serveri. Vysledok je v logu ("SEE LOG").
 local function _callGlobal(tbl_name, fn_name)
-  local tbl = _G[tbl_name]
-  if tbl == nil then
-    sb.logInfo("[SB2_TERMINAL] global table '" .. tbl_name .. "' not found – require may have failed")
+  local ok, promise = pcall(world.sendEntityMessage, pane.sourceEntity(), "sb2_test.run", tbl_name, fn_name)
+  if not ok or promise == nil then
+    sb.logInfo("[SB2_TERMINAL] sendEntityMessage failed: " .. tostring(promise))
     return "FAIL"
   end
-  local fn = tbl[fn_name]
-  if type(fn) ~= "function" then
-    sb.logInfo("[SB2_TERMINAL] '" .. tbl_name .. "." .. fn_name .. "' is not a function")
-    return "FAIL"
-  end
-  local ok, err = pcall(fn)
-  if ok then
-    return "SEE LOG"
-  else
-    sb.logInfo("[SB2_TERMINAL] ERROR in " .. tbl_name .. "." .. fn_name .. ": " .. tostring(err))
-    return "FAIL"
-  end
+  return "SENT (see log)"
 end
 
 -- init: zavolany pri otvoreni pane
@@ -73,56 +64,49 @@ end
 
 -- PUBLIC CALLBACK: Q1 – size sweep + LOGTRUNC probe
 function button1()
-  _setStatus("Status: Running Q1 size sweep...")
-  _safeRequire("/scripts/sb2_test_world_property.lua")
+  _setStatus("Status: Running Q1 size sweep...")
   local result = _callGlobal("sb2TestWorldProperty", "runSizeTest")
   _setStatus("Status: Q1 size sweep done -> " .. result)
 end
 
 -- PUBLIC CALLBACK: Q1 X-world krok 1 – zapis marker na aktualnom svete
 function button2()
-  _setStatus("Status: Writing X-world marker HERE...")
-  _safeRequire("/scripts/sb2_test_world_property.lua")
+  _setStatus("Status: Writing X-world marker HERE...")
   local result = _callGlobal("sb2TestWorldProperty", "crossWorldStep1Write")
   _setStatus("Status: X-world write done -> " .. result .. " (warp to other world)")
 end
 
 -- PUBLIC CALLBACK: Q1 X-world krok 2 – citanie markera po warpe
 function button3()
-  _setStatus("Status: Reading X-world marker (after warp)...")
-  _safeRequire("/scripts/sb2_test_world_property.lua")
+  _setStatus("Status: Reading X-world marker (after warp)...")
   local result = _callGlobal("sb2TestWorldProperty", "crossWorldStep2Read")
   _setStatus("Status: X-world read done -> " .. result)
 end
 
 -- PUBLIC CALLBACK: Q1 X-world krok 3 – prepis markera
 function button4()
-  _setStatus("Status: Overwriting X-world marker...")
-  _safeRequire("/scripts/sb2_test_world_property.lua")
+  _setStatus("Status: Overwriting X-world marker...")
   local result = _callGlobal("sb2TestWorldProperty", "crossWorldStep3Overwrite")
   _setStatus("Status: X-world overwrite done -> " .. result .. " (warp back to A)")
 end
 
 -- PUBLIC CALLBACK: Q1 X-world krok 4 – verifikacia po warpnuti spat
 function button5()
-  _setStatus("Status: Verifying X-world marker (back on world A)...")
-  _safeRequire("/scripts/sb2_test_world_property.lua")
+  _setStatus("Status: Verifying X-world marker (back on world A)...")
   local result = _callGlobal("sb2TestWorldProperty", "crossWorldStep4Verify")
   _setStatus("Status: X-world verify done -> " .. result)
 end
 
 -- PUBLIC CALLBACK: Q2 – vsetky atomic write testy
 function button6()
-  _setStatus("Status: Running Q2 atomic write tests...")
-  _safeRequire("/scripts/sb2_test_atomic_write.lua")
+  _setStatus("Status: Running Q2 atomic write tests...")
   local result = _callGlobal("sb2TestAtomicWrite", "runAll")
   _setStatus("Status: Q2 runAll done -> " .. result)
 end
 
 -- PUBLIC CALLBACK: Q2 – overenie chunkov po reloade save
 function button7()
-  _setStatus("Status: Checking chunks after reload...")
-  _safeRequire("/scripts/sb2_test_atomic_write.lua")
+  _setStatus("Status: Checking chunks after reload...")
   local result = _callGlobal("sb2TestAtomicWrite", "checkChunksAfterReload")
   _setStatus("Status: Q2 chunk reload check done -> " .. result)
 end

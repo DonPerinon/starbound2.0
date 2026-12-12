@@ -39,6 +39,23 @@ def patch_op(pointer):
     return "replace" if pointer.rsplit("/", 1)[-1].isdigit() else "add"
 
 
+def guarded(ops):
+    """Patch file content for ops. A top-level member add always applies, so those stay
+    in one set. Any deeper op gets its own set that starts with a "test" of the node it
+    needs (the list element for a replace, the parent for an add): when another mod has
+    reshaped the asset (no chatOptions, shorter list...) the game skips that one set
+    quietly instead of rejecting the whole file with an error (seen in-game 2026-12-12)."""
+    top = [op for op in ops if op["path"].count("/") == 1 and op["op"] == "add"]
+    deep = [op for op in ops if op not in top]
+    if not deep:
+        return ops
+    sets = [top] if top else []
+    for op in deep:
+        need = op["path"] if op["op"] == "replace" else op["path"].rsplit("/", 1)[0]
+        sets.append([{"op": "test", "path": need}, op])
+    return sets
+
+
 def build(table, out_dir, include_draft=False):
     entries = table.get("entries", {})
     lang = table.get("language", "cs")
@@ -59,7 +76,7 @@ def build(table, out_dir, include_draft=False):
         target = os.path.join(out_dir, asset_path.lstrip("/") + ".patch")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8") as fh:
-            json.dump(ops, fh, ensure_ascii=False, indent=1)
+            json.dump(guarded(ops), fh, ensure_ascii=False, indent=1)
     return per_file
 
 

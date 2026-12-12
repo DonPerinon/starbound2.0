@@ -10,6 +10,7 @@
   "race" : "generic",
   "objectType" : "object",
   "health" : 1.0,
+  "scripts" : ["/objects/sb2_test_terminal/sb2_test_terminal_server.lua"],
   "interactAction" : "ScriptPane",
   "interactData" : "/objects/sb2_test_terminal/sb2_test_terminal.config",
   "inventoryIcon" : "sb2_test_terminal.png",
