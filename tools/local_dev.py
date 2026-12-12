@@ -10,6 +10,7 @@ Everything is driven from the repository checkout:
   python3 tools/local_dev.py install-fu-cs [--final]   # only the translation (rebuild patches, link mod_fu_cs/)
   python3 tools/local_dev.py uninstall                 # remove everything this tool installed
   python3 tools/local_dev.py log [--all]               # print [SB2...] lines from starbound.log
+  python3 tools/local_dev.py results [--log <file>] [--out <dir>] [--force]   # log -> prototypes/results/m0_m3_results.md/.json
   python3 tools/local_dev.py unpack-fu [<out_dir>]     # asset_unpacker on FU contents.pak
   python3 tools/local_dev.py extract-fu [<out_dir>]    # run fu_i18n extractor on unpacked FU
   python3 tools/local_dev.py unpack-vanilla [<out_dir>]   # asset_unpacker on assets/packed.pak
@@ -20,6 +21,8 @@ Symlinks are preferred (edit in repo, restart game); --copy copies instead
 (needed when the mods/ drive does not allow symlinks, e.g. some Windows setups).
 """
 import argparse
+import datetime
+import json
 import os
 import platform
 import re
@@ -240,7 +243,7 @@ def cmd_log(args):
         q = {"Q1": 0, "Q2": 0, "Q3": 0}
         for l in hits:
             for k in q:
-                if f"[SB2_TEST_{k}]" in l:
+                if f"[SB2_TEST_{k}]" in l or f"[SB2_TEST_{k}_" in l:
                     q[k] += 1
         print(f"\n-- summary: SB2 lines={len(hits)} Q1={q['Q1']} Q2={q['Q2']} Q3={q['Q3']} "
               f"errors={sum(1 for l in hits if 'error' in l.lower() or 'exception' in l.lower())}")
@@ -317,6 +320,580 @@ def cmd_extract_vanilla(args):
     print(f"\nTable written: {table}\nCommit it (git add translations/vanilla_cs.json).")
 
 
+# ---------------------------------------------------------------------------
+# results: starbound.log -> prototypes/results/m0_m3_results.{md,json}
+# Pure functions (no game needed): tools/test_collect_results.py tests them on synthetic logs.
+# ---------------------------------------------------------------------------
+RESULTS_SCHEMA_VERSION = 1
+ST_PASS, ST_FAIL, ST_NOT_RUN, ST_REVIEW = "PASS", "FAIL", "NOT RUN", "NEEDS REVIEW"
+SB2_TAG_RE = re.compile(r"\[(SB2[A-Z0-9_]*)\] ?(.*)$")
+SB2_ERROR_RE = re.compile(r"sb2_|/objects/sb2|sb2_fu_cs|Failed to find callback", re.IGNORECASE)
+EXCERPT_MAX = 240          # one excerpt line in md/json (the LOGTRUNC probe line has 10 KB)
+ERROR_CONTEXT_LINES = 4    # continuation lines (stack trace) kept after an [Error] line
+Q1_SWEEP_SIZES = [1, 10, 50, 100, 250, 500, 1024, 5120]   # SIZE_SWEEP_KB in sb2_test_world_property.lua
+Q1_ROW_RE = re.compile(r"^\s*(\d+) KB -> write: (.*?) \| read: (.*?) \| integrity: (.*)$")
+Q3_OPEN_RE = re.compile(r"^open #(\d+): (\w+) base=(\d+) -> price=(\d+)")
+M3_SEED_RE = re.compile(r"demo state seeded for (.+?) \((\d+) items\)")
+M3_EXPECTED_SEED_ITEMS = 3   # docs/tasks/local-agent-m0-m3.md section 3.5 ("Seed demo vytvorilo 3 riadky")
+
+
+def rotated_logs(path):
+    """[path, path.1, path.2, ...] newest first (the game rotates starbound.log -> .1 -> .2).
+    Only numeric suffixes; starbound.log.before-sb2 is ignored."""
+    base = os.path.abspath(path)
+    d, name = os.path.split(base)
+    found = []
+    for f in os.listdir(d):
+        m = re.fullmatch(re.escape(name) + r"\.(\d+)", f)
+        if m:
+            found.append((int(m.group(1)), os.path.join(d, f)))
+    found.sort()
+    return [base] + [p for _, p in found]
+
+
+def load_log_records(files_newest_first):
+    """Reads the files oldest -> newest (chronological). Returns (records, sources).
+    Record: file, line, raw, tag (SB2... or None), msg, error (bool), context (list of str).
+    Only lines that carry an SB2 tag or are SB2-related [Error] lines are kept."""
+    recs, sources = [], []
+    for path in reversed(files_newest_first):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            lines = [l.rstrip("\r") for l in f.read().split("\n")]
+        kept = 0
+        for i, raw in enumerate(lines):
+            m = SB2_TAG_RE.search(raw)
+            is_err = "[Error]" in raw and bool(SB2_ERROR_RE.search(raw) or (m and m.group(1) == "SB2"))
+            if not m and not is_err:
+                continue
+            rec = {"file": os.path.basename(path), "line": i + 1, "raw": raw,
+                   "tag": m.group(1) if m else None, "msg": m.group(2) if m else raw,
+                   "error": is_err, "context": []}
+            if is_err:
+                for nxt in lines[i + 1:i + 1 + ERROR_CONTEXT_LINES]:
+                    if not nxt.strip() or nxt.startswith("["):
+                        break
+                    rec["context"].append(nxt)
+            recs.append(rec)
+            kept += 1
+        sources.append({"path": path, "lines": len(lines), "sb2_lines": kept})
+    return recs, sources
+
+
+def _tag(recs, tag):
+    return [r for r in recs if r["tag"] == tag]
+
+
+def _last_run(trecs, start_pred, end_pred, stop_pred=None):
+    """Last test run in chronological records: from the last start marker to the end marker
+    (inclusive), or to a stop marker (exclusive) / end of records. Returns (segment, run_count)."""
+    starts = [i for i, r in enumerate(trecs) if start_pred(r["msg"])]
+    if not starts:
+        return [], 0
+    seg = []
+    for r in trecs[starts[-1]:]:
+        if seg and stop_pred and stop_pred(r["msg"]):
+            break
+        seg.append(r)
+        if end_pred(r["msg"]):
+            break
+    return seg, len(starts)
+
+
+def _find(recs, pred):
+    return [r for r in recs if pred(r["msg"])]
+
+
+def _step(sid, title, status, finding, criterion, source, recs=None):
+    return {"id": sid, "title": title, "status": status, "finding": finding,
+            "criterion": criterion, "criterion_source": source, "lines": list(recs or [])}
+
+
+def _manual(sid, title, what, source):
+    return _step(sid, title, ST_REVIEW, "manuálne: " + what + " (nie je v logu)",
+                 "zrakový test, log ho nevie rozhodnúť", source)
+
+
+# ---- Q1 size sweep ---------------------------------------------------------
+def _eval_q1_size(recs):
+    src = "prototypes/q1_q2_storage_test/README.md sekcie 4 (krok 3), 5, 6, 8"
+    q1 = _tag(recs, "SB2_TEST_Q1")
+    seg, runs = _last_run(q1, lambda m: "world.setProperty size sweep" in m, lambda m: "runSizeTest COMPLETE" in m)
+    note = " (v logu %d behov, použitý posledný)" % runs if runs > 1 else ""
+    steps = []
+
+    # --- sweep rows
+    rows = {}
+    for r in seg:
+        m = Q1_ROW_RE.match(r["msg"])
+        if m:
+            ok = m.group(2) == "OK" and m.group(3) == "OK" and m.group(4) == "PASS"
+            rows[int(m.group(1))] = (ok, r)
+    row_recs = [rows[s][1] for s in Q1_SWEEP_SIZES if s in rows]
+    limit_recs = _find(seg, lambda m: m.startswith("LIMIT DETECTED"))
+    crit = ("všetkých %d riadkov sweepu + 'runSizeTest COMPLETE'; limit = prvá veľkosť bez write OK / read OK / "
+            "integrity PASS; interpretácia podľa tabuľky v README sekcii 8 (limit < 50 KB vs >= 50 KB)" % len(Q1_SWEEP_SIZES))
+    t = "Q1 size sweep world.setProperty"
+    if not seg:
+        steps.append(_step("q1.sweep", t, ST_NOT_RUN, "žiadne riadky size sweepu v logu", crit, src))
+    else:
+        complete = any("runSizeTest COMPLETE" in r["msg"] for r in seg)
+        missing = [s for s in Q1_SWEEP_SIZES if s not in rows]
+        if not complete or missing:
+            why = []
+            if missing:
+                why.append("chýbajú riadky pre KB: " + ", ".join(map(str, missing)))
+            if not complete:
+                why.append("chýba 'runSizeTest COMPLETE' (beh sa prerušil)")
+            steps.append(_step("q1.sweep", t, ST_FAIL, "; ".join(why) + note, crit, src, row_recs + limit_recs))
+        else:
+            oks = [rows[s][0] for s in Q1_SWEEP_SIZES]
+            first_fail = next((i for i, o in enumerate(oks) if not o), None)
+            if first_fail == 0:
+                steps.append(_step("q1.sweep", t, ST_REVIEW,
+                                   "zlyhal už 1 KB (limit pod 1 KB), README to nedefinuje" + note, crit, src, row_recs + limit_recs))
+            elif first_fail is not None and any(oks[first_fail:]):
+                steps.append(_step("q1.sweep", t, ST_REVIEW,
+                                   "nemonotónny výsledok (po zlyhaní nasleduje úspech), surové hodnoty v riadkoch" + note,
+                                   crit, src, row_recs + limit_recs))
+            else:
+                if first_fail is None:
+                    finding = "bez limitu do %d KB; README: >= 50 KB, 13 KB stav stanice sa zmestí" % Q1_SWEEP_SIZES[-1]
+                else:
+                    last_pass, first_bad = Q1_SWEEP_SIZES[first_fail - 1], Q1_SWEEP_SIZES[first_fail]
+                    interp = ("limit < 50 KB: stav stanice treba deliť na viac kľúčov" if first_bad <= 50
+                              else "limit >= 50 KB: 13 KB stav stanice sa zmestí")
+                    finding = "limit medzi %d KB (ešte OK) a %d KB (zlyhalo); README: %s" % (last_pass, first_bad, interp)
+                steps.append(_step("q1.sweep", t, ST_PASS, finding + note, crit, src, row_recs + limit_recs))
+
+    # --- nil behavior
+    nil = _find(seg, lambda m: m.startswith("NIL_BEHAVIOR:"))
+    crit = "'NIL_BEHAVIOR: delete OK (key removed)'; iné výsledky README nehodnotí, takže ich nechávame na posúdenie"
+    t = "Q1 world.setProperty(key, nil) maže kľúč"
+    if not nil:
+        steps.append(_step("q1.nil_behavior", t, ST_NOT_RUN, "žiadny riadok NIL_BEHAVIOR", crit, src))
+    elif "delete OK" in nil[-1]["msg"]:
+        steps.append(_step("q1.nil_behavior", t, ST_PASS, nil[-1]["msg"], crit, src, nil))
+    else:
+        steps.append(_step("q1.nil_behavior", t, ST_REVIEW, nil[-1]["msg"], crit, src, nil))
+
+    # --- log truncation probe: measured length of the probe line vs the 'expected line length' line
+    crit = ("README sekcia 5: dĺžka riadku LOGTRUNC_PROBE (od '[SB2_TEST_Q1]') == 'expected line length', "
+            "kratší = log je skracovaný; riadok end-marker musí existovať")
+    t = "Q1 skracovanie dlhých riadkov v logu"
+    probe_tag = "[SB2_TEST_Q1] LOGTRUNC_PROBE: "
+    probe = [r for r in seg if r["msg"].startswith("LOGTRUNC_PROBE: ")
+             and "end-marker" not in r["msg"] and "expected line length" not in r["msg"] and probe_tag in r["raw"]
+             and "itself errored" not in r["msg"]]
+    marker = _find(seg, lambda m: m.startswith("LOGTRUNC_PROBE: end-marker"))
+    expected = _find(seg, lambda m: m.startswith("LOGTRUNC_PROBE: expected line length"))
+    errored = _find(seg, lambda m: m.startswith("LOGTRUNC_PROBE: sb.logInfo itself errored"))
+    if not probe and not errored:
+        steps.append(_step("q1.logtrunc", t, ST_NOT_RUN, "žiadny riadok LOGTRUNC_PROBE", crit, src))
+    elif errored:
+        steps.append(_step("q1.logtrunc", t, ST_FAIL, errored[-1]["msg"], crit, src, errored))
+    else:
+        pr = probe[-1]
+        measured = len(pr["raw"][pr["raw"].index(probe_tag):])
+        exp_m = re.search(r"expected line length.*?=\s*(\d+)", expected[-1]["msg"]) if expected else None
+        shown = probe + marker + expected
+        if not exp_m:
+            steps.append(_step("q1.logtrunc", t, ST_REVIEW,
+                               "namerané %d znakov, chýba riadok 'expected line length'" % measured, crit, src, shown))
+        else:
+            want = int(exp_m.group(1))
+            if measured < want:
+                steps.append(_step("q1.logtrunc", t, ST_FAIL,
+                                   "riadok skrátený: %d z %d znakov (log skracuje dlhé riadky)" % (measured, want), crit, src, shown))
+            elif measured > want:
+                steps.append(_step("q1.logtrunc", t, ST_REVIEW,
+                                   "riadok dlhší než očakávaný: %d vs %d (zrejme iný prefix v logu)" % (measured, want), crit, src, shown))
+            elif not marker:
+                steps.append(_step("q1.logtrunc", t, ST_FAIL,
+                                   "dĺžka sedí (%d), ale chýba riadok end-marker" % measured, crit, src, shown))
+            else:
+                steps.append(_step("q1.logtrunc", t, ST_PASS,
+                                   "riadok nie je skrátený: %d znakov = očakávaných" % measured, crit, src, shown))
+    return steps
+
+
+# ---- Q1 cross-world marker ---------------------------------------------------
+def _eval_q1_xworld(recs):
+    src = "prototypes/q1_q2_storage_test/README.md sekcia 4 (krok 4); sb2_test_world_property.lua crossWorldStep1..4"
+    xw = _tag(recs, "SB2_TEST_Q1_XW")
+    steps = []
+    titles = {1: "krok 1: zápis markera na svete A", 2: "krok 2: čítanie markera na svete B",
+              3: "krok 3: prepis markera na svete B", 4: "krok 4: čítanie markera späť na svete A"}
+    found = {}
+    for n in (1, 2, 3, 4):
+        rx = re.compile(r"^Step %d (DONE|FAILED|READ ERROR|value on world [AB]:)" % n)
+        hits = [r for r in xw if rx.match(r["msg"])]
+        crit = "riadok 'Step %d DONE' (resp. 'value on world ...' pri čítaní); FAILED / READ ERROR = FAIL" % n
+        t = "Q1 cross-world " + titles[n]
+        if not hits:
+            steps.append(_step("q1xw.step%d" % n, t, ST_NOT_RUN, "žiadny riadok Step %d" % n, crit, src))
+            continue
+        last = hits[-1]
+        found[n] = last
+        bad = last["msg"].startswith("Step %d FAILED" % n) or "READ ERROR" in last["msg"]
+        steps.append(_step("q1xw.step%d" % n, t, ST_FAIL if bad else ST_PASS, last["msg"], crit, src, hits))
+
+    crit = ("README krok 4: posledný riadok 'WORLD_PROPERTY_SCOPE: per-world | universe | undefined'; per-world/universe = rozhodnuté, "
+            "undefined = na posúdenie; krok 2 (PRELIMINARY) musí byť konzistentný s verdiktom")
+    t = "Q1 cross-world: scope world.setProperty"
+    verdicts = _find(xw, lambda m: m.startswith("WORLD_PROPERTY_SCOPE:"))
+    prelim = _find(xw, lambda m: m.startswith("PRELIMINARY:"))
+    wtypes = _find(xw, lambda m: m.startswith("Current world type:"))
+    shown = verdicts + prelim + wtypes
+    if not verdicts:
+        if xw:
+            finding = "krok 4 (verdikt) sa nespustil, kroky v logu: " + (", ".join(str(n) for n in sorted(found)) or "žiadne")
+            steps.append(_step("q1xw.scope", t, ST_REVIEW, finding, crit, src, shown))
+        else:
+            steps.append(_step("q1xw.scope", t, ST_NOT_RUN, "žiadne XW riadky", crit, src))
+    else:
+        v = verdicts[-1]["msg"].split(":", 1)[1].strip()
+        scope = v.split()[0] if v else ""
+        visible = bool(prelim) and "value visible" in prelim[-1]["msg"]
+        nil_b = bool(prelim) and "nil on world B" in prelim[-1]["msg"]
+        if scope not in ("per-world", "universe"):
+            steps.append(_step("q1xw.scope", t, ST_REVIEW, "verdikt: " + v, crit, src, shown))
+        elif (scope == "per-world" and visible) or (scope == "universe" and nil_b):
+            steps.append(_step("q1xw.scope", t, ST_REVIEW,
+                               "verdikt %s, ale krok 2 hovorí opak (%s); možno ten istý svet" % (scope, prelim[-1]["msg"]), crit, src, shown))
+        else:
+            steps.append(_step("q1xw.scope", t, ST_PASS, "scope: " + scope, crit, src, shown))
+    return steps
+
+
+# ---- Q2 atomic writes / chunks -------------------------------------------------
+def _eval_q2(recs):
+    src = "prototypes/q1_q2_storage_test/README.md sekcie 4 (krok 5, 6), 6, 8"
+    q2 = _tag(recs, "SB2_TEST_Q2")
+    seg, runs = _last_run(q2, lambda m: "Atomic Write Methods" in m and "full test run" in m, lambda m: "runAll COMPLETE" in m,
+                          stop_pred=lambda m: "checkChunksAfterReload" in m)
+    note = " (v logu %d behov, použitý posledný)" % runs if runs > 1 else ""
+    steps = []
+
+    # sub-test 1: root.assetJson
+    crit = "sub-test dobehol a vypísal verdikt 'ASSETJSON_WRITE: ...'; interná chyba = FAIL; zápis cez root = nečakané, README ho berie len ako možnú alternatívu"
+    t = "Q2 (a) root.assetJson zápis"
+    verdict = _find(seg, lambda m: re.match(r"^ASSETJSON_WRITE: ", m))
+    asset = _find(seg, lambda m: m.startswith("ASSETJSON_") or m.startswith("Sub-test 1"))
+    if _find(seg, lambda m: m.startswith("Sub-test 1 internal error")):
+        steps.append(_step("q2.assetjson", t, ST_FAIL, "interná chyba sub-testu 1", crit, src, asset))
+    elif not verdict:
+        steps.append(_step("q2.assetjson", t, ST_NOT_RUN, "žiadny verdikt ASSETJSON_WRITE", crit, src, asset))
+    elif "unavailable" in verdict[-1]["msg"]:
+        steps.append(_step("q2.assetjson", t, ST_PASS, "zápis cez root.* nie je dostupný" + note, crit, src, asset))
+    else:
+        steps.append(_step("q2.assetjson", t, ST_REVIEW, verdict[-1]["msg"] + " (nečakané, overiť)", crit, src, asset))
+
+    # sub-test 2: io.*
+    crit = ("io.* sandbox: 'io table is nil' / 'io.open errored|blocked' = blokované; 'io.open returns handle' + write OK + close OK + "
+            "read-back integrity PASS = dostupné; rename (atomicita) prototyp netestuje")
+    t = "Q2 (b) io.* sandbox"
+    io = _find(seg, lambda m: m.startswith("IO_SANDBOX:") or m.startswith("Sub-test 2"))
+    msgs = " || ".join(r["msg"] for r in io)
+    if _find(seg, lambda m: m.startswith("Sub-test 2 internal error")):
+        steps.append(_step("q2.io", t, ST_FAIL, "interná chyba sub-testu 2", crit, src, io))
+    elif not io:
+        steps.append(_step("q2.io", t, ST_NOT_RUN, "žiadne riadky IO_SANDBOX", crit, src))
+    elif "io table is nil" in msgs or "io.open errored" in msgs or "io.open blocked" in msgs:
+        steps.append(_step("q2.io", t, ST_PASS, "io.* je blokované (sandbox)" + note, crit, src, io))
+    elif "io.open returns handle" in msgs:
+        good = all(s in msgs for s in ("handle:write OK", "handle:close OK", "read-back integrity PASS"))
+        steps.append(_step("q2.io", t, ST_PASS if good else ST_REVIEW,
+                           "io.* je DOSTUPNÉ, zápis+čítanie " + ("sedí (rename netestované)" if good else "má problém, pozri riadky"),
+                           crit, src, io))
+    else:
+        steps.append(_step("q2.io", t, ST_REVIEW, "nečakaný výsledok, pozri riadky", crit, src, io))
+
+    # sub-test 3: chunked round trip
+    crit = "'CHUNKED_WSP: round-trip PASS' (2 x 25 KB chunk); 'round-trip FAIL ...' = FAIL"
+    t = "Q2 (c) chunkovaný world.setProperty round-trip"
+    ch = _find(seg, lambda m: m.startswith("CHUNKED_WSP:") or m.startswith("Sub-test 3"))
+    rt = _find(seg, lambda m: m.startswith("CHUNKED_WSP: round-trip"))
+    if _find(seg, lambda m: m.startswith("Sub-test 3 internal error")):
+        steps.append(_step("q2.chunked", t, ST_FAIL, "interná chyba sub-testu 3", crit, src, ch))
+    elif not rt:
+        steps.append(_step("q2.chunked", t, ST_NOT_RUN, "žiadny riadok round-trip", crit, src, ch))
+    elif "round-trip PASS" in rt[-1]["msg"]:
+        steps.append(_step("q2.chunked", t, ST_PASS, rt[-1]["msg"] + note, crit, src, ch))
+    else:
+        steps.append(_step("q2.chunked", t, ST_FAIL, rt[-1]["msg"], crit, src, ch))
+
+    # completion + table
+    crit = "beh dobehol po 'runAll COMPLETE' a vypísal tabuľku 'atomic write methods comparison' a RECOMMENDATION"
+    t = "Q2 záverečná tabuľka a odporúčanie"
+    table = _find(seg, lambda m: re.match(r"^\s*\([abc]\) ", m) or m.startswith("RECOMMENDATION:") or "runAll COMPLETE" in m)
+    if not seg:
+        steps.append(_step("q2.summary", t, ST_NOT_RUN, "Q2 runAll sa nespustil", crit, src))
+    elif any("runAll COMPLETE" in r["msg"] for r in seg) and any(r["msg"].startswith("RECOMMENDATION:") for r in seg):
+        rec = [r for r in seg if r["msg"].startswith("RECOMMENDATION:")][-1]["msg"]
+        steps.append(_step("q2.summary", t, ST_PASS, rec, crit, src, table))
+    else:
+        steps.append(_step("q2.summary", t, ST_FAIL, "chýba 'runAll COMPLETE' alebo RECOMMENDATION (beh sa prerušil)", crit, src, table))
+
+    # reload check (may be in a later/other log file after restart)
+    crit = ("README krok 6: po reloade 'CHUNK_RELOAD: CONFIRMED partial persistence' = PASS (očakávané správanie); "
+            "'both chunks are empty' alebo 'mixed state' README nehodnotí, na posúdenie; read error = FAIL")
+    t = "Q2 chunky po reloade savu (crash-mid-write)"
+    seg2, _n = _last_run(q2, lambda m: "checkChunksAfterReload: verifying" in m, lambda m: "checkChunksAfterReload COMPLETE" in m)
+    cr = _find(seg2, lambda m: m.startswith("CHUNK_RELOAD:"))
+    if not seg2:
+        steps.append(_step("q2.reload", t, ST_NOT_RUN, "tlačidlo [7] sa nespustilo (alebo reload ešte nebol)", crit, src))
+    elif any("read error" in r["msg"] for r in cr):
+        steps.append(_step("q2.reload", t, ST_FAIL, "chyba čítania chunku po reloade", crit, src, cr))
+    elif any("CONFIRMED partial persistence" in r["msg"] for r in cr):
+        steps.append(_step("q2.reload", t, ST_PASS, "world.setProperty nie je atomické naprieč kľúčmi (chunk1 nový, chunk2 starý)", crit, src, cr))
+    elif any("both chunks are empty" in r["msg"] or "mixed state" in r["msg"] for r in cr):
+        steps.append(_step("q2.reload", t, ST_REVIEW, cr[-1]["msg"], crit, src, cr))
+    else:
+        steps.append(_step("q2.reload", t, ST_FAIL, "kontrola nevypísala verdikt", crit, src, cr))
+    return steps
+
+
+def _eval_cleanup(recs):
+    src = "prototypes/q1_q2_storage_test/README.md sekcia 4 (krok 7); sb2_test_terminal.lua button8"
+    crit = "'button8: cleanup done. cleaned=N failed=M' s failed=0"
+    t = "Q1/Q2 cleanup (tlačidlo [8])"
+    term = _tag(recs, "SB2_TERMINAL")
+    done = _find(term, lambda m: "cleanup done." in m)
+    bad = _find(term, lambda m: "CLEANUP FAILED" in m)
+    if not done:
+        return [_step("cleanup.q12", t, ST_NOT_RUN, "tlačidlo [8] sa nespustilo", crit, src, bad)]
+    m = re.search(r"cleaned=(\d+) failed=(\d+)", done[-1]["msg"])
+    if not m:
+        return [_step("cleanup.q12", t, ST_REVIEW, done[-1]["msg"], crit, src, done + bad)]
+    st = ST_PASS if m.group(2) == "0" else ST_FAIL
+    return [_step("cleanup.q12", t, st, "vymazané %s, zlyhalo %s" % (m.group(1), m.group(2)), crit, src, done + bad)]
+
+
+# ---- Q3 merchant prices -----------------------------------------------------------
+def _eval_q3(recs, errors):
+    src = "prototypes/q3_merchant_price_test/README.md sekcie 3, 4, 5"
+    q3 = _tag(recs, "SB2_TEST_Q3")
+    steps = []
+    crit = ("Q3b: onInteraction sa vykonal pri každom otvorení a ceny rastú (README: +10 % base za otvorenie; corefragment 33, 36, 39, 42; "
+            "liquidwater 6, 6, 7, 7); to, že sa okno naozaj otvorilo a ukázalo ceny, log nevie rozhodnúť (viď manuálny krok)")
+    t = "Q3b dynamický shop: onInteraction počíta rastúce ceny (log)"
+    opens = []   # sessions of (n, item, price, rec); a new session starts when #n goes back
+    last_n = 0
+    for r in q3:
+        m = Q3_OPEN_RE.match(r["msg"])
+        if not m:
+            continue
+        n = int(m.group(1))
+        if n < last_n or not opens:
+            opens.append([])
+        last_n = n
+        opens[-1].append((n, m.group(2), int(m.group(4)), r))
+    shop_errs = [e for e in errors if "sb2_test_shop" in e["raw"].lower()]
+    init = _find(q3, lambda m: m.startswith("dynamic shop init"))
+    if shop_errs:
+        steps.append(_step("q3.dynamic_log", t, ST_FAIL, "chyba v logu pre sb2_test_shop (README: okno sa neotvorilo)", crit, src, shop_errs))
+    elif not opens:
+        steps.append(_step("q3.dynamic_log", t, ST_NOT_RUN, "žiadne riadky 'open #N' (dynamický shop sa neotvoril)", crit, src, init))
+    else:
+        ses = max(opens, key=len)
+        by_item = {}
+        for _n, item, price, _r in ses:
+            by_item.setdefault(item, []).append(price)
+        shown = [x[3] for x in ses]
+        seq = ", ".join("%s: %s" % (k, "/".join(map(str, v))) for k, v in sorted(by_item.items()))
+        core = by_item.get("corefragment", [])
+        if len(core) < 2:
+            steps.append(_step("q3.dynamic_log", t, ST_REVIEW, "menej než 2 otvorenia, nedá sa posúdiť rast (%s)" % seq, crit, src, shown))
+        elif all(all(b >= a for a, b in zip(v, v[1:])) for v in by_item.values()) and all(b > a for a, b in zip(core, core[1:])):
+            steps.append(_step("q3.dynamic_log", t, ST_PASS, "ceny rastú (%s)" % seq, crit, src, shown))
+        else:
+            steps.append(_step("q3.dynamic_log", t, ST_FAIL, "ceny nerastú ako sa čakalo (%s)" % seq, crit, src, shown))
+    steps.append(_manual("q3.visual_prices", "Q3a per-item cena v statickom shope (4 riadky, Liquid Water 2x)",
+                         "porovnať ceny v okne s tabuľkou v README sekcia 3 krok 1; statický shop nič nelogguje", src))
+    steps.append(_manual("q3.visual_tooltip", "Q3c dôvod ceny v tooltipe Core Fragmentu (+ stackovanie kúpenej položky)",
+                         "tooltip s '+30% Blokada Apexov...' alebo pôvodný popis", src))
+    steps.append(_manual("q3.visual_dynamic_window", "Q3b okno dynamického shopu sa otvorilo a zobrazilo rastúce ceny",
+                         "pozrieť okno pri 3 otvoreniach", src))
+    steps.append(_manual("q3.npc_hook", "Q3d miesto hooku pre NPC obchodníka (investigácia assetov)",
+                         "grep OpenMerchantInterface v rozbalených assetoch, bez kódu", src))
+    return steps
+
+
+# ---- M3 terminal / i18n -------------------------------------------------------------
+def _eval_m3(recs, errors):
+    src = "docs/tasks/local-agent-m0-m3.md sekcia 3; docs/local-testing.md sekcia 3"
+    steps = []
+    market = _tag(recs, "SB2_MARKET")
+    pane = _tag(recs, "SB2_MARKET_PANE")
+    i18n = _tag(recs, "SB2_I18N")
+    fatal = [r for r in recs if r["tag"] == "SB2" and "FATAL" in r["msg"]]
+
+    crit = "'demo state seeded for <stanica> (3 items)' (task doc: Seed demo vytvorilo 3 riadky); 'seedDemo failed' = FAIL"
+    seeded = _find(market, lambda m: M3_SEED_RE.search(m) is not None)
+    failed = _find(market, lambda m: m.startswith("seedDemo failed"))
+    t = "M3 Seed demo"
+    if failed:
+        steps.append(_step("m3.seed_demo", t, ST_FAIL, failed[-1]["msg"], crit, src, failed + seeded))
+    elif not seeded:
+        steps.append(_step("m3.seed_demo", t, ST_NOT_RUN, "žiadny riadok 'demo state seeded'", crit, src))
+    else:
+        n = int(M3_SEED_RE.search(seeded[-1]["msg"]).group(2))
+        steps.append(_step("m3.seed_demo", t, ST_PASS if n == M3_EXPECTED_SEED_ITEMS else ST_FAIL,
+                           "nasadených %d položiek (očakávané %d)" % (n, M3_EXPECTED_SEED_ITEMS), crit, src, seeded))
+
+    crit = ("žiadny riadok '... failed' / '... error' z [SB2_MARKET] a [SB2_MARKET_PANE], žiadny '[SB2] FATAL' (chýbajúci FU), "
+            "žiadny [Error] s sb2_market / Failed to find callback; PASS len ak terminál zároveň zbehol (Seed demo)")
+    t = "M3 terminál bez chýb v logu"
+    bad = [r for r in market + pane if re.search(r"failed|error", r["msg"], re.I) and not M3_SEED_RE.search(r["msg"])]
+    err_m = [e for e in errors if re.search(r"sb2_market|/objects/sb2_market|Failed to find callback|sb2_fu_check", e["raw"], re.I)]
+    all_bad = fatal + bad + [e for e in err_m if e not in fatal and e not in bad]
+    if all_bad:
+        steps.append(_step("m3.terminal_errors", t, ST_FAIL, "%d chybových riadkov" % len(all_bad), crit, src, all_bad))
+    elif seeded:
+        steps.append(_step("m3.terminal_errors", t, ST_PASS, "terminál zbehol, bez chybových riadkov", crit, src))
+    else:
+        steps.append(_step("m3.terminal_errors", t, ST_NOT_RUN, "terminál sa nespustil, nie je čo hodnotiť", crit, src))
+
+    crit = "žiadne [SB2_I18N] varovania (chýbajúci kľúč alebo nepodporovaný jazyk); PASS len ak terminál zbehol"
+    t = "M3 i18n bez varovaní"
+    if i18n:
+        steps.append(_step("m3.i18n", t, ST_FAIL, "%d varovaní i18n" % len(i18n), crit, src, i18n))
+    elif seeded:
+        steps.append(_step("m3.i18n", t, ST_PASS, "bez varovaní", crit, src))
+    else:
+        steps.append(_step("m3.i18n", t, ST_NOT_RUN, "terminál sa nespustil", crit, src))
+    steps.append(_manual("m3.font", "M3 test fontu s diakritikou (sk: čšťžľĺôäéíý, cs: ěščřžýáíéůú)",
+                         "znaky alebo štvorčeky v stavovom riadku, zvlášť sk a cs", src))
+    steps.append(_manual("m3.reasons", "M3 dôvody ceny pri riadku corefragment ('+30% Blokáda Apex')", "obsah dôvodov, screenshot", src))
+    steps.append(_manual("m3.ui", "M3 zarovnanie stĺpcov, filtre kategórií, 'Len zmenené', prepínanie jazyka EN/SK/CS",
+                         "vizuálna kontrola, screenshot", src))
+    return steps
+
+
+def classify_error(rec):
+    s = rec["raw"]
+    if "[SB2] FATAL" in s or "missing hard dependency" in s:
+        return "fu_dependency"
+    if "Failed to find callback" in s:
+        return "missing_callback"
+    return "sb2_error"
+
+
+GROUP_TITLES = [("q1_size", "Q1: size sweep world.setProperty"), ("q1_xworld", "Q1: cross-world marker"),
+                ("q2", "Q2: atomic zápis a chunky po reloade"), ("cleanup", "Q1/Q2: cleanup"),
+                ("q3", "Q3: ceny obchodníka (statický / dynamický shop)"), ("m3", "M3: terminál sb2_market a i18n")]
+
+
+def analyze_records(recs, sources, now=None):
+    """Pure: records -> report dict (schema_version 1)."""
+    errors = [r for r in recs if r["error"]]
+    groups = [("q1_size", _eval_q1_size(recs)), ("q1_xworld", _eval_q1_xworld(recs)), ("q2", _eval_q2(recs)),
+              ("cleanup", _eval_cleanup(recs)), ("q3", _eval_q3(recs, errors)), ("m3", _eval_m3(recs, errors))]
+    counts = {ST_PASS: 0, ST_FAIL: 0, ST_NOT_RUN: 0, ST_REVIEW: 0}
+    tag_counts = {}
+    for r in recs:
+        if r["tag"]:
+            tag_counts[r["tag"]] = tag_counts.get(r["tag"], 0) + 1
+
+    def ex(r):
+        text = r["raw"]
+        return {"file": r["file"], "line": r["line"], "length": len(text),
+                "text": text if len(text) <= EXCERPT_MAX else text[:EXCERPT_MAX] + " ...[skrátené, %d znakov]" % len(text)}
+
+    titles = dict(GROUP_TITLES)
+    out_groups = []
+    for gid, steps in groups:
+        for s in steps:
+            counts[s["status"]] += 1
+            s["lines"] = [ex(r) for r in s["lines"]]
+        out_groups.append({"id": gid, "title": titles[gid], "steps": steps})
+    err_out = []
+    for e in errors:
+        d = ex(e)
+        d["category"] = classify_error(e)
+        d["context"] = e["context"]
+        err_out.append(d)
+    now = now or datetime.datetime.now()
+    return {"schema_version": RESULTS_SCHEMA_VERSION, "generated_at": now.strftime("%Y-%m-%dT%H:%M:%S"),
+            "generator": "tools/local_dev.py results", "sources": sources, "tag_counts": tag_counts,
+            "summary": counts, "groups": out_groups, "errors": err_out}
+
+
+def _cell(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def render_markdown(rep):
+    c = rep["summary"]
+    out = ["# Výsledky in-game testov M0/M3", "",
+           "Vygenerované `python tools/local_dev.py results` (%s). Neupravovať ručne, spusti znova." % rep["generated_at"], "",
+           "Zdroje (od najstaršieho): " + ", ".join("`%s` (%d SB2 riadkov)" % (s["path"], s["sb2_lines"]) for s in rep["sources"]), "",
+           "Súhrn: **PASS %d**, **FAIL %d**, **NOT RUN %d**, **NEEDS REVIEW %d**" % (c[ST_PASS], c[ST_FAIL], c[ST_NOT_RUN], c[ST_REVIEW]), "",
+           "PASS znamená, že krok dobehol a dal jednoznačný výsledok podľa kritéria (nález je v stĺpci Nález). "
+           "NEEDS REVIEW = kritérium nie je definované alebo ide o zrakový test; surové hodnoty sú pod krokom.", "",
+           "## Tabuľka", "", "| Krok | Stav | Nález |", "|---|---|---|"]
+    for g in rep["groups"]:
+        for s in g["steps"]:
+            out.append("| %s | %s | %s |" % (_cell(s["title"]), s["status"], _cell(s["finding"])))
+    out.append("| SB2 chyby v logu | %s | %d riadkov |" % ("FAIL" if rep["errors"] else "PASS", len(rep["errors"])))
+    for g in rep["groups"]:
+        out += ["", "## " + g["title"]]
+        for s in g["steps"]:
+            out += ["", "### %s: %s" % (s["status"], s["title"]), "", "- Nález: " + s["finding"],
+                    "- Kritérium: %s (zdroj: %s)" % (s["criterion"], s["criterion_source"])]
+            if s["lines"]:
+                out += ["", "```text"] + ["%s:%d: %s" % (x["file"], x["line"], x["text"]) for x in s["lines"]] + ["```"]
+    out += ["", "## SB2 chyby v logu", ""]
+    if not rep["errors"]:
+        out.append("Žiadne [Error] riadky s sb2_, /objects/sb2, sb2_fu_cs alebo 'Failed to find callback'.")
+    else:
+        out.append("```text")
+        for e in rep["errors"]:
+            out.append("[%s] %s:%d: %s" % (e["category"], e["file"], e["line"], e["text"]))
+            out += ["    " + x for x in e["context"]]
+        out.append("```")
+    out += ["", "## Počty riadkov podľa tagu", ""] + ["- `%s`: %d" % (k, v) for k, v in sorted(rep["tag_counts"].items())]
+    return "\n".join(out) + "\n"
+
+
+def write_results(rep, out_dir, force=False, now=None):
+    """Writes m0_m3_results.md/.json. Existing files are never silently overwritten:
+    without force a timestamp suffix is added. Returns (md_path, json_path)."""
+    os.makedirs(out_dir, exist_ok=True)
+    md, js = (os.path.join(out_dir, "m0_m3_results" + e) for e in (".md", ".json"))
+    if not force and (os.path.exists(md) or os.path.exists(js)):
+        stamp = (now or datetime.datetime.now()).strftime("%Y%m%d-%H%M%S")
+        md, js = (os.path.join(out_dir, "m0_m3_results_%s%s" % (stamp, e)) for e in (".md", ".json"))
+        if os.path.exists(md) or os.path.exists(js):
+            sys.exit("Results with suffix %s already exist in %s; use --force." % (stamp, out_dir))
+    with open(md, "w", encoding="utf-8", newline="\n") as f:
+        f.write(render_markdown(rep))
+    with open(js, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(rep, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return md, js
+
+
+def cmd_results(args):
+    lp = os.path.abspath(args.log) if args.log else log_path(paths(args))
+    if not os.path.isfile(lp):
+        sys.exit("Log not found: %s (start the game once, or pass --log <path>)" % lp)
+    files = rotated_logs(lp)
+    recs, sources = load_log_records(files)
+    if not recs:
+        sys.exit("No SB2 lines in %s (checked %d file(s)). The mods were not loaded or did not run; "
+                 "check `python tools/local_dev.py install` and `log --all | tail -200`." % (lp, len(files)))
+    rep = analyze_records(recs, sources)
+    md, js = write_results(rep, os.path.abspath(args.out or os.path.join(REPO, "prototypes", "results")), args.force)
+    c = rep["summary"]
+    print("PASS %d | FAIL %d | NOT RUN %d | NEEDS REVIEW %d | SB2 errors %d" %
+          (c[ST_PASS], c[ST_FAIL], c[ST_NOT_RUN], c[ST_REVIEW], len(rep["errors"])))
+    for g in rep["groups"]:
+        for s in g["steps"]:
+            print("  %-13s %s" % (s["status"], s["title"].encode("ascii", "replace").decode()))
+    print("Written:\n  %s\n  %s" % (md, js))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--starbound", help="Starbound install dir (auto-detected if omitted)")
@@ -329,6 +906,11 @@ def main():
     p.add_argument("--final", action="store_true", help="only entries with status done (no drafts)"); p.set_defaults(fn=cmd_install_fu_cs)
     sub.add_parser("uninstall").set_defaults(fn=cmd_uninstall)
     p = sub.add_parser("log"); p.add_argument("--all", action="store_true"); p.set_defaults(fn=cmd_log)
+    p = sub.add_parser("results", help="parse starbound.log(.N) into prototypes/results/m0_m3_results.md/.json")
+    p.add_argument("--log", help="log file to parse (default: <starbound>/storage/starbound.log; rotated .1..N are read too)")
+    p.add_argument("--out", help="output dir (default prototypes/results)")
+    p.add_argument("--force", action="store_true", help="overwrite existing results (default: add a timestamp suffix)")
+    p.set_defaults(fn=cmd_results)
     p = sub.add_parser("unpack-fu"); p.add_argument("out", nargs="?"); p.set_defaults(fn=cmd_unpack_fu)
     p = sub.add_parser("extract-fu"); p.add_argument("out", nargs="?"); p.set_defaults(fn=cmd_extract_fu)
     p = sub.add_parser("unpack-vanilla"); p.add_argument("out", nargs="?"); p.set_defaults(fn=cmd_unpack_vanilla)

@@ -2776,12 +2776,12 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_guideBook.config|/gui/tutorialPane/children/tutorialArea/children/label_2/value": {
-   "cs": "Arcana přináší pět nových hvězd k prozkoumání. Začínají na 6. stupni a končí na 8+. Jsou to ^#17d8b9;Arkánní (T6)^reset;, ^#aeaab2;Bledá (T7)^reset;, ^#743db5;Superbouře (T8)^reset;, ^#3d54b5;Tripolární (T8+)^reset; a ^#cf2a52;Přeludné hvězdy (T8+)^reset;. Každou hvězdu chrání planetární debuff a k jeho vyrušení musíš vyrobit různé EPP nebo speciální spotřebovatelné předměty.",
+   "cs": "Arcana přináší pět nových hvězd k prozkoumání. Začínají na 6. stupni a končí na 8+. Jsou to ^#17d8b9;Arkánní (T6)^reset;, ^#aeaab2;Bledá (T7)^reset;, ^#743db5;Superbouře (T8)^reset;, ^#3d54b5;Tripolární (T8+)^reset; a ^#cf2a52;Přeludné hvězdy (T8+)^reset;. Každou hvězdu chrání planetární postih a k jeho zrušení musíš vyrobit různé EPP nebo speciální spotřebovatelné předměty.",
    "en": "Arcana introduces five new stars to explore. Starting at Tier 6 and ending at Tier 8+, these are ^#17d8b9;Arcane(T6)^reset;, ^#aeaab2;Pale(T7)^reset;, ^#743db5;Superstorm(T8)^reset;, ^#3d54b5;Tripolar(T8+)^reset; and ^#cf2a52;Mirage Stars(T8+)^reset;. Each star is protected by a planetary debuff, and you must craft various EPPs or special consumables to negate these effects.",
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_guideBook.config|/gui/tutorialPane/children/tutorialArea/children/label_3/value": {
-   "cs": "Klíčový zdroj, ^orange;Arcaniovou rudu^reset;, najdeš na planetách Arkánní Weald nebo Runová poušť. Spolu s nimi se v Arkánní hvězdě nachází i několik planet nižšího 6. stupně. \n\nBlistering - 2. stupeň\nTurbulent - 3. stupeň\nVerdant - 4. stupeň\nWindswept - 5. stupeň\n^orange;Arkánní Weald^reset; - 6. stupeň\n^orange;Runová poušť^reset; - 6. stupeň\n^orange;Zářící moře^reset; - 6. stupeň",
+   "cs": "Klíčový zdroj, ^orange;Arcaniovou rudu^reset;, najdeš na planetách Arkánní Weald nebo Runová poušť. Spolu s nimi se v Arkánní hvězdě nachází i několik planet nižších stupňů. \n\nBlistering - 2. stupeň\nTurbulent - 3. stupeň\nVerdant - 4. stupeň\nWindswept - 5. stupeň\n^orange;Arkánní Weald^reset; - 6. stupeň\n^orange;Runová poušť^reset; - 6. stupeň\n^orange;Zářící moře^reset; - 6. stupeň",
    "en": "The key resource, ^orange;Arcanium Ore^reset;, can be found in Arcane Weald or Runic Desert Planets. Alongside with this, several sub-tier 6 planets are located in the Arcane Star as well. \n\nBlistering - Tier 2\nTurbulent - Tier 3\nVerdant - Tier 4\nWindswept - Tier 5\n^orange;Arcane Weald^reset; - Tier 6\n^orange;Runic Desert^reset; - Tier 6\n^orange;Shining Sea^reset; - Tier 6",
    "status": "draft"
   },
@@ -2791,7 +2791,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_guideBook.config|/gui/tutorialPane/children/tutorialArea/children/label_5/value": {
-   "cs": "Mezi mnoha planetami Hvězdy superbouře tě průzkum planety Bezčasí zavede k souboji s ^orange;Aeon Timepiece^reset;. Jeho poražení ti přinese mocné výrobní materiály pro vybavení a přístup k Tripolárním a Přeludným hvězdám, které vedou k pozdnímu obsahu Arcany.",
+   "cs": "Mezi mnoha planetami Hvězdy superbouře tě průzkum planety Bezčasí zavede k souboji s ^orange;Aeon Timepiece^reset;. Jeho poražení ti přinese mocné výrobní materiály pro vybavení a přístup k Tripolárním a Přeludným hvězdám, které vedou k obsahu Arcany pro pozdní fázi hry.",
    "en": "Amongst the many planets found in the Superstorm Star, exploring the Timeless planet will lead you to face against the ^orange;Aeon Timepiece^reset;. Defeating it will grant you powerful equipment materials, as wells as access to the Tripolar and Mirage stars, leading to Arcana's late game content.",
    "status": "draft"
   },
@@ -3026,7 +3026,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_updates/arcana_updates_gui.config|/gui/sampleScrollArea/children/tabLabel_4/value": {
-   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů soutěží událostí v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v dungeonech nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo období těžby dlaždic pro dlaždice tématu Magiwood a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněn útočný kombo řetězec a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye z vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek raného Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už nedropuje Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nEvolapis a Cosmo Nemesis nyní vždy dropují 24 svých příslušných bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nDheral nyní vždy dropuje 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nSolar Guardian nyní vždy dropuje 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
+   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magiwood a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek rané Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nZe Solar Guardiana nyní vždy padají 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
    "en": "Added a new playable race, the ^orange;Spectwing^reset;.\n\nThe Spectwings are a race of winged insectoids, brought into physical form by cosmic rifts known as the Abyss. As natural abyssborn predators, they bear sharp claws, sturdy carapaces, as well as dazzling wings to attract prey.\n\nAdded ^orange;Scythes^reset;, a new weapon type that has lifesteal or inflicts certain unique statuses, but has a weaker damage output compared to other weapons.\n\nAdded a new environment, the ^orange;Abyssal Woods^reset;, replacing the main biome in Desolate planets.\nAdded a new village, the ^orange;Spectwing Nest^reset;, found primarily in Abyssal Woods or Illuminated planets.\n\n\nAdditions:\n\nAdded the following tenant types:\nLuye Heishe (Luye Tag)\nSeeker (Aurea Tag)\nArcanian Starfarer (Astral Tag)\nArcanian Mage (Runic Tag)\n\nAdded the following farmables:\nFluxroot (Superstorm Expanse, Neon Sea, Viridescent)\nTidenut (Shining Sea, Azure Sea)\nVirusac (Viridescent, Evoaquatic)\nBloody Gem (Animus)\nJungle Mango (Verdant)\nTatalot (Desolate, Nightmist)\nShellfruit (Bamboo Forest, Arcane Forest, various undergrounds)\n\nAdded the following factory machines:\n^orange;Refinery^reset;: An industrial machine for turning substances into refined materials and compounds, useful for producing fuel cells, synthweaves and plastic.\n^orange;Fuel Generator^reset;: A standard generator, useful for powering a large quantity of factory machines. Requires refined fuel cells to run.\n\nAdded Winter Feast foods! A big thanks to the contributors!\nAdded the Hall of Champions, a small area displaying statues of event contest winners within Lighthaven.\nAdded the Triple Decking Slam.\nAdded Corrodium Dagger, a weapon that inflicts Acidic Burning, which deals Poison damage based on target's maximum health (30 ~ 200 Poison damage per second).\nAdded new colors to the paint station.\nAdded new Titancorp crates.\nAdded a new boss theme, The Living Shadows, by Doranarasi\nAdded a new biome theme, Decline Region, by Doranarasi\n\n\nChanges:\n\nUpdated sprite and adjusted some attacks and the arena for the Dheral, and its in-game name is changed to the Erchius Herald. Its base health is increased from 1600 to 2100.\nSeveral armor sets now require either Synthweave or Nanoweave to craft. These can be found from dungeons or manufactured in Arcana's refinery.\nUpdated sprites for various tiles and crafting items.\nUpdated sprites for various furniture crafting stations & Exousia bookcase.\nUpdated descriptions for some essences.\nIncreased amount of tech cards crafted in recipes, from 4 to 6.\nRenamed Elementalist's Anvil to Basic Anvil.\nRenamed Orion Tech cards to Optimized Tech Cards.\nRenamed Behest Dongles to Behest Circuits.\nRenamed Slipstream Composites to Synthweave, and changed some of its corresponding recipes.\nVerrostin tech cards are no longer obtainable. Recipes instead use optimized tech cards or verrostin components.\nReduced tile mining time for Magiwood and Kuromatsu themed tiles.\nReduced costs for crafting wired objects and EPP augments in the Tech Station.\nChanged attack combo and sprite for Tenebrosity.\nChanged rarity of most Luye furniture from rare to common.\nRenamed Illuminated Stars to Pale Stars.\nRenamed Desolate planets to Abyssal Woods. Desolate is now a sub-biome.\nRenatine Fragments and Sceantine are no longer obtainable.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs and Regulus Cells are no longer obtainable.\nTech Station now requires 4 Copper Components, 1 Battery and 8 Silver Bars to craft instead of 4 Holosium Bars, 1 Battery and 6 Arcanium Bars, and can be crafted at the starting tier of the Magician's Table.\nAdded Elysian Blades, Floral Shield and Arioforged Shield to early-game Arcana rare treasure pools.\nAdded Tailor Contract to the recruitment board's default contracts.\nAdded a teleporter to the Lighthaven training room.\nAdded an info text to the relics menu.\n\nReduced Aeon Timepiece's base health from 9100 to 9000. It no longer drops Aeon Essence, and instead drops 12 Aeon Leaf. (1 Aeon Leaf is required to craft 1 Nullatus Bar or 1 Aeon Sigil, 3 are needed to craft the Aeon Armor Set.)\nEvolapis and Cosmo Nemesis will now always drop 24 of their respective boss drops, as opposed of 16~22. (21 is required for their respective armor sets, and more for their themed weapons.)\nDheral will now always drop 4 Lunar Insignia. (1 is required to craft 1 Nullatus Bar or 1 Lunar Sigil.)\nSolar Guardian will now always drop 4 Solar Medallion and 24 Solar Essence.\nReduced base damage for Corrodium Moon Blade from 37.4 to 36.4.\nCorrodium Glaive now inflicts Acidic Burning when a critical hit is triggered.\nIncreased base damage for Hangetsu Tanto from 30.6 to 34.2.\nIncresed enhanced state damage for Luxiant from 120 to 136.",
    "status": "draft"
   },
@@ -3101,7 +3101,7 @@
    "status": "draft"
   },
   "/interface/scripted/itemBlacklist/itemBlacklist.config|/gui/removal/value": {
-   "cs": "Klikni na předmět v černé listině, abys ho odebral.",
+   "cs": "Klikni na předmět na černém seznamu, abys ho odebral.",
    "en": "Click an item in the blacklist to remove it.",
    "status": "draft"
   },
@@ -3111,12 +3111,12 @@
    "status": "draft"
   },
   "/interface/scripted/itemBlacklist/itemBlacklist.config|/gui/tutorial/value": {
-   "cs": "^gray;Vlož předmět do slotu níže a přidej ho na seznam zakázaných! \n^red;VAROVÁNÍ:^reset; Předměty na seznamu jsou z tvého inventáře automaticky ^red;mazány^gray;.^reset;",
+   "cs": "^gray;Vlož předmět do slotu níže a přidej ho na černý seznam! \n^red;VAROVÁNÍ:^reset; Předměty na černém seznamu jsou z tvého inventáře automaticky ^red;mazány^gray;.^reset;",
    "en": "^gray;Put an item in the slot below to add it to the blacklist! \n^red;WARNING:^reset; Blacklisted items are automatically ^red;deleted^gray; from your inventory.^reset;",
    "status": "draft"
   },
   "/interface/scripted/itemBlacklist/itemBlacklist.config|/gui/windowtitle/subtitle": {
-   "cs": "Přidej předměty na seznam zakázaných, aby se odstraňovaly z tvého inventáře.",
+   "cs": "Přidej předměty na černý seznam, aby se odstraňovaly z tvého inventáře.",
    "en": "Add items to the blacklist to remove them from your inventory.",
    "status": "draft"
   },
@@ -3216,7 +3216,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_gun.tooltip|/critRateTitleLabel/value": {
-   "cs": "^shadow;Krit. %^reset;",
+   "cs": "^shadow;Krit. šance^reset;",
    "en": "^shadow;Crit Rate^reset;",
    "status": "draft"
   },
@@ -3251,7 +3251,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_gun_exousia.tooltip|/critRateTitleLabel/value": {
-   "cs": "^shadow;Krit. %^reset;",
+   "cs": "^shadow;Krit. šance^reset;",
    "en": "^shadow;Crit Rate^reset;",
    "status": "draft"
   },
@@ -3331,7 +3331,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_shield.tooltip|/cooldownTitleLabel/value": {
-   "cs": "Zotavení:",
+   "cs": "Prodleva:",
    "en": "Cooldown:",
    "status": "draft"
   },
@@ -3396,7 +3396,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_sword.tooltip|/critRateTitleLabel/value": {
-   "cs": "^shadow;Krit. %^reset;",
+   "cs": "^shadow;Krit. šance^reset;",
    "en": "^shadow;Crit Rate^reset;",
    "status": "draft"
   },
@@ -3771,7 +3771,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/lblTitle/value": {
-   "cs": " Luye – čajovna",
+   "cs": "Vařič čaje Luye",
    "en": " Luye Tea Brewer",
    "status": "draft"
   },
@@ -4756,7 +4756,7 @@
    "status": "draft"
   },
   "/items/active/weapons/arcana_boss_cosmoNemesis_weapons/arcana_boss_cosmoNemesis_blastRifle_1/arcana_boss_cosmoNemesis_blastRifle_1.activeitem|/tooltipFields/subtitle": {
-   "cs": "Odstřelovací puška",
+   "cs": "Výbušná puška",
    "en": "Blast Rifle",
    "status": "draft"
   },
@@ -4851,7 +4851,7 @@
    "status": "draft"
   },
   "/items/active/weapons/artifact_weapons/artifact_blastRifle_neonGenesis/artifact_blastRifle_neonGenesis.activeitem|/tooltipFields/subtitle": {
-   "cs": "Odstřelovací puška",
+   "cs": "Výbušná puška",
    "en": "Blast Rifle",
    "status": "draft"
   },
@@ -5211,7 +5211,7 @@
    "status": "draft"
   },
   "/items/active/weapons/aurea_weapons/aurea_seekerpistol_2/aurea_seekerpistol_2.activeitem|/tooltipFields/subtitle": {
-   "cs": "Stupeň D",
+   "cs": "Hodnost D",
    "en": "Rank D",
    "status": "draft"
   },
@@ -5226,7 +5226,7 @@
    "status": "draft"
   },
   "/items/active/weapons/aurea_weapons/aurea_seekersword_1/aurea_seekersword_1.activeitem|/tooltipFields/subtitle": {
-   "cs": "Stupeň D",
+   "cs": "Hodnost D",
    "en": "Rank D",
    "status": "draft"
   },
@@ -5826,7 +5826,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_sovereign/exousia_sovereign_katana_1/exousia_sovereign_katana_1.activeitem|/tooltipFields/subtitle": {
-   "cs": "Exousianský artefakt",
+   "cs": "Exousijský artefakt",
    "en": "Exousian Artifact",
    "status": "draft"
   },
@@ -6381,7 +6381,7 @@
    "status": "draft"
   },
   "/items/active/weapons/magnus_weapons/magnus_blastRifle_testaViola/magnus_blastRifle_testaViola.activeitem|/tooltipFields/subtitle": {
-   "cs": "Odstřelovací puška",
+   "cs": "Výbušná puška",
    "en": "Blast Rifle",
    "status": "draft"
   },
@@ -6501,7 +6501,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/generic/arcana_blinkslashprojectile/arcana_blinkslashprojectile.weaponability|/ability/name": {
-   "cs": "Sek blinku",
+   "cs": "Sek Blinku",
    "en": "Blink Slash",
    "status": "draft"
   },
@@ -7586,7 +7586,7 @@
    "status": "draft"
   },
   "/items/active/weapons/steelblades_weapons/steelblades_blastRifle_1/steelblades_blastRifle_1.activeitem|/tooltipFields/subtitle": {
-   "cs": "Odstřelovací puška",
+   "cs": "Výbušná puška",
    "en": "Blast Rifle",
    "status": "draft"
   },
@@ -45406,7 +45406,7 @@
    "status": "draft"
   },
   "/quests/arcana_quests_ankhu/arcana_quests_ankhu_1.questtemplate|/text": {
-   "cs": "Tohle bych normálně nechal na strážích, ale momentálně nás je málo. Na nedalekém ^orange;ostrově Khnemnn^reset; byla spatřena skupina lykoiských banditů. Byl bys mi velkou pomocí, kdybys je zažehnal a udržel Observatoř v bezpečí.",
+   "cs": "Tohle bych normálně nechal na strážích, ale momentálně nás je málo. Na nedalekém ^orange;ostrově Khnemnn^reset; byla spatřena skupina lykoiských banditů. Byl bys mi velkou pomocí, kdybys je zneškodnil a udržel Observatoř v bezpečí.",
    "en": "This is something that I would usually leave the guards to take care of, but we're shorthanded at the moment. A group of Lykoi bandits have been spotted on the nearby ^orange;Khnemnn Island^reset;, It would be a great favor if you can quell them to keep the Observatory safe.",
    "status": "draft"
   },
@@ -45656,7 +45656,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_1_mission/arcana_seeker_1_mission.questtemplate|/completionText": {
-   "cs": "Jsem ráda, že ses sem dostal v pořádku. Dovol mi, abych ti pořádně poblahopřála ke stání se Hledačem, a pak probereme události kolem vetřelců, až budeš připraven.",
+   "cs": "Jsem ráda, že ses sem dostal v pořádku. Dovol mi, abych ti pořádně poblahopřála k tomu, že ses stal Hledačem, a pak probereme události kolem vetřelců, až budeš připraven.",
    "en": "I'm glad you made it here safely. Allow me to properly congratulate you on becoming a Seeker - and discuss the events regarding the intruders, whenever you are ready.",
    "status": "draft"
   },
@@ -45751,7 +45751,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_desertstart/arcana_seeker_desertstart_intro.questtemplate|/text": {
-   "cs": "Přicházíš právě včas! Při hledání Zázraků jsme získali nové stopy: vypadá to, že jeden z nich drží arkánští Velmistři. Nejdřív se musíš vydat do ^orange;Astrální observatoře^reset; a sejít se s průvodcem jménem ^orange;Flint^reset;.\n\nAch, a nezapomeň navštívit ^orange;Galleona^reset; v tréninkové místnosti, pokud jsi to ještě neudělal. Než se vydáš na cizí území, přijde ti vhod lepší vybavení.",
+   "cs": "Přicházíš právě včas! Při hledání Zázraků jsme získali nové stopy: vypadá to, že jeden z nich drží arkánští cechmistři. Nejdřív se musíš vydat do ^orange;Astrální observatoře^reset; a sejít se s průvodcem jménem ^orange;Flint^reset;.\n\nAch, a nezapomeň navštívit ^orange;Galleona^reset; v tréninkové místnosti, pokud jsi to ještě neudělal. Než se vydáš na cizí území, přijde ti vhod lepší vybavení.",
    "en": "You've arrived just in time! Our search for the Miracles have gotten new leads: it seems one of them is being kept by the Arcanian Guildmasters. You'll first have to head to the ^orange;Astral Observatory^reset;, to meet with a guide named ^orange;Flint^reset;.\n\nOh, be sure to visit ^orange;Galleon^reset; at the training room if you haven't already, you'd do well with better equipment before heading to foreign territories.",
    "status": "draft"
   },
@@ -45761,7 +45761,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_desertstart/arcana_seeker_desertstart_mission.questtemplate|/completionText": {
-   "cs": "Nemůžu uvěřit, že ten artefakt vzal... To je... znepokojivé, budu to muset předat ostatním Velmistrům. Prozatím si odpočiň, Hledači, než to dořeším. \n^orange;[Pokračování příště!]^reset;",
+   "cs": "Nemůžu uvěřit, že ten artefakt vzal... To je... znepokojivé, budu to muset předat ostatním cechmistrům. Prozatím si odpočiň, Hledači, než to dořeším. \n^orange;[Pokračování příště!]^reset;",
    "en": "I can't believe he took the artifact... This is... troubling, I'll have to relay what happened to the other Guildmasters. Please rest for now, Seeker, until I'm able to sort things out. \n^orange;[To be continued!]^reset;",
    "status": "draft"
   },
@@ -45801,7 +45801,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/sideupgrade1/arcana_seeker_sideupgrade1.questtemplate|/completionText": {
-   "cs": "Á, přinesl jsi materiály. Chviličku... Tak, základní model s lepším zacházením s přesností. Nic úžasného, ale na tvé cesty akorát.",
+   "cs": "Á, přinesl jsi materiály. Chviličku... Tak, základní model s přesnějším ovládáním. Nic úžasného, ale na tvé cesty akorát.",
    "en": "Ah, you've brought the materials. One moment... There, a basic model with better precision handling. Nothing impressive, but just enough for your travels.",
    "status": "draft"
   },
@@ -45866,7 +45866,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_desertstart.radiomessages|/arcana_mission_desertstart_1_5/text": {
-   "cs": "Oh! Musíš být blízko vchodu. Přední bránu zamyká bariéra, kterou běžně otevřou jen Velmistři, ale přístup jsme udělili i tobě. Použij konzoli u brány.",
+   "cs": "Oh! Musíš být blízko vchodu. Přední bránu zamyká bariéra, kterou běžně otevřou jen cechmistři, ale přístup jsme udělili i tobě. Použij konzoli u brány.",
    "en": "Oh! You must be near the entrance. The front gate is locked by a barrier normally only accessible by the Guildmasters, but we've granted access to you as well. Go ahead and use the console by the gate.",
    "status": "draft"
   },
@@ -45886,7 +45886,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_desertstart.radiomessages|/arcana_mission_desertstart_3_1/text": {
-   "cs": "To... to byl ^#893EC5;Velmistr Ramses^reset;...",
+   "cs": "To... to byl ^#893EC5;cechmistr Ramses^reset;...",
    "en": "That... that was ^#893EC5;Guildmaster Ramses^reset;...",
    "status": "draft"
   },
@@ -45916,17 +45916,17 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_2_3/text": {
-   "cs": "Dobrá práce! Teď něco jiného: vezmi si ^orange;Vzdušný dash^reset; před sebou a vybav si ho na technické konzoli.",
+   "cs": "Dobrá práce! Teď něco jiného: vezmi si tech ^orange;Vzdušný dash^reset; před sebou a vybav si ho na tech konzoli.",
    "en": "Well done! Now for something different - go ahead and grab the ^orange;Air Dash^reset; tech in front of you, and use the tech console to equip it.",
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_2_4/text": {
-   "cs": "Vyzkoušej techniku v další místnosti. Tím by měla být Dráha pohyblivosti hotová, pokud ji zvládneš.",
+   "cs": "Vyzkoušej ten tech v další místnosti. Tím by měla být Dráha pohyblivosti hotová, pokud ji zvládneš.",
    "en": "Go ahead and try out the tech in the next room. This should complete the Mobility Course, should you manage to finish it.",
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_3_1/text": {
-   "cs": "Tím končí Dráha pohyblivosti! Baví tě ta technika? Mám pro tebe něco dalšího: ^orange;pistoli Hledače^reset;! Připravil jsem ti i terče: vyzkoušej ji v další místnosti.",
+   "cs": "Tím končí Dráha pohyblivosti! Baví tě ten tech? Mám pro tebe něco dalšího: ^orange;pistoli Hledače^reset;! Připravil jsem ti i terče: vyzkoušej ji v další místnosti.",
    "en": "That marks the end of the Mobility Course! Enjoying the tech? I have something else for you - the ^orange;Seeker Pistol^reset;! I've prepared some targets for you as well: go ahead and test it out in the next room.",
    "status": "draft"
   },
@@ -46036,7 +46036,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_arcaniumOre/text": {
-   "cs": "Vidím, že jsi našel ^green;arcaniovou rudu!^reset; Až si postavíš ^orange;arcaniovou pec^reset;, můžeš z ní tavit ingoty.",
+   "cs": "Vidím, že jsi našel ^green;arcaniovou rudu!^reset; Až si postavíš ^orange;arcaniovou pec^reset;, můžeš v ní rudu přetavit na ingoty.",
    "en": "I see that you have found some ^green;Arcanium Ore!^reset; You can smelt them into bars in an ^orange;Arcanium Furnace^reset; once you have built one.",
    "status": "draft"
   },
@@ -46071,7 +46071,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_illuminatedEPP/text": {
-   "cs": "Vypadá to, že jsi připraven cestovat do drsnějších prostředí. Pokud potřebuješ další vylepšení EPP, data naznačují, že bys měl přivolat některou z obludností spojených s ^orange;Evoaquatic^reset; nebo ^orange;Animus^reset;, které najdeš v Osvětlených hvězdách.",
+   "cs": "Vypadá to, že jsi připraven cestovat do drsnějších prostředí. Pokud potřebuješ další vylepšení EPP, data naznačují, že bys měl přivolat některou z příšer spojených s ^orange;Evoaquatic^reset; nebo ^orange;Animus^reset;, které najdeš v Osvětlených hvězdách.",
    "en": "It appears that you're prepared to travel to harsher environments. Should you require further upgrade to your EPP, data suggests that you should summon one of the monstrocities related to the ^orange;Evoaquatic^reset; or the ^orange;Animus^reset;, found in Illuminated Stars.",
    "status": "draft"
   },
@@ -46086,7 +46086,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_superstormEPP/text": {
-   "cs": "Gratuluju k vylepšení vybavení. Pokud potřebuješ další vylepšení EPP, vhodný materiál na vylepšení pravděpodobně najdeš na ^orange;Nadčasových planetách^reset; v Superbouřných hvězdách.",
+   "cs": "Gratuluju k vylepšení vybavení. Pokud potřebuješ další vylepšení EPP, vhodný materiál na vylepšení pravděpodobně najdeš na ^orange;planetách Bezčasí^reset; ve Hvězdách superbouře.",
    "en": "Congratulations on enhancing your equipment. Should you require even further upgrade to your EPP, you're likely to find the proper upgrade material on ^orange;Timeless Planets^reset;, found in Superstorm Stars.",
    "status": "draft"
   },
@@ -46096,12 +46096,12 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_tech.radiomessages|/arcana_radiomessage_tech_duplicate/text": {
-   "cs": "K této technice už přístup máš.",
+   "cs": "Tenhle tech už máš.",
    "en": "You already have access to this tech.",
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_tech.radiomessages|/arcana_radiomessage_tech_new/text": {
-   "cs": "^orange;Získal jsi novou techniku!^reset; Můžeš si ji vybavit na kterékoli technické konzoli.",
+   "cs": "^orange;Získal jsi nový tech!^reset; Můžeš si ho vybavit na kterékoli tech konzoli.",
    "en": "^orange;A new tech has been aquired!^reset; You can equip it at any Tech Console.",
    "status": "draft"
   },
@@ -46186,7 +46186,7 @@
    "status": "draft"
   },
   "/species/gelsemis.species|/charCreationTooltip/description": {
-   "cs": "Národ vyvinutých rostlinných humanoidů pocházejících z Viridescent. Gelsemisové se přizpůsobili jedovatému prostředí Viridescent, a jsou proto odolní vůči jakémukoli jedu i kyselině. Přestože mají s Floran podobné rysy, Gelsemisové se také většinou nepouštějí do krveprolití ani boje, pokud to není nezbytně nutné. Většina Gelsemisů stále žije v jedovatých městech Viridescent.",
+   "cs": "Národ vyvinutých rostlinných humanoidů pocházejících z Viridescent. Gelsemisové se přizpůsobili jedovatému prostředí Viridescent, a jsou proto odolní vůči jakémukoli jedu i kyselině. Přestože mají s Florany podobné rysy, Gelsemisové se také většinou nepouštějí do krveprolití ani boje, pokud to není nezbytně nutné. Většina Gelsemisů stále žije v jedovatých městech Viridescent.",
    "en": "A race of evolved plant-humanoids that originated from the Viridescent. Having adapted the Viridescent's toxic environments, the Gelsemis are resilient to any poison and acid. Despite sharing similar features to the Florans, the Gelsemis also tend to not engage in bloodshed or combat unless it's absolutely necessary. Most Gelsemis currently still reside in the toxic cities of the Viridescent.",
    "status": "draft"
   },
@@ -51196,7 +51196,7 @@
    "status": "draft"
   },
   "/tiles/platforms/arcana_platform_kuromatsuPlatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },
@@ -51221,7 +51221,7 @@
    "status": "draft"
   },
   "/tiles/platforms/arcana_platform_magiwoodPlatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },

@@ -2946,7 +2946,7 @@
    "status": "draft"
   },
   "/interface/events/harrowing/harrowingnotification.config|/gui/description/value": {
-   "cs": "Během Harrowingu si Aegiové připomínají mrtvé a oslavují živé. Je to čas sladkostí, kostýmů a vylomenin! Tato událost nabízí:\n\n- Nového ^cyan;prodejce ^reset;s předměty k události. Ayalu, prodejce události Harrowing, najdeš ve Velvyslanectví Creon\n\n- ^cyan;Sběratelské masky ^reset;a ^cyan;kostýmy ^reset;pro všechny rasy\n\n- ^cyan;Sladké bonbóny ^reset;s řadou užitečných i zábavných stavových efektů\n\n- Nové úkoly na získání ^orange;předmětů unikátní kvality^reset; tématicky spojených s událostí\n\n- ^cyan;Dekorativní objekty ^reset;s tématem události, které přinesou Harrowing i do tvého domova",
+   "cs": "Během Harrowingu si Aegiové připomínají mrtvé a oslavují živé. Je to čas sladkostí, kostýmů a vylomenin! Tato událost nabízí:\n\n- Nového ^cyan;prodejce ^reset;s předměty k události. Ayalu, prodejce události Harrowing, najdeš ve Velvyslanectví Creon\n\n- ^cyan;Sběratelské masky ^reset;a ^cyan;kostýmy ^reset;pro všechny rasy\n\n- ^cyan;Sladké bonbóny ^reset;s řadou užitečných i zábavných stavových efektů\n\n- Nové úkoly na získání ^orange;předmětů unikátní kvality^reset; tematicky spojených s událostí\n\n- ^cyan;Dekorativní objekty ^reset;s tématem události, které přinesou Harrowing i do tvého domova",
    "en": "During the Harrowing, the Aegi remember the dead and celebrate the living. It's a time for candy, costumes and tricks! This event features:\n\n- A new event-themed ^cyan;vendor ^reset;who sells a variety of event items. You can find Ayala, the Harrowing event vendor, in the Creon Embassy\n\n- ^cyan;Collectible masks ^reset;and ^cyan;costumes ^reset;for all races\n\n- ^cyan;Sweet candy ^reset;that offers a variety of useful and fun status effects\n\n- New quests for obtaining event-themed ^orange;Unique-quality items^reset;\n\n- Event-themed ^cyan;decorative objects ^reset;to bring the Harrowing to your own home",
    "status": "draft"
   },
@@ -3071,7 +3071,7 @@
    "status": "draft"
   },
   "/interface/scripted/alliancerecruitment/alliancerecruitmentgui.config|/gui/lblTradeItemName/value": {
-   "cs": "Smlouva Aliance",
+   "cs": "Smlouva o posádce Aliance",
    "en": "Alliance Crew Contract",
    "status": "draft"
   },
@@ -3206,7 +3206,7 @@
    "status": "draft"
   },
   "/interface/scripted/avikandrodenshop/avikandrodenshopgui.config|/gui/lblInformationText/value": {
-   "cs": "Vyměň žetony za najmutí členů posádky z Droden",
+   "cs": "Vyměň žetony za členy posádky Droden",
    "en": "Trade tokens to recruit Droden crewmembers",
    "status": "draft"
   },
@@ -3296,7 +3296,7 @@
    "status": "draft"
   },
   "/interface/scripted/uniqueweaponcollection/uniqueweaponcollectiongui.config|/gui/windowtitle/title": {
-   "cs": " Překová stanice unikátů",
+   "cs": " Obnovovací stanice unikátů",
    "en": " Unique Equipment Reforger",
    "status": "draft"
   },
@@ -5871,7 +5871,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/avikanleathercrafting.config|/paneLayout/windowtitle/title": {
-   "cs": "  Činicí rám",
+   "cs": "  Stojan na činění",
    "en": "  Tanning Rack",
    "status": "draft"
   },
@@ -8681,7 +8681,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/abilities/attachments/thea-specialammo/thea-loadslugshotgun.weaponability|/ability/name": {
-   "cs": "Nabít slug munici",
+   "cs": "Nabít kulovou munici",
    "en": "Load Slug Ammo",
    "status": "draft"
   },
@@ -8696,7 +8696,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/abilities/attachments/thea-specialammo/thea-loadstungrenade.weaponability|/ability/name": {
-   "cs": "Nabít omračující m.",
+   "cs": "Nabít šokovou munici",
    "en": "Load Stun Ammo",
    "status": "draft"
   },
@@ -8776,7 +8776,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/abilities/thea-chargedseekerorbs/thea-chargedseekerorbs.weaponability|/ability/name": {
-   "cs": "Nabití seekeři",
+   "cs": "Nabité naváděné střely",
    "en": "Charged Seekers",
    "status": "draft"
   },
@@ -14126,7 +14126,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-hacked/droden-hacked.chest|/shortdescription": {
-   "cs": "Zneužité šasi",
+   "cs": "Zpustošené šasi",
    "en": "Violated Chassis",
    "status": "draft"
   },
@@ -14136,7 +14136,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-hacked/droden-hacked.head|/shortdescription": {
-   "cs": "Zneužitá hlava",
+   "cs": "Zpustošená hlava",
    "en": "Violated Head",
    "status": "draft"
   },
@@ -14146,7 +14146,7 @@
    "status": "draft"
   },
   "/items/armors/droden/decorative/droden-hacked/droden-hacked.legs|/shortdescription": {
-   "cs": "Zneužité nohy",
+   "cs": "Zpustošené nohy",
    "en": "Violated Legs",
    "status": "draft"
   },
@@ -18576,12 +18576,12 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipe.matitem|/floranDescription": {
-   "cs": "Tahle trubka je velká sss.",
+   "cs": "Tahle trubka je velkásss.",
    "en": "Thiss pipe is big.",
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipe.matitem|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -18596,12 +18596,12 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipehollow.matitem|/floranDescription": {
-   "cs": "Tahle trubka je velká sss.",
+   "cs": "Tahle trubka je velkásss.",
    "en": "Thiss pipe is big.",
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipehollow.matitem|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -18831,7 +18831,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandarkgroundpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -18851,7 +18851,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandarkpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -18871,7 +18871,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandarkplatform.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevná kovová plošina.",
+   "cs": "Věcně. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -18891,7 +18891,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandecoleather.matitem|/glitchdescription": {
-   "cs": "Pozorování. Zdobená kožená stěnová tapiserie.",
+   "cs": "Pozorně. Zdobená kožená stěnová tapiserie.",
    "en": "Observation. Decorated leather wall tapestry.",
    "status": "draft"
   },
@@ -18911,7 +18911,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfabric.matitem|/glitchdescription": {
-   "cs": "Pozorování. Jednoduchá látková stěnová tapiserie.",
+   "cs": "Pozorně. Jednoduchá látková stěnová tapiserie.",
    "en": "Observation. Simple fabric wall tapestry.",
    "status": "draft"
   },
@@ -18926,12 +18926,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfabrictentpole.matitem|/florandescription": {
-   "cs": "Floran dělá ssspeer z kovových tyčísss...",
+   "cs": "Floran dělá kopíss z kovových tyčí...",
    "en": "Floran makesss ssspear from metal polesss...",
    "status": "draft"
   },
   "/items/materials/avikan/avikanfabrictentpole.matitem|/glitchdescription": {
-   "cs": "Pozorování. Kovová stanová tyč.",
+   "cs": "Pozorně. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -18951,7 +18951,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfarmpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Zemina uzavřená v kovovém kontejneru.",
+   "cs": "Věcně. Zemina uzavřená v kovovém kontejneru.",
    "en": "Statement. Dirt captured in a metal container.",
    "status": "draft"
   },
@@ -18966,12 +18966,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfence.matitem|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
   "/items/materials/avikan/avikanfence.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný plot.",
+   "cs": "Věcně. Pevný plot.",
    "en": "Statement. A sturdy fence.",
    "status": "draft"
   },
@@ -18991,7 +18991,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanglass.matitem|/glitchdescription": {
-   "cs": "Konstatování. Sklo",
+   "cs": "Věcně. Sklo",
    "en": "Statement. Glass",
    "status": "draft"
   },
@@ -19011,7 +19011,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikangroundpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19026,12 +19026,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanheavypipe.matitem|/floranDescription": {
-   "cs": "Tahle trubka je velká sss.",
+   "cs": "Tahle trubka je velkásss.",
    "en": "Thiss pipe is big.",
    "status": "draft"
   },
   "/items/materials/avikan/avikanheavypipe.matitem|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19046,12 +19046,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanheavypipehollow.matitem|/floranDescription": {
-   "cs": "Tahle trubka je velká sss.",
+   "cs": "Tahle trubka je velkásss.",
    "en": "Thiss pipe is big.",
    "status": "draft"
   },
   "/items/materials/avikan/avikanheavypipehollow.matitem|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19071,7 +19071,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanleather.matitem|/glitchdescription": {
-   "cs": "Pozorování. Jednoduchá kožená stěnová tapiserie.",
+   "cs": "Pozorně. Jednoduchá kožená stěnová tapiserie.",
    "en": "Observation. Simple leather wall tapestry.",
    "status": "draft"
   },
@@ -19091,7 +19091,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19111,7 +19111,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanplatform.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevná kovová plošina.",
+   "cs": "Věcně. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -19126,12 +19126,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanplating.matitem|/floranDescription": {
-   "cs": "Velké plátysss, aby místa byla bezpečnásss...",
+   "cs": "Velké plátysss, aby místa byla bezzzpečná...",
    "en": "Big platesss for making placess sssafe...",
    "status": "draft"
   },
   "/items/materials/avikan/avikanplating.matitem|/glitchDescription": {
-   "cs": "Pozorování. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
+   "cs": "Pozorně. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
    "en": "Observation. Thick and heavy plating. Very reliable protection.",
    "status": "draft"
   },
@@ -19146,12 +19146,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel.matitem|/floranDescription": {
-   "cs": "Kovové panelysss zářou energií...",
+   "cs": "Kovové panelysss září energií...",
    "en": "Metal panelsss radiate power...",
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel.matitem|/glitchDescription": {
-   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -19166,12 +19166,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel2.matitem|/floranDescription": {
-   "cs": "Kovové panelysss zářou energií...",
+   "cs": "Kovové panelysss září energií...",
    "en": "Metal panelsss radiate power...",
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel2.matitem|/glitchDescription": {
-   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -19211,7 +19211,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanshipfloor.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19231,7 +19231,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanshippanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19291,7 +19291,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikansmoothpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19321,7 +19321,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikansupportpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19336,12 +19336,12 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikantentpole.matitem|/florandescription": {
-   "cs": "Floran dělá ssspeer z kovových tyčísss...",
+   "cs": "Floran dělá kopíss z kovových tyčí...",
    "en": "Floran makesss ssspear from metal polesss...",
    "status": "draft"
   },
   "/items/materials/avikan/avikantentpole.matitem|/glitchdescription": {
-   "cs": "Pozorování. Kovová stanová tyč.",
+   "cs": "Pozorně. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -19361,7 +19361,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanthickplatform.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevná kovová plošina.",
+   "cs": "Věcně. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -19436,12 +19436,12 @@
    "status": "draft"
   },
   "/items/materials/centens/centensplatform.matitem|/floranDescription": {
-   "cs": "Stará kovová plošinasss",
+   "cs": "Staré kovové plošinysss",
    "en": "Old metal platformsss",
    "status": "draft"
   },
   "/items/materials/centens/centensplatform.matitem|/glitchDescription": {
-   "cs": "Konstatování. Prastará kovová plošina.",
+   "cs": "Věcně. Prastará kovová plošina.",
    "en": "Statement. An ancient metal platform.",
    "status": "draft"
   },
@@ -19461,7 +19461,7 @@
    "status": "draft"
   },
   "/items/materials/centens/centensreinforcement.matitem|/glitchDescription": {
-   "cs": "Pozorování. Tento kov se často nachází uvnitř prastarých kovových staveb.",
+   "cs": "Pozorně. Tento kov se často nachází uvnitř prastarých kovových staveb.",
    "en": "Observation. This metal is often found inside ancient metallic structures.",
    "status": "draft"
   },
@@ -19526,12 +19526,12 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipebottom.matitem|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipebottom.matitem|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19546,12 +19546,12 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipeleft.matitem|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipeleft.matitem|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19566,12 +19566,12 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpiperight.matitem|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpiperight.matitem|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19586,12 +19586,12 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipetop.matitem|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipetop.matitem|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19721,7 +19721,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkgroundpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19751,7 +19751,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19766,12 +19766,12 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkpipe.matitem|/floranDescription": {
-   "cs": "Tahle trubka je velká sss.",
+   "cs": "Tahle trubka je velkásss.",
    "en": "Thiss pipe is big.",
    "status": "draft"
   },
   "/items/materials/trink/trinkpipe.matitem|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19786,12 +19786,12 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkpipehollow.matitem|/floranDescription": {
-   "cs": "Tahle trubka je velká sss.",
+   "cs": "Tahle trubka je velkásss.",
    "en": "Thiss pipe is big.",
    "status": "draft"
   },
   "/items/materials/trink/trinkpipehollow.matitem|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19811,7 +19811,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkplatform.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevná kovová plošina.",
+   "cs": "Věcně. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -19831,7 +19831,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkplating.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevná kovová deska.",
+   "cs": "Věcně. Pevná kovová deska.",
    "en": "Statement. A strong metal plate.",
    "status": "draft"
   },
@@ -19871,7 +19871,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinksmoothpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19891,7 +19891,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinksupportpanel.matitem|/glitchDescription": {
-   "cs": "Konstatování. Pevný kovový panel.",
+   "cs": "Věcně. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -20366,7 +20366,7 @@
    "status": "draft"
   },
   "/items/quest/violatedioncore.item|/shortdescription": {
-   "cs": "^#BA66FF;Zneužité iontové jádro^white;",
+   "cs": "^#BA66FF;Zpustošené iontové jádro^white;",
    "en": "^#BA66FF;Violated Ion Core^white;",
    "status": "draft"
   },
@@ -20526,7 +20526,7 @@
    "status": "draft"
   },
   "/items/tools/manipulator/akkimari/akkimariscanmode.inspectiontool|/outOfRangeText/floran/0": {
-   "cs": "Skener nenní dossst silný! Floran musí blíž.",
+   "cs": "Skener není dossst silný! Floran musí blíž.",
    "en": "Scanner not ssstrong enough! Floran must move in.",
    "status": "draft"
   },
@@ -20666,7 +20666,7 @@
    "status": "draft"
   },
   "/items/tools/manipulator/alliance/alliancescanmode.inspectiontool|/outOfRangeText/floran/0": {
-   "cs": "Skener nenní dossst silný! Floran musí blíž.",
+   "cs": "Skener není dossst silný! Floran musí blíž.",
    "en": "Scanner not ssstrong enough! Floran must move in.",
    "status": "draft"
   },
@@ -20806,7 +20806,7 @@
    "status": "draft"
   },
   "/items/tools/manipulator/avikan/avikanscanmode.inspectiontool|/outOfRangeText/floran/0": {
-   "cs": "Skener nenní dossst silný! Floran musí blíž.",
+   "cs": "Skener není dossst silný! Floran musí blíž.",
    "en": "Scanner not ssstrong enough! Floran must move in.",
    "status": "draft"
   },
@@ -20956,7 +20956,7 @@
    "status": "draft"
   },
   "/items/tools/manipulator/trink/trinkscanmode.inspectiontool|/outOfRangeText/floran/0": {
-   "cs": "Skener nenní dossst silný! Floran musí blíž.",
+   "cs": "Skener není dossst silný! Floran musí blíž.",
    "en": "Scanner not ssstrong enough! Floran must move in.",
    "status": "draft"
   },
@@ -21286,7 +21286,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanlargeviolateddrone/avikanlargeviolateddrone-miniboss.monstertype|/shortdescription": {
-   "cs": "Zneužitý elitní Drahl",
+   "cs": "Zpustošený elitní Drahl",
    "en": "Violated Elite Drahl",
    "status": "draft"
   },
@@ -21296,7 +21296,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanlargeviolateddrone/avikanlargeviolateddrone.monstertype|/shortdescription": {
-   "cs": "Zneužitý elitní Drahl",
+   "cs": "Zpustošený elitní Drahl",
    "en": "Violated Elite Drahl",
    "status": "draft"
   },
@@ -21316,7 +21316,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanviolateddrone/avikanviolateddrone.monstertype|/shortdescription": {
-   "cs": "Zneužitý Drahl",
+   "cs": "Zpustošený Drahl",
    "en": "Violated Drahl",
    "status": "draft"
   },
@@ -21326,7 +21326,7 @@
    "status": "draft"
   },
   "/monsters/flyers/avikanviolatedminidrone/avikanviolatedminidrone.monstertype|/shortdescription": {
-   "cs": "Zneužitý Drahlid",
+   "cs": "Zpustošený Drahlid",
    "en": "Violated Drahlid",
    "status": "draft"
   },
@@ -28206,7 +28206,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanlargeviolateddrone/avikanlargeviolateddroneaf.object|/shortdescription": {
-   "cs": "Figurka zneužitého elitního Drahla",
+   "cs": "Figurka zpustošeného elitního Drahla",
    "en": "Violated Elite Drahl Figurine",
    "status": "draft"
   },
@@ -28226,7 +28226,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/avikanviolateddrone/avikanviolateddroneaf.object|/shortdescription": {
-   "cs": "Figurka zneužitého Drahla",
+   "cs": "Figurka zpustošeného Drahla",
    "en": "Violated Drahl Figurine",
    "status": "draft"
   },
@@ -102851,22 +102851,22 @@
    "status": "draft"
   },
   "/projectiles/other/textexplosions/landingpresentnotice/landingpresentnotice.config|/list/0/body/0/options/0/specification/text": {
-   "cs": "^shadow;Dnešní dárek už jsi dostal!",
+   "cs": "^shadow;Dnešní dárek už byl vyzvednut!",
    "en": "^shadow;Already received today's present!",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock.questtemplate|/completionText": {
-   "cs": "Dobrá práce, ti Faryth nejsou lehké cíle! Teď máš přístup k několika dalším užitečným nástavcům na zbraně, ale bude toho ještě mnohem víc.",
+   "cs": "Dobrá práce, Faryth nejsou snadné cíle! Teď máš přístup k několika dalším užitečným nástavcům na zbraně, ale bude toho ještě mnohem víc.",
    "en": "Well done, those Faryth aren't easy targets! You can now access a few more useful weapon attachments, but there's much more to come.",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;velvyslanectví Creon^reset;",
+   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;Velvyslanectví Creon^reset;",
    "en": "Return to ^orange;Aberos ^reset;in the ^orange;Creon Embassy^reset;",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock.questtemplate|/text": {
-   "cs": "Chceš se dostat k lepším nástavcům na zbraně? Pokud mi dokážeš, že jsi dobrý bojovník, otevřu ti víc své nabídky! Můj úkol pro tebe: ^green;najdi a zabij ^orange;20 Faryth ^green;- zelené létající příšery najdeš na bujných a lesních planetách.^reset;",
+   "cs": "Chceš se dostat k lepším nástavcům na zbraně? Pokud mi dokážeš, že jsi dobrý bojovník, otevřu ti víc svého zboží! Můj úkol pro tebe: ^green;najdi a zabij ^orange;20 Faryth ^green;- zelené létající příšery najdeš na bujných a lesních planetách.^reset;",
    "en": "Want to get your hands on some better weapon attachments? If you can prove to me that you're a good fighter, I'll open up more of my inventory to you! My challenge for you is to ^green;find and kill ^orange;20 Faryth ^green;- you'll find the green flying monsters on lush and forest planets.^reset;",
    "status": "draft"
   },
@@ -102881,12 +102881,12 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock2.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;velvyslanectví Creon^reset;",
+   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;Velvyslanectví Creon^reset;",
    "en": "Return to ^orange;Aberos ^reset;in the ^orange;Creon Embassy^reset;",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock2.questtemplate|/text": {
-   "cs": "Mám pro tebe v zásobě další nástavce na zbraně, pokud zvládneš můj další úkol. Chci, abys ^green;našel a zabil ^orange;5 pískoplivců^reset;, ale nebude to snadné! ^green;Ty velké červům podobné bestie najdeš na pouštních světech ^reset;- dej pozor na písek, který na tebe plivou!",
+   "cs": "Mám pro tebe v zásobě další nástavce na zbraně, pokud zvládneš můj další úkol. Chci, abys ^green;našel a zabil ^orange;5 Sandspitterů^reset;, ale nebude to snadné! ^green;Ty velké bestie podobné červům najdeš na pouštních světech ^reset;- dej pozor na písek, který na tebe plivou!",
    "en": "I've got some more weapon attachments in store for you, if you can beat my next challenge. I want you to ^green;find and kill ^orange;5 Sandspitters^reset;, but it won't be easy! ^green;You can find the large worm-like beasts on desert worlds ^reset;- watch out for the sand they spit at you!",
    "status": "draft"
   },
@@ -102896,17 +102896,17 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock3.questtemplate|/completionText": {
-   "cs": "V boji jsi opravdu mistr! Teď máš přístup k mým nejlepším zbraňovým nástavbám, plně sis ho zasloužil.",
+   "cs": "V boji jsi opravdu mistr! Teď máš přístup k mým nejlepším nástavcům na zbraně, plně sis je zasloužil.",
    "en": "You're a master at fighting alright! You can now access my best weapon attachments - you've more than earned it.",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock3.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;velvyslanectví Creon^reset;",
+   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;Velvyslanectví Creon^reset;",
    "en": "Return to ^orange;Aberos ^reset;in the ^orange;Creon Embassy^reset;",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock3.questtemplate|/text": {
-   "cs": "Mám pro tebe poslední výzvu! ^green;Najdi a znič ^orange;Ce'Tennan Oculus^reset;, a získáš přístup k nejlepším zbraňovým nástavbám, které mám. ^green;Slyšel jsem, že prastaré drony se dají najít ve velmi zvláštních vesmírných anomáliích ^reset;- připrav se, protože se bude hodně bránit.",
+   "cs": "Mám pro tebe poslední výzvu! ^green;Najdi a znič ^orange;Ce'Tennan Oculus^reset;, a získáš přístup k nejlepším nástavcům na zbraně, které mám. ^green;Slyšel jsem, že prastaré drony se dají najít ve velmi zvláštních vesmírných anomáliích ^reset;- připrav se, protože se bude hodně bránit.",
    "en": "I've got one final challenge for you! I want you to ^green;find and destroy a ^orange;Ce'Tennan Oculus^reset;, and you'll earn yourself access to the best weapon attachments I have. ^green;I've heard the ancient drones can be found in highly peculiar space anomalies ^reset;- you'd better come prepared, as it'll put up a heck of a fight.",
    "status": "draft"
   },
@@ -102916,17 +102916,17 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock4.questtemplate|/completionText": {
-   "cs": "Znovu dobrá práce! Tvé boje s těmi drony nás na Velvyslanectví hodně naučily o nové hrozbě, takže sis nové zbraňové nástavby plně zasloužil.",
+   "cs": "Znovu dobrá práce! Tvé souboje s těmi drony nás na Velvyslanectví hodně naučily o nové hrozbě, takže sis nové nástavce na zbraně plně zasloužil.",
    "en": "Well done, once again! Your fighting these drones teaches us at the Embassy a lot about this new threat, so you've more than earned access to these new weapon attachments.",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock4.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;velvyslanectví Creon^reset;",
+   "cs": "Vrať se za ^orange;Aberosem ^reset;na ^orange;Velvyslanectví Creon^reset;",
    "en": "Return to ^orange;Aberos ^reset;in the ^orange;Creon Embassy^reset;",
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock4.questtemplate|/text": {
-   "cs": "Právě mi dorazila nová zásilka od AAE a myslím, že se ti nové nástavby budou líbit. Ukážu ti nové zboží, když pro mě něco uděláš. Slyšel jsem řeči o ^orange;dronech Akkimari vybavených stealth technologií^reset; - ^green;sundej jich pár^reset; a nové zboží ti zpřístupním.",
+   "cs": "Právě mi dorazila nová zásilka od AAE a myslím, že se ti nové nástavce budou líbit. Ukážu ti nové zboží, když pro mě něco uděláš. Slyšel jsem řeči o ^orange;dronech Akkimari vybavených stealth technologií^reset; - ^green;sundej jich pár^reset; a nové zboží ti zpřístupním.",
    "en": "I just received new inventory from AAE, and I think you might like these new attachments. I'll let you see the new inventory if you can do a little something for me. I've heard talk about ^orange;Akkimari drones equipped with stealth tech^reset; - ^green;take down a few of them^reset;, and I'll open up the new inventory for you.",
    "status": "draft"
   },
@@ -103336,7 +103336,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanoutpostscanning.questtemplate|/completionText": {
-   "cs": "Děkuji, že jsi použil tohoto Virtuálního průvodce Anakhar Systems. Doufám, že jsem ti dnes poskytl užitečné informace. Vas Vha'leih.",
+   "cs": "Děkuji, že jsi využil virtuální průvodkyni Anakhar Systems. Doufám, že jsem ti dnes poskytla užitečné informace. Vas Vha'leih.",
    "en": "Thank you for using this Anakhar Systems Virtual Guide. I hope to have provided you with useful information today. Vas Vha'leih.",
    "status": "draft"
   },
@@ -103381,7 +103381,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanoutpostscanning.questtemplate|/scriptConfig/radioMessages/uniqueProgress/avikandrodenshop/text": {
-   "cs": "Výměnou za Žetony zásluh ti Terminál Legie Drodenů umožňuje najímat členy posádky z Drodenů.",
+   "cs": "Výměnou za žetony zásluh ti Terminál Legie Drodenů umožňuje najímat členy posádky z Drodenů.",
    "en": "In exchange for Tokens of Merit, the Droden Legion Terminal allows you to recruit Droden crewmembers.",
    "status": "draft"
   },
@@ -103391,12 +103391,12 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanoutpostscanning.questtemplate|/scriptConfig/radioMessages/uniqueProgress/avikanmaterialmerchant/text": {
-   "cs": "Tento prodejce Výměny žetonů Nomady ti umožňuje směnit přebytečné materiály za Žetony zásluh.",
+   "cs": "Tento prodejce Výměny žetonů Nomady ti umožňuje směnit přebytečné materiály za žetony zásluh.",
    "en": "This vendor of the Nomada Token Exchange allows you to trade leftover materials in exchange for Tokens of Merit.",
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanoutpostscanning.questtemplate|/scriptConfig/radioMessages/uniqueProgress/avikanmeritmerchant/text": {
-   "cs": "Tento prodejce Výměny žetonů Nomady ti umožňuje nakoupit různé materiály za Žetony zásluh.",
+   "cs": "Tento prodejce Výměny žetonů Nomady ti umožňuje nakoupit různé materiály za žetony zásluh.",
    "en": "This vendor of the Nomada Token Exchange allows you to purchase a variety of materials using Tokens of Merit.",
    "status": "draft"
   },
@@ -103431,7 +103431,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanoutpostscanning.questtemplate|/text": {
-   "cs": "Vítej v Útočišti Hvězdoplavců, nováčku! Jsem ^orange;Azana^white;, tvá virtuální průvodkyně. Prosím, udělej si čas a seznam se s mnoha službami nabízenými v ^orange;Útočišti Hvězdoplavců^white;. ^green;Skenuj zajímavá místa a já ti předám informace o tamních službách.",
+   "cs": "Vítej v Útočišti Hvězdoplavců, nováčku! Jsem ^orange;Azana^white;, tvá virtuální průvodkyně. Prosím, najdi si chvíli a seznam se s mnoha službami nabízenými v ^orange;Útočišti Hvězdoplavců^white;. ^green;Skenuj zajímavá místa a já ti předám informace o tamních službách.",
    "en": "Welcome to the Starfarer's Refuge, new arrival! I am ^orange;Azana^white;, your virtual guide. Please take the time to familiarize yourself with the many services offered in the ^orange;Starfarer's Refuge^white;. ^green;Scan areas of interest, and I will relay you information about the services provided there.",
    "status": "draft"
   },
@@ -103441,7 +103441,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanstarfarer.questtemplate|/completionText": {
-   "cs": "Děkuji, můj drahý Hvězdoplavče! Přesně tohle jsem hledal. Vezmi si tuhle helmu a tyhle žetony - zasloužil sis je!",
+   "cs": "Děkuji, můj kolego Hvězdoplavče! Přesně tohle jsem hledal. Vezmi si tuhle helmu a tyhle žetony - zasloužil sis je!",
    "en": "Thank you, my fellow Starfarer! This is exactly what I was looking for. Take this helmet and these tokens - you have earned them!",
    "status": "draft"
   },
@@ -103451,7 +103451,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanstarfarer.questtemplate|/text": {
-   "cs": "Pomohl bys příteli Hvězdoplavci? Potřebuji ^orange;vak Sandspitteru ^white;a ^orange;zub Sandcrawleru ^white;pro jeden svůj malý pokus, ale uvízl jsem tady, než mi opraví loď... Kdybys ^green;ulovil Sandspittera a Sandcrawlera na pouštní planetě^white;, byl bych ti velmi vděčný!",
+   "cs": "Pomohl bys kolegovi Hvězdoplavci, příteli? Potřebuji ^orange;vak Sandspitteru ^white;a ^orange;zub Sandcrawleru ^white;pro jeden svůj malý pokus, ale uvízl jsem tady, dokud mi neopraví loď... Kdybys ^green;ulovil Sandspittera a Sandcrawlera na pouštní planetě^white;, byl bych ti velmi vděčný!",
    "en": "Would you help out a fellow Starfarer, friend? I'm in need of a ^orange;Sandspitter's Sack ^white;and a ^orange;Sandcrawler's Tooth ^white;for a little experiment of mine, but I am stuck here while my ship is being repaired... If you could ^green;hunt down a Sandspitter and a Sandcrawler on a desert planet^white;, I would be most grateful!",
    "status": "draft"
   },
@@ -103461,7 +103461,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/crawlerdunebun.questtemplate|/completionText": {
-   "cs": "Vas Vha'leih, příteli. Dal jsi mi přesně to, co jsem potřeboval. Tady jsou Žetony zásluh za tvou námahu a kopie receptu, abys mohl vyrábět vlastní ^orange;Crawler Dunebuns^reset;!",
+   "cs": "Vas Vha'leih, příteli. Dal jsi mi přesně to, co jsem potřeboval. Tady jsou žetony zásluh za tvou námahu a kopie receptu, abys mohl vyrábět vlastní ^orange;Crawler Dunebuns^reset;!",
    "en": "Vas Vha'leih, my friend. You gave me exactly what I needed. Here's some Tokens of Merit for your trouble, and a copy of the recipe so you can make your own ^orange;Crawler Dunebuns^reset;!",
    "status": "draft"
   },
@@ -103491,7 +103491,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider.questtemplate|/text": {
-   "cs": "Chtěl bys, kapitáne, být Keffriderem? Když se prokážeš hoden titulu, vyřídím u Rady, aby ti udělila ^orange;licenci Keffridera^white;! ^green;Získej respekt avikanských nájemníků ^white;a ukaž mi ^orange;pět avikanských darů^white;, a můžeme začít!",
+   "cs": "Chtěl bys, kapitáne, být Keffriderem? Když se ukážeš jako hoden titulu, vyřídím u Rady, aby ti udělila ^orange;licenci Keffridera^white;! ^green;Získej respekt avikanských nájemníků ^white;a ukaž mi ^orange;pět avikanských darů^white;, a můžeme začít!",
    "en": "How would you like to become a Keffrider, Captain? If you prove yourself worthy of the title I'll get the Council to grant you your ^orange;Keffrider's license^white;! ^green;Earn the respect of Avikan tenants ^white;and show me ^orange;five Avikan Gifts^white;, and we'll get this started!",
    "status": "draft"
   },
@@ -103511,7 +103511,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider2.questtemplate|/text": {
-   "cs": "Keffriderové jsou pro obranu našich klanů zásadní. Použij ^orange;Oštěp Keffridera^white;, který jsem ti dal, a ^green;ulov dospělého Poptopa a přines mi jeho ^orange;Kost velkého monstra^white;. Až to dokážeš, prokážeš, že máš sílu Keffridera.",
+   "cs": "Keffriderové jsou pro obranu našich klanů zásadní. Použij ^orange;Oštěp Keffridera^white;, který jsem ti dal, a ^green;ulov dospělého Poptopa a přines mi jeho ^orange;Kost velkého monstra^white;. Až to zvládneš, prokážeš, že máš sílu Keffridera.",
    "en": "Keffriders are vital to the defence of our clans. Use the ^orange;Keffrider's Spear ^white;I gave you to ^green;hunt down an Adult Poptop and bring me its ^orange;Grand Monster Bone^white;. Do this, and you'll prove you have the strength of a Keffrider.",
    "status": "draft"
   },
@@ -103531,7 +103531,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider3.questtemplate|/text": {
-   "cs": "Keffrider musí být vynalézavý. U nás se nic nedává snadno, a tak než dostaneš ^orange;licenci^white;, musíš si ^green;postavit vlastní ^orange;skokovou bránu pro vozidla^green; a přinést mi ji^white;. K její výrobě budeš potřebovat ^orange;avikanské jádro Jumpgate^white; - ^green;pár potulných obchodníků takové věci prodává, takže nejdřív najdi někoho z nich^white;.",
+   "cs": "Keffrider musí být vynalézavý. U nás se nic nedává snadno, a tak než dostaneš ^orange;licenci^white;, musíš si ^green;postavit vlastní ^orange;skokovou bránu pro vozidla^green; a přinést mi ji^white;. K její výrobě budeš potřebovat ^orange;avikanské jádro skokové brány^white; - ^green;pár potulných obchodníků takové věci prodává, takže nejdřív najdi někoho z nich^white;.",
    "en": "A Keffrider must be resourceful. Nothing in our community is easily granted, so before you get your ^orange;license^white;, you must ^green;build your own ^orange;Vehicle Jumpgate^green; and bring it to me^white;. You'll need an ^orange;Avikan Jumpgate Core^white; to craft it - ^green;there's a few wandering merchants out there who sell such items, so find one of them first^white;.",
    "status": "draft"
   },
@@ -103541,7 +103541,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/keffrider4.questtemplate|/completionText": {
-   "cs": "Gratuluji, Keffridere! Tvého Keffa teď můžeš přivolat kdykoli, tak jdi a jez, příteli!",
+   "cs": "Gratuluji, Keffridere! Tvého Keffa teď můžeš přivolat kdykoli, tak vyraz a jeď, příteli!",
    "en": "Congratulations, Keffrider! Your Keff is now ready to be summoned at any time, so go and ride, my friend!",
    "status": "draft"
   },
@@ -103591,7 +103591,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/stuckastronaut.questtemplate|/text": {
-   "cs": "S posádkou jsme těžili asteroidy, dokud jsme v okolí neobjevili loď Thellů. Ve spěchu na mě posádka zapomněla a od té doby tu trčím... ^green;Mohl bys mi sehnat ^orange;avikanský vysílač ^green;, abych mohl zavolat posádku k vyzvednutí?",
+   "cs": "S posádkou jsme těžili asteroidy, dokud jsme v okolí neobjevili loď Thellů. Ve spěchu na mě posádka zapomněla a od té doby tu trčím... ^green;Mohl bys mi sehnat ^orange;avikanský vysílač^green;, abych mohl zavolat posádku k vyzvednutí?",
    "en": "My crew and I were mining asteroids until we discovered a Thell ship in the neighbourhood. In their hurry, my crew forgot to pick me up, and I've been stuck here ever since... ^green;Could you get me an ^orange;Avikan Transmitter ^green;so I can call my crew for a pick up?",
    "status": "draft"
   },
@@ -103631,7 +103631,7 @@
    "status": "draft"
   },
   "/quests/events/harrowing/harrowingeventstart.questtemplate|/text": {
-   "cs": "Během Strašení vzpomínáme na ty, které jsme ztratili, ale také se bavíme s maskami, kostýmy a sladkostmi! Jestli mi ^green;dokážeš, že se nebojíš duchů^reset;, a ^green;přineseš mi ^orange;20 fázové hmoty^reset;, dám ti pár skvělých předmětů Strašení pro začátek!",
+   "cs": "Během Strašení vzpomínáme na ty, které jsme ztratili, ale také se bavíme s maskami, kostýmy a sladkostmi! Jestli mi ^green;dokážeš, že se nebojíš duchů^reset;, a ^green;přineseš mi ^orange;20 kusů fázové hmoty^reset;, dám ti pár skvělých předmětů Strašení pro začátek!",
    "en": "During the Harrowing, we remember those we lost, but we also have fun with masks, costumes and sweet candy! If you can ^green;prove to me you're not scared of ghosts ^reset;by ^green;bringing me ^orange;20 Phase Matter^reset;, I'll give you some cool Harrowing items to get you started!",
    "status": "draft"
   },
@@ -103651,7 +103651,7 @@
    "status": "draft"
   },
   "/quests/events/harrowing/remnantsplinter.questtemplate|/scriptConfig/descriptions/findGoal": {
-   "cs": "Najdi a prozkoumej ^orange;střední komoru^reset;",
+   "cs": "Najdi a prozkoumej ^orange;centrální komoru^reset;",
    "en": "Find and explore the ^orange;central chamber^reset;",
    "status": "draft"
   },
@@ -103661,7 +103661,7 @@
    "status": "draft"
   },
   "/quests/events/harrowing/remnantsplinter.questtemplate|/text": {
-   "cs": "Nedávno jsem narazila na jeskyni plnou ^green;děsivě vypadajících zářících kamenů^reset;. Myslela jsem, že by se skvěle hodila na Strašení, ale to místo je pro mě příliš nebezpečné. Ty kameny jsou ale fascinující... ^green;Nechtěl bys ^orange;tu jeskyni prozkoumat^reset;?",
+   "cs": "Nedávno jsem narazila na jeskyni plnou ^green;děsivě vyhlížejících zářících kamenů^reset;. Myslela jsem, že by se skvěle hodila na Strašení, ale to místo je pro mě příliš nebezpečné. Ty kameny jsou ale fascinující... ^green;Nechtěl bys ^orange;tu jeskyni prozkoumat^reset;?",
    "en": "I recently came across this cave full of ^green;eerie-looking glowing rocks^reset;. I thought it'd be great for the Harrowing, but that place is too dangerous for me. The rocks found there are fascinating, though... ^green;Perhaps you're up for ^orange;exploring that cavern^reset;?",
    "status": "draft"
   },
@@ -103701,7 +103701,7 @@
    "status": "draft"
   },
   "/quests/events/landingfestival/landingpresentrecovery.questtemplate|/text": {
-   "cs": "Hohoho, šťastné Slavnosti přistání! Já, ehm... jsem narazil na malý problém: někdo ukradl část dárků určených návštěvníkům Slavnostní síně! Byl bys tak hodný a ^green;získal je pro mě zpět^reset;? Celkem je jich ^orange;deset velkých fialových dárků^green;, rozeseto po ^orange;Slavnostní síni ^green;a ^orange;Velvyslanectví Creon^reset;!",
+   "cs": "Hohoho, šťastné Slavnosti přistání! Já, ehm... jsem narazil na malý problém: někdo ukradl část dárků určených návštěvníkům Slavnostní síně! Byl bys tak hodný a ^green;získal je pro mě zpět^reset;? Celkem je jich ^orange;deset velkých fialových dárků^green;, rozesetých po ^orange;Slavnostní síni ^green;a ^orange;Velvyslanectví Creon^reset;!",
    "en": "Hohoho, happy Landing Festival! I, err... have run into a small problem: someone has stolen some of the presents meant for visitors of the Festival Hall! Would you be a dear and ^green;recover them for me^reset;? There are ^orange;ten large, purple presents ^green;in total, scattered across the ^orange;Festival Hall ^green;and the ^orange;Creon Embassy^reset;!",
    "status": "draft"
   },
@@ -104136,7 +104136,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/50ksubscribercelebration.questtemplate|/text": {
-   "cs": "Další zásilka od tvého tajemného aeginského přítele. Určitě si opravdu cení tvé trvalé trpělivosti a podpory! Užij si dárek!",
+   "cs": "Další zásilka od tvého tajemného aeginského přítele. Musí si opravdu cenit tvé trvalé trpělivosti a podpory! Užij si dárek!",
    "en": "Yet another delivery from your mysterious Aeginian friend. They must really appreciate your continued patience and support! Enjoy your gift!",
    "status": "draft"
   },
@@ -104146,7 +104146,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/ashatok.questtemplate|/completionText": {
-   "cs": "Chacharra ohromená! Justicar těžký porazit, kontejner dobrá cena. Chacharra umí udělat zbraň z toho, za cenu.",
+   "cs": "Chacharra ohromená! Justicar těžký porazit, kontejner dobrá odměna. Chacharra umí udělat z něj zbraň, za cenu.",
    "en": "Chacharra impressed! Justicar difficult to take down, container a good prize. Chacharra can make weapon from it, for price.",
    "status": "draft"
   },
@@ -104236,7 +104236,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/excelsiorassembly.questtemplate|/text": {
-   "cs": "Našel jsem fragment plánu zbraně. ^green;Měl bych najít ostatní kousky a donést je obchodníkovi se zbraněmi na Velvyslanectví Creon ^white;- ti budou vědět, jak kompletní plán přečíst.",
+   "cs": "Našel jsem fragment plánu zbraně. ^green;Měl bych najít ostatní kousky a donést je obchodníkovi se zbraněmi na Velvyslanectví Creon ^white;- ten bude vědět, jak kompletní plán přečíst.",
    "en": "I found a fragment of a weapon blueprint. ^green;I should find the other pieces and bring them to a weapons dealer in the Creon Embassy ^white;- they'll know how to read the completed blueprint.",
    "status": "draft"
   },
@@ -104386,7 +104386,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/shardbreakertool3.questtemplate|/completionText": {
-   "cs": "Adako mi řekl, abych tě čekal. Ten relikt ti otevřu.",
+   "cs": "Adako mi řekl, že tě mám čekat. Ten relikt ti otevřu.",
    "en": "Adako told me to expect you. I can open that relic for you.",
    "status": "draft"
   },
@@ -104601,7 +104601,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationaegi.questtemplate|/text": {
-   "cs": "Ukaž mi tu svou zbraň! Je to starý štítomeč třídy Excalibur, jeden z mála, které kdy vznikly... Mohl bych ti ho opravit, pokud máš správné materiály. ^green;Přines mi ^orange;12 kusů integrovaného allosteelu^reset; a začnu čepel překová­vat.",
+   "cs": "Ukaž mi tu svou zbraň! Je to starý štítomeč třídy Excalibur, jeden z mála, které kdy vznikly... Mohl bych ti ho opravit, pokud máš správné materiály. ^green;Přines mi ^orange;12 kusů integrovaného allosteelu^reset; a začnu čepel překovávat.",
    "en": "Let me see that weapon of yours! It's an old Excalibur-class shieldblade, one of only very few ever made... I could repair it for you, if you have the right materials. ^green;Bring me ^orange;12 pieces of Integrated Allosteel^reset;, and I will start reforging the blade.",
    "status": "draft"
   },
@@ -104826,12 +104826,12 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink2.questtemplate|/completionText": {
-   "cs": "Teď, když mám Extraktor, mohu začít sbírat materiály, které potřebuji na Prvotní okruh.",
+   "cs": "Teď, když mám Extraktor, mohu začít sbírat materiály, které potřebuji na Prvotní obvod.",
    "en": "Now that I have the Extractor, I can start collecting the materials I need for the Prime Circuit.",
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink2.questtemplate|/text": {
-   "cs": "Prvním krokem při přestavbě Prvotního okruhu je ^green;vyrobit ^orange;Elektromagnetický extraktor ^green;na Fabrikátoru okruhů^white;. Potřebné materiály budou uvedeny v uživatelském rozhraní Fabrikátoru.",
+   "cs": "Prvním krokem při přestavbě Prvotního obvodu je ^green;vyrobit ^orange;Elektromagnetický extraktor ^green;na Fabrikátoru okruhů^white;. Potřebné materiály budou uvedeny v uživatelském rozhraní Fabrikátoru.",
    "en": "The first step in rebuilding the Prime Circuit is to ^green;create an ^orange;Electromagnetic Extractor ^green;at a Circuit Fabricator^white;. The materials I need will be listed in the Fabricator's user interface.",
    "status": "draft"
   },
@@ -104846,7 +104846,7 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink3.questtemplate|/text": {
-   "cs": "^green;S Elektromagnetickým extraktorem mohu z mechanických nepřátel získávat elektrické součástky. ^white;Pro přestavbu Prvotního okruhu jich budu potřebovat nejméně ^orange;25 elektrických součástek^white;. Budu také potřebovat ^orange;5 vynikajících trinkijských kovů ^white;a ^orange;trinkijské energetické jádro^white;, aby zbraň měla dost energie. Až budu mít všechny součásti, měl bych ^green;vyrobit nové ^orange;Prvotní jádro ^green;na Fabrikátoru okruhů^white;.",
+   "cs": "^green;S Elektromagnetickým extraktorem mohu z mechanických nepřátel získávat elektrické součástky. ^white;Pro přestavbu Prvotního obvodu jich budu potřebovat nejméně ^orange;25 elektrických součástek^white;. Budu také potřebovat ^orange;5 kusů vynikajícího trinkijského kovu ^white;a ^orange;trinkijské energetické jádro^white;, aby zbraň měla dost energie. Až budu mít všechny součásti, měl bych ^green;vyrobit nové ^orange;Prvotní jádro ^green;na Fabrikátoru okruhů^white;.",
    "en": "^green;Using the Electromagnetic Extractor, I can extract Electric Components from mechanical enemies. ^white;I'll need at least ^orange;25 Electric Components ^white;if I am to rebuild the Prime Circuit. I'll also need ^orange;5 Sublime Trinkian Metal^white;, and a ^orange;Trinkian Power Core ^white;to supply the weapon with enough energy. Once I have all the components, I should ^green;craft a new ^orange;Prime Core ^green;at a Circuit Fabricator^white;.",
    "status": "draft"
   },
@@ -104856,12 +104856,12 @@
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink4.questtemplate|/completionText": {
-   "cs": "Primární obvod je konečně hotový! NivRAM by byl na mě hrdý.",
+   "cs": "Prvotní obvod je konečně hotový! NivRAM by byl na mě hrdý.",
    "en": "The Prime Circuit is finally finished! NivRAM would be proud of my accomplishment.",
    "status": "draft"
   },
   "/quests/uniqueweapons/weaponrestoration/weaponrestorationtrink4.questtemplate|/text": {
-   "cs": "Teď, když mám všechny součástky, měl bych se ^green;vrátit k Fabrikátoru obvodů a sestavit hotový ^orange;Primární obvod^white;.",
+   "cs": "Teď, když mám všechny součástky, měl bych se ^green;vrátit k Fabrikátoru okruhů a sestavit hotový ^orange;Prvotní obvod^white;.",
    "en": "Now that I have all the components, I should ^green;return to a Circuit Fabricator and construct the finished ^orange;Prime Circuit^white;.",
    "status": "draft"
   },
@@ -104901,7 +104901,7 @@
    "status": "draft"
   },
   "/radiomessages/avikanstory.radiomessages|/avikanmission1-crashedship/text": {
-   "cs": "Skeny ukazují, že tato loď byla nedávno sestřelena. Stopy po spálení odpovídají thelejským zbraním.",
+   "cs": "Skeny ukazují, že tato loď byla nedávno sestřelena. Spáleniny odpovídají thelejským zbraním.",
    "en": "Scans indicate that this ship was recently shot down. The burn marks are consistent with Thelean weaponry.",
    "status": "draft"
   },
@@ -104966,7 +104966,7 @@
    "status": "draft"
   },
   "/radiomessages/thea-instances.radiomessages|/vanguarddronebattle1/text": {
-   "cs": "Tvým cílem je Zneuctěný elitní Drahl v této oblasti. Vyřiď ho a pak najdi zpáteční teleportér v malé skladištní místnosti na východě.",
+   "cs": "Tvým cílem je zpustošený elitní Drahl v této oblasti. Vyřiď ho a pak najdi zpáteční teleportér v malé skladištní místnosti na východě.",
    "en": "Your target is the Violated Elite Drahl located in this area. Take it out, then find the return teleporter in a small storage room to the east.",
    "status": "draft"
   },
@@ -105026,12 +105026,12 @@
    "status": "draft"
   },
   "/radiomessages/thea-randomevents.radiomessages|/akkimaridrillcapturecomplete/text": {
-   "cs": "Akkimarský vrták jsem úspěšně zachytila. Odměny jsou všechny tvé!",
+   "cs": "Akkimarský vrták jsem úspěšně ovládla. Odměny jsou všechny tvé!",
    "en": "I have successfully captured the Akkimari drill. The rewards are all yours!",
    "status": "draft"
   },
   "/radiomessages/thea-randomevents.radiomessages|/akkimaridrillcapturestart/text": {
-   "cs": "Zachytila jsem poblíž akkimarský vrták. Zůstaň u něj a já ho zachytím, abys mohl sklidit odměny.",
+   "cs": "Zaznamenala jsem poblíž akkimarský vrták. Zůstaň u něj a já ho ovládnu, abys mohl sklidit odměny.",
    "en": "I've detected a nearby Akkimari drill. If you stay near it, I can capture it and let you reap the rewards.",
    "status": "draft"
   },
@@ -105356,7 +105356,7 @@
    "status": "draft"
   },
   "/species/droden.species|/charGenTextLabels/5": {
-   "cs": "Barva akcentu",
+   "cs": "Barva zvýraznění",
    "en": "Accent colour",
    "status": "draft"
   },
@@ -105446,12 +105446,12 @@
    "status": "draft"
   },
   "/species/trink.species|/charCreationTooltip/description": {
-   "cs": "Trinkové, stvoření Notixy, jsou národ vědomých robotů žijících v souladu se svými tvůrci. Nade vše si cení efektivity a stojí za mnoha technologickými pokroky Elithijské aliance.",
+   "cs": "Trinkové, stvoření Notixy, jsou národ rozumných robotů žijících v souladu se svými tvůrci. Nade vše si cení efektivity a stojí za mnoha technologickými pokroky Elithijské aliance.",
    "en": "Created by the Notix, the Trinks are a race of sentient robots who live in harmony with their creators. They value efficiency above all, and are responsible for many of the technological advancements of the Elithian Alliance.",
    "status": "draft"
   },
   "/species/trink.species|/charCreationTooltip/subTitle": {
-   "cs": "Vědomí roboti",
+   "cs": "Rozumní roboti",
    "en": "Sentient Robots",
    "status": "draft"
   },
@@ -105471,12 +105471,12 @@
    "status": "draft"
   },
   "/species/trink.species|/charGenTextLabels/2": {
-   "cs": "Mod paží",
+   "cs": "Úprava paží",
    "en": "Arm mod",
    "status": "draft"
   },
   "/species/trink.species|/charGenTextLabels/3": {
-   "cs": "Mod těla",
+   "cs": "Úprava těla",
    "en": "Body Mod",
    "status": "draft"
   },
@@ -105511,12 +105511,12 @@
    "status": "draft"
   },
   "/stats/effects/akkimariacidblock/akkimariacidblock.statuseffect|/label": {
-   "cs": "Odolnost vůči Vaash",
+   "cs": "Odolnost proti Vaash",
    "en": "Vaash Resistance",
    "status": "draft"
   },
   "/stats/effects/akkimariacidburn/akkimariacidburn.statuseffect|/label": {
-   "cs": "Vaash popálení",
+   "cs": "Popálení Vaash",
    "en": "Vaash Burn",
    "status": "draft"
   },
@@ -105596,7 +105596,7 @@
    "status": "draft"
   },
   "/stats/effects/exosuitboost/exosuitboost.statuseffect|/label": {
-   "cs": "Exoobleky",
+   "cs": "Exooblek",
    "en": "Exo-suit",
    "status": "draft"
   },
@@ -105631,7 +105631,7 @@
    "status": "draft"
   },
   "/stats/effects/jumprifleburn/jumprifleburn.statuseffect|/label": {
-   "cs": "Sluneční spálení",
+   "cs": "Sluneční popálení",
    "en": "Solar Burn",
    "status": "draft"
   },
@@ -105641,17 +105641,17 @@
    "status": "draft"
   },
   "/stats/effects/linerifleblock/linerifleblock.statuseffect|/label": {
-   "cs": "Odolnost vůči Lineburn",
+   "cs": "Odolnost proti Lineburn",
    "en": "Lineburn Resistance",
    "status": "draft"
   },
   "/stats/effects/linerifleburn/linerifleburn.statuseffect|/label": {
-   "cs": "Linecharge popálení",
+   "cs": "Popálení Linecharge",
    "en": "Linecharge Burn",
    "status": "draft"
   },
   "/stats/effects/linerifleburn/violatedlinerifleburn.statuseffect|/label": {
-   "cs": "Linecharge popálení",
+   "cs": "Popálení Linecharge",
    "en": "Linecharge Burn",
    "status": "draft"
   },
@@ -105686,7 +105686,7 @@
    "status": "draft"
   },
   "/stats/effects/rhadeihan-legs/rhadeihan-legs.statuseffect|/label": {
-   "cs": "Trysky pro pád",
+   "cs": "Brzdicí trysky",
    "en": "Fall Thrusters",
    "status": "draft"
   },
@@ -105826,7 +105826,7 @@
    "status": "draft"
   },
   "/stats/effects/thea-friendlymonsteraura/specific/thea-friendlysandcrawleraura.statuseffect|/label": {
-   "cs": "Feromony písečného lezce",
+   "cs": "Feromony Sandcrawlera",
    "en": "Sandcrawler Pheromones",
    "status": "draft"
   },
@@ -105846,7 +105846,7 @@
    "status": "draft"
   },
   "/stats/effects/thea-jumpboost/thea-jumpboost.statuseffect|/label": {
-   "cs": "Exoobleky",
+   "cs": "Exooblek",
    "en": "Exo-suit",
    "status": "draft"
   },
@@ -105891,7 +105891,7 @@
    "status": "draft"
   },
   "/stats/effects/theleanviolation/theleanviolation.statuseffect|/label": {
-   "cs": "Zneuctěn",
+   "cs": "Zpustošen",
    "en": "Violated",
    "status": "draft"
   },
@@ -105946,7 +105946,7 @@
    "status": "draft"
   },
   "/tech/jump/thea-hoverjump.tech|/shortDescription": {
-   "cs": "Vznášivý skok",
+   "cs": "Vznášecí skok",
    "en": "Hover Jump",
    "status": "draft"
   },
@@ -105966,17 +105966,17 @@
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimaribars.material|/floranDescription": {
-   "cs": "Kovové mříže jsou sskvělé na ssoupeře a ssroubky.",
+   "cs": "Kovové mříže jsou ssskvělé na kopí a ssnožíky.",
    "en": "Metal bars make perfect ssspears and sshivsss.",
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimaribars.material|/glitchDescription": {
-   "cs": "S úlevou. Kdokoli zamčený za těmito mřížemi tam jistě zůstane.",
+   "cs": "Ulehčeně. Kdokoli zamčený za těmito mřížemi tam jistě zůstane.",
    "en": "Relieved. Anyone locked behind these bars is sure to stay locked.",
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimaribars.material|/novakidDescription": {
-   "cs": "Tyhle mříže žádnej psanec nepřeláme.",
+   "cs": "Tyhle mříže žádnej psanec nepřelomí.",
    "en": "No outlaw's gonna break these bars.",
    "status": "draft"
   },
@@ -106176,7 +106176,7 @@
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimarigroundpanel.material|/floranDescription": {
-   "cs": "Floran myslí, že tenhle panel je na chození.",
+   "cs": "Floran myssslí, že tenhle panel je na chozzzení.",
    "en": "Floran thinksss thiss panel iss for walking on.",
    "status": "draft"
   },
@@ -106211,12 +106211,12 @@
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimarihullpanel.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimarihullpanel.material|/glitchDescription": {
-   "cs": "Bystře. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
+   "cs": "Pozorně. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
    "en": "Observant. This material is durable enough for use in the construction of spacefaring vessels.",
    "status": "draft"
   },
@@ -106316,7 +106316,7 @@
    "status": "draft"
   },
   "/tiles/materials/akkimari/akkimariscrap.material|/floranDescription": {
-   "cs": "Floran vidí jen odpad.",
+   "cs": "Floran vidí jen ssodpad.",
    "en": "Floran seesss only junk.",
    "status": "draft"
   },
@@ -106561,7 +106561,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancefence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -106571,7 +106571,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancefence.material|/novakidDescription": {
-   "cs": "Silně vypadající kovovej plot. Hodil by se na stavbu ranče.",
+   "cs": "Pevně vypadající kovovej plot. Hodil by se na stavbu ranče.",
    "en": "A strong lookin' metal fence. Might be useful for buildin' a ranch.",
    "status": "draft"
   },
@@ -106631,7 +106631,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancegroundpanel.material|/floranDescription": {
-   "cs": "Floran myslí, že tenhle panel je na chození.",
+   "cs": "Floran myssslí, že tenhle panel je na chozzzení.",
    "en": "Floran thinksss thiss panel iss for walking on.",
    "status": "draft"
   },
@@ -106666,12 +106666,12 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancehullpanel.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancehullpanel.material|/glitchDescription": {
-   "cs": "Bystře. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
+   "cs": "Pozorně. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
    "en": "Observant. This material is durable enough for use in the construction of spacefaring vessels.",
    "status": "draft"
   },
@@ -106736,7 +106736,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancepavementstone.material|/floranDescription": {
-   "cs": "Floran líbí pocit sstounu pod nohama.",
+   "cs": "Floranovi se líbí pocit ssskamene pod nohama.",
    "en": "Floran like the feel of sstone under feet.",
    "status": "draft"
   },
@@ -106756,7 +106756,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancepipe.material|/akkimariDescription": {
-   "cs": "Trubka nést tekutiny. Akki doufat, že to není hovno.",
+   "cs": "Trubka nést tekutiny. Akki doufat, že to nejsou bobky.",
    "en": "Pipe carry liquids. Akki hope it's not poop.",
    "status": "draft"
   },
@@ -106791,7 +106791,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancepipehollow.material|/akkimariDescription": {
-   "cs": "Trubka nést tekutiny. Akki doufat, že to není hovno.",
+   "cs": "Trubka nést tekutiny. Akki doufat, že to nejsou bobky.",
    "en": "Pipe carry liquids. Akki hope it's not poop.",
    "status": "draft"
   },
@@ -106951,7 +106951,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceslopedglass.material|/glitchDescription": {
-   "cs": "S uznáním. Tento plast vypadá přesně jako sklo.",
+   "cs": "Uznale. Tento plast vypadá přesně jako sklo.",
    "en": "Impressed. This plastic looks exactly like glass.",
    "status": "draft"
   },
@@ -107051,7 +107051,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancestonebrick.material|/floranDescription": {
-   "cs": "Floran líbí pocit sstounu pod nohama.",
+   "cs": "Floranovi se líbí pocit ssskamene pod nohama.",
    "en": "Floran like the feel of sstone under feet.",
    "status": "draft"
   },
@@ -107086,7 +107086,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancestonebrickrough.material|/floranDescription": {
-   "cs": "Floran líbí pocit sstounu pod nohama.",
+   "cs": "Floranovi se líbí pocit ssskamene pod nohama.",
    "en": "Floran like the feel of sstone under feet.",
    "status": "draft"
   },
@@ -107536,12 +107536,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanfabrictentpole.material|/floranDescription": {
-   "cs": "Floran udělá ssoupeř z kovových stanových tyčíss?",
+   "cs": "Floran udělá ssskopí z kovových stanových tyčíss?",
    "en": "Floran make ssspear from metal tent polesss?",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanfabrictentpole.material|/glitchDescription": {
-   "cs": "Pozorování. Kovová stanová tyč.",
+   "cs": "Pozorně. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -107606,7 +107606,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanfence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -107616,7 +107616,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanfence.material|/novakidDescription": {
-   "cs": "Silně vypadající kovovej plot. Hodil by se na stavbu ranče.",
+   "cs": "Pevně vypadající kovovej plot. Hodil by se na stavbu ranče.",
    "en": "A strong lookin' metal fence. Might be useful for buildin' a ranch.",
    "status": "draft"
   },
@@ -107851,12 +107851,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanplating.material|/floranDescription": {
-   "cs": "Velké plátysss, aby místa byla bezpečnásss...",
+   "cs": "Velké plátysss, aby místa byla bezzzpečná...",
    "en": "Big platesss for making placess sssafe...",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanplating.material|/glitchDescription": {
-   "cs": "Pozorování. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
+   "cs": "Pozorně. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
    "en": "Observation. Thick and heavy plating. Very reliable protection.",
    "status": "draft"
   },
@@ -107886,12 +107886,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel.material|/floranDescription": {
-   "cs": "Kovové panelysss zářou energií...",
+   "cs": "Kovové panelysss září energií...",
    "en": "Metal panelsss radiate power...",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel.material|/glitchDescription": {
-   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -107921,12 +107921,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel2.material|/floranDescription": {
-   "cs": "Kovové panelysss zářou energií...",
+   "cs": "Kovové panelysss září energií...",
    "en": "Metal panelsss radiate power...",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel2.material|/glitchDescription": {
-   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -107991,12 +107991,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpurplefabrictentpole.material|/floranDescription": {
-   "cs": "Floran udělá ssoupeř z kovových stanových tyčíss?",
+   "cs": "Floran udělá ssskopí z kovových stanových tyčíss?",
    "en": "Floran make ssspear from metal tent polesss?",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpurplefabrictentpole.material|/glitchDescription": {
-   "cs": "Pozorování. Kovová stanová tyč.",
+   "cs": "Pozorně. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -108036,7 +108036,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshipfloor.material|/novakidDescription": {
-   "cs": "Tenhle panel má uvnitř několik vrstev kovovýho cosi.",
+   "cs": "Tenhle panel má uvnitř několik vrstev kovovejch věcí.",
    "en": "This panel has multiple layers of metal stuff in it.",
    "status": "draft"
   },
@@ -108096,12 +108096,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshipwall.material|/floranDescription": {
-   "cs": "Velké plátysss, aby místa byla bezpečnásss...",
+   "cs": "Velké plátysss, aby místa byla bezzzpečná...",
    "en": "Big platesss for making placess sssafe...",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshipwall.material|/glitchDescription": {
-   "cs": "Pozorování. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
+   "cs": "Pozorně. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
    "en": "Observation. Thick and heavy plating. Very reliable protection.",
    "status": "draft"
   },
@@ -108136,7 +108136,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanslopedglass.material|/glitchDescription": {
-   "cs": "S uznáním. Toto sklo je dost pevné pro použití na kosmických lodích.",
+   "cs": "Uznale. Toto sklo je dost pevné pro použití na kosmických lodích.",
    "en": "Impressed. This glass is strong enough for use on spaceships.",
    "status": "draft"
   },
@@ -108166,12 +108166,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanslopedpanel.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanslopedpanel.material|/glitchDescription": {
-   "cs": "Bystře. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
+   "cs": "Pozorně. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
    "en": "Observant. This material is durable enough for use in the construction of spacefaring vessels.",
    "status": "draft"
   },
@@ -108201,12 +108201,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanslopedpanel2.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanslopedpanel2.material|/glitchDescription": {
-   "cs": "Bystře. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
+   "cs": "Pozorně. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
    "en": "Observant. This material is durable enough for use in the construction of spacefaring vessels.",
    "status": "draft"
   },
@@ -108236,7 +108236,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikansmoothpanel.material|/floranDescription": {
-   "cs": "Floran těžko vidí rozdíl od ssponu... od písku...",
+   "cs": "Floran těžko vidí rozdíl od ssspísku...",
    "en": "Floran findsss it hard to see difference with sssand...",
    "status": "draft"
   },
@@ -108306,12 +108306,12 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikantentpole.material|/floranDescription": {
-   "cs": "Floran udělá ssoupeř z kovových stanových tyčíss?",
+   "cs": "Floran udělá ssskopí z kovových stanových tyčíss?",
    "en": "Floran make ssspear from metal tent polesss?",
    "status": "draft"
   },
   "/tiles/materials/avikan/avikantentpole.material|/glitchDescription": {
-   "cs": "Pozorování. Kovová stanová tyč.",
+   "cs": "Pozorně. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -108376,7 +108376,7 @@
    "status": "draft"
   },
   "/tiles/materials/centens/centensglowpanel.material|/floranDescription": {
-   "cs": "Tenhle panel zářířss.",
+   "cs": "Tenhle panel zářísss.",
    "en": "Thisss panel glowsss.",
    "status": "draft"
   },
@@ -108411,7 +108411,7 @@
    "status": "draft"
   },
   "/tiles/materials/centens/centensglowpanel2.material|/floranDescription": {
-   "cs": "Tenhle panel zářířss.",
+   "cs": "Tenhle panel zářísss.",
    "en": "Thisss panel glowsss.",
    "status": "draft"
   },
@@ -108521,7 +108521,7 @@
    "status": "draft"
   },
   "/tiles/materials/centens/centensreinforcement.material|/glitchDescription": {
-   "cs": "Pozorování. Tento kov se často nachází uvnitř prastarých kovových staveb.",
+   "cs": "Pozorně. Tento kov se často nachází uvnitř prastarých kovových staveb.",
    "en": "Observation. This metal is often found inside ancient metallic structures.",
    "status": "draft"
   },
@@ -108621,7 +108621,7 @@
    "status": "draft"
   },
   "/tiles/materials/centens/centensvertglowpanel.material|/floranDescription": {
-   "cs": "Tenhle panel zářířss.",
+   "cs": "Tenhle panel zářísss.",
    "en": "Thisss panel glowsss.",
    "status": "draft"
   },
@@ -108656,7 +108656,7 @@
    "status": "draft"
   },
   "/tiles/materials/centens/centensvertglowpanel2.material|/floranDescription": {
-   "cs": "Tenhle panel zářířss.",
+   "cs": "Tenhle panel zářísss.",
    "en": "Thisss panel glowsss.",
    "status": "draft"
   },
@@ -108726,12 +108726,12 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipebottom.material|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipebottom.material|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108761,12 +108761,12 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipeleft.material|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipeleft.material|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108796,12 +108796,12 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpiperight.material|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpiperight.material|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108831,12 +108831,12 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipetop.material|/floranDescription": {
-   "cs": "Velké roursss...",
+   "cs": "Velké rourysss...",
    "en": "Big pipess...",
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipetop.material|/glitchDescription": {
-   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108896,7 +108896,7 @@
    "status": "draft"
   },
   "/tiles/materials/other/thea-unbreakabledirt.material|/novakidDescription": {
-   "cs": "Špinavě vypadající hlína.",
+   "cs": "Špinavá hlína.",
    "en": "Dirty lookin' dirt.",
    "status": "draft"
   },
@@ -108921,7 +108921,7 @@
    "status": "draft"
   },
   "/tiles/materials/remnant/remnantglowrock.material|/floranDescription": {
-   "cs": "Floran se u tohohle ssamenu necítí dobře.",
+   "cs": "Floran se u tohohle ssskamene necítí dobře.",
    "en": "Floran feelss uneasssy near this sstone.",
    "status": "draft"
   },
@@ -109171,12 +109171,12 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkpipe.material|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
   "/tiles/materials/trink/trinkpipe.material|/novakidDescription": {
-   "cs": "Velká trubka na převádění tekutin. Snad v ní není hovno.",
+   "cs": "Velká trubka na převádění tekutin. Snad v ní nejsou bobky.",
    "en": "A big pipe for moving about liquids. Hope there isn't any poop in there.",
    "status": "draft"
   },
@@ -109206,12 +109206,12 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkpipehollow.material|/glitchDescription": {
-   "cs": "Konstatování. Roura.",
+   "cs": "Věcně. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
   "/tiles/materials/trink/trinkpipehollow.material|/novakidDescription": {
-   "cs": "Velká trubka na převádění tekutin. Snad v ní není hovno.",
+   "cs": "Velká trubka na převádění tekutin. Snad v ní nejsou bobky.",
    "en": "A big pipe for moving about liquids. Hope there isn't any poop in there.",
    "status": "draft"
   },
@@ -109271,7 +109271,7 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkslopedglass.material|/glitchDescription": {
-   "cs": "S uznáním. Toto sklo je dost pevné pro použití na kosmických lodích.",
+   "cs": "Uznale. Toto sklo je dost pevné pro použití na kosmických lodích.",
    "en": "Impressed. This glass is strong enough for use on spaceships.",
    "status": "draft"
   },
@@ -109301,12 +109301,12 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkslopedpanel.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
   "/tiles/materials/trink/trinkslopedpanel.material|/glitchDescription": {
-   "cs": "Bystře. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
+   "cs": "Pozorně. Tento materiál je dost odolný pro stavbu vesmírných plavidel.",
    "en": "Observant. This material is durable enough for use in the construction of spacefaring vessels.",
    "status": "draft"
   },
@@ -109376,7 +109376,7 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinksupportpanel.material|/glitchDescription": {
-   "cs": "S uznáním. Tento kovový nosník unese hodně váhy.",
+   "cs": "Uznale. Tento kovový nosník unese hodně váhy.",
    "en": "Impressed. This metal beam can hold a lot of weight.",
    "status": "draft"
   },
@@ -109511,7 +109511,7 @@
    "status": "draft"
   },
   "/tiles/platforms/alliancestoneplatform.material|/floranDescription": {
-   "cs": "Ssamenné plošinyss.",
+   "cs": "Ssskamenné plošinyss.",
    "en": "Ssstone platformss.",
    "status": "draft"
   },
@@ -109566,7 +109566,7 @@
    "status": "draft"
   },
   "/tiles/platforms/alliancethickstairsplatform.material|/akkimariDescription": {
-   "cs": "Schody-tlusté, Akki opatrný, aby nenarazit palec.",
+   "cs": "Schody-tlusté, Akki opatrný, nenarazit palcem.",
    "en": "Stairs-thick, Akki careful not to stub toe.",
    "status": "draft"
   },
@@ -109651,7 +109651,7 @@
    "status": "draft"
   },
   "/tiles/platforms/avikanplatform.material|/floranDescription": {
-   "cs": "Plošina zbarvená jako ssípek.",
+   "cs": "Plošina zbarvená jako ssspísek.",
    "en": "Platform coloured like sssand.",
    "status": "draft"
   },
@@ -109846,7 +109846,7 @@
    "status": "draft"
   },
   "/tiles/platforms/theagreenscreenplatform.material|/akkimariDescription": {
-   "cs": "Akki vědět, že podvádět. Ty tohle nemít mít.",
+   "cs": "Akki vědět, že ty podvádět. Tohle ty mít nesmět.",
    "en": "Akki know you cheating. You no supposed to have this.",
    "status": "draft"
   },
@@ -109901,7 +109901,7 @@
    "status": "draft"
   },
   "/tiles/platforms/trinkplatform.material|/glitchDescription": {
-   "cs": "Se zájmem. Touto plošinou vede mnoho kabelů.",
+   "cs": "Zaujatě. Touto plošinou vede mnoho kabelů.",
    "en": "Interested. There are many cables running through this platform.",
    "status": "draft"
   },

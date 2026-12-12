@@ -26901,7 +26901,7 @@
    "status": "draft"
   },
   "/items/active/weapons/bossdrop/fusoluskatana/fusoluskatana.activeitem|/upgradeParameters/description": {
-   "cs": "Meč Asry Nox, nyní ještě statečnější! A se zabijáckými kunaji! ...Mimochodem, jen se mi zdá, že ta barva je trochu mimo?",
+   "cs": "Meč Asry Nox, nyní ještě statečnější! A se zabijáckými kunaji! ...Mimochodem, zdá se to jen mně, nebo je ta barva trochu mimo?",
    "en": "Asra Nox's sword, Now with more Valiantness! And killy Kunais! ...By the way, is it just me or is the color a bit off?",
    "status": "draft"
   },
@@ -27086,7 +27086,7 @@
    "status": "draft"
   },
   "/items/active/weapons/bow/autocrossbow/autocrossbow.activeitem|/upgradeParameters/description": {
-   "cs": "Tak rychlé, že to zasáhne mysl.",
+   "cs": "Tak rychlá, že ohromí mysl.",
    "en": "So fast it blows minds.",
    "status": "draft"
   },
@@ -28116,12 +28116,12 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/broadsword/fusuperflipslash/fuchainflipslash.weaponability|/ability/name": {
-   "cs": "Vrtulový útok",
+   "cs": "Screw Attack",
    "en": "Screw Attack",
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/broadsword/fusuperflipslash/fusuperflipslash.weaponability|/ability/name": {
-   "cs": "Vrtulový útok",
+   "cs": "Screw Attack",
    "en": "Screw Attack",
    "status": "draft"
   },
@@ -28146,7 +28146,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/broadsword/parrykatana/parrykatana.weaponability|/ability/name": {
-   "cs": "Parírování katany",
+   "cs": "Odražení katanou",
    "en": "Katana Parry",
    "status": "draft"
   },
@@ -28376,7 +28376,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/axe/aetheriumaxe.activeitem|/upgradeParameters/description": {
-   "cs": "Velké budiž tvé rány.",
+   "cs": "Ať jsou tvé rány mocné.",
    "en": "Great be thy blows.",
    "status": "draft"
   },
@@ -29421,7 +29421,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/dagger/nightardagger.activeitem|/upgradeParameters2/description": {
-   "cs": "Nejjemnější možné ostří.",
+   "cs": "Nejdokonalejší možné ostří.",
    "en": "The finest edge possible.",
    "status": "draft"
   },
@@ -29951,7 +29951,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/hammer/aetheriumhammer.activeitem|/upgradeParameters/description": {
-   "cs": "Jméno jí je Odplata.",
+   "cs": "Odplata budiž tvým jménem.",
    "en": "Retribution be thy name.",
    "status": "draft"
   },
@@ -32571,7 +32571,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/shortsword/fuchainsword/fuchainsword.activeitem|/upgradeParameters/description": {
-   "cs": "Čas je zmenšit na správnou velikost.\n^cyan;Způsobuje silné krvácení^reset;",
+   "cs": "Je čas je zmenšit na správnou velikost.\n^cyan;Způsobuje silné krvácení^reset;",
    "en": "Time to cut them down to size.\n^cyan;Causes Heavy Bleeding^reset;",
    "status": "draft"
   },
@@ -32741,7 +32741,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/shortsword/nightarshortsword.activeitem|/upgradeParameters2/description": {
-   "cs": "Nejjemnější možné ostří.",
+   "cs": "Nejdokonalejší možné ostří.",
    "en": "The finest edge possible.",
    "status": "draft"
   },
@@ -33611,7 +33611,7 @@
    "status": "draft"
   },
   "/items/active/weapons/nightar/nightarsaber.activeitem|/upgradeParameters2/description": {
-   "cs": "Nejjemnější možné ostří.",
+   "cs": "Nejdokonalejší možné ostří.",
    "en": "The finest edge possible.",
    "status": "draft"
   },
@@ -35471,7 +35471,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/abilities/supermissile.weaponability|/ability/name": {
-   "cs": "Supernaváděč",
+   "cs": "Superraketa",
    "en": "Super Missile",
    "status": "draft"
   },
@@ -36521,7 +36521,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/corerifle.activeitem|/upgradeParametersTricorder/description": {
-   "cs": "Výbušná, žhavá síla.\n^cyan;Vylepši pro posílení^reset;",
+   "cs": "Výbušná, žhavá síla.\n^cyan;Vylepši pro Zesílení^reset;",
    "en": "Explosive, super-hot power.\n^cyan;Upgrade to Empower^reset;",
    "status": "draft"
   },
@@ -36866,7 +36866,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/discrifle.activeitem|/upgradeParameters/description": {
-   "cs": "Ještě víc disku.\n^yellow;Zpomaluje nepřátele^reset;",
+   "cs": "Ještě diskovější.\n^yellow;Zpomaluje nepřátele^reset;",
    "en": "Even more discy.\n^yellow;Slows enemies^reset;",
    "status": "draft"
   },
@@ -38101,7 +38101,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/k3rifle.activeitem|/upgradeParameters/description": {
-   "cs": "Proč se zastavovat u dvojitého výstřelu? Ujisti se jistě!\n^yellow;Dávkovější^reset;\n^cyan;Dávková střelba^reset;",
+   "cs": "Proč se zastavovat u dvojitého výstřelu? Jistota je jistota!\n^yellow;Dávkovější^reset;\n^cyan;Dávková střelba^reset;",
    "en": "Why stop at a double tap? Make extra sure!\n^yellow;More bursty^reset;\n^cyan;Burst fire^reset;",
    "status": "draft"
   },
@@ -38256,7 +38256,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/longinus.activeitem|/weaponType": {
-   "cs": "Plazmový sniper",
+   "cs": "Plazmový odstřelovač",
    "en": "Plasma Sniper",
    "status": "draft"
   },
@@ -39321,7 +39321,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/radien/radienacidgun/radienpistol2.activeitem|/upgradeParameters/description": {
-   "cs": "Podivná zbraň ve tvaru X'i.\n^cyan;Požírá bloky, ^orange;+2 projektily^reset;^reset;\n^yellow;Jedovatý radioaktivní plyn^reset;",
+   "cs": "Podivná zbraň vytvořená X'iany.\n^cyan;Požírá bloky, ^orange;+2 projektily^reset;^reset;\n^yellow;Jedovatý radioaktivní plyn^reset;",
    "en": "A strange X'i-formed weapon.\n^cyan;Eats Tiles, ^orange;+2 Projectiles^reset;^reset;\n^yellow;Poison Rad Gas^reset;",
    "status": "draft"
   },
@@ -39331,7 +39331,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/radien/radienacidgun/radienpistol2.activeitem|/upgradeParameters2/description": {
-   "cs": "Podivná zbraň ve tvaru X'i.\n^cyan;Požírá bloky, ^orange;+2 projektily^reset;^reset;\n^yellow;Jedovatý radioaktivní plyn^reset;",
+   "cs": "Podivná zbraň vytvořená X'iany.\n^cyan;Požírá bloky, ^orange;+2 projektily^reset;^reset;\n^yellow;Jedovatý radioaktivní plyn^reset;",
    "en": "A strange X'i-formed weapon.\n^cyan;Eats Tiles, ^orange;+2 Projectiles^reset;^reset;\n^yellow;Poison Rad Gas^reset;",
    "status": "draft"
   },
@@ -39796,7 +39796,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/science/flamepistol/isn_flamethrower.activeitem|/upgradeParameters/description": {
-   "cs": "Co může být větší radost než vaření masa?\n^yellow;Způsobuje hoření^reset;\n^cyan;Dvojité plameny a větší dosah^reset;",
+   "cs": "Co je větší radost než péct maso?\n^yellow;Způsobuje hoření^reset;\n^cyan;Dvojité plameny a větší dosah^reset;",
    "en": "What greater joy than cooking flesh?\n^yellow;Inflicts burning^reset;\n^cyan;Dual-flames and increased range^reset;",
    "status": "draft"
   },
@@ -39806,7 +39806,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/science/flamepistol/isn_flamethrower.activeitem|/upgradeParameters2/description": {
-   "cs": "Co může být větší radost než vaření masa?\n^yellow;Způsobuje hoření^reset;\n^cyan;Dvojité plameny a větší dosah^reset;",
+   "cs": "Co je větší radost než péct maso?\n^yellow;Způsobuje hoření^reset;\n^cyan;Dvojité plameny a větší dosah^reset;",
    "en": "What greater joy than cooking flesh?\n^yellow;Inflicts burning^reset;\n^cyan;Dual-flames and increased range^reset;",
    "status": "draft"
   },
@@ -40531,7 +40531,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/thornrifle.activeitem|/upgradeParameters/description": {
-   "cs": "Co může být větší radost než vaření masa?\n^yellow;Způsobuje otravu^reset;\n^cyan;Přivolává Pterobomby^reset;",
+   "cs": "Co je větší radost než péct maso?\n^yellow;Způsobuje otravu^reset;\n^cyan;Přivolává Pterobomby^reset;",
    "en": "What greater joy than cooking flesh?\n^yellow;Inflicts Poisoned^reset;\n^cyan;Summons Pterobombs^reset;",
    "status": "draft"
   },
@@ -41101,7 +41101,7 @@
    "status": "draft"
   },
   "/items/active/weapons/staff/abilities/targetedblink/targetedblink.weaponability|/ability/name": {
-   "cs": "Cílený skok",
+   "cs": "Cílený Blink",
    "en": "Targeted Blink",
    "status": "draft"
   },
@@ -51196,7 +51196,7 @@
    "status": "draft"
   },
   "/items/augments/back/health/foodimmunity.augment|/augment/displayName": {
-   "cs": "Krmná vzpoura",
+   "cs": "Krmimunita",
    "en": "Feed-Munity",
    "status": "draft"
   },
@@ -52446,7 +52446,7 @@
    "status": "draft"
   },
   "/items/augments/quest/humanartifact.augment|/augment/displayName": {
-   "cs": "Hlavní manipulátor",
+   "cs": "Mistrovský manipulátor",
    "en": "Master Manipulator",
    "status": "draft"
   },
@@ -52736,7 +52736,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/precursor": {
-   "cs": "Předchůdce",
+   "cs": "Precursor",
    "en": "Precursor",
    "status": "draft"
   },
@@ -52776,7 +52776,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/swtjc_ewg_antiMaterialRifle": {
-   "cs": "Protitechnická puška",
+   "cs": "Protimateriálová puška",
    "en": "Anti-Materiel Rifle",
    "status": "draft"
   },
@@ -63146,7 +63146,7 @@
    "status": "draft"
   },
   "/items/materials/aenplatform.matitem|/florandescription": {
-   "cs": "Jednoduchéé dřevěné plošinyyy.",
+   "cs": "Jssednoduché dřevěné plošinysss.",
    "en": "Ssimple wood platformsss.",
    "status": "draft"
   },
@@ -63366,12 +63366,12 @@
    "status": "draft"
   },
   "/items/materials/astralwood.matitem|/florandescription": {
-   "cs": "Floran má rád dřevěné srubové zdiii.",
+   "cs": "Floran má rád dřevěné srubové zdisss.",
    "en": "Floran likess wooden log wallss.",
    "status": "draft"
   },
   "/items/materials/astralwood.matitem|/glitchdescription": {
-   "cs": "Ohromen. Tyto klády do sebe těsně zapadají a jsou účinné pro stavbu.",
+   "cs": "Ohromeně. Tyto klády do sebe těsně zapadají a jsou účinné pro stavbu.",
    "en": "Impressed. These logs fit together closely and are effective for building.",
    "status": "draft"
   },
@@ -63411,7 +63411,7 @@
    "status": "draft"
   },
   "/items/materials/avalicable.matitem|/floranDescription": {
-   "cs": "Ocel.",
+   "cs": "Osssel.",
    "en": "Sssteel.",
    "status": "draft"
   },
@@ -63541,7 +63541,7 @@
    "status": "draft"
   },
   "/items/materials/avaliplatform.matitem|/floranDescription": {
-   "cs": "Podlaha.",
+   "cs": "Podlahrrra.",
    "en": "Floorrr.",
    "status": "draft"
   },
@@ -63561,7 +63561,7 @@
    "status": "draft"
   },
   "/items/materials/avalistairs.matitem|/floranDescription": {
-   "cs": "Schody.",
+   "cs": "Sssschody.",
    "en": "Ssstairs.",
    "status": "draft"
   },
@@ -63806,7 +63806,7 @@
    "status": "draft"
   },
   "/items/materials/brittlejunk.matitem|/floranDescription": {
-   "cs": "Připraveno k sssnapnutí.",
+   "cs": "Připraveno prasssknout.",
    "en": "Ready to sssnap.",
    "status": "draft"
   },
@@ -63826,12 +63826,12 @@
    "status": "draft"
   },
   "/items/materials/brittlemetal.matitem|/floranDescription": {
-   "cs": "Připraveno k sssnapnutí.",
+   "cs": "Připraveno prasssknout.",
    "en": "Ready to sssnap.",
    "status": "draft"
   },
   "/items/materials/brittlemetal.matitem|/glitchDescription": {
-   "cs": "Poplach. Tento kov mi je nepříjemný.",
+   "cs": "Poplašeně. Tento kov mi je nepříjemný.",
    "en": "Alarm. This metal makes me uncomfortable.",
    "status": "draft"
   },
@@ -63951,7 +63951,7 @@
    "status": "draft"
   },
   "/items/materials/claytile.matitem|/floranDescription": {
-   "cs": "Floran má rád hliněná prkna.",
+   "cs": "Floran má rád hliněná prknasss.",
    "en": "Floran likesss dirt planks.",
    "status": "draft"
   },
@@ -63981,7 +63981,7 @@
    "status": "draft"
   },
   "/items/materials/copperwindowdim.matitem|/floranDescription": {
-   "cs": "Okna z mědi.",
+   "cs": "Měděná oknasss.",
    "en": "Windowsss made from copper.",
    "status": "draft"
   },
@@ -64006,7 +64006,7 @@
    "status": "draft"
   },
   "/items/materials/copperwindowlit.matitem|/floranDescription": {
-   "cs": "Okna z mědi.",
+   "cs": "Měděná oknasss.",
    "en": "Windowsss made from copper.",
    "status": "draft"
   },
@@ -64061,7 +64061,7 @@
    "status": "draft"
   },
   "/items/materials/crosshatchdim.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -64086,7 +64086,7 @@
    "status": "draft"
   },
   "/items/materials/crosshatchlit.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -64121,7 +64121,7 @@
    "status": "draft"
   },
   "/items/materials/darkness.matitem|/floranDescription": {
-   "cs": "Strašný blok.",
+   "cs": "Sssstrašný blok.",
    "en": "Sssscary block.",
    "status": "draft"
   },
@@ -64141,7 +64141,7 @@
    "status": "draft"
   },
   "/items/materials/darkstone.matitem|/floranDescription": {
-   "cs": "Kámen tmyyy.",
+   "cs": "Kámen tmysss.",
    "en": "Sssstone of darknessss.",
    "status": "draft"
   },
@@ -64226,7 +64226,7 @@
    "status": "draft"
   },
   "/items/materials/dollhousecrosshatch.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -64251,7 +64251,7 @@
    "status": "draft"
   },
   "/items/materials/dollhouseflooring.matitem|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze z domečku pro panenky.",
+   "cs": "Floran se cítí sss nóbl na ozdobné podlaze z domečku pro panenky.",
    "en": "Floran feelss fancy walking on dollhouse ornate floor.",
    "status": "draft"
   },
@@ -64276,7 +64276,7 @@
    "status": "draft"
   },
   "/items/materials/dollhousepillar.matitem|/floranDescription": {
-   "cs": "Roztomilý sloup je moc roztomilý.",
+   "cs": "Roztomilý sloup jessst moc roztomilý.",
    "en": "Cute pillar iss very cute.",
    "status": "draft"
   },
@@ -64301,7 +64301,7 @@
    "status": "draft"
   },
   "/items/materials/dollhouseroofing.matitem|/floranDescription": {
-   "cs": "Střecha pro domeček pro panenky je hezká.",
+   "cs": "Střecha domečku pro panenky jessst hezká.",
    "en": "Dollhouse roofing iss pretty.",
    "status": "draft"
   },
@@ -64336,7 +64336,7 @@
    "status": "draft"
   },
   "/items/materials/dollhousetiles.matitem|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu do domečku pro panenky.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu do domečku pro panenky.",
    "en": "Floran appreciatess nice dollhouse ornate tiling.",
    "status": "draft"
   },
@@ -64361,7 +64361,7 @@
    "status": "draft"
   },
   "/items/materials/dollhousewall.matitem|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -64386,7 +64386,7 @@
    "status": "draft"
   },
   "/items/materials/dollhousewindow1.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -65031,7 +65031,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkcrosshatch.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -65056,7 +65056,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkfence.matitem|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -65066,7 +65066,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkfence.matitem|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -65081,7 +65081,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkfullwood1.matitem|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -65156,7 +65156,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkornateflooring.matitem|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po tmavé ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po tmavé ozdobné podlaze.",
    "en": "Floran feelss fancy walking on dark ornate floor.",
    "status": "draft"
   },
@@ -65181,7 +65181,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkornatetiles.matitem|/floranDescription": {
-   "cs": "Floran oceňuje hezkou tmavou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou tmavou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice dark ornate tiling.",
    "status": "draft"
   },
@@ -65206,7 +65206,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkornatewall.matitem|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -65291,7 +65291,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkwoodbridge.matitem|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -65341,7 +65341,7 @@
    "status": "draft"
   },
   "/items/materials/fudarkwoodenwindow1.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -65416,7 +65416,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastcrosshatch.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -65441,7 +65441,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastfence.matitem|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -65451,7 +65451,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastfence.matitem|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -65466,7 +65466,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastfullwood1.matitem|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -65491,7 +65491,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastornateflooring.matitem|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -65516,7 +65516,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastornatetiles.matitem|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -65541,7 +65541,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastornatewall.matitem|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -65626,7 +65626,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastwoodbridge.matitem|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -65676,7 +65676,7 @@
    "status": "draft"
   },
   "/items/materials/fudynastwoodenwindow1.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -65801,7 +65801,7 @@
    "status": "draft"
   },
   "/items/materials/fuheavypipe.matitem|/floranDescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Sssmrdutá kanalizační potrubísss.",
    "en": "Sssmelly sssewer pipesss.",
    "status": "draft"
   },
@@ -66006,7 +66006,7 @@
    "status": "draft"
   },
   "/items/materials/fulightcrosshatch.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -66031,7 +66031,7 @@
    "status": "draft"
   },
   "/items/materials/fulightfence.matitem|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -66041,7 +66041,7 @@
    "status": "draft"
   },
   "/items/materials/fulightfence.matitem|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -66056,7 +66056,7 @@
    "status": "draft"
   },
   "/items/materials/fulightfullwood1.matitem|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -66081,7 +66081,7 @@
    "status": "draft"
   },
   "/items/materials/fulightornateflooring.matitem|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -66106,7 +66106,7 @@
    "status": "draft"
   },
   "/items/materials/fulightornatetiles.matitem|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -66131,7 +66131,7 @@
    "status": "draft"
   },
   "/items/materials/fulightornatewall.matitem|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -66216,7 +66216,7 @@
    "status": "draft"
   },
   "/items/materials/fulightwoodbridge.matitem|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -66266,7 +66266,7 @@
    "status": "draft"
   },
   "/items/materials/fulightwoodenwindow1.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -66521,7 +66521,7 @@
    "status": "draft"
   },
   "/items/materials/fuoldtimbermaterial.matitem|/floranDescription": {
-   "cs": "Prohnilá dřevěná prkna.",
+   "cs": "Prohnilá dřevěná prknasss.",
    "en": "Rotten wood plankss.",
    "status": "draft"
   },
@@ -66566,7 +66566,7 @@
    "status": "draft"
   },
   "/items/materials/furawornateflooring.matitem|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -66591,7 +66591,7 @@
    "status": "draft"
   },
   "/items/materials/furawornatetiles.matitem|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -66616,7 +66616,7 @@
    "status": "draft"
   },
   "/items/materials/furawornatewall.matitem|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -66781,7 +66781,7 @@
    "status": "draft"
   },
   "/items/materials/fusewerpipe.matitem|/floranDescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Sssmrdutá kanalizační potrubísss.",
    "en": "Sssmelly sssewer pipesss.",
    "status": "draft"
   },
@@ -66791,7 +66791,7 @@
    "status": "draft"
   },
   "/items/materials/fusewerpipe.matitem|/novakidDescription": {
-   "cs": "Špinavý, ušpiněně vypadající kanalizační trubky.",
+   "cs": "Špinavý, zaneřáděný kanalizační trubky.",
    "en": "Filthy, dirty lookin' sewer pipes.",
    "status": "draft"
   },
@@ -66916,7 +66916,7 @@
    "status": "draft"
   },
   "/items/materials/fuslopedhazard.matitem|/floranDescription": {
-   "cs": "Tyhle pruhy znamenají pozor.",
+   "cs": "Tyhlesss pruhy znamenají pozor.",
    "en": "Thesse sstripes mean caution.",
    "status": "draft"
   },
@@ -66986,12 +66986,12 @@
    "status": "draft"
   },
   "/items/materials/fustomachblock.matitem|/floranDescription": {
-   "cs": "Slizké maso.",
+   "cs": "Ssslizké maso.",
    "en": "Sslimy meat.",
    "status": "draft"
   },
   "/items/materials/fustomachblock.matitem|/glitchDescription": {
-   "cs": "Nesvůj. Tato slizká hmota vypadá a páchne příšerně.",
+   "cs": "Nepříjemně. Tato slizká hmota vypadá a páchne příšerně.",
    "en": "Uncomforatble. This slimy mass looks and smells terrible.",
    "status": "draft"
   },
@@ -67041,7 +67041,7 @@
    "status": "draft"
   },
   "/items/materials/futreatedcrosshatch.matitem|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -67066,7 +67066,7 @@
    "status": "draft"
   },
   "/items/materials/futreatedfence.matitem|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -67076,7 +67076,7 @@
    "status": "draft"
   },
   "/items/materials/futreatedfence.matitem|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -67091,7 +67091,7 @@
    "status": "draft"
   },
   "/items/materials/futreatedfullwood1.matitem|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -67126,7 +67126,7 @@
    "status": "draft"
   },
   "/items/materials/futreatedwoodenwindow1.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -67481,7 +67481,7 @@
    "status": "draft"
   },
   "/items/materials/honey/goldenwoodbridge.matitem|/floranDescription": {
-   "cs": "Hezké dřevo je pevné.",
+   "cs": "Hezké dřevo jessst pevné.",
    "en": "Pretty wood iss strong.",
    "status": "draft"
   },
@@ -67506,7 +67506,7 @@
    "status": "draft"
   },
   "/items/materials/honey/goldenwoodpanelling.matitem|/floranDescription": {
-   "cs": "Hezké dřevěné panely na ozdobu.",
+   "cs": "Hezké dřevěné panelysss na ozdobu.",
    "en": "Pretty wood panelss for decoration.",
    "status": "draft"
   },
@@ -67531,7 +67531,7 @@
    "status": "draft"
   },
   "/items/materials/honey/goldenwoodplatform.matitem|/floranDescription": {
-   "cs": "Hezké dřevěné plošiny.",
+   "cs": "Hezké dřevěné plošinysss.",
    "en": "Pretty wood platformsss.",
    "status": "draft"
   },
@@ -67556,7 +67556,7 @@
    "status": "draft"
   },
   "/items/materials/honey/honeycrystalblock.matitem|/floranDescription": {
-   "cs": "Lesklý blok.",
+   "cs": "Lesssklý blok.",
    "en": "Ssshiny block.",
    "status": "draft"
   },
@@ -67576,7 +67576,7 @@
    "status": "draft"
   },
   "/items/materials/honey/honeystone.matitem|/floranDescription": {
-   "cs": "Hladké zlaté kameny vonějí jako med.",
+   "cs": "Hladké zlaté kamenysss vonějí jako med.",
    "en": "Gold ssmooth sstoness ssmell like honey.",
    "status": "draft"
   },
@@ -67621,7 +67621,7 @@
    "status": "draft"
   },
   "/items/materials/honey/treatedgoldenwood.matitem|/floranDescription": {
-   "cs": "Dřevo vypadá legračně. Jako zlato?",
+   "cs": "Dřevo vypadá legračněsss. Jako zlato?",
    "en": "Wood lookss funny. Like gold?",
    "status": "draft"
   },
@@ -67646,7 +67646,7 @@
    "status": "draft"
   },
   "/items/materials/honey/unrefinedgoldenwood.matitem|/floranDescription": {
-   "cs": "Nepobodané dřevo je hezké.",
+   "cs": "Nepobodané dřevo jessst hezké.",
    "en": "Unssstabbed wood is pretty.",
    "status": "draft"
   },
@@ -67946,7 +67946,7 @@
    "status": "draft"
   },
   "/items/materials/marbleblock.matitem|/floranDescription": {
-   "cs": "Mramorové cihly.",
+   "cs": "Mramorové cihlysss.",
    "en": "Marble bricksss.",
    "status": "draft"
   },
@@ -68051,7 +68051,7 @@
    "status": "draft"
   },
   "/items/materials/moderntile.matitem|/floranDescription": {
-   "cs": "Lesklá dlaždice.",
+   "cs": "Lesssklá dlaždice.",
    "en": "Sshiny tile.",
    "status": "draft"
   },
@@ -68116,7 +68116,7 @@
    "status": "draft"
   },
   "/items/materials/nightarcastleblock.matitem|/floranDescription": {
-   "cs": "Záhadné blokyyy.",
+   "cs": "Záhadné blokysss.",
    "en": "Myssteriouss  Blocksss.",
    "status": "draft"
   },
@@ -68136,7 +68136,7 @@
    "status": "draft"
   },
   "/items/materials/nightarcastleblock2.matitem|/floranDescription": {
-   "cs": "Záhadné blokyyy.",
+   "cs": "Záhadné blokysss.",
    "en": "Myssteriouss  Blocksss.",
    "status": "draft"
   },
@@ -68271,7 +68271,7 @@
    "status": "draft"
   },
   "/items/materials/nightarshipblock.matitem|/floranDescription": {
-   "cs": "Záhadné blokyyy.",
+   "cs": "Záhadné blokysss.",
    "en": "Myssteriouss  Blocksss.",
    "status": "draft"
   },
@@ -68336,12 +68336,12 @@
    "status": "draft"
   },
   "/items/materials/nightarsplatform.matitem|/floranDescription": {
-   "cs": "Pevná plošina.",
+   "cs": "Sssilná plošina.",
    "en": "Sstrong platform.",
    "status": "draft"
   },
   "/items/materials/nightarsplatform.matitem|/glitchDescription": {
-   "cs": "Ohromeně. Vypadá to chladně, a přitom účinně",
+   "cs": "Ohromeně. Vypadá to stylově, a přitom účinně",
    "en": "Impressed. This looks cool yet efficient",
    "status": "draft"
   },
@@ -68361,7 +68361,7 @@
    "status": "draft"
   },
   "/items/materials/nightarsupport.matitem|/floranDescription": {
-   "cs": "Nosník.",
+   "cs": "Sssnosník.",
    "en": "Ssupport beam.",
    "status": "draft"
   },
@@ -68386,7 +68386,7 @@
    "status": "draft"
   },
   "/items/materials/nightarsupport2.matitem|/floranDescription": {
-   "cs": "Nosník.",
+   "cs": "Sssnosník.",
    "en": "Ssupport beam.",
    "status": "draft"
   },
@@ -68436,7 +68436,7 @@
    "status": "draft"
   },
   "/items/materials/nightartechblock.matitem|/floranDescription": {
-   "cs": "Floran mozek tomu nerozumí.",
+   "cs": "Floran mozek tomu nerozumí, sss.",
    "en": "Floran brain doessn't undersstand thiss.",
    "status": "draft"
   },
@@ -68506,7 +68506,7 @@
    "status": "draft"
   },
   "/items/materials/panelwood.matitem|/floranDescription": {
-   "cs": "Podivné dřevěné panely na ozdobu.",
+   "cs": "Podivné dřevěné panelysss na ozdobu.",
    "en": "Sstrange wood panelss for decoration.",
    "status": "draft"
   },
@@ -68561,7 +68561,7 @@
    "status": "draft"
   },
   "/items/materials/peglacicablenexus.matitem|/floranDescription": {
-   "cs": "Vypadá to jako hromada lesklých liánnn.",
+   "cs": "Vypadá to jako hromada lesklých liánsss.",
    "en": "Looksss like a bunch of shiny vines.",
    "status": "draft"
   },
@@ -68601,7 +68601,7 @@
    "status": "draft"
   },
   "/items/materials/peglacihorcable.matitem|/floranDescription": {
-   "cs": "Lesklé liány.",
+   "cs": "Lesssklé liány.",
    "en": "Ssshiny vines.",
    "status": "draft"
   },
@@ -68771,7 +68771,7 @@
    "status": "draft"
   },
   "/items/materials/peglacivertcable.matitem|/floranDescription": {
-   "cs": "Lesklé liány.",
+   "cs": "Lesssklé liány.",
    "en": "Ssshiny vines.",
    "status": "draft"
   },
@@ -68891,7 +68891,7 @@
    "status": "draft"
   },
   "/items/materials/plaidwallpaper.matitem|/floranDescription": {
-   "cs": "Tapeta s mnoha malými proužky.",
+   "cs": "Tapeta s mnoha malými pruhysss.",
    "en": "Wallpaper with lots of little sstripes.",
    "status": "draft"
   },
@@ -69351,7 +69351,7 @@
    "status": "draft"
   },
   "/items/materials/retexredsandstone.matitem|/floranDescription": {
-   "cs": "Pískovec.",
+   "cs": "Pískovecsss.",
    "en": "Sssandstone.",
    "status": "draft"
   },
@@ -69381,7 +69381,7 @@
    "status": "draft"
   },
   "/items/materials/retexsandstone.matitem|/floranDescription": {
-   "cs": "Pískovec.",
+   "cs": "Pískovecsss.",
    "en": "Sssandstone.",
    "status": "draft"
   },
@@ -69441,7 +69441,7 @@
    "status": "draft"
   },
   "/items/materials/richplatform.matitem|/floranDescription": {
-   "cs": "Plošiny.",
+   "cs": "Plošinysss.",
    "en": "Platformsss.",
    "status": "draft"
   },
@@ -69461,7 +69461,7 @@
    "status": "draft"
   },
   "/items/materials/richwood.matitem|/floranDescription": {
-   "cs": "Hladké dřevo.",
+   "cs": "Hladké dřevosss.",
    "en": "Sssmooth wood.",
    "status": "draft"
   },
@@ -69821,7 +69821,7 @@
    "status": "draft"
   },
   "/items/materials/slime2material.matitem|/glitchDescription": {
-   "cs": "Váhání. Vulgární, slizký blok.",
+   "cs": "Váhavě. Vulgární, slizký blok.",
    "en": "Hesitation. A vulgar, slimy block.",
    "status": "draft"
   },
@@ -69986,7 +69986,7 @@
    "status": "draft"
   },
   "/items/materials/slopedtethydeplating.matitem|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
@@ -70451,7 +70451,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedandesite.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70471,7 +70471,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedarkose.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70491,7 +70491,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedchert.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70511,7 +70511,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedconglomerate.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70531,7 +70531,7 @@
    "status": "draft"
   },
   "/items/materials/unrefineddacite.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70551,7 +70551,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedgabbro.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70571,7 +70571,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedgneiss.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70591,7 +70591,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedgritstone.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70611,7 +70611,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedlimestone.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70631,7 +70631,7 @@
    "status": "draft"
   },
   "/items/materials/unrefinedmudstone.matitem|/floranDescription": {
-   "cs": "Kámen.",
+   "cs": "Kámensss.",
    "en": "Sssstonne.",
    "status": "draft"
   },
@@ -70751,12 +70751,12 @@
    "status": "draft"
   },
   "/items/materials/warttile.matitem|/floranDescription": {
-   "cs": "Slizké bradavicccy.",
+   "cs": "Slizké bradavicesss.",
    "en": "Slimy wartsss.",
    "status": "draft"
   },
   "/items/materials/warttile.matitem|/glitchDescription": {
-   "cs": "Odpor. Hrouda slizkých bradavic.",
+   "cs": "Znechuceně. Hrouda slizkých bradavic.",
    "en": "Disgust. A chunk of slimy warts.",
    "status": "draft"
   },
@@ -70771,7 +70771,7 @@
    "status": "draft"
   },
   "/items/materials/wastestone.matitem|/floranDescription": {
-   "cs": "Odpadní kámen.",
+   "cs": "Odpadní kámensss.",
    "en": "Wastessstone.",
    "status": "draft"
   },
@@ -70801,7 +70801,7 @@
    "status": "draft"
   },
   "/items/materials/weatheredhorizontal.matitem|/floranDescription": {
-   "cs": "Ozdobná dřevěná prkna.",
+   "cs": "Ozdobná dřevěná prknasss.",
    "en": "Fancy wood plankss.",
    "status": "draft"
   },
@@ -70846,7 +70846,7 @@
    "status": "draft"
   },
   "/items/materials/weatheredvertical.matitem|/floranDescription": {
-   "cs": "Ozdobná dřevěná prkna.",
+   "cs": "Ozdobná dřevěná prknasss.",
    "en": "Fancy wood plankss.",
    "status": "draft"
   },
@@ -70916,7 +70916,7 @@
    "status": "draft"
   },
   "/items/materials/woodenwindow1dim.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -70941,7 +70941,7 @@
    "status": "draft"
   },
   "/items/materials/woodenwindow1lit.matitem|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -71636,7 +71636,7 @@
    "status": "draft"
   },
   "/items/tools/inspectiontool/scantoolproto.inspectiontool|/outOfRangeText/floran/0": {
-   "cs": "Skener nenní dossst silný! Floran musí blíž.",
+   "cs": "Skener není dossst silný! Floran musí blíž.",
    "en": "Scanner not ssstrong enough! Floran must move in.",
    "status": "draft"
   },
@@ -76456,17 +76456,17 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/bland/4": {
-   "cs": "Zaneprázdněn nicnedělám",
+   "cs": "Má plno práce s nicneděláním",
    "en": "Busy doing nothing at all",
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/calm/0": {
-   "cs": "V stavu zenu",
+   "cs": "Ve stavu zenu",
    "en": "In a state of zen",
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/calm/1": {
-   "cs": "Je jedno se svým okolím",
+   "cs": "Splynul se svým okolím",
    "en": "At one with their surroundings",
    "status": "draft"
   },
@@ -77001,7 +77001,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/emo/4": {
-   "cs": "Má pocit, že nezáleží na něm",
+   "cs": "Má pocit, že na něm nezáleží",
    "en": "Feels like they don't matter",
    "status": "draft"
   },
@@ -106361,7 +106361,7 @@
    "status": "draft"
   },
   "/objects/crafting/servitorloader/servitorloader.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož sluhu do levého slotu.",
+   "cs": "^#b9b5b2;Vlož služebníka do levého slotu.",
    "en": "^#b9b5b2;Place Servitor in the left slot.",
    "status": "draft"
   },
@@ -106561,7 +106561,7 @@
    "status": "draft"
   },
   "/objects/crafting/sproutingtable/sproutingtable.config|/paneLayout/windowtitle/title": {
-   "cs": "Klíčící stůl",
+   "cs": " KLÍČÍCÍ STŮL",
    "en": " SPROUTING TABLE",
    "status": "draft"
   },
@@ -127921,7 +127921,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay6/fossildisplay6.config|/gui/dragDrop/value": {
-   "cs": "Vlož fosilii",
+   "cs": "Vlož zkamenělinu",
    "en": "Insert Fossil",
    "status": "draft"
   },
@@ -127976,7 +127976,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay7/fossildisplay7.config|/gui/dragDrop/value": {
-   "cs": "Vlož fosilii",
+   "cs": "Vlož zkamenělinu",
    "en": "Insert Fossil",
    "status": "draft"
   },
@@ -160976,7 +160976,7 @@
    "status": "draft"
   },
   "/objects/pilch_shieldgenerator/pilch_shieldgenerator.config|/gui/overrideLabel/value": {
-   "cs": "Admin přepsání",
+   "cs": "Přepsání správcem",
    "en": "Admin Override",
    "status": "draft"
   },
@@ -163151,7 +163151,7 @@
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_medicalvendor.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Už nikdy nebuď nemocný",
+   "cs": "  Už nikdy nebudeš nemocný.",
    "en": "  Never be sick again.",
    "status": "draft"
   },
@@ -163191,7 +163191,7 @@
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/windowtitle/title": {
-   "cs": "Síť Ansible",
+   "cs": "SÍŤ ANSIBLE",
    "en": "ANSIBLE NETWORK",
    "status": "draft"
   },
@@ -163221,7 +163221,7 @@
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_seedsvendor.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Zvykneš si na nás",
+   "cs": "  Zvykneš si na nás!",
    "en": "  We'll grow on you!",
    "status": "draft"
   },
@@ -171211,7 +171211,7 @@
    "status": "draft"
   },
   "/objects/scb-sewerpipe-end/scb-sewerpipe-end.object|/floranDescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Smrdutéss kanalizační trubky.",
    "en": "Sssmelly ssewer pipess.",
    "status": "draft"
   },
@@ -171221,7 +171221,7 @@
    "status": "draft"
   },
   "/objects/scb-sewerpipe-end/scb-sewerpipe-end.object|/novakidDescription": {
-   "cs": "Špinavý, ušpiněně vypadající kanalizační trubky.",
+   "cs": "Špinavý, zaneřáděný kanalizační trubky.",
    "en": "Filthy, dirty lookin' sewer pipes.",
    "status": "draft"
   },
@@ -235321,7 +235321,7 @@
    "status": "draft"
   },
   "/species/cat.species|/charCreationTooltip/description": {
-   "cs": "Druh povznesený Vel'uuishi. Tento telepatický a telekinetický druh následuje své povznášeče v kultuře i užívání technologií. Rád tvoří příšerné kočičí slovní hříčky.\n\n  ^orange;Strava^reset;: Masožravec\n\n^orange;Výhody^reset;:\n  Velmi mrštný. Získává ^green;20^reset;% skoku a ^green;8^reset;% rychlosti běhu^reset;. Zranění z pádu x^green;0,2^reset;\n  ^green;Odolnost^reset;: +^green;20^reset;% odolnost vůči chladu\n  Noční vidění\n  Tech: ^green;Břitké drápy^reset;\n  ^cyan;Imunita^reset;: Džunglová hlína a bahno\n\n^orange;Prostředí^reset;:\n  ^green;Džungle, pravěk, les, deštný prales, poušť^reset;:\n    Zdraví x^green;1,1^reset;, energie x^green;1,15^reset;\n\n^orange;Zbraně^reset;:\n  Pěsti, dýky, krátké meče: +^green;1^reset;% šance na kritický zásah\n  Vrhací zbraně/granáty: Poškození x^green;1,25^reset;\n  Magnorb: +^green;2^reset;% šance na kritický zásah\n  Pažní kanón: Obrana a poškození  x^green;1,15^reset;\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% kosmická a elektrická",
+   "cs": "Druh povznesený Vel'uuishi. Tento telepatický a telekinetický druh přejímá kulturu i užívání technologií od těch, kdo ho povznesli. Rád tvoří příšerné kočičí slovní hříčky.\n\n  ^orange;Strava^reset;: Masožravec\n\n^orange;Výhody^reset;:\n  Velmi mrštný. Získává ^green;20^reset;% skoku a ^green;8^reset;% rychlosti běhu^reset;. Zranění z pádu x^green;0,2^reset;\n  ^green;Odolnost^reset;: +^green;20^reset;% odolnost vůči chladu\n  Noční vidění\n  Tech: ^green;Břitké drápy^reset;\n  ^cyan;Imunita^reset;: Džunglová hlína a bahno\n\n^orange;Prostředí^reset;:\n  ^green;Džungle, pravěk, les, deštný prales, poušť^reset;:\n    Zdraví x^green;1,1^reset;, energie x^green;1,15^reset;\n\n^orange;Zbraně^reset;:\n  Pěsti, dýky, krátké meče: +^green;1^reset;% šance na kritický zásah\n  Vrhací zbraně/granáty: Poškození x^green;1,25^reset;\n  Magnorb: +^green;2^reset;% šance na kritický zásah\n  Pažní kanón: Obrana a poškození  x^green;1,15^reset;\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% kosmická a elektrická",
    "en": "An uplifted species by the Vel'uuish. This telepathic and telekinetic species follows their uplifters in their culture and use of technology. They love making terrible cat-based puns.\n\n  ^orange;Diet^reset;: Carnivore\n\n^orange;Perks^reset;:\n  Very nimble. Gain ^green;20^reset;% Jump and ^green;8^reset;% Run Speed^reset;. Fall Damage x^green;0.2^reset;\n  ^green;Resist^reset;: +^green;20^reset;% Cold Resist\n  Night Vision\n  Tech: ^green;Razor Claws^reset;\n  ^cyan;Immune^reset;: Jungle Dirt and Mud\n\n^orange;Environment^reset;:\n  ^green;Jungle, Primeval, Forest, Rainforest, Desert^reset;:\n    Health x^green;1.1^reset;, Energy x^green;1.15^reset;\n\n^orange;Weapons^reset;:\n  Fists, Daggers, Shortswords: +^green;1^reset;% Crit Chance\n  Thrown Weapons/Grenades: Damage x^green;1.25^reset;\n  Magnorb: +^green;2^reset;% Crit Chance\n  Arm Cannon: Defense & Damage  x^green;1.15^reset;\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Cosmic and Electric",
    "status": "draft"
   },
@@ -235386,7 +235386,7 @@
    "status": "draft"
   },
   "/species/elduukhar.species|/charCreationTooltip/description": {
-   "cs": "Stoičtí, klidní a tajemní Elduukhar se raději věnují řemeslu nebo filozofii. Hledají objevy a osvícení.\n\n  ^orange;Strava^reset;: Sní skoro cokoli\n\n^orange;Výhody^reset;:\n  Max. zdraví x^green;1.05^reset;, Poškození pádem x^green;0.75^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% proti ohni a ledu, +^cyan;5^reset;% proti fyzickému, +^cyan;4^reset;% proti stínu\n  ^cyan;Při 50% zdraví vypouští zpomalující ledové mraky.^reset;\n  Technika: ^green;Krystalový dech^reset;, ^green;Let Elduukharů^reset;\n\n^orange;Prostředí^reset;:\n  Biomy ^green;Aether Sea, Crystal, Chromatic, Red Desert^reset;: Zdraví x^green;1.25^reset; a +^green;10^reset;% kritické poškození.\n  ^green;Horké^reset; biomy: Obrana x^green;1.15^reset; a Zdraví x^red;0.75^reset;.\n  ^red;Studené^reset; biomy: Obrana x^red;0.85^reset; a Zdraví x^green;1.25^reset;.\n\n^orange;Zbraně^reset;:\n  Krystal / Lunari: +^green;12^reset;% max. zdraví a obrana\n\n^red;Slabiny^reset;:\n  ^red;Vysoký metabolismus^reset;: +^red;15^reset;% rychlost hladovění\n  ^red;Vysoká spotřeba jídla^reset; pro útok Krystalovým dechem a let.\n  ^red;Odolnost^reset;: -^red;20^reset;% proti jedu, -^red;10^reset;% proti elektřině",
+   "cs": "Stoičtí, klidní a tajemní Elduukhar se raději věnují řemeslu nebo filozofii. Hledají objevy a osvícení.\n\n  ^orange;Strava^reset;: Sní skoro cokoli\n\n^orange;Výhody^reset;:\n  Max. zdraví x^green;1.05^reset;, Poškození pádem x^green;0.75^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% proti ohni a ledu, +^cyan;5^reset;% proti fyzickému, +^cyan;4^reset;% proti stínu\n  ^cyan;Při 50% zdraví vypouští zpomalující ledové mraky.^reset;\n  Tech: ^green;Krystalový dech^reset;, ^green;Let Elduukharů^reset;\n\n^orange;Prostředí^reset;:\n  Biomy ^green;Aetherové moře, Krystalové, Chromatické, Rudá poušť^reset;: Zdraví x^green;1.25^reset; a +^green;10^reset;% kritické poškození.\n  ^green;Horké^reset; biomy: Obrana x^green;1.15^reset; a Zdraví x^red;0.75^reset;.\n  ^red;Studené^reset; biomy: Obrana x^red;0.85^reset; a Zdraví x^green;1.25^reset;.\n\n^orange;Zbraně^reset;:\n  Krystal / Lunari: +^green;12^reset;% max. zdraví a obrana\n\n^red;Slabiny^reset;:\n  ^red;Vysoký metabolismus^reset;: +^red;15^reset;% rychlost hladovění\n  ^red;Vysoká spotřeba jídla^reset; pro útok Krystalovým dechem a let.\n  ^red;Odolnost^reset;: -^red;20^reset;% proti jedu, -^red;10^reset;% proti elektřině",
    "en": "Stoic, calm and mysterious, the Elduukhar prefer to take the role of artisans or philosophers. They seek discovery and enlightenment.\n\n  ^orange;Diet^reset;: Can eat almost anything\n\n^orange;Perks^reset;:\n  Max Health x^green;1.05^reset;, Fall Damage x^green;0.75^reset;\n  ^green;Resist^reset;: +^cyan;15^reset;% Fire & Ice, +^cyan;5^reset;% Physical,+^cyan;4^reset;% Shadow\n  ^cyan;When at 50% Health, emit slowing ice clouds.^reset;\n  Tech: ^green;Crystal Breath^reset;, ^green;Elduukhar Flight^reset;\n\n^orange;Environment^reset;:\n  ^green;Aether Sea, Crystal, Chromatic, Red Desert^reset; biomes: Health x^green;1.25^reset; and +^green;10^reset;% Crit Damage.\n  ^green;Hot^reset; biomes: Defense x^green;1.15^reset; and Health x^red;0.75^reset;.\n  ^red;Cold^reset; biomes: Defense x^red;0.85^reset; and Health x^green;1.25^reset;.\n\n^orange;Weapons^reset;:\n  Crystal / Lunari: +^green;12^reset;% Max Health & Defense\n\n^red;Weaknesses^reset;:\n  ^red;High Metabolism^reset;: +^red;15^reset;% hunger rate\n  ^red;High Food Cost^reset; for Crystal Breath attack and Flight.\n  ^red;Resist^reset;: -^red;20^reset;% Poison, -^red;10^reset;% Electric",
    "status": "draft"
   },
@@ -236296,7 +236296,7 @@
    "status": "draft"
   },
   "/species/skath.species|/charCreationTooltip/description": {
-   "cs": "Kdysi je napadla cizí síla, která je donutila soustředit se na armádu a obranu, takže jsou to mimořádně dobře vycvičení bojovníci. Díky vodnímu původu jsou obzvlášť nebezpeční ve vodě a je s nimi třeba počítat.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Energie x^green;1.05^reset;, +^green;5^reset; obrana, +^green;500^reset; dech\n  ^green;Odolnost^reset;: +^cyan;20^reset;% led, +^cyan;10^reset;% radioaktivita\n  ^cyan;Posílené plavání 2^reset;\n\n^orange;Prostředí^reset;:\n  Oceánské biomy: zdraví x^green;1.25^reset; a +^green;6^reset; obrana\n  Horké biomy: energie x^red;0.7^reset;, zdraví x^red;0.7^reset;, rychlost x^red;0.8^reset;\n  Voda (léčivá/odpadní/bažinná): +^green;0.1^reset;% regenerace zdraví\n\n^orange;Zbraně^reset;:\n  Mistrovství energetických zbraní: +^green;15^reset;%\n  Mistrovství útočných pušek: +^green;25^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% elektřina",
+   "cs": "Kdysi je napadla cizí síla, která je donutila soustředit se na armádu a obranu, takže jsou to mimořádně dobře vycvičení bojovníci. Díky vodnímu původu jsou obzvlášť nebezpeční ve vodě a je s nimi třeba počítat.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Energie x^green;1.05^reset;, +^green;5^reset; obrana, +^green;500^reset; dech\n  ^green;Odolnost^reset;: +^cyan;20^reset;% led, +^cyan;10^reset;% radioaktivita\n  ^cyan;Plavání +2^reset;\n\n^orange;Prostředí^reset;:\n  Oceánské biomy: zdraví x^green;1.25^reset; a +^green;6^reset; obrana\n  Horké biomy: energie x^red;0.7^reset;, zdraví x^red;0.7^reset;, rychlost x^red;0.8^reset;\n  Voda (léčivá/odpadní/bažinná): +^green;0.1^reset;% regenerace zdraví\n\n^orange;Zbraně^reset;:\n  Mistrovství energetických zbraní: +^green;15^reset;%\n  Mistrovství útočných pušek: +^green;25^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% elektřina",
    "en": "Once invaded by an alien force which forced them to focus on their military and their defenses, they're extraordinary well trained fighters. Their aquatic origins make them especially dangerous in water and make them a force to be reckoned with.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Energy x^green;1.05^reset;, +^green;5^reset; Defense, +^green;500^reset; Breath\n  ^green;Resist^reset;: +^cyan;20^reset;% Ice, +^cyan;10^reset;% Radioactive\n  ^cyan;Swim Boost 2^reset;\n\n^orange;Environment^reset;:\n  Ocean biomes: Health x^green;1.25^reset; and +^green;6^reset; Defense\n  Hot biomes: Energy x^red;0.7^reset;, Health x^red;0.7^reset;, Speed x^red;0.8^reset;\n  (Healing/Waste/Swamp) Water: +^green;0.1^reset;% Health Regen\n\n^orange;Weapons^reset;:\n  Energy Weapon Mastery: +^green;15^reset;%\n  Assault Rifle Mastery: +^green;25^reset;%\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Electric",
    "status": "draft"
   },
@@ -236481,7 +236481,7 @@
    "status": "draft"
   },
   "/species/slimeperson.species|/charCreationTooltip/description": {
-   "cs": "Symbionti zrození z padlých. Cítící. Neobvyklý a odolný lid, který se potýká s vlastním původem.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Poškození pádem x^green;0.5^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti jedu, +^cyan;10^reset;% proti radioaktivitě, +^cyan;4^reset;% proti elektřině, +^cyan;3^reset;% proti kosmickému\n  +^green;1^reset;% regenerace zdraví (stálá)\n  Technika: ^green;Lepkavá koule, Chycení se zdi^reset;\n  ^cyan;Imunita^reset;: slizový odraz, slizové přilnutí, otrava, sítě\n\n^orange;Prostředí^reset;:\n  Biomy želatinové, bažinné a močálové: Zdraví x^green;1.25^reset; a +^green;15^reset;% rychlost\n  Studené biomy: Zdraví x^red;0.75^reset;\n  Dokáže dýchat v tekutém slizu\n\n^orange;Zbraně^reset;:\n  Mistrovství s bičem:  x^green;15^reset;%\n  Biozbraň: Poškození x^green;1.15^reset;, +^green;20^reset;%^reset; kritické poškození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% proti ohni a ledu\n  +^red;25^reset;% úbytek sytosti",
+   "cs": "Symbionti zrození z padlých. Vnímající. Neobvyklý a odolný lid, který se potýká s vlastním původem.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Poškození pádem x^green;0.5^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti jedu, +^cyan;10^reset;% proti radioaktivitě, +^cyan;4^reset;% proti elektřině, +^cyan;3^reset;% proti kosmickému\n  +^green;1^reset;% regenerace zdraví (stálá)\n  Tech: ^green;Lepkavá koule, Chycení se zdi^reset;\n  ^cyan;Imunita^reset;: slizový odraz, slizové přilnutí, otrava, sítě\n\n^orange;Prostředí^reset;:\n  Biomy želatinové, bažinné a močálové: Zdraví x^green;1.25^reset; a +^green;15^reset;% rychlost\n  Studené biomy: Zdraví x^red;0.75^reset;\n  Dokáže dýchat v tekutém slizu\n\n^orange;Zbraně^reset;:\n  Mistrovství s bičem:  x^green;15^reset;%\n  Biozbraň: Poškození x^green;1.15^reset;, +^green;20^reset;%^reset; kritické poškození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% proti ohni a ledu\n  +^red;25^reset;% úbytek sytosti",
    "en": "Symbiotes birthed from the fallen. Sentient. An unusual and resilient people who struggle to come to grips with where they came from.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Fall Damage x^green;0.5^reset;\n  ^green;Resist^reset;: +^cyan;30^reset;% Poison, +^cyan;10^reset;% Radioactive, +^cyan;4^reset;% Electric, +^cyan;3^reset;% Cosmic\n  +^green;1^reset;% Health Regen (Constant)\n  Tech: ^green;Sticky ball, Wall Grab^reset;\n  ^cyan;Immune^reset;: Slime Bounce, Slime Stick, Poisoned, Webs\n\n^orange;Environment^reset;:\n  Gelatinous, Bog and Swamp biomes: Health x^green;1.25^reset; and +^green;15^reset;% Speed\n  Cold biomes: Health x^red;0.75^reset;\n  Can breathe in liquid slime\n\n^orange;Weapons^reset;:\n  Whip Mastery:  x^green;15^reset;%\n  Bioweapon: Damage x^green;1.15^reset;, +^green;20^reset;%^reset; Crit Damage\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Fire & Ice\n  +^red;25^reset;% Hunger Drain",
    "status": "draft"
   },
@@ -236611,7 +236611,7 @@
    "status": "draft"
   },
   "/species/thelusian.species|/charCreationTooltip/description": {
-   "cs": "Masožraví Thelusiani jsou známí svým pevným chitinovým krunýřem a mimořádně nebezpečnými bojovými schopnostmi. Dokážou se přizpůsobit jakékoli bojové situaci.\n\n  ^orange;Strava^reset;: Masožravec\n\n^orange;Výhody^reset;:\n  Zdraví x^green;1.25^reset;, +^green;8^reset; Obrana, Zranění pádem x^green;0.4^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% Mentální, +^cyan;15^reset;% Fyzická, +^cyan;20^reset;% Radioaktivní\n  ^cyan;Imunita^reset;: Šílenství\n  Tech: ^green;Válečnické instinkty^reset;\n\n^orange;Prostředí^reset;:\n  ^green;Horké^reset; biomy: Zdraví x^green;1.1^reset;\n  Lepší přilnavost k zemi\n\n^orange;Zbraně^reset;:\n  Mistrovství v kose: +^green;15^reset;%\n  Mistrovství v širokém meči: +^green;15^reset;%\n  Mistrovství v sekeře: +^green;10^reset;%\n  Štít: Obrana x^green;1.1^reset;\n  Dokonalý blok: Zvyšuje šanci na ^green;Úder štítem^reset;\n\n^red;Slabiny^reset;:\n  Energie x^red;0.75^reset;, -^red;25^reset;% Charisma\n  ^red;Odolnost^reset;: -^red;30^reset;% Oheň, -^red;15^reset;% Led",
+   "cs": "Masožraví Thelusiani jsou známí svým pevným chitinovým krunýřem a mimořádně nebezpečnými bojovými schopnostmi. Dokážou se přizpůsobit jakékoli bojové situaci.\n\n  ^orange;Strava^reset;: Masožravec\n\n^orange;Výhody^reset;:\n  Zdraví x^green;1.25^reset;, +^green;8^reset; Obrana, Poškození pádem x^green;0.4^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% Mentální, +^cyan;15^reset;% Fyzická, +^cyan;20^reset;% Radioaktivní\n  ^cyan;Imunita^reset;: Šílenství\n  Tech: ^green;Válečnické instinkty^reset;\n\n^orange;Prostředí^reset;:\n  ^green;Horké^reset; biomy: Zdraví x^green;1.1^reset;\n  Lepší přilnavost k zemi\n\n^orange;Zbraně^reset;:\n  Mistrovství v kose: +^green;15^reset;%\n  Mistrovství v širokém meči: +^green;15^reset;%\n  Mistrovství v sekeře: +^green;10^reset;%\n  Štít: Obrana x^green;1.1^reset;\n  Dokonalý blok: Zvyšuje šanci na ^green;Úder štítem^reset;\n\n^red;Slabiny^reset;:\n  Energie x^red;0.75^reset;, -^red;25^reset;% Charisma\n  ^red;Odolnost^reset;: -^red;30^reset;% Oheň, -^red;15^reset;% Led",
    "en": "The carnivorous Thelusians are well known for their tough chitin shell and exceptionally dangerous combat abilities. Able to adapt to suit any combat situation.\n\n  ^orange;Diet^reset;: Carnivore\n\n^orange;Perks^reset;:\n  Health x^green;1.25^reset;, +^green;8^reset; Defense, Fall Damage x^green;0.4^reset;\n  ^green;Resist^reset;: +^cyan;30^reset;% Mental, +^cyan;15^reset;% Physical, +^cyan;20^reset;% Radiaoactive\n  ^cyan;Immune^reset;: Insanity\n  Tech: ^green;Warrior Instincts^reset;\n\n^orange;Environment^reset;:\n  ^green;Hot^reset; biomes: Health x^green;1.1^reset;\n  Improved ground traction\n\n^orange;Weapons^reset;:\n  Scythe Mastery: +^green;15^reset;%\n  Broadsword Mastery: +^green;15^reset;%\n  Axe Mastery: +^green;10^reset;%\n  Shield: Defense x^green;1.1^reset;\n  Perfect Block: Increases ^green;Shield Bash^reset; chance\n\n^red;Weaknesses^reset;:\n  Energy x^red;0.75^reset;, -^red;25^reset;% Charisma\n  ^red;Resist^reset;: -^red;30^reset;% Fire, -^red;15^reset;% Ice",
    "status": "draft"
   },
@@ -236676,7 +236676,7 @@
    "status": "draft"
   },
   "/species/veluu.species|/charCreationTooltip/description": {
-   "cs": "Rozštěpená rasa inteligentních koček. Polovina jsou mírumilovní svobodní myslitelé, zbytek válkychtiví netvoři.\n\n  ^orange;Strava^reset;: Všežravec, smí jíst syrové maso.\n\n^orange;Výhody^reset;:\n  Zdraví: x^green;1.05^reset;, poškození x^green;1.05^reset;\n  Získá ^green;13^reset;% rychlosti skoku a ^green;6^reset;% rychlosti běhu^reset;, poškození pádem x^green;0.8^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% led, +^cyan;5^reset;% elektřina\n  ^cyan;Noční vidění^reset;\n  Tech: ^green;Břitké drápy^reset;\n  ^green;Imunita^reset;: džungle, bahno\n\n^orange;Prostředí^reset;:\n  ^green;Džungle, Pravěk, Les, Deštný prales, Poušť^reset;: Zdraví x^green;1.1^reset;, Energie x^green;1.1^reset;\n  ^green;Pustina, Sirnatý, Infernus^reset;: Zdraví x^red;0.8^reset;, Energie x^red;0.8^reset;\n\n^orange;Zbraně^reset;:\n  Mistrovství v pěstních zbraních: +^green;20^reset;%\n  Mistrovství v dýkách: ^green;15^reset;%\n  Mistrovství v ramenních kanónech: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;10^reset;% oheň, jed, radioaktivita, -^red;5^reset;% fyzické",
+   "cs": "Rozštěpená rasa inteligentních koček. Polovina jsou mírumilovní svobodní myslitelé, zbytek válkychtiví netvoři.\n\n  ^orange;Strava^reset;: Všežravec, smí jíst syrové maso.\n\n^orange;Výhody^reset;:\n  Zdraví: x^green;1.05^reset;, poškození x^green;1.05^reset;\n  Získá ^green;13^reset;% rychlosti skoku a ^green;6^reset;% rychlosti běhu^reset;, poškození pádem x^green;0.8^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% led, +^cyan;5^reset;% elektřina\n  ^cyan;Noční vidění^reset;\n  Tech: ^green;Břitké drápy^reset;\n  ^green;Imunita^reset;: džungle, bahno\n\n^orange;Prostředí^reset;:\n  ^green;Džungle, Pravěk, Les, Deštný prales, Poušť^reset;: Zdraví x^green;1.1^reset;, Energie x^green;1.1^reset;\n  ^green;Pustina, Sirnatý, Infernus^reset;: Zdraví x^red;0.8^reset;, Energie x^red;0.8^reset;\n\n^orange;Zbraně^reset;:\n  Mistrovství v pěstních zbraních: +^green;20^reset;%\n  Mistrovství v dýkách: ^green;15^reset;%\n  Mistrovství v pažních kanónech: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;10^reset;% oheň, jed, radioaktivita, -^red;5^reset;% fyzické",
    "en": "A fractured race of sapient cats. Half are peace loving free-thinkers, while the rest are war-hungry monsters.\n\n  ^orange;Diet^reset;: Omnivore, can eat raw meat.\n\n^orange;Perks^reset;:\n  Health: x^green;1.05^reset;, Damage x^green;1.05^reset;\n  Gain ^green;13^reset;% Jump and ^green;6^reset;% Run Speed^reset;, Fall Damage x^green;0.8^reset;\n  ^green;Resist^reset;: +^cyan;15^reset;% Ice,+^cyan;5^reset;% Electric\n  ^cyan;Nightvision^reset;\n  Tech: ^green;Razor Claws^reset;\n  ^green;Immune^reset;: Jungle, Mud\n\n^orange;Environment^reset;:\n  ^green;Jungle, Primeval, Forest, Rainforest, Desert^reset;: Health x^green;1.1^reset;, Energy x^green;1.1^reset;\n  ^green;Barren, Sulphuric, Infernus^reset;: Health x^red;0.8^reset;, Energy x^red;0.8^reset;\n\n^orange;Weapons^reset;:\n  Fist Mastery: +^green;20^reset;%\n  Dagger Mastery: ^green;15^reset;%\n  Arm Cannon Mastery: +^green;15^reset;%\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;10^reset;% Fire, Poison, Radioactive, -^red;5^reset;% Physical",
    "status": "draft"
   },
@@ -236881,17 +236881,17 @@
    "status": "draft"
   },
   "/stats/effects/cosmicblock/cosmicblock.statuseffect|/label": {
-   "cs": "10% odol. proti kosmu",
+   "cs": "10% kosmická odolnost",
    "en": "10% Cosmic Resistance",
    "status": "draft"
   },
   "/stats/effects/cosmicblock/cosmicblock2.statuseffect|/label": {
-   "cs": "20% odol. proti kosmu",
+   "cs": "20% kosmická odolnost",
    "en": "20% Cosmic Resistance",
    "status": "draft"
   },
   "/stats/effects/cosmicblock/cosmicblock3.statuseffect|/label": {
-   "cs": "30% odol. proti kosmu",
+   "cs": "30% kosmická odolnost",
    "en": "30% Cosmic Resistance",
    "status": "draft"
   },
@@ -237146,17 +237146,17 @@
    "status": "draft"
   },
   "/stats/effects/doomed/pandorasboxsmoderatedoomed.statuseffect|/label": {
-   "cs": "Zatracen",
+   "cs": "Zatracení",
    "en": "Doomed",
    "status": "draft"
   },
   "/stats/effects/doomed/pandorasboxstrongdoomed.statuseffect|/label": {
-   "cs": "Zatracen",
+   "cs": "Zatracení",
    "en": "Doomed",
    "status": "draft"
   },
   "/stats/effects/doomed/pandorasboxweakdoomed.statuseffect|/label": {
-   "cs": "Zatracen",
+   "cs": "Zatracení",
    "en": "Doomed",
    "status": "draft"
   },
@@ -237256,7 +237256,7 @@
    "status": "draft"
   },
   "/stats/effects/food/penalty/dairy_penalty.statuseffect|/label": {
-   "cs": "Bylo to mléko zkažené? Ne, to tvoje trávení. Laktóze se vyhýbej, jsi nesnášenlivý.",
+   "cs": "Bylo to mléko zkažené? Ne, to tvoje trávení. Laktóze se vyhýbej, jsi intolerantní.",
    "en": "Was that milk rotten? Nah, it was your digestive tract. Avoid lactose. You're intolerant.",
    "status": "draft"
   },
@@ -237291,7 +237291,7 @@
    "status": "draft"
   },
   "/stats/effects/food/penalty/robot_penalty.statuseffect|/label": {
-   "cs": "Eh, bylo to jídlo? Tohle jídlo nebylo.",
+   "cs": "Eh, bylo to jídlo? Tobě to jako jídlo nepřipadá.",
    "en": "Uh, was that food? You don't think that was food.",
    "status": "draft"
   },
@@ -237341,7 +237341,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/bunnyinfection/bunnyinfection.statuseffect|/label": {
-   "cs": "Kousnutí z Caerbannogu způsobí hrozné krvácení.",
+   "cs": "Kousnutí Caerbannoga způsobí hrozné krvácení.",
    "en": "A Caerbannog bite causes horrible bleeding.",
    "status": "draft"
   },
@@ -237641,7 +237641,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/fu_dummyeffects/generictechdummies/fugenerictechdummyholddown.statuseffect|/label": {
-   "cs": "Techniku použiješ podržením klávesy [Down].",
+   "cs": "Tech použiješ podržením klávesy [Down].",
    "en": "To use your tech, hold the [Down] key.",
    "status": "draft"
   },
@@ -239411,7 +239411,7 @@
    "status": "draft"
   },
   "/stats/effects/medicalStationSpecials/hivemind/hivemind.statuseffect|/label": {
-   "cs": "^orange;Vylepšení^reset;: Hromadná mysl",
+   "cs": "^orange;Vylepšení^reset;: Rojová mysl",
    "en": "^orange;Enhancement^reset;: Hivemind",
    "status": "draft"
   },
@@ -239441,7 +239441,7 @@
    "status": "draft"
   },
   "/stats/effects/medicalStationSpecials/repel/cosmicrepel.statuseffect|/label": {
-   "cs": "^orange;Vylepšení^reset;: Odpuzení kosmu",
+   "cs": "^orange;Vylepšení^reset;: Kosmické odpuzení",
    "en": "^orange;Enhancement^reset;: Cosmic Repel",
    "status": "draft"
   },
@@ -239516,12 +239516,12 @@
    "status": "draft"
   },
   "/stats/effects/pandorasbox/pandorasboxmonsterdoomed/pandorasboxmonsterl1doomed.statuseffect|/label": {
-   "cs": "Zatracen",
+   "cs": "Zatracení",
    "en": "Doomed",
    "status": "draft"
   },
   "/stats/effects/pandorasbox/pandorasboxmonsterdoomed/pandorasboxmonsterweakdoomed.statuseffect|/label": {
-   "cs": "Zatracen",
+   "cs": "Zatracení",
    "en": "Doomed",
    "status": "draft"
   },
@@ -239581,7 +239581,7 @@
    "status": "draft"
   },
   "/stats/effects/passive/foodcostarmor.statuseffect|/label": {
-   "cs": "Thelusijský válečník: [Up] štít, [Down] obrana, [Fire][AltFire] útok. [Jump] rychlost.",
+   "cs": "Thelusianský válečník: [Up] štít, [Down] obrana, [Fire][AltFire] útok. [Jump] rychlost.",
    "en": "Thelusian Warrior: [Up] Shield, [Down] Defense, [Fire][AltFire] Attack. [Jump] Speed.",
    "status": "draft"
   },
@@ -241386,7 +241386,7 @@
    "status": "draft"
   },
   "/tech/other/flight_moogle.tech|/shortDescription": {
-   "cs": "Plachtění moogle",
+   "cs": "Plachtění Moogle",
    "en": "Moogle Glide",
    "status": "draft"
   },
@@ -241496,7 +241496,7 @@
    "status": "draft"
   },
   "/tech/other/moogleglide.tech|/shortDescription": {
-   "cs": "Plachtění moogle",
+   "cs": "Plachtění Moogle",
    "en": "Moogle Glide",
    "status": "draft"
   },
@@ -241596,7 +241596,7 @@
    "status": "draft"
   },
   "/tech/other/veluuclaw.tech|/shortDescription": {
-   "cs": "Břitvové drápy",
+   "cs": "Břitké drápy",
    "en": "Razor Claws",
    "status": "draft"
   },
@@ -241646,7 +241646,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenbridge.material|/floranDescription": {
-   "cs": "Hezký most, vypadá pevně.",
+   "cs": "Hezký most, vypadá pevněsss.",
    "en": "Pretty bridge, sseems ssturdy.",
    "status": "draft"
   },
@@ -241671,7 +241671,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aencrosshatch.material|/floranDescription": {
-   "cs": "Hezké okno, vypadá hvězdnatě.",
+   "cs": "Hezké okno, vypadá hvězdnatěsss.",
    "en": "Pretty window, lookss sstarry.",
    "status": "draft"
   },
@@ -241696,7 +241696,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aencrosshatchbasic.material|/floranDescription": {
-   "cs": "Hezké okno, vypadá hvězdnatě.",
+   "cs": "Hezké okno, vypadá hvězdnatěsss.",
    "en": "Pretty window, lookss sstarry.",
    "status": "draft"
   },
@@ -241746,7 +241746,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenfencebasic.material|/floranDescription": {
-   "cs": "Hezký plot, vypadá hvězdnatě.",
+   "cs": "Hezký plot, vypadá hvězdnatěsss.",
    "en": "Pretty fence, lookss sstarry.",
    "status": "draft"
   },
@@ -241771,7 +241771,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenflooring.material|/floranDescription": {
-   "cs": "Floran se cítí divně, když chodí po hvězdné podlaze.",
+   "cs": "Floran se cítí sss divně, když chodí po hvězdné podlaze.",
    "en": "Floran feelss weird walking on starry floor.",
    "status": "draft"
   },
@@ -241796,7 +241796,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenlog.material|/floranDescription": {
-   "cs": "Floran má rád zář tohohle klacku.",
+   "cs": "Floran má rád zář tohohle polenasss.",
    "en": "Floran likess the glow of thiss log.",
    "status": "draft"
   },
@@ -241806,7 +241806,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenlog.material|/novakidDescription": {
-   "cs": "Není to hezkej klacek? Ale něco divnýho z něj cítím.",
+   "cs": "Není to hezky vypadající poleno? Ale něco divnýho z něj cítím.",
    "en": "Ain't this a pretty lookin log, gettin a weird feelin from it though.",
    "status": "draft"
   },
@@ -241821,7 +241821,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenornatewood.material|/floranDescription": {
-   "cs": "Hezké dřevo, Floran má rád.",
+   "cs": "Hezké dřevo, Floran má rád sss.",
    "en": "Pretty wood, Floran likess.",
    "status": "draft"
   },
@@ -241846,7 +241846,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aentimber.material|/floranDescription": {
-   "cs": "Hvězdná dřevěná prkna.",
+   "cs": "Hvězdná dřevěná prknasss.",
    "en": "Ssstarry wood plankss.",
    "status": "draft"
   },
@@ -241876,7 +241876,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/aenwoodenwindow1.material|/floranDescription": {
-   "cs": "Hezká okna, Floran vidí ven.",
+   "cs": "Hezká oknasss, Floran vidí ven.",
    "en": "Pretty windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -241926,7 +241926,7 @@
    "status": "draft"
   },
   "/tiles/materials/aenwood/treatedaenwood.material|/floranDescription": {
-   "cs": "Jen hvězdnaté dřevo.",
+   "cs": "Jen hvězdnaté dřevosss.",
    "en": "Jusst some sstarry wood.",
    "status": "draft"
   },
@@ -242181,7 +242181,7 @@
    "status": "draft"
   },
   "/tiles/materials/bamboo.material|/floranDescription": {
-   "cs": "Klacíky.",
+   "cs": "Klacíkysss.",
    "en": "Sssticks.",
    "status": "draft"
   },
@@ -242346,7 +242346,7 @@
    "status": "draft"
   },
   "/tiles/materials/brittlejunk.material|/floranDescription": {
-   "cs": "Připraveno k sssnapnutí.",
+   "cs": "Připraveno prasssknout.",
    "en": "Ready to sssnap.",
    "status": "draft"
   },
@@ -242366,12 +242366,12 @@
    "status": "draft"
   },
   "/tiles/materials/brittlemetal.material|/floranDescription": {
-   "cs": "Připraveno k sssnapnutí.",
+   "cs": "Připraveno prasssknout.",
    "en": "Ready to sssnap.",
    "status": "draft"
   },
   "/tiles/materials/brittlemetal.material|/glitchDescription": {
-   "cs": "Poplach. Tento kov mi je nepříjemný.",
+   "cs": "Poplašeně. Tento kov mi je nepříjemný.",
    "en": "Alarm. This metal makes me uncomfortable.",
    "status": "draft"
   },
@@ -242481,7 +242481,7 @@
    "status": "draft"
   },
   "/tiles/materials/claytile.material|/floranDescription": {
-   "cs": "Floran má rád hliněná prkna.",
+   "cs": "Floran má rád hliněná prknasss.",
    "en": "Floran likesss dirt planks.",
    "status": "draft"
   },
@@ -242526,7 +242526,7 @@
    "status": "draft"
   },
   "/tiles/materials/cookedflesh.material|/glitchDescription": {
-   "cs": "Odpor. Blok z masa.",
+   "cs": "Znechuceně. Blok z masa.",
    "en": "Disgust. A block made of flesh.",
    "status": "draft"
   },
@@ -242621,7 +242621,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkcrosshatch.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -242646,7 +242646,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkfence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -242656,7 +242656,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkfence.material|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -242671,7 +242671,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkfullwood1.material|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -242696,7 +242696,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkornateflooring.material|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -242721,7 +242721,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkornatetiles.material|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -242746,7 +242746,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkornatewall.material|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -242831,7 +242831,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkwoodbridge.material|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -242856,7 +242856,7 @@
    "status": "draft"
   },
   "/tiles/materials/darkwood/fudarkwoodenwindow1.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -242966,7 +242966,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhousecrosshatch.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -242991,7 +242991,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhouseflooring.material|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po podlaze z domečku pro panenky.",
+   "cs": "Floran se cítí sss nóbl na podlaze z domečku pro panenky.",
    "en": "Floran feelss fancy walking on dollhouse floor.",
    "status": "draft"
   },
@@ -243016,7 +243016,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhousepillar.material|/floranDescription": {
-   "cs": "Kamenný sloup je velmi starý.",
+   "cs": "Kamenný sloup jessst velmi starý.",
    "en": "Sstone pillar iss very old.",
    "status": "draft"
   },
@@ -243041,7 +243041,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhouseroofing.material|/floranDescription": {
-   "cs": "Střecha pro domeček pro panenky je hezká.",
+   "cs": "Střecha domečku pro panenky jessst hezká.",
    "en": "Dollhouse roofing iss pretty.",
    "status": "draft"
   },
@@ -243076,7 +243076,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhousetiles.material|/floranDescription": {
-   "cs": "Floran oceňuje hezkou dlažbu do domečku pro panenky.",
+   "cs": "Floran oceňujessss hezkou dlažbu do domečku pro panenky.",
    "en": "Floran appreciatess nice dollhouse tiling.",
    "status": "draft"
   },
@@ -243101,7 +243101,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhousewall.material|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -243126,7 +243126,7 @@
    "status": "draft"
   },
   "/tiles/materials/dollhouse/dollhousewindow1.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -243246,7 +243246,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastcrosshatch.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -243271,7 +243271,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastfence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -243281,7 +243281,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastfence.material|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -243296,7 +243296,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastfullwood1.material|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -243321,7 +243321,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastornateflooring.material|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -243346,7 +243346,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastornatetiles.material|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -243371,7 +243371,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastornatewall.material|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -243456,7 +243456,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastwoodbridge.material|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -243481,7 +243481,7 @@
    "status": "draft"
   },
   "/tiles/materials/dynastwood/fudynastwoodenwindow1.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -244076,7 +244076,7 @@
    "status": "draft"
   },
   "/tiles/materials/fudarkness.material|/glitchDescription": {
-   "cs": "Nesvůj. Cítím, jak se na mě upírá pohled.",
+   "cs": "Nepříjemně. Cítím, jak se na mě upírá pohled.",
    "en": "Uncomfortable. I feel it staring into me.",
    "status": "draft"
   },
@@ -244096,12 +244096,12 @@
    "status": "draft"
   },
   "/tiles/materials/fudarknesssloped.material|/floranDescription": {
-   "cs": "Tma.",
+   "cs": "Tmasss.",
    "en": "Darknesss.",
    "status": "draft"
   },
   "/tiles/materials/fudarknesssloped.material|/glitchDescription": {
-   "cs": "Nesvůj. Cítím, jak se na mě upírá pohled.",
+   "cs": "Nepříjemně. Cítím, jak se na mě upírá pohled.",
    "en": "Uncomfortable. I feel it staring into me.",
    "status": "draft"
   },
@@ -244191,7 +244191,7 @@
    "status": "draft"
   },
   "/tiles/materials/fuheavypipe.material|/floranDescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Sssmrdutá kanalizační potrubísss.",
    "en": "Sssmelly sssewer pipesss.",
    "status": "draft"
   },
@@ -244566,7 +244566,7 @@
    "status": "draft"
   },
   "/tiles/materials/fuoldtimber.material|/floranDescription": {
-   "cs": "Prohnilá dřevěná prkna.",
+   "cs": "Prohnilá dřevěná prknasss.",
    "en": "Rotten wood plankss.",
    "status": "draft"
   },
@@ -244666,7 +244666,7 @@
    "status": "draft"
   },
   "/tiles/materials/fusewerpipe.material|/floranDescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Sssmrdutá kanalizační potrubísss.",
    "en": "Sssmelly sssewer pipesss.",
    "status": "draft"
   },
@@ -244676,7 +244676,7 @@
    "status": "draft"
   },
   "/tiles/materials/fusewerpipe.material|/novakidDescription": {
-   "cs": "Špinavý, ušpiněně vypadající kanalizační trubky.",
+   "cs": "Špinavý, zaneřáděný kanalizační trubky.",
    "en": "Filthy, dirty lookin' sewer pipes.",
    "status": "draft"
   },
@@ -244801,7 +244801,7 @@
    "status": "draft"
   },
   "/tiles/materials/fuslopedhazard.material|/floranDescription": {
-   "cs": "Tyhle pruhy znamenají pozor.",
+   "cs": "Tyhlesss pruhy znamenají pozor.",
    "en": "Thesse sstripes mean caution.",
    "status": "draft"
   },
@@ -244871,12 +244871,12 @@
    "status": "draft"
   },
   "/tiles/materials/fustomachblock.material|/floranDescription": {
-   "cs": "Slizké maso.",
+   "cs": "Ssslizké maso.",
    "en": "Sslimy meat.",
    "status": "draft"
   },
   "/tiles/materials/fustomachblock.material|/glitchDescription": {
-   "cs": "Nesvůj. Tato slizká hmota vypadá a páchne příšerně.",
+   "cs": "Nepříjemně. Tato slizká hmota vypadá a páchne příšerně.",
    "en": "Uncomforatble. This slimy mass looks and smells terrible.",
    "status": "draft"
   },
@@ -245091,17 +245091,17 @@
    "status": "draft"
   },
   "/tiles/materials/honey/brick/honeystonebrick.material|/floranDescription": {
-   "cs": "Malé cihličky z medového kamene.",
+   "cs": "Malé cihličkysss z medového kamene.",
    "en": "Ssmall brickss made of honeysstone.",
    "status": "draft"
   },
   "/tiles/materials/honey/brick/honeystonebrick.material|/glitchDescription": {
-   "cs": "Oslněně. Medokámen byl vyroben do okouzlujících cihel.",
+   "cs": "Oslněně. Z medového kamene byly vyrobeny okouzlující cihly.",
    "en": "Dazzled. Honeystone has been crafted into charming bricks.",
    "status": "draft"
   },
   "/tiles/materials/honey/brick/honeystonebrick.material|/novakidDescription": {
-   "cs": "Sakra, ty cihly z medokamene jsou ale krásný!",
+   "cs": "Sakra, ty cihly z medového kamene jsou ale krásný!",
    "en": "Dang, if those honeystone bricks aren't the purdiest little things.",
    "status": "draft"
   },
@@ -245116,17 +245116,17 @@
    "status": "draft"
   },
   "/tiles/materials/honey/brick/honeystonebrick.matitem|/floranDescription": {
-   "cs": "Malé cihličky z medového kamene.",
+   "cs": "Malé cihličkysss z medového kamene.",
    "en": "Ssmall brickss made of honeysstone.",
    "status": "draft"
   },
   "/tiles/materials/honey/brick/honeystonebrick.matitem|/glitchDescription": {
-   "cs": "Oslněně. Medokámen byl vyroben do okouzlujících cihel.",
+   "cs": "Oslněně. Z medového kamene byly vyrobeny okouzlující cihly.",
    "en": "Dazzled. Honeystone has been crafted into charming bricks.",
    "status": "draft"
   },
   "/tiles/materials/honey/brick/honeystonebrick.matitem|/novakidDescription": {
-   "cs": "Sakra, ty cihly z medokamene jsou ale krásný!",
+   "cs": "Sakra, ty cihly z medového kamene jsou ale krásný!",
    "en": "Dang, if those honeystone bricks aren't the purdiest little things.",
    "status": "draft"
   },
@@ -245231,7 +245231,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/goldenplanks/goldenplank.material|/floranDescription": {
-   "cs": "Hezká dřevěná prkna.",
+   "cs": "Hezká dřevěná prknasss.",
    "en": "Pretty wood plankss.",
    "status": "draft"
   },
@@ -245256,7 +245256,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/goldenplanks/goldenplank.matitem|/floranDescription": {
-   "cs": "Hezká dřevěná prkna.",
+   "cs": "Hezká dřevěná prknasss.",
    "en": "Pretty wood plankss.",
    "status": "draft"
   },
@@ -245326,7 +245326,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/goldenwoodbridge.material|/floranDescription": {
-   "cs": "Hezké dřevo je pevné.",
+   "cs": "Hezké dřevo jessst pevné.",
    "en": "Pretty wood iss strong.",
    "status": "draft"
   },
@@ -245351,7 +245351,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/goldenwoodpanelling.material|/floranDescription": {
-   "cs": "Hezké dřevěné panely na ozdobu.",
+   "cs": "Hezké dřevěné panelysss na ozdobu.",
    "en": "Pretty wood panelss for decoration.",
    "status": "draft"
   },
@@ -245376,7 +245376,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/goldenwoodplatform.material|/floranDescription": {
-   "cs": "Hezké dřevěné plošiny.",
+   "cs": "Hezké dřevěné plošinysss.",
    "en": "Pretty wood platformsss.",
    "status": "draft"
   },
@@ -245401,7 +245401,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/honeycrystalblock.material|/floranDescription": {
-   "cs": "Lesklý blok.",
+   "cs": "Lesssklý blok.",
    "en": "Ssshiny block.",
    "status": "draft"
   },
@@ -245421,7 +245421,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/honeystone.material|/floranDescription": {
-   "cs": "Hladké zlaté kameny vonějí jako med.",
+   "cs": "Hladké zlaté kamenysss vonějí jako med.",
    "en": "Gold ssmooth sstoness ssmell like honey.",
    "status": "draft"
   },
@@ -245466,7 +245466,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/treatedgoldenwood.material|/floranDescription": {
-   "cs": "Dřevo vypadá legračně. Jako zlato?",
+   "cs": "Dřevo vypadá legračněsss. Jako zlato?",
    "en": "Wood lookss funny. Like gold?",
    "status": "draft"
   },
@@ -245491,7 +245491,7 @@
    "status": "draft"
   },
   "/tiles/materials/honey/unrefinedgoldenwood.material|/floranDescription": {
-   "cs": "Nepobodané dřevo je hezké.",
+   "cs": "Nepobodané dřevo jessst hezké.",
    "en": "Unssstabbed wood is pretty.",
    "status": "draft"
   },
@@ -245731,7 +245731,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightcrosshatch.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -245756,7 +245756,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightfence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -245766,7 +245766,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightfence.material|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -245781,7 +245781,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightfullwood1.material|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -245806,7 +245806,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightornateflooring.material|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -245831,7 +245831,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightornatetiles.material|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -245856,7 +245856,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightornatewall.material|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -245941,7 +245941,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightwoodbridge.material|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -245966,7 +245966,7 @@
    "status": "draft"
   },
   "/tiles/materials/lightwood/fulightwoodenwindow1.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -246211,7 +246211,7 @@
    "status": "draft"
   },
   "/tiles/materials/moderntile.material|/floranDescription": {
-   "cs": "Lesklá dlaždice.",
+   "cs": "Lesssklá dlaždice.",
    "en": "Sshiny tile.",
    "status": "draft"
   },
@@ -246446,7 +246446,7 @@
    "status": "draft"
   },
   "/tiles/materials/nightarsupport.material|/floranDescription": {
-   "cs": "Nosník.",
+   "cs": "Sssnosník.",
    "en": "Ssupport beam.",
    "status": "draft"
   },
@@ -246471,7 +246471,7 @@
    "status": "draft"
   },
   "/tiles/materials/nightarsupport2.material|/floranDescription": {
-   "cs": "Nosník.",
+   "cs": "Sssnosník.",
    "en": "Ssupport beam.",
    "status": "draft"
   },
@@ -246546,7 +246546,7 @@
    "status": "draft"
   },
   "/tiles/materials/panelwood.material|/floranDescription": {
-   "cs": "Podivné dřevěné panely na ozdobu.",
+   "cs": "Podivné dřevěné panelysss na ozdobu.",
    "en": "Sstrange wood panelss for decoration.",
    "status": "draft"
   },
@@ -246591,7 +246591,7 @@
    "status": "draft"
   },
   "/tiles/materials/peglaci/peglacicablenexus.material|/floranDescription": {
-   "cs": "Vypadá to jako hromada lesklých liánnn.",
+   "cs": "Vypadá to jako hromada lesklých liánsss.",
    "en": "Looksss like a bunch of shiny vines.",
    "status": "draft"
   },
@@ -246641,7 +246641,7 @@
    "status": "draft"
   },
   "/tiles/materials/peglaci/peglacihorcable.material|/floranDescription": {
-   "cs": "Lesklé liány.",
+   "cs": "Lesssklé liány.",
    "en": "Ssshiny vines.",
    "status": "draft"
   },
@@ -246681,7 +246681,7 @@
    "status": "draft"
   },
   "/tiles/materials/peglaci/peglacilightcable.material|/floranDescription": {
-   "cs": "Jasné lesskleé liány.",
+   "cs": "Jasné lesssklé liány.",
    "en": "Bright sshiny vines.",
    "status": "draft"
   },
@@ -246701,7 +246701,7 @@
    "status": "draft"
   },
   "/tiles/materials/peglaci/peglacimetalblock.material|/floranDescription": {
-   "cs": "Bodlavý kovový blok. Studený.",
+   "cs": "Osssnatý kovový blok. Studený.",
    "en": "Ssspiky metal block. Cold.",
    "status": "draft"
   },
@@ -246791,7 +246791,7 @@
    "status": "draft"
   },
   "/tiles/materials/peglaci/peglacivertcable.material|/floranDescription": {
-   "cs": "Lesklé liány.",
+   "cs": "Lesssklé liány.",
    "en": "Ssshiny vines.",
    "status": "draft"
   },
@@ -246911,7 +246911,7 @@
    "status": "draft"
   },
   "/tiles/materials/plaidwallpaper.material|/floranDescription": {
-   "cs": "Tapeta s mnoha malými proužky.",
+   "cs": "Tapeta s mnoha malými pruhysss.",
    "en": "Wallpaper with lots of little sstripes.",
    "status": "draft"
   },
@@ -247281,7 +247281,7 @@
    "status": "draft"
   },
   "/tiles/materials/rawwood/furawornateflooring.material|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -247306,7 +247306,7 @@
    "status": "draft"
   },
   "/tiles/materials/rawwood/furawornatetiles.material|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -247331,7 +247331,7 @@
    "status": "draft"
   },
   "/tiles/materials/rawwood/furawornatewall.material|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -247626,7 +247626,7 @@
    "status": "draft"
   },
   "/tiles/materials/retexredsandstone.material|/floranDescription": {
-   "cs": "Pískovec.",
+   "cs": "Pískovecsss.",
    "en": "Sssandstone.",
    "status": "draft"
   },
@@ -247646,7 +247646,7 @@
    "status": "draft"
   },
   "/tiles/materials/retexrock12.material|/floranDescription": {
-   "cs": "Kameny.",
+   "cs": "Kamenysss.",
    "en": "Rocksss.",
    "status": "draft"
   },
@@ -247676,7 +247676,7 @@
    "status": "draft"
   },
   "/tiles/materials/retexrock17.material|/floranDescription": {
-   "cs": "Kameny.",
+   "cs": "Kamenysss.",
    "en": "Rocksss.",
    "status": "draft"
   },
@@ -247716,7 +247716,7 @@
    "status": "draft"
   },
   "/tiles/materials/retexsandstone01.material|/floranDescription": {
-   "cs": "Pískovec.",
+   "cs": "Pískovecsss.",
    "en": "Sssandstone.",
    "status": "draft"
   },
@@ -247776,7 +247776,7 @@
    "status": "draft"
   },
   "/tiles/materials/richwood.material|/floranDescription": {
-   "cs": "Hladké dřevo.",
+   "cs": "Hladké dřevosss.",
    "en": "Sssmooth wood.",
    "status": "draft"
   },
@@ -247871,7 +247871,7 @@
    "status": "draft"
   },
   "/tiles/materials/shojilattice.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -248146,7 +248146,7 @@
    "status": "draft"
   },
   "/tiles/materials/skath/slopedtethydeplating.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
@@ -248176,7 +248176,7 @@
    "status": "draft"
   },
   "/tiles/materials/slime2.material|/glitchDescription": {
-   "cs": "Váhání. Vulgární, slizký blok.",
+   "cs": "Váhavě. Vulgární, slizký blok.",
    "en": "Hesitation. A vulgar, slimy block.",
    "status": "draft"
   },
@@ -248276,7 +248276,7 @@
    "status": "draft"
   },
   "/tiles/materials/slopednightarblock.material|/floranDescription": {
-   "cs": "Záhadné blokyyy.",
+   "cs": "Záhadné blokysss.",
    "en": "Myssteriouss  Blocksss.",
    "status": "draft"
   },
@@ -248361,7 +248361,7 @@
    "status": "draft"
   },
   "/tiles/materials/spidersilkblockmik.material|/floranDescription": {
-   "cs": "Pavouci dělají skvělé sítě!",
+   "cs": "Pavoucisss dělají skvělé sítě!",
    "en": "Ssspidersss make great websss!",
    "status": "draft"
   },
@@ -248376,7 +248376,7 @@
    "status": "draft"
   },
   "/tiles/materials/springvines.material|/floranDescription": {
-   "cs": "Floran má rád liány.",
+   "cs": "Floran má rád liánysss.",
    "en": "Floran like vinesss.",
    "status": "draft"
   },
@@ -248761,7 +248761,7 @@
    "status": "draft"
   },
   "/tiles/materials/treatedwood/futreatedcrosshatch.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -248786,7 +248786,7 @@
    "status": "draft"
   },
   "/tiles/materials/treatedwood/futreatedfence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -248796,7 +248796,7 @@
    "status": "draft"
   },
   "/tiles/materials/treatedwood/futreatedfence.material|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -248811,7 +248811,7 @@
    "status": "draft"
   },
   "/tiles/materials/treatedwood/futreatedfullwood1.material|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -248846,7 +248846,7 @@
    "status": "draft"
   },
   "/tiles/materials/treatedwood/futreatedwoodenwindow1.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -249026,7 +249026,7 @@
    "status": "draft"
   },
   "/tiles/materials/weathered wood/weatheredhorizontal.material|/floranDescription": {
-   "cs": "Ozdobná dřevěná prkna.",
+   "cs": "Ozdobná dřevěná prknasss.",
    "en": "Fancy wood plankss.",
    "status": "draft"
   },
@@ -249071,7 +249071,7 @@
    "status": "draft"
   },
   "/tiles/materials/weathered wood/weatheredvertical.material|/floranDescription": {
-   "cs": "Ozdobná dřevěná prkna.",
+   "cs": "Ozdobná dřevěná prknasss.",
    "en": "Fancy wood plankss.",
    "status": "draft"
   },
@@ -249116,7 +249116,7 @@
    "status": "draft"
   },
   "/tiles/materials/windows/copperwindowdim.material|/floranDescription": {
-   "cs": "Okna z mědi.",
+   "cs": "Měděná oknasss.",
    "en": "Windowsss made from copper.",
    "status": "draft"
   },
@@ -249141,7 +249141,7 @@
    "status": "draft"
   },
   "/tiles/materials/windows/copperwindowlit.material|/floranDescription": {
-   "cs": "Okna z mědi.",
+   "cs": "Měděná oknasss.",
    "en": "Windowsss made from copper.",
    "status": "draft"
   },
@@ -249166,7 +249166,7 @@
    "status": "draft"
   },
   "/tiles/materials/windows/crosshatchdim.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -249191,7 +249191,7 @@
    "status": "draft"
   },
   "/tiles/materials/windows/crosshatchlit.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -249266,7 +249266,7 @@
    "status": "draft"
   },
   "/tiles/materials/windows/woodenwindow1dim.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -249291,7 +249291,7 @@
    "status": "draft"
   },
   "/tiles/materials/windows/woodenwindow1lit.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -249391,7 +249391,7 @@
    "status": "draft"
   },
   "/tiles/platforms/aenplatform.material|/floranDescription": {
-   "cs": "Hvězdné dřevěné plošiny.",
+   "cs": "Hvězdné dřevěné plošinysss.",
    "en": "Sstarry wood platformsss.",
    "status": "draft"
   },
@@ -249401,7 +249401,7 @@
    "status": "draft"
   },
   "/tiles/platforms/aenplatform.material|/novakidDescription": {
-   "cs": "Prostě plošina ze hvězdného dřeva.",
+   "cs": "Prostě plošina z hvězdného dřeva.",
    "en": "Just a platform made outta star wood.",
    "status": "draft"
   },
@@ -249531,7 +249531,7 @@
    "status": "draft"
   },
   "/tiles/platforms/fu_copperladder.material|/floranDescription": {
-   "cs": "Žebřík je z lesssklé mědi.",
+   "cs": "Žebřík jessst z lesssklé mědi.",
    "en": "Ladder iss made from sshiny copper.",
    "status": "draft"
   },
@@ -249556,7 +249556,7 @@
    "status": "draft"
   },
   "/tiles/platforms/fu_copperplatform.material|/floranDescription": {
-   "cs": "Plošiny z mědi a tmavého kovu.",
+   "cs": "Plošinysss z mědi a tmavého kovu.",
    "en": "Platformss made from copper and dark metal.",
    "status": "draft"
   },
@@ -249626,7 +249626,7 @@
    "status": "draft"
   },
   "/tiles/platforms/fudarkwoodenplatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },
@@ -249651,7 +249651,7 @@
    "status": "draft"
   },
   "/tiles/platforms/fudynastwoodenplatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },
@@ -249676,7 +249676,7 @@
    "status": "draft"
   },
   "/tiles/platforms/fulightwoodenplatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },
@@ -249701,7 +249701,7 @@
    "status": "draft"
   },
   "/tiles/platforms/furawwoodenplatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },
@@ -249746,12 +249746,12 @@
    "status": "draft"
   },
   "/tiles/platforms/nightarsplatform.material|/floranDescription": {
-   "cs": "Pevná plošina.",
+   "cs": "Sssilná plošina.",
    "en": "Sstrong platform.",
    "status": "draft"
   },
   "/tiles/platforms/nightarsplatform.material|/glitchDescription": {
-   "cs": "Ohromeně. Vypadá to chladně, a přitom účinně",
+   "cs": "Ohromeně. Vypadá to stylově, a přitom účinně",
    "en": "Impressed. This looks cool yet efficient",
    "status": "draft"
   },

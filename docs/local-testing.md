@@ -50,6 +50,28 @@ pošli agentovi (vlož do chatu). Ak je výstup prázdny, mod sa nenačítal, po
 Čo z logu rozhodne: universe backend (4.2 economy docu), či idú súbory,
 tvar merchant hooku, kde beží day tick. Viď `docs/economy-system.md` 6.5 a Q3 README.
 
+### Výsledky z logu jedným príkazom
+
+Po teste (hra ukončená) namiesto ručného prepisu:
+
+```
+python3 tools/local_dev.py results [--log <súbor>] [--out <priečinok>] [--force]
+```
+
+Prečíta `starbound.log` aj rotované `starbound.log.1..N` (od najstaršieho), vyberie riadky
+`[SB2_TEST_Q1]`, `[SB2_TEST_Q1_XW]`, `[SB2_TEST_Q2]`, `[SB2_TEST_Q3]`, `[SB2_TERMINAL]`,
+`[SB2_MARKET]`, `[SB2_MARKET_PANE]`, `[SB2_I18N]` a `[Error]` riadky s `sb2_`, `/objects/sb2`,
+`sb2_fu_cs` alebo `Failed to find callback`. Každému kroku (Q1 size sweep, nil, LOGTRUNC, cross-world
+kroky 1-4 a scope, Q2 assetJson/io/chunky/reload, cleanup, Q3b, M3 Seed demo, chyby terminálu, i18n)
+priradí PASS / FAIL / NOT RUN podľa kritérií v README prototypov a v
+`docs/tasks/local-agent-m0-m3.md`; kde kritérium nie je v logu (Q3a/Q3c, font, stĺpce, Q3d) alebo
+je nedefinované, dá `NEEDS REVIEW` a surové hodnoty. Ak je v logu viac behov, použije posledný.
+
+Výstup: `prototypes/results/m0_m3_results.md` (človek, s úryvkami z logu pri každom kroku) a
+`m0_m3_results.json` (`schema_version` 1). Existujúce súbory neprepíše: pridá časovú príponu
+(`m0_m3_results_YYYYMMDD-HHMMSS.*`), prepis iba s `--force`. Ak log chýba alebo neobsahuje
+žiadny SB2 riadok, skončí chybou. Test samotného nástroja: `python3 tools/test_collect_results.py`.
+
 ## 3. M3: terminál sb2_market
 
 Pri prvom položení terminálu beží kontrola závislosti na FU. Ak v logu vidíš `[SB2] FATAL: missing hard dependency: FrackinUniverse`, hra FU nenačítala (alebo FU presunul všetky súbory z `mod/configs/sb2_dependencies.config`); pošli ten riadok.

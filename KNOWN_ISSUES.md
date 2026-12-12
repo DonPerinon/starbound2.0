@@ -9,6 +9,8 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 | KI-003 | P2 | `sb2_fu_cs` | Texty natvrdo v Lua kóde FU ostávajú anglicky, JSON patch ich nepreloží. Preložené vlastnou kópiou: výskumný strom, S.A.I.L. (`newSail.lua`), `questList.lua`, `fu_upgradetable.lua`, stanice (`spaceStation.lua`), mech palivo (`mechfuel.lua`). Zostáva napr. `kheAA_routerGui.lua`, racializer, `fu_crewoverflow.lua` a engine („Common“, „2-Handed“). | otvorené, ďalšie kópie podľa vzoru `mod_fu_cs/zb/newSail/newSail.lua` |
 | KI-004 | P2 | `sb2_fu_cs` | Neoverené: ako hra zvláda patche na súbory Arcany / Elithian, keď hráč tieto mody nemá (ignoruje, alebo plní log chybami). | čaká na in-game test s vypnutou Arcanou |
 | KI-005 | P3 | `sb2_fu_cs` | Celý preklad je `draft`; štylistické nezrovnalosti sú pravdepodobné, kým neprebehne kontrola v hre a prepnutie na `done`. | priebežne |
+| KI-008 | P1 | `sb2_faction_state` | Zoznam frakcií sa skopíruje do savu pri vzniku vesmíru a potom sa nezosúlaďuje s configom. Frakcia pridaná neskôr (mod, update) nikdy nekoná; ak získa vplyv cez `home_races`, cesta blokáda/vojna môže spadnúť na nil frakcii. Odstránená frakcia zhodí `sb2_faction_economy` a view chybou „unknown faction“. Zistené z kódu pri písaní `docs/MODDING.md`, netestované. | otvorené, migrácia/zosúladenie frakcií pri načítaní stavu (M8 napojenie) |
+| KI-009 | P3 | `sb2_i18n` testy | `sb2_i18n_test` kontroluje rovnaké kľúče len pre `market.*` a texty pravidiel R1/R6, nie celé balíky, hoci CLAUDE.md tvrdí opak. Chýbajúci kľúč v jednom jazyku by test nezachytil. | otvorené, rozšíriť test na všetky kľúče |
 
 ## Vyriešené
 

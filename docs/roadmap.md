@@ -123,11 +123,11 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | M1 | `docs/trade-flow-v01.md`: scheduler konvojov, inbox, znamienko trade flow (rozhodnuté: príchod znižuje cenu) | **hotové** | – | agent |
 | M2 | `sb2_faction_rules.lua` + `sb2_faction_state.lua` + `sb2_factions.config`, testy podľa influence 9.1; jazyková vrstva `sb2_i18n` | **hotové** | – | agent |
 | M3 | In-game test terminálu `sb2_market` | **čaká** | M0 nie, stačí nainštalovať mod | autor |
-| M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | nie | M0 | agent |
+| M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | varianty pripravené v `docs/m4-decision-options.md`, výber čaká na M0 | M0 | agent |
 | M5 | Universe backend + day tick host + `sb2_economy_day` | čisté jadro `sb2_economy_day` **hotové** (abstraktný backend), skutočný backend a host čakajú | M0, M4 | agent |
 | M6 | Merchant hook (tvar podľa Q3), fallback cez terminál | nie | M0, M4 | agent |
 | M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | čisté jadro **hotové** (62 kontrol), napojenie na day tick čaká | M1, M5 | agent |
-| M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | čisté jadro `sb2_faction_economy` **hotové** (blokáda, vojna), terminál čaká | M2, M5 | agent |
+| M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | čisté jadro `sb2_faction_economy` **hotové** (blokáda, vojna); záložka Frakcie v termináli `sb2_market` **hotová** (`sb2_faction_view`, `sb2_faction_panel`, demo dáta); napojenie na storage čaká | M2, M5 | agent |
 | M9 | `KNOWN_ISSUES.md` (založený), 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
 | T0 | Nástroj `tools/fu_i18n/` (extrakcia, generovanie patchov, test), skeleton `mod_fu_cs/` | **hotové** | – | agent |
 | T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | draft hotový (in-game kontrola čaká) | – | autor + agent |
@@ -135,6 +135,8 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | T3 | Questy, codex, rádio, statusy, UI (3 173 položiek) | draft hotový | – | agent |
 | T3b | Rozšírená extrakcia FU: dialógy, codex, UI, S.A.I.L. (+9 063 položiek, FU spolu 50 432) | draft hotový (lokálna session) | – | autor + agent |
 | T4 | Základná hra `vanilla_cs.json` (40 657), Arcana (10 325), Elithian Races (21 559); UTF-8 S.A.I.L. typer | draft hotový (lokálna session) | – | autor + agent |
+| T5 | Korektúra (UI, questy, S.A.I.L., dialógy, kódex, popisy, názvy), tooltipy a kategórie, české texty v Lua kópiách FU (7 súborov), dohodnuté pojmy v glosári | **hotové** ako draft; rasové popisy objektov (~26 500) bez korektúry | – | agent |
+| T6 | In-game kontrola prekladu, rozhodnutia v `translations/review_cs.md`, prepnutie na `done` | čaká | – | autor |
 
 M1, M2, T0 a celý preklad T1–T3 (draft) sú hotové. Čo ide hneď: M0 a M3 (autor) a in-game kontrola prekladu (`install`). Všetko ostatné stojí za M0.
 

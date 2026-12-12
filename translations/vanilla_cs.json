@@ -29236,7 +29236,7 @@
    "status": "draft"
   },
   "/dungeons/space/playerstation/parts.config|/parts/cornerNE/description": {
-   "cs": "Zakřivená chodba s rozšiřovacími sloty na sever a východ.",
+   "cs": "Rohová chodba s rozšiřovacími sloty na sever a východ.",
    "en": "A corner shaped passage, with north and east-facing expansion slots.",
    "status": "draft"
   },
@@ -29246,7 +29246,7 @@
    "status": "draft"
   },
   "/dungeons/space/playerstation/parts.config|/parts/cornerNW/description": {
-   "cs": "Zakřivená chodba s rozšiřovacími sloty na západ a sever.",
+   "cs": "Rohová chodba s rozšiřovacími sloty na západ a sever.",
    "en": "A corner shaped passage, with west and north-facing expansion slots.",
    "status": "draft"
   },
@@ -29256,7 +29256,7 @@
    "status": "draft"
   },
   "/dungeons/space/playerstation/parts.config|/parts/cornerSE/description": {
-   "cs": "Zakřivená chodba s rozšiřovacími sloty na jih a východ.",
+   "cs": "Rohová chodba s rozšiřovacími sloty na jih a východ.",
    "en": "A corner shaped passage, with south and east-facing expansion slots.",
    "status": "draft"
   },
@@ -29266,7 +29266,7 @@
    "status": "draft"
   },
   "/dungeons/space/playerstation/parts.config|/parts/cornerSW/description": {
-   "cs": "Zakřivená chodba s rozšiřovacími sloty na západ a jih.",
+   "cs": "Rohová chodba s rozšiřovacími sloty na západ a jih.",
    "en": "A corner shaped passage, with west and south-facing expansion slots.",
    "status": "draft"
   },
@@ -33456,12 +33456,12 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/generic/blinkexplosion/blinkexplosion.weaponability|/ability/name": {
-   "cs": "Výbuch blinku",
+   "cs": "Výbuch Blinku",
    "en": "Blink Explosion",
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/generic/blinkslash/blinkslash.weaponability|/ability/name": {
-   "cs": "Sek blinku",
+   "cs": "Sek Blinku",
    "en": "Blink Slash",
    "status": "draft"
   },
@@ -43721,7 +43721,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/bug": {
-   "cs": "Brouk",
+   "cs": "Hmyz",
    "en": "Bug",
    "status": "draft"
   },
@@ -50246,7 +50246,7 @@
    "status": "draft"
   },
   "/items/materials/alienrock.matitem|/florandescription": {
-   "cs": "Floran ssi libují v podivných kamenech.",
+   "cs": "Floran ssi libuje v podivných kamenech.",
    "en": "Floran like sstrange rocks.",
    "status": "draft"
   },
@@ -50256,7 +50256,7 @@
    "status": "draft"
   },
   "/items/materials/alienrock.matitem|/novakiddescription": {
-   "cs": "Nějakej mimozemskej kámen, co.",
+   "cs": "Nějakej mimozemskej kámen.",
    "en": "Some kinda alien lookin' rock.",
    "status": "draft"
   },
@@ -50281,7 +50281,7 @@
    "status": "draft"
   },
   "/items/materials/alienstripedwood.matitem|/novakiddescription": {
-   "cs": "Tohle dřevo je celý pruhovaný, parťáku.",
+   "cs": "Tohle dřevo je celé pruhované.",
    "en": "This here wood's all covered in stripes.",
    "status": "draft"
   },
@@ -50321,7 +50321,7 @@
    "status": "draft"
   },
   "/items/materials/ancientbrick.matitem|/florandescription": {
-   "cs": "Prastaré vyřezávané cihly.",
+   "cs": "Prastaré vyřezávané cihlyss.",
    "en": "Ancient carved brickss.",
    "status": "draft"
   },
@@ -50346,7 +50346,7 @@
    "status": "draft"
   },
   "/items/materials/ancientplatform.matitem|/florandescription": {
-   "cs": "Plošina z podivné technologie.",
+   "cs": "Plošina z podivné technologiess.",
    "en": "Platform made with sstrange technology.",
    "status": "draft"
   },
@@ -50376,12 +50376,12 @@
    "status": "draft"
   },
   "/items/materials/apexshipdetails.matitem|/glitchdescription": {
-   "cs": "Jistě. Tato kovová zeď byla vyztužena pevnými šrouby.",
+   "cs": "Bezpečně. Tato kovová zeď byla vyztužena pevnými šrouby.",
    "en": "Secure. This metal wall has been reinforced with strong bolts.",
    "status": "draft"
   },
   "/items/materials/apexshipdetails.matitem|/novakiddescription": {
-   "cs": "Pevně vypadající zeď z kovu.",
+   "cs": "Kovová zeď, vypadá pevně.",
    "en": "Strong lookin' wall made from metal.",
    "status": "draft"
   },
@@ -50471,7 +50471,7 @@
    "status": "draft"
   },
   "/items/materials/ash.matitem|/florandescription": {
-   "cs": "Velká hromada popelů.",
+   "cs": "Velká hromada popelu.",
    "en": "Big bunch of ashess.",
    "status": "draft"
   },
@@ -50556,7 +50556,7 @@
    "status": "draft"
   },
   "/items/materials/aztectech.matitem|/novakiddescription": {
-   "cs": "Pevně vypadající cihly celé pomalované symboly.",
+   "cs": "Pevné cihly, celé pomalované symboly.",
    "en": "Sturdy lookin' bricks all marked up with symbols.",
    "status": "draft"
   },
@@ -50576,7 +50576,7 @@
    "status": "draft"
   },
   "/items/materials/bamboo.matitem|/glitchdescription": {
-   "cs": "Doufající. Barva bambusu značí, že byl nařezán nedávno.",
+   "cs": "Nadějně. Barva bambusu značí, že byl nařezán nedávno.",
    "en": "Hopeful. The bamboo colour indicates it was cut recently.",
    "status": "draft"
   },
@@ -50601,7 +50601,7 @@
    "status": "draft"
   },
   "/items/materials/bambooplatform.matitem|/glitchdescription": {
-   "cs": "Doufající. Tato bambusová plošina je neuvěřitelně pevná.",
+   "cs": "Nadějně. Tato bambusová plošina je neuvěřitelně pevná.",
    "en": "Hopeful. This bamboo platform is incredibly strong.",
    "status": "draft"
   },
@@ -50621,7 +50621,7 @@
    "status": "draft"
   },
   "/items/materials/bars.matitem|/florandescription": {
-   "cs": "Ssilné kovové prutyy.",
+   "cs": "Ssilné kovové tyčess.",
    "en": "Sstrong metal barsss.",
    "status": "draft"
   },
@@ -50631,7 +50631,7 @@
    "status": "draft"
   },
   "/items/materials/bars.matitem|/novakiddescription": {
-   "cs": "Pevně vypadající kovový mříže.",
+   "cs": "Nějaký pevný kovový mříže.",
    "en": "Some strong lookin' metal bars.",
    "status": "draft"
   },
@@ -50696,7 +50696,7 @@
    "status": "draft"
   },
   "/items/materials/biorock2.matitem|/florandescription": {
-   "cs": "Modré kamenyss slabě zářííss.",
+   "cs": "Modré kamenyss slabě sssvítí.",
    "en": "Blue rockss faintly glow.",
    "status": "draft"
   },
@@ -50746,7 +50746,7 @@
    "status": "draft"
   },
   "/items/materials/blaststone.matitem|/florandescription": {
-   "cs": "Ssostré kameny jsou ssilné.",
+   "cs": "Ostré kamenyss jsou ssilné.",
    "en": "Ssharp rockss are sstrong.",
    "status": "draft"
   },
@@ -51146,7 +51146,7 @@
    "status": "draft"
   },
   "/items/materials/cobblestonebrick.matitem|/florandescription": {
-   "cs": "Hladké kostkové cihlyss.",
+   "cs": "Hladké dlažební cihlyss.",
    "en": "Ssmooth cobblessstone brickss.",
    "status": "draft"
   },
@@ -51271,7 +51271,7 @@
    "status": "draft"
   },
   "/items/materials/copperblock.matitem|/florandescription": {
-   "cs": "Měděné blokyss jako strojní kola.",
+   "cs": "Měděné blokyss jako strojní ozubená kola.",
    "en": "Copper blockss like machine gearss.",
    "status": "draft"
   },
@@ -51321,7 +51321,7 @@
    "status": "draft"
   },
   "/items/materials/copperladder.matitem|/florandescription": {
-   "cs": "Žebřík je z lesssklé mědi.",
+   "cs": "Žebřík jessst z lesssklé mědi.",
    "en": "Ladder iss made from sshiny copper.",
    "status": "draft"
   },
@@ -51396,7 +51396,7 @@
    "status": "draft"
   },
   "/items/materials/copperwindow.matitem|/florandescription": {
-   "cs": "Okna z mědi.",
+   "cs": "Měděná oknasss.",
    "en": "Windowsss made from copper.",
    "status": "draft"
   },
@@ -51446,7 +51446,7 @@
    "status": "draft"
   },
   "/items/materials/crosshatch.matitem|/florandescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -51506,7 +51506,7 @@
    "status": "draft"
   },
   "/items/materials/darksmoothstone.matitem|/novakiddescription": {
-   "cs": "Tmavě vypadající kamenná cihla.",
+   "cs": "Tmavá kamenná cihla.",
    "en": "A dark lookin' stone brick.",
    "status": "draft"
   },
@@ -51626,7 +51626,7 @@
    "status": "draft"
   },
   "/items/materials/dirt.matitem|/novakiddescription": {
-   "cs": "Špinavě vypadající hlína.",
+   "cs": "Špinavá hlína.",
    "en": "Dirty lookin' dirt.",
    "status": "draft"
   },
@@ -51676,7 +51676,7 @@
    "status": "draft"
   },
   "/items/materials/drysand.matitem|/novakiddescription": {
-   "cs": "Suše vypadající slisovanej písek.",
+   "cs": "Suchý slisovanej písek.",
    "en": "Dry lookin' packed sand.",
    "status": "draft"
   },
@@ -51721,12 +51721,12 @@
    "status": "draft"
   },
   "/items/materials/fadedblocks.matitem|/glitchdescription": {
-   "cs": "Dedukující. Tyto vybledlé cihly byly uhlazeny během času.",
+   "cs": "Dedukčně. Tyto vybledlé cihly byly uhlazeny během času.",
    "en": "Deductive. These faded bricks have been smoothed by the passage of time.",
    "status": "draft"
   },
   "/items/materials/fadedblocks.matitem|/novakiddescription": {
-   "cs": "Pár hladce vypadajících cihel.",
+   "cs": "Pár hladkých cihel.",
    "en": "Some smooth lookin' bricks.",
    "status": "draft"
   },
@@ -51741,7 +51741,7 @@
    "status": "draft"
   },
   "/items/materials/fence.matitem|/florandescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -51751,7 +51751,7 @@
    "status": "draft"
   },
   "/items/materials/fence.matitem|/novakiddescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -51801,7 +51801,7 @@
    "status": "draft"
   },
   "/items/materials/floweryblock.matitem|/novakiddescription": {
-   "cs": "Pár jasně vypadajících kytek.",
+   "cs": "Pár jasnejch kytek.",
    "en": "Some bright lookin' flowers.",
    "status": "draft"
   },
@@ -51866,7 +51866,7 @@
    "status": "draft"
   },
   "/items/materials/fullwood1.matitem|/florandescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -51896,7 +51896,7 @@
    "status": "draft"
   },
   "/items/materials/fullwood2.matitem|/glitchdescription": {
-   "cs": "Neutrální. Nezpracované dřevo.",
+   "cs": "Neutrálně. Nezpracované dřevo.",
    "en": "Neutral. Unrefined wood.",
    "status": "draft"
   },
@@ -52021,7 +52021,7 @@
    "status": "draft"
   },
   "/items/materials/goldblock.matitem|/novakidDescription": {
-   "cs": "Jééé! Lesklý bloky z ryzího zlata!",
+   "cs": "Jíhá! Lesklý bloky z ryzího zlata!",
    "en": "Yeehaw! Shiny blocks of solid gold!",
    "status": "draft"
   },
@@ -52156,7 +52156,7 @@
    "status": "draft"
   },
   "/items/materials/hazard.matitem|/florandescription": {
-   "cs": "Tyhle pruhy znamenají pozor.",
+   "cs": "Tyhlesss pruhy znamenají pozor.",
    "en": "Thesse sstripes mean caution.",
    "status": "draft"
   },
@@ -52386,7 +52386,7 @@
    "status": "draft"
   },
   "/items/materials/jellyblock.matitem|/glitchdescription": {
-   "cs": "Nepříjemně dotčený. Nelíbí se mi, jak se tento rosol třese.",
+   "cs": "Nepříjemně. Nelíbí se mi, jak se tento rosol třese.",
    "en": "Uncomfortable. I dislike the way this jelly jiggles.",
    "status": "draft"
   },
@@ -52516,7 +52516,7 @@
    "status": "draft"
   },
   "/items/materials/limestone.matitem|/novakiddescription": {
-   "cs": "Nějakej křídově vypadající vápenec.",
+   "cs": "Nějakej křídovitej vápenec.",
    "en": "Some chalky lookin' limestone.",
    "status": "draft"
   },
@@ -52531,12 +52531,12 @@
    "status": "draft"
   },
   "/items/materials/log.matitem|/florandescription": {
-   "cs": "Floran má rád dřevěné srubové zdiii.",
+   "cs": "Floran má rád dřevěné srubové zdisss.",
    "en": "Floran likess wooden log wallss.",
    "status": "draft"
   },
   "/items/materials/log.matitem|/glitchdescription": {
-   "cs": "Ohromen. Tyto klády do sebe těsně zapadají a jsou účinné pro stavbu.",
+   "cs": "Ohromeně. Tyto klády do sebe těsně zapadají a jsou účinné pro stavbu.",
    "en": "Impressed. These logs fit together closely and are effective for building.",
    "status": "draft"
   },
@@ -52666,7 +52666,7 @@
    "status": "draft"
   },
   "/items/materials/mediummetal.matitem|/novakiddescription": {
-   "cs": "Pár hladce vypadajících bloků z wolframu.",
+   "cs": "Pár hladkých bloků z wolframu.",
    "en": "Some smooth lookin' blocks made outta tungsten.",
    "status": "draft"
   },
@@ -52766,7 +52766,7 @@
    "status": "draft"
   },
   "/items/materials/modernplatform.matitem|/novakiddescription": {
-   "cs": "Pár parádně vypadajících kovových plošin.",
+   "cs": "Pár parádních kovových plošin.",
    "en": "Some fancy lookin' metal platforms.",
    "status": "draft"
   },
@@ -52811,12 +52811,12 @@
    "status": "draft"
   },
   "/items/materials/moonrock.matitem|/glitchdescription": {
-   "cs": "Dedukující. Tento kámen je měsíční povahy.",
+   "cs": "Dedukčně. Tento kámen je měsíční povahy.",
    "en": "Deductive. This rock is lunar in nature.",
    "status": "draft"
   },
   "/items/materials/moonrock.matitem|/novakiddescription": {
-   "cs": "Pár suše a prašně vypadajících měsíčních kamenů.",
+   "cs": "Pár suchých a prašných měsíčních kamenů.",
    "en": "Some dry n' dusty lookin' moonrock.",
    "status": "draft"
   },
@@ -52941,7 +52941,7 @@
    "status": "draft"
   },
   "/items/materials/obsidian.matitem|/novakiddescription": {
-   "cs": "Pár černě vypadajících obsidiánových kamenů.",
+   "cs": "Pár černých obsidiánových kamenů.",
    "en": "Some black lookin' obsidian rocks.",
    "status": "draft"
   },
@@ -52956,7 +52956,7 @@
    "status": "draft"
   },
   "/items/materials/ornateflooring.matitem|/florandescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -53006,7 +53006,7 @@
    "status": "draft"
   },
   "/items/materials/ornatetiles.matitem|/florandescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -53031,7 +53031,7 @@
    "status": "draft"
   },
   "/items/materials/ornatewall.matitem|/florandescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -53116,7 +53116,7 @@
    "status": "draft"
   },
   "/items/materials/outpostplatform.matitem|/novakiddescription": {
-   "cs": "Dost divně vypadající kovová plošina.",
+   "cs": "Dost divná kovová plošina.",
    "en": "Pretty strange lookin' metal platform.",
    "status": "draft"
   },
@@ -53131,7 +53131,7 @@
    "status": "draft"
   },
   "/items/materials/outpostsupport.matitem|/florandescription": {
-   "cs": "Nosník.",
+   "cs": "Sssnosník.",
    "en": "Ssupport beam.",
    "status": "draft"
   },
@@ -53216,7 +53216,7 @@
    "status": "draft"
   },
   "/items/materials/packeddirt.matitem|/novakiddescription": {
-   "cs": "Měkce vypadající cihly z hlíny.",
+   "cs": "Měkké cihly z hlíny.",
    "en": "Soft lookin' bricks, made from dirt.",
    "status": "draft"
   },
@@ -53256,7 +53256,7 @@
    "status": "draft"
   },
   "/items/materials/pillarblock.matitem|/florandescription": {
-   "cs": "Kamenný sloup je velmi starý.",
+   "cs": "Kamenný sloup jessst velmi starý.",
    "en": "Sstone pillar iss very old.",
    "status": "draft"
   },
@@ -53331,7 +53331,7 @@
    "status": "draft"
   },
   "/items/materials/plantplatform.matitem|/florandescription": {
-   "cs": "Floran sssklouzne po sslizkém mechové plošině.",
+   "cs": "Floran sssklouzne po sslizké mechové plošině.",
    "en": "Floran sslide along sslimy mosss platform.",
    "status": "draft"
   },
@@ -53356,7 +53356,7 @@
    "status": "draft"
   },
   "/items/materials/plate.matitem|/florandescription": {
-   "cs": "Hladké lesklé kovové plátysss.",
+   "cs": "Hladké lesklé kovové deskyss.",
    "en": "Ssmooth sshiny metal platess.",
    "status": "draft"
   },
@@ -53366,7 +53366,7 @@
    "status": "draft"
   },
   "/items/materials/plate.matitem|/novakiddescription": {
-   "cs": "Nějaký hladký kovový pláty na zeď.",
+   "cs": "Nějaký hladký kovový desky na zeď.",
    "en": "Some smooth lookin' wall plates.",
    "status": "draft"
   },
@@ -53381,7 +53381,7 @@
    "status": "draft"
   },
   "/items/materials/platform.matitem|/florandescription": {
-   "cs": "Jednoduchéé dřevěné plošinyyy.",
+   "cs": "Jssednoduché dřevěné plošinysss.",
    "en": "Ssimple wood platformsss.",
    "status": "draft"
   },
@@ -53406,12 +53406,12 @@
    "status": "draft"
   },
   "/items/materials/platform2.matitem|/florandescription": {
-   "cs": "Plošiny.",
+   "cs": "Plošinysss.",
    "en": "Platformsss.",
    "status": "draft"
   },
   "/items/materials/platform2.matitem|/glitchdescription": {
-   "cs": "Neutrální. Dřevěná plošina.",
+   "cs": "Neutrálně. Dřevěná plošina.",
    "en": "Neutral. A wooden platform.",
    "status": "draft"
   },
@@ -53471,7 +53471,7 @@
    "status": "draft"
   },
   "/items/materials/pressurisedbeam.matitem|/florandescription": {
-   "cs": "Silný kovový nosník.",
+   "cs": "Sssilný kovový nosník.",
    "en": "Sstrong metal beam.",
    "status": "draft"
   },
@@ -53496,7 +53496,7 @@
    "status": "draft"
   },
   "/items/materials/pressuriseddurasteel.matitem|/florandescription": {
-   "cs": "Silný durasteelový pláty.",
+   "cs": "Ssilné durasteelové pláty.",
    "en": "Ssstrong durassteel panelling.",
    "status": "draft"
   },
@@ -53521,12 +53521,12 @@
    "status": "draft"
   },
   "/items/materials/pressurisedgirder.matitem|/florandescription": {
-   "cs": "Lesklý silný kovový nosník.",
+   "cs": "Lesklý ssilný kovový nosník.",
    "en": "Shiny sstrong metal girder.",
    "status": "draft"
   },
   "/items/materials/pressurisedgirder.matitem|/glitchdescription": {
-   "cs": "Informovaně. Nosník vyrobený pro změny tlaku. ",
+   "cs": "Informovaně. Nosník vyrobený pro změny tlaku.",
    "en": "Informed. A girder made to accommodate adjustments in pressurisation ",
    "status": "draft"
   },
@@ -53546,7 +53546,7 @@
    "status": "draft"
   },
   "/items/materials/pressurisedplatform.matitem|/florandescription": {
-   "cs": "Silné kovové plošiny jsou studené.",
+   "cs": "Ssilné kovové plošiny jsou studené.",
    "en": "Sstrong metal platformss are cold.",
    "status": "draft"
   },
@@ -53601,12 +53601,12 @@
    "status": "draft"
   },
   "/items/materials/purplecrystal.matitem|/glitchdescription": {
-   "cs": "Dojatě. Zdá se, že světlo tančí skrz tento fialový krystal.",
+   "cs": "Uchváceně. Zdá se, že světlo tančí skrz tento fialový krystal.",
    "en": "Awestruck. Light appears to dance through this purple crystal.",
    "status": "draft"
   },
   "/items/materials/purplecrystal.matitem|/novakiddescription": {
-   "cs": "Ten fialovej krystal je pěkně hezkej.",
+   "cs": "Ten fialovej krystal je fakt krásnej.",
    "en": "This purple crystal is purdy lookin'.",
    "status": "draft"
   },
@@ -53706,7 +53706,7 @@
    "status": "draft"
   },
   "/items/materials/ridgebrick.matitem|/novakiddescription": {
-   "cs": "Ty kamenný bloky jsou vyřezaný pěkně.",
+   "cs": "Ty kamenný bloky jsou pěkně vyřezaný.",
    "en": "These stone blocks carved up mighty nice.",
    "status": "draft"
   },
@@ -54026,7 +54026,7 @@
    "status": "draft"
   },
   "/items/materials/ruinsplatform.matitem|/glitchdescription": {
-   "cs": "Vyděšeně. Tato stará dřevěná plošina je staticky nespolehlivá.",
+   "cs": "Poplašeně. Tato stará dřevěná plošina je staticky nespolehlivá.",
    "en": "Alarmed. This old wooden platform is structurally unsound.",
    "status": "draft"
   },
@@ -54056,7 +54056,7 @@
    "status": "draft"
   },
   "/items/materials/rustyblock.matitem|/novakiddescription": {
-   "cs": "Ten kov je tuhle pěkně rezavej.",
+   "cs": "Tenhle kov je pěkně rezavej.",
    "en": "This here metal looks mighty rusty.",
    "status": "draft"
   },
@@ -54071,7 +54071,7 @@
    "status": "draft"
   },
   "/items/materials/rustymetal.matitem|/florandescription": {
-   "cs": "Rzí pokrytý kov.",
+   "cs": "Rzzzí pokrytý kov.",
    "en": "Russst covered metal.",
    "status": "draft"
   },
@@ -54101,12 +54101,12 @@
    "status": "draft"
   },
   "/items/materials/rustyrail.matitem|/glitchdescription": {
-   "cs": "Znepokojeně. Tyto kolejnice vypadají obnošené a zrezlé.",
+   "cs": "Znepokojeně. Tyto kolejnice vypadají opotřebované a zrezlé.",
    "en": "Concerned. These rails look worn and rusted.",
    "status": "draft"
   },
   "/items/materials/rustyrail.matitem|/novakiddescription": {
-   "cs": "Nějaký rezavě vypadající koleje, ruka by se mi k nim rovnou vozila.",
+   "cs": "Nějaký rezavý koleje, až mě svrbí, abych se na nich svezl.",
    "en": "Some rusty lookin' rails, gettin' the itch to ride 'em.",
    "status": "draft"
   },
@@ -54181,7 +54181,7 @@
    "status": "draft"
   },
   "/items/materials/sandstone.matitem|/novakiddescription": {
-   "cs": "Nějaký písčitě vypadající kameny.",
+   "cs": "Nějaký písčitý kameny.",
    "en": "Some sandy lookin' rocks.",
    "status": "draft"
   },
@@ -54246,7 +54246,7 @@
    "status": "draft"
   },
   "/items/materials/sewerpipe.matitem|/florandescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Smrdutéss kanalizační trubky.",
    "en": "Sssmelly ssewer pipess.",
    "status": "draft"
   },
@@ -54256,7 +54256,7 @@
    "status": "draft"
   },
   "/items/materials/sewerpipe.matitem|/novakiddescription": {
-   "cs": "Špinavý, ušpiněně vypadající kanalizační trubky.",
+   "cs": "Špinavý, zaneřáděný kanalizační trubky.",
    "en": "Filthy, dirty lookin' sewer pipes.",
    "status": "draft"
   },
@@ -54281,7 +54281,7 @@
    "status": "draft"
   },
   "/items/materials/shadowblock.matitem|/novakiddescription": {
-   "cs": "Pěkně tmavě vypadající kamení.",
+   "cs": "Pěkně tmavý kamení.",
    "en": "Mighty dark lookin' rocks.",
    "status": "draft"
   },
@@ -54376,7 +54376,7 @@
    "status": "draft"
   },
   "/items/materials/shroomblock.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Ačkoli je to složeno do bloku, ta houba je živá.",
+   "cs": "Zaujatě. Ačkoli je tato houba složena do bloku, stále žije.",
    "en": "Intrigued. Although assembled as a block, this mushroom is alive.",
    "status": "draft"
   },
@@ -54521,7 +54521,7 @@
    "status": "draft"
   },
   "/items/materials/slopedhullpanel.matitem|/florandescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
@@ -54546,7 +54546,7 @@
    "status": "draft"
   },
   "/items/materials/slopedinsetpanel.matitem|/florandescription": {
-   "cs": "Ten vesmírný kov vypadá silně.",
+   "cs": "Ten vesmírný kov vypadá ssilně.",
    "en": "This sspace-metal looks ssstrong.",
    "status": "draft"
   },
@@ -54671,7 +54671,7 @@
    "status": "draft"
   },
   "/items/materials/snow.matitem|/florandescription": {
-   "cs": "Studená sněhová věc.",
+   "cs": "Studená sněhová hmota.",
    "en": "Cold ssnowy sstuff.",
    "status": "draft"
   },
@@ -54706,7 +54706,7 @@
    "status": "draft"
   },
   "/items/materials/spidersilkblock.matitem|/novakiddescription": {
-   "cs": "Strašidelně vypadající pavučina.",
+   "cs": "Strašidelná pavučina.",
    "en": "A creepy lookin' spider web.",
    "status": "draft"
   },
@@ -54721,12 +54721,12 @@
    "status": "draft"
   },
   "/items/materials/stomachblock.matitem|/florandescription": {
-   "cs": "Slizké maso.",
+   "cs": "Ssslizké maso.",
    "en": "Sslimy meat.",
    "status": "draft"
   },
   "/items/materials/stomachblock.matitem|/glitchdescription": {
-   "cs": "Nesvůj. Tato slizká hmota vypadá a páchne příšerně.",
+   "cs": "Nepříjemně. Tato slizká hmota vypadá a páchne příšerně.",
    "en": "Uncomforatble. This slimy mass looks and smells terrible.",
    "status": "draft"
   },
@@ -54906,7 +54906,7 @@
    "status": "draft"
   },
   "/items/materials/temple1.matitem|/novakiddescription": {
-   "cs": "Staré bloky s nějakým vyrytím.",
+   "cs": "Staré bloky s nějakýma rytinama.",
    "en": "Ol' blocks with some sorta carvin'.",
    "status": "draft"
   },
@@ -54996,7 +54996,7 @@
    "status": "draft"
   },
   "/items/materials/tentacleblock.matitem|/florandescription": {
-   "cs": "Floran nemá rád zmítající se chapadla.",
+   "cs": "Floran nemá rád svíjející se chapadla.",
    "en": "Floran dislikess wriggling tentacless.",
    "status": "draft"
   },
@@ -55021,7 +55021,7 @@
    "status": "draft"
   },
   "/items/materials/tentaclepipe.matitem|/floranDescription": {
-   "cs": "Velká silná chapadla.",
+   "cs": "Velká ssilná chapadla.",
    "en": "Big sstrong tentacless.",
    "status": "draft"
   },
@@ -55106,7 +55106,7 @@
    "status": "draft"
   },
   "/items/materials/tombbrick2.matitem|/novakiddescription": {
-   "cs": "Pár hladce vypadajících cihel.",
+   "cs": "Pár hladkých cihel.",
    "en": "Some smooth lookin' bricks.",
    "status": "draft"
   },
@@ -55156,7 +55156,7 @@
    "status": "draft"
   },
   "/items/materials/tombbrick4.matitem|/novakiddescription": {
-   "cs": "Pevně vypadající kámen. Na dotek pěkně studenej.",
+   "cs": "Vypadá to na pevnej kámen. Na dotek pěkně studenej.",
    "en": "Strong lookin' stone. Feels mighty cold to the touch.",
    "status": "draft"
   },
@@ -55181,7 +55181,7 @@
    "status": "draft"
   },
   "/items/materials/tombbrick5.matitem|/novakiddescription": {
-   "cs": "Ty staře vypadající cihly jsou pěkně hladký.",
+   "cs": "Ty staré cihly jsou pěkně hladký.",
    "en": "These ol' lookin' bricks are mighty smooth.",
    "status": "draft"
   },
@@ -55246,7 +55246,7 @@
    "status": "draft"
   },
   "/items/materials/tungstenplatform.matitem|/florandescription": {
-   "cs": "Silné kovové plošiny.",
+   "cs": "Ssilné kovové plošiny.",
    "en": "Sstrong metal platformss.",
    "status": "draft"
   },
@@ -55271,7 +55271,7 @@
    "status": "draft"
   },
   "/items/materials/vine.matitem|/florandescription": {
-   "cs": "Liány rostou silné, stejně jako Floran.",
+   "cs": "Liány rostou ssilné jako Floran.",
    "en": "Viness grow sstrong just like Floran.",
    "status": "draft"
   },
@@ -55301,7 +55301,7 @@
    "status": "draft"
   },
   "/items/materials/wallpaper.matitem|/glitchdescription": {
-   "cs": "Zmateně. Glitche nikdy nepochopili koncept lepení tapet na zeď.",
+   "cs": "Zmateně. Glitchové nikdy nepochopili koncept lepení tapet na zeď.",
    "en": "Confused. The Glitch have never understood the concept of glued wall papering.",
    "status": "draft"
   },
@@ -55356,7 +55356,7 @@
    "status": "draft"
   },
   "/items/materials/wetdirt.matitem|/novakiddescription": {
-   "cs": "Jen nějaká mokře vypadající hlína.",
+   "cs": "Jen nějaká mokrá hlína.",
    "en": "Jus' some wet lookin' dirt.",
    "status": "draft"
   },
@@ -55371,7 +55371,7 @@
    "status": "draft"
   },
   "/items/materials/wicker.matitem|/florandescription": {
-   "cs": "Silný proutí dělá zeď.",
+   "cs": "Ssilné proutí dělá zeď.",
    "en": "Sstrong wicker makess wall.",
    "status": "draft"
   },
@@ -55421,7 +55421,7 @@
    "status": "draft"
   },
   "/items/materials/woodbridge.matitem|/florandescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -55471,7 +55471,7 @@
    "status": "draft"
   },
   "/items/materials/woodenwindow1.matitem|/florandescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -55521,7 +55521,7 @@
    "status": "draft"
   },
   "/items/materials/woodpanelling.matitem|/florandescription": {
-   "cs": "Podivné dřevěné panely na ozdobu.",
+   "cs": "Podivné dřevěné panelysss na ozdobu.",
    "en": "Sstrange wood panelss for decoration.",
    "status": "draft"
   },
@@ -55546,7 +55546,7 @@
    "status": "draft"
   },
   "/items/materials/wreckplatform.matitem|/florandescription": {
-   "cs": "Rezavé a nebezzzpečné. Floran se líbí.",
+   "cs": "Rezavé a nebezzzpečné. Floranovi se líbí.",
    "en": "Russty and unssafe. Floran likess.",
    "status": "draft"
   },
@@ -56171,7 +56171,7 @@
    "status": "draft"
   },
   "/items/tools/inspectiontool/scanmode.inspectiontool|/outOfRangeText/floran/0": {
-   "cs": "Skener nenní dossst silný! Floran musí blíž.",
+   "cs": "Skener není dossst silný! Floran musí blíž.",
    "en": "Scanner not ssstrong enough! Floran must move in.",
    "status": "draft"
   },
@@ -124576,7 +124576,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay1/fossildisplay1.config|/gui/dragDrop/value": {
-   "cs": "Vlož fosilii",
+   "cs": "Vlož zkamenělinu",
    "en": "Insert Fossil",
    "status": "draft"
   },
@@ -124631,7 +124631,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay3/fossildisplay3.config|/gui/dragDrop/value": {
-   "cs": "Vlož fosilii",
+   "cs": "Vlož zkamenělinu",
    "en": "Insert Fossil",
    "status": "draft"
   },
@@ -124686,7 +124686,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay5/fossildisplay5.config|/gui/dragDrop/value": {
-   "cs": "Vlož fosilii",
+   "cs": "Vlož zkamenělinu",
    "en": "Insert Fossil",
    "status": "draft"
   },
@@ -197481,7 +197481,7 @@
    "status": "draft"
   },
   "/species/hylotl.species|/charCreationTooltip/description": {
-   "cs": "Mírumilovní Hylotlové kladou velký důraz na tradice předků a nacházejí velkou útěchu v umění. Původně žili na souši, ale jejich pasivní povaha z nich udělala snadnou kořist pro Floran a byli zahnáni pod vlny, kde dnes prospívají.",
+   "cs": "Mírumilovní Hylotlové kladou velký důraz na tradice předků a nacházejí velkou útěchu v umění. Původně žili na souši, ale jejich pasivní povaha z nich udělala snadnou kořist pro Florany a byli zahnáni pod vlny, kde dnes prospívají.",
    "en": "The peaceful Hylotl place great value on ancestral tradition and take great comfort in the arts. Originally dwelling on land, their passive nature made them easy prey for the Florans and they were driven beneath the waves, where they now thrive.",
    "status": "draft"
   },
@@ -197546,7 +197546,7 @@
    "status": "draft"
   },
   "/species/novakid.species|/charCreationTooltip/description": {
-   "cs": "Novakidové jsou záhadná rasa \"mezihvězdných plynových lidí\". Nemají žádná zmapovaná sídla ani zdokumentovanou historii. Jsou to nestálé bytosti, kterým minulost nevadí. Nikdo neví, z čeho jsou, natož odkud pocházejí.",
+   "cs": "Novakidové jsou záhadná rasa „mezihvězdných plynových lidí“. Nemají žádná zmapovaná sídla ani zdokumentovanou historii. Jsou to nestálé bytosti, kterým minulost nevadí. Nikdo neví, z čeho jsou, natož odkud pocházejí.",
    "en": "The Novakids are a mysterious race of 'interstellar gas-bag people'. They have no charted settlements and no documented history. They're volatile beings, untroubled by the past. No one knows what they're made of, much less where they came from.",
    "status": "draft"
   },
@@ -197611,7 +197611,7 @@
    "status": "draft"
   },
   "/species/penguin.species|/charCreationTooltip/subTitle": {
-   "cs": "Jak tohle vůbec čteš ?",
+   "cs": "Jak tohle vůbec čteš?",
    "en": "How are you even reading this ?",
    "status": "draft"
   },
@@ -197831,7 +197831,7 @@
    "status": "draft"
   },
   "/stats/effects/doomed/l6doomed.statuseffect|/label": {
-   "cs": "Zatracen",
+   "cs": "Zatracení",
    "en": "Doomed",
    "status": "draft"
   },
@@ -198216,12 +198216,12 @@
    "status": "draft"
   },
   "/stats/effects/thorns/enemynova.statuseffect|/label": {
-   "cs": "thorns",
+   "cs": "Trny",
    "en": "thorns",
    "status": "draft"
   },
   "/stats/effects/thorns/nova.statuseffect|/label": {
-   "cs": "thorns",
+   "cs": "Trny",
    "en": "thorns",
    "status": "draft"
   },
@@ -198386,7 +198386,7 @@
    "status": "draft"
   },
   "/system_objects.config|/spacestation_peacekeeper1/parameters/displayName": {
-   "cs": "Stanice Peacekeeperů",
+   "cs": "Stanice strážců míru",
    "en": "Peacekeeper Station",
    "status": "draft"
   },
@@ -198396,7 +198396,7 @@
    "status": "draft"
   },
   "/system_objects.config|/spacestation_peacekeeper2/parameters/displayName": {
-   "cs": "Stanice Peacekeeperů",
+   "cs": "Stanice strážců míru",
    "en": "Peacekeeper Station",
    "status": "draft"
   },
@@ -198406,7 +198406,7 @@
    "status": "draft"
   },
   "/system_objects.config|/spacestation_peacekeeper3/parameters/displayName": {
-   "cs": "Stanice Peacekeeperů",
+   "cs": "Stanice strážců míru",
    "en": "Peacekeeper Station",
    "status": "draft"
   },
@@ -198416,7 +198416,7 @@
    "status": "draft"
   },
   "/system_objects.config|/spacestation_peacekeeper4/parameters/displayName": {
-   "cs": "Stanice Peacekeeperů",
+   "cs": "Stanice strážců míru",
    "en": "Peacekeeper Station",
    "status": "draft"
   },
@@ -198426,7 +198426,7 @@
    "status": "draft"
   },
   "/system_objects.config|/spacestation_peacekeeper5/parameters/displayName": {
-   "cs": "Stanice Peacekeeperů",
+   "cs": "Stanice strážců míru",
    "en": "Peacekeeper Station",
    "status": "draft"
   },
@@ -198556,7 +198556,7 @@
    "status": "draft"
   },
   "/tiles/materials/alienrock.material|/floranDescription": {
-   "cs": "Floran ssi libují v podivných kamenech.",
+   "cs": "Floran ssi libuje v podivných kamenech.",
    "en": "Floran like sstrange rocks.",
    "status": "draft"
   },
@@ -198566,7 +198566,7 @@
    "status": "draft"
   },
   "/tiles/materials/alienrock.material|/novakidDescription": {
-   "cs": "Nějakej mimozemskej kámen, co.",
+   "cs": "Nějakej mimozemskej kámen.",
    "en": "Some kinda alien lookin' rock.",
    "status": "draft"
   },
@@ -198591,7 +198591,7 @@
    "status": "draft"
   },
   "/tiles/materials/alienstripedblock.material|/novakidDescription": {
-   "cs": "Tohle dřevo je celý pruhovaný, parťáku.",
+   "cs": "Tohle dřevo je celé pruhované.",
    "en": "This here wood's all covered in stripes.",
    "status": "draft"
   },
@@ -198631,7 +198631,7 @@
    "status": "draft"
   },
   "/tiles/materials/ancientbrick.material|/floranDescription": {
-   "cs": "Prastaré vyřezávané cihly.",
+   "cs": "Prastaré vyřezávané cihlyss.",
    "en": "Ancient carved brickss.",
    "status": "draft"
   },
@@ -198661,12 +198661,12 @@
    "status": "draft"
   },
   "/tiles/materials/apexshipdetails.material|/glitchDescription": {
-   "cs": "Jistě. Tato kovová zeď byla vyztužena pevnými šrouby.",
+   "cs": "Bezpečně. Tato kovová zeď byla vyztužena pevnými šrouby.",
    "en": "Secure. This metal wall has been reinforced with strong bolts.",
    "status": "draft"
   },
   "/tiles/materials/apexshipdetails.material|/novakidDescription": {
-   "cs": "Pevně vypadající zeď z kovu.",
+   "cs": "Kovová zeď, vypadá pevně.",
    "en": "Strong lookin' wall made from metal.",
    "status": "draft"
   },
@@ -198731,7 +198731,7 @@
    "status": "draft"
   },
   "/tiles/materials/ash.material|/floranDescription": {
-   "cs": "Velká hromada popelů.",
+   "cs": "Velká hromada popelu.",
    "en": "Big bunch of ashess.",
    "status": "draft"
   },
@@ -198816,7 +198816,7 @@
    "status": "draft"
   },
   "/tiles/materials/aztectech.material|/novakidDescription": {
-   "cs": "Pevně vypadající cihly celé pomalované symboly.",
+   "cs": "Pevné cihly, celé pomalované symboly.",
    "en": "Sturdy lookin' bricks all marked up with symbols.",
    "status": "draft"
   },
@@ -198831,7 +198831,7 @@
    "status": "draft"
   },
   "/tiles/materials/bars.material|/floranDescription": {
-   "cs": "Ssilné kovové prutyy.",
+   "cs": "Ssilné kovové tyčess.",
    "en": "Sstrong metal barsss.",
    "status": "draft"
   },
@@ -198841,7 +198841,7 @@
    "status": "draft"
   },
   "/tiles/materials/bars.material|/novakidDescription": {
-   "cs": "Pevně vypadající kovový mříže.",
+   "cs": "Nějaký pevný kovový mříže.",
    "en": "Some strong lookin' metal bars.",
    "status": "draft"
   },
@@ -198886,7 +198886,7 @@
    "status": "draft"
   },
   "/tiles/materials/biorock.material|/glitchDescription": {
-   "cs": "Zvláštní. Mikroskopické bakterie v této hornině slabě září žlutě.",
+   "cs": "Zvědavě. Mikroskopické bakterie v této hornině slabě září žlutě.",
    "en": "Curious. Microscopic bacteria in this rock are glowing yellow faintly.",
    "status": "draft"
   },
@@ -198906,7 +198906,7 @@
    "status": "draft"
   },
   "/tiles/materials/biorock2.material|/floranDescription": {
-   "cs": "Modré kamenyss slabě zářííss.",
+   "cs": "Modré kamenyss slabě sssvítí.",
    "en": "Blue rockss faintly glow.",
    "status": "draft"
   },
@@ -198956,7 +198956,7 @@
    "status": "draft"
   },
   "/tiles/materials/blaststone.material|/floranDescription": {
-   "cs": "Ssostré kameny jsou ssilné.",
+   "cs": "Ostré kamenyss jsou ssilné.",
    "en": "Ssharp rockss are sstrong.",
    "status": "draft"
   },
@@ -199356,7 +199356,7 @@
    "status": "draft"
   },
   "/tiles/materials/cobblestonebrick.material|/floranDescription": {
-   "cs": "Hladké kostkové cihlyss.",
+   "cs": "Hladké dlažební cihlyss.",
    "en": "Ssmooth cobblessstone brickss.",
    "status": "draft"
   },
@@ -199456,7 +199456,7 @@
    "status": "draft"
   },
   "/tiles/materials/copperblock.material|/floranDescription": {
-   "cs": "Měděné blokyss jako strojní kola.",
+   "cs": "Měděné blokyss jako strojní ozubená kola.",
    "en": "Copper blockss like machine gearss.",
    "status": "draft"
   },
@@ -199531,7 +199531,7 @@
    "status": "draft"
   },
   "/tiles/materials/copperwindow.material|/floranDescription": {
-   "cs": "Okna z mědi.",
+   "cs": "Měděná oknasss.",
    "en": "Windowsss made from copper.",
    "status": "draft"
   },
@@ -199581,7 +199581,7 @@
    "status": "draft"
   },
   "/tiles/materials/crosshatch.material|/floranDescription": {
-   "cs": "Floran má rád křížem krážem dřevo.",
+   "cs": "Floran má rád dřevo křížem krážemsss.",
    "en": "Floran like crisss crosssy wood.",
    "status": "draft"
   },
@@ -199641,7 +199641,7 @@
    "status": "draft"
   },
   "/tiles/materials/darksmoothstone.material|/novakidDescription": {
-   "cs": "Tmavě vypadající kamenná cihla.",
+   "cs": "Tmavá kamenná cihla.",
    "en": "A dark lookin' stone brick.",
    "status": "draft"
   },
@@ -199771,7 +199771,7 @@
    "status": "draft"
   },
   "/tiles/materials/dirt.material|/novakidDescription": {
-   "cs": "Špinavě vypadající hlína.",
+   "cs": "Špinavá hlína.",
    "en": "Dirty lookin' dirt.",
    "status": "draft"
   },
@@ -199821,7 +199821,7 @@
    "status": "draft"
   },
   "/tiles/materials/drysand.material|/novakidDescription": {
-   "cs": "Suše vypadající slisovanej písek.",
+   "cs": "Suchý slisovanej písek.",
    "en": "Dry lookin' packed sand.",
    "status": "draft"
   },
@@ -199866,12 +199866,12 @@
    "status": "draft"
   },
   "/tiles/materials/fadedblocks.material|/glitchDescription": {
-   "cs": "Dedukující. Tyto vybledlé cihly byly uhlazeny během času.",
+   "cs": "Dedukčně. Tyto vybledlé cihly byly uhlazeny během času.",
    "en": "Deductive. These faded bricks have been smoothed by the passage of time.",
    "status": "draft"
   },
   "/tiles/materials/fadedblocks.material|/novakidDescription": {
-   "cs": "Pár hladce vypadajících cihel.",
+   "cs": "Pár hladkých cihel.",
    "en": "Some smooth lookin' bricks.",
    "status": "draft"
   },
@@ -199886,7 +199886,7 @@
    "status": "draft"
   },
   "/tiles/materials/fence.material|/floranDescription": {
-   "cs": "Pevný plot.",
+   "cs": "Sssilný plot.",
    "en": "Sssturdy fence.",
    "status": "draft"
   },
@@ -199896,7 +199896,7 @@
    "status": "draft"
   },
   "/tiles/materials/fence.material|/novakidDescription": {
-   "cs": "Nic nad pořádnej dřevěnej plot.",
+   "cs": "Nic nepřekoná pořádnej dřevěnej plot.",
    "en": "Nothin' like a sturdy wooden fence.",
    "status": "draft"
   },
@@ -199946,7 +199946,7 @@
    "status": "draft"
   },
   "/tiles/materials/floweryblock.material|/novakidDescription": {
-   "cs": "Pár jasně vypadajících kytek.",
+   "cs": "Pár jasnejch kytek.",
    "en": "Some bright lookin' flowers.",
    "status": "draft"
   },
@@ -200011,7 +200011,7 @@
    "status": "draft"
   },
   "/tiles/materials/fullwood1.material|/floranDescription": {
-   "cs": "Jen obyčejné dřevo.",
+   "cs": "Jen obyčejné dřevosss.",
    "en": "Jusst some bassic wood.",
    "status": "draft"
   },
@@ -200041,7 +200041,7 @@
    "status": "draft"
   },
   "/tiles/materials/fullwood2.material|/glitchDescription": {
-   "cs": "Neutrální. Nezpracované dřevo.",
+   "cs": "Neutrálně. Nezpracované dřevo.",
    "en": "Neutral. Unrefined wood.",
    "status": "draft"
   },
@@ -200166,7 +200166,7 @@
    "status": "draft"
   },
   "/tiles/materials/goldblock.material|/novakidDescription": {
-   "cs": "Jééé! Lesklý bloky z ryzího zlata!",
+   "cs": "Jíhá! Lesklý bloky z ryzího zlata!",
    "en": "Yeehaw! Shiny blocks of solid gold!",
    "status": "draft"
   },
@@ -200256,7 +200256,7 @@
    "status": "draft"
   },
   "/tiles/materials/hazard.material|/floranDescription": {
-   "cs": "Tyhle pruhy znamenají pozor.",
+   "cs": "Tyhlesss pruhy znamenají pozor.",
    "en": "Thesse sstripes mean caution.",
    "status": "draft"
   },
@@ -200486,7 +200486,7 @@
    "status": "draft"
   },
   "/tiles/materials/jellyblock.material|/glitchDescription": {
-   "cs": "Nepříjemně dotčený. Nelíbí se mi, jak se tento rosol třese.",
+   "cs": "Nepříjemně. Nelíbí se mi, jak se tento rosol třese.",
    "en": "Uncomfortable. I dislike the way this jelly jiggles.",
    "status": "draft"
   },
@@ -200636,7 +200636,7 @@
    "status": "draft"
   },
   "/tiles/materials/limestone.material|/novakidDescription": {
-   "cs": "Nějakej křídově vypadající vápenec.",
+   "cs": "Nějakej křídovitej vápenec.",
    "en": "Some chalky lookin' limestone.",
    "status": "draft"
   },
@@ -200651,12 +200651,12 @@
    "status": "draft"
   },
   "/tiles/materials/log.material|/floranDescription": {
-   "cs": "Floran má rád dřevěné srubové zdiii.",
+   "cs": "Floran má rád dřevěné srubové zdisss.",
    "en": "Floran likess wooden log wallss.",
    "status": "draft"
   },
   "/tiles/materials/log.material|/glitchDescription": {
-   "cs": "Ohromen. Tyto klády do sebe těsně zapadají a jsou účinné pro stavbu.",
+   "cs": "Ohromeně. Tyto klády do sebe těsně zapadají a jsou účinné pro stavbu.",
    "en": "Impressed. These logs fit together closely and are effective for building.",
    "status": "draft"
   },
@@ -200736,7 +200736,7 @@
    "status": "draft"
   },
   "/tiles/materials/mediummetal.material|/novakidDescription": {
-   "cs": "Pár hladce vypadajících bloků z wolframu.",
+   "cs": "Pár hladkých bloků z wolframu.",
    "en": "Some smooth lookin' blocks made outta tungsten.",
    "status": "draft"
   },
@@ -200801,7 +200801,7 @@
    "status": "draft"
   },
   "/tiles/materials/mirror.material|/floranDescription": {
-   "cs": "Lesklý povrch, sss.",
+   "cs": "Lesklý povrchss.",
    "en": "Shiny ssurface.",
    "status": "draft"
   },
@@ -200856,12 +200856,12 @@
    "status": "draft"
   },
   "/tiles/materials/moonrock.material|/glitchDescription": {
-   "cs": "Dedukující. Tento kámen je měsíční povahy.",
+   "cs": "Dedukčně. Tento kámen je měsíční povahy.",
    "en": "Deductive. This rock is lunar in nature.",
    "status": "draft"
   },
   "/tiles/materials/moonrock.material|/novakidDescription": {
-   "cs": "Pár suše a prašně vypadajících měsíčních kamenů.",
+   "cs": "Pár suchých a prašných měsíčních kamenů.",
    "en": "Some dry n' dusty lookin' moonrock.",
    "status": "draft"
   },
@@ -200986,7 +200986,7 @@
    "status": "draft"
   },
   "/tiles/materials/obsidian.material|/novakidDescription": {
-   "cs": "Pár černě vypadajících obsidiánových kamenů.",
+   "cs": "Pár černých obsidiánových kamenů.",
    "en": "Some black lookin' obsidian rocks.",
    "status": "draft"
   },
@@ -201001,7 +201001,7 @@
    "status": "draft"
   },
   "/tiles/materials/ornateflooring.material|/floranDescription": {
-   "cs": "Floran se cítí ozdobně, když chodí po ozdobné podlaze.",
+   "cs": "Floran se cítí sss nóbl, když šlape po ozdobné podlaze.",
    "en": "Floran feelss fancy walking on ornate floor.",
    "status": "draft"
   },
@@ -201051,7 +201051,7 @@
    "status": "draft"
   },
   "/tiles/materials/ornatetiles.material|/floranDescription": {
-   "cs": "Floran oceňuje hezkou ozdobnou dlažbu.",
+   "cs": "Floran oceňujessss hezkou ozdobnou dlažbu.",
    "en": "Floran appreciatess nice ornate tiling.",
    "status": "draft"
   },
@@ -201076,7 +201076,7 @@
    "status": "draft"
   },
   "/tiles/materials/ornatewall.material|/floranDescription": {
-   "cs": "Zeď je moc hezká na rozbití.",
+   "cs": "Zeď jessst moc hezká na rozsssbití.",
    "en": "Wall iss too pretty to sssmash.",
    "status": "draft"
   },
@@ -201151,7 +201151,7 @@
    "status": "draft"
   },
   "/tiles/materials/outpostsupport.material|/floranDescription": {
-   "cs": "Nosník.",
+   "cs": "Sssnosník.",
    "en": "Ssupport beam.",
    "status": "draft"
   },
@@ -201236,7 +201236,7 @@
    "status": "draft"
   },
   "/tiles/materials/packeddirt.material|/novakidDescription": {
-   "cs": "Měkce vypadající cihly z hlíny.",
+   "cs": "Měkké cihly z hlíny.",
    "en": "Soft lookin' bricks, made from dirt.",
    "status": "draft"
   },
@@ -201276,7 +201276,7 @@
    "status": "draft"
   },
   "/tiles/materials/pillarblock.material|/floranDescription": {
-   "cs": "Kamenný sloup je velmi starý.",
+   "cs": "Kamenný sloup jessst velmi starý.",
    "en": "Sstone pillar iss very old.",
    "status": "draft"
   },
@@ -201351,7 +201351,7 @@
    "status": "draft"
   },
   "/tiles/materials/plate.material|/floranDescription": {
-   "cs": "Hladké lesklé kovové plátysss.",
+   "cs": "Hladké lesklé kovové deskyss.",
    "en": "Ssmooth sshiny metal platess.",
    "status": "draft"
   },
@@ -201361,7 +201361,7 @@
    "status": "draft"
   },
   "/tiles/materials/plate.material|/novakidDescription": {
-   "cs": "Nějaký hladký kovový pláty na zeď.",
+   "cs": "Nějaký hladký kovový desky na zeď.",
    "en": "Some smooth lookin' wall plates.",
    "status": "draft"
   },
@@ -201401,7 +201401,7 @@
    "status": "draft"
   },
   "/tiles/materials/pressurisedbeam.material|/floranDescription": {
-   "cs": "Silný kovový nosník.",
+   "cs": "Sssilný kovový nosník.",
    "en": "Sstrong metal beam.",
    "status": "draft"
   },
@@ -201426,7 +201426,7 @@
    "status": "draft"
   },
   "/tiles/materials/pressuriseddurasteel.material|/floranDescription": {
-   "cs": "Silný durasteelový pláty.",
+   "cs": "Ssilné durasteelové pláty.",
    "en": "Ssstrong durassteel panelling.",
    "status": "draft"
   },
@@ -201451,12 +201451,12 @@
    "status": "draft"
   },
   "/tiles/materials/pressurisedgirder.material|/floranDescription": {
-   "cs": "Lesklý silný kovový nosník.",
+   "cs": "Lesklý ssilný kovový nosník.",
    "en": "Shiny sstrong metal girder.",
    "status": "draft"
   },
   "/tiles/materials/pressurisedgirder.material|/glitchDescription": {
-   "cs": "Informovaně. Nosník vyrobený pro změny tlaku. ",
+   "cs": "Informovaně. Nosník vyrobený pro změny tlaku.",
    "en": "Informed. A girder made to accommodate adjustments in pressurisation ",
    "status": "draft"
   },
@@ -201476,12 +201476,12 @@
    "status": "draft"
   },
   "/tiles/materials/rainbowwood.material|/floranDescription": {
-   "cs": "Nezasssbodnutelné duhové dřevo.",
+   "cs": "Nezpracované duhové dřevoss.",
    "en": "Unssstabbed rainbow wood.",
    "status": "draft"
   },
   "/tiles/materials/rainbowwood.material|/glitchDescription": {
-   "cs": "Konstatování. Nezpracované duhové dřevo.",
+   "cs": "Věcně. Nezpracované duhové dřevo.",
    "en": "Statement. Unrefined rainbow wood.",
    "status": "draft"
   },
@@ -201581,7 +201581,7 @@
    "status": "draft"
   },
   "/tiles/materials/ridgebrick.material|/novakidDescription": {
-   "cs": "Ty kamenný bloky jsou vyřezaný pěkně.",
+   "cs": "Ty kamenný bloky jsou pěkně vyřezaný.",
    "en": "These stone blocks carved up mighty nice.",
    "status": "draft"
   },
@@ -201906,7 +201906,7 @@
    "status": "draft"
   },
   "/tiles/materials/rustyblock.material|/novakidDescription": {
-   "cs": "Ten kov je tuhle pěkně rezavej.",
+   "cs": "Tenhle kov je pěkně rezavej.",
    "en": "This here metal looks mighty rusty.",
    "status": "draft"
   },
@@ -201921,7 +201921,7 @@
    "status": "draft"
   },
   "/tiles/materials/rustymetal.material|/floranDescription": {
-   "cs": "Rzí pokrytý kov.",
+   "cs": "Rzzzí pokrytý kov.",
    "en": "Russst covered metal.",
    "status": "draft"
   },
@@ -202006,7 +202006,7 @@
    "status": "draft"
   },
   "/tiles/materials/sandstone01.material|/novakidDescription": {
-   "cs": "Nějaký písčitě vypadající kameny.",
+   "cs": "Nějaký písčitý kameny.",
    "en": "Some sandy lookin' rocks.",
    "status": "draft"
   },
@@ -202071,7 +202071,7 @@
    "status": "draft"
   },
   "/tiles/materials/sewerpipe.material|/floranDescription": {
-   "cs": "Smrdutá kanalizační potrubí.",
+   "cs": "Smrdutéss kanalizační trubky.",
    "en": "Sssmelly ssewer pipess.",
    "status": "draft"
   },
@@ -202081,7 +202081,7 @@
    "status": "draft"
   },
   "/tiles/materials/sewerpipe.material|/novakidDescription": {
-   "cs": "Špinavý, ušpiněně vypadající kanalizační trubky.",
+   "cs": "Špinavý, zaneřáděný kanalizační trubky.",
    "en": "Filthy, dirty lookin' sewer pipes.",
    "status": "draft"
   },
@@ -202106,7 +202106,7 @@
    "status": "draft"
   },
   "/tiles/materials/shadowblock.material|/novakidDescription": {
-   "cs": "Pěkně tmavě vypadající kamení.",
+   "cs": "Pěkně tmavý kamení.",
    "en": "Mighty dark lookin' rocks.",
    "status": "draft"
   },
@@ -202201,7 +202201,7 @@
    "status": "draft"
   },
   "/tiles/materials/shroomblock.material|/glitchDescription": {
-   "cs": "Zaujatě. Ačkoli je to složeno do bloku, ta houba je živá.",
+   "cs": "Zaujatě. Ačkoli je tato houba složena do bloku, stále žije.",
    "en": "Intrigued. Although assembled as a block, this mushroom is alive.",
    "status": "draft"
   },
@@ -202321,7 +202321,7 @@
    "status": "draft"
   },
   "/tiles/materials/slopedhullpanel.material|/floranDescription": {
-   "cs": "Lesklý hladký vesmírný kov.",
+   "cs": "Lesklý hladký vesmírný kovsss.",
    "en": "Shiny sssmooth space metal.",
    "status": "draft"
   },
@@ -202346,7 +202346,7 @@
    "status": "draft"
   },
   "/tiles/materials/slopedinsetpanel.material|/floranDescription": {
-   "cs": "Ten vesmírný kov vypadá silně.",
+   "cs": "Ten vesmírný kov vypadá ssilně.",
    "en": "This sspace-metal looks ssstrong.",
    "status": "draft"
   },
@@ -202371,12 +202371,12 @@
    "status": "draft"
   },
   "/tiles/materials/slopedpolygon.material|/floranDescription": {
-   "cs": "Cítí se elektricky, sss.",
+   "cs": "Působí elektrickyss.",
    "en": "It feelsss electric.",
    "status": "draft"
   },
   "/tiles/materials/slopedpolygon.material|/glitchDescription": {
-   "cs": "Pozorně. Tato hmota je z \"tvrdého světla\".",
+   "cs": "Pozorně. Tato hmota je z „tvrdého světla“.",
    "en": "Observant. This matter is made of \"Hard Light\".",
    "status": "draft"
   },
@@ -202491,7 +202491,7 @@
    "status": "draft"
   },
   "/tiles/materials/snow.material|/floranDescription": {
-   "cs": "Studená sněhová věc.",
+   "cs": "Studená sněhová hmota.",
    "en": "Cold ssnowy sstuff.",
    "status": "draft"
   },
@@ -202526,7 +202526,7 @@
    "status": "draft"
   },
   "/tiles/materials/spidersilkblock.material|/novakidDescription": {
-   "cs": "Strašidelně vypadající pavučina.",
+   "cs": "Strašidelná pavučina.",
    "en": "A creepy lookin' spider web.",
    "status": "draft"
   },
@@ -202541,12 +202541,12 @@
    "status": "draft"
   },
   "/tiles/materials/stomachblock.material|/floranDescription": {
-   "cs": "Slizké maso.",
+   "cs": "Ssslizké maso.",
    "en": "Sslimy meat.",
    "status": "draft"
   },
   "/tiles/materials/stomachblock.material|/glitchDescription": {
-   "cs": "Nesvůj. Tato slizká hmota vypadá a páchne příšerně.",
+   "cs": "Nepříjemně. Tato slizká hmota vypadá a páchne příšerně.",
    "en": "Uncomforatble. This slimy mass looks and smells terrible.",
    "status": "draft"
   },
@@ -202701,7 +202701,7 @@
    "status": "draft"
   },
   "/tiles/materials/temple1.material|/novakidDescription": {
-   "cs": "Staré bloky s nějakým vyrytím.",
+   "cs": "Staré bloky s nějakýma rytinama.",
    "en": "Ol' blocks with some sorta carvin'.",
    "status": "draft"
   },
@@ -202791,7 +202791,7 @@
    "status": "draft"
   },
   "/tiles/materials/tentacleblock.material|/floranDescription": {
-   "cs": "Floran nemá rád zmítající se chapadla.",
+   "cs": "Floran nemá rád svíjející se chapadla.",
    "en": "Floran dislikess wriggling tentacless.",
    "status": "draft"
   },
@@ -202816,7 +202816,7 @@
    "status": "draft"
   },
   "/tiles/materials/tentaclepipe.material|/floranDescription": {
-   "cs": "Velká silná chapadla.",
+   "cs": "Velká ssilná chapadla.",
    "en": "Big sstrong tentacless.",
    "status": "draft"
   },
@@ -202866,12 +202866,12 @@
    "status": "draft"
   },
   "/tiles/materials/throwingblock.material|/floranDescription": {
-   "cs": "Floran rád hází bloky, sss!",
+   "cs": "Floran rád hází blokyss!",
    "en": "Floran likess to throw blocks!",
    "status": "draft"
   },
   "/tiles/materials/throwingblock.material|/glitchDescription": {
-   "cs": "Se zájmem. Jaká síla drží tento blok na místě?",
+   "cs": "Zaujatě. Jaká síla drží tento blok na místě?",
    "en": "Interested. What force holds this block in place?",
    "status": "draft"
   },
@@ -202926,7 +202926,7 @@
    "status": "draft"
   },
   "/tiles/materials/tombbrick2.material|/novakidDescription": {
-   "cs": "Pár hladce vypadajících cihel.",
+   "cs": "Pár hladkých cihel.",
    "en": "Some smooth lookin' bricks.",
    "status": "draft"
   },
@@ -202976,7 +202976,7 @@
    "status": "draft"
   },
   "/tiles/materials/tombbrick4.material|/novakidDescription": {
-   "cs": "Pevně vypadající kámen. Na dotek pěkně studenej.",
+   "cs": "Vypadá to na pevnej kámen. Na dotek pěkně studenej.",
    "en": "Strong lookin' stone. Feels mighty cold to the touch.",
    "status": "draft"
   },
@@ -203001,7 +203001,7 @@
    "status": "draft"
   },
   "/tiles/materials/tombbrick5.material|/novakidDescription": {
-   "cs": "Ty staře vypadající cihly jsou pěkně hladký.",
+   "cs": "Ty staré cihly jsou pěkně hladký.",
    "en": "These ol' lookin' bricks are mighty smooth.",
    "status": "draft"
   },
@@ -203041,7 +203041,7 @@
    "status": "draft"
   },
   "/tiles/materials/vine.material|/floranDescription": {
-   "cs": "Liány rostou silné, stejně jako Floran.",
+   "cs": "Liány rostou ssilné jako Floran.",
    "en": "Viness grow sstrong just like Floran.",
    "status": "draft"
   },
@@ -203071,7 +203071,7 @@
    "status": "draft"
   },
   "/tiles/materials/wallpaper.material|/glitchDescription": {
-   "cs": "Zmateně. Glitche nikdy nepochopili koncept lepení tapet na zeď.",
+   "cs": "Zmateně. Glitchové nikdy nepochopili koncept lepení tapet na zeď.",
    "en": "Confused. The Glitch have never understood the concept of glued wall papering.",
    "status": "draft"
   },
@@ -203126,7 +203126,7 @@
    "status": "draft"
   },
   "/tiles/materials/wetdirt.material|/novakidDescription": {
-   "cs": "Jen nějaká mokře vypadající hlína.",
+   "cs": "Jen nějaká mokrá hlína.",
    "en": "Jus' some wet lookin' dirt.",
    "status": "draft"
   },
@@ -203141,7 +203141,7 @@
    "status": "draft"
   },
   "/tiles/materials/wicker.material|/floranDescription": {
-   "cs": "Silný proutí dělá zeď.",
+   "cs": "Ssilné proutí dělá zeď.",
    "en": "Sstrong wicker makess wall.",
    "status": "draft"
   },
@@ -203191,7 +203191,7 @@
    "status": "draft"
   },
   "/tiles/materials/woodbridge.material|/floranDescription": {
-   "cs": "Staré dřevo je pevné.",
+   "cs": "Staré dřevo jessst pevné.",
    "en": "Old wood iss strong.",
    "status": "draft"
   },
@@ -203216,7 +203216,7 @@
    "status": "draft"
   },
   "/tiles/materials/woodenwindow1.material|/floranDescription": {
-   "cs": "Pěkná okna, Floran vidí ven.",
+   "cs": "Pěkná oknasss, Floran vidí ven.",
    "en": "Nice windowss, Floran can see outside.",
    "status": "draft"
   },
@@ -203266,7 +203266,7 @@
    "status": "draft"
   },
   "/tiles/materials/woodpanelling.material|/floranDescription": {
-   "cs": "Podivné dřevěné panely na ozdobu.",
+   "cs": "Podivné dřevěné panelysss na ozdobu.",
    "en": "Sstrange wood panelss for decoration.",
    "status": "draft"
   },
@@ -203291,7 +203291,7 @@
    "status": "draft"
   },
   "/tiles/platforms/ancientplatform.material|/floranDescription": {
-   "cs": "Plošina z podivné technologie.",
+   "cs": "Plošina z podivné technologiess.",
    "en": "Platform made with sstrange technology.",
    "status": "draft"
   },
@@ -203346,7 +203346,7 @@
    "status": "draft"
   },
   "/tiles/platforms/bambooplatform.material|/glitchDescription": {
-   "cs": "Doufající. Tato bambusová plošina je neuvěřitelně pevná.",
+   "cs": "Nadějně. Tato bambusová plošina je neuvěřitelně pevná.",
    "en": "Hopeful. This bamboo platform is incredibly strong.",
    "status": "draft"
   },
@@ -203366,7 +203366,7 @@
    "status": "draft"
   },
   "/tiles/platforms/copperladder.material|/floranDescription": {
-   "cs": "Žebřík je z lesssklé mědi.",
+   "cs": "Žebřík jessst z lesssklé mědi.",
    "en": "Ladder iss made from sshiny copper.",
    "status": "draft"
   },
@@ -203476,7 +203476,7 @@
    "status": "draft"
   },
   "/tiles/platforms/modernplatform.material|/novakidDescription": {
-   "cs": "Pár parádně vypadajících kovových plošin.",
+   "cs": "Pár parádních kovových plošin.",
    "en": "Some fancy lookin' metal platforms.",
    "status": "draft"
   },
@@ -203501,7 +203501,7 @@
    "status": "draft"
   },
   "/tiles/platforms/outpostplatform.material|/novakidDescription": {
-   "cs": "Dost divně vypadající kovová plošina.",
+   "cs": "Dost divná kovová plošina.",
    "en": "Pretty strange lookin' metal platform.",
    "status": "draft"
   },
@@ -203516,7 +203516,7 @@
    "status": "draft"
   },
   "/tiles/platforms/plantplatform.material|/floranDescription": {
-   "cs": "Floran sssklouzne po sslizkém mechové plošině.",
+   "cs": "Floran sssklouzne po sslizké mechové plošině.",
    "en": "Floran sslide along sslimy mosss platform.",
    "status": "draft"
   },
@@ -203541,7 +203541,7 @@
    "status": "draft"
   },
   "/tiles/platforms/platform.material|/floranDescription": {
-   "cs": "Jednoduchéé dřevěné plošinyyy.",
+   "cs": "Jssednoduché dřevěné plošinysss.",
    "en": "Ssimple wood platformsss.",
    "status": "draft"
   },
@@ -203566,12 +203566,12 @@
    "status": "draft"
   },
   "/tiles/platforms/platform2.material|/florandescription": {
-   "cs": "Plošiny.",
+   "cs": "Plošinysss.",
    "en": "Platformsss.",
    "status": "draft"
   },
   "/tiles/platforms/platform2.material|/glitchdescription": {
-   "cs": "Neutrální. Dřevěná plošina.",
+   "cs": "Neutrálně. Dřevěná plošina.",
    "en": "Neutral. A wooden platform.",
    "status": "draft"
   },
@@ -203606,7 +203606,7 @@
    "status": "draft"
   },
   "/tiles/platforms/pressurisedplatform.material|/floranDescription": {
-   "cs": "Silné kovové plošiny jsou studené.",
+   "cs": "Ssilné kovové plošiny jsou studené.",
    "en": "Sstrong metal platformss are cold.",
    "status": "draft"
   },
@@ -203661,7 +203661,7 @@
    "status": "draft"
   },
   "/tiles/platforms/ruinsplatform.material|/glitchDescription": {
-   "cs": "Vyděšeně. Tato stará dřevěná plošina je staticky nespolehlivá.",
+   "cs": "Poplašeně. Tato stará dřevěná plošina je staticky nespolehlivá.",
    "en": "Alarmed. This old wooden platform is structurally unsound.",
    "status": "draft"
   },
@@ -203756,7 +203756,7 @@
    "status": "draft"
   },
   "/tiles/platforms/tungstenplatform.material|/floranDescription": {
-   "cs": "Silné kovové plošiny.",
+   "cs": "Ssilné kovové plošiny.",
    "en": "Sstrong metal platformss.",
    "status": "draft"
   },
@@ -203781,7 +203781,7 @@
    "status": "draft"
   },
   "/tiles/platforms/woodenplatform.material|/floranDescription": {
-   "cs": "Plošiny ze dřeva.",
+   "cs": "Plošinysss ze dřeva.",
    "en": "Platformss made from wood.",
    "status": "draft"
   },
@@ -203806,7 +203806,7 @@
    "status": "draft"
   },
   "/tiles/platforms/wreckplatform.material|/floranDescription": {
-   "cs": "Rezavé a nebezzzpečné. Floran se líbí.",
+   "cs": "Rezavé a nebezzzpečné. Floranovi se líbí.",
    "en": "Russty and unssafe. Floran likess.",
    "status": "draft"
   },
@@ -203861,12 +203861,12 @@
    "status": "draft"
   },
   "/tiles/rails/rustyrail.material|/glitchDescription": {
-   "cs": "Znepokojeně. Tyto kolejnice vypadají obnošené a zrezlé.",
+   "cs": "Znepokojeně. Tyto kolejnice vypadají opotřebované a zrezlé.",
    "en": "Concerned. These rails look worn and rusted.",
    "status": "draft"
   },
   "/tiles/rails/rustyrail.material|/novakidDescription": {
-   "cs": "Nějaký rezavě vypadající koleje, ruka by se mi k nim rovnou vozila.",
+   "cs": "Nějaký rezavý koleje, až mě svrbí, abych se na nich svezl.",
    "en": "Some rusty lookin' rails, gettin' the itch to ride 'em.",
    "status": "draft"
   },
