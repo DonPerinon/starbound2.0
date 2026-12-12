@@ -137,8 +137,8 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | Balík | Obsah | Stav | Blokuje | Kto |
 |---|---|---|---|---|
 | E0 | OpenStarbound nainštalovaný u autora, test Q1d (`root.setModStorage` scope, limit, reload, vanilla klient na OSB serveri) | zadanie `docs/tasks/local-agent-openstarbound.md` | – | autor + lokálny agent |
-| E1 | Fork `OpenStarbound/OpenStarbound` pod účtom autora, lokálny build (Windows), CI build z GitHub Actions, `docs/engine-fork.md` so zoznamom prvých engine funkcií | design `docs/engine-fork.md` | E0 | autor (fork, build) + agent (CI, docs) |
-| E2 | Backend `mod_storage` v `sb2_storage` (S-D), day tick v serverovom skripte, prvá vlastná engine funkcia s PR upstream | nie | E1, M4 | agent + autor |
+| E1 | Fork `DonPerinon/openstarbound` (založený 2026-12-12), lokálny build (Windows), CI build z GitHub Actions | zadanie `docs/tasks/engine/01-build-ci.md` | – | autor (build) + lokálny agent (CI) |
+| E2 | Backend `mod_storage` v `sb2_storage` (S-D), universe tick ako OSB skriptový kontext (F2 existuje upstream), F1 merchant ceny vo forku, preklad cez asset skripty | zadania `docs/tasks/engine/02..05` (paralelné vetvy) | E0 (fakty), E1 (build) | lokálni agenti + autor |
 | E3 | Release balík: engine fork + `sb2` + `sb2_fu_cs` v jednom zipe s inštalačným návodom pre skupinku (`tools/release.py --engine`) | nie | E2 | agent |
 
 Vanilla cesta S-B (M5 host glue) sa dokončí, lebo už existuje a slúži ako fallback; nové engine-závislé features po E2 už vanilla fallback mať nemusia.

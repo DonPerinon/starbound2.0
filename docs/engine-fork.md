@@ -27,8 +27,8 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 
 | # | Funkcia | Prečo Lua nestačí | Náročnosť (odhad) | Upstream |
 |---|---|---|---|---|
-| F1 | Hook na cenu položky v merchant okne (`OpenMerchantInterface` s callbackom alebo per-item `price` + `priceReason`) | cena per položka a jej dôvod v tooltipe sú v C++ merchant pane; Q3 to meria, ak Q3a/Q3c FAIL, toto je jediná cesta k P-A | S–M | áno, všeobecne užitočné |
-| F2 | Universe tick: serverový skriptový kontext bez sveta (`universe_server.config` script), volaný raz za N sekúnd aj keď nie je načítaný žiadny svet | day tick dnes potrebuje načítaný svet alebo hráča; galaxia by sa hýbala aj s prázdnym serverom | M | áno |
+| F1 | Per-item výkupná cena a dôvod ceny v merchant okne | nákup per položku už funguje (`StarMerchantInterface.cpp:247` berie `items[].price`); výkup je iba `item->price() * sellFactor` (`:337`) a dôvod ceny okno nezobrazuje. Zmena: `interactData.sellPrices`, `items[].priceReason`, čistá funkcia + gtest. Zadanie `docs/tasks/engine/04-f1-merchant.md` | S | áno, všeobecne užitočné |
+| F2 | Universe tick: serverový skriptový kontext bez sveta | **existuje upstream**: `universe_server.config` → `scriptContexts`, `init/update/uninit`, hooky `acceptConnection/doDisconnection/overrideWarp`, bindingy `universe`, `celestial`, `root` (`StarUniverseServer.cpp:3141`, `:2378`). Netreba C++, iba Lua skript v mode: zadanie `docs/tasks/engine/03-universe-tick.md` | 0 (Lua) | – |
 | F3 | `world.setProperty` s voliteľným universe scope alebo atomický multi-key zápis | dnešný manifest+checksum vzor je workaround neatomického zápisu | M | možno (mod storage to z časti rieši) |
 | F4 | Sieťová správa server → všetci klienti bez entity (`universe.broadcast`) | zrkadlenie stavu frakcií na klientov dnes ide cez entity na spoločnom svete | M | áno |
 | F5 | Vlastný typ okna pre mapu sektora (canvas s world súradnicami galaxie) | ScriptPane canvas stačí pre v0.5 plánovač; toto až pre v1.0 mapu vplyvu | L | nie |
@@ -42,7 +42,7 @@ Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
 ## 4. Pracovný postup
 
 - **E0** (autor + lokálny agent): nainštalovať OSB, spustiť `docs/tasks/local-agent-openstarbound.md`. Výstup: AVAILABLE, SCOPE, LIMIT, RELOAD, kompatibilita vanilla klienta.
-- **E1** (autor): fork `https://github.com/OpenStarbound/OpenStarbound` na GitHube pod vlastným účtom (tlačidlo Fork; agent to urobiť nemôže, repozitár je mimo jeho rozsahu). Lokálny build podľa README OSB (CMake + vcpkg, Windows). Agent potom: GitHub Actions workflow z upstream prevziať bez zmeny, `docs/engine-fork.md` sekcia 3 doplnená o F1 API návrh, `tools/local_dev.py where` pozná aj OSB inštaláciu.
+- **E1** (autor): fork existuje, `https://github.com/DonPerinon/openstarbound` (2026-12-12, upstream `83126b4`). Zadania pre paralelných lokálnych agentov: `docs/tasks/engine/README.md` (01 build+CI, 02 mod storage backend, 03 universe tick, 04 F1 merchant, 05 preklad cez asset skripty, 00 in-game test OSB). Lokálny build podľa README OSB (CMake + vcpkg, Windows). Agent potom: GitHub Actions workflow z upstream prevziať bez zmeny, `docs/engine-fork.md` sekcia 3 doplnená o F1 API návrh, `tools/local_dev.py where` pozná aj OSB inštaláciu.
 - **E2** (agent + autor): `sb2_storage` backend `mod_storage` za detekciou `root.setModStorage`; `sb2_economy_day` host v serverovom skripte (stagehand alebo universe tick F2); prvá engine zmena (F1 alebo F2) ako PR upstream.
 - **E3** (agent): `tools/release.py --engine <cesta k build výstupu>` zabalí engine + `sb2` + `sb2_fu_cs` + návod `PLAYERS.md` sekcia „Inštalácia pre skupinku“.
 
@@ -74,4 +74,4 @@ Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-12
-- **Stav**: rozhodnuté (vision v4), čaká na E0. Fork ešte neexistuje.
+- **Stav**: rozhodnuté (vision v4), fork založený (`DonPerinon/openstarbound`), zdroje preštudované (F2 existuje upstream, F1 je malá zmena), zadania 00–05 pripravené v `docs/tasks/engine/`. Čaká na E0 a prvé PR.
