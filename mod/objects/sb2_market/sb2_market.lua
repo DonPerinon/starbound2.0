@@ -80,7 +80,7 @@ local function handleSeedDemo()
     end
     sb2_market_state.recomputeAll(state, cfg)
     -- trochu pohybu: blokada, konvoj, predaj hraca, dva day ticky
-    sb2_market_state.queueEvent(state, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, day = 2, expires_day = 9 })
+    sb2_market_state.queueEvent(state, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, categories = { "*" }, day = 2, expires_day = 9 })
     sb2_market_state.queueEvent(state, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.12, day = 2 })
     sb2_market_state.dayTick(state, cfg, world.id())
     sb2_market_state.dayTick(state, cfg, world.id())

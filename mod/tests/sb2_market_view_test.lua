@@ -21,7 +21,7 @@ ms.ensureItem(s, "liquidwater", 5, tags.getItemParams("liquidwater", "food", tc,
 ms.ensureItem(s, "corefragment", 30, tags.getItemParams("corefragment", "ore", tc, cfg))
 ms.ensureItem(s, "titaniumbar", 12, tags.getItemParams("titaniumbar", "refined_metal", tc, cfg))
 ms.recomputeAll(s, cfg)
-ms.queueEvent(s, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, day = 11, expires_day = 20 })
+ms.queueEvent(s, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, day = 11, expires_day = 20, categories = { "*" } })
 ms.dayTick(s, cfg, "seed")
 ms.applyTransaction(s, "liquidwater", 150, true, cfg)
 local rows = ms.breakdownRows(s, cfg)
@@ -47,6 +47,31 @@ t.check(view.reasonLines({ { label = "blockade_zzz", delta_pct = 1 } }, reasons_
 t.check(lines[2] == "-8% Hráčsky tlak (24h)", "known label translated (sk, diacritics)")
 t.check(lines[3] == "+3% mystery", "unknown label shown raw, not hidden")
 t.check(#view.reasonLines(nil, reasons_cfg.labels) == 0, "nil reasons gives empty list")
+
+-- KI-007: dovod z eventu ({key, params}) sa prelozi cez formatReason + sb2_i18n.t (en/sk/cs)
+local fe = require("sb2_faction_economy")
+local war_reason = { key = "faction_econ.war", params = { { i18n = "faction.apex" }, { i18n = "faction.floran" } } }
+local war_rows = { { label = "war_apex_floran", delta_pct = 5, reason = war_reason } }
+local expected = { en = "+5% War: Apex vs Floran", sk = "+5% Vojna: Apex proti Florani", cs = "+5% Válka: Apex proti Florani" }
+for _, lang in ipairs({ "en", "sk", "cs" }) do
+  sb2_i18n.reset()
+  sb2_i18n.load(lang)
+  local got = view.reasonLines(war_rows, sb2_i18n.section("reason"), "%+d%% %s", sb2_i18n.section("faction"), sb2_i18n.t)[1]
+  t.check(got == expected[lang], "war reason text " .. lang .. " (got '" .. tostring(got) .. "')")
+end
+sb2_i18n.reset()
+sb2_i18n.load("sk")
+t.check(view.reasonLines({ { label = "war_apex_floran", delta_pct = 5 } }, sb2_i18n.section("reason"), "%+d%% %s", sb2_i18n.section("faction"), sb2_i18n.t)[1] == "+5% war_apex_floran",
+  "no reason on row falls back to legacy label lookup (raw label)")
+t.expectError(function() view.reasonLines(war_rows, sb2_i18n.section("reason")) end, "translate", "reason without translate function errors")
+-- end-to-end: market state nesie dovod eventu az do riadku breakdownu
+local sw = ms.new("st_war", {}, 10)
+ms.ensureItem(sw, "liquidwater", 5, tags.getItemParams("liquidwater", "food", tc, cfg))
+ms.recomputeAll(sw, cfg)
+ms.queueEvent(sw, { type = "global_event", label = "war_apex_floran", magnitude = 1.05, day = 11, expires_day = 20, categories = { "*" }, reason = war_reason })
+ms.dayTick(sw, cfg, "seed")
+local war_line = view.reasonLines(ms.breakdownRows(sw, cfg)[1].top_reasons, sb2_i18n.section("reason"), "%+d%% %s", sb2_i18n.section("faction"), sb2_i18n.t)
+t.check(#war_line >= 1 and string.find(war_line[1], "Vojna: Apex proti Florani", 1, true) ~= nil, "breakdown row shows resolved war reason (got '" .. tostring(war_line[1]) .. "')")
 
 -- sb2_station
 t.check(station.resolveStationId("outpost_terramart_01", "x") == "outpost_terramart_01", "explicit id wins")

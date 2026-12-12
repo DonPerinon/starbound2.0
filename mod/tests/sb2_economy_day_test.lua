@@ -121,7 +121,7 @@ t.check(#order == 2, "hook not re-run on idempotent repeat")
 
 -- 6. inbox nenacitanej stanice + hook eventy + stationStep
 local hctx = newCtx({ faction_events = function(day)
-  return { { type = "regional_event", station_id = "B", label = "test_embargo", magnitude = 0.25,
+  return { { type = "regional_event", station_id = "B", label = "test_embargo", magnitude = 0.25, categories = { "*" },
     day = day, expires_day = day + 5 } }
 end })
 local us, fsx = world(hctx)

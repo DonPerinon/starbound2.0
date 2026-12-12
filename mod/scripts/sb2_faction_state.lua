@@ -179,7 +179,7 @@ function sb2_faction_state.toModifiers(state, system_key, day, cfg)
     local ev = blockades[i]
     if ev.regional_key == system_key then
       out[#out + 1] = { type = "regional_event", label = "blockade_" .. ev.faction,
-        magnitude = cfg.effects.blockade_price_modifier, day = day, expires_day = ev.expires_day }
+        magnitude = cfg.effects.blockade_price_modifier, categories = { "*" }, day = day, expires_day = ev.expires_day }
     end
   end
   local seen = {}
@@ -193,7 +193,7 @@ function sb2_faction_state.toModifiers(state, system_key, day, cfg)
         seen[label] = true
         local expires = day + (cfg.thresholds.max_war_days - math.max(state.factions[a].war_days, state.factions[b] and state.factions[b].war_days or 0))
         out[#out + 1] = { type = "global_event", label = label,
-          magnitude = cfg.effects.war_global_modifier, day = day, expires_day = math.max(expires, day + 1) }
+          magnitude = cfg.effects.war_global_modifier, categories = { "*" }, day = day, expires_day = math.max(expires, day + 1) }
       end
     end
   end

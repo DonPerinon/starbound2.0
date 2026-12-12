@@ -19,10 +19,11 @@ end
 local sb2_util = sb2_load("sb2_util")
 local sb2_pricing = sb2_load("sb2_pricing")
 local sb2_prng = sb2_load("sb2_prng")
+local sb2_migrations = sb2_load("sb2_migrations")
 
 local sb2_market_state = {}
 
-sb2_market_state.SCHEMA_VERSION = 1
+sb2_market_state.SCHEMA_VERSION = 2
 sb2_market_state.STATE_TYPE = "market_state"
 
 -- Public API (stable)
@@ -161,14 +162,39 @@ function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cf
   return { pressure = pressure, delta = delta, share = share, extreme = extreme }
 end
 
+-- Internal: regional_event / global_event musia niest categories (KI-006).
+-- Zoznam neprazdnych stringov; "*" = vsetky kategorie. Ziadny tichy default.
+local function _requireCategories(event, where)
+  local c = event.categories
+  sb2_util.require(type(c) == "table" and #c > 0,
+    where .. ": " .. tostring(event.type) .. " '" .. tostring(event.label) .. "' needs non-empty categories list (use {\"*\"} for all)")
+  for i = 1, #c do
+    sb2_util.require(type(c[i]) == "string" and #c[i] > 0, where .. ": categories must contain non-empty strings")
+  end
+end
+
+-- Internal: patri item (params.category) do zoznamu categories? "*" = vsetko.
+local function _categoryMatches(item, categories)
+  for i = 1, #categories do
+    if categories[i] == "*" or categories[i] == item.params.category then return true end
+  end
+  return false
+end
+
 -- Public API (stable)
 -- Zaradi event do pending_events. Typy:
 --   trade_flow_departure / trade_flow_arrival: { item, magnitude, day }
---   regional_event: { label, magnitude, day, expires_day }  (napr. blokada)
---   global_event:   { label, magnitude, day, expires_day }  (multiplikativne, base 1.0)
+--   regional_event: { label, magnitude, day, expires_day, categories }  (napr. blokada)
+--   global_event:   { label, magnitude, day, expires_day, categories }  (multiplikativne, base 1.0)
+-- categories (povinne pre regional/global, chyba = error): zoznam ekonomickych kategorii
+-- (item.params.category, cez sb2_economy_tags) alebo {"*"} = vsetky itemy. Volitelne
+-- `reason` ({key, params}) sa len prenasa (UI cez sb2_faction_economy.formatReason).
 function sb2_market_state.queueEvent(state, event)
   sb2_util.require(type(event.type) == "string", "queueEvent: type required")
   sb2_util.require(type(event.day) == "number", "queueEvent: day required")
+  if event.type == "regional_event" or event.type == "global_event" then
+    _requireCategories(event, "queueEvent")
+  end
   state.pending_events[#state.pending_events + 1] = event
 end
 
@@ -183,16 +209,24 @@ local function _applyEvent(state, event)
         (item.regional_modifiers_cached.trade_flow or 0) - sign * event.magnitude
     end
   elseif event.type == "regional_event" or event.type == "global_event" then
+    _requireCategories(event, "applyEvent")
     local names = sb2_util.sortedKeys(state.items)
     for i = 1, #names do
       local item = state.items[names[i]]
-      if event.type == "regional_event" then
-        item.regional_modifiers_cached[event.label] = event.magnitude
-      else
-        item.global_modifiers_cached[event.label] = event.magnitude
-      end
-      if event.expires_day then
-        item.active_sources[event.label] = event.expires_day
+      if _categoryMatches(item, event.categories) then
+        if event.type == "regional_event" then
+          item.regional_modifiers_cached[event.label] = event.magnitude
+        else
+          item.global_modifiers_cached[event.label] = event.magnitude
+        end
+        if event.expires_day then
+          item.active_sources[event.label] = event.expires_day
+        end
+        if event.reason ~= nil then
+          -- dovod {key, params} pre UI (KI-007); zije dalej s modifikatorom
+          item.event_reasons = item.event_reasons or {}
+          item.event_reasons[event.label] = event.reason
+        end
       end
     end
   else
@@ -301,6 +335,19 @@ function sb2_market_state.advanceTo(state, target_day, cfg, world_seed)
   return elapsed
 end
 
+-- Internal: top_reasons s pripojenym `reason` ({key, params}) z eventu, ak ho nesie
+local function _reasonsWithText(item)
+  local out = {}
+  local src = item.top_reasons_cache or {}
+  for i = 1, #src do
+    local r = sb2_util.deepCopy(src[i])
+    local ev = item.event_reasons and item.event_reasons[r.label]
+    if ev ~= nil then r.reason = ev end
+    out[i] = r
+  end
+  return out
+end
+
 -- Public API (stable)
 -- Riadky pre breakdown panel (5.4): item | base | M_local | A_regional | M_global | tlak | final | delta vs vcera
 -- "vcera" = cena na konci predchadzajuceho dna (snapshot v dayTick / advanceTo)
@@ -321,11 +368,26 @@ function sb2_market_state.breakdownRows(state, cfg)
       p_pressure = result.p_pressure,
       final = result.final_price,
       delta_pct = previous > 0 and sb2_util.round((result.final_price - previous) / previous * 100) or 0,
-      top_reasons = item.top_reasons_cache
+      top_reasons = _reasonsWithText(item)
     }
   end
   return rows
 end
+
+-- Migracia v1 -> v2 (KI-006): pending regional/global eventy dostali povinne
+-- categories. Vo v1 zasahovali vsetky itemy, preto stare eventy dostanu {"*"}.
+-- sb2_migrations.migrate pracuje nad kopiou stavu (backup pred migraciou).
+sb2_migrations.register(sb2_market_state.STATE_TYPE, 1, function(state)
+  local pending = state.pending_events or {}
+  for i = 1, #pending do
+    local e = pending[i]
+    if (e.type == "regional_event" or e.type == "global_event") and e.categories == nil then
+      e.categories = { "*" }
+    end
+  end
+  state.schema_version = 2
+  return state
+end)
 
 _G["sb2_market_state"] = sb2_market_state
 return sb2_market_state

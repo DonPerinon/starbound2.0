@@ -20,11 +20,11 @@ end
 
 local s = fresh()
 t.check(ms.validate(s) == true, "fresh state validates")
-t.check(s.schema_version == 1 and s.day_index == 145, "schema v1, day index kept")
+t.check(s.schema_version == 2 and s.day_index == 145, "schema v2, day index kept")
 t.check(s.items.liquidwater.params.daily_turnover_baseline == 600, "item carries its params")
 t.check(s.items.liquidwater.last_final_price == 5, "fresh item price equals base")
 t.expectError(function() ms.ensureItem(s, "newitem", nil, {}) end, "base_price", "ensureItem without base errors")
-t.expectError(function() ms.validate({ schema_version = 2 }) end, "schema_version", "wrong schema refuses")
+t.expectError(function() ms.validate({ schema_version = 1 }) end, "schema_version", "wrong schema refuses")
 
 -- recompute with universe context refreshes caches and reasons
 local r = ms.recomputeItem(s, "corefragment", cfg, { regional = { regional_blockade_apex = 0.30 }, global = { faction_floran_hunger = 1.18 } })
@@ -61,7 +61,7 @@ s = fresh()
 s.items.corefragment.local_modifiers.supply_demand = 1.5
 ms.applyTransaction(s, "liquidwater", 100, true, cfg)
 ms.queueEvent(s, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.12, day = 146 })
-ms.queueEvent(s, { type = "regional_event", label = "regional_blockade_apex", magnitude = 0.30, day = 146, expires_day = 148 })
+ms.queueEvent(s, { type = "regional_event", label = "regional_blockade_apex", magnitude = 0.30, day = 146, expires_day = 148, categories = { "*" } })
 ms.queueEvent(s, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.50, day = 150 })
 ms.dayTick(s, cfg, "seedA")
 t.check(s.day_index == 146, "day advances")
@@ -76,7 +76,7 @@ t.check(jittered == 1, "exactly one item gets jitter per day")
 local s2 = fresh(); s2.items.corefragment.local_modifiers.supply_demand = 1.5
 ms.applyTransaction(s2, "liquidwater", 100, true, cfg)
 ms.queueEvent(s2, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.12, day = 146 })
-ms.queueEvent(s2, { type = "regional_event", label = "regional_blockade_apex", magnitude = 0.30, day = 146, expires_day = 148 })
+ms.queueEvent(s2, { type = "regional_event", label = "regional_blockade_apex", magnitude = 0.30, day = 146, expires_day = 148, categories = { "*" } })
 ms.dayTick(s2, cfg, "seedA")
 local same = true
 for name, item in pairs(s.items) do if item.jitter ~= s2.items[name].jitter then same = false end end
@@ -103,6 +103,56 @@ t.check(a.day_index == 150 and b.day_index == 165, "both states reach target day
 t.approx(a.items.corefragment.local_modifiers.supply_demand, 1.0 + 0.8 * 0.85 ^ 5, 1e-9, "5 looped ticks decay 0.85^5")
 t.approx(b.items.corefragment.local_modifiers.supply_demand, 1.0 + 0.8 * 0.85 ^ 20, 1e-9, "20-day batch decays 0.85^20 in one step")
 t.check(b.items.corefragment.local_modifiers.supply_demand < 1.04, "after ~20 idle days modifier is near base")
+
+-- KI-006: event.categories filtruje itemy podla item.params.category ("*" = vsetky)
+local c1 = fresh()
+ms.queueEvent(c1, { type = "regional_event", label = "embargo_ore", magnitude = 0.20, day = 146, expires_day = 150, categories = { "ore" } })
+ms.queueEvent(c1, { type = "global_event", label = "boom_food_metal", magnitude = 1.10, day = 146, categories = { "food", "refined_metal" } })
+ms.dayTick(c1, cfg, "seedC")
+t.approx(c1.items.corefragment.regional_modifiers_cached.embargo_ore, 0.20, 1e-9, "category event hits matching item (ore)")
+t.check(c1.items.liquidwater.regional_modifiers_cached.embargo_ore == nil and c1.items.titaniumbar.regional_modifiers_cached.embargo_ore == nil, "category event skips other categories")
+t.check(c1.items.corefragment.active_sources.embargo_ore == 150 and c1.items.liquidwater.active_sources.embargo_ore == nil, "active source only on matched item")
+t.approx(c1.items.liquidwater.global_modifiers_cached.boom_food_metal, 1.10, 1e-9, "multi-category global event hits food")
+t.approx(c1.items.titaniumbar.global_modifiers_cached.boom_food_metal, 1.10, 1e-9, "multi-category global event hits refined_metal")
+t.check(c1.items.corefragment.global_modifiers_cached.boom_food_metal == nil, "multi-category global event skips ore")
+local c2 = fresh()
+ms.queueEvent(c2, { type = "regional_event", label = "all_hit", magnitude = 0.10, day = 146, categories = { "*" } })
+ms.queueEvent(c2, { type = "regional_event", label = "none_hit", magnitude = 0.10, day = 146, categories = { "no_such_category" } })
+ms.dayTick(c2, cfg, "seedC")
+local all_ok = true
+for _, item in pairs(c2.items) do
+  if item.regional_modifiers_cached.all_hit ~= 0.10 or item.regional_modifiers_cached.none_hit ~= nil then all_ok = false end
+end
+t.check(all_ok, '"*" hits every item; unknown category hits none')
+t.expectError(function() ms.queueEvent(fresh(), { type = "regional_event", label = "x", magnitude = 0.1, day = 146 }) end, "categories", "regional event without categories errors")
+t.expectError(function() ms.queueEvent(fresh(), { type = "global_event", label = "x", magnitude = 1.1, day = 146, categories = {} }) end, "categories", "empty categories errors")
+t.expectError(function() ms.queueEvent(fresh(), { type = "global_event", label = "x", magnitude = 1.1, day = 146, categories = "*" }) end, "categories", "non-list categories errors")
+t.expectError(function() ms.queueEvent(fresh(), { type = "regional_event", label = "x", magnitude = 0.1, day = 146, categories = { 5 } }) end, "categories", "non-string category errors")
+-- primo vlozeny (obisiel queueEvent) event bez categories padne pri aplikacii
+local c3 = fresh()
+c3.pending_events[1] = { type = "regional_event", label = "raw", magnitude = 0.1, day = 146 }
+t.expectError(function() ms.dayTick(c3, cfg, "seedC") end, "categories", "apply of event without categories errors")
+
+-- migracia v1 -> v2: stare pending eventy dostanu {"*"} (povodne spravanie), reason sa prenasa
+local mig = require("sb2_migrations")
+local old = fresh()
+old.schema_version = 1
+old.pending_events = { { type = "regional_event", label = "old_block", magnitude = 0.3, day = 146 }, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.1, day = 146 } }
+local res = mig.migrate(ms.STATE_TYPE, old, ms.SCHEMA_VERSION, { backup = function() return true end })
+t.check(res.migrated and res.state.schema_version == 2 and res.state.pending_events[1].categories[1] == "*", "v1 -> v2 migration adds categories {*}")
+t.check(res.state.pending_events[2].categories == nil and old.pending_events[1].categories == nil, "migration leaves trade_flow alone and input untouched")
+ms.validate(res.state)
+ms.dayTick(res.state, cfg, "seedC")
+t.approx(res.state.items.corefragment.regional_modifiers_cached.old_block, 0.3, 1e-9, "migrated event applies to all items")
+
+-- reason ({key, params}) event sa prenesie do breakdown riadkov (KI-007)
+local c4 = fresh()
+local war_reason = { key = "faction_econ.war", params = { { i18n = "faction.apex" }, { i18n = "faction.floran" } } }
+ms.queueEvent(c4, { type = "global_event", label = "war_apex_floran", magnitude = 1.05, day = 146, expires_day = 160, categories = { "*" }, reason = war_reason })
+ms.dayTick(c4, cfg, "seedC")
+local found = nil
+for _, r in ipairs(ms.breakdownRows(c4, cfg)[1].top_reasons) do if r.label == "war_apex_floran" then found = r end end
+t.check(found ~= nil and found.reason ~= nil and found.reason.key == "faction_econ.war", "event reason travels to breakdown top_reasons")
 
 -- breakdown rows for sb2_market terminal (5.4)
 local rows = ms.breakdownRows(s, cfg)

@@ -8,8 +8,6 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 |---|---|---|---|---|
 | KI-003 | P2 | `sb2_fu_cs` | Texty natvrdo v Lua kóde FU (49 súborov, napr. „Will consume currency“ vo výskume) a v engine („Common“, „2-Handed“) ostávajú anglicky; JSON patch ich nepreloží. | otvorené, preložiť len najviditeľnejšie cez vlastnú kópiu súboru (vzor: `mod_fu_cs/zb/zb_textTyper.lua`) |
 | KI-004 | P2 | `sb2_fu_cs` | Neoverené: ako hra zvláda patche na súbory Arcany / Elithian, keď hráč tieto mody nemá (ignoruje, alebo plní log chybami). | čaká na in-game test s vypnutou Arcanou |
-| KI-006 | P2 | `sb2_market_state` | `_applyEvent` ignoruje `event.categories`, každá udalosť zasiahne všetky položky. Dnes neškodí (všetky efekty majú `["*"]`), ale efekt s konkrétnymi kategóriami by tíško zasiahol všetko. | otvorené, opraviť pred prvým efektom s kategóriami |
-| KI-007 | P3 | `sb2_market_view` | Dôvod ceny pri vojne (`war_apex_floran`) sa zobrazí ako surový label; `reasonLines` pozná len `reason.<prefix>_<frakcia>`. | otvorené, riešiť pri napojení M8 na terminál |
 | KI-005 | P3 | `sb2_fu_cs` | Celý preklad je `draft`; štylistické nezrovnalosti sú pravdepodobné, kým neprebehne kontrola v hre a prepnutie na `done`. | priebežne |
 
 ## Vyriešené
@@ -18,6 +16,8 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 |---|---|---|---|---|
 | KI-001 | P0 | `sb2_test_terminal`, `sb2_market` | Otvorenie terminálu zhodilo klienta: `WidgetParserException: Failed to find callback named: button1`. ScriptPane config nemal `scriptWidgetCallbacks`. | `9ad6814` |
 | KI-002 | P0 | `sb2`, `sb2_fu_cs` | Hra spadla pri štarte: `"requires": ["FrackinUniverse"]` zlyhá, lebo Workshop mody sa načítajú až po `mods/`. | `6595990` (`includes`), runtime kontrola `sb2_fu_check` (`9f7fe4a`) |
+| KI-006 | P2 | `sb2_market_state` | `_applyEvent` ignoruje `event.categories`, každá udalosť zasiahne všetky položky. Dnes neškodí (všetky efekty majú `["*"]`), ale efekt s konkrétnymi kategóriami by tíško zasiahol všetko. | `sb2_market_state`: `categories` povinné pre regional/global event (`"*"` = všetko), filter podľa `item.params.category`; schema market_state v2 + migrácia v1->v2 (this change) |
+| KI-007 | P3 | `sb2_market_view` | Dôvod ceny pri vojne (`war_apex_floran`) sa zobrazí ako surový label; `reasonLines` pozná len `reason.<prefix>_<frakcia>`. | `reasonLines` skladá text z `reason` eventu cez `sb2_faction_economy.formatReason` + `sb2_i18n.t`, fallback na label lookup; `breakdownRows` nesie `reason` (this change) |
 
 ## Poznámky k testovaniu
 

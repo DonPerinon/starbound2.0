@@ -17,6 +17,7 @@ local function sb2_load(name)
 end
 
 local sb2_util = sb2_load("sb2_util")
+local sb2_faction_economy = sb2_load("sb2_faction_economy")
 
 local sb2_market_view = {}
 
@@ -66,13 +67,22 @@ end
 -- label sa zobrazi ako surovy kluc (vidno, ze chyba preklad, nie ticho).
 -- suffix_labels (volitelne): preklad dynamickeho sufixu, napr. frakcie
 -- (sb2_i18n.section("faction")) -> "Blokada Apex" namiesto "Blokada apex".
-function sb2_market_view.reasonLines(top_reasons, labels, line_fmt, suffix_labels)
+-- translate (volitelne, sb2_i18n.t): ak riadok nesie `reason` ({key, params}, z eventu),
+-- text sa zlozi cez sb2_faction_economy.formatReason (napr. vojna Apex-Floran, KI-007);
+-- inak plati label lookup vyssie. `reason` bez `translate` = error (no silent fallback).
+function sb2_market_view.reasonLines(top_reasons, labels, line_fmt, suffix_labels, translate)
   line_fmt = line_fmt or "%+d%% %s"
   suffix_labels = suffix_labels or {}
   local lines = {}
   for i = 1, #(top_reasons or {}) do
     local reason = top_reasons[i]
-    local text = labels[reason.label]
+    local text = nil
+    if reason.reason ~= nil then
+      sb2_util.require(type(translate) == "function", "reasonLines: reason for '" .. tostring(reason.label) .. "' needs translate function")
+      text = sb2_faction_economy.formatReason(reason.reason, translate)
+    else
+      text = labels[reason.label]
+    end
     if text == nil then
       -- label moze mat dynamicky suffix (blockade_apex): skus prefix pred poslednym '_'
       local prefix, suffix = string.match(reason.label, "^(.-)_([^_]+)$")

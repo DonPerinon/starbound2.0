@@ -187,7 +187,7 @@ function rowSelected()
   end
   local row = index and shown_rows[index] or nil
   if row == nil then return end
-  local lines = sb2_market_view.reasonLines(row.top_reasons, reason_labels, ui.reasonFormat, faction_labels)
+  local lines = sb2_market_view.reasonLines(row.top_reasons, reason_labels, ui.reasonFormat, faction_labels, T)
   if #lines == 0 then
     setText("reasonLabel", row.item .. ": " .. T("market.noReasons"))
   else
