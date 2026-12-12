@@ -26,6 +26,7 @@ Rozhodnuté pojmy sa presúvajú do `glossary_cs.md` (sekcia „Dohodnuté pojmy
 | 16 | Akkimari, Droden, Glitch v množnom čísle | nesklonné | nechať nesklonné |
 | 17 | Floran v množnom čísle | Floranové aj „Floran jsou“ | **Floranové** (okrem lámanej reči Floranov) |
 | 18 | Kapitán (oslovenie hráča) | Kapitán aj kapitán | **kapitáne** malým, ak nie je na začiatku vety |
+| 25 | Rim (okrajové oblasti) | Rim aj Okraj (mix) | zjednotiť na **Okraj** / nechať **Rim** |
 | 19 | S.A.I.L. rod | mix ženského a mužského rodu | vyber jeden: **mužský** (lodní systém) / ženský |
 
 ## Slovné hračky, ktoré sa stratili
