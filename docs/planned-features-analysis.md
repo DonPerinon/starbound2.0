@@ -155,7 +155,7 @@ Poradie, ak by sa mali vyberať iba tri do v0.5: 22 Intel Beacons (rieši reáln
 
 ## 6. Nekonzistencie v repozitári
 
-- **`mod/_metadata` používa `includes` namiesto `requires`.** `includes` je mäkká závislosť (načítaj po FU, ak existuje). Vízia aj economy doc hovoria, že bez FU má mod padnúť pri načítaní. To robí `requires`. Priamy rozpor s pravidlom „no silent failures“.
+- **`mod/_metadata` používa `includes` namiesto `requires`.** `includes` je mäkká závislosť (načítaj po FU, ak existuje). Vízia aj economy doc hovoria, že bez FU má mod padnúť pri načítaní. To robí `requires`. Priamy rozpor s pravidlom „no silent failures“. **Revízia 2026-12-12**: `requires` v hre zhodí štart s Workshop FU („Asset source … is missing dependency“), lebo Workshop obsah sa načíta až v druhom kole. Ostáva `includes` a tvrdosť vynucuje runtime modul `sb2_fu_check` (error s jasnou správou pri prvom init).
 - `mod/_metadata` má `author: "Tvoje meno"` (placeholder).
 - Status v `CLAUDE.md`, `README.md`, `vision.md` uvádza ako ďalší míľnik hotový DPS design doc.
 - `.claude/agents/*.md` obsahujú absolútnu cestu `/home/rastislav-pobis/...` pre agent memory. Na inom stroji (aj v tejto cloud session) neplatí.
@@ -168,7 +168,7 @@ Poradie, ak by sa mali vyberať iba tri do v0.5: 22 Intel Beacons (rieši reáln
 1. **Spustiť prototyp Q1/Q2 a zapísať výsledky** do economy docu sekcie 10. Kým nie je jasné, kam ide universe state, nemá zmysel písať storage layer.
 2. **Prototyp č. 3: merchant price override.** Overiť, či NPC merchant zoberie per-item `price` z interact configu a či sa dá do tooltipu dostať text. Rozhodne o sekcii 5.1 a 5.3 economy docu.
 3. **Revízia economy docu v2** podľa výsledkov 1 a 2: sekcia 4.2 (universe state), 5.1 (hook), 5.3 (tooltip), 6.5 (co-op sync), 9.2 (debug bez chat príkazov). Určiť domov day ticku.
-4. **Opraviť `mod/_metadata`** (`requires`, author) a status riadky v troch dokumentoch. Malá zmena, ale odstráni prvý rozpor s vlastnými pravidlami.
+4. **Opraviť `mod/_metadata`** (`requires`, author) a status riadky v troch dokumentoch. Malá zmena, ale odstráni prvý rozpor s vlastnými pravidlami. *(Hotové inak: `requires` nejde, viď sekcia 6; runtime kontrola `sb2_fu_check`. `author` stále placeholder.)*
 5. **`docs/influence-system.md`** aspoň pre v0.1 rozsah (rules-based, read-only voči ekonomike). Bez neho v0.1 nie je dosiahnuteľné.
 6. Až potom prvý produkčný kód: `sb2_prng.lua` (nezávislý od všetkého, má jasnú špecifikáciu) a storage layer.
 7. Rozhodnúť o 10 konceptových features: buď ich zapísať do vision.md Version milestones s verziou z tabuľky v sekcii 5, alebo ich označiť ako nezáväzné.

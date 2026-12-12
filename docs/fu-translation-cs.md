@@ -16,7 +16,7 @@ Rozhodnutie autora (2026-12-11): český preklad FU neexistuje a tento projekt h
 
 ## 2. Ako Starbound lokalizuje (a prečo patche)
 
-Starbound nemá jazykové súbory. Text je priamo v asset JSON (`shortdescription`, `description`, rasové popisy `apexDescription`…, questy, codex, dialógy). Jediný spôsob prekladu bez prepisovania FU je **patch mod**: pre každý asset súbor `cesta.item` existuje `cesta.item.patch` s RFC 6902 operáciami `replace`. Tak fungujú existujúce ruské a čínske preklady. Patch mod sa načíta po FU (`requires: FrackinUniverse`, nižšia priorita než hlavný mod), takže poradie je FU → preklad → Starbound 2.0.
+Starbound nemá jazykové súbory. Text je priamo v asset JSON (`shortdescription`, `description`, rasové popisy `apexDescription`…, questy, codex, dialógy). Jediný spôsob prekladu bez prepisovania FU je **patch mod**: pre každý asset súbor `cesta.item` existuje `cesta.item.patch` s RFC 6902 operáciami `replace`. Tak fungujú existujúce ruské a čínske preklady. Patch mod sa načíta po FU (`includes: [FrackinUniverse, Arcana, Elithian_Races_Mod]`, nižšia priorita než hlavný mod; `requires` nejde, s Workshop FU zhodí hru pri štarte, viď README hlavného modu), takže poradie je FU → preklad → Starbound 2.0.
 
 Dôsledok: preklad je citlivý na štruktúru FU súborov. Ak FU pole presunie alebo zmaže, `replace` na neexistujúcu cestu Starbound zaloguje a patch súbor preskočí. Nástroj preto generuje iba položky, ktorých anglický zdroj sa zhoduje s aktuálnou extrakciou (`status = done` a nie `stale`).
 
@@ -77,7 +77,7 @@ FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je
 
 - **FU presunie súbor**: položka zmizne (`removed`), nová vznikne ako `todo`; preklad sa dá preniesť ručne podľa rovnakého `en` (TODO nástroj `suggest_moves` v T2).
 - **Iný mod patchuje to isté pole**: platí poradie načítania; preklad má nízku prioritu (`priority: 9990`), hlavný mod 9999, takže SB2 texty vyhrajú, FU preklad prehrá s inými prekladmi. Zámerne.
-- **Hráč bez FU**: `requires` zabráni načítaniu, rovnako ako hlavný mod.
+- **Hráč bez FU / bez Arcany / bez Elithian**: `includes` načítanie nezablokuje. Ako sa hra správa k patchom na súbory, ktoré hráč nemá (ignoruje, alebo loguje chybu), zatiaľ nie je overené v hre; hlavný mod bez FU zastaví runtime kontrola `sb2_fu_check`.
 - **Chýbajúci font glyf**: zobrazí sa prázdny štvorček, nie crash. Riešenie T1 (vlastný font).
 
 ## 8. Test plan
@@ -94,5 +94,5 @@ FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je
 ## Status
 
 - **Verzia**: v1 draft
-- **Dátum**: 2026-12-11
-- **Stav**: T0 hotové; tabuľka extrahovaná z FU 6.5.8 (41 369 reťazcov); T1, T2 a T3 preložené ako `draft` (41 369 položiek = 100 % tabuľky; 37 prekladateľských agentov na lacnom modeli, glosár + harmonizácia + kontrola značiek a glyfov); čaká na in-game kontrolu autora a test fontu, potom prepnutie na `done` po častiach
+- **Dátum**: 2026-12-12
+- **Stav**: T0 hotové; FU 6.5.8 tabuľka rozšírená o dialógy, codex a UI (50 432 reťazcov, 100 % `draft`); k tomu tabuľky základnej hry `vanilla_cs.json` (40 657), Arcana `arcana_cs.json` (10 325) a Elithian Races `elithian_cs.json` (21 559), všetky 100 % `draft`; spolu 122 973 reťazcov, build do jedného modu `mod_fu_cs/` (skoršia tabuľka vyhráva pri rovnakom kľúči). S.A.I.L. typer opravený na UTF-8 (`mod_fu_cs/zb/zb_textTyper.lua`, jediný ručne udržiavaný súbor). Objektové členy sa patchujú `add` (Starbound Awakens maže niektoré rasové popisy). Čaká: in-game kontrola kvality, prepnutie na `done` po častiach, overenie správania patchov na chýbajúce mody

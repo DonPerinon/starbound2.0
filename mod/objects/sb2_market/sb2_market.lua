@@ -13,6 +13,7 @@ require("/scripts/sb2_storage.lua")
 require("/scripts/sb2_migrations.lua")
 require("/scripts/sb2_economy_tags.lua")
 require("/scripts/sb2_market_state.lua")
+require("/scripts/sb2_fu_check.lua")
 
 local ECONOMY_CONFIG = "/configs/sb2_economy.config"
 local TAGS_CONFIG = "/configs/sb2_economy_tags.config"
@@ -98,6 +99,7 @@ local function handleSeedDemo()
 end
 
 function init()
+  sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
   object.setInteractive(true)
   message.setHandler("sb2_market.getBreakdown", function(_, _, args) return handleGetBreakdown(args) end)
   message.setHandler("sb2_market.seedDemo", function() return handleSeedDemo() end)

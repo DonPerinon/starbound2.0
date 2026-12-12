@@ -52,6 +52,8 @@ tvar merchant hooku, kde beží day tick. Viď `docs/economy-system.md` 6.5 a Q3
 
 ## 3. M3: terminál sb2_market
 
+Pri prvom položení terminálu beží kontrola závislosti na FU. Ak v logu vidíš `[SB2] FATAL: missing hard dependency: FrackinUniverse`, hra FU nenačítala (alebo FU presunul všetky súbory z `mod/configs/sb2_dependencies.config`); pošli ten riadok.
+
 1. `/admin`, potom `/spawnitem sb2_market`, polož objekt, stlač E.
 2. Očakávaný stav: „Táto stanica ešte nemá trhový stav“ (po prepnutí jazyka tlačidlom vpravo dole).
 3. Klikni **Seed demo**. Očakávané: 3 riadky, deň 3, v stavovom riadku raz

@@ -11,6 +11,7 @@ require("/scripts/sb2_util.lua")
 require("/scripts/sb2_config.lua")
 require("/scripts/sb2_market_view.lua")
 require("/scripts/sb2_i18n.lua")
+require("/scripts/sb2_fu_check.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -97,6 +98,7 @@ local function applyLanguage()
 end
 
 function init()
+  sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
   ui = config.getParameter("sb2")
   sb2_util.require(type(ui) == "table", "sb2_market_pane: missing 'sb2' section in pane config")
   T = sb2_i18n.t

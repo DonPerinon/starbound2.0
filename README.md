@@ -15,7 +15,8 @@ Detaily v `docs/vision.md`.
 
 1. Klonuj repo do Starbound `mods/` priečinka
 2. Spusti Starbound s nainštalovaným Frackin' Universe modom
-3. FU je tvrdá závislosť, mod nefunguje bez neho
+3. FU je tvrdá závislosť, mod nefunguje bez neho. V `_metadata` je ale `includes`, nie `requires`: s FU zo Steam Workshopu `requires` zhodí hru pri štarte (Workshop obsah sa načíta až v druhom kole). Tvrdosť závislosti vynucuje runtime kontrola `sb2_fu_check` pri prvom `init()`, bez FU skončí s `[SB2] FATAL: missing hard dependency`.
+4. Súčasťou inštalácie (`python tools/local_dev.py install`) je aj český preklad FU, základnej hry, Arcany a Elithian Races (`mod_fu_cs/`, generuje sa z `translations/*.json`)
 
 ## Vývoj
 

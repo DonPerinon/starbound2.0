@@ -133,6 +133,8 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | draft hotový (in-game kontrola čaká) | – | autor + agent |
 | T2 | Popisy itemov a rasové popisy (27 903 položiek) | draft hotový | – | agent |
 | T3 | Questy, codex, rádio, statusy, UI (3 173 položiek) | draft hotový | – | agent |
+| T3b | Rozšírená extrakcia FU: dialógy, codex, UI, S.A.I.L. (+9 063 položiek, FU spolu 50 432) | draft hotový (lokálna session) | – | autor + agent |
+| T4 | Základná hra `vanilla_cs.json` (40 657), Arcana (10 325), Elithian Races (21 559); UTF-8 S.A.I.L. typer | draft hotový (lokálna session) | – | autor + agent |
 
 M1, M2, T0 a celý preklad T1–T3 (draft) sú hotové. Čo ide hneď: M0 a M3 (autor) a in-game kontrola prekladu (`install`). Všetko ostatné stojí za M0.
 
