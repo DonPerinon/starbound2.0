@@ -177,3 +177,168 @@ Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny da
 | Rainbow Rogues / Wrangler / Sovereign Temple | Duhoví zbojníci / honák / Chrám Panovníka |
 | Matter Manipulator / Bounty Board / Mech Bay | Manipulátor hmoty / Nástěnka odměn / Hangár mechů |
 | Glitch emotion prefix ("Excited.", "Sad.") | vždy příslovce: „Nadšeně.“, „Smutně.“ (nikdy „Nadšený.“) |
+
+## Plodiny (záväzné)
+
+Jeden názov pre každú plodinu: plod, semienko, jedlá aj popisy. Semienko je vždy „Semínko <genitív>“.
+
+| EN | nominatív | genitív | množné č. | prídavné meno | semienko |
+|---|---|---|---|---|---|
+| Achvass | achvass | achvassu | achvassy | achvassový | Semínko achvassu |
+| Amberplum | jantarovka | jantarovky | jantarovky | jantarovkový | Semínko jantarovky |
+| Ambrum | ambrum | ambrumu | ambrumy | ambrumový | Semínko ambrumu |
+| Apalite Crystal | krystal apalitu | krystalu apalitu | krystaly apalitu | – | Semínko krystalu apalitu |
+| Ardenreef | ardenreef | ardenreefu | ardenreefy | ardenreefový | Semínko ardenreefu |
+| Automato | automato | automata | automata | – | Semínko automata |
+| Avesmingo | avesmingo | avesminga | avesminga | avesmingový | Semínko avesminga |
+| Banana | banán | banánu | banány | banánový | Semínko banánu |
+| Basbron | basbron | basbronu | basbrony | basbronový | Semínko basbronu |
+| Beakseed | zobákosemeno | zobákosemene | zobákosemena | zobákosemenový | Semínko zobákosemene |
+| Beeflower | včelokvět | včelokvětu | včelokvěty | včelokvětový | Semínko včelokvětu |
+| Biscorn | biscorn | biscornu | biscorny | biscornový | Semínko biscornu |
+| Blex Cactus | kaktus Blex | kaktusu Blex | kaktusy Blex | – | Semínko kaktusu Blex |
+| Blizzberry | vánicová bobule | vánicové bobule | vánicové bobule | – | Semínko vánicové bobule |
+| Blood Root | krvavý kořen | krvavého kořene | krvavé kořeny | – | Semínko krvavého kořene |
+| Bloody Gem | krvavý klenot | krvavého klenotu | krvavé klenoty | – | Semínko krvavého klenotu |
+| Blue Melon | modrý meloun | modrého melounu | modré melouny | – | Semínko modrého melounu |
+| Bolbohn | bolbohn | bolbohnu | bolbohny | bolbohnový | Semínko bolbohnu |
+| Boltbulb | bleskocibule | bleskocibule | bleskocibule | bleskocibulový | Semínko bleskocibule |
+| Boneboo | kostibambus | kostibambusu | kostibambusy | kostibambusový | Semínko kostibambusu |
+| Borato | borato | borata | borata | boratový | Semínko borata |
+| Bracken Tree | strom Bracken | stromu Bracken | stromy Bracken | – | Semínko stromu Bracken |
+| Capriole | capriole | capriole | capriole | – | Semínko capriole |
+| Carrot | mrkev | mrkve | mrkve | mrkvový | Semínko mrkve |
+| Cellpod | buňolusk | buňolusku | buňolusky | buňoluskový | Semínko buňolusku |
+| Cerulean Roll | blankytný závin | blankytného závinu | blankytné závity | – | Semínko blankytného závinu |
+| Chilli | chilli | chilli | chilli | – | Semínko chilli |
+| Cinnamon | skořice | skořice | – | skořicový | Semínko skořice |
+| Cocoa | kakao | kakaa | – | kakaový | Semínko kakaa |
+| Coffee | káva | kávy | – | kávový | Semínko kávy |
+| Coralcreep | korálovec | korálovce | korálovce | korálovcový | Semínko korálovce |
+| Corn | kukuřice | kukuřice | – | kukuřičný | Semínko kukuřice |
+| Cotton | bavlna | bavlny | – | bavlněný | Semínko bavlny |
+| Crystal Plant | krystalová rostlina | krystalové rostliny | krystalové rostliny | – | Semínko krystalové rostliny |
+| Currentcorn | proudová kukuřice | proudové kukuřice | – | – | Semínko proudové kukuřice |
+| Diodia | diodie | diodie | diodie | diodiový | Semínko diodie |
+| Diodia Hybrid | hybridní diodie | hybridní diodie | hybridní diodie | – | Semínko hybridní diodie |
+| Dirturchin | hlíňák | hlíňáku | hlíňáky | hlíňákový | Semínko hlíňáku |
+| Dunestalk | dunostéblo | dunostébla | dunostébla | dunostéblový | Semínko dunostébla |
+| Duskiline Crystal | krystal Duskiline | krystalu Duskiline | krystaly Duskiline | – | Semínko krystalu Duskiline |
+| Eggshoot | vejcový výhon | vejcového výhonu | vejcové výhony | – | Semínko vejcového výhonu |
+| Eisilshroom | eisilhouba | eisilhouby | eisilhouby | eisilhoubový | Semínko eisilhouby |
+| Emera Crystal | krystal Emera | krystalu Emera | krystaly Emera | – | Semínko krystalu Emera |
+| Energiflower | energokvět | energokvětu | energokvěty | energokvětový | Semínko energokvětu |
+| Erithian Algae | erithiánská řasa | erithiánské řasy | erithiánské řasy | – | Semínko erithiánské řasy |
+| Exonite Crystal | krystal exonitu | krystalu exonitu | krystaly exonitu | exonitový | Semínko krystalu exonitu |
+| Feathercrown | pérokorunka | pérokorunky | pérokorunky | pérokorunkový | Semínko pérokorunky |
+| Feya Crystal | krystal Feya | krystalu Feya | krystaly Feya | – | Semínko krystalu Feya |
+| Floralyt | floralyt | floralytu | floralyty | floralytový | Semínko floralytu |
+| Flowery Grass | kvetoucí tráva | kvetoucí trávy | kvetoucí trávy | – | Semínko kvetoucí trávy |
+| Fluxroot | fluxkořen | fluxkořene | fluxkořeny | fluxkořenový | Semínko fluxkořene |
+| Gazelemon | gazelocitron | gazelocitronu | gazelocitrony | gazelocitronový | Semínko gazelocitronu |
+| Gemglow | gemglow | gemglowu | gemglowy | gemglowový | Semínko gemglowu |
+| Genesiberry | genezní bobule | genezní bobule | genezní bobule | – | Semínko genezní bobule |
+| Golden Root | zlatý kořen | zlatého kořene | zlaté kořeny | – | Semínko zlatého kořene |
+| Golden Sea Sponge | zlatá mořská houba | zlaté mořské houby | zlaté mořské houby | – | Semínko zlaté mořské houby |
+| Goldenglow | goldenglow | goldenglowu | goldenglowy | goldenglowový | Semínko goldenglowu |
+| Grape | hrozen | hroznu | hrozny | hroznový | Semínko hroznu |
+| Grass | tráva | trávy | trávy | travní | Semínko trávy |
+| Greenleaf | zelenolist | zelenolistu | zelenolisty | zelenolistový | Semínko zelenolistu |
+| Gurn Onion | cibule Gurn | cibule Gurn | cibule Gurn | – | Semínko cibule Gurn |
+| Haleflower | zdravokvět | zdravokvětu | zdravokvěty | zdravokvětový | Semínko zdravokvětu |
+| Heartroot | srdcokořen | srdcokořene | srdcokořeny | srdcokořenový | Semínko srdcokořene |
+| Hellfire Plant | pekelná rostlina | pekelné rostliny | pekelné rostliny | – | Semínko pekelné rostliny |
+| Hops | chmel | chmelu | – | chmelový | Semínko chmelu |
+| Ighant | ighant | ighantu | ighanty | ighantový | Semínko ighantu |
+| Ignus Chili | chilli Ignus | chilli Ignus | chilli Ignus | – | Semínko chilli Ignus |
+| Ita Flower | květ Ita | květu Ita | květy Ita | – | Semínko květu Ita |
+| Jilly Root | kořen Jilly | kořene Jilly | kořeny Jilly | – | Semínko kořene Jilly |
+| Jungle Mango | džunglové mango | džunglového manga | džunglová manga | – | Semínko džunglového manga |
+| Kadavan Cactus | kadavanský kaktus | kadavanského kaktusu | kadavanské kaktusy | – | Semínko kadavanského kaktusu |
+| Kadavan Spice | kadavanské koření | kadavanského koření | – | – | Semínko kadavanského koření |
+| Kamaran Pod | lusk Kamaran | lusku Kamaran | lusky Kamaran | – | Semínko lusku Kamaran |
+| Kiwi | kiwi | kiwi | kiwi | – | Semínko kiwi |
+| Lasher | bičovník | bičovníku | bičovníky | bičovníkový | Semínko bičovníku |
+| Leafshell | listoskořápka | listoskořápky | listoskořápky | listoskořápkový | Semínko listoskořápky |
+| Little Good Berry | malá dobrá bobule | malé dobré bobule | malé dobré bobule | – | Semínko malé dobré bobule |
+| Loftgrain | loftgrain | loftgrainu | loftgrainy | loftgrainový | Semínko loftgrainu |
+| Lumivine | lumiliána | lumiliány | lumiliány | lumiliánový | Semínko lumiliány |
+| Lunar Clematis | lunární plamének | lunárního plaménku | lunární plaménky | – | Semínko lunárního plaménku |
+| Mellowroot | jemnokořen | jemnokořene | jemnokořeny | jemnokořenový | Semínko jemnokořene |
+| Melodistar | melodihvězda | melodihvězdy | melodihvězdy | melodihvězdový | Semínko melodihvězdy |
+| Minkocoa | minkokakao | minkokakaa | – | minkokakaový | Semínko minkokakaa |
+| Mireurchin | bahňák | bahňáku | bahňáky | bahňákový | Semínko bahňáku |
+| Mushroom | houba | houby | houby | houbový | Semínko houby |
+| Nailery | nailery | nailery | – | – | Semínko nailery |
+| Neonmelon | neonový meloun | neonového melounu | neonové melouny | – | Semínko neonového melounu |
+| Neuropod | neurolusk | neurolusku | neurolusky | neuroluskový | Semínko neurolusku |
+| Nightmist Flower | květ noční mlhy | květu noční mlhy | květy noční mlhy | – | Semínko květu noční mlhy |
+| Niss | niss | nissu | nissy | nissový | Semínko nissu |
+| Oceanite Crystal | krystal oceanitu | krystalu oceanitu | krystaly oceanitu | oceanitový | Semínko krystalu oceanitu |
+| Oculemon | okulemon | okulemonu | okulemony | okulemonový | Semínko okulemonu |
+| Oonforta | oonforta | oonforty | oonforty | oonfortový | Semínko oonforty |
+| Paradise Daisy | rajská sedmikráska | rajské sedmikrásky | rajské sedmikrásky | – | Semínko rajské sedmikrásky |
+| Pearlpea | perlohrách | perlohrachu | perlohrachy | perlohrachový | Semínko perlohrachu |
+| Pekkit | pekkit | pekkitu | pekkity | pekkitový | Semínko pekkitu |
+| Phasefruit | fázový plod | fázového plodu | fázové plody | – | Semínko fázového plodu |
+| Phosite Crystal | krystal phositu | krystalu phositu | krystaly phositu | phositový | Semínko krystalu phositu |
+| Pineapple | ananas | ananasu | ananasy | ananasový | Semínko ananasu |
+| Pinkloom | růžokvět | růžokvětu | růžokvěty | růžokvětový | Semínko růžokvětu |
+| Plasmango | plazmango | plazmanga | plazmanga | plazmangový | Semínko plazmanga |
+| Potato | brambor | bramboru | brambory | bramborový | Semínko bramboru |
+| Pussplum | kočičí švestka | kočičí švestky | kočičí švestky | – | Semínko kočičí švestky |
+| Rad Grass | radiační tráva | radiační trávy | radiační trávy | – | Semínko radiační trávy |
+| Rasiline Crystal | krystal Rasiline | krystalu Rasiline | krystaly Rasiline | – | Semínko krystalu Rasiline |
+| Reed | rákos | rákosu | rákosy | rákosový | Semínko rákosu |
+| Reefpod | útesový lusk | útesového lusku | útesové lusky | – | Semínko útesového lusku |
+| Rice | rýže | rýže | – | rýžový | Semínko rýže |
+| Rockroot | skalokořen | skalokořene | skalokořeny | skalokořenový | Semínko skalokořene |
+| Rukar Crystal | krystal Rukar | krystalu Rukar | krystaly Rukar | – | Semínko krystalu Rukar |
+| Sagrassa Crystal | krystal Sagrassa | krystalu Sagrassa | krystaly Sagrassa | – | Semínko krystalu Sagrassa |
+| Sahkite Crystal | krystal sahkitu | krystalu sahkitu | krystaly sahkitu | sahkitový | Semínko krystalu sahkitu |
+| Seaberry | mořská bobule | mořské bobule | mořské bobule | – | Semínko mořské bobule |
+| Selvas | selvas | selvasu | selvasy | selvasový | Semínko selvasu |
+| Shadowroot | stínokořen | stínokořene | stínokořeny | stínokořenový | Semínko stínokořene |
+| Shellfruit | mušloplod | mušloplodu | mušloplody | mušloplodový | Semínko mušloplodu |
+| Silverleaf | stříbrolist | stříbrolistu | stříbrolisty | stříbrolistový | Semínko stříbrolistu |
+| Slime | sliz | slizu | – | slizový | Semínko slizu |
+| Snowberry | sněžná bobule | sněžné bobule | sněžné bobule | – | Semínko sněžné bobule |
+| Soaked Wheat | namočená pšenice | namočené pšenice | – | – | Semínko namočené pšenice |
+| Solusberry | solusová bobule | solusové bobule | solusové bobule | – | Semínko solusové bobule |
+| Soulleaf | dušolist | dušolistu | dušolisty | dušolistový | Semínko dušolistu |
+| Springvault | springvault | springvaultu | springvaulty | springvaultový | Semínko springvaultu |
+| Sprouted Wheat | naklíčená pšenice | naklíčené pšenice | – | – | Semínko naklíčené pšenice |
+| Star Mint | hvězdná máta | hvězdné máty | – | – | Semínko hvězdné máty |
+| Strangler Vine | škrtící liána | škrtící liány | škrtící liány | – | Semínko škrtící liány |
+| Sugarcane | cukrová třtina | cukrové třtiny | – | – | Semínko cukrové třtiny |
+| Sweetscoop | sweetscoop | sweetscoopu | sweetscoopy | sweetscoopový | Semínko sweetscoopu |
+| Talon | pazour | pazouru | pazoury | pazourový | Semínko pazouru |
+| Tatalot | tatalot | tatalotu | tataloty | tatalotový | Semínko tatalotu |
+| Tea Plant | čajovník | čajovníku | čajovníky | čajovníkový | Semínko čajovníku |
+| Teratomato | teratomato | teratomata | teratomata | – | Semínko teratomata |
+| Thanatite Crystal | krystal thanatitu | krystalu thanatitu | krystaly thanatitu | thanatitový | Semínko krystalu thanatitu |
+| Thornitox | thornitox | thornitoxu | thornitoxy | thornitoxový | Semínko thornitoxu |
+| Tidenut | mořský ořech | mořského ořechu | mořské ořechy | – | Semínko mořského ořechu |
+| Tokanite Crystal | krystal tokanitu | krystalu tokanitu | krystaly tokanitu | tokanitový | Semínko krystalu tokanitu |
+| Tomato | rajče | rajčete | rajčata | rajčatový | Semínko rajčete |
+| Toxictop | jedovatý vršek | jedovatého vršku | jedovaté vršky | – | Semínko jedovatého vršku |
+| Umbral Root | umbrální kořen | umbrálního kořene | umbrální kořeny | – | Semínko umbrálního kořene |
+| Uri | uri | uri | – | – | Semínko uri |
+| Vahlberry | vahlová bobule | vahlové bobule | vahlové bobule | – | Semínko vahlové bobule |
+| Valval | valval | valvalu | valvaly | valvalový | Semínko valvalu |
+| Vanus Flower | květ Vanus | květu Vanus | květy Vanus | – | Semínko květu Vanus |
+| Vextongue | vexjazyk | vexjazyku | vexjazyky | vexjazykový | Semínko vexjazyku |
+| Victor Leaf | list Victor | listu Victor | listy Victor | – | Semínko listu Victor |
+| Violiroot | violikořen | violikořene | violikořeny | violikořenový | Semínko violikořene |
+| Virusac | virusac | virusacu | virusacy | virusacový | Semínko virusacu |
+| Vorit | vorit | voritu | vority | voritový | Semínko voritu |
+| Vrelli | vrelli | vrelli | – | – | Semínko vrelli |
+| Wartweed | bradavičnice | bradavičnice | bradavičnice | bradavičnicový | Semínko bradavičnice |
+| Wheat | pšenice | pšenice | – | pšeničný | Semínko pšenice |
+| Wild Praire | divoká prérie | divoké prérie | – | – | Semínko divoké prérie |
+| Windflower | větrnice | větrnice | větrnice | větrnicový | Semínko větrnice |
+| Wintercorn | zimní kukuřice | zimní kukuřice | – | – | Semínko zimní kukuřice |
+| Wretchel | wretchel | wretchelu | wretchely | wretchelový | Semínko wretchelu |
+| Wubstem | wubstem | wubstemu | wubstemy | wubstemový | Semínko wubstemu |
+| Xax | xax | xaxu | xaxy | xaxový | Semínko xaxu |
+| Zathi | zathi | zathi | – | – | Semínko zathi |

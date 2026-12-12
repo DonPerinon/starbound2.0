@@ -3556,7 +3556,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_updates/arcana_updates_gui.config|/gui/sampleScrollArea/children/tabLabel_4/value": {
-   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxroot (Rozloha superbouře, Neonové moře, Viridescent)\nTidenut (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý drahokam (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nShellfruit (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů soutěží událostí v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v dungeonech nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo období těžby dlaždic pro dlaždice tématu Magiwood a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněn útočný kombo řetězec a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye z vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek raného Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už nedropuje Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nEvolapis a Cosmo Nemesis nyní vždy dropují 24 svých příslušných bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nDheral nyní vždy dropuje 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nSolar Guardian nyní vždy dropuje 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
+   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů soutěží událostí v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v dungeonech nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo období těžby dlaždic pro dlaždice tématu Magiwood a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněn útočný kombo řetězec a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye z vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek raného Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už nedropuje Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nEvolapis a Cosmo Nemesis nyní vždy dropují 24 svých příslušných bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nDheral nyní vždy dropuje 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nSolar Guardian nyní vždy dropuje 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
    "en": "Added a new playable race, the ^orange;Spectwing^reset;.\n\nThe Spectwings are a race of winged insectoids, brought into physical form by cosmic rifts known as the Abyss. As natural abyssborn predators, they bear sharp claws, sturdy carapaces, as well as dazzling wings to attract prey.\n\nAdded ^orange;Scythes^reset;, a new weapon type that has lifesteal or inflicts certain unique statuses, but has a weaker damage output compared to other weapons.\n\nAdded a new environment, the ^orange;Abyssal Woods^reset;, replacing the main biome in Desolate planets.\nAdded a new village, the ^orange;Spectwing Nest^reset;, found primarily in Abyssal Woods or Illuminated planets.\n\n\nAdditions:\n\nAdded the following tenant types:\nLuye Heishe (Luye Tag)\nSeeker (Aurea Tag)\nArcanian Starfarer (Astral Tag)\nArcanian Mage (Runic Tag)\n\nAdded the following farmables:\nFluxroot (Superstorm Expanse, Neon Sea, Viridescent)\nTidenut (Shining Sea, Azure Sea)\nVirusac (Viridescent, Evoaquatic)\nBloody Gem (Animus)\nJungle Mango (Verdant)\nTatalot (Desolate, Nightmist)\nShellfruit (Bamboo Forest, Arcane Forest, various undergrounds)\n\nAdded the following factory machines:\n^orange;Refinery^reset;: An industrial machine for turning substances into refined materials and compounds, useful for producing fuel cells, synthweaves and plastic.\n^orange;Fuel Generator^reset;: A standard generator, useful for powering a large quantity of factory machines. Requires refined fuel cells to run.\n\nAdded Winter Feast foods! A big thanks to the contributors!\nAdded the Hall of Champions, a small area displaying statues of event contest winners within Lighthaven.\nAdded the Triple Decking Slam.\nAdded Corrodium Dagger, a weapon that inflicts Acidic Burning, which deals Poison damage based on target's maximum health (30 ~ 200 Poison damage per second).\nAdded new colors to the paint station.\nAdded new Titancorp crates.\nAdded a new boss theme, The Living Shadows, by Doranarasi\nAdded a new biome theme, Decline Region, by Doranarasi\n\n\nChanges:\n\nUpdated sprite and adjusted some attacks and the arena for the Dheral, and its in-game name is changed to the Erchius Herald. Its base health is increased from 1600 to 2100.\nSeveral armor sets now require either Synthweave or Nanoweave to craft. These can be found from dungeons or manufactured in Arcana's refinery.\nUpdated sprites for various tiles and crafting items.\nUpdated sprites for various furniture crafting stations & Exousia bookcase.\nUpdated descriptions for some essences.\nIncreased amount of tech cards crafted in recipes, from 4 to 6.\nRenamed Elementalist's Anvil to Basic Anvil.\nRenamed Orion Tech cards to Optimized Tech Cards.\nRenamed Behest Dongles to Behest Circuits.\nRenamed Slipstream Composites to Synthweave, and changed some of its corresponding recipes.\nVerrostin tech cards are no longer obtainable. Recipes instead use optimized tech cards or verrostin components.\nReduced tile mining time for Magiwood and Kuromatsu themed tiles.\nReduced costs for crafting wired objects and EPP augments in the Tech Station.\nChanged attack combo and sprite for Tenebrosity.\nChanged rarity of most Luye furniture from rare to common.\nRenamed Illuminated Stars to Pale Stars.\nRenamed Desolate planets to Abyssal Woods. Desolate is now a sub-biome.\nRenatine Fragments and Sceantine are no longer obtainable.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs and Regulus Cells are no longer obtainable.\nTech Station now requires 4 Copper Components, 1 Battery and 8 Silver Bars to craft instead of 4 Holosium Bars, 1 Battery and 6 Arcanium Bars, and can be crafted at the starting tier of the Magician's Table.\nAdded Elysian Blades, Floral Shield and Arioforged Shield to early-game Arcana rare treasure pools.\nAdded Tailor Contract to the recruitment board's default contracts.\nAdded a teleporter to the Lighthaven training room.\nAdded an info text to the relics menu.\n\nReduced Aeon Timepiece's base health from 9100 to 9000. It no longer drops Aeon Essence, and instead drops 12 Aeon Leaf. (1 Aeon Leaf is required to craft 1 Nullatus Bar or 1 Aeon Sigil, 3 are needed to craft the Aeon Armor Set.)\nEvolapis and Cosmo Nemesis will now always drop 24 of their respective boss drops, as opposed of 16~22. (21 is required for their respective armor sets, and more for their themed weapons.)\nDheral will now always drop 4 Lunar Insignia. (1 is required to craft 1 Nullatus Bar or 1 Lunar Sigil.)\nSolar Guardian will now always drop 4 Solar Medallion and 24 Solar Essence.\nReduced base damage for Corrodium Moon Blade from 37.4 to 36.4.\nCorrodium Glaive now inflicts Acidic Burning when a critical hit is triggered.\nIncreased base damage for Hangetsu Tanto from 30.6 to 34.2.\nIncresed enhanced state damage for Luxiant from 120 to 136.",
    "status": "draft"
   },
@@ -3703,6 +3703,306 @@
   "/interface/scripted/mechassembly/arcana_mechassemblygui.config|/gui/windowtitle/title": {
    "cs": "  Montážní stanice mechů",
    "en": "  Mech Assembly Station",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_armorbig.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_base_ancient.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_base_blue.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_base_generic.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_base_item.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_base_purple.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_baseaugment.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_blastrifle.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_blastrifle.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_blastrifle.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_blueprint.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_bow.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Firing Rate:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_bow.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_bow.tooltip|/maxDamageTitleLabel/value": {
+   "cs": "Max. poškození:",
+   "en": "Max Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_bow.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_food.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/critDamageTitleLabel/value": {
+   "cs": "^shadow;Krit. poš.^reset;",
+   "en": "^shadow;Crit Dmg.^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/critRateTitleLabel/value": {
+   "cs": "^shadow;Krit. %^reset;",
+   "en": "^shadow;Crit Rate^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Cena energie:",
+   "en": "Energy Cost:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Rate of Fire:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/critDamageTitleLabel/value": {
+   "cs": "^shadow;Krit. poš.^reset;",
+   "en": "^shadow;Crit Dmg.^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/critRateTitleLabel/value": {
+   "cs": "^shadow;Krit. %^reset;",
+   "en": "^shadow;Crit Rate^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Energie/výstřel:",
+   "en": "Energy Per Shot:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_gun_exousia.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Firing Rate:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Energie/výstřel:",
+   "en": "Energy Per Shot:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Firing Rate:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun_syntek.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun_syntek.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Energie/výstřel:",
+   "en": "Energy Per Shot:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun_syntek.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun_syntek.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_manu_gun_syntek.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Firing Rate:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_relic.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_seed.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/arcana_shield.tooltip|/cooldownTitleLabel/value": {
+   "cs": "Zotavení:",
+   "en": "Cooldown:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_shield.tooltip|/healthTitleLabel/value": {
+   "cs": "Zdraví:",
+   "en": "Health:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_shield.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_spell_fire.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Cena energie:",
+   "en": "Energy Cost:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_spell_fire.tooltip|/levelTitleLabel/value": {
+   "cs": "^#363636;Oheň^reset;",
+   "en": "^#363636;Fire^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_spell_fire.tooltip|/spellLabel/value": {
+   "cs": "Kouzlo",
+   "en": "Spell",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_spell_ice.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Cena energie:",
+   "en": "Energy Cost:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_spell_ice.tooltip|/levelTitleLabel/value": {
+   "cs": "^#363636;Led^reset;",
+   "en": "^#363636;Ice^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_spell_ice.tooltip|/spellLabel/value": {
+   "cs": "Kouzlo",
+   "en": "Spell",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_staff.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_staff.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_staff.tooltip|/primaryAbilityTitleLabel/value": {
+   "cs": "Primární:",
+   "en": "Primary:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_sword.tooltip|/critDamageTitleLabel/value": {
+   "cs": "^shadow;Krit. poš.^reset;",
+   "en": "^shadow;Crit Dmg.^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_sword.tooltip|/critRateTitleLabel/value": {
+   "cs": "^shadow;Krit. %^reset;",
+   "en": "^shadow;Crit Rate^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_sword.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_sword.tooltip|/levelTitleLabel/value": {
+   "cs": "Stupeň:",
+   "en": "Tier:",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_sword.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/arcana_sword.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Rate of Fire:",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_astral_crafting_1.config|/paneLayout/btnCraft/caption": {
@@ -5865,6 +6165,11 @@
    "en": "Blistering Whip",
    "status": "draft"
   },
+  "/items/active/weapons/bow/abilities/arcana_bowshot.weaponability|/ability/name": {
+   "cs": "Výstřel z luku",
+   "en": "Bow Shot",
+   "status": "draft"
+  },
   "/items/active/weapons/conflagration_weapons/conflagration_greatsword_1/conflagration_greatsword_1.activeitem|/description": {
    "cs": "Rozžhavený velký meč slitý s planoucí touhou.",
    "en": "A molten greatsword fused with burning desire.",
@@ -6821,7 +7126,7 @@
    "status": "draft"
   },
   "/items/active/weapons/maple_weapons/maple_dagger_1/maple_dagger_1.activeitem|/shortdescription": {
-   "cs": "^#cb6249;Dřeňový dráp^reset;",
+   "cs": "^#cb6249;Dráp srdcokořene^reset;",
    "en": "^#cb6249;Heartroot Claw^reset;",
    "status": "draft"
   },
@@ -6848,6 +7153,206 @@
   "/items/active/weapons/maple_weapons/maple_katana_1/maple_katana_1.activeitem|/tooltipFields/subtitle": {
    "cs": "Tachi",
    "en": "Tachi",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/axe/arcana_axe_ability_burstCleave/arcana_axe_ability_burstCleave.weaponability|/ability/name": {
+   "cs": "Dávkový sek",
+   "en": "Burst Cleave",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/battleaxe/arcana_battleaxe_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/arcana_azure_travelingslash/arcana_azure_travelingslash.weaponability|/ability/name": {
+   "cs": "Cestovní sek",
+   "en": "Arcana Travelingslash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/arcana_broadswordcombo4.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/arcana_broadswordfast.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/arcana_broadswordvorago.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/arcana_sanguine_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/flipcut/flipcut.weaponability|/ability/name": {
+   "cs": "Flip sek",
+   "en": "FlipCut",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/heavy_risingslash/heavy_risingslash.weaponability|/ability/name": {
+   "cs": "Smrtící kousnutí",
+   "en": "Lethal Bite",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/light_risingslash/light_risingslash.weaponability|/ability/name": {
+   "cs": "Útočný zub",
+   "en": "Assault Tooth",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/claymore/arcana_claymore_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/dagger/arcana_daggercombo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/doubleBlade/arcana_doubleBlade_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/doubleBlade/arcana_doubleblade_combo2.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/generic/arcana_blinkslashprojectile/arcana_blinkslashprojectile.weaponability|/ability/name": {
+   "cs": "Sek blinku",
+   "en": "Blink Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/generic/arcana_generic_ability_blink/arcana_generic_ability_blink.weaponability|/ability/name": {
+   "cs": "Blink",
+   "en": "Blink",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/glaive/arcana_fireglaive_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/glaive/arcana_glaive_ability_skewer/arcana_glaive_ability_skewer.weaponability|/ability/name": {
+   "cs": "Napíchnutí",
+   "en": "Skewer",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/glaive/arcana_glaive_chargeslash.weaponability|/ability/name": {
+   "cs": "Nebeský sek",
+   "en": "Heavenly Cleave",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/glaive/arcana_glaive_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/greatspear/arcana_greatspear_altcombo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/greatspear/arcana_greatspear_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/greatspear/arcana_greatspear_projcombo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/greatsword/arcana_cinderedge_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/greatsword/arcana_greatsword_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/arcana_hammercombo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/katana/arcana_katana_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/katana/arcana_nodachi_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/katana/arcana_odachi_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/katana/arcana_tachi_ability_serpentineStrike/arcana_tachi_ability_serpentineStrike.weaponability|/ability/name": {
+   "cs": "Hadí úder",
+   "en": "Serpentine Strike",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/katana/arcana_tachi_ability_shingetsu/arcana_tachi_ability_shingetsu.weaponability|/ability/name": {
+   "cs": "Shingetsu",
+   "en": "Shingetsu",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/katana/arcana_tachi_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/lance/arcana_lance_combo.weaponability|/ability/name": {
+   "cs": "Napíchnutí",
+   "en": "Skewer",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/magiblade/arcana_magiblade_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/moonBlade/arcana_moonBlade_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/quickblade/arcana_quickblade_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/scythe/arcana_scythe_combo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/scythe/arcana_scythe_sweep.weaponability|/ability/name": {
+   "cs": "Plošný sek",
+   "en": "Sweeping Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/arcana_spear_ability_burstFlurry/arcana_spear_ability_burstFlurry.weaponability|/ability/name": {
+   "cs": "Dávková smršť",
+   "en": "Burst Flurry",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/arcana_spear_ability_dashFlurry/arcana_spear_ability_dashFlurry.weaponability|/ability/name": {
+   "cs": "Smršť",
+   "en": "Flurry",
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/absolutezero/arcana_absolutezero.activeitem|/description": {
@@ -7541,7 +8046,7 @@
    "status": "draft"
   },
   "/items/active/weapons/racial/spectwing/dagger_1/arcana_spectwing_dagger_1.activeitem|/shortdescription": {
-   "cs": "^Dřeňový dráp",
+   "cs": "^Dráp srdcokořene",
    "en": "^Heartroot Claw",
    "status": "draft"
   },
@@ -7628,6 +8133,26 @@
   "/items/active/weapons/racial/spectwing/spear_4/arcana_spectwing_spear_4.activeitem|/shortdescription": {
    "cs": "Temné kopí",
    "en": "Umbral Spear",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/arcana_chargefire/chargefire.weaponability|/ability/name": {
+   "cs": "Nabitá palba",
+   "en": "Charge Fire",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/arcana_ranged_ability_chargedShot/arcana_ranged_ability_chargedShot.weaponability|/ability/name": {
+   "cs": "Nabitá rána",
+   "en": "Charged Shot",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/arcana_ranged_ability_homingRocket/arcana_ranged_ability_homingRocket.weaponability|/ability/name": {
+   "cs": "Samonaváděcí raketa",
+   "en": "Homing Rocket",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/arcana_ranged_ability_stingerBurst/arcana_ranged_ability_stingerBurst.weaponability|/ability/name": {
+   "cs": "Salva žihadel",
+   "en": "Stinger Burst",
    "status": "draft"
   },
   "/items/active/weapons/solar_weapons/solar_axe_1/solar_axe_1.activeitem|/description": {
@@ -7748,6 +8273,21 @@
   "/items/active/weapons/splendor_weapons/splendor_shortsword_1/splendor_shortsword_1.activeitem|/shortdescription": {
    "cs": "Skvostný krátký meč",
    "en": "Splendid Shortsword",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/arcana_staff_ability_spellBurst/arcana_staff_ability_spellBurst.weaponability|/ability/name": {
+   "cs": "Dávka kouzel",
+   "en": "Spell Burst",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/arcana_staff_ability_spellBurst/arcana_staff_ability_spellBurstPillars.weaponability|/ability/name": {
+   "cs": "Dávka kouzel",
+   "en": "Spell Burst",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/arcana_summonStaff_summon.weaponability|/ability/name": {
+   "cs": "Přivolání",
+   "en": "Summon",
    "status": "draft"
   },
   "/items/active/weapons/steelblades_weapons/steelblades_assaultRifle_1/steelblades_assaultRifle_1.activeitem|/description": {
@@ -13051,7 +13591,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_farmables/bloodygem/arcana_farmable_bloodyGem.consumable|/description": {
-   "cs": "Exotická varianta mušlovoce se šťavnatým jádrem, chutná lehce sladce a květinově, jako červené víno.",
+   "cs": "Exotická varianta mušloplodu se šťavnatým jádrem, chutná lehce sladce a květinově, jako červené víno.",
    "en": "An exotic variant of the shellfruit, with a juicy core tastes slightly sweet and floral, akin to red wine.",
    "status": "draft"
   },
@@ -13066,7 +13606,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_farmables/ceruleanroll/arcana_farmable_ceruleanRoll.consumable|/shortdescription": {
-   "cs": "Cerulový závin",
+   "cs": "Blankytný závin",
    "en": "Cerulean Roll",
    "status": "draft"
   },
@@ -13076,7 +13616,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_farmables/eisilshroom/arcana_farmable_eisilshroom.consumable|/shortdescription": {
-   "cs": "Eisilshroom",
+   "cs": "Eisilhouba",
    "en": "Eisilshroom",
    "status": "draft"
   },
@@ -13106,7 +13646,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_farmables/shellfruit/arcana_farmable_shellfruit.consumable|/shortdescription": {
-   "cs": "Mušlovoc",
+   "cs": "Mušloplod",
    "en": "Shellfruit",
    "status": "draft"
   },
@@ -13561,7 +14101,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/seatea.consumable|/description": {
-   "cs": "Osvěžující čaj z mořských bobulí a přílivových ořechů. ^orange;[Astrycion]^reset;\n\n^green;+Rychlejší plavání^reset; 5 min.\n^green;+Regenerace zdraví^reset; 3 min.\n^green;+10% maximální energie^reset; 5 min.^reset;",
+   "cs": "Osvěžující čaj z mořských bobulí a mořských ořechů. ^orange;[Astrycion]^reset;\n\n^green;+Rychlejší plavání^reset; 5 min.\n^green;+Regenerace zdraví^reset; 3 min.\n^green;+10% maximální energie^reset; 5 min.^reset;",
    "en": "Refreshing tea made out of seaberries and tidenuts. ^orange;[Astrycion]^reset;\n\n^green;+Swim Boost^reset; 5 min.\n^green;+Health Regen.^reset; 3 min.\n^green;+10% Max Energy^reset; 5 min.^reset;",
    "status": "draft"
   },
@@ -13581,12 +14121,12 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/stuffedshellfruit.consumable|/description": {
-   "cs": "Mušlovoc plněný směsí masa a ryb. Vypadá jako želva a dokonce tak i chutná! ^orange;[Malevolent VoidHeart]^reset;\n\n^green;+20% maximální zdraví^reset; 7 min.^reset;",
+   "cs": "Mušloplod plněný směsí masa a ryb. Vypadá jako želva a dokonce tak i chutná! ^orange;[Malevolent VoidHeart]^reset;\n\n^green;+20% maximální zdraví^reset; 7 min.^reset;",
    "en": "A Shellfruit stuffed with a mix of meat and fish. It looks like a turtle and even tastes like one! ^orange;[Malevolent VoidHeart]^reset;\n\n^green;+20% Max Health^reset; 7 min.^reset;",
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/stuffedshellfruit.consumable|/shortdescription": {
-   "cs": "Plněný mušlovoc",
+   "cs": "Plněný mušloplod",
    "en": "Stuffed Shellfruit",
    "status": "draft"
   },
@@ -23766,7 +24306,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeolus/deco_1/aeolus_deco_1.object|/shortdescription": {
-   "cs": "Květináč s větrokvětem",
+   "cs": "Květináč s větrnicí",
    "en": "Pot of Windflower",
    "status": "draft"
   },
@@ -23776,7 +24316,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeolus/deco_2/aeolus_deco_2.object|/shortdescription": {
-   "cs": "Truhlík s větrokvětem",
+   "cs": "Truhlík s větrnicí",
    "en": "Windflower Planter",
    "status": "draft"
   },
@@ -25781,7 +26321,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_1/arcana_aurea_npc_1.object|/chatOptions/4": {
-   "cs": "Hladově. Mám teď trochu hlad, rád bych jeden dva boltbulby..",
+   "cs": "Hladově. Mám teď trochu hlad, rád bych jednu nebo dvě bleskocibule..",
    "en": "Starved. I'm a little hungry right now, I would love to have a boltbulb or two..",
    "status": "draft"
   },
@@ -30656,7 +31196,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/amberplumSeed/arcana_farmable_amberplumSeed.object|/shortdescription": {
-   "cs": "Semínko amberplum",
+   "cs": "Semínko jantarovky",
    "en": "Amberplum Seed",
    "status": "draft"
   },
@@ -30666,7 +31206,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/amberplumSeed/arcana_farmable_amberplumSeed_wild.object|/shortdescription": {
-   "cs": "Semínko amberplum",
+   "cs": "Semínko jantarovky",
    "en": "Amberplum Seed",
    "status": "draft"
   },
@@ -30676,7 +31216,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/ardenreefSeed/arcana_farmable_ardenreefSeed.object|/shortdescription": {
-   "cs": "Semínko ardenreef",
+   "cs": "Semínko ardenreefu",
    "en": "Ardenreef Seed",
    "status": "draft"
   },
@@ -30686,27 +31226,27 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/ardenreefSeed/arcana_farmable_ardenreefSeed_wild.object|/shortdescription": {
-   "cs": "Semínko ardenreef",
+   "cs": "Semínko ardenreefu",
    "en": "Ardenreef Seed",
    "status": "draft"
   },
   "/objects/arcana/farmables/bloodyGemSeed/arcana_farmable_bloodyGemSeed.object|/description": {
-   "cs": "Exotická varianta mušlovoce se šťavnatým jádrem, chutná lehce sladce a květinově, jako červené víno.",
+   "cs": "Exotická varianta mušloplodu se šťavnatým jádrem, chutná lehce sladce a květinově, jako červené víno.",
    "en": "An exotic variant of the shellfruit, with a juicy core tastes slightly sweet and floral, akin to red wine.",
    "status": "draft"
   },
   "/objects/arcana/farmables/bloodyGemSeed/arcana_farmable_bloodyGemSeed.object|/shortdescription": {
-   "cs": "Semínko rudého klenotu",
+   "cs": "Semínko krvavého klenotu",
    "en": "Bloody Gem Seed",
    "status": "draft"
   },
   "/objects/arcana/farmables/bloodyGemSeed/arcana_farmable_bloodyGemSeed_wild.object|/description": {
-   "cs": "Exotická varianta mušlovoce se šťavnatým jádrem, chutná lehce sladce a květinově, jako červené víno.",
+   "cs": "Exotická varianta mušloplodu se šťavnatým jádrem, chutná lehce sladce a květinově, jako červené víno.",
    "en": "An exotic variant of the shellfruit, with a juicy core tastes slightly sweet and floral, akin to red wine.",
    "status": "draft"
   },
   "/objects/arcana/farmables/bloodyGemSeed/arcana_farmable_bloodyGemSeed_wild.object|/shortdescription": {
-   "cs": "Semínko rudého klenotu",
+   "cs": "Semínko krvavého klenotu",
    "en": "Bloody Gem Seed",
    "status": "draft"
   },
@@ -30716,7 +31256,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/ceruleanRollSeed/arcana_farmable_ceruleanRollSeed.object|/shortdescription": {
-   "cs": "Semínko cerulean roll",
+   "cs": "Semínko blankytného závinu",
    "en": "Cerulean Roll Seed",
    "status": "draft"
   },
@@ -30726,7 +31266,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/ceruleanRollSeed/arcana_farmable_ceruleanRollSeed_wild.object|/shortdescription": {
-   "cs": "Semínko cerulean roll",
+   "cs": "Semínko blankytného závinu",
    "en": "Cerulean Roll Seed",
    "status": "draft"
   },
@@ -30736,7 +31276,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/eisilshroomSeed/arcana_farmable_eisilshroomSeed.object|/shortdescription": {
-   "cs": "Spora eisilshroom",
+   "cs": "Spora eisilhouby",
    "en": "Eisilshroom Spore",
    "status": "draft"
   },
@@ -30746,7 +31286,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/eisilshroomSeed/arcana_farmable_eisilshroomSeed_wild.object|/shortdescription": {
-   "cs": "Semínko eisilshroom",
+   "cs": "Semínko eisilhouby",
    "en": "Eisilshroom Seed",
    "status": "draft"
   },
@@ -30756,7 +31296,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/fluxrootSeed/arcana_farmable_fluxrootSeed.object|/shortdescription": {
-   "cs": "Semínko fluxroot",
+   "cs": "Semínko fluxkořene",
    "en": "Fluxroot Seed",
    "status": "draft"
   },
@@ -30766,7 +31306,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/fluxrootSeed/arcana_farmable_fluxrootSeed_wild.object|/shortdescription": {
-   "cs": "Semínko fluxroot",
+   "cs": "Semínko fluxkořene",
    "en": "Fluxroot Seed",
    "status": "draft"
   },
@@ -30796,7 +31336,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/lunarClematisSeed/arcana_farmable_lunarClematisSeed.object|/shortdescription": {
-   "cs": "Semínko lunárního plamének",
+   "cs": "Semínko lunárního plaménku",
    "en": "Lunar Clematis Seed",
    "status": "draft"
   },
@@ -30806,7 +31346,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/lunarClematisSeed/arcana_farmable_lunarClematisSeed_wild.object|/shortdescription": {
-   "cs": "Semínko lunárního plamének",
+   "cs": "Semínko lunárního plaménku",
    "en": "Lunar Clematis Seed",
    "status": "draft"
   },
@@ -30816,7 +31356,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/nightmistFlower/arcana_farmable_nightmistFlowerSeed.object|/shortdescription": {
-   "cs": "Semínko květu nightmist",
+   "cs": "Semínko květu noční mlhy",
    "en": "Nightmist Flower Seed",
    "status": "draft"
   },
@@ -30826,7 +31366,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/seaberrySeed/arcana_farmable_seaberrySeed.object|/shortdescription": {
-   "cs": "Semínko mořbobule",
+   "cs": "Semínko mořské bobule",
    "en": "Seaberry Seed",
    "status": "draft"
   },
@@ -30836,7 +31376,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/seaberrySeed/arcana_farmable_seaberrySeed_wild.object|/shortdescription": {
-   "cs": "Semínko mořbobule",
+   "cs": "Semínko mořské bobule",
    "en": "Seaberry Seed",
    "status": "draft"
   },
@@ -30846,7 +31386,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/shellfruitSeed/arcana_farmable_shellfruitSeed.object|/shortdescription": {
-   "cs": "Semínko mušlového plodu",
+   "cs": "Semínko mušloplodu",
    "en": "Shellfruit Seed",
    "status": "draft"
   },
@@ -30856,7 +31396,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/shellfruitSeed/arcana_farmable_shellfruitSeed_wild.object|/shortdescription": {
-   "cs": "Semínko mušlového plodu",
+   "cs": "Semínko mušloplodu",
    "en": "Shellfruit Seed",
    "status": "draft"
   },
@@ -30866,7 +31406,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/tatalotSeed/arcana_farmable_tatalotSeed.object|/shortdescription": {
-   "cs": "Semínko tatalot",
+   "cs": "Semínko tatalotu",
    "en": "Tatalot Seed",
    "status": "draft"
   },
@@ -30876,12 +31416,12 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/tatalotSeed/arcana_farmable_tatalotSeed_wild.object|/shortdescription": {
-   "cs": "Semínko tatalot",
+   "cs": "Semínko tatalotu",
    "en": "Tatalot Seed",
    "status": "draft"
   },
   "/objects/arcana/farmables/teaPlantSeed/arcana_farmable_teaPlantSeed.object|/description": {
-   "cs": "Běžná čajová rostlina na výrobu čajových lístků.",
+   "cs": "Běžný čajovník na výrobu čajových lístků.",
    "en": "A common tea plant for producing tea leaves.",
    "status": "draft"
   },
@@ -30891,7 +31431,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/teaPlantSeed/arcana_farmable_teaPlantSeed_wild.object|/description": {
-   "cs": "Běžná čajová rostlina na výrobu čajových lístků.",
+   "cs": "Běžný čajovník na výrobu čajových lístků.",
    "en": "A common tea plant for producing tea leaves.",
    "status": "draft"
   },
@@ -30906,7 +31446,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/tidenutSeed/arcana_farmable_tidenutSeed.object|/shortdescription": {
-   "cs": "Semínko tidenut",
+   "cs": "Semínko mořského ořechu",
    "en": "Tidenut Seed",
    "status": "draft"
   },
@@ -30916,7 +31456,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/tidenutSeed/arcana_farmable_tidenutSeed_wild.object|/shortdescription": {
-   "cs": "Semínko tidenut",
+   "cs": "Semínko mořského ořechu",
    "en": "Tidenut Seed",
    "status": "draft"
   },
@@ -30926,7 +31466,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/virusacSeed/arcana_farmable_virusacSeed.object|/shortdescription": {
-   "cs": "Semínko virusac",
+   "cs": "Semínko virusacu",
    "en": "Virusac Seed",
    "status": "draft"
   },
@@ -30936,7 +31476,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/virusacSeed/arcana_farmable_virusacSeed_wild.object|/shortdescription": {
-   "cs": "Semínko virusac",
+   "cs": "Semínko virusacu",
    "en": "Virusac Seed",
    "status": "draft"
   },
@@ -30946,7 +31486,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/whiteDaisy/arcana_farmable_whiteDaisySeed.object|/shortdescription": {
-   "cs": "Semínko ráje sedmikrásky",
+   "cs": "Semínko rajské sedmikrásky",
    "en": "Paradise Daisy Seed",
    "status": "draft"
   },
@@ -30976,7 +31516,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/windflowerSeed/arcana_farmable_windflowerSeed.object|/shortdescription": {
-   "cs": "Semínko větrokvětu",
+   "cs": "Semínko větrnice",
    "en": "Windflower Seed",
    "status": "draft"
   },
@@ -30986,7 +31526,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/windflowerSeed/arcana_farmable_windflowerSeed_wild.object|/shortdescription": {
-   "cs": "Semínko větrokvětu",
+   "cs": "Semínko větrnice",
    "en": "Windflower Seed",
    "status": "draft"
   },
@@ -31031,7 +31571,7 @@
    "status": "draft"
   },
   "/objects/arcana/foodObject/tatalot/arcana_foodObject_tatalot.object|/description": {
-   "cs": "Talíř kostnatých plodů tatalot.",
+   "cs": "Talíř kostnatých plodů tatalotu.",
    "en": "A plate of bony tatalot fruit.",
    "status": "draft"
   },
@@ -37066,7 +37606,7 @@
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_novaStation/arcana_dungeon_novaStation_npc_jezper/arcana_dungeon_novaStation_npc_jezper.object|/chatOptions/4": {
-   "cs": "Hladově. Mám teď trochu hlad, rád bych jeden dva boltbulby..",
+   "cs": "Hladově. Mám teď trochu hlad, rád bych jednu nebo dvě bleskocibule..",
    "en": "Starved. I'm a little hungry right now, I would love to have a boltbulb or two..",
    "status": "draft"
   },

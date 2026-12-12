@@ -2546,7 +2546,7 @@
    "status": "draft"
   },
   "/codex/missions/hylotl mission/competition winners/hylotlmission5.codex|/contentPages/3": {
-   "cs": "Brzy jsem ale zjistil, že na ní jsme jen kapitán a já a naše cesta mlhovinou Horsebutt potrvá týdny, protože uděláme stovky nevysvětlitelných zastávek při těžbě asteroidů a rozšiřování složitého odpadního ekosystému v nitru lodi.\n\nMožná tu kdysi posádka byla, pomyslel jsem si, než přišli krokodýli. Otevřel jsem dvířka na mince v automatu a vložil dovnitř misku nevařených perlových hrášků.",
+   "cs": "Brzy jsem ale zjistil, že na ní jsme jen kapitán a já a naše cesta mlhovinou Horsebutt potrvá týdny, protože uděláme stovky nevysvětlitelných zastávek při těžbě asteroidů a rozšiřování složitého odpadního ekosystému v nitru lodi.\n\nMožná tu kdysi posádka byla, pomyslel jsem si, než přišli krokodýli. Otevřel jsem dvířka na mince v automatu a vložil dovnitř misku nevařených perlohrachů.",
    "en": "But I soon discovered its only occupants were the captain and myself, and our journey through the Horsebutt Nebula would take weeks as we made hundreds of inexplicable pit-stops to excavate asteroids and expand the complex garbage ecosystem of the ship's interior.\n\nMaybe there had been a crew, once, I thought, before the crocodiles. I opened the cabinet's coin door and placed my bowl of uncooked pearlpeas inside.",
    "status": "draft"
   },
@@ -9971,7 +9971,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/avian/6": {
-   "cs": "Jaká jsou tvá oblíbená semínka? Já mám rád korálové lusky, ale tady se špatně shánějí.",
+   "cs": "Jaká jsou tvá oblíbená semínka? Já mám rád útesové lusky, ale tady se špatně shánějí.",
    "en": "What're your favourite seeds? I like reefpod, but they're hard to get around here.",
    "status": "draft"
   },
@@ -10796,7 +10796,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/hylotl/13": {
-   "cs": "Máš nějaká semínka korálových lusků?",
+   "cs": "Máš nějaká semínka útesových lusků?",
    "en": "Do you have any reefpod seeds?",
    "status": "draft"
   },
@@ -30750,6 +30750,271 @@
    "en": "Armor",
    "status": "draft"
   },
+  "/interface/tooltips/armor.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/back.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/base.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/baseaugment.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/bow.tooltip|/descriptionLabel/value": {
+   "cs": "Získává maso a další zboží z příšer.",
+   "en": "Harvests meat and other goods from monsters.",
+   "status": "draft"
+  },
+  "/interface/tooltips/bow.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Energie/výstřel:",
+   "en": "Energy Per Shot:",
+   "status": "draft"
+  },
+  "/interface/tooltips/bow.tooltip|/maxDamageTitleLabel/value": {
+   "cs": "Zákl. max. poškození:",
+   "en": "Base Max Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/bow.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/codex.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/container.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/door.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/eppaugment.tooltip|/instructionLabel/value": {
+   "cs": "Nasaď do EPP pravým klikem",
+   "en": "Equip to EPP with right-click",
+   "status": "draft"
+  },
+  "/interface/tooltips/eppaugment.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/filledcapturepod.tooltip|/noCollarLabel/value": {
+   "cs": "BEZ OBOJKU",
+   "en": "NO COLLAR WORN",
+   "status": "draft"
+  },
+  "/interface/tooltips/filledcapturepod.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/fishingrod.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/fishingupgrade.tooltip|/instructionLabel/value": {
+   "cs": "Nasaď na rybářský prut pravým klikem",
+   "en": "Equip to fishing rod with right-click",
+   "status": "draft"
+  },
+  "/interface/tooltips/fishingupgrade.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození/seknutí:",
+   "en": "Damage Per Swing:",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Rate of Fire:",
+   "status": "draft"
+  },
+  "/interface/tooltips/food.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/fossil.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/gun.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození/výstřel:",
+   "en": "Damage Per Shot:",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/energyPerShotTitleLabel/value": {
+   "cs": "Energie/výstřel:",
+   "en": "Energy Per Shot:",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Rate of Fire:",
+   "status": "draft"
+  },
+  "/interface/tooltips/mecharm.tooltip|/energyDrainLabelLabel/value": {
+   "cs": "Spotřeba energie",
+   "en": "Energy Usage",
+   "status": "draft"
+  },
+  "/interface/tooltips/mecharm.tooltip|/powerStatLabel/value": {
+   "cs": "Výkon",
+   "en": "Power",
+   "status": "draft"
+  },
+  "/interface/tooltips/mecharm.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/mechbody.tooltip|/energyStatLabel/value": {
+   "cs": "Max. energie",
+   "en": "Max Energy",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechbody.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/mechbody.tooltip|/protectionStatLabel/value": {
+   "cs": "Obrana",
+   "en": "Defense",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechbooster.tooltip|/controlStatLabel/value": {
+   "cs": "Obratnost",
+   "en": "Maneuverability",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechbooster.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/mechbooster.tooltip|/speedStatLabel/value": {
+   "cs": "Rychlost letu",
+   "en": "Flight Speed",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechlegs.tooltip|/jumpStatLabel/value": {
+   "cs": "Síla skoku",
+   "en": "Jump Power",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechlegs.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/mechlegs.tooltip|/speedStatLabel/value": {
+   "cs": "Rychlost na zemi",
+   "en": "Ground Speed",
+   "status": "draft"
+  },
+  "/interface/tooltips/object.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/petcollar.tooltip|/instructionLabel/value": {
+   "cs": "Nasaď na zajímací modul pravým klikem",
+   "en": "Equip to capture pod with right-click",
+   "status": "draft"
+  },
+  "/interface/tooltips/petcollar.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/seed.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/shield.tooltip|/cooldownTitleLabel/value": {
+   "cs": "Doba zotavení:",
+   "en": "Cooldown Time:",
+   "status": "draft"
+  },
+  "/interface/tooltips/shield.tooltip|/healthTitleLabel/value": {
+   "cs": "Zdraví štítu:",
+   "en": "Shield Health:",
+   "status": "draft"
+  },
+  "/interface/tooltips/shield.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/staff.tooltip|/levelTitleLabel/value": {
+   "cs": "Úroveň:",
+   "en": "Level:",
+   "status": "draft"
+  },
+  "/interface/tooltips/staff.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození/seknutí:",
+   "en": "Damage Per Swing:",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/priceLabel/value": {
+   "cs": "tree",
+   "en": "tree",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/speedTitleLabel/value": {
+   "cs": "Kadence:",
+   "en": "Rate of Fire:",
+   "status": "draft"
+  },
+  "/interface/tooltips/tool.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
+  "/interface/tooltips/vehicle.tooltip|/priceLabel/value": {
+   "cs": "",
+   "en": "0",
+   "status": "todo"
+  },
   "/interface/windowconfig/beamupconfirmation.config|/subtitle": {
    "cs": "Teleportovat se zpět na loď",
    "en": "Teleport back to your ship",
@@ -33195,6 +33460,16 @@
    "en": "Solus Katana ^yellow;^reset;",
    "status": "draft"
   },
+  "/items/active/weapons/bow/abilities/bowshot.weaponability|/ability/name": {
+   "cs": "Výstřel z luku",
+   "en": "Bow Shot",
+   "status": "draft"
+  },
+  "/items/active/weapons/bow/abilities/zenshot.weaponability|/ability/name": {
+   "cs": "Zenová rána",
+   "en": "Zen Shot",
+   "status": "draft"
+  },
   "/items/active/weapons/bow/bow/bow.activeitem|/description": {
    "cs": "Sklízí maso a další zboží z příšer.",
    "en": "Harvests meat and other goods from monsters.",
@@ -33453,6 +33728,171 @@
   "/items/active/weapons/fist/vinefist.activeitem|/upgradeParameters/shortdescription": {
    "cs": "Pěst z révy ^yellow;^reset;",
    "en": "Vine Fist ^yellow;^reset;",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/axe/axecleave.weaponability|/ability/name": {
+   "cs": "Rozsek",
+   "en": "Cleave",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/astraltear/astraltear.weaponability|/ability/name": {
+   "cs": "Astrální slza",
+   "en": "Astral Tear",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/bladecharge/bladecharge.weaponability|/ability/name": {
+   "cs": "Nabití čepele",
+   "en": "Blade Charge",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/broadswordcombo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/downstab/downstab.weaponability|/ability/name": {
+   "cs": "Pogo meč",
+   "en": "Pogo Sword",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/flamethrowersword/flamethrowersword.weaponability|/ability/name": {
+   "cs": "Plamenomet",
+   "en": "Flamethrower",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/flipslash/flipslash.weaponability|/ability/name": {
+   "cs": "Přemetový sek",
+   "en": "Flip Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/giantsword/giantsword.weaponability|/ability/name": {
+   "cs": "Obří meč",
+   "en": "Giant Sword",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/greatwave/greatwave.weaponability|/ability/name": {
+   "cs": "Velká vlna",
+   "en": "Great Wave",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/kunaiblast/kunaiblast.weaponability|/ability/name": {
+   "cs": "Salva kunaiů",
+   "en": "Kunai Blast",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/parry/parry.weaponability|/ability/name": {
+   "cs": "Odražení",
+   "en": "Parry",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/risingslash/risingslash.weaponability|/ability/name": {
+   "cs": "Vzestupný sek",
+   "en": "Rising Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/spinslash/spinslash.weaponability|/ability/name": {
+   "cs": "Rotační sek",
+   "en": "Spin Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/spinslash/superspinslash.weaponability|/ability/name": {
+   "cs": "Super rotační sek",
+   "en": "Super Spin Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/traildash/traildash.weaponability|/ability/name": {
+   "cs": "Stopa výpadu",
+   "en": "Trail Dash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/broadsword/travelingslash/travelingslash.weaponability|/ability/name": {
+   "cs": "Letecký sek",
+   "en": "Flying Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/generic/blinkexplosion/blinkexplosion.weaponability|/ability/name": {
+   "cs": "Výbuch blinku",
+   "en": "Blink Explosion",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/generic/blinkslash/blinkslash.weaponability|/ability/name": {
+   "cs": "Sek blinku",
+   "en": "Blink Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/generic/scouteye/scouteye.weaponability|/ability/name": {
+   "cs": "Oko zvěda",
+   "en": "Scout Eye",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/elementalaura/elementalaura.weaponability|/ability/name": {
+   "cs": "Energetická aura",
+   "en": "Energy Aura",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/elementalpillar/elementalpillar.weaponability|/ability/name": {
+   "cs": "Energetický sloup",
+   "en": "Energy Pillar",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/groundslam/groundslam.weaponability|/ability/name": {
+   "cs": "Rána do země",
+   "en": "Ground Slam",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/hammersmash.weaponability|/ability/name": {
+   "cs": "Rozdrcení",
+   "en": "Smash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/shockwave/physicalshockwave.weaponability|/ability/name": {
+   "cs": "Rázová vlna",
+   "en": "Shockwave",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/shockwave/shockwave.weaponability|/ability/name": {
+   "cs": "Energetická vlna",
+   "en": "Energy Wave",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/hammer/uppercut/uppercut.weaponability|/ability/name": {
+   "cs": "Hák zdola",
+   "en": "Uppercut",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/shortsword/shortswordcombo.weaponability|/ability/name": {
+   "cs": "Kombo sek",
+   "en": "Combo Slash",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/barrier/barrier.weaponability|/ability/name": {
+   "cs": "Bariéra",
+   "en": "Barrier",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/elementalspin/elementalspin.weaponability|/ability/name": {
+   "cs": "Energetický vír",
+   "en": "Energy Whirl",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/flurry/flurry.weaponability|/ability/name": {
+   "cs": "Smršť",
+   "en": "Flurry",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/rocketspear/rocketspear.weaponability|/ability/name": {
+   "cs": "Raketové kopí",
+   "en": "Rocket Spear",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/spearstab.weaponability|/ability/name": {
+   "cs": "Bodnutí",
+   "en": "Stab",
+   "status": "draft"
+  },
+  "/items/active/weapons/melee/abilities/spear/spin/spin.weaponability|/ability/name": {
+   "cs": "Vír čepelí",
+   "en": "Blade Whirl",
    "status": "draft"
   },
   "/items/active/weapons/melee/axe/commonaxe.activeitem|/description": {
@@ -33995,6 +34435,11 @@
    "en": "NPC Wrench",
    "status": "draft"
   },
+  "/items/active/weapons/other/adaptablecrossbow/adaptableammo.weaponability|/ability/name": {
+   "cs": "Adaptivní munice",
+   "en": "Adaptable Ammo",
+   "status": "draft"
+  },
   "/items/active/weapons/other/adaptablecrossbow/adaptablecrossbow.activeitem|/description": {
    "cs": "Vystřeluje vyměnitelné šipky magnetickou silou.",
    "en": "Launches interchangeable bolts by magnetic force.",
@@ -34066,6 +34511,11 @@
    "status": "draft"
   },
   "/items/active/weapons/other/evileye/evileye.activeitem|/shortdescription": {
+   "cs": "Zlé oko",
+   "en": "Evil Eye",
+   "status": "draft"
+  },
+  "/items/active/weapons/other/evileye/evileye.weaponability|/ability/name": {
    "cs": "Zlé oko",
    "en": "Evil Eye",
    "status": "draft"
@@ -34213,6 +34663,11 @@
   "/items/active/weapons/other/tentaclegun/tentaclegun.activeitem|/shortdescription": {
    "cs": "Mimozemský přívěsek",
    "en": "Alien Appendage",
+   "status": "draft"
+  },
+  "/items/active/weapons/other/tentaclegun/tentaclegun.weaponability|/ability/name": {
+   "cs": "Chapadla",
+   "en": "Tentacles",
    "status": "draft"
   },
   "/items/active/weapons/other/tentaclegun/wormgun.activeitem|/description": {
@@ -34388,6 +34843,36 @@
   "/items/active/weapons/protectorate/violiumshortsword/violiumshortsword.activeitem|/shortdescription": {
    "cs": "Violiový krátký meč",
    "en": "Violium Shortsword",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/chargefire/chargefire.weaponability|/ability/name": {
+   "cs": "Nabitá palba",
+   "en": "Charge Fire",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/erchiusbeam/erchiusbeam.weaponability|/ability/name": {
+   "cs": "Paprsek Erchia",
+   "en": "Erchius Beam",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/erchiuslauncher/erchiuslauncher.weaponability|/ability/name": {
+   "cs": "Odpalovač Erchia",
+   "en": "Erchius Launcher",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/flamethrower/flamethrower.weaponability|/ability/name": {
+   "cs": "Plamenomet",
+   "en": "Flamethrower",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/flashlight/flashlight.weaponability|/ability/name": {
+   "cs": "Svítilna",
+   "en": "Flashlight",
+   "status": "draft"
+  },
+  "/items/active/weapons/ranged/abilities/sparkles/sparkles.weaponability|/ability/name": {
+   "cs": "Jiskry",
+   "en": "Sparkles",
    "status": "draft"
   },
   "/items/active/weapons/ranged/assaultrifle/commonassaultrifle.activeitem|/description": {
@@ -34880,6 +35365,91 @@
    "en": "Squirt Gun",
    "status": "draft"
   },
+  "/items/active/weapons/staff/abilities/controlprojectile/elementbouncer.weaponability|/ability/name": {
+   "cs": "Odrážeč <elementalName>",
+   "en": "<elementalName> Bouncer",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/elementorb.weaponability|/ability/name": {
+   "cs": "Koule <elementalName>",
+   "en": "<elementalName> Orb",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/elementportal.weaponability|/ability/name": {
+   "cs": "Portál <elementalName>",
+   "en": "<elementalName> Portal",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/elementrain.weaponability|/ability/name": {
+   "cs": "Déšť <elementalName>",
+   "en": "<elementalName> Rain",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/elementswarm.weaponability|/ability/name": {
+   "cs": "Roj <elementalName>",
+   "en": "<elementalName> Swarm",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/kluexshooter.weaponability|/ability/name": {
+   "cs": "Střelec Kluexe",
+   "en": "Kluex Shooter",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/plasmabarrage.weaponability|/ability/name": {
+   "cs": "Plazmová palba",
+   "en": "Plasma Barrage",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/controlprojectile/plasmabladebarrage.weaponability|/ability/name": {
+   "cs": "Palba čepelí",
+   "en": "Blade Barrage",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/energyzone.weaponability|/ability/name": {
+   "cs": "Energetická zóna",
+   "en": "Energy Zone",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/forcecage.weaponability|/ability/name": {
+   "cs": "Silová klec",
+   "en": "Force Cage",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/healingzone.weaponability|/ability/name": {
+   "cs": "Léčivá zóna",
+   "en": "Healing Zone",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/kluexzone.weaponability|/ability/name": {
+   "cs": "Hněv Kluexe",
+   "en": "Rage of Kluex",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/lowgravzone.weaponability|/ability/name": {
+   "cs": "Zóna nízké gravitace",
+   "en": "Low Gravity Zone",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/pullzone.weaponability|/ability/name": {
+   "cs": "Zóna přitažlivosti",
+   "en": "Attraction Zone",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/pushzone.weaponability|/ability/name": {
+   "cs": "Zóna odpudivosti",
+   "en": "Repulsion Zone",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/effectzone/slowzone.weaponability|/ability/name": {
+   "cs": "Zóna zpomalení",
+   "en": "Slow Zone",
+   "status": "draft"
+  },
+  "/items/active/weapons/staff/abilities/guidedbolt/guidedbolt.weaponability|/ability/name": {
+   "cs": "Naváděný šíp",
+   "en": "Guided Bolt",
+   "status": "draft"
+  },
   "/items/active/weapons/staff/generated/rarestaff.activeitem|/description": {
    "cs": "Dostatečně pokročilá technologie.",
    "en": "Sufficiently Advanced Technology.",
@@ -34908,6 +35478,11 @@
   "/items/active/weapons/wand/generated/rarewand.activeitem|/shortdescription": {
    "cs": "Vzácná hůlka",
    "en": "Rare Wand",
+   "status": "draft"
+  },
+  "/items/active/weapons/whip/abilities/energyorb.weaponability|/ability/name": {
+   "cs": "Lucainova koule",
+   "en": "Lucaine's Orb",
    "status": "draft"
   },
   "/items/active/weapons/whip/energywhip.activeitem|/description": {
@@ -39571,7 +40146,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/reed/reed.head|/shortdescription": {
-   "cs": "Rákosník",
+   "cs": "Rákosový klobouk",
    "en": "Reed Hat",
    "status": "draft"
   },
@@ -43450,6 +44025,496 @@
    "en": "Poison Bomb Collar",
    "status": "draft"
   },
+  "/items/categories.config|/labels/actionFigure": {
+   "cs": "Akční figurka",
+   "en": "Action Figure",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/artifact": {
+   "cs": "Artefakt",
+   "en": "Artifact",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/assaultRifle": {
+   "cs": "Útočná puška",
+   "en": "Assault Rifle",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/axe": {
+   "cs": "Sekera",
+   "en": "Axe",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/backwear": {
+   "cs": "Oděv na záda",
+   "en": "Backwear",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/block": {
+   "cs": "Blok",
+   "en": "Block",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/boomerang": {
+   "cs": "Bumerang",
+   "en": "Boomerang",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/bow": {
+   "cs": "Luk",
+   "en": "Bow",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/breakable": {
+   "cs": "Rozbitné",
+   "en": "Breakable",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/broadsword": {
+   "cs": "Široký meč",
+   "en": "Broadsword",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/bug": {
+   "cs": "Brouk",
+   "en": "Bug",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/chakram": {
+   "cs": "Čakram",
+   "en": "Chakram",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/chestarmour": {
+   "cs": "Hrudní zbroj",
+   "en": "Chest Armour",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/chestwear": {
+   "cs": "Oděv na tělo",
+   "en": "Chestwear",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/clothingDye": {
+   "cs": "Barvivo na oděv",
+   "en": "Clothing Dye",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/codex": {
+   "cs": "Codex",
+   "en": "Codex",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/cookingIngredient": {
+   "cs": "Kuchyňská surovina",
+   "en": "Cooking Ingredient",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/crafting": {
+   "cs": "Výrobní stanice",
+   "en": "Crafting Station",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/craftingMaterial": {
+   "cs": "Výrobní materiál",
+   "en": "Crafting Material",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/crossbow": {
+   "cs": "Kuše",
+   "en": "Crossbow",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/currency": {
+   "cs": "Měna",
+   "en": "Currency",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/dagger": {
+   "cs": "Dýka",
+   "en": "Dagger",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/decorative": {
+   "cs": "Dekorace",
+   "en": "Decorative",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/door": {
+   "cs": "Dveře",
+   "en": "Door",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/drink": {
+   "cs": "Nápoj",
+   "en": "Drink",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/enviroProtectionPack": {
+   "cs": "Ochranný modul",
+   "en": "Enviro Protection Pack",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/eppAugment": {
+   "cs": "Augment EPP",
+   "en": "EPP Augment",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/farmBeastEgg": {
+   "cs": "Vejce farmářské šelmy",
+   "en": "Farm Beast Egg",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/farmBeastFeed": {
+   "cs": "Krmivo pro fluffala",
+   "en": "Fluffalo Food",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/farmBeastFood": {
+   "cs": "Krmivo pro šelmy",
+   "en": "Farm Beast Food",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/fishingLure": {
+   "cs": "Rybářská návnada",
+   "en": "Fishing Lure",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/fishingReel": {
+   "cs": "Rybářský naviják",
+   "en": "Fishing Reel",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/fishingRod": {
+   "cs": "Rybářský prut",
+   "en": "Fishing Rod",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/fistWeapon": {
+   "cs": "Pěstní zbraň",
+   "en": "Fist Weapon",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/food": {
+   "cs": "Jídlo",
+   "en": "Food",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/foodJunk": {
+   "cs": "Krámy",
+   "en": "Junk",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/fridgeStorage": {
+   "cs": "Chlazený sklad",
+   "en": "Refrigerated Storage",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/fuel": {
+   "cs": "Palivo lodi",
+   "en": "Ship Fuel",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/furniture": {
+   "cs": "Nábytek",
+   "en": "Furniture",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/generic": {
+   "cs": "Obecné",
+   "en": "Generic",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/grenadeLauncher": {
+   "cs": "Granátomet",
+   "en": "Grenade Launcher",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/hammer": {
+   "cs": "Kladivo",
+   "en": "Hammer",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/headarmour": {
+   "cs": "Helma",
+   "en": "Head Armour",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/headwear": {
+   "cs": "Pokrývka hlavy",
+   "en": "Headwear",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/junk": {
+   "cs": "Krámy",
+   "en": "Junk",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/largeFossil": {
+   "cs": "Velká zkamenělina",
+   "en": "Large Fossil",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/legarmour": {
+   "cs": "Nohavice",
+   "en": "Leg Armour",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/legwear": {
+   "cs": "Oděv na nohy",
+   "en": "Legwear",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/light": {
+   "cs": "Zdroj světla",
+   "en": "Light Source",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/liquid": {
+   "cs": "Kapalina",
+   "en": "Liquid",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/machinePistol": {
+   "cs": "Automatická pistole",
+   "en": "Machine Pistol",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/mechPart": {
+   "cs": "Součást mecha",
+   "en": "Mech Component",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/medicine": {
+   "cs": "Léčivo",
+   "en": "Medicine",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/mediumFossil": {
+   "cs": "Střední zkamenělina",
+   "en": "Medium Fossil",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/musicalInstrument": {
+   "cs": "Hudební nástroj",
+   "en": "Musical Instrument",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/mysteriousReward": {
+   "cs": "Tajemná odměna",
+   "en": "Mysterious Reward",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/other": {
+   "cs": "Ostatní",
+   "en": "Other",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/petCollar": {
+   "cs": "Obojek mazlíčka",
+   "en": "Pet Collar",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/pistol": {
+   "cs": "Pistole",
+   "en": "Pistol",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/platform": {
+   "cs": "Plošina",
+   "en": "Platform",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/preparedFood": {
+   "cs": "Hotové jídlo",
+   "en": "Prepared Food",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/quest": {
+   "cs": "Úkol",
+   "en": "Quest",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/rail": {
+   "cs": "Kolejnice",
+   "en": "Rail",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/railPlatform": {
+   "cs": "Kolejová plošina",
+   "en": "Rail Platform",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/railPoint": {
+   "cs": "Kolejový bod",
+   "en": "Rail Point",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/rocketLauncher": {
+   "cs": "Raketomet",
+   "en": "Rocket Launcher",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/salvageComponent": {
+   "cs": "Součást ze šrotu",
+   "en": "Salvage Component",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/sapling": {
+   "cs": "Sazenice",
+   "en": "Sapling",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/seed": {
+   "cs": "Semínko",
+   "en": "Seed",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/shield": {
+   "cs": "Štít",
+   "en": "Shield",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/shipLicense": {
+   "cs": "Licence lodi",
+   "en": "Ship License",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/shippingContainer": {
+   "cs": "Přepravní kontejner",
+   "en": "Shipping Container",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/shortsword": {
+   "cs": "Krátký meč",
+   "en": "Shortsword",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/shotgun": {
+   "cs": "Brokovnice",
+   "en": "Shotgun",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/smallFossil": {
+   "cs": "Malá zkamenělina",
+   "en": "Small Fossil",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/sniperRifle": {
+   "cs": "Odstřelovací puška",
+   "en": "Sniper Rifle",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/spawner": {
+   "cs": "Listina",
+   "en": "Deed",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/spear": {
+   "cs": "Kopí",
+   "en": "Spear",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/staff": {
+   "cs": "Hůl",
+   "en": "Staff",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/storage": {
+   "cs": "Sklad",
+   "en": "Storage",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/tech": {
+   "cs": "Tech",
+   "en": "Tech",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/techManagement": {
+   "cs": "Správa techu",
+   "en": "Tech Management",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/teleportMarker": {
+   "cs": "Teleportační značka",
+   "en": "Teleport Marker",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/teleporter": {
+   "cs": "Teleportér",
+   "en": "Teleporter",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/terraformer": {
+   "cs": "Terraformer",
+   "en": "Terraformer",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/throwableItem": {
+   "cs": "Vrhací předmět",
+   "en": "Throwable Item",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/tool": {
+   "cs": "Nástroj",
+   "en": "Tool",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/toy": {
+   "cs": "Hračka",
+   "en": "Toy",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/tradeGoods": {
+   "cs": "Obchodní zboží",
+   "en": "Trade Goods",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/tradingCard": {
+   "cs": "Sběratelská karta",
+   "en": "Trading Card",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/trap": {
+   "cs": "Past",
+   "en": "Trap",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/trophy": {
+   "cs": "Trofej",
+   "en": "Trophy",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/uniqueWeapon": {
+   "cs": "Unikátní zbraň",
+   "en": "Unique Weapon",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/upgradeComponent": {
+   "cs": "Vylepšovací součást",
+   "en": "Upgrade Component",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/vehicleController": {
+   "cs": "Ovladač vozidla",
+   "en": "Vehicle Controller",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/wand": {
+   "cs": "Hůlka",
+   "en": "Wand",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/whip": {
+   "cs": "Bič",
+   "en": "Whip",
+   "status": "draft"
+  },
+  "/items/categories.config|/labels/wire": {
+   "cs": "Vodič",
+   "en": "Wire",
+   "status": "draft"
+  },
   "/items/currency/essence.currency|/description": {
    "cs": "Tajemná energie, kterou používali Prastaří. Pulzuje v souladu s živým vesmírem.",
    "en": "Mysterious energy used by the Ancients. It pulses in harmony with the living universe.",
@@ -45661,7 +46726,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier1/pearlpearisotto.consumable|/description": {
-   "cs": "Dokonale zralé pearlpeas se pro tohle výdatné rýžové jídlo hodí nejlíp.",
+   "cs": "Dokonale zralé perlohrachy se pro tohle výdatné rýžové jídlo hodí nejlíp.",
    "en": "Perfectly ripe pearlpeas work best for this hearty rice dish.",
    "status": "draft"
   },
@@ -45746,7 +46811,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/beakseedbread.consumable|/shortdescription": {
-   "cs": "Zobákový chléb",
+   "cs": "Zobákosemenový chléb",
    "en": "Beakseed Bread",
    "status": "draft"
   },
@@ -45756,17 +46821,17 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/beakseedjam.consumable|/shortdescription": {
-   "cs": "Džem z beakseedů",
+   "cs": "Džem ze zobákosemene",
    "en": "Beakseed Jam",
    "status": "draft"
   },
   "/items/generic/food/tier2/beakseedtart.consumable|/description": {
-   "cs": "Vzniklo z nouze v sezóně zobákových semen, aby se spotřebovala všechna ta zavařenina.",
+   "cs": "Vzniklo z nouze v sezóně zobákosemen, aby se spotřebovala všechna ta zavařenina.",
    "en": "Created out of necessity in beakseed season to make use of all the jam.",
    "status": "draft"
   },
   "/items/generic/food/tier2/beakseedtart.consumable|/shortdescription": {
-   "cs": "Zobákový koláč",
+   "cs": "Zobákosemenový koláč",
    "en": "Beakseed Tart",
    "status": "draft"
   },
@@ -45911,7 +46976,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/cornpeckers.consumable|/description": {
-   "cs": "Zobákové semínko a sušená kukuřice. Běžná avianská svačinová směs, nebo snídaňové cereálie.",
+   "cs": "Zobákosemena a sušená kukuřice. Běžná avianská svačinová směs, nebo snídaňové cereálie.",
    "en": "Beakseed and dried corn. A common Avian trail mix, or breakfast cereal.",
    "status": "draft"
   },
@@ -45926,7 +46991,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/feathercrownjam.consumable|/shortdescription": {
-   "cs": "Džem Feathercrown",
+   "cs": "Džem z pérokorunky",
    "en": "Feathercrown Jam",
    "status": "draft"
   },
@@ -46261,7 +47326,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/automatoshake.consumable|/description": {
-   "cs": "Automato milkshake! Mmm.",
+   "cs": "Milkshake z automata! Mmm.",
    "en": "An automato milkshake! Mmm.",
    "status": "draft"
   },
@@ -46276,7 +47341,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/automatostew.consumable|/shortdescription": {
-   "cs": "Automatový guláš",
+   "cs": "Guláš z automata",
    "en": "Automato Stew",
    "status": "draft"
   },
@@ -46356,7 +47421,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/candyautomato.consumable|/shortdescription": {
-   "cs": "Cukrový Automato",
+   "cs": "Cukrové automato",
    "en": "Candy Automato",
    "status": "draft"
   },
@@ -46516,7 +47581,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/stuffedautomato.consumable|/shortdescription": {
-   "cs": "Plněný automat",
+   "cs": "Plněné automato",
    "en": "Stuffed Automato",
    "status": "draft"
   },
@@ -46571,7 +47636,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/avesmingoicecream.consumable|/description": {
-   "cs": "Avesmingové umí chutnat jako cokoli! K dobrému i zlému, stejně tak tahle zmrzlina.",
+   "cs": "Avesminga umí chutnat jako cokoli! K dobrému i zlému, stejně tak tahle zmrzlina.",
    "en": "Avesmingos can taste like anything! For better or worse, so can this ice cream.",
    "status": "draft"
   },
@@ -46601,7 +47666,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/bloodypuss.consumable|/description": {
-   "cs": "Hustý nápoj podobný koktejlu z masa a hnisavé švestky.",
+   "cs": "Hustý nápoj podobný koktejlu z masa a kočičí švestky.",
    "en": "A thick, shake-like drink of meat and pussplum.",
    "status": "draft"
   },
@@ -46661,12 +47726,12 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/oculemonmeringue.consumable|/description": {
-   "cs": "Kyselý koláč plný oculemonů se sladkou pěnou z bílků.",
+   "cs": "Kyselý koláč plný okulemonů se sladkou pěnou z bílků.",
    "en": "A sour oculemon-filled pie with a sweet meringue topping.",
    "status": "draft"
   },
   "/items/generic/food/tier4/oculemonmeringue.consumable|/shortdescription": {
-   "cs": "Oculemonová pusinka",
+   "cs": "Okulemonová pusinka",
    "en": "Oculemon Meringue",
    "status": "draft"
   },
@@ -46681,12 +47746,12 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/pussplumjam.consumable|/description": {
-   "cs": "Džem z pussplumu. Je překvapivě hrudkovitý.",
+   "cs": "Džem z kočičí švestky. Je překvapivě hrudkovitý.",
    "en": "Jam made from pussplum. It's surprisingly chunky.",
    "status": "draft"
   },
   "/items/generic/food/tier4/pussplumjam.consumable|/shortdescription": {
-   "cs": "Pussplumový džem",
+   "cs": "Džem z kočičí švestky",
    "en": "Pussplum Jam",
    "status": "draft"
   },
@@ -46696,7 +47761,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/pussplumpudding.consumable|/shortdescription": {
-   "cs": "Švestkový pudink",
+   "cs": "Pudink z kočičí švestky",
    "en": "Pussplum Pudding",
    "status": "draft"
   },
@@ -46706,7 +47771,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/pussplumtart.consumable|/shortdescription": {
-   "cs": "Švestkový koláč",
+   "cs": "Koláč z kočičí švestky",
    "en": "Pussplum Tart",
    "status": "draft"
   },
@@ -46726,12 +47791,12 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/reefpodsurprise.consumable|/shortdescription": {
-   "cs": "Útesové překvapení",
+   "cs": "Překvapení z útesového lusku",
    "en": "Reefpod Surprise",
    "status": "draft"
   },
   "/items/generic/food/tier4/reefshake.consumable|/description": {
-   "cs": "Milkshake z reefpodů! Děti ho milují.",
+   "cs": "Milkshake z útesových lusků! Děti ho milují.",
    "en": "A reefpod milkshake! Kids love it.",
    "status": "draft"
   },
@@ -46751,7 +47816,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/saltsalad.consumable|/description": {
-   "cs": "Korálovník, mořský lusk a perlový hrách dají slaný, křupavý salát.",
+   "cs": "Korálovec, útesový lusk a perlohrách dají slaný, křupavý salát.",
    "en": "Coralcreep, reefpod and pearlpea make for a salty, crunchy salad.",
    "status": "draft"
   },
@@ -46811,7 +47876,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/toxicjuice.consumable|/description": {
-   "cs": "Co dostaneš, když smícháš toxictop s mimozemským ovocem? Přesně tak, uhádl jsi.",
+   "cs": "Co dostaneš, když smícháš jedovatý vršek s mimozemským ovocem? Přesně tak, uhádl jsi.",
    "en": "What do you get if you blend a toxictop with an alien fruit? That's right, you guessed it.",
    "status": "draft"
   },
@@ -46836,7 +47901,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/toxictopjam.consumable|/shortdescription": {
-   "cs": "Toxictopový džem",
+   "cs": "Džem z jedovatého vršku",
    "en": "Toxictop Jam",
    "status": "draft"
   },
@@ -46876,17 +47941,17 @@
    "status": "draft"
   },
   "/items/generic/food/tier5/eggshooticecream.consumable|/shortdescription": {
-   "cs": "Zmrzlina z vajíčkokvětu",
+   "cs": "Zmrzlina z vejcového výhonu",
    "en": "Eggshoot Ice Cream",
    "status": "draft"
   },
   "/items/generic/food/tier5/eggshootsalad.consumable|/description": {
-   "cs": "Jednoduchý, ale vydatný salát z vaječných výhonků a pérokorun.",
+   "cs": "Jednoduchý, ale vydatný salát z vejcových výhonů a pérokorunek.",
    "en": "A simple yet substantial salad of eggshoot and feathercrown.",
    "status": "draft"
   },
   "/items/generic/food/tier5/eggshootsalad.consumable|/shortdescription": {
-   "cs": "Salát z vajíčkokvětu",
+   "cs": "Salát z vejcového výhonu",
    "en": "Eggshoot Salad",
    "status": "draft"
   },
@@ -46976,12 +48041,12 @@
    "status": "draft"
   },
   "/items/generic/food/tier6/neonmelonjam.consumable|/shortdescription": {
-   "cs": "Neonmelounový džem",
+   "cs": "Džem z neonového melounu",
    "en": "Neonmelon Jam",
    "status": "draft"
   },
   "/items/generic/food/tier6/pearlpeaparcels.consumable|/description": {
-   "cs": "Perlohrachy úhledně zabalené do svazku bradavičníku.",
+   "cs": "Perlohrachy úhledně zabalené do svazku bradavičnice.",
    "en": "Pearlpeas wrapped neatly in a wartweed bundle.",
    "status": "draft"
   },
@@ -47046,7 +48111,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier6/wartweedjam.consumable|/shortdescription": {
-   "cs": "Džem z bradavičníku",
+   "cs": "Džem z bradavičnice",
    "en": "Wartweed Jam",
    "status": "draft"
   },
@@ -47056,17 +48121,17 @@
    "status": "draft"
   },
   "/items/generic/food/tier6/wartweedjamdonut.consumable|/shortdescription": {
-   "cs": "Bradavičníkový donut",
+   "cs": "Donut s džemem z bradavičnice",
    "en": "Wartweed Jam Donut",
    "status": "draft"
   },
   "/items/generic/food/tier6/wartweedstew.consumable|/description": {
-   "cs": "Vydatný, hustý guláš z bradavičníku a zeleniny.",
+   "cs": "Vydatný, hustý guláš z bradavičnice a zeleniny.",
    "en": "A hearty, thick stew of wartweed and vegetables.",
    "status": "draft"
   },
   "/items/generic/food/tier6/wartweedstew.consumable|/shortdescription": {
-   "cs": "Guláš z bradavičníku",
+   "cs": "Guláš z bradavičnice",
    "en": "Wartweed Stew",
    "status": "draft"
   },
@@ -48611,12 +49676,12 @@
    "status": "draft"
   },
   "/items/generic/produce/automato.consumable|/description": {
-   "cs": "Automatoes! Nezapomeň vyplivnout šroubky.",
+   "cs": "Automata! Nezapomeň vyplivnout šroubky.",
    "en": "Automatoes! Be sure to spit out the screws.",
    "status": "draft"
   },
   "/items/generic/produce/automato.consumable|/shortdescription": {
-   "cs": "Automat",
+   "cs": "Automato",
    "en": "Automato",
    "status": "draft"
   },
@@ -48656,7 +49721,7 @@
    "status": "draft"
   },
   "/items/generic/produce/boltbulb.consumable|/shortdescription": {
-   "cs": "Šroubovice",
+   "cs": "Bleskocibule",
    "en": "Boltbulb",
    "status": "draft"
   },
@@ -48721,7 +49786,7 @@
    "status": "draft"
   },
   "/items/generic/produce/coralcreep.consumable|/description": {
-   "cs": "Plod coralcreepu se při vaření zčervená, stejně jako humr.",
+   "cs": "Plod korálovce se při vaření zčervená, stejně jako humr.",
    "en": "The coralcreep fruit turns red when cooked, like a lobster.",
    "status": "draft"
   },
@@ -48791,7 +49856,7 @@
    "status": "draft"
   },
   "/items/generic/produce/feathercrown.consumable|/description": {
-   "cs": "Peřihlávka, před konzumací ji musíš oškubat.",
+   "cs": "Pérokorunka, před konzumací ji musíš oškubat.",
    "en": "Feathercrown, you have to pluck it before consuming.",
    "status": "draft"
   },
@@ -48986,7 +50051,7 @@
    "status": "draft"
   },
   "/items/generic/produce/wartweed.consumable|/shortdescription": {
-   "cs": "Bradavičník",
+   "cs": "Bradavičnice",
    "en": "Wartweed",
    "status": "draft"
   },
@@ -49121,12 +50186,12 @@
    "status": "draft"
   },
   "/items/generic/shop/oculemonade.consumable|/description": {
-   "cs": "V horký den není nic lepšího než chladivá, osvěžující plechovka Oculemonády.",
+   "cs": "V horký den není nic lepšího než chladivá, osvěžující plechovka Okulemonády.",
    "en": "Nothing better on a hot day than a cool, refreshing can of Oculemonade.",
    "status": "draft"
   },
   "/items/generic/shop/oculemonade.consumable|/shortdescription": {
-   "cs": "Oculemonáda",
+   "cs": "Okulemonáda",
    "en": "Oculemonade",
    "status": "draft"
   },
@@ -67211,7 +68276,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/nocturnal/25": {
-   "cs": "Zoufale touží po kafi",
+   "cs": "Zoufale touží po kávě",
    "en": "Desperate for coffee",
    "status": "draft"
   },
@@ -100396,7 +101461,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedseed1/reedseed1.object|/shortdescription": {
-   "cs": "Rákosové semínko",
+   "cs": "Semínko rákosu",
    "en": "Reed Seed",
    "status": "draft"
   },
@@ -100441,7 +101506,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedseed2/reedseed2.object|/shortdescription": {
-   "cs": "Rákosové semínko",
+   "cs": "Semínko rákosu",
    "en": "Reed Seed",
    "status": "draft"
   },
@@ -100486,7 +101551,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedseed3/reedseed3.object|/shortdescription": {
-   "cs": "Rákosové semínko",
+   "cs": "Semínko rákosu",
    "en": "Reed Seed",
    "status": "draft"
   },
@@ -100531,7 +101596,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedseed4/reedseed4.object|/shortdescription": {
-   "cs": "Rákosové semínko",
+   "cs": "Semínko rákosu",
    "en": "Reed Seed",
    "status": "draft"
   },
@@ -100576,7 +101641,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedseed5/reedseed5.object|/shortdescription": {
-   "cs": "Rákosové semínko",
+   "cs": "Semínko rákosu",
    "en": "Reed Seed",
    "status": "draft"
   },
@@ -114536,17 +115601,17 @@
    "status": "draft"
   },
   "/objects/farmables/automato/automatoseed.object|/apexDescription": {
-   "cs": "Automatoes... docela standardní, pokud si nevylámeš zuby o šrouby.",
+   "cs": "Automata... docela standardní, pokud si nevylámeš zuby o šrouby.",
    "en": "Automatoes... pretty standard, if you don't break your teeth on the screws.",
    "status": "draft"
   },
   "/objects/farmables/automato/automatoseed.object|/avianDescription": {
-   "cs": "Automatoes. Semínka jsou sama o sobě docela chutná.",
+   "cs": "Automata. Semínka jsou sama o sobě docela chutná.",
    "en": "Automatoes. The seeds are pretty tasty by themselves.",
    "status": "draft"
   },
   "/objects/farmables/automato/automatoseed.object|/description": {
-   "cs": "Automatoes! Nezapomeň vyplivnout šroubky.",
+   "cs": "Automata! Nezapomeň vyplivnout šroubky.",
    "en": "Automatoes! Be sure to spit out the screws.",
    "status": "draft"
   },
@@ -114571,7 +115636,7 @@
    "status": "draft"
   },
   "/objects/farmables/automato/automatoseed.object|/novakidDescription": {
-   "cs": "Automatáty mají pikantní kovovou chuť.",
+   "cs": "Automata mají pikantní kovovou chuť.",
    "en": "Automatoes have a tangy, metalic flavour.",
    "status": "draft"
   },
@@ -114581,17 +115646,17 @@
    "status": "draft"
   },
   "/objects/farmables/automato/wildautomatoseed.object|/apexDescription": {
-   "cs": "Automatoes... docela standardní, pokud si nevylámeš zuby o šrouby.",
+   "cs": "Automata... docela standardní, pokud si nevylámeš zuby o šrouby.",
    "en": "Automatoes... pretty standard, if you don't break your teeth on the screws.",
    "status": "draft"
   },
   "/objects/farmables/automato/wildautomatoseed.object|/avianDescription": {
-   "cs": "Automatoes. Semínka jsou sama o sobě docela chutná.",
+   "cs": "Automata. Semínka jsou sama o sobě docela chutná.",
    "en": "Automatoes. The seeds are pretty tasty by themselves.",
    "status": "draft"
   },
   "/objects/farmables/automato/wildautomatoseed.object|/description": {
-   "cs": "Automatoes! Nezapomeň vyplivnout šroubky.",
+   "cs": "Automata! Nezapomeň vyplivnout šroubky.",
    "en": "Automatoes! Be sure to spit out the screws.",
    "status": "draft"
   },
@@ -114616,7 +115681,7 @@
    "status": "draft"
   },
   "/objects/farmables/automato/wildautomatoseed.object|/novakidDescription": {
-   "cs": "Automatáty mají pikantní kovovou chuť.",
+   "cs": "Automata mají pikantní kovovou chuť.",
    "en": "Automatoes have a tangy, metalic flavour.",
    "status": "draft"
   },
@@ -114806,17 +115871,17 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/beakseedseed.object|/apexDescription": {
-   "cs": "Zobosemeno je neobvykle křupavé a není úplně příjemné.",
+   "cs": "Zobákosemeno je neobvykle křupavé a není úplně příjemné.",
    "en": "The beakseed is unusually crunchy, and not entirely pleasant.",
    "status": "draft"
   },
   "/objects/farmables/beakseed/beakseedseed.object|/avianDescription": {
-   "cs": "Existuje stará lidová pohádka o Aviánech, kteří jedli beakseed na hostině... Tu mám rád.",
+   "cs": "Existuje stará lidová pohádka o Aviánech, kteří jedli zobákosemena na hostině... Tu mám rád.",
    "en": "There's an old folk tale about Avians eating beakseeds at a banquet... I like that one.",
    "status": "draft"
   },
   "/objects/farmables/beakseed/beakseedseed.object|/description": {
-   "cs": "Pěstuje křupavé zobákové semeno. Nejlepší je nozdra.",
+   "cs": "Pěstuje křupavé zobákosemeno. Nejlepší je nozdra.",
    "en": "Grows crunchy beakseed. The nostril is the best part.",
    "status": "draft"
   },
@@ -114826,7 +115891,7 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/beakseedseed.object|/glitchDescription": {
-   "cs": "Filozoficky. Podobá se beakseed zobáku, nebo zobáky beakseedům?",
+   "cs": "Filozoficky. Podobá se zobákosemeno zobáku, nebo zobáky zobákosemenům?",
    "en": "Philosophical. Does the beakseed look like a beak, or do beaks look like beakseeds?",
    "status": "draft"
   },
@@ -114836,7 +115901,7 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/beakseedseed.object|/hylotlDescription": {
-   "cs": "Beakseedy jsou překvapivě chutné. Zobáky samotné asi tak lahodné nebudou.",
+   "cs": "Zobákosemena jsou překvapivě chutná. Zobáky samotné asi tak lahodné nebudou.",
    "en": "Beakseeds are surprisingly tasty. One can only assume beaks are nowhere near as palatable.",
    "status": "draft"
   },
@@ -114846,22 +115911,22 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/beakseedseed.object|/shortdescription": {
-   "cs": "Semínko zobákovce",
+   "cs": "Semínko zobákosemene",
    "en": "Beakseed Seed",
    "status": "draft"
   },
   "/objects/farmables/beakseed/wildbeakseedseed.object|/apexDescription": {
-   "cs": "Zobosemeno je neobvykle křupavé a není úplně příjemné.",
+   "cs": "Zobákosemeno je neobvykle křupavé a není úplně příjemné.",
    "en": "The beakseed is unusually crunchy, and not entirely pleasant.",
    "status": "draft"
   },
   "/objects/farmables/beakseed/wildbeakseedseed.object|/avianDescription": {
-   "cs": "Existuje stará lidová pohádka o Aviánech, kteří jedli beakseed na hostině... Tu mám rád.",
+   "cs": "Existuje stará lidová pohádka o Aviánech, kteří jedli zobákosemena na hostině... Tu mám rád.",
    "en": "There's an old folk tale about Avians eating beakseeds at a banquet... I like that one.",
    "status": "draft"
   },
   "/objects/farmables/beakseed/wildbeakseedseed.object|/description": {
-   "cs": "Pěstuje křupavé zobákové semeno. Nejlepší je nozdra.",
+   "cs": "Pěstuje křupavé zobákosemeno. Nejlepší je nozdra.",
    "en": "Grows crunchy beakseed. The nostril is the best part.",
    "status": "draft"
   },
@@ -114871,7 +115936,7 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/wildbeakseedseed.object|/glitchDescription": {
-   "cs": "Filozoficky. Podobá se beakseed zobáku, nebo zobáky beakseedům?",
+   "cs": "Filozoficky. Podobá se zobákosemeno zobáku, nebo zobáky zobákosemenům?",
    "en": "Philosophical. Does the beakseed look like a beak, or do beaks look like beakseeds?",
    "status": "draft"
   },
@@ -114881,7 +115946,7 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/wildbeakseedseed.object|/hylotlDescription": {
-   "cs": "Beakseedy jsou překvapivě chutné. Zobáky samotné asi tak lahodné nebudou.",
+   "cs": "Zobákosemena jsou překvapivě chutná. Zobáky samotné asi tak lahodné nebudou.",
    "en": "Beakseeds are surprisingly tasty. One can only assume beaks are nowhere near as palatable.",
    "status": "draft"
   },
@@ -114891,7 +115956,7 @@
    "status": "draft"
   },
   "/objects/farmables/beakseed/wildbeakseedseed.object|/shortdescription": {
-   "cs": "Semínko zobákovce",
+   "cs": "Semínko zobákosemene",
    "en": "Beakseed Seed",
    "status": "draft"
   },
@@ -114906,7 +115971,7 @@
    "status": "draft"
   },
   "/objects/farmables/boltbulb/boltbulbseed.object|/description": {
-   "cs": "Pěstuje šroubovou cibuli! Překvapivě měkkou.",
+   "cs": "Pěstuje bleskocibuli! Překvapivě měkkou.",
    "en": "Grows boltbulb! Surprisingly soft.",
    "status": "draft"
   },
@@ -114926,7 +115991,7 @@
    "status": "draft"
   },
   "/objects/farmables/boltbulb/boltbulbseed.object|/hylotlDescription": {
-   "cs": "Boltbulb je jedna z mála skutečně chutných zelenin, pro opravdové znalce.",
+   "cs": "Bleskocibule je jedna z mála skutečně chutných zelenin, pro opravdové znalce.",
    "en": "The boltbulb is one of the few genuinely tasty vegetables, for true connoisseurs.",
    "status": "draft"
   },
@@ -114936,7 +116001,7 @@
    "status": "draft"
   },
   "/objects/farmables/boltbulb/boltbulbseed.object|/shortdescription": {
-   "cs": "Semínko šroubocibule",
+   "cs": "Semínko bleskocibule",
    "en": "Boltbulb Seed",
    "status": "draft"
   },
@@ -114971,7 +116036,7 @@
    "status": "draft"
   },
   "/objects/farmables/boltbulb/wildboltbulbseed.object|/hylotlDescription": {
-   "cs": "Boltbulb je jedna z mála skutečně chutných zelenin, pro opravdové znalce.",
+   "cs": "Bleskocibule je jedna z mála skutečně chutných zelenin, pro opravdové znalce.",
    "en": "The boltbulb is one of the few genuinely tasty vegetables, for true connoisseurs.",
    "status": "draft"
   },
@@ -114981,7 +116046,7 @@
    "status": "draft"
   },
   "/objects/farmables/boltbulb/wildboltbulbseed.object|/shortdescription": {
-   "cs": "Semínko šroubocibule",
+   "cs": "Semínko bleskocibule",
    "en": "Boltbulb Seed",
    "status": "draft"
   },
@@ -114991,12 +116056,12 @@
    "status": "draft"
   },
   "/objects/farmables/boneboo/bonebooseed.object|/avianDescription": {
-   "cs": "Boneboo nejsou po chuti Aviánům.",
+   "cs": "Kostibambusy nejsou po chuti Aviánům.",
    "en": "Boneboos are not to Avian tastes.",
    "status": "draft"
   },
   "/objects/farmables/boneboo/bonebooseed.object|/description": {
-   "cs": "Kostobambus, dobrý zdroj vápníku.",
+   "cs": "Kostibambus, dobrý zdroj vápníku.",
    "en": "Boneboo, a good source of calcium.",
    "status": "draft"
   },
@@ -115016,7 +116081,7 @@
    "status": "draft"
   },
   "/objects/farmables/boneboo/bonebooseed.object|/hylotlDescription": {
-   "cs": "Mnohá hylotlská vegetariánská jídla se dělají z rostliny boneboo.",
+   "cs": "Mnohá hylotlská vegetariánská jídla se dělají z kostibambusu.",
    "en": "Many vegetarian Hylotl meals are made with the boneboo plant.",
    "status": "draft"
   },
@@ -115026,7 +116091,7 @@
    "status": "draft"
   },
   "/objects/farmables/boneboo/bonebooseed.object|/shortdescription": {
-   "cs": "Semínko kostibambu",
+   "cs": "Semínko kostibambusu",
    "en": "Boneboo Seed",
    "status": "draft"
   },
@@ -115036,12 +116101,12 @@
    "status": "draft"
   },
   "/objects/farmables/boneboo/wildbonebooseed.object|/avianDescription": {
-   "cs": "Boneboo nejsou po chuti Aviánům.",
+   "cs": "Kostibambusy nejsou po chuti Aviánům.",
    "en": "Boneboos are not to Avian tastes.",
    "status": "draft"
   },
   "/objects/farmables/boneboo/wildbonebooseed.object|/description": {
-   "cs": "Kostobambus, dobrý zdroj vápníku.",
+   "cs": "Kostibambus, dobrý zdroj vápníku.",
    "en": "Boneboo, a good source of calcium.",
    "status": "draft"
   },
@@ -115061,7 +116126,7 @@
    "status": "draft"
   },
   "/objects/farmables/boneboo/wildbonebooseed.object|/hylotlDescription": {
-   "cs": "Mnohá hylotlská vegetariánská jídla se dělají z rostliny boneboo.",
+   "cs": "Mnohá hylotlská vegetariánská jídla se dělají z kostibambusu.",
    "en": "Many vegetarian Hylotl meals are made with the boneboo plant.",
    "status": "draft"
   },
@@ -115071,7 +116136,7 @@
    "status": "draft"
   },
   "/objects/farmables/boneboo/wildbonebooseed.object|/shortdescription": {
-   "cs": "Semínko kostibambu",
+   "cs": "Semínko kostibambusu",
    "en": "Boneboo Seed",
    "status": "draft"
   },
@@ -115276,7 +116341,7 @@
    "status": "draft"
   },
   "/objects/farmables/cocoa/cocoaseed.object|/glitchDescription": {
-   "cs": "Zaintrigovaně. Kakaovník, původ čokolády.",
+   "cs": "Zaintrigovaně. Kakaová rostlina, původ čokolády.",
    "en": "Intrigued. A cocoa plant, the origin of chocolate.",
    "status": "draft"
   },
@@ -115386,7 +116451,7 @@
    "status": "draft"
   },
   "/objects/farmables/coffee/coffeeseed.object|/shortdescription": {
-   "cs": "Semínko kávovníku",
+   "cs": "Semínko kávy",
    "en": "Coffee Seed",
    "status": "draft"
   },
@@ -115431,12 +116496,12 @@
    "status": "draft"
   },
   "/objects/farmables/coffee/wildcoffeeseed.object|/shortdescription": {
-   "cs": "Semínko kávovníku",
+   "cs": "Semínko kávy",
    "en": "Coffee Seed",
    "status": "draft"
   },
   "/objects/farmables/coralcreep/coralcreepseed.object|/apexDescription": {
-   "cs": "Coralcreep, přes svůj vzhled vlastně ovoce.",
+   "cs": "Korálovec, přes svůj vzhled vlastně ovoce.",
    "en": "Coralcreep, actually a fruit despite appearances.",
    "status": "draft"
   },
@@ -115446,7 +116511,7 @@
    "status": "draft"
   },
   "/objects/farmables/coralcreep/coralcreepseed.object|/description": {
-   "cs": "Plod korálovníku vypadá jako mořský tvor.",
+   "cs": "Plod korálovce vypadá jako mořský tvor.",
    "en": "The coralcreep fruit looks like a sea creature.",
    "status": "draft"
   },
@@ -115466,7 +116531,7 @@
    "status": "draft"
   },
   "/objects/farmables/coralcreep/coralcreepseed.object|/hylotlDescription": {
-   "cs": "Lahodný coralcreep. Skutečná delikatesa. Měl by ho ochutnat každý.",
+   "cs": "Lahodný korálovec. Skutečná delikatesa. Měl by ho ochutnat každý.",
    "en": "Delicious coralcreep. A true delicacy. Everyone should try it.",
    "status": "draft"
   },
@@ -115476,12 +116541,12 @@
    "status": "draft"
   },
   "/objects/farmables/coralcreep/coralcreepseed.object|/shortdescription": {
-   "cs": "Semínko korálovníku",
+   "cs": "Semínko korálovce",
    "en": "Coralcreep Seed",
    "status": "draft"
   },
   "/objects/farmables/coralcreep/wildcoralcreepseed.object|/apexDescription": {
-   "cs": "Coralcreep, přes svůj vzhled vlastně ovoce.",
+   "cs": "Korálovec, přes svůj vzhled vlastně ovoce.",
    "en": "Coralcreep, actually a fruit despite appearances.",
    "status": "draft"
   },
@@ -115491,7 +116556,7 @@
    "status": "draft"
   },
   "/objects/farmables/coralcreep/wildcoralcreepseed.object|/description": {
-   "cs": "Plod korálovníku vypadá jako mořský tvor.",
+   "cs": "Plod korálovce vypadá jako mořský tvor.",
    "en": "The coralcreep fruit looks like a sea creature.",
    "status": "draft"
   },
@@ -115511,7 +116576,7 @@
    "status": "draft"
   },
   "/objects/farmables/coralcreep/wildcoralcreepseed.object|/hylotlDescription": {
-   "cs": "Lahodný coralcreep. Skutečná delikatesa. Měl by ho ochutnat každý.",
+   "cs": "Lahodný korálovec. Skutečná delikatesa. Měl by ho ochutnat každý.",
    "en": "Delicious coralcreep. A true delicacy. Everyone should try it.",
    "status": "draft"
   },
@@ -115521,7 +116586,7 @@
    "status": "draft"
   },
   "/objects/farmables/coralcreep/wildcoralcreepseed.object|/shortdescription": {
-   "cs": "Semínko korálovníku",
+   "cs": "Semínko korálovce",
    "en": "Coralcreep Seed",
    "status": "draft"
   },
@@ -115621,7 +116686,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/cottonseed.object|/avianDescription": {
-   "cs": "Bavlníky! Tyhle vynalézavé plodiny mají tolik využití!",
+   "cs": "Rostliny bavlny! Tyhle vynalézavé plodiny mají tolik využití!",
    "en": "Cotton plants! These resourceful crops have so many uses!",
    "status": "draft"
   },
@@ -115631,7 +116696,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/cottonseed.object|/floranDescription": {
-   "cs": "Floran by z bavlníků mohl udělat ssspoustu měkkých věcí.",
+   "cs": "Floran by z rostlin bavlny mohl udělat ssspoustu měkkých věcí.",
    "en": "Floran could make sssoft ssstuff with cotton plantsss.",
    "status": "draft"
   },
@@ -115656,7 +116721,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/cottonseed.object|/shortdescription": {
-   "cs": "Semínko bavlníku",
+   "cs": "Semínko bavlny",
    "en": "Cotton Seed",
    "status": "draft"
   },
@@ -115666,7 +116731,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/wildcottonseed.object|/avianDescription": {
-   "cs": "Bavlníky! Tyhle vynalézavé plodiny mají tolik využití!",
+   "cs": "Rostliny bavlny! Tyhle vynalézavé plodiny mají tolik využití!",
    "en": "Cotton plants! These resourceful crops have so many uses!",
    "status": "draft"
   },
@@ -115676,7 +116741,7 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/wildcottonseed.object|/floranDescription": {
-   "cs": "Floran by z bavlníků mohl udělat ssspoustu měkkých věcí.",
+   "cs": "Floran by z rostlin bavlny mohl udělat ssspoustu měkkých věcí.",
    "en": "Floran could make sssoft ssstuff with cotton plantsss.",
    "status": "draft"
   },
@@ -115701,12 +116766,12 @@
    "status": "draft"
   },
   "/objects/farmables/cotton/wildcottonseed.object|/shortdescription": {
-   "cs": "Semínko bavlníku",
+   "cs": "Semínko bavlny",
    "en": "Cotton Seed",
    "status": "draft"
   },
   "/objects/farmables/currentcorn/currentcornseed.object|/apexDescription": {
-   "cs": "Slyšel jsem o lidech, kteří dostali popáleniny kyselinou od currentcornu. Raději s ním zacházet opatrně.",
+   "cs": "Slyšel jsem o lidech, kteří dostali popáleniny kyselinou od proudové kukuřice. Raději s ní zacházet opatrně.",
    "en": "I've heard of people getting acid burns from currentcorn. I'd better handle with care.",
    "status": "draft"
   },
@@ -115716,7 +116781,7 @@
    "status": "draft"
   },
   "/objects/farmables/currentcorn/currentcornseed.object|/description": {
-   "cs": "Elektrokukuřice plná kyseliny. Pro masité tvory nic moc.",
+   "cs": "Proudová kukuřice plná kyseliny. Pro masité tvory nic moc.",
    "en": "Currentcorn, full of acid. Not good for fleshy creatures.",
    "status": "draft"
   },
@@ -115741,17 +116806,17 @@
    "status": "draft"
   },
   "/objects/farmables/currentcorn/currentcornseed.object|/novakidDescription": {
-   "cs": "Proudokukuřice je blíž k baterii než k jídlu.",
+   "cs": "Proudová kukuřice je blíž k baterii než k jídlu.",
    "en": "Currentcorn is closer to a battery cell than an edible foodstuff.",
    "status": "draft"
   },
   "/objects/farmables/currentcorn/currentcornseed.object|/shortdescription": {
-   "cs": "Semínko proudokukuřice",
+   "cs": "Semínko proudové kukuřice",
    "en": "Currentcorn Seed",
    "status": "draft"
   },
   "/objects/farmables/currentcorn/wildcurrentcornseed.object|/apexDescription": {
-   "cs": "Slyšel jsem o lidech, kteří dostali popáleniny kyselinou od currentcornu. Raději s ním zacházet opatrně.",
+   "cs": "Slyšel jsem o lidech, kteří dostali popáleniny kyselinou od proudové kukuřice. Raději s ní zacházet opatrně.",
    "en": "I've heard of people getting acid burns from currentcorn. I'd better handle with care.",
    "status": "draft"
   },
@@ -115761,7 +116826,7 @@
    "status": "draft"
   },
   "/objects/farmables/currentcorn/wildcurrentcornseed.object|/description": {
-   "cs": "Elektrokukuřice plná kyseliny. Pro masité tvory nic moc.",
+   "cs": "Proudová kukuřice plná kyseliny. Pro masité tvory nic moc.",
    "en": "Currentcorn, full of acid. Not good for fleshy creatures.",
    "status": "draft"
   },
@@ -115786,22 +116851,22 @@
    "status": "draft"
   },
   "/objects/farmables/currentcorn/wildcurrentcornseed.object|/novakidDescription": {
-   "cs": "Proudokukuřice je blíž k baterii než k jídlu.",
+   "cs": "Proudová kukuřice je blíž k baterii než k jídlu.",
    "en": "Currentcorn is closer to a battery cell than an edible foodstuff.",
    "status": "draft"
   },
   "/objects/farmables/currentcorn/wildcurrentcornseed.object|/shortdescription": {
-   "cs": "Semínko proudokukuřice",
+   "cs": "Semínko proudové kukuřice",
    "en": "Currentcorn Seed",
    "status": "draft"
   },
   "/objects/farmables/diodia/diodiaseed.object|/apexDescription": {
-   "cs": "Diodia nejsou zrovna nejchutnější, ale snadno se pěstují.",
+   "cs": "Diodie nejsou zrovna nejchutnější, ale snadno se pěstují.",
    "en": "Diodia aren't the most pleasant-tasting things, but they're easy to grow.",
    "status": "draft"
   },
   "/objects/farmables/diodia/diodiaseed.object|/avianDescription": {
-   "cs": "Diodia vypadá jako ořech, ale nechutná jako on.",
+   "cs": "Diodie vypadá jako ořech, ale nechutná jako ořech.",
    "en": "A diodia looks like a nut, doesn't taste like one.",
    "status": "draft"
   },
@@ -115821,7 +116886,7 @@
    "status": "draft"
   },
   "/objects/farmables/diodia/diodiaseed.object|/humanDescription": {
-   "cs": "Vypadá to jako brambora, chutná jako haléř. Špatný obchod.",
+   "cs": "Vypadá to jako brambor, chutná jako haléř. Špatný obchod.",
    "en": "Looks like a potato, tastes like a penny. Not a great trade-off.",
    "status": "draft"
   },
@@ -115841,12 +116906,12 @@
    "status": "draft"
   },
   "/objects/farmables/diodia/wilddiodiaseed.object|/apexDescription": {
-   "cs": "Diodia nejsou zrovna nejchutnější, ale snadno se pěstují.",
+   "cs": "Diodie nejsou zrovna nejchutnější, ale snadno se pěstují.",
    "en": "Diodia aren't the most pleasant-tasting things, but they're easy to grow.",
    "status": "draft"
   },
   "/objects/farmables/diodia/wilddiodiaseed.object|/avianDescription": {
-   "cs": "Diodia vypadá jako ořech, ale nechutná jako on.",
+   "cs": "Diodie vypadá jako ořech, ale nechutná jako ořech.",
    "en": "A diodia looks like a nut, doesn't taste like one.",
    "status": "draft"
   },
@@ -115866,7 +116931,7 @@
    "status": "draft"
   },
   "/objects/farmables/diodia/wilddiodiaseed.object|/humanDescription": {
-   "cs": "Vypadá to jako brambora, chutná jako haléř. Špatný obchod.",
+   "cs": "Vypadá to jako brambor, chutná jako haléř. Špatný obchod.",
    "en": "Looks like a potato, tastes like a penny. Not a great trade-off.",
    "status": "draft"
   },
@@ -115896,12 +116961,12 @@
    "status": "draft"
   },
   "/objects/farmables/dirturchin/dirturchinseed.object|/description": {
-   "cs": "Hlinoježci jsou rosolovití a nějak bez chuti.",
+   "cs": "Hlíňáky jsou rosolovité a nějak bez chuti.",
    "en": "Dirturchins are squidgy and kind of tasteless.",
    "status": "draft"
   },
   "/objects/farmables/dirturchin/dirturchinseed.object|/floranDescription": {
-   "cs": "Hlinotvor vypadá jako malý, kulatý kaktussss.",
+   "cs": "Hlíňák vypadá jako malý, kulatý kaktussss.",
    "en": "Dirturchin looks like a tiny, round cactusss.",
    "status": "draft"
   },
@@ -115911,7 +116976,7 @@
    "status": "draft"
   },
   "/objects/farmables/dirturchin/dirturchinseed.object|/humanDescription": {
-   "cs": "Statisticky je dokázáno, že třiadevadesát procent lidí má fobii z dirturchinů.",
+   "cs": "Statisticky je dokázáno, že třiadevadesát procent lidí má fobii z hlíňáků.",
    "en": "It's been statistically proven that ninety three percent of humans have a phobia of dirturchins.",
    "status": "draft"
   },
@@ -115921,12 +116986,12 @@
    "status": "draft"
   },
   "/objects/farmables/dirturchin/dirturchinseed.object|/novakidDescription": {
-   "cs": "Hlínoježci jsou stejně fádní jako hlína, ze který rostou.",
+   "cs": "Hlíňáky jsou stejně fádní jako hlína, ze který rostou.",
    "en": "Dirturchins are as dull as the dirt they grow outta.",
    "status": "draft"
   },
   "/objects/farmables/dirturchin/dirturchinseed.object|/shortdescription": {
-   "cs": "Semínko zemního ježka",
+   "cs": "Semínko hlíňáku",
    "en": "Dirturchin Seed",
    "status": "draft"
   },
@@ -115941,12 +117006,12 @@
    "status": "draft"
   },
   "/objects/farmables/dirturchin/wilddirturchinseed.object|/description": {
-   "cs": "Hlinoježci jsou rosolovití a nějak bez chuti.",
+   "cs": "Hlíňáky jsou rosolovité a nějak bez chuti.",
    "en": "Dirturchins are squidgy and kind of tasteless.",
    "status": "draft"
   },
   "/objects/farmables/dirturchin/wilddirturchinseed.object|/floranDescription": {
-   "cs": "Hlinotvor vypadá jako malý, kulatý kaktussss.",
+   "cs": "Hlíňák vypadá jako malý, kulatý kaktussss.",
    "en": "Dirturchin looks like a tiny, round cactusss.",
    "status": "draft"
   },
@@ -115956,7 +117021,7 @@
    "status": "draft"
   },
   "/objects/farmables/dirturchin/wilddirturchinseed.object|/humanDescription": {
-   "cs": "Statisticky je dokázáno, že třiadevadesát procent lidí má fobii z dirturchinů.",
+   "cs": "Statisticky je dokázáno, že třiadevadesát procent lidí má fobii z hlíňáků.",
    "en": "It's been statistically proven that ninety three percent of humans have a phobia of dirturchins.",
    "status": "draft"
   },
@@ -115966,12 +117031,12 @@
    "status": "draft"
   },
   "/objects/farmables/dirturchin/wilddirturchinseed.object|/novakidDescription": {
-   "cs": "Hlínoježci jsou stejně fádní jako hlína, ze který rostou.",
+   "cs": "Hlíňáky jsou stejně fádní jako hlína, ze který rostou.",
    "en": "Dirturchins are as dull as the dirt they grow outta.",
    "status": "draft"
   },
   "/objects/farmables/dirturchin/wilddirturchinseed.object|/shortdescription": {
-   "cs": "Semínko zemního ježka",
+   "cs": "Semínko hlíňáku",
    "en": "Dirturchin Seed",
    "status": "draft"
   },
@@ -116336,17 +117401,17 @@
    "status": "draft"
   },
   "/objects/farmables/eggshoot/eggshootseed.object|/apexDescription": {
-   "cs": "O vejcostřelu je známo, že u ptáků vyvolává existenční dilemata.",
+   "cs": "O vejcovém výhonu je známo, že u ptáků vyvolává existenční dilemata.",
    "en": "The eggshoot has been known to trigger existential dilemmas in birds.",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/eggshootseed.object|/avianDescription": {
-   "cs": "Eggshoot, pro Aviány, kteří mají chuť na omeletu.",
+   "cs": "Vejcový výhon, pro Aviány, kteří mají chuť na omeletu.",
    "en": "Eggshoot - for when Avians want omelettes.",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/eggshootseed.object|/description": {
-   "cs": "Vejcovitá výhonka plná tekutého dobra.",
+   "cs": "Vejcový výhon plný tekutého dobra.",
    "en": "Eggshoot, full of runny goodness.",
    "status": "draft"
   },
@@ -116371,27 +117436,27 @@
    "status": "draft"
   },
   "/objects/farmables/eggshoot/eggshootseed.object|/novakidDescription": {
-   "cs": "Vejcovník vypadá jako vejce a chutná jako vejce, ale vejce není.",
+   "cs": "Vejcový výhon vypadá jako vejce a chutná jako vejce, ale vejce není.",
    "en": "An eggshoot looks like an egg and taste like an egg, but is not an egg.",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/eggshootseed.object|/shortdescription": {
-   "cs": "Semínko vejcovníku",
+   "cs": "Semínko vejcového výhonu",
    "en": "Eggshoot Seed",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/wildeggshootseed.object|/apexDescription": {
-   "cs": "O vejcostřelu je známo, že u ptáků vyvolává existenční dilemata.",
+   "cs": "O vejcovém výhonu je známo, že u ptáků vyvolává existenční dilemata.",
    "en": "The eggshoot has been known to trigger existential dilemmas in birds.",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/wildeggshootseed.object|/avianDescription": {
-   "cs": "Eggshoot, pro Aviány, kteří mají chuť na omeletu.",
+   "cs": "Vejcový výhon, pro Aviány, kteří mají chuť na omeletu.",
    "en": "Eggshoot - for when Avians want omelettes.",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/wildeggshootseed.object|/description": {
-   "cs": "Vejcovitá výhonka plná tekutého dobra.",
+   "cs": "Vejcový výhon plný tekutého dobra.",
    "en": "Eggshoot, full of runny goodness.",
    "status": "draft"
   },
@@ -116416,12 +117481,12 @@
    "status": "draft"
   },
   "/objects/farmables/eggshoot/wildeggshootseed.object|/novakidDescription": {
-   "cs": "Vejcovník vypadá jako vejce a chutná jako vejce, ale vejce není.",
+   "cs": "Vejcový výhon vypadá jako vejce a chutná jako vejce, ale vejce není.",
    "en": "An eggshoot looks like an egg and taste like an egg, but is not an egg.",
    "status": "draft"
   },
   "/objects/farmables/eggshoot/wildeggshootseed.object|/shortdescription": {
-   "cs": "Semínko vejcovníku",
+   "cs": "Semínko vejcového výhonu",
    "en": "Eggshoot Seed",
    "status": "draft"
   },
@@ -116431,12 +117496,12 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/feathercrownseed.object|/avianDescription": {
-   "cs": "Avianská lahůdka. Feathercrown obsahují jen ty nejvybranější pokrmy.",
+   "cs": "Avianská lahůdka. Pérokorunku obsahují jen ty nejvybranější pokrmy.",
    "en": "An Avian delicacy. Only the finest of dishes contain feathercrown.",
    "status": "draft"
   },
   "/objects/farmables/feathercrown/feathercrownseed.object|/description": {
-   "cs": "Z vrcholu perokorunky vyrůstají pera a chytají se ve větru.",
+   "cs": "Z vrcholu pérokorunky vyrůstají pera a chytají se ve větru.",
    "en": "Feathers sprout from the top of the feathercrown and catch in the wind.",
    "status": "draft"
   },
@@ -116446,7 +117511,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/feathercrownseed.object|/glitchDescription": {
-   "cs": "Filozoficky. Snad jednoho dne feathercrown nabude vědomí a vzlétne k nebi.",
+   "cs": "Filozoficky. Snad jednoho dne pérokorunka nabude vědomí a vzlétne k nebi.",
    "en": "Philosophical. Perhaps one day a feathercrown will develop sentience and take to the skies.",
    "status": "draft"
   },
@@ -116456,7 +117521,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/feathercrownseed.object|/hylotlDescription": {
-   "cs": "Dost jemné nádobí se dá pověsit jako umění. Tyhle talíře té cti o chlup nedosahují.",
+   "cs": "Peří se pod vodou nedaří. Pérokorunkám také ne.",
    "en": "Feathers do not flourish underwater. Neither do feathercrowns.",
    "status": "draft"
   },
@@ -116466,7 +117531,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/feathercrownseed.object|/shortdescription": {
-   "cs": "Semínko perokorunky",
+   "cs": "Semínko pérokorunky",
    "en": "Feathercrown Seed",
    "status": "draft"
   },
@@ -116476,12 +117541,12 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/wildfeathercrownseed.object|/avianDescription": {
-   "cs": "Avianská lahůdka. Feathercrown obsahují jen ty nejvybranější pokrmy.",
+   "cs": "Avianská lahůdka. Pérokorunku obsahují jen ty nejvybranější pokrmy.",
    "en": "An Avian delicacy. Only the finest of dishes contain feathercrown.",
    "status": "draft"
   },
   "/objects/farmables/feathercrown/wildfeathercrownseed.object|/description": {
-   "cs": "Z vrcholu perokorunky vyrůstají pera a chytají se ve větru.",
+   "cs": "Z vrcholu pérokorunky vyrůstají pera a chytají se ve větru.",
    "en": "Feathers sprout from the top of the feathercrown and catch in the wind.",
    "status": "draft"
   },
@@ -116491,7 +117556,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/wildfeathercrownseed.object|/glitchDescription": {
-   "cs": "Filozoficky. Snad jednoho dne feathercrown nabude vědomí a vzlétne k nebi.",
+   "cs": "Filozoficky. Snad jednoho dne pérokorunka nabude vědomí a vzlétne k nebi.",
    "en": "Philosophical. Perhaps one day a feathercrown will develop sentience and take to the skies.",
    "status": "draft"
   },
@@ -116501,7 +117566,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/wildfeathercrownseed.object|/hylotlDescription": {
-   "cs": "Dost jemné nádobí se dá pověsit jako umění. Tyhle talíře té cti o chlup nedosahují.",
+   "cs": "Peří se pod vodou nedaří. Pérokorunkám také ne.",
    "en": "Feathers do not flourish underwater. Neither do feathercrowns.",
    "status": "draft"
   },
@@ -116511,7 +117576,7 @@
    "status": "draft"
   },
   "/objects/farmables/feathercrown/wildfeathercrownseed.object|/shortdescription": {
-   "cs": "Semínko perokorunky",
+   "cs": "Semínko pérokorunky",
    "en": "Feathercrown Seed",
    "status": "draft"
   },
@@ -116966,17 +118031,17 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/neonmelonseed.object|/apexDescription": {
-   "cs": "Šťavnatý, chutný neonmelon. Čím sytější barva, tím lepší chuť.",
+   "cs": "Šťavnatý, chutný neonový meloun. Čím sytější barva, tím lepší chuť.",
    "en": "Juicy, tasty neonmelon. The more vibrant the colour, the better the taste.",
    "status": "draft"
   },
   "/objects/farmables/neonmelon/neonmelonseed.object|/avianDescription": {
-   "cs": "Šťavnatý neonmelon plný lahodných zářivých semínek.",
+   "cs": "Šťavnatý neonový meloun plný lahodných zářivých semínek.",
    "en": "A juicy neonmelon, filled with delicious luminous seeds.",
    "status": "draft"
   },
   "/objects/farmables/neonmelon/neonmelonseed.object|/description": {
-   "cs": "Pestrobarevná dužina neonmelounu chutná jako žvýkačka.",
+   "cs": "Pestrobarevná dužina neonového melounu chutná jako žvýkačka.",
    "en": "The vibrant flesh of a neonmelon tastes like bubblegum.",
    "status": "draft"
   },
@@ -116986,7 +118051,7 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/neonmelonseed.object|/glitchDescription": {
-   "cs": "Potěšeně. Vždy jsem si myslel, že neonmelon vypadá lahodně.",
+   "cs": "Potěšeně. Vždy jsem si myslel, že neonový meloun vypadá lahodně.",
    "en": "Pleased. I've always thought neonmelon looked delicious.",
    "status": "draft"
   },
@@ -116996,7 +118061,7 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/neonmelonseed.object|/hylotlDescription": {
-   "cs": "Neonmelon je na chuť příliš sladký. Vzhled je ovšem výtečný.",
+   "cs": "Neonový meloun je na chuť příliš sladký. Vzhled je ovšem výtečný.",
    "en": "Neonmelon is overly sweet to taste. The appearance is exquisite, though.",
    "status": "draft"
   },
@@ -117006,22 +118071,22 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/neonmelonseed.object|/shortdescription": {
-   "cs": "Semínko neonmelounu",
+   "cs": "Semínko neonového melounu",
    "en": "Neonmelon Seed",
    "status": "draft"
   },
   "/objects/farmables/neonmelon/wildneonmelonseed.object|/apexDescription": {
-   "cs": "Šťavnatý, chutný neonmelon. Čím sytější barva, tím lepší chuť.",
+   "cs": "Šťavnatý, chutný neonový meloun. Čím sytější barva, tím lepší chuť.",
    "en": "Juicy, tasty neonmelon. The more vibrant the colour, the better the taste.",
    "status": "draft"
   },
   "/objects/farmables/neonmelon/wildneonmelonseed.object|/avianDescription": {
-   "cs": "Šťavnatý neonmelon plný lahodných zářivých semínek.",
+   "cs": "Šťavnatý neonový meloun plný lahodných zářivých semínek.",
    "en": "A juicy neonmelon, filled with delicious luminous seeds.",
    "status": "draft"
   },
   "/objects/farmables/neonmelon/wildneonmelonseed.object|/description": {
-   "cs": "Pestrobarevná dužina neonmelounu chutná jako žvýkačka.",
+   "cs": "Pestrobarevná dužina neonového melounu chutná jako žvýkačka.",
    "en": "The vibrant flesh of a neonmelon tastes like bubblegum.",
    "status": "draft"
   },
@@ -117031,7 +118096,7 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/wildneonmelonseed.object|/glitchDescription": {
-   "cs": "Potěšeně. Vždy jsem si myslel, že neonmelon vypadá lahodně.",
+   "cs": "Potěšeně. Vždy jsem si myslel, že neonový meloun vypadá lahodně.",
    "en": "Pleased. I've always thought neonmelon looked delicious.",
    "status": "draft"
   },
@@ -117041,7 +118106,7 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/wildneonmelonseed.object|/hylotlDescription": {
-   "cs": "Neonmelon je na chuť příliš sladký. Vzhled je ovšem výtečný.",
+   "cs": "Neonový meloun je na chuť příliš sladký. Vzhled je ovšem výtečný.",
    "en": "Neonmelon is overly sweet to taste. The appearance is exquisite, though.",
    "status": "draft"
   },
@@ -117051,12 +118116,12 @@
    "status": "draft"
   },
   "/objects/farmables/neonmelon/wildneonmelonseed.object|/shortdescription": {
-   "cs": "Semínko neonmelounu",
+   "cs": "Semínko neonového melounu",
    "en": "Neonmelon Seed",
    "status": "draft"
   },
   "/objects/farmables/oculemon/oculemonseed.object|/apexDescription": {
-   "cs": "Oculemon mi připomíná Velkého Opičáka. Ten věčně bdělý zrak.",
+   "cs": "Okulemon mi připomíná Velkého Opičáka. Ten věčně bdělý zrak.",
    "en": "The oculemon reminds me of Big Ape. That ever-watchful eye.",
    "status": "draft"
   },
@@ -117081,12 +118146,12 @@
    "status": "draft"
   },
   "/objects/farmables/oculemon/oculemonseed.object|/humanDescription": {
-   "cs": "Ze všeho ovoce ve vesmíru je oculemon možná to nejděsivější.",
+   "cs": "Ze všeho ovoce ve vesmíru je okulemon možná to nejděsivější.",
    "en": "Of all the fruit in all the universe, the oculemon may just be the creepiest.",
    "status": "draft"
   },
   "/objects/farmables/oculemon/oculemonseed.object|/hylotlDescription": {
-   "cs": "Části oculemonu jsou smrtící, pokud nejsou pečlivě připraveny.",
+   "cs": "Části okulemonu jsou smrtící, pokud nejsou pečlivě připraveny.",
    "en": "Parts of the oculemon are deadly, unless carefully prepared.",
    "status": "draft"
   },
@@ -117101,7 +118166,7 @@
    "status": "draft"
   },
   "/objects/farmables/oculemon/wildoculemonseed.object|/apexDescription": {
-   "cs": "Oculemon mi připomíná Velkého Opičáka. Ten věčně bdělý zrak.",
+   "cs": "Okulemon mi připomíná Velkého Opičáka. Ten věčně bdělý zrak.",
    "en": "The oculemon reminds me of Big Ape. That ever-watchful eye.",
    "status": "draft"
   },
@@ -117126,12 +118191,12 @@
    "status": "draft"
   },
   "/objects/farmables/oculemon/wildoculemonseed.object|/humanDescription": {
-   "cs": "Ze všeho ovoce ve vesmíru je oculemon možná to nejděsivější.",
+   "cs": "Ze všeho ovoce ve vesmíru je okulemon možná to nejděsivější.",
    "en": "Of all the fruit in all the universe, the oculemon may just be the creepiest.",
    "status": "draft"
   },
   "/objects/farmables/oculemon/wildoculemonseed.object|/hylotlDescription": {
-   "cs": "Části oculemonu jsou smrtící, pokud nejsou pečlivě připraveny.",
+   "cs": "Části okulemonu jsou smrtící, pokud nejsou pečlivě připraveny.",
    "en": "Parts of the oculemon are deadly, unless carefully prepared.",
    "status": "draft"
   },
@@ -117151,7 +118216,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/pearlpeaseed.object|/avianDescription": {
-   "cs": "Pearlpeas se klují docela příjemně.",
+   "cs": "Perlohrachy se klují docela příjemně.",
    "en": "Pearlpeas are pleasant enough to peck at for a while.",
    "status": "draft"
   },
@@ -117166,7 +118231,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/pearlpeaseed.object|/glitchDescription": {
-   "cs": "Hrdě. Glitchské zuby si s pearlpeasy hravě poradí.",
+   "cs": "Hrdě. Glitchské zuby si s perlohrachy hravě poradí.",
    "en": "Proud. Glitch teeth make short work of pearlpeas.",
    "status": "draft"
   },
@@ -117181,7 +118246,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/pearlpeaseed.object|/novakidDescription": {
-   "cs": "Perlohrášky jsou jako dělaný do mý pistole! Pif paf!",
+   "cs": "Perlohrachy jsou jako dělaný do mý pistole! Pif paf!",
    "en": "Pearlpeas are perfect for loadin' into my pistol! Pew pew!",
    "status": "draft"
   },
@@ -117196,7 +118261,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/wildpearlpeaseed.object|/avianDescription": {
-   "cs": "Pearlpeas se klují docela příjemně.",
+   "cs": "Perlohrachy se klují docela příjemně.",
    "en": "Pearlpeas are pleasant enough to peck at for a while.",
    "status": "draft"
   },
@@ -117226,7 +118291,7 @@
    "status": "draft"
   },
   "/objects/farmables/pearlpea/wildpearlpeaseed.object|/novakidDescription": {
-   "cs": "Perlohrášky jsou jako dělaný do mý pistole! Pif paf!",
+   "cs": "Perlohrachy jsou jako dělaný do mý pistole! Pif paf!",
    "en": "Pearlpeas are perfect for loadin' into my pistol! Pew pew!",
    "status": "draft"
   },
@@ -117366,7 +118431,7 @@
    "status": "draft"
   },
   "/objects/farmables/potato/potatoseed.object|/shortdescription": {
-   "cs": "Semínko brambor",
+   "cs": "Semínko bramboru",
    "en": "Potato Seed",
    "status": "draft"
   },
@@ -117411,12 +118476,12 @@
    "status": "draft"
   },
   "/objects/farmables/potato/wildpotatoseed.object|/shortdescription": {
-   "cs": "Semínko brambor",
+   "cs": "Semínko bramboru",
    "en": "Potato Seed",
    "status": "draft"
   },
   "/objects/farmables/pussplum/pussplumseed.object|/apexDescription": {
-   "cs": "Hnisošvestky chutnají líp, než vypadají nebo znějí.",
+   "cs": "Kočičí švestky chutnají líp, než vypadají nebo znějí.",
    "en": "Pussplums taste better than they look or sound.",
    "status": "draft"
   },
@@ -117426,7 +118491,7 @@
    "status": "draft"
   },
   "/objects/farmables/pussplum/pussplumseed.object|/description": {
-   "cs": "Šťavnatá hnisoslíva dostala jméno podle krémového středu.",
+   "cs": "Šťavnatá kočičí švestka dostala jméno podle krémového středu.",
    "en": "The juicy pussplum gets its name from its creamy centre.",
    "status": "draft"
   },
@@ -117446,7 +118511,7 @@
    "status": "draft"
   },
   "/objects/farmables/pussplum/pussplumseed.object|/hylotlDescription": {
-   "cs": "Krémové, a přesto kyselé. Pussplumy Hylotlům nechutnají.",
+   "cs": "Krémové, a přesto kyselé. Kočičí švestky Hylotlům nechutnají.",
    "en": "Creamy yet tangy, pussplums are not to Hylotl tastes.",
    "status": "draft"
   },
@@ -117456,12 +118521,12 @@
    "status": "draft"
   },
   "/objects/farmables/pussplum/pussplumseed.object|/shortdescription": {
-   "cs": "Semínko kočkoslivoně",
+   "cs": "Semínko kočičí švestky",
    "en": "Pussplum Seed",
    "status": "draft"
   },
   "/objects/farmables/pussplum/wildpussplumseed.object|/apexDescription": {
-   "cs": "Hnisošvestky chutnají líp, než vypadají nebo znějí.",
+   "cs": "Kočičí švestky chutnají líp, než vypadají nebo znějí.",
    "en": "Pussplums taste better than they look or sound.",
    "status": "draft"
   },
@@ -117471,7 +118536,7 @@
    "status": "draft"
   },
   "/objects/farmables/pussplum/wildpussplumseed.object|/description": {
-   "cs": "Šťavnatá hnisoslíva dostala jméno podle krémového středu.",
+   "cs": "Šťavnatá kočičí švestka dostala jméno podle krémového středu.",
    "en": "The juicy pussplum gets its name from its creamy centre.",
    "status": "draft"
   },
@@ -117491,7 +118556,7 @@
    "status": "draft"
   },
   "/objects/farmables/pussplum/wildpussplumseed.object|/hylotlDescription": {
-   "cs": "Krémové, a přesto kyselé. Pussplumy Hylotlům nechutnají.",
+   "cs": "Krémové, a přesto kyselé. Kočičí švestky Hylotlům nechutnají.",
    "en": "Creamy yet tangy, pussplums are not to Hylotl tastes.",
    "status": "draft"
   },
@@ -117501,7 +118566,7 @@
    "status": "draft"
   },
   "/objects/farmables/pussplum/wildpussplumseed.object|/shortdescription": {
-   "cs": "Semínko kočkoslivoně",
+   "cs": "Semínko kočičí švestky",
    "en": "Pussplum Seed",
    "status": "draft"
   },
@@ -117531,7 +118596,7 @@
    "status": "draft"
   },
   "/objects/farmables/reefpod/reefpodseed.object|/humanDescription": {
-   "cs": "Reefpod je sladký, slaný a křupavý. Připomíná mi popcorn.",
+   "cs": "Útesový lusk je sladký, slaný a křupavý. Připomíná mi popcorn.",
    "en": "A reefpod is sweet, salty and crunchy. Reminds me of popcorn.",
    "status": "draft"
   },
@@ -117546,7 +118611,7 @@
    "status": "draft"
   },
   "/objects/farmables/reefpod/reefpodseed.object|/shortdescription": {
-   "cs": "Semínko útesolusku",
+   "cs": "Semínko útesového lusku",
    "en": "Reefpod Seed",
    "status": "draft"
   },
@@ -117576,7 +118641,7 @@
    "status": "draft"
   },
   "/objects/farmables/reefpod/wildreefpodseed.object|/humanDescription": {
-   "cs": "Reefpod je sladký, slaný a křupavý. Připomíná mi popcorn.",
+   "cs": "Útesový lusk je sladký, slaný a křupavý. Připomíná mi popcorn.",
    "en": "A reefpod is sweet, salty and crunchy. Reminds me of popcorn.",
    "status": "draft"
   },
@@ -117591,7 +118656,7 @@
    "status": "draft"
   },
   "/objects/farmables/reefpod/wildreefpodseed.object|/shortdescription": {
-   "cs": "Semínko útesolusku",
+   "cs": "Semínko útesového lusku",
    "en": "Reefpod Seed",
    "status": "draft"
   },
@@ -117951,7 +119016,7 @@
    "status": "draft"
   },
   "/objects/farmables/toxictop/toxictopseed.object|/shortdescription": {
-   "cs": "Semínko jedovrška",
+   "cs": "Semínko jedovatého vršku",
    "en": "Toxictop Seed",
    "status": "draft"
   },
@@ -117996,22 +119061,22 @@
    "status": "draft"
   },
   "/objects/farmables/toxictop/wildtoxictopseed.object|/shortdescription": {
-   "cs": "Semínko jedovrška",
+   "cs": "Semínko jedovatého vršku",
    "en": "Toxictop Seed",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/apexDescription": {
-   "cs": "Bradavičník je snadno udržitelná plodina.",
+   "cs": "Bradavičnice je snadno udržitelná plodina.",
    "en": "Wartweed is an easily-sustainable crop.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/avianDescription": {
-   "cs": "Bradavičníky se špatně zobou.",
+   "cs": "Bradavičnice se špatně zobou.",
    "en": "Wartweeds are hard to peck through.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/description": {
-   "cs": "Nenáročná rostlina, bradavičník roste snadno v jakýchkoli podmínkách.",
+   "cs": "Nenáročná rostlina, bradavičnice roste snadno v jakýchkoli podmínkách.",
    "en": "Not a fussy plant, wartweed grow easily under any condition.",
    "status": "draft"
   },
@@ -118021,7 +119086,7 @@
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/glitchDescription": {
-   "cs": "Pozorně. Kůže bradavičníku je skoro tak tuhá jako ta moje.",
+   "cs": "Pozorně. Kůže bradavičnice je skoro tak tuhá jako ta moje.",
    "en": "Observant. The skin of a wartweed is almost as tough as mine",
    "status": "draft"
   },
@@ -118031,32 +119096,32 @@
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/hylotlDescription": {
-   "cs": "Bradavičníky jsou odolné, nudné rostliny, oblíbené pro schopnost prospívat i v bídných podmínkách.",
+   "cs": "Bradavičnice jsou odolné, nudné rostliny, oblíbené pro schopnost prospívat i v bídných podmínkách.",
    "en": "Wartweed are tough, dull plants favoured for their ability to thrive in poor conditions.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/novakidDescription": {
-   "cs": "Nechápu, k čemu je dobrá tak houževnatá plodina jako bradavičník.",
+   "cs": "Nechápu, k čemu je dobrá tak houževnatá plodina jako bradavičnice.",
    "en": "I can't see a use for a crop so tough as a wartweed.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wartweedseed.object|/shortdescription": {
-   "cs": "Semínko bradavičníku",
+   "cs": "Semínko bradavičnice",
    "en": "Wartweed Seed",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/apexDescription": {
-   "cs": "Bradavičník je snadno udržitelná plodina.",
+   "cs": "Bradavičnice je snadno udržitelná plodina.",
    "en": "Wartweed is an easily-sustainable crop.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/avianDescription": {
-   "cs": "Bradavičníky se špatně zobou.",
+   "cs": "Bradavičnice se špatně zobou.",
    "en": "Wartweeds are hard to peck through.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/description": {
-   "cs": "Nenáročná rostlina, bradavičník roste snadno v jakýchkoli podmínkách.",
+   "cs": "Nenáročná rostlina, bradavičnice roste snadno v jakýchkoli podmínkách.",
    "en": "Not a fussy plant, wartweed grow easily under any condition.",
    "status": "draft"
   },
@@ -118066,7 +119131,7 @@
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/glitchDescription": {
-   "cs": "Pozorně. Kůže bradavičníku je skoro tak tuhá jako ta moje.",
+   "cs": "Pozorně. Kůže bradavičnice je skoro tak tuhá jako ta moje.",
    "en": "Observant. The skin of a wartweed is almost as tough as mine",
    "status": "draft"
   },
@@ -118076,17 +119141,17 @@
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/hylotlDescription": {
-   "cs": "Bradavičníky jsou odolné, nudné rostliny, oblíbené pro schopnost prospívat i v bídných podmínkách.",
+   "cs": "Bradavičnice jsou odolné, nudné rostliny, oblíbené pro schopnost prospívat i v bídných podmínkách.",
    "en": "Wartweed are tough, dull plants favoured for their ability to thrive in poor conditions.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/novakidDescription": {
-   "cs": "Nechápu, k čemu je dobrá tak houževnatá plodina jako bradavičník.",
+   "cs": "Nechápu, k čemu je dobrá tak houževnatá plodina jako bradavičnice.",
    "en": "I can't see a use for a crop so tough as a wartweed.",
    "status": "draft"
   },
   "/objects/farmables/wartweed/wildwartweedseed.object|/shortdescription": {
-   "cs": "Semínko bradavičníku",
+   "cs": "Semínko bradavičnice",
    "en": "Wartweed Seed",
    "status": "draft"
   },
@@ -129551,7 +130616,7 @@
    "status": "draft"
   },
   "/objects/generic/symbiotesample/symbiotesample.object|/novakidDescription": {
-   "cs": "Ó, dirturchinový rosol! Jen žertuju.",
+   "cs": "Ó, hlíňákový rosol! Jen žertuju.",
    "en": "Ooh, dirturchin jelly! Just kiddin'.",
    "status": "draft"
   },
@@ -150176,12 +151241,12 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsign3g/hylotlsign3g.object|/avianDescription": {
-   "cs": "Útesovníci. Jaká pochoutka. Jsem rád, že jsem si zabalil vlastní oběd.",
+   "cs": "Útesové lusky. Jaká pochoutka. Jsem rád, že jsem si zabalil vlastní oběd.",
    "en": "Reefpods. What a treat. Glad I packed my own lunch.",
    "status": "draft"
   },
   "/objects/hylotl/hylotlsign3g/hylotlsign3g.object|/description": {
-   "cs": "Cedule zobrazující útesovníky, chutnou delikatesu.",
+   "cs": "Cedule zobrazující útesové lusky, chutnou delikatesu.",
    "en": "A sign displaying reefpods, a tasty delicacy.",
    "status": "draft"
   },
@@ -150191,7 +151256,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsign3g/hylotlsign3g.object|/glitchDescription": {
-   "cs": "Zvědavě. Někteří považují útesovníky za delikatesu.",
+   "cs": "Zvědavě. Někteří považují útesové lusky za delikatesu.",
    "en": "Curious. Some consider reefpods a delicacy.",
    "status": "draft"
   },
@@ -150206,7 +151271,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsign3g/hylotlsign3g.object|/novakidDescription": {
-   "cs": "Nejsem si jistý, jestli útesovníky vlastně mám rád.",
+   "cs": "Nejsem si jistý, jestli útesové lusky vlastně mám rád.",
    "en": "I ain't sure if I actually like reefpods.",
    "status": "draft"
   },
@@ -152161,7 +153226,7 @@
    "status": "draft"
   },
   "/objects/hylotl/smashabledrink3/smashabledrink3.object|/description": {
-   "cs": "Prázdná láhev nektaru z Oculemonu.",
+   "cs": "Prázdná láhev nektaru z okulemonu.",
    "en": "An empty bottle of Oculemon nectar.",
    "status": "draft"
   },
@@ -162091,7 +163156,7 @@
    "status": "draft"
   },
   "/objects/outpost/infinityexpress/infinityexpress.object|/novakidDescription": {
-   "cs": "Koupím si tajnou lahvičku automatového džusu.",
+   "cs": "Koupím si tajnou lahvičku džusu z automata.",
    "en": "Gonna buy me a sneaky bottle o' automato juice.",
    "status": "draft"
   },
@@ -192896,7 +193961,7 @@
    "status": "draft"
   },
   "/quests/food/firstcrops.questtemplate|/text": {
-   "cs": "Teď, když mám motyku a konev, můžu začít farmařit! Měl bych ^green;zorat a zalít půdu pro sázení^white; a ^orange;sklidit 5 pšenice a 5 perlových hrášků^white;.",
+   "cs": "Teď, když mám motyku a konev, můžu začít farmařit! Měl bych ^green;zorat a zalít půdu pro sázení^white; a ^orange;sklidit 5 pšenice a 5 perlohrachu^white;.",
    "en": "Now that I've got a hoe and a watering can, I can start farming! I should ^green;till and water some soil for planting^white; and ^orange;harvest 5 wheat and 5 pearlpeas^white;.",
    "status": "draft"
   },

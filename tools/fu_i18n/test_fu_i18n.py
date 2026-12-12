@@ -10,6 +10,31 @@ def run(*args):
     return subprocess.run([PY, *args], check=True, capture_output=True, text=True).stdout
 
 
+def check_tooltips_abilities_categories(tmp):
+    # .tooltip labels, .weaponability names, category labels from the config and from a mod's patch
+    sys.path.insert(0, HERE)
+    from extract_strings import extract
+    root = os.path.join(tmp, "cat_root")
+    files = {
+        "interface/tooltips/sword.tooltip": {"speed": {"type": "label", "value": "Attack Speed:"}},
+        "abilities/spin.weaponability": {"animationParts": {}, "ability": {"name": "Spin Slash", "type": "spinslash"}},
+        "items/categories.config": {"labels": {"broadsword": "Broadsword"}},
+    }
+    for rel, data in files.items():
+        os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+        json.dump(data, open(os.path.join(root, rel), "w", encoding="utf-8"))
+    mod = os.path.join(tmp, "cat_mod")
+    os.makedirs(os.path.join(mod, "items"))
+    json.dump([[{"op": "add", "path": "/labels/beecomb", "value": "Bee Comb"}, {"op": "remove", "path": "/labels/x"}]],
+              open(os.path.join(mod, "items/categories.config.patch"), "w", encoding="utf-8"))
+    got = extract(root)[0]
+    assert got == {"/interface/tooltips/sword.tooltip|/speed/value": "Attack Speed:",
+                   "/abilities/spin.weaponability|/ability/name": "Spin Slash",
+                   "/items/categories.config|/labels/broadsword": "Broadsword"}, got
+    got = extract(mod)[0]
+    assert got == {"/items/categories.config|/labels/beecomb": "Bee Comb"}, got
+
+
 def check_lenient_parser(tmp):
     # Real FU cases: // after a value, tab inside a string, // and ", }" inside strings,
     # /* */ comments, trailing commas.
@@ -84,6 +109,7 @@ def check_two_tables(tmp):
 def main():
     tmp = tempfile.mkdtemp(prefix="fu_i18n_")
     check_lenient_parser(tmp)
+    check_tooltips_abilities_categories(tmp)
     check_walk_rules()
     check_two_tables(tmp)
     table = os.path.join(tmp, "table.json")

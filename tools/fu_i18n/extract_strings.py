@@ -63,7 +63,11 @@ EXTENSIONS = (
     ".recipe", ".treasurepools", ".statuseffect", ".harvestingtool", ".miningtool",
     ".flashlight", ".instrument", ".painttool", ".wiretool", ".tillingtool", ".inspectiontool",
     ".projectile", ".vehicle", ".species", ".radiomessages", ".cinematic", ".dialog",
+    ".tooltip", ".weaponability",
 )
+# Item category labels shown in tooltips ("broadsword" -> "Broadsword"). Mods add labels
+# with a patch, which is read as if its ops were the file itself.
+CATEGORIES = "/items/categories.config"
 SKIP_DIRS = {".git", "node_modules", "_previewimage", "__pycache__"}
 # One token at a time: a JSON string (kept as is), a // or /* */ comment (dropped),
 # or a trailing comma before } or ] (dropped). Matching strings first means
@@ -135,11 +139,22 @@ def walk(node, pointer, out, in_subtree=False):
                 walk(value, pointer + "/" + str(i), out, in_subtree)
 
 
+def _category_patch_labels(ops):
+    """(pointer, text) for every add/replace of a /labels/<key> string in a patch file
+    (a list of ops, or a list of op lists)."""
+    for op in ops if isinstance(ops, list) else []:
+        if isinstance(op, list):
+            yield from _category_patch_labels(op)
+        elif (isinstance(op, dict) and op.get("op") in ("add", "replace")
+              and str(op.get("path", "")).startswith("/labels/") and isinstance(op.get("value"), str)):
+            yield op["path"], op["value"]
+
+
 def iter_assets(root):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for name in sorted(filenames):
-            if name.lower().endswith(EXTENSIONS):
+            if name.lower().endswith(EXTENSIONS) or name == "categories.config.patch":
                 full = os.path.join(dirpath, name)
                 yield "/" + os.path.relpath(full, root).replace(os.sep, "/"), full
 
@@ -159,7 +174,16 @@ def extract(root, skip_files_in=None):
             skipped.append(asset_path)
             continue
         found = []
-        walk(data, "", found, in_subtree=asset_path.startswith(SUBTREE_DIRS))
+        if asset_path == CATEGORIES + ".patch":
+            asset_path = CATEGORIES
+            found = list(_category_patch_labels(data))
+        elif asset_path == CATEGORIES:
+            collect_strings(data.get("labels", {}), "/labels", found, sentences_only=False)
+        else:
+            walk(data, "", found, in_subtree=asset_path.startswith(SUBTREE_DIRS))
+            ability = data.get("ability") if asset_path.endswith(".weaponability") else None
+            if isinstance(ability, dict) and isinstance(ability.get("name"), str) and ability["name"].strip():
+                found.append(("/ability/name", ability["name"]))
         for pointer, text in found:
             entries[asset_path + "|" + pointer] = text
     return entries, skipped
