@@ -142,9 +142,9 @@ M1, M2, T0 a celý preklad T1–T3 (draft) sú hotové. Čo ide hneď: M0 a M3 (
 
 ## 4. Kde začneme
 
-**Odporúčanie (aktualizované 2026-12-11): M1, M2, T0 a T1–T3 draft sú hotové. Agent už nemá čo robiť bez autora: teraz M0 + M3 + in-game kontrola prekladu (font, pretekanie, chyby `patch` v logu). M4 až M8 bez prototypov nejdú.**
+**Odporúčanie (aktualizované 2026-12-12): M1, M2, M3 (terminál beží v hre, KI-001 opravená), čisté jadrá M5/M7/M8 a celý preklad T0–T4 draft sú hotové. Všetko, čo sa dá napísať bez engine výsledkov, je napísané. Jediný blokátor v0.1 je M0: prototypy Q1/Q2 a Q3. Bez nich sa nedá vybrať universe backend ani domov day ticku, a M4 až M8 ostávajú čisté moduly bez napojenia na hru.**
 
-Dôvod: v0.1 má štyri systémy, dva sú kódovo hotové (DPS jadro, terminál) a dva nemajú ani riadok (trade flow, FIS). Trade flow nemá ani design doc, a bez neho sa nedá rozhodnúť znamienko arrival/departure, ktoré už dnes nesedí s economy docom. FIS má design, takže sa dá písať ako čistý modul s testami bez čakania na engine. Oboje je nezávislé od výsledkov prototypov, takže čakanie na M0 nespomalí nič.
+Dôvod: v0.1 má štyri systémy a všetky štyri majú jadro s testami (511 kontrol). Chýba iba engine vrstva: kde žije universe state, kto volá `sb2_economy_day.run` raz za deň a ako sa cena dostane k obchodníkovi. To sú presne otázky Q1, Q2 a Q3. Kroky 3 a 4 nižšie sú splnené a ostávajú ako záznam.
 
 Konkrétne kroky:
 
