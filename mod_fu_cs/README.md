@@ -74,6 +74,7 @@ každá zmena je označená `-- sb2_fu_cs:`:
 | `interface/scripted/fu_upgradetable/fu_upgradetable.lua` | `cd893ebf7c9417b0590bca251d67c0aeeb96f4cf` | Infuse, Error:/Warning:, dôvody „equipped in … slot“, hláška o preťaženom UI; „Upgrade“ sa číta z preloženého `gui.btnUpgrade.caption` |
 | `interface/mechfuel/mechfuel.lua` (palivo mecha) | `26b8f7551774731a94553714d9cd5a8db5d1e2b1` | Unauthorized user, `<Loading>`, hlášky o plnej/inom palive, Emptying Fuel, „CURRENT FUEL:“ + EMPTY, šablóna „Detected fuel type … Efficiency“ (zachovať `<color>`, `<fuelName>`, `<fuelMultiplier>`) |
 | `interface/scripted/spaceStation/spaceStation.lua` (stanice) | `36fdbe68ccf6a4bc1e0112d19d34fc4f066c710e` | Your pixels, Lvl, Required, Fully upgraded!, chyba „No station object“, popisky tlačidiel (cez `sb2_fu_cs_button`, `data` ostáva anglicky, lebo podľa nej sa rozhoduje `commandProcessor`), „Station stock/Your stock“ sa čítajú z preloženého JSON (`sb2_fu_cs_stockLabel`, zlyhá bez cesty `gui.goodsTradeList…listTemplate` na angličtinu) |
+| `interface/scripted/statWindow/statWindow.lua` (štatistiky v tricorderi) | `dccfebe564f6b0aca0fc512dd9c76439ca2e978f` | „Racial Traits - “, „UNRECOGNIZED SPECIES“ a nápoveda pri nerozpoznanom druhu |
 
 `build_patches.py` tieto súbory nemaže (maže iba vygenerované `.patch` zo svojho zoznamu).
 

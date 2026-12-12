@@ -32,6 +32,21 @@ def tags_match(en, cs):
     return pua(en) == pua(cs)
 
 
+# The game font (hobo.ttf) has no typographic quotes, dashes, ellipsis or bullet: they
+# render as boxes (in-game 2026-12-12). Translations may keep them; the patch gets the
+# ASCII form. Checked against the font's cmap: every other char in the tables is present.
+FONT_SAFE = str.maketrans({
+    "\u201e": '"', "\u201c": '"', "\u201d": '"',   # „ “ ”
+    "\u201a": "'", "\u2018": "'", "\u2019": "'",   # ‚ ‘ ’
+    "\u2013": "-", "\u2014": "-", "\u2212": "-",   # – — −
+    "\u2026": "...", "\u2022": "*", "\u2122": "(TM)",
+})
+
+
+def font_safe(text):
+    return text.translate(FONT_SAFE)
+
+
 def patch_op(pointer):
     """"add" for an object member: it sets the value even when another mod replaced the
     whole asset with a copy that lacks the key (replace would fail and drop the patch).
@@ -69,7 +84,7 @@ def build(table, out_dir, include_draft=False):
         if not tags_match(entry.get("en", ""), text):
             skipped.append(key)
             continue
-        per_file.setdefault(asset_path, []).append({"op": patch_op(pointer), "path": pointer, "value": text})
+        per_file.setdefault(asset_path, []).append({"op": patch_op(pointer), "path": pointer, "value": font_safe(text)})
     for key in skipped:
         print(f"warning: tag mismatch, skipped {key}", file=sys.stderr)
     for asset_path, ops in per_file.items():

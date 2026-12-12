@@ -25471,12 +25471,12 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/apexDescription": {
-   "cs": "Tento složitý stroj mi umožňuje vybavit techniky.",
+   "cs": "Tento složitý stroj mi umožňuje vybavit techy.",
    "en": "This complex machine allows me to equip techs.",
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/avianDescription": {
-   "cs": "Tahle konzole mi umožňuje vybavit techniky! Užitečná zařízení, jakmile přebolíš tu divnost.",
+   "cs": "Tahle konzole mi umožňuje vybavit techy! Užitečná zařízení, jakmile se přes tu divnost přeneseš.",
    "en": "This console lets me equip techs! Useful devices, once you get over the weirdness.",
    "status": "draft"
   },
@@ -25486,27 +25486,27 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/floranDescription": {
-   "cs": "Tahle konzzzole dovoluje Floranovi vybavit techniky! Nové techniky vždy velmi vzrušující.",
+   "cs": "Tahle konzzzole dovoluje Floranovi vybavit techy! Nové techysss vždy velmi vzrušující.",
    "en": "This consssole lets Floran equip techs! New techsss always very exciting.",
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/glitchDescription": {
-   "cs": "Nadšeně. Tahle konzole mi umožňuje techniky vybavovat i odebírat.",
+   "cs": "Nadšeně. Tahle konzole mi umožňuje techy vybavovat i odebírat.",
    "en": "Excited. This console allows me to equip and remove techs.",
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/humanDescription": {
-   "cs": "Tady můžu vybavit techniky! Jaký šikovný stroj.",
+   "cs": "Tady můžu vybavit techy! Jaký šikovný stroj.",
    "en": "I can equip techs here! What a handy machine.",
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/hylotlDescription": {
-   "cs": "Techniky jsou fascinujícím pokrokem v biotechnologii. Vybavit je můžu tady.",
+   "cs": "Techy jsou fascinujícím pokrokem v bioinženýrství. Vybavit je můžu tady.",
    "en": "Techs are a fascinating advancement in bioengineering. I can equip them here.",
    "status": "draft"
   },
   "/objects/arcana/aurea/mission_2/arcana_aurea_mission_2.object|/novakidDescription": {
-   "cs": "S trochou znalostí můžu pomocí tohoto stroje vybavit techniky.",
+   "cs": "S trochou znalostí můžu pomocí tohoto stroje vybavit techy.",
    "en": "With a little know-how, I can use this machine to equip techs.",
    "status": "draft"
   },
@@ -25531,7 +25531,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_1/arcana_aurea_npc_1.object|/chatOptions/1": {
-   "cs": "Informativně. Nova Station je jednou z mnoha obchodních stanic založených společností ^#bbbdce;Orion Cybernetics^reset;.",
+   "cs": "Informativně. Stanice Nova je jednou z mnoha obchodních stanic založených společností ^#bbbdce;Orion Cybernetics^reset;.",
    "en": "Informational. The Nova Station is one of the many trade stations established by ^#bbbdce;Orion Cybernetics^reset;.",
    "status": "draft"
   },
@@ -25586,7 +25586,7 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_2/arcana_aurea_npc_2.object|/chatOptions/5": {
-   "cs": "Pokud nemáš ^orange;křídla^reset;, můžeš k sestupu použít ^orange;padák^reset;.",
+   "cs": "Pokud nemáš ^orange;křídla^reset;, můžeš k sestupu použít ^orange;deštník^reset;.",
    "en": "If you don't possess a pair of ^orange;wings^reset;, you can utilize a ^orange;parasol^reset; to descend.",
    "status": "draft"
   },
@@ -26006,7 +26006,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_1.object|/novakidDescription": {
-   "cs": "Není to hezká rostlina.",
+   "cs": "To je ale hezká rostlina.",
    "en": "Ain't that a pretty plant.",
    "status": "draft"
   },
@@ -26051,7 +26051,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_2.object|/novakidDescription": {
-   "cs": "Není to hezká rostlina.",
+   "cs": "To je ale hezká rostlina.",
    "en": "Ain't that a pretty plant.",
    "status": "draft"
   },
@@ -26096,7 +26096,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_3.object|/novakidDescription": {
-   "cs": "Není to hezká rostlina.",
+   "cs": "To je ale hezká rostlina.",
    "en": "Ain't that a pretty plant.",
    "status": "draft"
   },
@@ -26141,7 +26141,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_4.object|/novakidDescription": {
-   "cs": "Není to hezká rostlina.",
+   "cs": "To je ale hezká rostlina.",
    "en": "Ain't that a pretty plant.",
    "status": "draft"
   },
@@ -26186,7 +26186,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_5.object|/novakidDescription": {
-   "cs": "Není to hezká rostlina.",
+   "cs": "To je ale hezká rostlina.",
    "en": "Ain't that a pretty plant.",
    "status": "draft"
   },
@@ -26381,7 +26381,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/floranDescription": {
-   "cs": "Floran používásss stůl. Dělá hezké věcisss.",
+   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26436,7 +26436,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/upgradeStages/0/itemSpawnParameters/floranDescription": {
-   "cs": "Floran používásss stůl. Dělá hezké věcisss.",
+   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26491,7 +26491,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/upgradeStages/1/itemSpawnParameters/floranDescription": {
-   "cs": "Floran používásss stůl. Dělá hezké věcisss.",
+   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26546,7 +26546,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/upgradeStages/2/itemSpawnParameters/floranDescription": {
-   "cs": "Floran používásss stůl. Dělá hezké věcisss.",
+   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -27156,7 +27156,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolbookcase/arcana_carnival_apexcoolbookcase.object|/glitchDescription": {
-   "cs": "Zajímavé. Možná se od Apexů dá něco naučit.",
+   "cs": "Zvědavě. Možná se od Apexů dá něco naučit.",
    "en": "Curious. Perhaps there is something to learn from the Apex.",
    "status": "draft"
   },
@@ -27181,7 +27181,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolchair/arcana_carnival_apexcoolchair.object|/apexDescription": {
-   "cs": "Stylové. Takový nábytek dostávají jen Miniknogové.",
+   "cs": "Stylově. Takový nábytek dostávají jen Miniknogové.",
    "en": "Stylish. Only the Miniknog get furniture like this.",
    "status": "draft"
   },
@@ -27891,7 +27891,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/npc_1/arcana_catacomb_npc_1.object|/chatOptions/0": {
-   "cs": "Tvůj pach... musíš být tu kvůli lovu, stejně jako já.",
+   "cs": "Tvůj pach... musíš tu být kvůli lovu, stejně jako já.",
    "en": "Your scent... you must be here for the hunt, just like me.",
    "status": "draft"
   },
@@ -32571,7 +32571,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/door_1/arcana_lunar_door_1.object|/humanDescription": {
-   "cs": "Vrzající dveře. Moc nezadrží.",
+   "cs": "Chatrné dveře. Moc nezadrží.",
    "en": "A flimsy door. Not much good at keeping anything out.",
    "status": "draft"
   },
@@ -32876,7 +32876,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/table_2/arcana_lunar_table_2.object|/glitchDescription": {
-   "cs": "S obavami. Tyhle rostliny byly tak dlouho bez péče, že pokryly celý stůl.",
+   "cs": "Znepokojeně. Tyhle rostliny byly tak dlouho bez péče, že pokryly celý stůl.",
    "en": "Concerned. These plants have been left untended for so long they've covered this table.",
    "status": "draft"
   },
@@ -32916,7 +32916,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/trap_1/arcana_lunar_trap_1.object|/floranDescription": {
-   "cs": "Krystalový paprsek Florana bolí.",
+   "cs": "Krystalový paprsssek Florana bolí.",
    "en": "Crystal beam hurtsss Floran.",
    "status": "draft"
   },
@@ -34841,7 +34841,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/slidingDoor/arcana_misc_slidingDoor.object|/glitchDescription": {
-   "cs": "Hravě. Zvuk posouvání mi pošle jiskru obvody.",
+   "cs": "Hravě. Zvuk posouvání mi pošle jiskru do obvodů.",
    "en": "Playful. The sliding noise sends a spark through my circuits.",
    "status": "draft"
   },
@@ -34941,7 +34941,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/stationLight/arcana_misc_stationLight.object|/novakidDescription": {
-   "cs": "Velký starý elektrický světlo.",
+   "cs": "Velké staré elektrické světlo.",
    "en": "A big ol' electric light.",
    "status": "draft"
   },
@@ -36786,7 +36786,7 @@
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_novaStation/arcana_dungeon_novaStation_npc_jezper/arcana_dungeon_novaStation_npc_jezper.object|/chatOptions/1": {
-   "cs": "Informativně. Nova Station je jednou z mnoha obchodních stanic založených společností ^#bbbdce;Orion Cybernetics^reset;.",
+   "cs": "Informativně. Stanice Nova je jednou z mnoha obchodních stanic založených společností ^#bbbdce;Orion Cybernetics^reset;.",
    "en": "Informational. The Nova Station is one of the many trade stations established by ^#bbbdce;Orion Cybernetics^reset;.",
    "status": "draft"
   },
@@ -37776,12 +37776,12 @@
    "status": "draft"
   },
   "/objects/arcana/orion/teleporter_1/orion_teleporter_1.object|/floranDescription": {
-   "cs": "Osobní teleportér je lussstr!",
+   "cs": "Osobní teleportér je sssparádní!",
    "en": "Perssonal teleporter is fancy!",
    "status": "draft"
   },
   "/objects/arcana/orion/teleporter_1/orion_teleporter_1.object|/glitchDescription": {
-   "cs": "Přilákaně. Osobní teleportér s vlastním designem.",
+   "cs": "Okouzleně. Osobní teleportér s vlastním designem.",
    "en": "Enticed. A personal teleporter, with a custom design.",
    "status": "draft"
   },
@@ -38361,12 +38361,12 @@
    "status": "draft"
   },
   "/objects/arcana/runic/button_1/arcana_runic_button_1.object|/hylotlDescription": {
-   "cs": "Tlačítka jsou k zuřivosti. Přesto ho musím zmáčknout.",
+   "cs": "Tlačítka mě dohánějí k zuřivosti. Přesto to musím zmáčknout.",
    "en": "Buttons are infuriating. Still, I must push it.",
    "status": "draft"
   },
   "/objects/arcana/runic/button_1/arcana_runic_button_1.object|/novakidDescription": {
-   "cs": "Proč je mačkání tlačítek vždycky tak lákavý.",
+   "cs": "Proč je mačkání tlačítek vždycky tak lákavé.",
    "en": "Why is it always so darn temptin' to push buttons.",
    "status": "draft"
   },
@@ -39546,7 +39546,7 @@
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/floranDescription": {
-   "cs": "Floran rád sse schovává ve stáncích a sleduje, jak lidé chodí kolem škvírou!",
+   "cs": "Floran rád sse schovává v kabinkách a sleduje, jak lidé chodí kolem škvírou!",
    "en": "Floran likes hiding in ssstalls and watching people walk by through gap!",
    "status": "draft"
   },
@@ -41366,7 +41366,7 @@
    "status": "draft"
   },
   "/objects/arcana/vendor/neko/arcana_vendor_neko.object|/chatOptions/1": {
-   "cs": "^#6fa3ff;hmm? chceš nějaký cool věci?^reset;",
+   "cs": "^#6fa3ff;hmm? chceš nějaký fajn věci?^reset;",
    "en": "^#6fa3ff;hmm? you wanna get some cool stuff?^reset;",
    "status": "draft"
   },
@@ -41516,12 +41516,12 @@
    "status": "draft"
   },
   "/objects/arcana/wired/darkwallbutton/arcana_wired_darkwallbutton.object|/hylotlDescription": {
-   "cs": "Tlačítka jsou k zuřivosti. Přesto ho musím zmáčknout.",
+   "cs": "Tlačítka mě dohánějí k zuřivosti. Přesto to musím zmáčknout.",
    "en": "Buttons are infuriating. Still, I must push it.",
    "status": "draft"
   },
   "/objects/arcana/wired/darkwallbutton/arcana_wired_darkwallbutton.object|/novakidDescription": {
-   "cs": "Proč je mačkání tlačítek vždycky tak lákavý.",
+   "cs": "Proč je mačkání tlačítek vždycky tak lákavé.",
    "en": "Why is it always so darn temptin' to push buttons.",
    "status": "draft"
   },
@@ -41546,7 +41546,7 @@
    "status": "draft"
   },
   "/objects/arcana/wired/darkwallswitch/arcana_wired_darkwallswitch.object|/floranDescription": {
-   "cs": "Spínač!",
+   "cs": "Sssspínač!",
    "en": "Ssswitch!",
    "status": "draft"
   },
@@ -41601,12 +41601,12 @@
    "status": "draft"
   },
   "/objects/arcana_teleporter/arcana_teleporter_bleuark/arcana_teleporter_bleuark.object|/floranDescription": {
-   "cs": "Osobní teleportér je lussstr!",
+   "cs": "Osobní teleportér je sssparádní!",
    "en": "Perssonal teleporter is fancy!",
    "status": "draft"
   },
   "/objects/arcana_teleporter/arcana_teleporter_bleuark/arcana_teleporter_bleuark.object|/glitchDescription": {
-   "cs": "Přilákaně. Osobní teleportér s vlastním designem.",
+   "cs": "Okouzleně. Osobní teleportér s vlastním designem.",
    "en": "Enticed. A personal teleporter, with a custom design.",
    "status": "draft"
   },
@@ -41651,7 +41651,7 @@
    "status": "draft"
   },
   "/objects/arcana_teleporter/arcana_teleporter_exitarcanian/arcana_teleporter_exitarcanian.object|/glitchDescription": {
-   "cs": "Úlevně. Tento teleportér mi umožní vrátit se na loď.",
+   "cs": "S úlevou. Tento teleportér mi umožní vrátit se na loď.",
    "en": "Relieved. This teleporter will allow me to return to my ship.",
    "status": "draft"
   },
@@ -41691,12 +41691,12 @@
    "status": "draft"
   },
   "/objects/arcana_teleporter/arcana_teleporter_gilten/arcana_teleporter_gilten.object|/floranDescription": {
-   "cs": "Osobní teleportér je lussstr!",
+   "cs": "Osobní teleportér je sssparádní!",
    "en": "Perssonal teleporter is fancy!",
    "status": "draft"
   },
   "/objects/arcana_teleporter/arcana_teleporter_gilten/arcana_teleporter_gilten.object|/glitchDescription": {
-   "cs": "Přilákaně. Osobní teleportér s vlastním designem.",
+   "cs": "Okouzleně. Osobní teleportér s vlastním designem.",
    "en": "Enticed. A personal teleporter, with a custom design.",
    "status": "draft"
   },
@@ -41931,7 +41931,7 @@
    "status": "draft"
   },
   "/objects/crafting/arcana_crafting_main_1/arcana_crafting_main_1.object|/upgradeStages/2/itemSpawnParameters/description": {
-   "cs": "Pokročilý výrobní stůl, umožňuje vyrábět různé užitečné vynálezy Orion.",
+   "cs": "Pokročilý výrobní stůl, umožňuje vyrábět různé užitečné vynálezy Orionu.",
    "en": "An advanced crafting table, lets you craft various useful Orion inventions.",
    "status": "draft"
   },
@@ -42046,7 +42046,7 @@
    "status": "draft"
   },
   "/objects/generic/flagarcanian/flagarcanian.object|/floranDescription": {
-   "cs": "arcanianská vlajka bude dobrýýý bod pro teleport zpátky teleportérem",
+   "cs": "arcanianská vlajka dělásss dobrý bod pro teleport zpátky teleportérem",
    "en": "arcanian flag makess good point to teleport back to ussing teleporter",
    "status": "draft"
   },
@@ -42091,7 +42091,7 @@
    "status": "draft"
   },
   "/objects/generic/flaggilten/flaggilten.object|/floranDescription": {
-   "cs": "vlajka Gilten bude dobrýýý bod pro teleport zpátky teleportérem!",
+   "cs": "vlajka Gilten dělásss dobrý bod pro teleport zpátky teleportérem!",
    "en": "Gilten flag makess good point to teleport back to ussing teleporter!",
    "status": "draft"
   },
@@ -42146,7 +42146,7 @@
    "status": "draft"
   },
   "/objects/generic/flagspectwing/flagspectwing.object|/floranDescription": {
-   "cs": "vlajka spectwingů bude dobrýýý bod pro teleport zpátky teleportérem",
+   "cs": "vlajka spectwingů dělásss dobrý bod pro teleport zpátky teleportérem",
    "en": "spectwing flag makess good point to teleport back to ussing teleporter",
    "status": "draft"
   },
@@ -42266,7 +42266,7 @@
    "status": "draft"
   },
   "/objects/ship/arcanianfuelhatch/arcanianfuelhatch.object|/floranDescription": {
-   "cs": "Palivový poklop pohonu FTL. Nassstavíme ho plný.",
+   "cs": "Palivový poklop pohonu FTL. Naplnímesss ho.",
    "en": "Fuel hatch for FTL drive. Let'ss fill it up",
    "status": "draft"
   },
@@ -42586,7 +42586,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniantechstation/arcaniantechstation.object|/floranDescription": {
-   "cs": "Floran používá tento magický panel k mluvení se SAIL.",
+   "cs": "Floran používá tentosss magický panel k mluvení se SAIL.",
    "en": "Floran use thisss magic panel to talk to SAIL",
    "status": "draft"
   },
@@ -42631,7 +42631,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniantechstationTier0/arcaniantechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tento panel, aby loď vzbudil.",
+   "cs": "Floran opraví tentosss panel, aby loď vzbudil.",
    "en": "Floran fix thisss panel to wake ship up",
    "status": "draft"
   },
@@ -43066,7 +43066,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenarcanianfuelhatch/brokenarcanianfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to.",
+   "cs": "Jdemesss na to.",
    "en": "Let'ss get going",
    "status": "draft"
   },
@@ -43121,7 +43121,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenspectwingfuelhatch/brokenspectwingfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to.",
+   "cs": "Jdemesss na to.",
    "en": "Let'ss get going",
    "status": "draft"
   },
@@ -43256,7 +43256,7 @@
    "status": "draft"
   },
   "/objects/ship/giltentechstation/giltentechstation.object|/floranDescription": {
-   "cs": "Floran používá tento magický panel k mluvení se SAIL.",
+   "cs": "Floran používá tentosss magický panel k mluvení se SAIL.",
    "en": "Floran use thisss magic panel to talk to SAIL",
    "status": "draft"
   },
@@ -43301,7 +43301,7 @@
    "status": "draft"
   },
   "/objects/ship/giltentechstationTier0/giltentechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tento panel, aby loď vzbudil.",
+   "cs": "Floran opraví tentosss panel, aby loď vzbudil.",
    "en": "Floran fix thisss panel to wake ship up",
    "status": "draft"
   },
@@ -43411,7 +43411,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingfuelhatch/spectwingfuelhatch.object|/floranDescription": {
-   "cs": "Palivový poklop pohonu FTL. Nassstavíme ho plný.",
+   "cs": "Palivový poklop pohonu FTL. Naplnímesss ho.",
    "en": "Fuel hatch for FTL drive. Let'ss fill it up",
    "status": "draft"
   },
@@ -43696,7 +43696,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingtechstation/spectwingtechstation.object|/floranDescription": {
-   "cs": "Floran používá tento magický panel k mluvení se SAIL.",
+   "cs": "Floran používá tentosss magický panel k mluvení se SAIL.",
    "en": "Floran use thisss magic panel to talk to SAIL",
    "status": "draft"
   },
@@ -43741,7 +43741,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingtechstationTier0/spectwingtechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tento panel, aby loď vzbudil.",
+   "cs": "Floran opraví tentosss panel, aby loď vzbudil.",
    "en": "Floran fix thisss panel to wake ship up",
    "status": "draft"
   },
@@ -43881,7 +43881,7 @@
    "status": "draft"
   },
   "/objects/teleporter/arcana_teleporter_smallExitTeleporter/arcana_teleporter_smallExitTeleporter.object|/glitchDescription": {
-   "cs": "Úlevně. Tento teleportér mi umožní vrátit se na loď.",
+   "cs": "S úlevou. Tento teleportér mi umožní vrátit se na loď.",
    "en": "Relieved. This teleporter will allow me to return to my ship.",
    "status": "draft"
   },

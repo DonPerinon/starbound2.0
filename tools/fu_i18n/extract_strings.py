@@ -36,6 +36,8 @@ DESCRIPTION_KEY_RE = re.compile(r"description$", re.I)
 TEXT_KEYS = {
     "chatOptions", "contentPages", "longContentPages", "failMessage", "notOnPlanetMessage",
     "charGenTextLabels", "subTitle", "tooltip", "weaponType",
+    # player.config notifications (in-game 2026-12-12: "Learned to craft:" stayed English)
+    "blueprintUnlock", "blueprintAlreadyKnown", "collectableUnlock",
 }
 # Subtrees that hold dialogue or UI strings under arbitrary keys (species names, moods,
 # research ids...). Inside them only sentence-like strings are taken, never paths or ids.
@@ -53,6 +55,18 @@ def has_letter(value):
 
 def is_text_key(key):
     return key in FIELDS or key in TEXT_KEYS or bool(DESCRIPTION_KEY_RE.search(key))
+
+
+LABEL_WORD_RE = re.compile(r"^[A-Z][A-Za-z0-9'&-]*$")
+
+
+def is_label_word(value):
+    """A single capitalised word such as a research tree or immunity name ("Craftsmanship",
+    "^#FDBE4B;Burning"). Ids are lower case or contain / _ . so they never match."""
+    return bool(LABEL_WORD_RE.match(TAG_STRIP_RE.sub("", value).strip()))
+
+
+TAG_STRIP_RE = re.compile(r"\^[^;^]*;")
 
 
 def is_sentence(value):
@@ -129,7 +143,9 @@ def walk(node, pointer, out, in_subtree=False):
                     out.append((child, value))
             elif in_subtree or key in SUBTREE_KEYS:
                 if isinstance(value, str):
-                    if in_subtree and is_sentence(value):
+                    # single-word names: research trees (/strings/trees/x), immunities (.../name)
+                    named = key == "name" or pointer.endswith("/trees")
+                    if in_subtree and (is_sentence(value) or (named and is_label_word(value))):
                         out.append((child, value))
                 else:
                     walk(value, child, out, in_subtree=True)
