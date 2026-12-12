@@ -1,6 +1,8 @@
 # M4 – Rozhodovacie varianty pre storage a ceny (pred výsledkami Q1/Q2/Q3)
 
-Pripravené rozhodnutie pre balík M4 roadmapy (`docs/roadmap.md` 3). Prototypy M0 ešte neboli spustené. Cieľ: v deň, keď prídu riadky `[SB2_TEST_Q1]`, `[SB2_TEST_Q2]`, `[SB2_TEST_Q3]`, sa iba vyplní tabuľka v sekcii 1.4, nájde riadok v sekcii 4 a začne sa implementovať. Žiadna nová diskusia o architektúre.
+> **Zmeny 2026-12-12:** doplnené výsledky z hry (1.4, 1.6): world property je **per-world** → variant **S-A vylúčený**; server-side nenájdený limit veľkosti do 5 MB; `io` je `nil`; vanilla engine nemá `world.id()`, `root.assetExists` ani `_G`. Spoločná časť M5-0 je implementovaná (commit `6d1a35c`, sekcia 4.3 so stavom). Storage smeruje k **S-B** (provizórne, čaká na in-game test reloadu); voľba P-variantu ostáva otvorená do testu Q3. Sekcia 6 má stav jednotlivých rozporov.
+
+Pripravené rozhodnutie pre balík M4 roadmapy (`docs/roadmap.md` 3). Prototypy M0 bežali 2026-12-12 čiastočne (Q1, Q2; Q3 nie), výsledky v 1.4. Cieľ: v deň, keď prídu riadky `[SB2_TEST_Q1]`, `[SB2_TEST_Q2]`, `[SB2_TEST_Q3]`, sa iba vyplní tabuľka v sekcii 1.4, nájde riadok v sekcii 4 a začne sa implementovať. Žiadna nová diskusia o architektúre.
 
 Súvisiace: `docs/economy-system.md` (4.1, 4.2, 5.1, 5.3, 6.5, 9.2), `docs/trade-flow-v01.md` (2.4 inbox), `docs/influence-system.md` (4.2), `docs/planned-features-analysis.md` (4.1–4.3), `prototypes/q1_q2_storage_test/README.md`, `prototypes/q3_merchant_price_test/README.md`.
 
@@ -14,7 +16,7 @@ Tento dokument nemení žiadny iný doc. Rozpory, ktoré som našiel, sú v sekc
 
 | Variant | Kedy | Per-station stav | Universe stav | Day tick host |
 |---|---|---|---|---|
-| **S-A** universe-scope world property | Q1 ukáže `WORLD_PROPERTY_SCOPE: universe` a hodnota prežije reštart hry | world property na svete stanice | world property (zdieľaná naprieč svetmi), rozdelená do sekcií | player generic script hostiteľa spúšťa, zapisuje stagehand na aktuálnom svete |
+| ~~**S-A** universe-scope world property~~ **vylúčený 2026-12-12** (Q1: `per-world`) | Q1 ukáže `WORLD_PROPERTY_SCOPE: universe` a hodnota prežije reštart hry | world property na svete stanice | world property (zdieľaná naprieč svetmi), rozdelená do sekcií | player generic script hostiteľa spúšťa, zapisuje stagehand na aktuálnom svete |
 | **S-B** host player property + per-world stanice (**očakávaný**) | `per-world`, limit ≥ 16 KB, reload konzistentný | world property na svete stanice | `player.setProperty` hostiteľa, rozdelená do sekcií | player generic script hostiteľa |
 | **S-C** všetko v player property (núdzový) | world property sa nezachová po reloade, alebo limit < 16 KB | v player property hostiteľa (LRU, max N staníc) | `player.setProperty` hostiteľa | player generic script hostiteľa |
 
@@ -64,18 +66,29 @@ Pozor: test Q3 používa `buyFactor = 1.0`, takže nerozlíši, či engine `pric
 
 ### 1.4 Formulár výsledkov (vyplniť z logu)
 
+Stav k 2026-12-12 (zdroj: `prototypes/results/m0_m3_results.md` a hlásenie autora z druhého, server-side behu):
+
 | Kľúč | Hodnota | Zdroj |
 |---|---|---|
-| L (KB) | | Q1 sweep |
-| SCOPE | per-world / universe / undefined | Q1_XW krok 4 |
-| SCOPE po reštarte (iba ak universe) | áno / nie / netestované | doplnkový krok, sekcia 1.5 |
-| NIL | delete OK / FAIL | Q1 |
-| RELOAD | CONFIRMED / both empty / mixed | Q2 krok 6 |
-| IO | blocked / available | Q2 (b) |
-| T (znakov) | | LOGTRUNC |
-| Q3a / Q3b / Q3c | PASS / FAIL | Q3 |
-| Q3c stacking | oddelene / normalne | Q3 krok 1 |
-| Q3d | cesta, funkcia, FU override | Q3 krok 3 |
+| L (KB) | **≥ 5120** (server-side bez limitu do 5 MB; 1. beh v skripte okna dal FAIL pre všetky veľkosti, lebo klient zapisuje asynchrónne, neplatí) | Q1 sweep, 2. beh |
+| SCOPE | **per-world** | Q1_XW krok 4 |
+| SCOPE po reštarte (iba ak universe) | netreba (scope je per-world) | – |
+| NIL | **otvorené** (1. beh `SKIP`, klientský artefakt) | Q1 |
+| RELOAD | **otvorené**: 1. beh hlási `CONFIRMED partial persistence` (zápis nie je atomický naprieč kľúčmi), ale save sa nenačítal znova, takže test reloadu neplatí | Q2 krok 6 |
+| IO | **blocked** (`io` je `nil`) | Q2 (b) |
+| T (znakov) | **bez skracovania** aspoň do 10 270 znakov | LOGTRUNC |
+| Q3a / Q3b / Q3c | **nespustené** | Q3 |
+| Q3c stacking | nespustené | Q3 krok 1 |
+| Q3d | nespustené (investigácia assetov) | Q3 krok 3 |
+
+### 1.6 Ďalšie nálezy z hry (2026-12-12)
+
+| Nález | Dôsledok |
+|---|---|
+| Vanilla Starbound nemá `world.id()` (iba OpenStarbound) | `sb2_market` používa vlastné id sveta uložené vo world property `sb2_world_id` (KI-013); `station_id` sa z neho odvodzuje cez `sb2_station.sanitize` (obsahuje `_`) |
+| Vanilla nemá `root.assetExists` | `sb2_fu_check` padá späť na `root.assetJson` v `pcall` (KI-012) |
+| Skripty nemajú `_G` | `local _G = _G or _ENV` v každom module (KI-011) |
+| `world.setProperty` z klienta (skript okna) sa na server dostane asynchrónne | storage a testy bežia iba na serveri (objekt, stagehand); pane číta stav cez entity message |
 
 ### 1.5 Čo by sa oplatilo pridať do toho istého behu M0 (voliteľné)
 
@@ -86,6 +99,8 @@ Prototypy neodpovedajú na tri veci, na ktorých stojí očakávaný variant. Ak
 3. **Q3e – výkup**: v statickom shope položka s `price` a `sellFactor ≠ 0.2`; hráč predá ten item a porovná výkupnú cenu. Overí, či per-item cena ovplyvní aj výkup (očakávanie: nie).
 
 Bez týchto doplnkov sa rozhodne podľa sekcie 4 a body 1–3 sa stanú prvou úlohou M5/M6 (riziká R1, R2, R3).
+
+Stav 2026-12-12: bod 2 (Q1c) odpadá, scope je per-world. Body 1 (Q1b) a 3 (Q3e) ostávajú otvorené; Q1b sa pridá k in-game testu reloadu, Q3e k testu Q3.
 
 ---
 
@@ -100,7 +115,7 @@ Tieto veci platia bez ohľadu na výsledok a môžu sa začať navrhovať v M4 h
 | Kľúč | Typ | Schema | Kto zapisuje dnes |
 |---|---|---|---|
 | `sb2_market_state_<station_id>` | `market_state` | **2** | `sb2_market.lua` (Seed demo), world property |
-| `sb2_economy_global` | universe | 1 | nikto (iba testy, memory backend) |
+| `sb2_economy_global` | universe | **2** (od `6d1a35c`, migrácia 1 → 2) | nikto (iba testy, memory backend); rozloženie po sekciách cez `sb2_storage.newUniverseBackend` je hotové, host glue nie |
 | `sb2_faction_state` | `faction_state` | 1 | nikto v produkcii; Seed demo ho píše ako **world property** pre záložku Frakcie |
 | `sb2_faction_stations` | panel dáta | 1 | Seed demo, world property |
 | `<key>_bak_v<N>` | backup | – | `sb2_storage.loadState` cez ten istý backend |
@@ -111,6 +126,8 @@ Reálne savy s týmito kľúčmi existujú iba u autora (demo). Prvé vydané ro
 
 **2.0.3 Hodiny: odohraný čas, nie `world.day()`.** `world.day()` je per svet (každá planéta má inú dĺžku dňa, loď tiež), takže nemôže byť universe hodinami. Návrh: universe stav drží `clock_seconds`, day tick host k nemu pripočítava `dt` z `update`. Ekonomický deň = `floor(clock_seconds / tick_realtime_seconds)` (config už má 1800). Vlastnosti: deterministické, neplynie keď je hra vypnutá (rovnako ako FU svet), nezávisí od planéty, nevyžaduje `os.time` (dostupnosť v sandboxe nie je istá). `sb2_economy_day.dayFromClock` sa nemení, mení sa iba to, čo mu glue podáva.
 
+*Stav 2026-12-12: implementované* v `sb2_economy_clock` (`advance`, `ensure`, `dayFromSeconds`, `secondsToNextDay`) a `sb2_economy_day.playedStep`. Odchýlka od návrhu: clamp `dt` je `max_clock_step_seconds` = **5 s** (`sb2_economy_day.config`), nie 1 s (konfigurovateľné; host volá `playedStep` zhruba raz za sekundu, takže 5 s pokryje mierny lag a stále oreže skoky po pauze či načítaní). Chýbajúce `clock_seconds` sa zaseje z `economy_last_day`. Config kľúč ostáva `tick_realtime_seconds` (význam: sekundy odohraného času na deň).
+
 **2.0.4 Rozdelenie `stationStep`.** Dnešný `sb2_economy_day.stationStep(universe, faction_state, market_state, day, ctx)` predpokladá, že universe aj market stav sú v jednom Lua kontexte. To platí iba v S-C. Pre S-A a S-B sa rozdelí na tri čisté funkcie (M5, s testami):
 
 - `prepareDelivery(universe, faction_state, station_id, day)` → `{ delivery_id, day, trade_events, hook_events, faction_mods }` (universe strana, nič nemaže),
@@ -119,7 +136,11 @@ Reálne savy s týmito kľúčmi existujú iba u autora (demo). Prvé vydané ro
 
 Pôvodný `stationStep` ostane ako kompozícia týchto troch (S-C a testy). Dedupe: market stav dostane voliteľné pole `delivered_ids` (kruhový zoznam posledných 64 id). Aditívne pole bez bumpu schémy, rovnaký prístup ako trade flow doc 4.2.
 
+*Stav 2026-12-12: implementované* (`6d1a35c`), s upresneniami: `prepareDelivery` doručenie **zmrazí** do `universe.pending_deliveries` (opakované volanie pred commitom vráti to isté doručenie, `delivery_id = "<station>#<seq>"`), eventy inboxov nesú `eid`, `commitDelivery` maže iba zmrazené `eid`. `delivered_ids` drží `delivered_ids_max` (64) id. Signatúry majú navyše `ctx`. Kvôli `eid` a poliam doručenia je universe **schema 2** s migráciou (market stav ostáva schema 2 bez bumpu). Popis v economy doc 2.1.
+
 **2.0.5 Nedoriešený tok `outbound_events`.** `sb2_market_state.applyTransaction` zapisuje `extreme_glut` / `extreme_scarcity` do `state.outbound_events`, ale nič ich nečíta. `commitDelivery` ich musí preniesť do inboxov susedov (economy 6.2/6.3). Bez toho je 6.2 v kóde iba polovičatá.
+
+*Stav 2026-12-12: implementované.* Outbound eventy nesú `seq`; `stationStepWorld` vráti nepotvrdené, `commitDelivery` ich presmeruje ako `regional_event` (label `extreme_glut_<zdroj>` / `extreme_scarcity_<zdroj>`, zúžený na item) do hook inboxov najviac `outbound_max_neighbors` (6) susedov v dosahu `max_route_distance` a potvrdí `seq` v `universe.outbound_acked`. Otvorené: čitateľný text dôvodu v termináli (economy 10.8).
 
 **2.0.6 Politika chýb (no silent failures).** Rovnaká vo všetkých variantoch:
 
@@ -141,6 +162,8 @@ Fail-closed namiesto pádu hry: CLAUDE.md preferuje crash pred tichou korupciou.
 - Merchant hook a terminál sú jednorazové pri interakcii, nie tick: čítajú cache `last_final_price`, prepočet iba pri `isStale`.
 
 ### 2.1 Variant S-A – universe-scope world property
+
+> **Vylúčený 2026-12-12.** Q1 nameral SCOPE = `per-world` (krok 4 prečítal na svete A pôvodnú hodnotu `world_A_value`). Sekcia ostáva iba ako záznam úvahy; nič z nej sa neimplementuje. Prefix `sb2_u_` a manifest prešli do S-B a vrstvy K.
 
 **Podmienka**: SCOPE = `universe` **a** Q1c potvrdí perzistenciu po reštarte. Je to nepravdepodobné (analýza 4.2 čaká `per-world`), ale test to výslovne meria, takže variant musí existovať.
 
@@ -170,6 +193,8 @@ Kľúče universe stavu majú prefix `sb2_u_`. Dôvod: dnešné demo píše `sb2
 ### 2.2 Variant S-B – universe v player property hostiteľa (očakávaný)
 
 **Podmienka**: SCOPE = `per-world`, L ≥ 16 KB, RELOAD ≠ `both empty`.
+
+*Stav 2026-12-12:* SCOPE a L podmienku spĺňajú (per-world, ≥ 5 MB). RELOAD je otvorený, takže S-B je **provizórne zvolený**; padne iba ak in-game test reloadu ukáže `both empty` (potom S-C). Universe backend v kóde je zatiaľ jeden logický kľúč `sb2_economy_global` rozložený na sekcie (`stations`, `flows`, `inbox`, zvyšok v manifeste, vrstva K) – nie päť kľúčov `sb2_u_*` z tabuľky nižšie. `<uid>` v kľúčoch (`marketKey(station_id, uid)`) ešte nie je.
 
 **Dátové rozloženie:**
 
@@ -208,7 +233,7 @@ Agent: stagehand `sb2_station_agent` s `uniqueId`. Spawnuje ho merchant hook (P-
 
 **Migrácia**: baseline. `layout_version: 1` v `sb2_u_core`. Ak sa neskôr zmení L (napr. FU update zmení engine), zmena rozloženia = nová `layout_version` s backupom cez `loadState`. Obsahové schémy sa nemenia.
 
-**Veľkosť**: universe pri 200 staniciach: `known_stations` asi 60 KB, `trade_flows` asi 12 KB, faction asi 40 KB, inbox typicky < 30 KB, v najhoršom prípade 200 × 60 × 120 B ≈ 1,4 MB. Najhorší prípad je dôvod, prečo inbox potrebuje globálny strop (`max_inbox_total`, návrh 3000 eventov, najstaršie preč s logom), nielen strop per stanica. Tento strop dnes chýba.
+**Veľkosť**: universe pri 200 staniciach: `known_stations` asi 60 KB, `trade_flows` asi 12 KB, faction asi 40 KB, inbox typicky < 30 KB, v najhoršom prípade 200 × 60 × 120 B ≈ 1,4 MB. Najhorší prípad je dôvod, prečo inbox potrebuje globálny strop (`max_inbox_total`, návrh 3000 eventov, najstaršie preč s logom), nielen strop per stanica. *Stav 2026-12-12: implementovaný* – `max_inbox_total = 3000` v `sb2_economy_day.config`, `sb2_trade_flow.enforceInboxCap` (raz za deň v `universeDay` a po presmerovaní v `commitDelivery`), zahodené sa počítajú v `universe.inbox_dropped`.
 
 ### 2.3 Variant S-C – všetko v player property (núdzový)
 
@@ -234,6 +259,15 @@ Chunking je **štrukturálny** (podľa kategórie, podľa rozsahu staníc), nie 
 **Manifest** = hlavný kľúč: `{ chunked = true, layout_version, gen, parts = [mená], counts = {…} }`. Zápis prebieha v poradí: nové diely s `gen + 1`, potom manifest, potom zmazanie dielov `gen`. Pri čítaní: chýbajúci diel alebo nezhodný `counts` = fail-closed. Osirelé diely (pád pred manifestom) sa zmažú pri ďalšom zápise, lebo mená sú deterministické (`gen + 1`). Legacy kľúč bez `chunked` sa načíta ako celok a pri ďalšom uložení prepíše do nového rozloženia (s backupom).
 
 `estimateSize(tbl)` je čistá funkcia v `sb2_util`. Odhaduje veľkosť JSON zhora (kľúče + čísla po 24 B + stringy), bez serializácie.
+
+*Stav 2026-12-12:* L ≥ 5 MB → riadok **≥ 1 MB** tabuľky vyššie: market stav jeden kľúč, universe sekcie bez delenia na diely, `estimateSize` netreba. Implementované v `sb2_storage.newSectionedBackend` / `newUniverseBackend` s odchýlkami od návrhu:
+
+- diel sekcie je `<key>__<sekcia>__g<gen>` a nesie `{ gen, n, data, sum }`; manifest je hlavný kľúč (`sb2_sectioned = true`, `layout_version`, `gen`, `schema_version`, `core`, `sections`), nie `chunked`/`parts`/`counts`;
+- navyše **kontrolný súčet** `sum` (32-bit hash stabilnej serializácie, `verify_on_load`) – zachytí aj diel s rovnakým `gen`, ale iným obsahom;
+- nezmenené sekcie sa neprepisujú (`saveSections(key, value, dirty)`, bez `dirty` rozhodne fingerprint);
+- legacy stav v jednom kľúči sa pri prvom uložení prevedie s backupom `<key>_bak_layout0`.
+
+Manifest je povinný bez ohľadu na RELOAD, lebo 1. beh Q2 ukázal, že zápis viacerých kľúčov nie je atomický.
 
 ### 2.5 Porovnanie storage variantov
 
@@ -330,6 +364,8 @@ Veľkosti: **S** ≤ 0,5 dňa práce agenta (do ~150 riadkov Lua vrátane testov
 
 ### 4.1 Storage
 
+**Stav 2026-12-12:** SCOPE = per-world, L ≥ 5 MB → riadok **S1** (pri RELOAD = CONFIRMED) alebo **S7** (pri `mixed`); v oboch prípadoch S-B s manifestom, ktorý je už v kóde. S4 a S5 odpadajú. Zmenu na S-C (S6) môže vyvolať iba výsledok `both empty` z in-game testu reloadu.
+
 | # | Výsledok | Variant | Vrstva K |
 |---|---|---|---|
 | S1 | SCOPE = per-world, L ≥ 1 MB, RELOAD = CONFIRMED | **S-B** | iba sekcie universe |
@@ -343,6 +379,8 @@ Veľkosti: **S** ≤ 0,5 dňa práce agenta (do ~150 riadkov Lua vrátane testov
 | – | IO = available | bez vplyvu (`safeScripts`), zapísať do economy 10 | – |
 
 ### 4.2 Ceny
+
+**Stav 2026-12-12: otvorené.** Q3 neprebehol (dynamický shop sa neotvoril, statický shop a Q3d čakajú na ručnú kontrolu). Voľba P-A / P-A' / P-B sa urobí až po teste Q3; od nej závisí M6 glue, nie spoločný čistý modul `sb2_trade_desk` (4.3, riadky „oba“).
 
 | # | Výsledok | Variant |
 |---|---|---|
@@ -369,15 +407,18 @@ Veľkosti: **S** ≤ 0,5 dňa práce agenta (do ~150 riadkov Lua vrátane testov
 
 **M5-0 – spoločná časť, nezávislá od variantu** (môže začať hneď po M4, aj pri S8):
 
-| Súbor | Úloha | Veľkosť |
-|---|---|---|
-| `mod/scripts/sb2_economy_day.lua` | `prepareDelivery`, `stationStepWorld`, `commitDelivery`; `stationStep` ako kompozícia; `outbound_events` do inboxov susedov; globálny strop inboxu | M |
-| `mod/scripts/sb2_market_state.lua` | `delivered_ids` (aditívne), dedupe v `stationStepWorld` | S |
-| `mod/scripts/sb2_economy_clock.lua` (nový, čistý) | akumulátor odohraného času → deň; ochrana proti `dt` skokom (clamp na 1 s na update) | S |
-| `mod/scripts/sb2_storage.lua` | `newSectionedBackend(inner, layout)`, manifest s `gen`, `marketKey(station_id, uid)` | M |
-| `mod/scripts/sb2_util.lua` | `estimateSize` (iba ak S3/S7) | S |
-| `mod/configs/sb2_economy_day.config` | `max_inbox_total`, `host_update_delta`, `day_slice_budget_ms` | S |
-| `mod/tests/…` | testy pre všetko vyššie (determinizmus, dedupe, gen/manifest, fail-closed) | v cenách vyššie |
+| Súbor | Úloha | Veľkosť | Stav 2026-12-12 |
+|---|---|---|---|
+| `mod/scripts/sb2_economy_day.lua` | `prepareDelivery`, `stationStepWorld`, `commitDelivery`; `stationStep` ako kompozícia; `outbound_events` do inboxov susedov; globálny strop inboxu | M | **hotové** (+ `playedStep`, zmrazené doručenia) |
+| `mod/scripts/sb2_market_state.lua` | `delivered_ids` (aditívne), dedupe v `stationStepWorld` | S | **hotové** (+ `outbound_seq`, `pendingOutbound`) |
+| `mod/scripts/sb2_economy_clock.lua` (nový, čistý) | akumulátor odohraného času → deň; ochrana proti `dt` skokom (clamp na 1 s na update) | S | **hotové**, clamp 5 s (`max_clock_step_seconds`) |
+| `mod/scripts/sb2_trade_flow.lua` | (nebolo v pláne) `eid`, `enforceInboxCap`, `inbox_dropped`, universe schema 2 + migrácia 1 → 2 | – | **hotové** |
+| `mod/scripts/sb2_storage.lua` | `newSectionedBackend(inner, layout)`, manifest s `gen`, `marketKey(station_id, uid)` | M | sekciovaný backend **hotový** (+ kontrolné súčty, `newUniverseBackend`); `marketKey(station_id, uid)` **otvorené** (patrí k S-B glue) |
+| `mod/scripts/sb2_util.lua` | `estimateSize` (iba ak S3/S7) | S | netreba (L ≥ 5 MB) |
+| `mod/configs/sb2_economy_day.config` | `max_inbox_total`, `host_update_delta`, `day_slice_budget_ms` | S | **hotové** (+ `max_clock_step_seconds`, `delivered_ids_max`, `outbound_max_neighbors`); `host_update_delta` a `day_slice_budget_ms` iba validované, použije ich host glue |
+| `mod/tests/…` | testy pre všetko vyššie (determinizmus, dedupe, gen/manifest, fail-closed) | v cenách vyššie | **hotové** |
+
+**Ďalší krok (M5 glue, S-B):** `sb2_economy_host.lua` (player generic script: init load + cache, `playedStep` z `update`, korutinový `universeDay`, dirty flush sekcií), `player.config.patch`, `sb2_station_agent` (stagehand, `hello`/`deliver`/commit), `<uid>` v kľúčoch. Potom in-game test autora: day tick, warp, **reload po páde počas zápisu** (RELOAD, NIL, Q1b) a samostatne **test Q3**.
 
 **M5 – podľa variantu:**
 
@@ -427,7 +468,7 @@ Poradie commitov (každý samostatne s test planom, roadmap 4 bod 5): M4 doc →
 | # | Riziko | Dopad | Ako to zistíme |
 |---|---|---|---|
 | R1 | Limit a cena `player.setProperty` (veľkosť, čas konverzie, sekanie pri ukladaní player súboru) | S-B, S-C | Q1b (1.5) alebo prvá úloha M5; M9 meria veľkosť player súboru |
-| R2 | Universe scope prežije reštart? | S-A | Q1c |
+| R2 | ~~Universe scope prežije reštart?~~ **uzavreté 2026-12-12**: scope je per-world, S-A vylúčený | S-A | – |
 | R3 | Výkup v merchant okne ignoruje per-item cenu | P-A; preto je predaj vždy cez terminál | Q3e |
 | R4 | Stanice na instance svetoch s `persistent: false` (časť outpostov, misie, niektoré FU stanice) properties zahodia | stratený market stav, inbox mieri do prázdna | M9: zoznam typov svetov, kde `sb2_market_state_*` prežije odchod a reload; nepersistentné svety pridať do denylistu v configu |
 | R5 | Heuristika nákupu u obchodníka (P-A): falošné pozitíva (loot počas sedenia), nezachytené nákupy | nepresný `player_pressure` | M9: 20 nákupov, porovnať log s realitou; ak presnosť < 90 %, pressure iba z terminálu |
@@ -435,9 +476,9 @@ Poradie commitov (každý samostatne s test planom, roadmap 4 bod 5): M4 doc →
 | R7 | Latencia a strata `sendEntityMessage` pri warpe | oneskorené doručenie | dedupe + opakovanie; M9 počíta opakované doručenia |
 | R8 | Spawn stagehandu s `uniqueId` z objektu/NPC a jeho životnosť po unload sveta | agent chýba → bez doručenia | in-game test M5 |
 | R9 | Dostupnosť `os.clock` v sandboxe na meranie 1 ms | bez merania nevieme dokázať success criterion | M5: ak chýba, merať cez počet operácií a `sb.logInfo` časové značky z engine logu |
-| R10 | `io.*` funguje iba u autora (`safeScripts: false`) | falošný záver z Q2 | kontrola `starbound.config` autora pri zbere výsledkov |
+| R10 | ~~`io.*` funguje iba u autora (`safeScripts: false`)~~ **uzavreté 2026-12-12**: `io` je `nil` aj u autora | – | – |
 | R11 | FU update zmení skript z Q3d alebo zoznam obchodných objektov | hook prestane fungovať | wrapper hlási neaktivitu (3.1), smoke test 9.3 |
-| R12 | Viac postáv v jednom vesmíre (S-A zdieľa ekonomiku, S-B oddeľuje) | dizajnové rozhodnutie, nie bug | otázka pre autora (5.3) |
+| R12 | Viac postáv v jednom vesmíre (S-A zdieľa ekonomiku, S-B oddeľuje) | dizajnové rozhodnutie, nie bug; po vylúčení S-A je zdieľaná ekonomika naprieč postavami možná iba nad S-B navyše (napr. spoločný `<uid>`), čo prináša R6-typ konfliktov | otázka pre autora (5.3) |
 
 ### 5.2 Čo merať v 10-hodinovom playteste (M9)
 
@@ -456,17 +497,19 @@ Proti definition of done v0.1 (roadmap 2):
 
 ### 5.3 Otázky pre autora (rozhodnutia, nie testy)
 
-1. **Viac postáv v jednom vesmíre**: má mať každá postava vlastnú ekonomiku (S-B s `<uid>`, navrhnuté), alebo majú zdieľať jednu (možné iba v S-A)?
+1. **Viac postáv v jednom vesmíre**: má mať každá postava vlastnú ekonomiku (S-B s `<uid>`, navrhnuté), alebo majú zdieľať jednu? (S-A je vylúčený; zdieľanie by vyžadovalo nadstavbu nad S-B, viď R12.)
 2. **Co-op rola**: stačí v0.1 explicitné tlačidlo „som follower“ + automatický claim prvého hosta na svete?
 3. **Success criterion dôvodov**: pri P-A s vypnutým tooltipom je dôvod „na jedno kliknutie v termináli“, nie priamo v okne obchodníka. `vision.md` je zdroj pravdy; buď sa formulácia upraví (analýza 4.1 to navrhuje), alebo sa tooltip zapne defaultne a oddelené stackovanie sa prijme.
 4. **Výkupná cena v termináli**: `sell_factor_ref` = vanilla 0,2 × `M_DPS` (konzervatívne, FU balance), alebo vyšší (trader persona, riziko inflácie)?
-5. **Doplnky M0** (1.5): pridať Q1b/Q1c/Q3e pred spustením prototypov?
+5. **Doplnky M0** (1.5): pridať Q1b/Q1c/Q3e pred spustením prototypov? (Q1c odpadá; Q1b a Q3e k ďalším in-game testom.)
 
 ---
 
 ## 6. Rozpory medzi dokumentmi a kódom
 
 Iba zoznam; opravy patria do M4 revízie (economy doc v2) a príslušných docov.
+
+**Stav 2026-12-12:** vyriešené body 1, 2, 3, 9, 10, 11 (kód `6d1a35c` + economy 2.1, 4.1, 4.2, 6.2/6.3, trade flow 2.4); bod 4 čiastočne (economy 4.2 opravená, 7.3 a 8.2/8.3 ešte hovoria o súboroch); bod 8 trvá (universe faction kľúč je stále `sb2_faction_state`, iba v inom úložisku ako demo world property). Ostatné body otvorené.
 
 1. **Schema market stavu**: economy 4.1, 6.6 a príklady používajú `schema_version: 1`; kód má `sb2_market_state.SCHEMA_VERSION = 2` s poľom `outbound_events`, ktoré v doc schéme chýba.
 2. **Hodiny**: economy 2.1 a `sb2_economy.config` (`tick_realtime_seconds: 1800`) hovoria o reálnom čase; komentár `sb2_economy_day.dayFromClock` čaká `world.day() + world.timeOfDay()`, čo je per-svet čas. Ani jedno nie je universe hodinami (návrh 2.0.3).
@@ -488,6 +531,6 @@ Iba zoznam; opravy patria do M4 revízie (economy doc v2) a príslušných docov
 ## Status
 
 - **Verzia**: v1 draft
-- **Dátum**: 2026-12-12
-- **Stav**: čaká na výsledky M0 (Q1/Q2/Q3). Po vyplnení 1.4 sa zvolí riadok v sekcii 4 a dokument sa uzavrie poznámkou „rozhodnuté: S-x + P-y“.
+- **Dátum**: 2026-12-12 (doplnené výsledky z hry a stav M5-0 v ten istý deň)
+- **Stav**: storage provizórne **S-B** (S-A vylúčený, S-C iba ak reload test ukáže `both empty`); M5-0 hotové, ďalej host glue S-B. Ceny **otvorené** do testu Q3. Dokument sa uzavrie poznámkou „rozhodnuté: S-B + P-y“ po teste reloadu a Q3.
 - **Súvisiace docs**: `docs/economy-system.md`, `docs/trade-flow-v01.md`, `docs/influence-system.md`, `docs/roadmap.md`, `docs/planned-features-analysis.md`

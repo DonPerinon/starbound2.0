@@ -1,5 +1,7 @@
 # Dynamic Pricing System – Design Document
 
+> **Zmeny 2026-12-12:** zosúladené s M5 groundwork (commit `6d1a35c`) a výsledkom Q1 (world property je per-world): 2.1 hodiny z odohraného času (`sb2_economy_clock`) a rozdelený krok stanice, 2.3 slovo „ponuky“, 4.1 schema 2 (`outbound_events`, `outbound_seq`, `delivered_ids`), 4.2 universe schema 2 v sekciovanom backende namiesto súboru, 6.2/6.3 rozliatie glutu cez inboxy susedov, 10 otázky 1–2 uzavreté. Sekcie 5.1, 5.3, 6.5, 7.1, 8.2/8.3, 9.2 ešte čakajú na revíziu v2 (`docs/m4-decision-options.md` 4.3).
+
 ## Out of scope of this document
 
 Tento dokument pokrýva výpočet a perzistenciu cien. Nasledujúce súvisiace oblasti sú vyčlenené do samostatných sub-design dokumentov a budú vznikať postupne:
@@ -41,13 +43,26 @@ Dynamic Pricing System (ďalej DPS) je prvý funkčný systém Starbound 2.0 a t
 
 DPS neprepočítava každú cenu každý tick. Cena sa prepočíta v jednom z troch momentov:
 
-1. **Lazy on-read** – keď merchant otvorí inventár (hráč klikol na NPC) a posledný recompute pre danú položku je starší ako prahová doba (`recompute_max_age_ticks`, default = 1 day tick).
+1. **Lazy on-read** – keď merchant otvorí inventár (hráč klikol na NPC) a posledný recompute pre danú položku je starší ako prahová doba (`recompute_max_age_days`, default 1 ekonomický deň).
 2. **Event-driven push** – keď nastane udalosť, ktorá by mala vyvolať skok (blokáda začala, hráč predal veľkú zásobu, konvoj dorazil). Eventy sa zapisujú do `pending_events` per market a aplikujú sa pri najbližšom recompute.
-3. **Heartbeat day-tick** – periodický `sb2_economy_day` tick (default 30 min realtime, konfigurovateľný), ktorý:
-   - posunie `day_index` o 1,
-   - resetuje `daily_turnover` pre všetky aktívne markety,
-   - aplikuje decay/mean reversion na všetky modifikátory,
-   - generuje deterministický jitter event per market (PRNG seedovaný `(world_seed, station_id, day_index)`).
+3. **Heartbeat day-tick** – ekonomický deň z hodín odohraného času (nižšie). Day tick má dve časti:
+   - **universe krok** (`sb2_economy_day.universeDay`, raz za deň na hostovi): scheduler konvojov, FIS `dayTick`, hook eventy, globálny strop inboxov. Market stavy nenačítaných svetov sa nedotýka.
+   - **krok stanice** (lazy, pri načítaní stanice): `advanceTo` dobehne zameškané dni – posunie `day_index`, resetuje `daily_turnover` a `player_pressure`, aplikuje decay/mean reversion a deterministický jitter (PRNG seedovaný `(world_seed, station_id, day_index)`), potom doručí inbox a prepočíta ceny.
+
+**Hodiny (odohraný čas).** `world.day()` je per svet (každá planéta a loď má iný deň), preto nie je universe hodinami. Universe stav drží `clock_seconds` = súčet odohraných sekúnd; host k nemu v `update` pripočítava `dt` (`sb2_economy_clock.advance`). Ekonomický deň = `floor(clock_seconds / tick_realtime_seconds)` (`sb2_economy.config`, default 1800 s = 30 min hrania). Vlastnosti:
+
+- čas neplynie, keď je hra vypnutá (rovnako ako FU svet), nezávisí od planéty a nepotrebuje `os.time`;
+- `dt` nad `max_clock_step_seconds` (`sb2_economy_day.config`, default 5 s) sa oreže (`reason = "clamped"`, warning v logu) – skok po lagu, pauze alebo načítaní sa nezapočíta ako hodina hrania; záporné `dt` sa nezapočíta (`negative_dt`); nekonečné/NaN `dt` = chyba;
+- chýbajúce `clock_seconds` (universe zo schémy 1, nový stav) sa zaseje z `economy_last_day × tick_realtime_seconds` (`sb2_economy_clock.ensure`), takže hodiny nikdy nejdú pod už odsimulovaný deň;
+- `sb2_economy_day.playedStep(universe, faction_state, dt, ctx)` = `advance` + `universeDay` pri zmene dňa; v ten istý deň je to pár aritmetických operácií. Uloženie (iba ak `ran > 0`) a dirty flagy sekcií robí volajúci (host glue, M5).
+
+**Rozdelený krok stanice.** Universe stav (player kontext hosta) a market stav (world property na svete stanice, server) žijú v rôznych kontextoch, preto je krok stanice rozdelený na tri čisté funkcie (`docs/m4-decision-options.md` 2.0.4):
+
+1. `prepareDelivery(universe, faction_state, station_id, day, ctx)` – universe strana. **Zmrazí** aktuálny obsah inboxov stanice do `universe.pending_deliveries[station_id]` s `delivery_id = "<station>#<seq>"`. Opakované volanie pred commitom (stratená odpoveď, warp) vráti to isté doručenie; novšie eventy čakajú na ďalšie. Faction modifikátory sa počítajú vždy čerstvo pre `day`.
+2. `stationStepWorld(market_state, delivery, day, ctx)` – world strana, nepotrebuje universe. `advanceTo`, trade eventy, hook eventy, faction modifikátory, `recomputeAll`, zápis `delivery_id` do `delivered_ids`. Ak `delivery_id` už v `delivered_ids` je, eventy sa **neaplikujú druhýkrát** (`duplicate = true`). Vráti snapshot, obrat a nepotvrdené `outbound_events`.
+3. `commitDelivery(universe, station_id, delivery_id, result, ctx)` – universe strana. Vymaže z inboxov presne eventy zmrazeného doručenia, zapíše snapshot a obrat, presmeruje `outbound_events` susedom (6.2) a potvrdí ich `seq`. Opakovaný commit je no-op; commit s iným než zmrazeným `delivery_id` je chyba.
+
+`stationStep` ostáva ako kompozícia týchto troch v jednom kontexte (testy, núdzový variant S-C).
 
 ### 2.2 Modifiers chain
 
@@ -68,8 +83,10 @@ Konvoj nie je entity. Konvoj je záznam:
 ```
 
 V `sb2_economy_day` tick:
-- ak `current_day == depart_day`, source dostane `-magnitude` impulz pre dané items,
-- ak `current_day == arrive_day`, dest dostane `+magnitude` impulz pre dané items.
+- ak `current_day == depart_day`, source dostane `-magnitude` impulz **ponuky** pre dané items (cena stúpne),
+- ak `current_day == arrive_day`, dest dostane `+magnitude` impulz **ponuky** pre dané items (cena klesne).
+
+Znamienko je rozhodnuté v `docs/trade-flow-v01.md` 2.1: v `regional_modifiers_cached.trade_flow` sa odchod zapíše ako `+magnitude`, príchod ako `-magnitude`. Eventy sa k stanici dostanú cez inbox (2.1, rozdelený krok stanice).
 
 Konvoje pre v0.1 generuje jednoduchý scheduler (mimo scope tohto doc, pôjde do samostatného sub-design doc `docs/trade-flow-v01.md`).
 
@@ -152,11 +169,24 @@ Aplikuje sa ako aditívny shift na vybraný náhodný item per market per day. C
 
 ### 4.1 Per-station market state
 
-Uložené ako serializovaný blob cez `world.setProperty("sb2_market_state_<station_id>", ...)`.
+Uložené ako JSON tabuľka cez `world.setProperty("sb2_market_state_<station_id>", ...)` na svete stanice (`sb2_storage.newWorldPropertyBackend`, `sb2_storage.marketKey`). Q1 potvrdil, že world property je **per-world** a server-side test nenašiel limit veľkosti do 5 MB, takže market stav (≈ 13 KB pri 30 položkách) sa ukladá ako jeden kľúč bez chunkovania. Engine tabuľky ukladá priamo, nič sa neserializuje do stringu.
+
+Aktuálna schéma je **2** (`sb2_market_state.SCHEMA_VERSION`). Bump 1 → 2: `regional_event` / `global_event` musia niesť `categories` (migrácia doplní `["*"]`, KI-006); voliteľné `items` zúži event na konkrétne itemy. Ďalšie polia oproti pôvodnému návrhu:
+
+| Pole | Typ | Účel |
+|---|---|---|
+| `outbound_events` | list | eventy `extreme_glut` / `extreme_scarcity` čakajúce na presmerovanie susedom (6.2/6.3); každý nesie `seq` |
+| `outbound_seq` | number | monotónne počítadlo `seq` outbound eventov; host potvrdzuje najvyššie presmerované `seq` (`universe.outbound_acked`) |
+| `delivered_ids` | list stringov | kruhový zoznam posledných `delivered_ids_max` (default 64) `delivery_id`; ochrana proti dvojitému doručeniu inboxu |
+| `items.*.active_sources` | map label → `expires_day` | kedy vyprší regional/global modifikátor |
+| `items.*.event_reasons` | map label → `{key, params}` | lokalizovateľný dôvod eventu pre UI (KI-007) |
+| `items.*.previous_final_price`, `params` | | „delta vs. včera“ pre breakdown, parametre kategórie z tagov |
+
+`delivered_ids`, `outbound_seq` a `event_reasons` sú aditívne polia bez bumpu schémy: chýbajúce = OK, zlý typ = chyba validácie.
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "station_id": "outpost_terramart_01",
   "world_coords": [123, 456, 7],
   "last_recompute_day": 142,
@@ -190,69 +220,113 @@ Uložené ako serializovaný blob cez `world.setProperty("sb2_market_state_<stat
     "corefragment": {
       "base_price": 30,
       "local_modifiers": { "supply_demand": 1.42, "station_specialization": 1.2 },
-      "regional_modifiers_cached": { "trade_flow": 0.10, "regional_event": 0.30 },
+      "regional_modifiers_cached": { "trade_flow": 0.10, "blockade_apex": 0.30, "extreme_scarcity_floran_market_03": 0.10 },
       "global_modifiers_cached": { "faction_event": 1.0 },
+      "active_sources": { "blockade_apex": 158, "extreme_scarcity_floran_market_03": 148 },
       "player_pressure": 0.0,
       "last_final_price": 64,
+      "previous_final_price": 61,
       "top_reasons_cache": [
-        { "label": "regional_blockade_apex", "delta_pct": 30 },
-        { "label": "station_mining_specialty", "delta_pct": 20 },
-        { "label": "supply_demand", "delta_pct": 42 }
+        { "label": "supply_demand", "delta_pct": 42 },
+        { "label": "blockade_apex", "delta_pct": 30 },
+        { "label": "station_specialization", "delta_pct": 20 }
       ]
     }
   },
   "pending_events": [
     { "type": "trade_flow_arrival", "item": "titaniumbar", "magnitude": 0.12, "day": 146 }
   ],
+  "outbound_events": [
+    { "type": "extreme_glut", "item": "liquidwater", "source_station": "outpost_terramart_01",
+      "magnitude": -0.10, "day": 146, "expires_day": 149, "category": "food", "seq": 3 }
+  ],
+  "outbound_seq": 3,
+  "delivered_ids": [ "outpost_terramart_01#11", "outpost_terramart_01#12" ],
   "migration_history": [
-    { "from": 0, "to": 1, "at_day": 0, "at_realtime_iso": "2026-05-24T18:00:00Z" }
+    { "from": 1, "to": 2, "at_day": 140, "at_realtime_iso": "2026-12-12T18:00:00Z" }
   ]
 }
 ```
 
 ### 4.2 Universe-level economy state
 
-Uložené ako `storage/sb2_economy_global.json` v Starbound storage dir.
+**Kde leží.** Súborové I/O neexistuje (Q2: `io` je `nil`, `root.*` nevie zapisovať), preto pôvodný `storage/sb2_economy_global.json` padá. Universe stav je logický kľúč `sb2_economy_global` v abstraktnom backende `sb2_storage`. Q1 ukázal, že world property je **per-world**, takže universe-scope world property (variant S-A) je vylúčený. Očakávaný fyzický backend je player property hostiteľa (variant S-B, `docs/m4-decision-options.md` 2.2); napojenie (host glue) ešte nie je hotové.
+
+**Sekciovanie (vrstva K).** Universe sa ukladá cez `sb2_storage.newUniverseBackend(inner)` = `newSectionedBackend(inner, universeLayout())`:
+
+| Fyzický kľúč | Obsah |
+|---|---|
+| `sb2_economy_global` | **manifest**: `sb2_sectioned = true`, `layout_version` (1), `gen`, `schema_version`, `core` (všetky polia mimo sekcií) a `sections` = pre každú sekciu `{ gen, part, n, sum }` |
+| `sb2_economy_global__stations__g<gen>` | `known_stations` |
+| `sb2_economy_global__flows__g<gen>` | `trade_flows` |
+| `sb2_economy_global__inbox__g<gen>` | `station_inbox`, `station_event_inbox` |
+
+Zápis: nové diely s `gen + 1` → manifest (posledný) → zmazanie starých dielov. Nezmenené sekcie sa neprepisujú (`saveSections(key, value, dirty)`, bez `dirty` rozhodne fingerprint). Load overí každý diel (existencia, `gen`, `n`, kontrolný súčet `sum`); čokoľvek nesedí = chyba P0 a **nič sa nenačíta ani neprepíše** (fail-closed, polozapísaný save sa odmietne). Je to nutné: Q2 potvrdil, že `world.setProperty` nie je atomický naprieč kľúčmi. Legacy stav (celá tabuľka v jednom kľúči) sa načíta ako celok a pri ďalšom uložení prevedie na sekcie s backupom `sb2_economy_global_bak_layout0`. `layout_version` je verzia rozloženia, nezávislá od `schema_version` obsahu.
+
+Faction state je samostatný kľúč (`faction_state_key` v `sb2_economy_day.config`, `sb2_faction_state`, schema 1) v tom istom backende; `runClock` odmietne pokračovať, ak existuje iba jeden z dvojice.
+
+**Obsah (logický stav, schema 2)** – `sb2_trade_flow.SCHEMA_VERSION = 2`:
 
 ```json
 {
-  "schema_version": 1,
-  "current_day": 145,
-  "tick_realtime_seconds": 1800,
+  "schema_version": 2,
   "world_seed": "a3f9c2e1",
-  "global_modifiers": {
-    "faction_floran_hunger": 1.18,
-    "faction_apex_blockade": 1.0
-  },
-  "regional_modifiers": {
-    "system_alpha_centauri": {
-      "blockade_apex": 0.30,
-      "expires_day": 158
-    }
-  },
-  "trade_flows": [
-    {
-      "id": "convoy_0001",
-      "source_station": "outpost_terramart_01",
-      "dest_station": "floran_market_03",
-      "items": { "liquidwater": 200, "titaniumbar": 20 },
-      "depart_day": 144,
-      "arrive_day": 147,
-      "magnitude": 0.12
-    }
-  ],
+  "current_day": 145,
+  "economy_last_day": 145,
+  "trade_flow_last_day": 145,
+  "clock_seconds": 261540.0,
   "known_stations": [
     {
       "station_id": "outpost_terramart_01",
-      "world_uuid": "InstanceWorld:outpost:-:-",
-      "last_visited_day": 145
+      "world_coords": [123, 456, 7],
+      "system_key": "system_123_456_7",
+      "home_race": "human",
+      "exports": ["ore"],
+      "category_snapshot": { "ore": 0.85, "food": 1.3 },
+      "snapshot_day": 145,
+      "turnover": 340
     }
   ],
-  "migration_history": [
-    { "from": 0, "to": 1, "at_day": 0, "at_realtime_iso": "2026-05-24T18:00:00Z" }
-  ]
+  "trade_flows": [
+    {
+      "id": "convoy_000123", "source_station": "outpost_terramart_01", "dest_station": "floran_market_03",
+      "faction": "human", "category": "ore", "items": { "titaniumore": 120 },
+      "depart_day": 144, "arrive_day": 147, "magnitude": 0.12, "status": "departed", "blocked_by": null
+    }
+  ],
+  "station_inbox": {
+    "floran_market_03": [ { "type": "trade_flow_arrival", "item": "titaniumore", "magnitude": 0.12, "day": 147, "eid": 812 } ]
+  },
+  "station_event_inbox": {
+    "floran_market_03": [ { "type": "regional_event", "label": "extreme_glut_outpost_terramart_01", "magnitude": -0.10,
+      "day": 146, "expires_day": 149, "categories": ["*"], "items": ["liquidwater"],
+      "source_station": "outpost_terramart_01", "outbound_seq": 3, "eid": 815 } ]
+  },
+  "pending_deliveries": { "floran_market_03": { "id": "floran_market_03#7", "trade": [812], "hook": [] } },
+  "delivery_seq": { "floran_market_03": 7 },
+  "outbound_acked": { "outpost_terramart_01": 3 },
+  "inbox_dropped": { "total": 0, "by_station": {}, "last_day": null },
+  "next_convoy_seq": 124,
+  "next_event_seq": 816,
+  "migration_history": [ { "from": 1, "to": 2, "at_day": 140, "at_realtime_iso": "2026-12-12T18:00:00Z" } ]
 }
 ```
+
+| Pole | Účel |
+|---|---|
+| `clock_seconds` | hodiny odohraného času (2.1); chýba = zaseje sa z `economy_last_day` |
+| `economy_last_day` | posledný odsimulovaný universe deň; `universeDay` pre `target_day ≤ economy_last_day` je no-op (`already_done` / `clock_backwards`) |
+| `eid` na inbox eventoch, `next_event_seq` | jednoznačné id eventu pre zmrazené doručenie a commit |
+| `pending_deliveries` | zmrazené doručenia (`prepareDelivery`), mažú sa až v `commitDelivery` |
+| `delivery_seq` | počítadlo `delivery_id` per stanica |
+| `outbound_acked` | najvyššie presmerované `seq` outbound eventov per zdrojová stanica |
+| `inbox_dropped` | počty eventov zahodených stropmi inboxov (nikdy ticho) |
+
+Migrácia 1 → 2 (`sb2_trade_flow.lua`): inbox eventy dostanú `eid` (poradie: zoradené stanice, index), doplnia sa `next_event_seq`, `inbox_dropped`, `outbound_acked`, `delivery_seq`, `pending_deliveries`. `clock_seconds` migrácia zámerne nenastavuje (nepozná `tick_realtime_seconds`), urobí to `sb2_economy_clock.ensure`. Backup pred migráciou je `sb2_economy_global_bak_v1` v tom istom backende (`sb2_storage.loadState`).
+
+Pôvodné polia `global_modifiers` / `regional_modifiers` v universe neexistujú: frakčné a regionálne modifikátory sa počítajú z faction state (`sb2_faction_state.toModifiers`) pri každom doručení. `tick_realtime_seconds` je v `sb2_economy.config`, nie v stave.
+
+**Inbox stropy.** Per stanica `max_inbox_per_station` (trade eventy, `sb2_trade_flow.config`, 60) a `max_hook_inbox_per_station` (hook eventy, `sb2_economy_day.config`, 60), k tomu globálny strop `max_inbox_total` (`sb2_economy_day.config`, 3000) cez oba typy inboxov naprieč stanicami. Globálny strop sa vynúti raz za deň v `universeDay` a po presmerovaní outbound eventov v `commitDelivery`; zahodia sa najstaršie (deň, potom `eid`), eventy zmrazeného doručenia nikdy. Odhad najhoršieho prípadu bez globálneho stropu bol ≈ 1,4 MB pri 200 staniciach.
 
 ### 4.3 Item tag taxonómia
 
@@ -410,14 +484,20 @@ Každý edge case má detection → reaction → expected outcome.
 ### 6.2 Hráč vyťaží všetko (extreme supply na strane hráča, predáva)
 
 - **Detection**: `transaction_volume / daily_turnover_baseline > 5.0` v jednej transakcii.
-- **Reaction**: aplikuje sa formula z 3.4, ale `P_delta` clamped na `-player_pressure_cap` (-0.5). Navyše do `pending_events` sa zapíše `{type: "extreme_glut", item, magnitude: P_delta}`, ktorý pri ďalšom day ticku vygeneruje aditívny regional modifier (-10 %) na susedné stanice, aby sa glut "rozliel" v regióne.
-- **Expected outcome**: cena okamžite klesne o 50 %, susedné stanice o 10 % na 2–3 dni. Žiadny exploit cez splitnutie do menších transakcií (denný `P_pressure` sa kumuluje).
+- **Detection (kód)**: `share > extreme_share_threshold` (`sb2_economy.config`, 5.0) v `sb2_market_state.applyTransaction`.
+- **Reaction**: aplikuje sa formula z 3.4, ale `P_delta` clamped na `-player_pressure_cap` (-0.5). Navyše sa do `state.outbound_events` zapíše `{ type: "extreme_glut", item, source_station, magnitude: -extreme_neighbor_modifier (-0.10), day: day_index + 1, expires_day: day + extreme_neighbor_days (3), category, seq }`. Rozliatie na susedov:
+  1. pri najbližšom kroku stanice vráti `stationStepWorld` nepotvrdené outbound eventy (`seq > ack`),
+  2. `commitDelivery` nájde susedov: známe stanice so súradnicami v Čebyševovej vzdialenosti X/Y ≤ `max_route_distance` (`sb2_trade_flow.config`), zoradené podľa (vzdialenosť, `station_id`), najviac `outbound_max_neighbors` (`sb2_economy_day.config`, 6),
+  3. každému susedovi pridá do hook inboxu `regional_event` s `label = "extreme_glut_<zdroj>"`, `categories = ["*"]`, `items = [item]` (efekt iba na ten item), `source_station`, `outbound_seq`,
+  4. potvrdí `seq` (`universe.outbound_acked[zdroj]`); ďalší krok stanice potvrdené eventy z `outbound_events` zmaže. Opakovaný commit ich nepresmeruje znova.
+  Stanica bez súradníc alebo bez susedov v dosahu event nepresmeruje (log info). Sused ho dostane pri svojom najbližšom kroku stanice (inbox); globálny strop inboxu (4.2) platí aj tu.
+- **Expected outcome**: cena okamžite klesne o 50 %, susedné stanice o 10 % do `expires_day` (potom decay). Terminál suseda ukáže dôvod s labelom `extreme_glut_<zdroj>`; čitateľný preklad („Prebytok na stanici <zdroj>“) je otvorený bod 10.8. Žiadny exploit cez splitnutie do menších transakcií (denný `P_pressure` sa kumuluje).
 
 ### 6.3 Hráč predá obrovskú zásobu (extreme glut, symetricky)
 
 - Identicky ako 6.2, len so symetrickým znamienkom – ale v 6.2 je už pokrytý sell side. Pre **buy side extreme** (hráč vykúpi celý stock):
 - **Detection**: rovnako, `share > 5.0`, smer = buy.
-- **Reaction**: `P_delta = +cap`, `pending_event = "extreme_scarcity"`, susedné stanice dostávajú +10 % na 2–3 dni.
+- **Reaction**: `P_delta = +cap`, outbound event `extreme_scarcity` s `magnitude = +extreme_neighbor_modifier` (+0.10); rozliatie rovnakou cestou ako 6.2 (label `extreme_scarcity_<zdroj>`), susedné stanice dostávajú +10 % na `extreme_neighbor_days` (3) dni.
 - **Expected outcome**: cena vyletí o 50 %, hráč nemôže obratom kúpiť za starú cenu.
 
 ### 6.4 FU mod zmení tag taxonómiu
@@ -591,19 +671,20 @@ Detailný checklist sa udržiava v `docs/COMPATIBILITY_TESTING.md` (vytvorí sa 
 
 ## 10. Otvorené otázky
 
-1. **`world.setProperty` size limit** – nie je overené či má Starbound 5.1 API hard limit pre veľkosť stringu uloženého cez `world.setProperty`. Ak áno (napr. 64 KB), per-station market state s 30+ items by mohol naraziť. Riešenie: rozdeliť do viacerých kľúčov per kategória, alebo presunúť do file-based storage. Vyžaduje overenie v prototype.
-2. **Atomic write `storage/sb2_economy_global.json`** – Starbound Lua API pre file I/O je obmedzené. Potrebujeme overiť, či `root.assetJson` / asset API vie písať, alebo musíme ísť cez `world.setProperty` na placeholderovom worlde. Alternatíva: drop universe-level state, držať všetko per-world (komplikuje multi-world propagáciu).
+1. ~~**`world.setProperty` size limit**~~ – **uzavreté 2026-12-12**: server-side test nenašiel limit do 5 MB (Q1); scope je per-world. Market stav ide ako jeden kľúč (4.1). Ostáva: `player.setProperty` limit a cena pri ukladaní player súboru (riziko R1 v `docs/m4-decision-options.md`).
+2. ~~**Atomic write `storage/sb2_economy_global.json`**~~ – **uzavreté 2026-12-12**: súborový zápis neexistuje (`io` je `nil`, `root.*` nezapisuje) a world property nie je atomická naprieč kľúčmi. Riešenie: sekciovaný backend s manifestom a kontrolnými súčtami (4.2). Ostáva in-game test reloadu po páde počas zápisu sekcií.
 3. **Detekcia FU verzie** – FU nepublikuje stabilný version endpoint. Treba zistiť, či existuje config s verziou alebo musíme detekovať cez signature itemy (krehké). Pending: investigation v prvej implementačnej iterácii.
 4. **Jitter randomness API** – Lua 5.1 `math.random` nie je seedovateľné v multi-instance bezpečným spôsobom. Potrebujeme vlastný PRNG (napr. xorshift32) implementovaný v `sb2_prng.lua`. Otvorené: bude stačiť 32-bit perioda, alebo treba 64-bit.
 5. **Balansovanie default konštánt** – `impact_coefficient = 0.15`, `decay_factor = 0.85`, `daily_turnover_baseline` per kategória – tieto sú educated guesses. Definitívne hodnoty pendujú na 2–3 playtest sessions po implementácii v0.1 prototypu.
 6. **Persistence pri "abandoned save"** – ak hráč navštívi 200 staníc a pol roka nehrá, máme 200 market states v memory pri load. Lazy unload strategy nie je v scope v0.1, ale môže byť potrebná v v0.5.
 7. **Konflikt s inými mods ktoré patchujú `merchant.lua`** – ak iný mod taktiež patchuje rovnaký súbor (RFC 6902 patch order nie je deterministicky definovaný v Starbound asset loader), poradie patchov môže byť neurčité. Pending: dokumentovať známe konflikty v `KNOWN_ISSUES.md`.
+8. **Čitateľný dôvod rozliatia glutu (6.2/6.3)** – label `extreme_glut_<station_id>` sa v termináli nedá preložiť prefixovým mechanizmom `sb2_market_view.reasonLines` (delí podľa posledného `_`, ale `station_id` odvodené zo sveta obsahuje `_`). Návrh: `commitDelivery` pridá k presmerovanému eventu `reason = { key, params }` (rovnaký kontrakt ako KI-007) a jazykové balíky dostanú kľúče s `%s` pre stanicu. Otvorené: čitateľné meno stanice namiesto `station_id` (pole v `known_stations`).
 
 ## Status
 
 - **Verzia**: v1 draft
-- **Dátum**: 2026-05-24
-- **Fáza systému**: Implementácia jadra (2026-09-25): sekcie 3, 4.1, 4.3, 4.4, 5.4 (dáta), 6.1–6.4, 8.1–8.2 sú v `mod/scripts/` s testami v `mod/tests/`. Sekcie 4.2, 5.1, 5.3, 6.5, 9.2 čakajú na prototypy Q1/Q2 a Q3 (viď `docs/planned-features-analysis.md` sekcia 4).
-- **Poznámka k 2.3**: implementácia berie `trade_flow_arrival` ako nárast ponuky (cena klesá) a `departure` ako pokles ponuky (cena rastie). Rozhodnuté v `docs/trade-flow-v01.md` 2.1; pri revízii v2 doplniť slovo „ponuky“ do 2.3 a príkladu 4.1.
+- **Dátum**: 2026-05-24, čiastočná revízia 2026-12-12 (2.1, 2.3, 4.1, 4.2, 6.2, 6.3, 10)
+- **Fáza systému**: Implementácia jadra (2026-09-25): sekcie 3, 4.1, 4.3, 4.4, 5.4 (dáta), 6.1–6.4, 8.1–8.2 sú v `mod/scripts/` s testami v `mod/tests/`. M5 groundwork (2026-12-12, `6d1a35c`): hodiny 2.1 (`sb2_economy_clock`, `playedStep`), rozdelený krok stanice, schema 2 universe a sekciovaný backend 4.2, rozliatie 6.2/6.3 – čisté moduly s testami; engine host glue (player script hosta, agent stanice) ešte nie je. Sekcie 5.1, 5.3, 6.5, 9.2 čakajú na Q3 a voľbu P-variantu (`docs/m4-decision-options.md`).
+- **Poznámka k 2.3**: znamienko (impulz ponuky) doplnené 2026-12-12 podľa `docs/trade-flow-v01.md` 2.1.
 - **Cieľová release**: v0.1
 - **Súvisiace docs**: `docs/vision.md`, `CLAUDE.md`, (pripravované) `docs/COMPATIBILITY_TESTING.md`, `docs/trade-flow-v01.md` (sub-design v1), `docs/economy-ui.md`
