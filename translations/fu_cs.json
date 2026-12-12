@@ -20211,7 +20211,7 @@
    "status": "draft"
   },
   "/interface/tooltips/boomerang.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20246,7 +20246,7 @@
    "status": "draft"
   },
   "/interface/tooltips/boomerangaetherium.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20285,13 +20285,28 @@
    "en": "tree",
    "status": "draft"
   },
+  "/interface/tooltips/bow.tooltip|/critBonusTitleLabel/value": {
+   "cs": "^yellow;Krit.poš.%^reset;",
+   "en": "^yellow;C.Dmg%^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/bow.tooltip|/critChanceTitleLabel/value": {
+   "cs": "^#ee1414;Krit.%^reset;",
+   "en": "^#ee1414;Crit%^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/bow.tooltip|/levelTitleLabel/value": {
+   "cs": "^yellow;Stupeň ^reset;",
+   "en": "^yellow;Tier ^reset;",
+   "status": "draft"
+  },
   "/interface/tooltips/bow2.tooltip|/airborneBonusTitleLabel/value": {
    "cs": "Násobič pošk. ve vzduchu:",
    "en": "Airborne Damage Multiplier:",
    "status": "draft"
   },
   "/interface/tooltips/bow2.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Krit.pošk.%^reset;",
+   "cs": "^yellow;Krit.poš.%^reset;",
    "en": "^yellow;C.Dmg%^reset;",
    "status": "draft"
   },
@@ -20341,7 +20356,7 @@
    "status": "draft"
   },
   "/interface/tooltips/bowaetherium.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20376,7 +20391,7 @@
    "status": "draft"
   },
   "/interface/tooltips/bowaetherium2.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20426,7 +20441,7 @@
    "status": "draft"
   },
   "/interface/tooltips/bowelder.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20461,7 +20476,7 @@
    "status": "draft"
   },
   "/interface/tooltips/bowelder2.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20511,7 +20526,7 @@
    "status": "draft"
   },
   "/interface/tooltips/chakram.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20546,7 +20561,7 @@
    "status": "draft"
   },
   "/interface/tooltips/chakramaetherium.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20581,7 +20596,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fist2.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20606,7 +20621,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fist2.tooltip|/shiftClickLabel/value": {
-   "cs": "^green;[Shift + levé tlač.]^reset; : Speciál",
+   "cs": "^green;[Shift + levé tlačítko]^reset; : speciální útok",
    "en": "^green;[Shift + Left Click]^reset; : Use Special",
    "status": "draft"
   },
@@ -20616,7 +20631,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fist2aetherium.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20641,11 +20656,41 @@
    "status": "draft"
   },
   "/interface/tooltips/fist2aetherium.tooltip|/shiftClickLabel/value": {
-   "cs": "^green;[Shift + levé tlač.]^reset; : Speciál",
+   "cs": "^green;[Shift + levé tlačítko]^reset; : speciální útok",
    "en": "^green;[Shift + Left Click]^reset; : Use Special",
    "status": "draft"
   },
   "/interface/tooltips/fist2aetherium.tooltip|/speedTitleLabel/value": {
+   "cs": "Rychlost:",
+   "en": "Speed:",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/critBonusTitleLabel/value": {
+   "cs": "^yellow;Poš. +^reset;",
+   "en": "^yellow;Dmg +^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/critChanceTitleLabel/value": {
+   "cs": "^#ee1414;Krit. %^reset;",
+   "en": "^#ee1414;Crit %^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/levelTitleLabel/value": {
+   "cs": "^yellow;Stupeň ^reset;",
+   "en": "^yellow;Tier ^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/shiftClickLabel/value": {
+   "cs": "^green;[Shift + levé tlačítko]^reset; : speciální útok",
+   "en": "^green;[Shift + Left Click]^reset; : Use Special",
+   "status": "draft"
+  },
+  "/interface/tooltips/fistweapon.tooltip|/speedTitleLabel/value": {
    "cs": "Rychlost:",
    "en": "Speed:",
    "status": "draft"
@@ -20656,7 +20701,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fuammogun.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20713,6 +20758,31 @@
   "/interface/tooltips/fuammoitem2.tooltip|/instructionLabel/value": {
    "cs": "Pravým tlačítkem nabij do zbraně na munici",
    "en": "Load into ammo-using weapon with right click",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/burstCountTitleLabel/value": {
+   "cs": "^#61be3f;Dávka^reset;",
+   "en": "^#61be3f;Burst^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/critBonusTitleLabel/value": {
+   "cs": "^yellow;Krit.poš.%^reset;",
+   "en": "^yellow;C.Dmg%^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/critChanceTitleLabel/value": {
+   "cs": "^#ee1414;Krit.%^reset;",
+   "en": "^#ee1414;Crit%^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/levelTitleLabel/value": {
+   "cs": "^yellow;Stupeň^reset;",
+   "en": "^yellow;Tier^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/gun.tooltip|/projectileCountTitleLabel/value": {
+   "cs": "^green;Projektily^reset;",
+   "en": "^green;Projectiles^reset;",
    "status": "draft"
   },
   "/interface/tooltips/gun2.tooltip|/damagePerShotTitleLabel/value": {
@@ -20906,7 +20976,7 @@
    "status": "draft"
   },
   "/interface/tooltips/hammer.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20941,7 +21011,7 @@
    "status": "draft"
   },
   "/interface/tooltips/hammeraetherium.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -20976,7 +21046,7 @@
    "status": "draft"
   },
   "/interface/tooltips/hammerelder.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21011,7 +21081,7 @@
    "status": "draft"
   },
   "/interface/tooltips/hammerunique.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21051,7 +21121,7 @@
    "status": "draft"
   },
   "/interface/tooltips/hammervanilla.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21086,7 +21156,7 @@
    "status": "draft"
   },
   "/interface/tooltips/magnorb.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21118,6 +21188,26 @@
   "/interface/tooltips/magnorb.tooltip|/shieldPowerTitleLabel/value": {
    "cs": "Speciál:",
    "en": "Special:",
+   "status": "draft"
+  },
+  "/interface/tooltips/mecharm.tooltip|/mechMassLabel/value": {
+   "cs": "Hmotnost",
+   "en": "Mass",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechbody.tooltip|/mechMassLabel/value": {
+   "cs": "Hmotnost",
+   "en": "Mass",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechbooster.tooltip|/mechMassLabel/value": {
+   "cs": "Hmotnost",
+   "en": "Mass",
+   "status": "draft"
+  },
+  "/interface/tooltips/mechlegs.tooltip|/mechMassLabel/value": {
+   "cs": "Hmotnost",
+   "en": "Mass",
    "status": "draft"
   },
   "/interface/tooltips/neb-randombow.tooltip|/airborneBonusTitleLabel/value": {
@@ -21195,6 +21285,31 @@
    "en": "Shield Regen Bonus:",
    "status": "draft"
   },
+  "/interface/tooltips/staff.tooltip|/levelLabelTitle/value": {
+   "cs": "^yellow;Stupeň^reset;",
+   "en": "^yellow;Tier^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/staff.tooltip|/staffDamageTitleLabel/value": {
+   "cs": "Základní poškození:",
+   "en": "Base Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/staff.tooltip|/staffEnergyTitleLabel/value": {
+   "cs": "Cena energie:",
+   "en": "Energy Cost:",
+   "status": "draft"
+  },
+  "/interface/tooltips/staff.tooltip|/staffProjectileTitleLabel/value": {
+   "cs": "Počet projektilů:",
+   "en": "# Projectiles:",
+   "status": "draft"
+  },
+  "/interface/tooltips/staff.tooltip|/staffRangeTitleLabel/value": {
+   "cs": "Max. dosah:",
+   "en": "Max Range:",
+   "status": "draft"
+  },
   "/interface/tooltips/staffunique.tooltip|/levelLabelTitle/value": {
    "cs": "^yellow;Stupeň^reset;",
    "en": "^yellow;Tier^reset;",
@@ -21206,7 +21321,7 @@
    "status": "draft"
   },
   "/interface/tooltips/staffunique.tooltip|/staffDamageTitleLabel/value": {
-   "cs": "Zákl. poškození:",
+   "cs": "Základní poškození:",
    "en": "Base Damage:",
    "status": "draft"
   },
@@ -21216,7 +21331,7 @@
    "status": "draft"
   },
   "/interface/tooltips/staffunique.tooltip|/staffProjectileTitleLabel/value": {
-   "cs": "# Projektilů:",
+   "cs": "Počet projektilů:",
    "en": "# Projectiles:",
    "status": "draft"
   },
@@ -21225,8 +21340,33 @@
    "en": "Max Range:",
    "status": "draft"
   },
+  "/interface/tooltips/sword.tooltip|/critBonusTitleLabel/value": {
+   "cs": "^yellow;Poš. +^reset;",
+   "en": "^yellow;Dmg +^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/critChanceTitleLabel/value": {
+   "cs": "^#ee1414;Krit. %^reset;",
+   "en": "^#ee1414;Crit %^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/damagePerShotTitleLabel/value": {
+   "cs": "Poškození:",
+   "en": "Damage:",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/levelTitleLabel/value": {
+   "cs": "^yellow;Stupeň^reset;",
+   "en": "^yellow;Tier^reset;",
+   "status": "draft"
+  },
+  "/interface/tooltips/sword.tooltip|/speedTitleLabel/value": {
+   "cs": "Rychlost útoku:",
+   "en": "Attack Speed:",
+   "status": "draft"
+  },
   "/interface/tooltips/sword2.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21256,7 +21396,7 @@
    "status": "draft"
   },
   "/interface/tooltips/swordaetherium.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21286,7 +21426,7 @@
    "status": "draft"
   },
   "/interface/tooltips/swordelder.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },
@@ -21316,7 +21456,7 @@
    "status": "draft"
   },
   "/interface/tooltips/swordunique.tooltip|/critBonusTitleLabel/value": {
-   "cs": "^yellow;Pošk. +^reset;",
+   "cs": "^yellow;Poš. +^reset;",
    "en": "^yellow;Dmg +^reset;",
    "status": "draft"
   },

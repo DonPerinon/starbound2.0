@@ -155,11 +155,29 @@ def _category_patch_labels(ops):
             yield op["path"], op["value"]
 
 
+def _tooltip_patch_labels(ops):
+    """(pointer, text) for label texts a mod adds to a tooltip by patch (FU adds
+    "Damage:", "Attack Speed:", "Tier"... this way): add of a label object with a
+    string "value", or add/replace of a ".../value" string."""
+    for op in ops if isinstance(ops, list) else []:
+        if isinstance(op, list):
+            yield from _tooltip_patch_labels(op)
+            continue
+        if not isinstance(op, dict) or op.get("op") not in ("add", "replace"):
+            continue
+        path, value = str(op.get("path", "")), op.get("value")
+        if isinstance(value, dict) and isinstance(value.get("value"), str) and has_letter(re.sub(r"\^[^;]*;", "", value["value"])):
+            yield path + "/value", value["value"]
+        elif path.endswith("/value") and isinstance(value, str) and has_letter(re.sub(r"\^[^;]*;", "", value)):
+            yield path, value
+
+
 def iter_assets(root):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for name in sorted(filenames):
-            if name.lower().endswith(EXTENSIONS) or name == "categories.config.patch":
+            if (name.lower().endswith(EXTENSIONS) or name == "categories.config.patch"
+                    or name.lower().endswith(".tooltip.patch")):
                 full = os.path.join(dirpath, name)
                 yield "/" + os.path.relpath(full, root).replace(os.sep, "/"), full
 
@@ -182,6 +200,9 @@ def extract(root, skip_files_in=None):
         if asset_path == CATEGORIES + ".patch":
             asset_path = CATEGORIES
             found = list(_category_patch_labels(data))
+        elif asset_path.lower().endswith(".tooltip.patch"):
+            asset_path = asset_path[: -len(".patch")]
+            found = list(_tooltip_patch_labels(data))
         elif asset_path == CATEGORIES:
             collect_strings(data.get("labels", {}), "/labels", found, sentences_only=False)
         else:
