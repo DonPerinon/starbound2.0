@@ -1,5 +1,7 @@
 # Trade Flow v0.1 – NPC konvoje ako abstraktný modifikátor
 
+> **Zmeny 2026-12-12:** 2.4 zosúladená s M5 groundwork (commit `6d1a35c`): `eid` na inbox eventoch, doručenie cez `prepareDelivery` / `stationStepWorld` / `commitDelivery` s dedupe, hook inbox a globálny strop `max_inbox_total` v `sb2_economy_day.config`; 4.2 universe je schema 2.
+
 Sub-design k `docs/economy-system.md` (sekcia 2.3) a `docs/influence-system.md` (2.2, `trade_presence`). Rieši, **kto, kedy a kam** posiela konvoje a ako sa ich efekt dostane do cien staníc, ktorých svet nie je načítaný. Rozsah v0.1: žiadne entity, žiadny combat, žiadne hráčske konvoje (tie sú v0.5, feature 01 Trade Route Planner).
 
 ## Out of scope of this document
@@ -75,7 +77,25 @@ Skripty bežia iba na načítaných svetoch (analýza 4.3), takže scheduler nem
 }
 ```
 
-Pri načítaní stavu stanice (`sb2_market` objekt, merchant hook) sa inbox stanice **vyprázdni do `state.pending_events`** a zavolá sa `applyPendingEvents(state, current_day)`; eventy s `day > current_day` ostanú čakať v `pending_events` (existujúce správanie). Inbox položky staršie ako `inactivity_threshold_days` sa pri drain-e aplikujú tiež (efekt príde neskôr, ale príde; decay ho potom stiahne). Inbox stanice, ktorú hráč nikdy nenavštívi, rastie: limit `max_inbox_per_station` (default 60), najstaršie sa zahadzujú s logom na úrovni info.
+Každý event v inboxe má `eid` (jednoznačné id z `universe.next_event_seq`, schema 2). Vedľa `station_inbox` (trade eventy) existuje `station_event_inbox` (hook eventy: frakčné modifikátory z `ctx.faction_events` a rozliatie glutu/nedostatku zo susedov, economy 6.2/6.3).
+
+**Doručenie** (M5 groundwork, `sb2_economy_day`, economy 2.1): inbox sa nevyprázdňuje naraz, ale v troch krokoch, lebo universe stav (player kontext hosta) a market stav (svet stanice) bežia v rôznych kontextoch:
+
+1. `prepareDelivery` zmrazí aktuálne `eid` oboch inboxov stanice do `universe.pending_deliveries[station_id]` s `delivery_id = "<station>#<seq>"`. Kým nepríde commit, opakované volanie vráti to isté doručenie; nové eventy čakajú na ďalšie.
+2. `stationStepWorld` na svete stanice zaradí eventy do `state.pending_events` a zavolá `applyPendingEvents(state, current_day)`; eventy s `day > current_day` ostanú čakať v `pending_events` (existujúce správanie). `delivery_id` sa zapíše do `state.delivered_ids`; ak tam už je, eventy sa druhýkrát neaplikujú.
+3. `commitDelivery` vymaže z inboxov **presne** zmrazené `eid`, nie celý inbox.
+
+Inbox položky staršie ako `inactivity_threshold_days` sa pri doručení aplikujú tiež (efekt príde neskôr, ale príde; decay ho potom stiahne).
+
+**Stropy.** Inbox stanice, ktorú hráč nikdy nenavštívi, rastie. Platia tri limity, všetky zahadzujú najstaršie eventy a každé zahodenie sa započíta do `universe.inbox_dropped` (`total`, `by_station`, `last_day`), nikdy ticho:
+
+| Limit | Config | Default | Rozsah |
+|---|---|---|---|
+| `max_inbox_per_station` | `sb2_trade_flow.config` | 60 | trade inbox jednej stanice, pri pridaní eventu, log info |
+| `max_hook_inbox_per_station` | `sb2_economy_day.config` | 60 | hook inbox jednej stanice, pri pridaní eventu, log info |
+| `max_inbox_total` | `sb2_economy_day.config` | 3000 | **globálny** súčet oboch inboxov naprieč stanicami; vynúti sa raz za deň v `universeDay` a po presmerovaní outbound eventov v `commitDelivery`; zahadzuje podľa (deň, `eid`), eventy zmrazeného doručenia nikdy; log warning |
+
+Globálny strop drží universe stav ohraničený (bez neho ≈ 1,4 MB pri 200 staniciach v najhoršom prípade, `docs/m4-decision-options.md` 2.2).
 
 ### 2.5 Čo stanica exportuje (`exports`) a snapshot dopytu
 
@@ -124,14 +144,17 @@ trade_presence(f, d, D) = |{convoy: dest == d, faction == f, status == arrived, 
 }
 ```
 
-### 4.2 Universe stav (aditívne polia k `sb2_economy_global`, schema 1)
+### 4.2 Universe stav (aditívne polia k `sb2_economy_global`)
+
+Pôvodne schema 1; od M5 groundwork je universe **schema 2** (migrácia 1 → 2 pridá `eid` a polia doručenia, economy 4.2). Polia trade flow nižšie ostávajú aditívne.
+
 
 - `trade_flows[]` podľa 2.2 (polia `faction`, `category`, `status`, `blocked_by`, `created_by` sú nové, chýbajúce = defaulty).
 - `station_inbox` podľa 2.4.
 - `known_stations[*].exports`, `category_snapshot`, `snapshot_day`, `world_coords` (ak chýbajú, stanica je iba cieľ s `demand 0.5` a vzdialenosťou `max_route_distance`, teda najnižšia priorita).
 - `next_convoy_seq` (number) pre `id`.
 
-Žiadna migrácia schémy: všetko sú voliteľné polia. Čítanie starého stavu bez nich musí fungovať (test 7.1 bod 6).
+Polia trade flow nepotrebujú vlastnú migráciu, sú voliteľné (bump na schema 2 vyvolali iba polia doručenia). Čítanie starého stavu bez nich musí fungovať (test 7.1 bod 6).
 
 ## 5. FU integrácia
 
@@ -151,7 +174,7 @@ trade_presence(f, d, D) = |{convoy: dest == d, faction == f, status == arrived, 
 ## 7. Performance
 
 - Skórovanie: `S_src × S_dst × C` kde `S ≤ 50`, `C ≤ 7` → ≤ 17 500 výpočtov na deň tick, čisto nad tabuľkami, ~1–3 ms v Lua 5.1. Day tick je raz za 30 min reálneho času, nie per frame, takže limit 1 ms per entity tick sa netýka; aj tak sa zdrojom obmedzí počet cieľov na `max_targets_per_source` (default 8, najbližšie podľa `dist`).
-- Inbox drain: O(počet eventov) pri načítaní stanice, limit 60.
+- Inbox drain: O(počet eventov) pri načítaní stanice, limit 60 + 60 per stanica. Globálny strop: O(N) prechod všetkými eventmi (N ≈ 3000) raz za deň a po commite s presmerovaním, zoradenie O(N log N) iba pri prekročení stropu. Cold path, nie per frame.
 
 ## 8. Test plan
 
@@ -184,5 +207,5 @@ trade_presence(f, d, D) = |{convoy: dest == d, faction == f, status == arrived, 
 ## Status
 
 - **Verzia**: v1 draft
-- **Dátum**: 2026-12-11
-- **Implementácia**: `sb2_trade_flow.lua` (čistý modul nad universe stavom) je balík M7 roadmapy, po universe backende (M5)
+- **Dátum**: 2026-12-11, revízia 2.4 a 4.2 2026-12-12
+- **Implementácia**: `sb2_trade_flow.lua` (čistý modul nad universe stavom) je balík M7 roadmapy, po universe backende (M5). Inbox, `eid`, `enforceInboxCap` a migrácia universe 1 → 2 sú v kóde od M5 groundwork (`6d1a35c`).

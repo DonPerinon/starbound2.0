@@ -1,0 +1,122 @@
+-- mod/scripts/sb2_station_agent.lua
+-- Svetova strana S-B (m4 doc 2.2): agent stanice. Bezi v objekte sb2_market na svete
+-- stanice, spracuje hello / deliver od hosta (hrac), nad market stavom vo world property
+-- spusti sb2_economy_day.stationStepWorld a odpovie vysledkom. Cisty modul: engine veci
+-- (backend, base_price, log) dostane cez `env`.
+-- env = { station_id, backend (world property), ctx (sb2_economy_day ctx), hcfg (host config),
+--         base_price = fn(item_name) -> number|nil, log = fn(msg, level) }
+-- Fail-closed: poskodeny / nevalidny market stav sa NIKDY neprepise (reason "invalid_state").
+-- Used by: objects/sb2_market/sb2_market.lua
+-- Performance: cold path (raz za herny den a stanicu)
+-- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
+
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+local sb2_storage = sb2_load("sb2_storage")
+local sb2_economy_tags = sb2_load("sb2_economy_tags")
+local sb2_market_state = sb2_load("sb2_market_state")
+local sb2_economy_day = sb2_load("sb2_economy_day")
+local sb2_host_protocol = sb2_load("sb2_host_protocol")
+
+local sb2_station_agent = {}
+
+-- Internal
+local function _log(env, msg, level)
+  if env.log then env.log("[SB2] agent " .. tostring(env.station_id) .. ": " .. msg, level) end
+end
+
+-- Internal: nacita stav pod kluc s uid. Vrati state|nil, err (err = text pri poskodeni).
+local function _load(env, uid)
+  local key = sb2_storage.marketKey(env.station_id, uid)
+  local ok, state = pcall(sb2_storage.loadState, env.backend, key, sb2_market_state.STATE_TYPE,
+    sb2_market_state.SCHEMA_VERSION, { log = function(m) _log(env, m) end })
+  if not ok then return nil, tostring(state) end
+  if state ~= nil then
+    local vok, verr = pcall(sb2_market_state.validate, state)
+    if not vok then return nil, tostring(verr) end
+    if state.station_id ~= env.station_id then
+      return nil, "stored state belongs to station " .. tostring(state.station_id)
+    end
+  end
+  return state, nil
+end
+
+-- Public API (stable)
+-- Novy market stav stanice pre prvu dodavku: polozky z item_overrides tags configu,
+-- zakladna cena z env.base_price (hra) alebo hcfg.agent_default_base_price.
+function sb2_station_agent.newStationState(env, day)
+  local ctx = env.ctx
+  local state = sb2_market_state.new(env.station_id, {}, day)
+  local names = sb2_util.sortedKeys(ctx.tags.item_overrides)
+  for i = 1, #names do
+    local name = names[i]
+    local params = sb2_economy_tags.getItemParams(name, ctx.tags.item_overrides[name].category, ctx.tags, ctx.ecfg)
+    local base = env.base_price and env.base_price(name) or nil
+    if type(base) ~= "number" or base <= 0 then base = env.hcfg.agent_default_base_price end
+    sb2_market_state.ensureItem(state, name, base, params)
+  end
+  sb2_market_state.recomputeAll(state, ctx.ecfg)
+  return state
+end
+
+-- Public API (stable)
+-- Sprava sb2.agent.hello. Odpoved { ok, protocol, station_id, uid, has_state, state_ok, market_day, detail }.
+function sb2_station_agent.handleHello(env, args)
+  local pv = env.hcfg.protocol_version
+  local ok, err = pcall(sb2_host_protocol.validateHelloArgs, args, pv)
+  if not ok then return { ok = false, reason = "bad_request", detail = tostring(err) } end
+  local state, lerr = _load(env, args.uid)
+  local reply = { ok = true, protocol = pv, station_id = env.station_id, uid = args.uid,
+    has_state = state ~= nil or lerr ~= nil, state_ok = lerr == nil }
+  if state ~= nil then reply.market_day = state.day_index end
+  if lerr ~= nil then reply.detail = lerr end
+  return reply
+end
+
+-- Public API (stable)
+-- Sprava sb2.agent.deliver. Odpoved { ok = true, result, bootstrapped } alebo
+-- { ok = false, reason = bad_request|wrong_station|invalid_state|step_failed|save_failed, detail }.
+-- Market stav sa uklada az po uspesnom kroku; chyba nikdy nepusti polovicny zapis.
+function sb2_station_agent.handleDeliver(env, args)
+  local pv = env.hcfg.protocol_version
+  local ok, err = pcall(sb2_host_protocol.validateDeliverArgs, args, pv)
+  if not ok then return { ok = false, reason = "bad_request", detail = tostring(err) } end
+  if args.delivery.station_id ~= env.station_id then
+    return { ok = false, reason = "wrong_station",
+      detail = "delivery for " .. tostring(args.delivery.station_id) .. ", this is " .. tostring(env.station_id) }
+  end
+  local state, lerr = _load(env, args.uid)
+  if lerr ~= nil then
+    _log(env, "P0 market state cannot be loaded, NOT overwriting it: " .. lerr, "error")
+    return { ok = false, reason = "invalid_state", detail = lerr }
+  end
+  local bootstrapped = false
+  if state == nil then
+    local bok, built = pcall(sb2_station_agent.newStationState, env, args.day)
+    if not bok then return { ok = false, reason = "step_failed", detail = "bootstrap: " .. tostring(built) } end
+    state, bootstrapped = built, true
+    _log(env, "market state created at day " .. args.day .. " (" .. sb2_util.count(state.items) .. " items)")
+  end
+  local sok, result = pcall(sb2_economy_day.stationStepWorld, state, args.delivery, args.day, env.ctx)
+  if not sok then
+    _log(env, "delivery " .. tostring(args.delivery.delivery_id) .. " failed: " .. tostring(result), "error")
+    return { ok = false, reason = "step_failed", detail = tostring(result) }
+  end
+  local wok, werr = pcall(sb2_storage.saveState, env.backend, sb2_storage.marketKey(env.station_id, args.uid), state)
+  if not wok then
+    _log(env, "P0 save failed: " .. tostring(werr), "error")
+    return { ok = false, reason = "save_failed", detail = tostring(werr) }
+  end
+  return { ok = true, result = result, bootstrapped = bootstrapped }
+end
+
+_G["sb2_station_agent"] = sb2_station_agent
+return sb2_station_agent

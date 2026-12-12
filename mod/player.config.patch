@@ -1,0 +1,3 @@
+[
+  { "op": "add", "path": "/genericScriptContexts/sb2_host", "value": "/scripts/sb2_economy_host.lua" }
+]

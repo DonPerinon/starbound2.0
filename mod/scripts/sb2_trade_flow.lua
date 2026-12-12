@@ -248,7 +248,7 @@ end
 
 -- Public API (stable)
 -- Zaregistruje/aktualizuje znamu stanicu. info (vsetko volitelne): world_coords {x,y,z},
--- system_key, home_race, exports {kategorie}, export_items {kategoria = {item,...}}.
+-- system_key, home_race, display_name (citatelny nazov pre UI), exports {kategorie}, export_items {kategoria = {item,...}}.
 function sb2_trade_flow.registerStation(universe, station_id, info)
   _ensure(universe)
   sb2_util.require(type(station_id) == "string" and #station_id > 0, "registerStation: station_id required")
@@ -264,7 +264,7 @@ function sb2_trade_flow.registerStation(universe, station_id, info)
     rec = { station_id = station_id }
     universe.known_stations[#universe.known_stations + 1] = rec
   end
-  for _, key in ipairs({ "world_coords", "system_key", "home_race", "exports", "export_items" }) do
+  for _, key in ipairs({ "world_coords", "system_key", "home_race", "exports", "export_items", "display_name" }) do
     if info[key] ~= nil then rec[key] = sb2_util.deepCopy(info[key]) end
   end
   return rec

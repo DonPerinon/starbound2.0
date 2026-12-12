@@ -135,6 +135,45 @@ assetu) sa umlčia komentárom `sb2-compat-ignore` na tom istom riadku. Zoznam A
 - Pri UI testoch aj screenshot.
 - Verzia FU (`mods/FrackinUniverse/_metadata` alebo Workshop stránka) pri prvom teste.
 
+## 7. Test plan: M5 host glue (ekonomika beží v hre, variant S-B)
+
+Hra nesmie bežať počas `local_dev.py install`. Spusti cez Steam (FU musí byť načítané).
+Log: `python3 tools/local_dev.py log` (riadky `[SB2]`).
+
+Čo je nové: player skript `sb2_economy_host` (patch `mod/player.config.patch`, `genericScriptContexts.sb2_host`)
+drží universe + frakcie v player property, posúva odohraný čas (1 ekonomický deň = 1800 s hrania),
+a na svete s terminálom posiela agentovi (objekt `sb2_market`, unique id `sb2_station_agent`) denné doručenia.
+
+1. Načítaj postavu. V logu pri vstupe do sveta čakaj:
+   - nová postava: `[SB2] host: new universe <uid>` a `[SB2] host: running, uid <uid>, day 0, 0 stations`,
+   - existujúca ekonomika: `[SB2] host: running, uid <uid>, day N, K stations`.
+   Ak namiesto toho vidíš `[SB2] P0 host: ...`, host je zastavený a nič nezapisuje; pošli log.
+2. Polož `sb2_market` (spawnitem) na svet, otvor terminál. V logu: `[SB2_MARKET] ...` bez chýb.
+   Terminál ukáže „Táto stanica ešte nemá trhový stav...“; v logu do pár sekúnd
+   `[SB2] host: station <id> registered (human)` a po doručení
+   `[SB2_MARKET] [SB2] agent <id>: market state created at day 0 (3 items)` a
+   `[SB2] host: station <id> delivered, day 0 (trade 0, events 0, advanced 0)`.
+   Terminál sa po ~6 s sám obnoví (max 3x), potom stlač Obnoviť: tabuľka má 3 položky,
+   spodný riadok ukáže „Ekonomika: deň 0, posledná dodávka deň 0“.
+3. Počkaj/hraj 30 minút (alebo admin: dočasne zníž `tick_realtime_seconds` v `mod/configs/sb2_economy.config`
+   na 60 pred inštaláciou): v logu `[SB2] host: day 1 (ran 1, skipped 0, convoys 0, clock 1800 s)` a pri
+   najbližšom hello (do 30 s, ak si na svete so stanicou) `station <id> delivered, day 1 (... advanced 1)`.
+   Terminál po Obnoviť: „Ekonomika: deň 1, posledná dodávka deň 1“.
+4. Reload: ulož, ukonči hru, spusti, načítaj postavu: `running ... day 1, 1 stations` (nie `new universe`), stav sa nestratil.
+   Toto overí aj, či property prežijú reload (R-RELOAD, doteraz netestované).
+5. Dva svety: polož terminál aj na druhom svete, otvor ho, vráť sa na prvý. Od druhého dňa v logu
+   `convoys N` a doručenia s `trade N` > 0; záložka Frakcie ukáže reálny stav (nie demo), ak je stanica zaregistrovaná.
+6. Admin: tlačidlo Seed demo stále funguje (zapíše demo stav pod uid kľúč, host ho pri ďalšej dodávke posunie na aktuálny deň).
+7. Odolnosť: (a) pri novej postave bez patchu (vymaž `player.config.patch` z inštalácie) terminál ukáže
+   „Ekonomický hostiteľ nebeží (statický režim)“ a log `host register failed`; (b) počas čakania na doručenie
+   opustiť svet (warp) nie je chyba: v logu najviac `warning: ... timed out`, doručenie sa zopakuje a duplicitu
+   zahodí (`duplicate delivery ... ignored`).
+
+Očakávané chyby, ktoré netreba hlásiť: `no station agent on this world` (svet bez terminálu), jednorazové
+`station <id> is not registered in the economy, open its terminal`.
+
+Pošli: log (`[SB2]` riadky), či stav prežil reload (krok 4), či sa uid/stav zhodujú medzi sedeniami, screenshot terminálu.
+
 ## Ďalší krok
 
 Keď bude Remote Control zdieľať priečinok repozitára z tohto počítača, agent spustí
