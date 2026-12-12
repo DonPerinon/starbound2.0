@@ -112,7 +112,9 @@ end
 -- Internal: blokady (event typu blockade z faction_state.events)
 local function _deriveBlockades(day, state, cfg, effect, out)
   for _, ev in ipairs(sb2_faction_state.activeEvents(state, day)) do
-    if ev.type == "blockade" then
+    if ev.type == "blockade" and sb2_faction_state.isInactive(state, ev.faction, cfg.factions_cfg) then
+      -- blokada neaktivnej (odstranenej/retired) frakcie nema ekonomicky efekt (KI-008)
+    elseif ev.type == "blockade" then
       _requireFaction(ev.faction, state, cfg, "blockade event " .. tostring(ev.id))
       sb2_util.require(type(ev.id) == "string", "faction economy: blockade event without id")
       sb2_util.require(type(ev.regional_key) == "string",
@@ -131,7 +133,10 @@ local function _deriveWars(day, state, cfg, effect, out)
   local seen = {}
   for _, id in ipairs(sb2_util.sortedKeys(state.factions)) do
     local enemy = state.factions[id].at_war_with
-    if enemy ~= nil then
+    local fc = cfg.factions_cfg
+    if enemy ~= nil and (sb2_faction_state.isInactive(state, id, fc) or sb2_faction_state.isInactive(state, enemy, fc)) then
+      -- vojna s neaktivnou frakciou nema efekt (KI-008); reconcile ju ukonci
+    elseif enemy ~= nil then
       _requireFaction(enemy, state, cfg, "at_war_with of " .. id)
       local a, b = id, enemy
       if b < a then a, b = b, a end

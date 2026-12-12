@@ -68,4 +68,84 @@ for _, lang in ipairs(langs) do
   t.check(rules.R1 ~= nil and rules.R6 ~= nil, lang .. " has faction rule texts")
 end
 
+-- KI-009: uplna kontrola vsetkych balikov. Jazyky sa objavia z mod/configs/lang/ (nie je
+-- hardcoded zoznam): kazdy balik ma rovnaku sadu klucov ako default jazyk, neprazdne
+-- hodnoty a rovnake format placeholdery (poradie aj typ) per kluc.
+local sb2_config = require("sb2_config")
+local discovered = {}
+for path in pairs(SB2_TEST_CONFIGS) do
+  local code = string.match(path, "^/configs/lang/([^/]+)%.config$")
+  if code then discovered[#discovered + 1] = code end
+end
+table.sort(discovered)
+t.check(#discovered >= 2, "discovered language packs: " .. table.concat(discovered, ","))
+
+-- jazyky z configu = objavene baliky (ziadny balik bez registracie ani naopak)
+local configured = {}
+for _, l in ipairs(langs) do configured[#configured + 1] = l end
+table.sort(configured)
+t.check(table.concat(configured, ",") == table.concat(discovered, ","),
+  "sb2_i18n.config languages (" .. table.concat(configured, ",") .. ") match packs in configs/lang (" .. table.concat(discovered, ",") .. ")")
+
+-- format placeholdery v poradi vyskytu (%% sa ignoruje); Lua string.format nema pozicne argumenty
+local function placeholders(text)
+  local out = {}
+  local i = 1
+  while i <= #text do
+    local c = string.sub(text, i, i)
+    if c == "%" then
+      local spec = string.match(text, "^%%[%-+ #0]*%d*%.?%d*[%a%%]", i)
+      if spec == nil then
+        out[#out + 1] = "INVALID"
+        i = i + 1
+      else
+        if spec ~= "%%" then out[#out + 1] = spec end
+        i = i + #spec
+      end
+    else
+      i = i + 1
+    end
+  end
+  return table.concat(out, " ")
+end
+t.check(placeholders("a %s b %d%% c %5.1f") == "%s %d %5.1f", "placeholder extractor self-check")
+
+local default_lang = require("sb2_config").load("/configs/sb2_i18n.config").default_language
+local packs_by_lang = {}
+for _, lang in ipairs(discovered) do
+  local pack = sb2_config.load("/configs/lang/" .. lang .. ".config")
+  t.check(pack.language == lang, lang .. " pack declares language='" .. tostring(pack.language) .. "'")
+  t.check(type(pack.name) == "string" and pack.name ~= "", lang .. " pack has a name")
+  t.check(type(pack.strings) == "table", lang .. " pack has strings")
+  packs_by_lang[lang] = pack.strings
+end
+local base = packs_by_lang[default_lang]
+t.check(base ~= nil, "default language pack '" .. default_lang .. "' present")
+local function sortedKeys(tbl)
+  local k = {}
+  for key in pairs(tbl) do k[#k + 1] = key end
+  table.sort(k)
+  return k
+end
+for _, lang in ipairs(discovered) do
+  local strings = packs_by_lang[lang]
+  local missing, extra, empty, badfmt = {}, {}, {}, {}
+  for _, key in ipairs(sortedKeys(base)) do
+    if strings[key] == nil then missing[#missing + 1] = key end
+  end
+  for _, key in ipairs(sortedKeys(strings)) do
+    if base[key] == nil then extra[#extra + 1] = key end
+    local v = strings[key]
+    if type(v) ~= "string" or string.match(v, "^%s*$") then
+      empty[#empty + 1] = key
+    elseif base[key] ~= nil and type(base[key]) == "string" and placeholders(v) ~= placeholders(base[key]) then
+      badfmt[#badfmt + 1] = key .. " [" .. placeholders(v) .. " vs " .. default_lang .. " " .. placeholders(base[key]) .. "]"
+    end
+  end
+  t.check(#missing == 0, lang .. " pack misses keys: " .. table.concat(missing, ", "))
+  t.check(#extra == 0, lang .. " pack has extra keys not in " .. default_lang .. ": " .. table.concat(extra, ", "))
+  t.check(#empty == 0, lang .. " pack has empty or non-string values: " .. table.concat(empty, ", "))
+  t.check(#badfmt == 0, lang .. " pack placeholders differ from " .. default_lang .. ": " .. table.concat(badfmt, "; "))
+end
+
 t.finish()

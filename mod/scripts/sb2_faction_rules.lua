@@ -23,6 +23,10 @@ local fstate = sb2_load("sb2_faction_state")
 
 local sb2_faction_rules = {}
 
+-- Public API (stable)
+-- Volitelny log hook: funkcia(string) pre hlasenia zosuladenia frakcii (default: ziadny).
+sb2_faction_rules.log = nil
+
 -- context (vsetko read-only, agregaty pripravi volajuci z DPS universe stavu):
 -- {
 --   stations = { [station_id] = { system_key = "system_1_2_3", world_coords = {x, y, z},
@@ -100,7 +104,7 @@ function sb2_faction_rules.updateInfluence(state, context, cfg, day)
     local row = state.influence[station_id]
     if row == nil then row = {}; state.influence[station_id] = row end
     local owner = fstate.sphereOwner(state, station_id, cfg)
-    for _, faction_id in ipairs(sb2_util.sortedKeys(state.factions)) do
+    for _, faction_id in ipairs(fstate.activeIds(state, cfg)) do
       local trade = 0
       if context.trade_presence and context.trade_presence[station_id] then
         trade = context.trade_presence[station_id][faction_id] or 0
@@ -143,7 +147,8 @@ local function _blockade(state, faction_id, target, cfg, day, cause)
   local victim = target.owner
   local victim_influence = (state.influence[target.station_id] or {})[victim] or 0
   local war = false
-  if victim and victim_influence >= cfg.thresholds.sphere_threshold then
+  -- obet musi byt aktivna frakcia so zaznamom v stave (KI-008), inak blokada bez vojny
+  if victim and victim_influence >= cfg.thresholds.sphere_threshold and fstate.isActive(state, victim, cfg) then
     state.factions[faction_id].at_war_with = victim
     state.factions[victim].at_war_with = faction_id
     war = true
@@ -173,6 +178,8 @@ end
 -- { rule = "R4", type = "BLOCKADE", target = station_id | nil, expires_day = n | nil }
 function sb2_faction_rules.evaluate(state, faction_id, context, cfg, day)
   local f = state.factions[faction_id]
+  sb2_util.require(f ~= nil and fstate.isActive(state, faction_id, cfg),
+    "evaluate: faction '" .. tostring(faction_id) .. "' is not active (unknown or retired)")
   local th = cfg.thresholds
   f.hunger = sb2_faction_rules.hunger(state, faction_id, context, cfg)
   local inputs = { hunger = f.hunger, hunger_threshold = th.hunger_threshold, aggression = f.aggression,
@@ -247,9 +254,12 @@ end
 function sb2_faction_rules.dayTick(state, context, cfg, day)
   sb2_util.require(type(context) == "table" and type(context.stations) == "table", "dayTick: context.stations required")
   state.day = day
+  -- zosuladenie s configom (KI-008): nove frakcie dostanu zaznam, odstranene sa retirnu
+  -- a ich vojny/blokady sa ukoncia; dovod ide do state.reconcile_history
+  fstate.reconcile(state, cfg, day, sb2_faction_rules.log)
   sb2_faction_rules.updateInfluence(state, context, cfg, day)
   local actions = {}
-  local ids = sb2_util.sortedKeys(state.factions)
+  local ids = fstate.activeIds(state, cfg)
   for i = 1, #ids do
     local f = state.factions[ids[i]]
     if f.at_war_with ~= nil then f.war_days = f.war_days + 1 end

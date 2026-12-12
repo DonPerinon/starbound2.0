@@ -126,9 +126,12 @@ local function _systemShares(state, stations, fcfg)
       for faction_id, v in pairs(row) do
         sb2_util.require(type(v) == "number" and v >= 0,
           "faction view: bad influence value for " .. rec.station_id .. "/" .. tostring(faction_id))
-        sb2_util.require(fcfg.factions[faction_id] ~= nil,
+        -- frakcia odstranena z configu / retired: vplyv ostava v stave ako historia, view ho nezobrazi (KI-008)
+        sb2_util.require(fcfg.factions[faction_id] ~= nil or state.factions[faction_id] ~= nil,
           "faction view: unknown faction '" .. tostring(faction_id) .. "' in influence of " .. rec.station_id)
-        sys.sum[faction_id] = (sys.sum[faction_id] or 0) + v
+        if sb2_faction_state.isActive(state, faction_id, fcfg) then
+          sys.sum[faction_id] = (sys.sum[faction_id] or 0) + v
+        end
       end
     end
   end
@@ -143,11 +146,11 @@ local function _systemShares(state, stations, fcfg)
 end
 
 -- Internal: aktivne blokady zoskupene podla systemu (pre tag v riadku systemu)
-local function _blockadesBySystem(events)
+local function _blockadesBySystem(events, state, fcfg)
   local by = {}
   for i = 1, #events do
     local ev = events[i]
-    if ev.type == "blockade" then
+    if ev.type == "blockade" and sb2_faction_state.isActive(state, ev.faction, fcfg) then
       by[ev.regional_key] = by[ev.regional_key] or {}
       table.insert(by[ev.regional_key], ev.faction)
     end
@@ -204,7 +207,9 @@ local function _blockadeRows(events, day, state, fcfg, cfg, translate)
   local rows = {}
   for i = 1, #events do
     local ev = events[i]
-    if ev.type == "blockade" then
+    if ev.type == "blockade" and sb2_faction_state.isInactive(state, ev.faction, fcfg) then
+      -- blokada odstranenej/retired frakcie sa nezobrazuje (KI-008)
+    elseif ev.type == "blockade" then
       sb2_util.require(type(ev.id) == "string", "faction view: blockade event without id")
       sb2_util.require(type(ev.regional_key) == "string", "faction view: blockade " .. ev.id .. " has no regional_key")
       local name = _name(ev.faction, fcfg, translate, "blockade " .. ev.id)
@@ -237,7 +242,9 @@ local function _warRows(state, fcfg, cfg, translate)
   local seen, rows = {}, {}
   for _, id in ipairs(sb2_util.sortedKeys(state.factions)) do
     local enemy = state.factions[id].at_war_with
-    if enemy ~= nil then
+    if enemy ~= nil and (sb2_faction_state.isInactive(state, id, fcfg) or sb2_faction_state.isInactive(state, enemy, fcfg)) then
+      -- vojna s neaktivnou frakciou sa nezobrazuje (KI-008)
+    elseif enemy ~= nil then
       sb2_util.require(state.factions[enemy] ~= nil, "faction view: at_war_with of " .. id .. " is unknown faction '" .. tostring(enemy) .. "'")
       local a, b = id, enemy
       if b < a then a, b = b, a end
@@ -298,7 +305,7 @@ function sb2_faction_view.build(state, stations, day, fcfg, cfg, translate)
 
   local events = sb2_faction_state.activeEvents(state, day)
   local systems, skipped = _systemShares(state, stations, fcfg)
-  local by_system = _blockadesBySystem(events)
+  local by_system = _blockadesBySystem(events, state, fcfg)
   local rows = {}
   for _, key in ipairs(sb2_util.sortedKeys(systems)) do
     rows[#rows + 1] = _systemRow(key, systems[key], by_system[key], state, fcfg, cfg, translate)

@@ -43,6 +43,112 @@ function sb2_faction_state.new(day, cfg)
 end
 
 -- Public API (stable)
+-- Je frakcia aktivna? Aktivna = je v configu a nie je retired v stave. Frakcia chybajuca
+-- v stave (pridana do configu, este nezosuladena) je aktivna; reconcile ju doplni.
+-- Pravidla, ekonomika a view pracuju iba s aktivnymi frakciami (KI-008).
+function sb2_faction_state.isActive(state, faction_id, cfg)
+  if type(faction_id) ~= "string" or cfg.factions[faction_id] == nil then return false end
+  local f = state.factions and state.factions[faction_id]
+  return not (f ~= nil and f.retired == true)
+end
+
+-- Public API (stable)
+-- Frakcia, ktoru stav pozna, ale je neaktivna (odstranena z configu alebo retired).
+-- Rozdiel oproti uplne neznamej frakcii (ta je chyba dat a spadne s "unknown faction").
+function sb2_faction_state.isInactive(state, faction_id, cfg)
+  return state.factions ~= nil and state.factions[faction_id] ~= nil
+    and not sb2_faction_state.isActive(state, faction_id, cfg)
+end
+
+-- Public API (stable)
+-- Zoradene id aktivnych frakcii v stave (pre cyklus pravidiel).
+function sb2_faction_state.activeIds(state, cfg)
+  local out = {}
+  for _, id in ipairs(sb2_util.sortedKeys(state.factions)) do
+    if sb2_faction_state.isActive(state, id, cfg) then out[#out + 1] = id end
+  end
+  return out
+end
+
+-- Internal: zapis do histórie zosuladenia (max 20 poslednych) a do logu
+local RECONCILE_HISTORY_MAX = 20
+local function _note(state, change, log)
+  state.reconcile_history = state.reconcile_history or {}
+  local h = state.reconcile_history
+  h[#h + 1] = change
+  while #h > RECONCILE_HISTORY_MAX do table.remove(h, 1) end
+  if log then
+    log(string.format("faction reconcile: %s %s (day %s, %s)", change.action, change.faction,
+      tostring(change.day), tostring(change.reason)))
+  end
+end
+
+-- Internal: ukonci vojny a blokady retired frakcie, bez straty historie
+local function _endRetired(state, faction_id, day)
+  local f = state.factions[faction_id]
+  local enemy_id = f.at_war_with
+  if enemy_id ~= nil then
+    local enemy = state.factions[enemy_id]
+    if enemy ~= nil and enemy.at_war_with == faction_id then
+      enemy.at_war_with = nil
+      enemy.war_days = 0
+    end
+  end
+  f.at_war_with = nil
+  f.war_days = 0
+  f.aggression = 0
+  f.planned_action, f.motivation, f.next_rule_preview, f.last_rule = nil, nil, nil, nil
+  for i = 1, #state.events do
+    local ev = state.events[i]
+    if ev.type == "blockade" and ev.faction == faction_id and ev.expires_day > day then
+      ev.expires_day = day
+      ev.ended_by = "faction_retired"
+    end
+  end
+end
+
+-- Public API (stable)
+-- Zosuladi ulozeny stav s configom frakcii (KI-008). Idempotentne, vola sa pri nacitani
+-- stavu a na zaciatku kazdeho day ticku. (1) frakcia v configu bez zaznamu = novy default
+-- zaznam; (2) frakcia v stave bez configu = retired (zaznam, vplyv a eventy ostavaju ako
+-- historia, vojny a blokady sa ukoncia, retired_reason = "removed_from_config");
+-- (3) retired frakcia, ktora sa v configu vratila = znovu aktivna (default stav).
+-- Vracia zoznam zmien { faction, action = "added"|"retired"|"reactivated", day, reason };
+-- log = volitelna funkcia(string). Schema ostava v1 (nove polia su volitelne).
+function sb2_faction_state.reconcile(state, cfg, day, log)
+  sb2_util.require(type(state) == "table" and type(state.factions) == "table", "reconcile: bad faction state")
+  sb2_util.require(type(cfg) == "table" and type(cfg.factions) == "table", "reconcile: factions config required")
+  day = day or state.day or 0
+  local changes = {}
+  local function record(id, action, reason)
+    local c = { faction = id, action = action, day = day, reason = reason }
+    changes[#changes + 1] = c
+    _note(state, c, log)
+  end
+  for _, id in ipairs(sb2_util.sortedKeys(cfg.factions)) do
+    local f = state.factions[id]
+    if f == nil then
+      state.factions[id] = sb2_faction_state.newFaction()
+      record(id, "added", "present_in_config")
+    elseif f.retired == true then
+      state.factions[id] = sb2_faction_state.newFaction()
+      record(id, "reactivated", "back_in_config")
+    end
+  end
+  for _, id in ipairs(sb2_util.sortedKeys(state.factions)) do
+    local f = state.factions[id]
+    if cfg.factions[id] == nil and f.retired ~= true then
+      _endRetired(state, id, day)
+      f.retired = true
+      f.retired_day = day
+      f.retired_reason = "removed_from_config"
+      record(id, "retired", "removed_from_config")
+    end
+  end
+  return changes
+end
+
+-- Public API (stable)
 function sb2_faction_state.newFaction()
   return {
     aggression = 0, hunger = 0, at_war_with = nil, war_days = 0,
@@ -88,6 +194,10 @@ function sb2_faction_state.seedStation(state, station_id, race, cfg)
   local faction_id = sb2_faction_state.factionForRace(race, cfg)
   if faction_id then
     state.influence[station_id][faction_id] = cfg.initial_influence_by_race
+    -- frakcia pridana do configu po vzniku stavu: zaznam doplni hned (KI-008)
+    if state.factions[faction_id] == nil then
+      state.factions[faction_id] = sb2_faction_state.newFaction()
+    end
   end
   return true
 end
@@ -110,7 +220,10 @@ function sb2_faction_state.sphereOwner(state, station_id, cfg)
   if row == nil then return nil end
   local best, best_value = nil, cfg.thresholds.sphere_threshold
   for _, faction_id in ipairs(sb2_util.sortedKeys(row)) do
-    if row[faction_id] > best_value or (row[faction_id] == best_value and best ~= nil and faction_id < best) then
+    -- neaktivna (odstranena/retired) frakcia sfera nevlastni (KI-008)
+    if not sb2_faction_state.isActive(state, faction_id, cfg) then
+      -- preskocit
+    elseif row[faction_id] > best_value or (row[faction_id] == best_value and best ~= nil and faction_id < best) then
       best, best_value = faction_id, row[faction_id]
     elseif row[faction_id] == best_value and best == nil and row[faction_id] >= cfg.thresholds.sphere_threshold then
       best = faction_id
@@ -178,7 +291,7 @@ function sb2_faction_state.toModifiers(state, system_key, day, cfg)
   local blockades = sb2_faction_state.activeEvents(state, day, "blockade")
   for i = 1, #blockades do
     local ev = blockades[i]
-    if ev.regional_key == system_key then
+    if ev.regional_key == system_key and sb2_faction_state.isActive(state, ev.faction, cfg) then
       out[#out + 1] = { type = "regional_event", label = "blockade_" .. ev.faction,
         magnitude = cfg.effects.blockade_price_modifier, categories = { "*" }, day = day, expires_day = ev.expires_day }
     end
@@ -186,13 +299,14 @@ function sb2_faction_state.toModifiers(state, system_key, day, cfg)
   local seen = {}
   for _, faction_id in ipairs(sb2_util.sortedKeys(state.factions)) do
     local enemy = state.factions[faction_id].at_war_with
-    if enemy then
+    if enemy and state.factions[enemy] ~= nil and sb2_faction_state.isActive(state, faction_id, cfg)
+        and sb2_faction_state.isActive(state, enemy, cfg) then
       local a, b = faction_id, enemy
       if b < a then a, b = b, a end
       local label = "war_" .. a .. "_" .. b
       if not seen[label] then
         seen[label] = true
-        local expires = day + (cfg.thresholds.max_war_days - math.max(state.factions[a].war_days, state.factions[b] and state.factions[b].war_days or 0))
+        local expires = day + (cfg.thresholds.max_war_days - math.max(state.factions[a].war_days, state.factions[b].war_days or 0))
         out[#out + 1] = { type = "global_event", label = label,
           magnitude = cfg.effects.war_global_modifier, categories = { "*" }, day = day, expires_day = math.max(expires, day + 1) }
       end
