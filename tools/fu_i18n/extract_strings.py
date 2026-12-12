@@ -46,6 +46,11 @@ SUBTREE_DIRS = ("/dialog/",)
 LETTERS_RE = re.compile(r"[A-Za-z]{2}")
 
 
+def has_letter(value):
+    """Placeholders such as "0", "%" or "-" in tooltip labels are not translatable."""
+    return any(c.isalpha() for c in value)
+
+
 def is_text_key(key):
     return key in FIELDS or key in TEXT_KEYS or bool(DESCRIPTION_KEY_RE.search(key))
 
@@ -100,7 +105,7 @@ def escape_pointer(token):
 def collect_strings(node, pointer, out, sentences_only):
     """All non-empty strings in a value (string, or nested lists/dicts of strings)."""
     if isinstance(node, str):
-        if node.strip() and (not sentences_only or is_sentence(node)):
+        if has_letter(node) and (not sentences_only or is_sentence(node)):
             out.append((pointer, node))
     elif isinstance(node, list):
         for i, value in enumerate(node):

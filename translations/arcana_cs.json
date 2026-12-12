@@ -1010,11 +1010,6 @@
    "en": "Structure of The Workshop",
    "status": "draft"
   },
-  "/interface/arcana/arcana_aurea_crafting_2/arcana_aurea_crafting_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_aurea_crafting_2/arcana_aurea_crafting_2.config|/paneLayout/lblTitle/value": {
    "cs": " Výměna odznaků",
    "en": " Badge Exchange",
@@ -1023,11 +1018,6 @@
   "/interface/arcana/arcana_aurea_crafting_2/arcana_aurea_crafting_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_aurea_crafting_2/arcana_aurea_crafting_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_auto/assembler.config|/gui/lblText/value": {
@@ -1220,11 +1210,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_1.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -1268,16 +1253,6 @@
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_2.config|/paneLayout/lblProduct/value": {
@@ -1328,16 +1303,6 @@
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_3.config|/paneLayout/lblProduct/value": {
@@ -1393,16 +1358,6 @@
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_4.config|/paneLayout/lblProduct/value": {
@@ -1465,16 +1420,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_exousia_crafting_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_anvil/arcana_exousia_crafting_2.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -1493,11 +1438,6 @@
   "/interface/arcana/arcana_crafting_anvil/arcana_exousia_crafting_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_anvil/arcana_exousia_crafting_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/lblButton1/value": {
@@ -1525,11 +1465,6 @@
    "en": "Blocks",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Výroba základního gilteňského vybavení.^reset;",
    "en": " ^orange;Basic Gilten equipment crafting.^reset;",
@@ -1543,11 +1478,6 @@
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_2.config|/paneLayout/lblButton1/value": {
@@ -1575,11 +1505,6 @@
    "en": "Blocks",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_2.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Výroba pokročilého gilteňského vybavení.^reset;",
    "en": " ^orange;Advanced Gilten equipment crafting.^reset;",
@@ -1595,19 +1520,9 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_aurea_1/specialarmor.config|/paneLayout/lblButton1/value": {
    "cs": "Zbroj",
    "en": "Armor",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_aurea_1/specialarmor.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/specialarmor.config|/paneLayout/lblTitle/value": {
@@ -1618,11 +1533,6 @@
   "/interface/arcana/arcana_crafting_aurea_1/specialarmor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_aurea_1/specialarmor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_2.config|/paneLayout/lblButton1/value": {
@@ -1655,11 +1565,6 @@
    "en": "Drinks",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_2.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -1678,11 +1583,6 @@
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/lblButton1/value": {
@@ -1715,11 +1615,6 @@
    "en": "Drinks",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -1738,11 +1633,6 @@
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_4.config|/paneLayout/lblButton1/value": {
@@ -1775,11 +1665,6 @@
    "en": "Drinks",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_4.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -1800,16 +1685,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_1.config|/paneLayout/lblTitle/value": {
    "cs": " Kosmický oltář",
    "en": " Cosmic Altar",
@@ -1818,16 +1693,6 @@
   "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_2.config|/paneLayout/lblTitle/value": {
@@ -1840,16 +1705,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_cosmicAltar/arcana_crafting_cosmicAltar_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_1.config|/paneLayout/lblTitle/value": {
    "cs": " Dřevěný extraktor esence",
    "en": " Wooden Essence Extractor",
@@ -1858,16 +1713,6 @@
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_2.config|/paneLayout/lblTitle/value": {
@@ -1880,16 +1725,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_3.config|/paneLayout/lblTitle/value": {
    "cs": " Moderní extraktor esence",
    "en": " Modern Essence Extractor",
@@ -1898,16 +1733,6 @@
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_4.config|/paneLayout/lblTitle/value": {
@@ -1920,11 +1745,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_2.config|/paneLayout/lblButton1/value": {
    "cs": "Tavení rud",
    "en": "Ore Smelting",
@@ -1933,11 +1753,6 @@
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_2.config|/paneLayout/lblButton2/value": {
    "cs": "Tavení materiálů",
    "en": "Material Smelting",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_2.config|/paneLayout/lblProduct/value": {
@@ -1960,11 +1775,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_3.config|/paneLayout/lblButton1/value": {
    "cs": "Tavení rud",
    "en": "Ore Smelting",
@@ -1973,11 +1783,6 @@
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_3.config|/paneLayout/lblButton2/value": {
    "cs": "Tavení materiálů",
    "en": "Material Smelting",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_3.config|/paneLayout/lblProduct/value": {
@@ -2000,11 +1805,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_4.config|/paneLayout/lblButton1/value": {
    "cs": "Tavení rud",
    "en": "Ore Smelting",
@@ -2013,11 +1813,6 @@
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_4.config|/paneLayout/lblButton2/value": {
    "cs": "Tavení materiálů",
    "en": "Material Smelting",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_4.config|/paneLayout/lblProduct/value": {
@@ -2040,11 +1835,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_1.config|/paneLayout/lblButton1/value": {
    "cs": "Obecná výroba",
    "en": "General Crafting",
@@ -2063,11 +1853,6 @@
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_1.config|/paneLayout/lblButton4/value": {
    "cs": "Postup",
    "en": "Progression",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_1.config|/paneLayout/lblProduct/value": {
@@ -2090,11 +1875,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_2.config|/paneLayout/lblButton1/value": {
    "cs": "Obecná výroba",
    "en": "General Crafting",
@@ -2113,11 +1893,6 @@
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_2.config|/paneLayout/lblButton4/value": {
    "cs": "Postup",
    "en": "Progression",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_2.config|/paneLayout/lblProduct/value": {
@@ -2140,11 +1915,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_3.config|/paneLayout/lblButton1/value": {
    "cs": "Obecná výroba",
    "en": "General Crafting",
@@ -2163,11 +1933,6 @@
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_3.config|/paneLayout/lblButton4/value": {
    "cs": "Postup",
    "en": "Progression",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_3.config|/paneLayout/lblProduct/value": {
@@ -2190,11 +1955,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_4.config|/paneLayout/lblButton1/value": {
    "cs": "Obecná výroba",
    "en": "General Crafting",
@@ -2215,11 +1975,6 @@
    "en": "Progression",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_4.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -2238,11 +1993,6 @@
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_main/arcana_crafting_main_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_3.config|/paneLayout/lblButton1/value": {
@@ -2275,11 +2025,6 @@
    "en": "Automation",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_3.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -2298,11 +2043,6 @@
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_4.config|/paneLayout/lblButton1/value": {
@@ -2335,11 +2075,6 @@
    "en": "Automation",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_4.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -2360,16 +2095,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_trading/contribhats.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_trading/contribhats.config|/paneLayout/lblTitle/value": {
    "cs": " Kloboukárna",
    "en": " Hat Shop",
@@ -2378,16 +2103,6 @@
   "/interface/arcana/arcana_crafting_trading/contribhats.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_trading/contribhats.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_trading/syntek.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_trading/syntek.config|/paneLayout/lblTitle/value": {
@@ -2400,16 +2115,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_trading/syntek.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_trading/titancorp.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_trading/titancorp.config|/paneLayout/lblTitle/value": {
    "cs": " Kreditní obchod Titancorp",
    "en": " Titancorp Credit Shop",
@@ -2418,11 +2123,6 @@
   "/interface/arcana/arcana_crafting_trading/titancorp.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_trading/titancorp.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/lblButton1/value": {
@@ -2443,11 +2143,6 @@
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/lblButton4/value": {
    "cs": "Různý nábytek",
    "en": "Misc Furniture",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/lblProduct/value": {
@@ -2480,11 +2175,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/lblButton1/value": {
    "cs": "Výrobní stanice",
    "en": "Crafting Stations",
@@ -2503,11 +2193,6 @@
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/lblButton4/value": {
    "cs": "Různý nábytek",
    "en": "Misc Furniture",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/lblProduct/value": {
@@ -2540,11 +2225,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/lblButton1/value": {
    "cs": "Výrobní stanice",
    "en": "Crafting Stations",
@@ -2563,11 +2243,6 @@
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/lblButton4/value": {
    "cs": "Různý nábytek",
    "en": "Misc Furniture",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/lblProduct/value": {
@@ -2600,16 +2275,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/arcana_exousia_crafting_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/arcana_exousia_crafting_1.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Pracovna pro výrobu nábytku a bloků!^reset;",
    "en": " ^orange;A workstation for crafting furniture and blocks!^reset;",
@@ -2623,16 +2288,6 @@
   "/interface/arcana/arcana_crafting_workbench/arcana_exousia_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/arcana_exousia_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/astral.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/astral.config|/paneLayout/lblSubtitle/value": {
@@ -2650,16 +2305,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/astral.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/bleuark.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/bleuark.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Pracovna pro výrobu nábytku a bloků!^reset;",
    "en": " ^orange;A workstation for crafting furniture and blocks!^reset;",
@@ -2673,16 +2318,6 @@
   "/interface/arcana/arcana_crafting_workbench/bleuark.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/bleuark.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/horizon.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/horizon.config|/paneLayout/lblSubtitle/value": {
@@ -2700,16 +2335,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/horizon.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/lunar.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/lunar.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Pracovna pro výrobu nábytku a bloků!^reset;",
    "en": " ^orange;A workstation for crafting furniture and blocks!^reset;",
@@ -2723,16 +2348,6 @@
   "/interface/arcana/arcana_crafting_workbench/lunar.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/lunar.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/luye.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/luye.config|/paneLayout/lblSubtitle/value": {
@@ -2750,16 +2365,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/luye.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/misc.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/misc.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Tiskárna pro výrobu moderního nábytku a různých dekorací.^reset;",
    "en": " ^orange;A printer for making modern furniture and misc decorative items.^reset;",
@@ -2775,11 +2380,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/misc.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_2.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -2788,11 +2388,6 @@
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_2.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_2.config|/paneLayout/lblTitle/value": {
@@ -2805,11 +2400,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_3.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -2818,11 +2408,6 @@
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_3.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_3.config|/paneLayout/lblTitle/value": {
@@ -2835,11 +2420,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_4.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -2848,11 +2428,6 @@
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_4.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_4.config|/paneLayout/lblTitle/value": {
@@ -2865,11 +2440,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_exousia_crafting_1.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -2880,11 +2450,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_exousia_crafting_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_exousia_crafting_1.config|/paneLayout/lblTitle/value": {
    "cs": " Pracovna Exousie",
    "en": " Exousia Workstation",
@@ -2893,16 +2458,6 @@
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_exousia_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/misc/arcana_exousia_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/monarch.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/monarch.config|/paneLayout/lblSubtitle/value": {
@@ -2920,16 +2475,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/monarch.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/orion.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/orion.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Pracovna pro výrobu nábytku a bloků!^reset;",
    "en": " ^orange;A workstation for crafting furniture and blocks!^reset;",
@@ -2943,16 +2488,6 @@
   "/interface/arcana/arcana_crafting_workbench/orion.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/orion.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/scorpio.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/scorpio.config|/paneLayout/lblSubtitle/value": {
@@ -2970,16 +2505,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/arcana/arcana_crafting_workbench/scorpio.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/workshop.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_crafting_workbench/workshop.config|/paneLayout/lblSubtitle/value": {
    "cs": " ^orange;Pracovna pro výrobu nábytku a bloků!^reset;",
    "en": " ^orange;A workstation for crafting furniture and blocks!^reset;",
@@ -2993,11 +2518,6 @@
   "/interface/arcana/arcana_crafting_workbench/workshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_crafting_workbench/workshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_spectwing/arcana_spectwing_1.config|/paneLayout/lblButton1/value": {
@@ -3025,11 +2545,6 @@
    "en": "Materials",
    "status": "draft"
   },
-  "/interface/arcana/arcana_spectwing/arcana_spectwing_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_spectwing/arcana_spectwing_1.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -3048,11 +2563,6 @@
   "/interface/arcana/arcana_spectwing/arcana_spectwing_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_spectwing/arcana_spectwing_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/arcana/arcana_spectwing/arcana_spectwing_2.config|/paneLayout/lblButton1/value": {
@@ -3080,11 +2590,6 @@
    "en": "Materials",
    "status": "draft"
   },
-  "/interface/arcana/arcana_spectwing/arcana_spectwing_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/arcana/arcana_spectwing/arcana_spectwing_2.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÝ MATERIÁL",
    "en": "MAT. AVAILABLE",
@@ -3103,11 +2608,6 @@
   "/interface/arcana/arcana_spectwing/arcana_spectwing_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/arcana/arcana_spectwing/arcana_spectwing_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/confirmation/arcana_confirmation_teleport.config|/desertstart/subtitle": {
@@ -3370,11 +2870,6 @@
    "en": "Found in Solar Corridors.",
    "status": "draft"
   },
-  "/interface/scripted/arcana_books/bosses.config|/bosses/8/description": {
-   "cs": "???",
-   "en": "???",
-   "status": "draft"
-  },
   "/interface/scripted/arcana_byos/arcana_byos.config|/gui/lblDescription/value": {
    "cs": "Změň svou loď na přizpůsobitelnou verzi BYOS.",
    "en": "Change your ship into a customizable BYOS version.",
@@ -3440,11 +2935,6 @@
    "en": "REQUIRED ITEMS",
    "status": "draft"
   },
-  "/interface/scripted/arcana_lockedDoor/arcana_lockedDoor.config|/gui/costLabel/value": {
-   "cs": "0 / --",
-   "en": "0 / --",
-   "status": "draft"
-  },
   "/interface/scripted/arcana_lockedDoor/arcana_lockedDoor.config|/gui/windowtitle/subtitle": {
    "cs": "Odemkni klíčovými předměty.",
    "en": "Unlock with key items.",
@@ -3508,26 +2998,6 @@
   "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lblTitle/value": {
    "cs": "^orange;Úroveň Hledače^reset;",
    "en": "^orange;Seeker Level^reset;",
-   "status": "draft"
-  },
-  "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lbl_heartamount/value": {
-   "cs": "6",
-   "en": "6",
-   "status": "draft"
-  },
-  "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lbl_statenergy/value": {
-   "cs": "+99",
-   "en": "+99",
-   "status": "draft"
-  },
-  "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lbl_stathealth/value": {
-   "cs": "+99",
-   "en": "+99",
-   "status": "draft"
-  },
-  "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lbl_statpower/value": {
-   "cs": "+99",
-   "en": "+99",
    "status": "draft"
   },
   "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lbl_upgrade/value": {
@@ -3705,41 +3175,6 @@
    "en": "  Mech Assembly Station",
    "status": "draft"
   },
-  "/interface/tooltips/arcana_armorbig.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_base_ancient.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_base_blue.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_base_generic.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_base_item.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_base_purple.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_baseaugment.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/arcana_blastrifle.tooltip|/damagePerShotTitleLabel/value": {
    "cs": "Poškození:",
    "en": "Damage:",
@@ -3754,11 +3189,6 @@
    "cs": "tree",
    "en": "tree",
    "status": "draft"
-  },
-  "/interface/tooltips/arcana_blueprint.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/tooltips/arcana_bow.tooltip|/energyPerShotTitleLabel/value": {
    "cs": "Kadence:",
@@ -3779,11 +3209,6 @@
    "cs": "tree",
    "en": "tree",
    "status": "draft"
-  },
-  "/interface/tooltips/arcana_food.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/tooltips/arcana_gun.tooltip|/critDamageTitleLabel/value": {
    "cs": "^shadow;Krit. poš.^reset;",
@@ -3905,16 +3330,6 @@
    "en": "Firing Rate:",
    "status": "draft"
   },
-  "/interface/tooltips/arcana_relic.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/arcana_seed.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/arcana_shield.tooltip|/cooldownTitleLabel/value": {
    "cs": "Zotavení:",
    "en": "Cooldown:",
@@ -4015,11 +3430,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_astral_crafting_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_astral_crafting_1.config|/paneLayout/lblTitle/value": {
    "cs": " Astroneerův stůl",
    "en": " Astroneer's Table",
@@ -4028,11 +3438,6 @@
   "/interface/windowconfig/arcana_astral_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_astral_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_contractstore.config|/paneLayout/btnCraft/caption": {
@@ -4048,11 +3453,6 @@
   "/interface/windowconfig/arcana_contractstore.config|/paneLayout/lblFilters/value": {
    "cs": "^#b9b5b2;FILTRY",
    "en": "^#b9b5b2;FILTERS",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_contractstore.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_contractstore.config|/paneLayout/lblProduct/value": {
@@ -4073,11 +3473,6 @@
   "/interface/windowconfig/arcana_contractstore.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_contractstore.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_anvil_1.config|/paneLayout/btnCraft/caption": {
@@ -4120,11 +3515,6 @@
    "en": "^#3dacc1;T6^reset;",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_anvil_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_anvil_1.config|/paneLayout/lblTitle/value": {
    "cs": " Elementální kovadlina",
    "en": " Elemental Anvil",
@@ -4133,11 +3523,6 @@
   "/interface/windowconfig/arcana_crafting_anvil_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_anvil_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_anvil_2.config|/paneLayout/btnCraft/caption": {
@@ -4185,11 +3570,6 @@
    "en": "^#3dacc1;T7^reset;",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_anvil_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_anvil_2.config|/paneLayout/lblTitle/value": {
    "cs": " Arcaniová kovadlina",
    "en": " Arcanium Anvil",
@@ -4198,11 +3578,6 @@
   "/interface/windowconfig/arcana_crafting_anvil_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_anvil_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_anvil_3.config|/paneLayout/btnCraft/caption": {
@@ -4255,11 +3630,6 @@
    "en": "^#a43dc1;T8^reset;",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_anvil_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_anvil_3.config|/paneLayout/lblTitle/value": {
    "cs": " Orionský fabrikátor",
    "en": " Orion Fabricator",
@@ -4268,11 +3638,6 @@
   "/interface/windowconfig/arcana_crafting_anvil_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_anvil_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_augment_4.config|/paneLayout/btnCraft/caption": {
@@ -4285,11 +3650,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_augment_4.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_augment_4.config|/paneLayout/lblTitle/value": {
    "cs": " Zlatá augmentační stanice",
    "en": " Aureate Augment Station",
@@ -4298,11 +3658,6 @@
   "/interface/windowconfig/arcana_crafting_augment_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_augment_4.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_vendor_5.config|/paneLayout/btnCraft/caption": {
@@ -4315,11 +3670,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_vendor_5.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_vendor_5.config|/paneLayout/lblTitle/value": {
    "cs": " Směnárna esencí",
    "en": " Essence Exchange",
@@ -4328,11 +3678,6 @@
   "/interface/windowconfig/arcana_crafting_vendor_5.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_vendor_5.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_vendor_6.config|/paneLayout/btnCraft/caption": {
@@ -4365,11 +3710,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_vendor_6.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_vendor_6.config|/paneLayout/windowtitle/subtitle": {
    "cs": " ^#b9b5b2;Obchod s nábytkem",
    "en": " ^#b9b5b2;Furniture Store",
@@ -4390,11 +3730,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_workbench_2.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_workbench_2.config|/paneLayout/lblTitle/value": {
    "cs": " Arcaniová pracovna",
    "en": " Arcanium Workstation",
@@ -4403,11 +3738,6 @@
   "/interface/windowconfig/arcana_crafting_workbench_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_workbench_2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_workbench_3.config|/paneLayout/btnCraft/caption": {
@@ -4420,11 +3750,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_crafting_workbench_3.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_crafting_workbench_3.config|/paneLayout/lblTitle/value": {
    "cs": " Pracovna Orionu",
    "en": " Orion Workstation",
@@ -4433,11 +3758,6 @@
   "/interface/windowconfig/arcana_crafting_workbench_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_crafting_workbench_3.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/btnCraft/caption": {
@@ -4450,11 +3770,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/lblTitle/value": {
    "cs": " Luye – čajovna",
    "en": " Luye Tea Brewer",
@@ -4463,11 +3778,6 @@
   "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_portraitconfirmation.config|/paneLayout/cancel/caption": {
@@ -4490,11 +3800,6 @@
    "en": "Buy",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/buySellTabs/tabs/0/children/lblBuyTotal/value": {
-   "cs": "999999",
-   "en": "999999",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/buySellTabs/tabs/0/children/lblBuyTotalCaption/value": {
    "cs": "CELKOVÁ CENA",
    "en": "TOTAL COST",
@@ -4505,19 +3810,9 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/buySellTabs/tabs/0/children/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/buySellTabs/tabs/1/children/btnSell/caption": {
    "cs": "Prodat",
    "en": "Sell",
-   "status": "draft"
-  },
-  "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/buySellTabs/tabs/1/children/lblSellTotal/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/buySellTabs/tabs/1/children/lblSellTotalCaption/value": {
@@ -4545,11 +3840,6 @@
    "en": "Stop",
    "status": "draft"
   },
-  "/interface/windowconfig/elemental_crafting_1.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/elemental_crafting_1.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -4568,11 +3858,6 @@
   "/interface/windowconfig/elemental_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/elemental_crafting_1.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/items/active/arcana_atlas/arcana_atlas.activeitem|/description": {
@@ -6855,11 +6140,6 @@
    "en": "^#847d8b;Retribution^reset;",
    "status": "draft"
   },
-  "/items/active/weapons/horizon_weapons/horizon_katana_1_npc/horizon_katana_1_npc.activeitem|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/items/active/weapons/horizon_weapons/horizon_katana_1_npc/horizon_katana_1_npc.activeitem|/shortdescription": {
    "cs": "^#847d8b;Lament^reset;",
    "en": "^#847d8b;Lament^reset;",
@@ -6908,11 +6188,6 @@
   "/items/active/weapons/horizon_weapons/horizon_rocketLauncher_1/horizon_rocketLauncher_1.activeitem|/shortdescription": {
    "cs": "^#847d8b;Thunderblast^reset;",
    "en": "^#847d8b;Thunderblast^reset;",
-   "status": "draft"
-  },
-  "/items/active/weapons/horizon_weapons/horizon_scythe_1/horizon_scythe_1.activeitem|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_scythe_1/horizon_scythe_1.activeitem|/shortdescription": {
@@ -20250,11 +19525,6 @@
    "en": "Electric Golem",
    "status": "draft"
   },
-  "/monsters/arcana_monsters/arcana_monster_envy/arcana_monster_envy.monstertype|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/monsters/arcana_monsters/arcana_monster_envy/arcana_monster_envy.monstertype|/shortdescription": {
    "cs": "Envy",
    "en": "Envy",
@@ -20285,11 +19555,6 @@
    "en": "Fairi",
    "status": "draft"
   },
-  "/monsters/arcana_monsters/arcana_monster_fear/arcana_monster_fear.monstertype|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/monsters/arcana_monsters/arcana_monster_fear/arcana_monster_fear.monstertype|/shortdescription": {
    "cs": "Envy",
    "en": "Envy",
@@ -20303,11 +19568,6 @@
   "/monsters/arcana_monsters/arcana_monster_fleshcrawler/arcana_monster_fleshcrawler.monstertype|/shortdescription": {
    "cs": "Masový lezec",
    "en": "Flesh Crawler",
-   "status": "draft"
-  },
-  "/monsters/arcana_monsters/arcana_monster_fury/arcana_monster_fury.monstertype|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_fury/arcana_monster_fury.monstertype|/shortdescription": {
@@ -20363,11 +19623,6 @@
   "/monsters/arcana_monsters/arcana_monster_horizonElectricTurret/arcana_monster_horizonElectricTurret.monstertype|/shortdescription": {
    "cs": "HT Supercoil",
    "en": "HT Supercoil",
-   "status": "draft"
-  },
-  "/monsters/arcana_monsters/arcana_monster_isolation/arcana_monster_isolation.monstertype|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_isolation/arcana_monster_isolation.monstertype|/shortdescription": {
@@ -20483,11 +19738,6 @@
   "/monsters/arcana_monsters/arcana_monster_orionDrone3/arcana_monster_orionDrone3.monstertype|/shortdescription": {
    "cs": "OSR-DEMOL",
    "en": "OSR-DEMOL",
-   "status": "draft"
-  },
-  "/monsters/arcana_monsters/arcana_monster_orionHeavy/arcana_monster_orionHeavy.monstertype|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_orionHeavy/arcana_monster_orionHeavy.monstertype|/shortdescription": {
@@ -25825,19 +25075,9 @@
    "en": "Atlantis Display",
    "status": "draft"
   },
-  "/objects/arcana/aurea/arcana_checkpoint/arcana_checkpoint.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/arcana/aurea/arcana_checkpoint/arcana_checkpoint.object|/shortdescription": {
    "cs": "Kontrolní bod mise",
    "en": "Mission Checkpoint",
-   "status": "draft"
-  },
-  "/objects/arcana/aurea/arcana_invisibleprojectile/arcana_invisibleprojectile.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/arcana/aurea/arcana_invisibleprojectile/arcana_invisibleprojectile.object|/shortdescription": {
@@ -26225,11 +25465,6 @@
    "en": "Aurea Floor Lamp",
    "status": "draft"
   },
-  "/objects/arcana/aurea/mission_1/arcana_aurea_mission_1.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/arcana/aurea/mission_1/arcana_aurea_mission_1.object|/shortdescription": {
    "cs": "Truhla s misí",
    "en": "Mission Chest",
@@ -26280,11 +25515,6 @@
    "en": "Equip Tech Console",
    "status": "draft"
   },
-  "/objects/arcana/aurea/mission_3/arcana_aurea_mission_3.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/arcana/aurea/mission_3/arcana_aurea_mission_3.object|/shortdescription": {
    "cs": "Truhla s misí",
    "en": "Mission Chest",
@@ -26293,11 +25523,6 @@
   "/objects/arcana/aurea/mission_5/arcana_aurea_mission_5.object|/description": {
    "cs": "Teleportér. Vypadá to, že je vypnutý.",
    "en": "A teleporter. It appears to be turned off.",
-   "status": "draft"
-  },
-  "/objects/arcana/aurea/mission_5/arcana_aurea_mission_5.object|/shortdescription": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_1/arcana_aurea_npc_1.object|/chatOptions/0": {
@@ -26443,11 +25668,6 @@
   "/objects/arcana/aurea/npc_carmine/arcana_aurea_npc_carmine.object|/chatOptions/3": {
    "cs": "Moje rohy? To je jen jedna z mnoha výhod toho být půl-Giltenem, příteli.",
    "en": "My horns? That is but one of many perks of being a half-Gilten, friend.",
-   "status": "draft"
-  },
-  "/objects/arcana/aurea/npc_carmine/arcana_aurea_npc_carmine.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_carmine/arcana_aurea_npc_carmine.object|/shortdescription": {
@@ -28680,24 +27900,9 @@
    "en": "I've got something that can help you. Stuff don't come free, though.",
    "status": "draft"
   },
-  "/objects/arcana/catacomb/npc_1/arcana_catacomb_npc_1.object|/chatOptions/2": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/arcana/catacomb/npc_1/arcana_catacomb_npc_1.object|/description": {
    "cs": "Podivná postava v kápi.",
    "en": "A strange hooded figure.",
-   "status": "draft"
-  },
-  "/objects/arcana/catacomb/npc_1/arcana_catacomb_npc_1.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " ???",
-   "en": " ???",
-   "status": "draft"
-  },
-  "/objects/arcana/catacomb/npc_1/arcana_catacomb_npc_1.object|/shortdescription": {
-   "cs": "???",
-   "en": "???",
    "status": "draft"
   },
   "/objects/arcana/catacomb/pot_1/arcana_catacomb_pot_1.object|/description": {
@@ -31858,11 +31063,6 @@
   "/objects/arcana/gilded/chair_1/arcana_gilded_chair_1.object|/shortdescription": {
    "cs": "Pozlacená židle",
    "en": "Gilded Chair",
-   "status": "draft"
-  },
-  "/objects/arcana/gilded/chest_1/arcana_gilded_chest_1.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/arcana/gilded/chest_1/arcana_gilded_chest_1.object|/shortdescription": {
@@ -37555,11 +36755,6 @@
    "en": "Ankhu",
    "status": "draft"
   },
-  "/objects/arcana/npcs/arcana_dungeon_astralObservatory/arcana_dungeon_astralObservatory_npc_cassidy/arcana_dungeon_astralObservatory_npc_cassidy.object|/chatOptions/0": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/arcana/npcs/arcana_dungeon_astralObservatory/arcana_dungeon_astralObservatory_npc_cassidy/arcana_dungeon_astralObservatory_npc_cassidy.object|/chatOptions/1": {
    "cs": "Neměl bys šmejdit po soukromých místech, víš?",
    "en": "You shouldn't go snoopin' around private spaces, y'know.",
@@ -37638,11 +36833,6 @@
   "/objects/arcana/npcs/arcana_dungeon_zhushiPond/arcana_dungeon_zhushiPond_npc_hui/arcana_dungeon_zhushiPond_npc_hui.object|/chatOptions/3": {
    "cs": "Ale ještě potřebuji spoustu výcviku. Nechci Mei zklamat.",
    "en": "I still need a lot of training, though. I don't want to let Mei down either.",
-   "status": "draft"
-  },
-  "/objects/arcana/npcs/arcana_dungeon_zhushiPond/arcana_dungeon_zhushiPond_npc_hui/arcana_dungeon_zhushiPond_npc_hui.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_zhushiPond/arcana_dungeon_zhushiPond_npc_hui/arcana_dungeon_zhushiPond_npc_hui.object|/shortdescription": {
@@ -39818,11 +39008,6 @@
   "/objects/arcana/runic/screen_3/arcana_runic_screen_3.object|/shortdescription": {
    "cs": "Runová malá datová obrazovka",
    "en": "Runic Small Data Screen",
-   "status": "draft"
-  },
-  "/objects/arcana/runic/screen_4/arcana_runic_screen_4.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/arcana/runic/screen_4/arcana_runic_screen_4.object|/shortdescription": {
@@ -42018,11 +41203,6 @@
   "/objects/arcana/vendor/7/arcana_vendor_7.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
    "cs": "„Nesehnatelné“ nemám ve slovníku",
    "en": "'Unobtainable' isn't in my dictionary",
-   "status": "draft"
-  },
-  "/objects/arcana/vendor/7/arcana_vendor_7.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": "???",
-   "en": "???",
    "status": "draft"
   },
   "/objects/arcana/vendor/7/arcana_vendor_7.object|/shortdescription": {
@@ -45483,11 +44663,6 @@
   "/objects/workshop/deco_2/workshop_deco_2.object|/shortdescription": {
    "cs": "Malé úložiště energie",
    "en": "Small Power Storage",
-   "status": "draft"
-  },
-  "/objects/workshop/deco_20/workshop_deco_20.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/workshop/deco_20/workshop_deco_20.object|/shortdescription": {

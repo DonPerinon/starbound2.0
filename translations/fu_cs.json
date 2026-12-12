@@ -8735,16 +8735,6 @@
    "en": "The Ten Generation War",
    "status": "draft"
   },
-  "/codex/missions/extraalienjungle1.codex|/contentPages/0": {
-   "cs": "        \n\n       \n\n    \n\n    ",
-   "en": "        \n\n       \n\n    \n\n    ",
-   "status": "draft"
-  },
-  "/codex/missions/extraalienjungle1.codex|/contentPages/1": {
-   "cs": "         \n\n   \n\n    ",
-   "en": "         \n\n   \n\n    ",
-   "status": "draft"
-  },
   "/codex/missions/extraalienjungle1.codex|/description": {
    "cs": "Tajemné písmo nalezené ve starobylých džunglových ruinách. Potřebuje překlad.",
    "en": "A mysterious script found in ancient jungle ruins. Needs translation.",
@@ -18080,11 +18070,6 @@
    "en": "Input Slots:",
    "status": "draft"
   },
-  "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/inputSlotScrollArea/children/inputSlotList/schema/listTemplate/slotNr/value": {
-   "cs": "0-999",
-   "en": "0-999",
-   "status": "draft"
-  },
   "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/invInputSlot/caption": {
    "cs": "I",
    "en": "I",
@@ -18233,11 +18218,6 @@
   "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/outputSlotLabel/value": {
    "cs": "Výstupní sloty:",
    "en": "Output Slots:",
-   "status": "draft"
-  },
-  "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/outputSlotScrollArea/children/outputSlotList/schema/listTemplate/slotNr/value": {
-   "cs": "0-999",
-   "en": "0-999",
    "status": "draft"
   },
   "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/roundRobinMode/caption": {
@@ -18448,11 +18428,6 @@
   "/interface/objectcrafting/colonystation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/objectcrafting/colonystation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/objectcrafting/colonystation.config|/paneLayout/windowtitle/subtitle": {
@@ -18703,11 +18678,6 @@
   "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/gui/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/gui/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/gui/windowtitle/subtitle": {
@@ -19430,11 +19400,6 @@
    "en": "You don't have any weapons to upgrade!",
    "status": "draft"
   },
-  "/interface/scripted/fu_upgradetable/fu_upgradetable.config|/gui/essenceCost/value": {
-   "cs": "0 / -- (--)",
-   "en": "0 / -- (--)",
-   "status": "draft"
-  },
   "/interface/scripted/fu_upgradetable/fu_upgradetable.config|/gui/essenceCostDescription/value": {
    "cs": "POTŘEBNÉ MODULY",
    "en": "REQUIRED MODULES",
@@ -19475,11 +19440,6 @@
    "en": "You don't have any weapons to upgrade!",
    "status": "draft"
   },
-  "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/essenceCost/value": {
-   "cs": "0 / -- (--)",
-   "en": "0 / -- (--)",
-   "status": "draft"
-  },
   "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/essenceCostDescription/value": {
    "cs": "POTŘEBNÁ ESENCE",
    "en": "REQUIRED ESSENCE",
@@ -19518,11 +19478,6 @@
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/emptyLabel/value": {
    "cs": "Nemáš žádné zbraně k vylepšení!",
    "en": "You don't have any weapons to upgrade!",
-   "status": "draft"
-  },
-  "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/essenceCost/value": {
-   "cs": "0 / -- (--)",
-   "en": "0 / -- (--)",
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/essenceCostDescription/value": {
@@ -19573,11 +19528,6 @@
   "/interface/scripted/fuvehiclerepair/fuvehiclerepairgui.config|/gui/cancel/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
-   "status": "draft"
-  },
-  "/interface/scripted/fuvehiclerepair/fuvehiclerepairgui.config|/gui/chipCost/value": {
-   "cs": "0 / --",
-   "en": "0 / --",
    "status": "draft"
   },
   "/interface/scripted/fuvehiclerepair/fuvehiclerepairgui.config|/gui/chipCostDescription/value": {
@@ -19780,26 +19730,6 @@
    "en": "Max",
    "status": "draft"
   },
-  "/interface/scripted/spaceStation/spaceStation.config|/gui/scientificSpecialList/children/itemList/schema/listTemplate/amountIn1/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
-  "/interface/scripted/spaceStation/spaceStation.config|/gui/scientificSpecialList/children/itemList/schema/listTemplate/amountIn2/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
-  "/interface/scripted/spaceStation/spaceStation.config|/gui/scientificSpecialList/children/itemList/schema/listTemplate/amountOut1/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
-  "/interface/scripted/spaceStation/spaceStation.config|/gui/scientificSpecialList/children/itemList/schema/listTemplate/amountOut2/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
   "/interface/scripted/spaceStation/spaceStation.config|/gui/shopBuyButton/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -19808,11 +19738,6 @@
   "/interface/scripted/spaceStation/spaceStation.config|/gui/shopSellButton/caption": {
    "cs": "Prodat",
    "en": "Sell",
-   "status": "draft"
-  },
-  "/interface/scripted/spaceStation/spaceStation.config|/gui/shopTotalPrice/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/scripted/spaceStation/spaceStation.config|/gui/shopTotalPriceLabel/value": {
@@ -19840,114 +19765,9 @@
    "en": " Space station front desk",
    "status": "draft"
   },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/breathMaxTime/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/breathRegenTime/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/critChance/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/critDamage/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/energyRegenBlockTime/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/energyRegenPercentageRate/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/fallDamageMultiplier/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/foodDelta/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/fuCharisma/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/grit/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/healingBonus/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/healthRegen/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/knockbackThreshold/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/maxEnergy/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/maxHealth/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/mentalProtection/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/powerMultiplier/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/protection/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/shieldBash/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/shieldBashPush/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
   "/interface/scripted/statWindow/extraStatsWindow.config|/gui/title/value": {
    "cs": "Pokročilé statistiky",
    "en": "Advanced stats",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/extraStatsWindow.config|/gui/tooltip/value": {
-   "cs": "---",
-   "en": "---",
    "status": "draft"
   },
   "/interface/scripted/statWindow/extraStatsWindow.config|/tooltipBoxes/0/tooltip": {
@@ -20050,16 +19870,6 @@
    "en": "Crit Multiplier",
    "status": "draft"
   },
-  "/interface/scripted/statWindow/statWindow.config|/gui/cosmicResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/electricResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
   "/interface/scripted/statWindow/statWindow.config|/gui/expandButton1Label/value": {
    "cs": "Výzkum",
    "en": "Research",
@@ -20105,24 +19915,9 @@
    "en": "Adv. Stats",
    "status": "draft"
   },
-  "/interface/scripted/statWindow/statWindow.config|/gui/fireResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/iceResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
   "/interface/scripted/statWindow/statWindow.config|/gui/immunitiesLabel/value": {
    "cs": "Imunity",
    "en": "Immunities",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/immunitiesList/children/textList/schema/listTemplate/immunity/value": {
-   "cs": "---",
-   "en": "---",
    "status": "draft"
   },
   "/interface/scripted/statWindow/statWindow.config|/gui/lblSubTitle/value": {
@@ -20135,34 +19930,9 @@
    "en": " ^#00eaff;Personal Tricorder^reset;",
    "status": "draft"
   },
-  "/interface/scripted/statWindow/statWindow.config|/gui/physicalResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/poisonResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/racialLabel/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/radioactiveResist/value": {
-   "cs": "---",
-   "en": "---",
-   "status": "draft"
-  },
   "/interface/scripted/statWindow/statWindow.config|/gui/resistancesLabel/value": {
    "cs": " ^#ffffff;Odolnosti^reset;",
    "en": " ^#ffffff;Resistances^reset;",
-   "status": "draft"
-  },
-  "/interface/scripted/statWindow/statWindow.config|/gui/shadowResist/value": {
-   "cs": "---",
-   "en": "---",
    "status": "draft"
   },
   "/interface/scripted/statWindow/statWindow.config|/statuses/beestingImmunity/name": {
@@ -20310,11 +20080,6 @@
    "en": " Tech Research",
    "status": "draft"
   },
-  "/interface/scripted/techshop/techshop.config|/gui/popupList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
-   "status": "draft"
-  },
   "/interface/scripted/techshop/techshop.config|/gui/popupList/schema/listTemplate/itemName/value": {
    "cs": "Zlaté kníry",
    "en": "Golden Moustache",
@@ -20328,11 +20093,6 @@
   "/interface/scripted/techshop/techshop.config|/gui/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/scripted/techshop/techshop.config|/gui/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/scripted/tunableoredetector/tunableoredetector.config|/gui/currentOreLabel/text": {
@@ -20358,16 +20118,6 @@
   "/interface/scripted/xcustomcodex/xcodexui.config|/gui/currentPageLabel/value": {
    "cs": "Strana 0 z 0",
    "en": "Page 0 of 0",
-   "status": "draft"
-  },
-  "/interface/scripted/xcustomcodex/xcodexui.config|/gui/nextButton/caption": {
-   "cs": ">>",
-   "en": ">>",
-   "status": "draft"
-  },
-  "/interface/scripted/xcustomcodex/xcodexui.config|/gui/prevButton/caption": {
-   "cs": "<<",
-   "en": "<<",
    "status": "draft"
   },
   "/interface/scripted/xcustomcodex/xcodexui.config|/gui/windowTitle/subtitle": {
@@ -20415,30 +20165,15 @@
    "en": " Ship Commemoration Plaque",
    "status": "draft"
   },
-  "/interface/tooltips/armor_resists.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/armornew.tooltip|/levelLabelTitle/value": {
    "cs": "Úroveň",
    "en": "Level",
    "status": "draft"
   },
-  "/interface/tooltips/armornew.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/armornew2.tooltip|/levelLabelTitle/value": {
    "cs": "^yellow;Stupeň^reset;",
    "en": "^yellow;Tier^reset;",
    "status": "draft"
-  },
-  "/interface/tooltips/armornew2.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/tooltips/bee.tooltip|/baseProduction/value": {
    "cs": "Zákl. produkce:",
@@ -20965,11 +20700,6 @@
    "en": "Energy Per Shot:",
    "status": "draft"
   },
-  "/interface/tooltips/fuammogun2.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/fuammogun2.tooltip|/speedTitleLabel/value": {
    "cs": "Kadence:",
    "en": "Rate of Fire:",
@@ -20980,20 +20710,10 @@
    "en": "Load into ammo-using weapon with right click",
    "status": "draft"
   },
-  "/interface/tooltips/fuammoitem.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/fuammoitem2.tooltip|/instructionLabel/value": {
    "cs": "Pravým tlačítkem nabij do zbraně na munici",
    "en": "Load into ammo-using weapon with right click",
    "status": "draft"
-  },
-  "/interface/tooltips/fuammoitem2.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/tooltips/gun2.tooltip|/damagePerShotTitleLabel/value": {
    "cs": "Poškození/výstřel:",
@@ -21450,20 +21170,10 @@
    "en": "Perfect Block Time:",
    "status": "draft"
   },
-  "/interface/tooltips/shieldnew.tooltip|/energy2Label/value": {
-   "cs": "",
-   "en": "%",
-   "status": "todo"
-  },
   "/interface/tooltips/shieldnew.tooltip|/healthTitleLabel/value": {
    "cs": "Zdraví štítu:",
    "en": "Shield Health:",
    "status": "draft"
-  },
-  "/interface/tooltips/shieldnew.tooltip|/hp2Label/value": {
-   "cs": "",
-   "en": "%",
-   "status": "todo"
   },
   "/interface/tooltips/shieldnew.tooltip|/levelLabelTitle/value": {
    "cs": "^yellow;Stupeň^reset;",
@@ -21670,11 +21380,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/armory.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/beerefuge.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -21705,11 +21410,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/beerefuge.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/beestation.config|/paneLayout/btnCraft/caption": {
    "cs": "Sestavit",
    "en": "Assemble",
@@ -21728,11 +21428,6 @@
   "/interface/windowconfig/beestation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/beestation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/beestation.config|/paneLayout/windowtitle/subtitle": {
@@ -21763,11 +21458,6 @@
   "/interface/windowconfig/boozekit.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/boozekit.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/boozekit.config|/paneLayout/windowtitle/subtitle": {
@@ -21905,11 +21595,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/chemlab.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/clothingfabricator.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
@@ -21940,11 +21625,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/clothingfabricator.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/coffee.config|/paneLayout/btnCraft/caption": {
    "cs": "Sestavit",
    "en": "Assemble",
@@ -21963,11 +21643,6 @@
   "/interface/windowconfig/coffee.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/coffee.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/coffee.config|/paneLayout/windowtitle/subtitle": {
@@ -22010,11 +21685,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/crafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/crafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": " ^#b9b5b2;Jen ty, suroviny a tvé ruce ^green;[C]",
    "en": " ^#b9b5b2;Just you, your ingredients and your hands ^green;[C]",
@@ -22055,11 +21725,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/craftingcrewshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/craftingeasel.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -22088,11 +21753,6 @@
   "/interface/windowconfig/craftingeasel.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/craftingeasel.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/craftingeasel.config|/paneLayout/windowtitle/subtitle": {
@@ -22135,11 +21795,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/craftingesoteric.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/craftingesoteric.config|/paneLayout/windowtitle/subtitle": {
    "cs": " ^#b9b5b2;Odhal zapomenutá tajemství",
    "en": " ^#b9b5b2;Discover forgotten secrets",
@@ -22178,11 +21833,6 @@
   "/interface/windowconfig/craftingmech.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/craftingmech.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/craftingmech.config|/paneLayout/windowtitle/subtitle": {
@@ -22225,11 +21875,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/craftingold.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/craftingold.config|/paneLayout/windowtitle/subtitle": {
    "cs": " ^#b9b5b2;Jen ty, suroviny a tvé ruce ^green;[C]",
    "en": " ^#b9b5b2;Just you, your ingredients and your hands ^green;[C]",
@@ -22270,11 +21915,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/craftingslimecentrifuge.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/craftingslimecentrifuge.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Vyrábí slizké věci",
    "en": "  Make slime things.",
@@ -22303,11 +21943,6 @@
   "/interface/windowconfig/crystalloom.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/crystalloom.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/crystalloom.config|/paneLayout/windowtitle/subtitle": {
@@ -22350,11 +21985,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/designlab.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/distill.config|/paneLayout/btnCraft/caption": {
    "cs": "Destilovat",
    "en": "Distill",
@@ -22373,11 +22003,6 @@
   "/interface/windowconfig/distill.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/distill.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/distill.config|/paneLayout/windowtitle/subtitle": {
@@ -22420,11 +22045,6 @@
    "en": "Lvl. 100",
    "status": "draft"
   },
-  "/interface/windowconfig/extractionlab.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/extractionlab.config|/paneLayout/windowtitle/subtitle": {
    "cs": " Xenobiologický výzkum",
    "en": " Xenobiology Research",
@@ -22433,11 +22053,6 @@
   "/interface/windowconfig/extractionlab.config|/paneLayout/windowtitle/title": {
    "cs": "Xeno výzkumná laboratoř",
    "en": " XENO RESEARCH LAB",
-   "status": "draft"
-  },
-  "/interface/windowconfig/extractionlab.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/interface/windowconfig/extractionlab.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -22463,11 +22078,6 @@
   "/interface/windowconfig/ferment.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/ferment.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/ferment.config|/paneLayout/windowtitle/subtitle": {
@@ -22510,11 +22120,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fissionfurnace.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fissionfurnace.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Kovářství nejvyšší kvality",
    "en": "  Top quality metalsmithing",
@@ -22555,11 +22160,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fruitpress.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fruitpress.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Rozmačkej ovoce na alkohol",
    "en": "  Mush up fruits for use in booze.",
@@ -22588,11 +22188,6 @@
   "/interface/windowconfig/fruitpressnew.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/fruitpressnew.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/fruitpressnew.config|/paneLayout/windowtitle/subtitle": {
@@ -22625,11 +22220,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fu_anvil.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fu_anvil.config|/paneLayout/windowtitle/subtitle": {
    "cs": "Vyráběj smrtící zbraně a zbroje",
    "en": "Create deadly weapons & armor.",
@@ -22658,11 +22248,6 @@
   "/interface/windowconfig/fu_shipcraftingtable.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/fu_shipcraftingtable.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/fu_shipcraftingtable.config|/paneLayout/windowtitle/subtitle": {
@@ -22705,11 +22290,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fuburgerfool.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fucorpsewagon.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -22738,11 +22318,6 @@
   "/interface/windowconfig/fucorpsewagon.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/fucorpsewagon.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/fuempty.config|/paneLayout/btnCraft/caption": {
@@ -22775,11 +22350,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fuempty.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fufoodshopfloran.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -22808,11 +22378,6 @@
   "/interface/windowconfig/fufoodshopfloran.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/fufoodshopfloran.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/fufoodstore.config|/paneLayout/btnCraft/caption": {
@@ -22845,11 +22410,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fufoodstore.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fugemshop.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -22880,11 +22440,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fugemshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/btnCraft/caption": {
    "cs": "Sestavit",
    "en": "Assemble",
@@ -22903,11 +22458,6 @@
   "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/windowtitle/subtitle": {
@@ -22950,11 +22500,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fupetshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/furniturestation.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
@@ -22983,11 +22528,6 @@
   "/interface/windowconfig/furniturestation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/furniturestation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/furniturestation.config|/paneLayout/windowtitle/subtitle": {
@@ -23030,11 +22570,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/fushadowstore.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/fustarbucks.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -23063,11 +22598,6 @@
   "/interface/windowconfig/fustarbucks.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/fustarbucks.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/gemstation.config|/paneLayout/btnCraft/caption": {
@@ -23100,11 +22630,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/gemstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/genesequencer.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
@@ -23135,11 +22660,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/genesequencer.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/hypercompressor.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
@@ -23168,11 +22688,6 @@
   "/interface/windowconfig/hypercompressor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/hypercompressor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/hypercompressor.config|/paneLayout/windowtitle/subtitle": {
@@ -23215,11 +22730,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/kirhosshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/kitchen.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -23250,11 +22760,6 @@
    "en": "Lvl. 100",
    "status": "draft"
   },
-  "/interface/windowconfig/kitchen.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/kitchen.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Na přípravu něčeho dobrého",
    "en": "  For making something tasty.",
@@ -23263,11 +22768,6 @@
   "/interface/windowconfig/kitchen.config|/paneLayout/windowtitle/title": {
    "cs": "Kuchyňský pult",
    "en": "  KITCHEN COUNTER",
-   "status": "draft"
-  },
-  "/interface/windowconfig/kitchen.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/interface/windowconfig/kitchen.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -23305,11 +22805,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/lavalampstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/lavalampstation.config|/paneLayout/windowtitle/subtitle": {
    "cs": "^white;Vyráběj všechny druhy lávových lamp^white;",
    "en": "^white;Create all kinds of lava lamps^white;",
@@ -23338,11 +22833,6 @@
   "/interface/windowconfig/mash.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/mash.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/mash.config|/paneLayout/windowtitle/subtitle": {
@@ -23385,11 +22875,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/medievalworkstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/medievalworkstation.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Umí všechno",
    "en": "  Does it all!",
@@ -23430,11 +22915,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/nanofabricator.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/platingfood.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
@@ -23463,11 +22943,6 @@
   "/interface/windowconfig/platingfood.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/platingfood.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/platingfood.config|/paneLayout/windowtitle/subtitle": {
@@ -23510,11 +22985,6 @@
    "en": "Lvl. 100",
    "status": "draft"
   },
-  "/interface/windowconfig/powerpress.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/powerpress.config|/paneLayout/windowtitle/subtitle": {
    "cs": " Vyrábí desky a stlačuje materiály",
    "en": " Produce plates and compress materials.",
@@ -23523,11 +22993,6 @@
   "/interface/windowconfig/powerpress.config|/paneLayout/windowtitle/title": {
    "cs": "Výkonný lis",
    "en": " POWER PRESS",
-   "status": "draft"
-  },
-  "/interface/windowconfig/powerpress.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/interface/windowconfig/powerpress.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -23565,11 +23030,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/powerstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/ppshop.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -23595,11 +23055,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/ppshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/ppshop.config|/paneLayout/windowtitle/subtitle": {
    "cs": "^white;           Vše pro vybavení domova a mnohem víc na jednom místě^white;",
    "en": "^white;           Your one-stop-shop for furnishings and more!^white;",
@@ -23608,11 +23063,6 @@
   "/interface/windowconfig/ppshop.config|/paneLayout/windowtitle/title": {
    "cs": "Balíček kulis",
    "en": "                                       PROP PACK",
-   "status": "draft"
-  },
-  "/interface/windowconfig/ppshop.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/interface/windowconfig/ppshop.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -23650,11 +23100,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/prototyper.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/psionicbench.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
@@ -23683,11 +23128,6 @@
   "/interface/windowconfig/psionicbench.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/psionicbench.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/radien.config|/paneLayout/btnCraft/caption": {
@@ -23720,11 +23160,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/radien.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/radienshop.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
@@ -23753,11 +23188,6 @@
   "/interface/windowconfig/radienshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/radienshop.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/radienshopdrug.config|/paneLayout/btnCraft/caption": {
@@ -23790,11 +23220,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/radienshopdrug.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/samplingarray2.config|/paneLayout/btnCraft/caption": {
    "cs": "Sestavit",
    "en": "Assemble",
@@ -23818,11 +23243,6 @@
   "/interface/windowconfig/samplingarray2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/samplingarray2.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/samplingarray2.config|/paneLayout/windowtitle/subtitle": {
@@ -23865,11 +23285,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/skathcodex.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/skathcodex.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Stahování nejnovějších kodexů Skathů",
    "en": "  Downloading the newest Skath codex entries",
@@ -23908,11 +23323,6 @@
   "/interface/windowconfig/skathforgecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/skathforgecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/skathforgecrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -23955,11 +23365,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/skathworktablecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/skathworktablecrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Bloky, objekty a farmaření",
    "en": "  Blocks, Objects and Farming",
@@ -23993,11 +23398,6 @@
   "/interface/windowconfig/tomedais.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/tomedais.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/tomedais.config|/paneLayout/windowtitle/subtitle": {
@@ -24038,11 +23438,6 @@
   "/interface/windowconfig/xenostation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/xenostation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/xenostation.config|/paneLayout/windowtitle/subtitle": {
@@ -104120,11 +103515,6 @@
    "en": "Frogg's must be great at poker. No one can ever seem to tell what they're thinking!",
    "status": "draft"
   },
-  "/objects/biome/swamp/swampshopcounter/swampshopcounter.object|/hylotlDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/biome/swamp/swampshopcounter/swampshopcounter.object|/novakidDescription": {
    "cs": "Mlčenlivýho obchodníka uznávám. Není vždycky nutný si povídat.",
    "en": "I can appreciate a silent shopkeep. There ain't always a need for conversation.",
@@ -107165,11 +106555,6 @@
    "en": "Lvl. 100",
    "status": "draft"
   },
-  "/objects/crafting/sproutingtable/sproutingtable.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/objects/crafting/sproutingtable/sproutingtable.config|/paneLayout/windowtitle/subtitle": {
    "cs": " Pomalu zpracovává semínka",
    "en": " Slowly works seeds",
@@ -107178,11 +106563,6 @@
   "/objects/crafting/sproutingtable/sproutingtable.config|/paneLayout/windowtitle/title": {
    "cs": "Klíčící stůl",
    "en": " SPROUTING TABLE",
-   "status": "draft"
-  },
-  "/objects/crafting/sproutingtable/sproutingtable.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/objects/crafting/sproutingtable/sproutingtable.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -107575,11 +106955,6 @@
    "en": "Lvl. 100",
    "status": "draft"
   },
-  "/objects/crafting/xenostation/xenolab.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/objects/crafting/xenostation/xenolab.config|/paneLayout/windowtitle/subtitle": {
    "cs": " Xenobiologický výzkum",
    "en": " Xenobiology Research",
@@ -107588,11 +106963,6 @@
   "/objects/crafting/xenostation/xenolab.config|/paneLayout/windowtitle/title": {
    "cs": "Xeno výzkumná laboratoř",
    "en": " XENO RESEARCH LAB",
-   "status": "draft"
-  },
-  "/objects/crafting/xenostation/xenolab.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/objects/crafting/xenostation/xenolab.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -109455,19 +108825,9 @@
    "en": "Collision Fixing Tool",
    "status": "draft"
   },
-  "/objects/devtools/mechban/bossprotector/bossprotector.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/devtools/mechban/bossprotector/bossprotector.object|/shortdescription": {
    "cs": "Ochránce bosse",
    "en": "Boss Protector",
-   "status": "draft"
-  },
-  "/objects/devtools/mechban/mechbanhidden/mechbanhidden.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/devtools/mechban/mechbanhidden/mechbanhidden.object|/shortdescription": {
@@ -109493,11 +108853,6 @@
   "/objects/devtools/mechban/timeobeliskinactive.object|/shortdescription": {
    "cs": "Sloup zákazu Mechů FU",
    "en": "FU Mech Ban Pillar",
-   "status": "draft"
-  },
-  "/objects/devtools/mechban/vehiclebanhidden/vehiclebanhidden.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/devtools/mechban/vehiclebanhidden/vehiclebanhidden.object|/shortdescription": {
@@ -113643,11 +112998,6 @@
   "/objects/doorprops/wizardsdoorprop/wizardsdoorprop.object|/avianDescription": {
    "cs": "Tyhle dveře jsou mnohem silnější, než vypadají.",
    "en": "This door is much stronger than it looks.",
-   "status": "draft"
-  },
-  "/objects/doorprops/wizardsdoorprop/wizardsdoorprop.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/doorprops/wizardsdoorprop/wizardsdoorprop.object|/floranDescription": {
@@ -155685,44 +155035,9 @@
    "en": "Lab Gate",
    "status": "draft"
   },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/apexDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/avianDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/description": {
    "cs": "Neproniknutelná zamčená brána.",
    "en": "An impenetrable locked gate.",
-   "status": "draft"
-  },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/floranDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/glitchDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/humanDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/hylotlDescription": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
-  "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/novakidDescription": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/orangejuice/ojsecuritygate/ojsecuritygate.object|/shortdescription": {
@@ -156503,11 +155818,6 @@
   "/objects/painting/artwork/germ.object|/rodianDescription": {
    "cs": "Tenhle obraz by mohl mít velkou cenu, kdybych znal ty správné lidi, kterým ho prodat.",
    "en": "This painting could well be worth a lot, if I knew the right people to sell it to.",
-   "status": "draft"
-  },
-  "/objects/painting/artwork/germ.object|/shadowDescription": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/painting/artwork/germ.object|/shortdescription": {
@@ -163220,16 +162530,6 @@
    "en": "Mix Two\nLiquids",
    "status": "draft"
   },
-  "/objects/power/fu_liquidmixer/fu_liquidmixer.config|/gui/label1/value": {
-   "cs": "1",
-   "en": "1",
-   "status": "draft"
-  },
-  "/objects/power/fu_liquidmixer/fu_liquidmixer.config|/gui/label2/value": {
-   "cs": "2",
-   "en": "2",
-   "status": "draft"
-  },
   "/objects/power/fu_liquidmixer/fu_liquidmixer.object|/description": {
    "cs": "Tento stroj míchá kapaliny v kontrolovaném prostředí. ^cyan;Vyžaduje ^orange;15J ^cyan;na akci.^reset;",
    "en": "This machine mixes liquids together in a controlled environment. ^cyan;Requires ^orange;15J ^cyan;per action.^reset;",
@@ -163850,11 +163150,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/objects/power/isn_radiostation/configs/isn_medicalvendor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/objects/power/isn_radiostation/configs/isn_medicalvendor.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Už nikdy nebuď nemocný",
    "en": "  Never be sick again.",
@@ -163863,11 +163158,6 @@
   "/objects/power/isn_radiostation/configs/isn_medicalvendor.config|/paneLayout/windowtitle/title": {
    "cs": "PANACEA MEDICINES INC.",
    "en": "  PANACEA MEDICINES INC.",
-   "status": "draft"
-  },
-  "/objects/power/isn_radiostation/configs/isn_medicalvendor.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_medicalvendor.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -163893,11 +163183,6 @@
   "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/windowtitle/subtitle": {
@@ -163935,11 +163220,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/objects/power/isn_radiostation/configs/isn_seedsvendor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/objects/power/isn_radiostation/configs/isn_seedsvendor.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Zvykneš si na nás",
    "en": "  We'll grow on you!",
@@ -163948,11 +163228,6 @@
   "/objects/power/isn_radiostation/configs/isn_seedsvendor.config|/paneLayout/windowtitle/title": {
    "cs": "STARDEW ACRES",
    "en": "  STARDEW ACRES",
-   "status": "draft"
-  },
-  "/objects/power/isn_radiostation/configs/isn_seedsvendor.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_seedsvendor.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -166085,19 +165360,9 @@
    "en": "Bar Sectional",
    "status": "draft"
   },
-  "/objects/proppack/barsectional/barsectionalleft.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/proppack/barsectional/barsectionalleft.object|/shortdescription": {
    "cs": "Barová sedací souprava",
    "en": "Bar Sectional",
-   "status": "draft"
-  },
-  "/objects/proppack/barsectional/barsectionalright.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/proppack/barsectional/barsectionalright.object|/shortdescription": {
@@ -171973,41 +171238,6 @@
   "/objects/scb-watertrap/scb-watertrap.object|/shortdescription": {
    "cs": "Emitor vody SCB",
    "en": "SCB Water Emitter",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/0": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/1": {
-   "cs": ".. ..... ....",
-   "en": ".. ..... ....",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/2": {
-   "cs": ".",
-   "en": ".",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/3": {
-   "cs": ".. ...... ... . . ..... ... .. . ......",
-   "en": ".. ...... ... . . ..... ... .. . ......",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/4": {
-   "cs": ".. .. . .... .. . .. .. ..... . .... ............ ..",
-   "en": ".. .. . .... .. . .. .. ..... . .... ............ ..",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/5": {
-   "cs": "... .",
-   "en": "... .",
-   "status": "draft"
-  },
-  "/objects/scienceoutpost/burgerfool/burgerfool.object|/chatOptions/6": {
-   "cs": ".. ... .... .. . . . ... .",
-   "en": ".. ... .... .. . . . ... .",
    "status": "draft"
   },
   "/objects/scienceoutpost/burgerfool/burgerfool.object|/description": {
@@ -197880,11 +197110,6 @@
    "en": "^yellow;Eld'uukhar-Themed Colony Deed^reset;",
    "status": "draft"
   },
-  "/objects/spawner/fu_shoggothspawner/fu_shoggothspawner.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/spawner/fu_shoggothspawner/fu_shoggothspawner.object|/shortdescription": {
    "cs": "Neviditelný spawner shoggothů",
    "en": "Invisible Shoggoth Spawner",
@@ -197988,11 +197213,6 @@
   "/objects/spawner/futinydeedinvis/fucolonydeedinvis.object|/shortdescription": {
    "cs": "^yellow;Listina kolonie (drobná, neviditelná)^reset;",
    "en": "^yellow;Colony Deed (Tiny,Invis)^reset;",
-   "status": "draft"
-  },
-  "/objects/spawner/invisiblemonsterspawnerworld.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/spawner/invisiblemonsterspawnerworld.object|/shortdescription": {
@@ -224390,11 +223610,6 @@
    "en": "Npc Spawner",
    "status": "draft"
   },
-  "/objects/wired/extrasmashablepersistentswitch/extrasmashablepersistentswitch.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/wired/extrasmashablepersistentswitch/extrasmashablepersistentswitch.object|/shortdescription": {
    "cs": "Rozbitný neviditelný trvalý spínač",
    "en": "Smashable Invisible Persistent Switch",
@@ -224963,11 +224178,6 @@
   "/objects/wired/lightsensor/advancedlightsensor.object|/shortdescription": {
    "cs": "Pokročilý světelný senzor",
    "en": "Advanced Light Sensor",
-   "status": "draft"
-  },
-  "/objects/wired/lightsensor/extrainvisiblelightsensor.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/wired/lightsensor/extrainvisiblelightsensor.object|/shortdescription": {
@@ -231370,11 +230580,6 @@
    "en": "<^red;A voice speaks in your head:^reset; Most upsetting. Expedition was a failure. Could not locate ^orange;Ancient Remote^reset; to sell at exorbitant price. If mortal biped locates one, I would be most grateful to purchase it.>",
    "status": "draft"
   },
-  "/quests/fu_questlines/outpost/scienceoutpost_shadowShop.questtemplate|/title": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/quests/fu_questlines/science/chemistry/create_fertilizer.questtemplate|/completionText": {
    "cs": "Teď můžeš vytvářet pokročilejší chemikálie a pěstovat ještě lepší plodiny! Vylepši svůj ^orange;Alchymistický stůl^reset; na ^orange;Chemickou laboratoř^reset;, jakmile to půjde.",
    "en": "Now you can create some more advanced chemicals, and grow even better crops! Upgrade your ^orange;Alchemy Table^reset; into a ^orange;Chemistry Lab^reset; as soon as you are able.",
@@ -236185,11 +235390,6 @@
    "en": "Stoic, calm and mysterious, the Elduukhar prefer to take the role of artisans or philosophers. They seek discovery and enlightenment.\n\n  ^orange;Diet^reset;: Can eat almost anything\n\n^orange;Perks^reset;:\n  Max Health x^green;1.05^reset;, Fall Damage x^green;0.75^reset;\n  ^green;Resist^reset;: +^cyan;15^reset;% Fire & Ice, +^cyan;5^reset;% Physical,+^cyan;4^reset;% Shadow\n  ^cyan;When at 50% Health, emit slowing ice clouds.^reset;\n  Tech: ^green;Crystal Breath^reset;, ^green;Elduukhar Flight^reset;\n\n^orange;Environment^reset;:\n  ^green;Aether Sea, Crystal, Chromatic, Red Desert^reset; biomes: Health x^green;1.25^reset; and +^green;10^reset;% Crit Damage.\n  ^green;Hot^reset; biomes: Defense x^green;1.15^reset; and Health x^red;0.75^reset;.\n  ^red;Cold^reset; biomes: Defense x^red;0.85^reset; and Health x^green;1.25^reset;.\n\n^orange;Weapons^reset;:\n  Crystal / Lunari: +^green;12^reset;% Max Health & Defense\n\n^red;Weaknesses^reset;:\n  ^red;High Metabolism^reset;: +^red;15^reset;% hunger rate\n  ^red;High Food Cost^reset; for Crystal Breath attack and Flight.\n  ^red;Resist^reset;: -^red;20^reset;% Poison, -^red;10^reset;% Electric",
    "status": "draft"
   },
-  "/species/elduukhar.species|/charCreationTooltip/subTitle": {
-   "cs": "?",
-   "en": "?",
-   "status": "draft"
-  },
   "/species/elduukhar.species|/charCreationTooltip/title": {
    "cs": "Eld'uukhar",
    "en": "Eld'uukhar",
@@ -236775,11 +235975,6 @@
    "en": "When it comes to control of migration, certain government officials just don't seem to see slimes. ^green;Health regen, ^cyan;Immune^reset;: Slime, Poisoned, Electrified,^reset; ^orange;^green;Resist^reset;: fire,^reset; ^red;^green;Resist^reset;: ice^reset;",
    "status": "draft"
   },
-  "/species/fuslimeperson.species|/charCreationTooltip/subTitle": {
-   "cs": "???",
-   "en": "???",
-   "status": "draft"
-  },
   "/species/fuslimeperson.species|/charCreationTooltip/title": {
    "cs": "Sliz",
    "en": "Slime",
@@ -237170,11 +236365,6 @@
    "en": "Alien creatures whose origins are unknown",
    "status": "draft"
   },
-  "/species/slimenpc.species|/charCreationTooltip/subTitle": {
-   "cs": "???",
-   "en": "???",
-   "status": "draft"
-  },
   "/species/slimenpc.species|/charCreationTooltip/title": {
    "cs": "Sliz",
    "en": "Slime",
@@ -237235,11 +236425,6 @@
    "en": "Once human, mutated through work at a Nanotrasen outpost",
    "status": "draft"
   },
-  "/species/slimenpchuman.species|/charCreationTooltip/subTitle": {
-   "cs": "????",
-   "en": "????",
-   "status": "draft"
-  },
   "/species/slimenpchuman.species|/charCreationTooltip/title": {
    "cs": "Sliz",
    "en": "Slime",
@@ -237298,11 +236483,6 @@
   "/species/slimeperson.species|/charCreationTooltip/description": {
    "cs": "Symbionti zrození z padlých. Cítící. Neobvyklý a odolný lid, který se potýká s vlastním původem.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Poškození pádem x^green;0.5^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti jedu, +^cyan;10^reset;% proti radioaktivitě, +^cyan;4^reset;% proti elektřině, +^cyan;3^reset;% proti kosmickému\n  +^green;1^reset;% regenerace zdraví (stálá)\n  Technika: ^green;Lepkavá koule, Chycení se zdi^reset;\n  ^cyan;Imunita^reset;: slizový odraz, slizové přilnutí, otrava, sítě\n\n^orange;Prostředí^reset;:\n  Biomy želatinové, bažinné a močálové: Zdraví x^green;1.25^reset; a +^green;15^reset;% rychlost\n  Studené biomy: Zdraví x^red;0.75^reset;\n  Dokáže dýchat v tekutém slizu\n\n^orange;Zbraně^reset;:\n  Mistrovství s bičem:  x^green;15^reset;%\n  Biozbraň: Poškození x^green;1.15^reset;, +^green;20^reset;%^reset; kritické poškození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% proti ohni a ledu\n  +^red;25^reset;% úbytek sytosti",
    "en": "Symbiotes birthed from the fallen. Sentient. An unusual and resilient people who struggle to come to grips with where they came from.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Fall Damage x^green;0.5^reset;\n  ^green;Resist^reset;: +^cyan;30^reset;% Poison, +^cyan;10^reset;% Radioactive, +^cyan;4^reset;% Electric, +^cyan;3^reset;% Cosmic\n  +^green;1^reset;% Health Regen (Constant)\n  Tech: ^green;Sticky ball, Wall Grab^reset;\n  ^cyan;Immune^reset;: Slime Bounce, Slime Stick, Poisoned, Webs\n\n^orange;Environment^reset;:\n  Gelatinous, Bog and Swamp biomes: Health x^green;1.25^reset; and +^green;15^reset;% Speed\n  Cold biomes: Health x^red;0.75^reset;\n  Can breathe in liquid slime\n\n^orange;Weapons^reset;:\n  Whip Mastery:  x^green;15^reset;%\n  Bioweapon: Damage x^green;1.15^reset;, +^green;20^reset;%^reset; Crit Damage\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Fire & Ice\n  +^red;25^reset;% Hunger Drain",
-   "status": "draft"
-  },
-  "/species/slimeperson.species|/charCreationTooltip/subTitle": {
-   "cs": "???",
-   "en": "???",
    "status": "draft"
   },
   "/species/slimeperson.species|/charCreationTooltip/title": {
@@ -250948,11 +250128,6 @@
   "/zb/questList/questList.config|/gui/textScrollArea/children/rewardList/schema/listTemplate/rewardsLabel/value": {
    "cs": "Odměny:",
    "en": "Rewards:",
-   "status": "draft"
-  },
-  "/zb/questList/questList.config|/gui/textScrollArea/children/rewardList/schema/listTemplate/rewardsPixels/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/zb/researchTree/data.config|/strings/info/1": {

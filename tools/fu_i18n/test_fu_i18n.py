@@ -48,6 +48,14 @@ def check_lenient_parser(tmp):
     assert data == {"a": 1, "b": "x\ty", "url": "http://example.org/x, }", "c": [1, 2]}, data
 
 
+def check_placeholders_skipped():
+    from extract_strings import collect_strings
+    out = []
+    collect_strings({"priceLabel": {"value": "0"}, "pct": {"value": "%"}, "name": {"value": "Price"}}, "", out, False)
+    assert [p for p, _ in out] == ["/name/value"], out
+    print("  placeholders without letters are skipped")
+
+
 def check_walk_rules():
     from extract_strings import walk
     data = {
@@ -110,6 +118,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="fu_i18n_")
     check_lenient_parser(tmp)
     check_tooltips_abilities_categories(tmp)
+    check_placeholders_skipped()
     check_walk_rules()
     check_two_tables(tmp)
     table = os.path.join(tmp, "table.json")

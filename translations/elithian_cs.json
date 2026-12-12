@@ -3075,11 +3075,6 @@
    "en": "Alliance Crew Contract",
    "status": "draft"
   },
-  "/interface/scripted/alliancerecruitment/alliancerecruitmentgui.config|/gui/lblTradeItemQuantity/value": {
-   "cs": "20/20",
-   "en": "20/20",
-   "status": "draft"
-  },
   "/interface/scripted/alliancerecruitment/alliancerecruitmentgui.config|/gui/lblWarningText/value": {
    "cs": "Ujisti se, že tvá posádka není plná. Vrácení peněz není možné!",
    "en": "Make sure your crew isn't full. No refunds possible!",
@@ -3125,11 +3120,6 @@
    "en": "Upgrade",
    "status": "draft"
   },
-  "/interface/scripted/allianceweaponimprovement/akkimariweaponimprovementgui.config|/gui/currentLevelLabel/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
   "/interface/scripted/allianceweaponimprovement/akkimariweaponimprovementgui.config|/gui/emptyLabel/value": {
    "cs": "Nemáš žádné zbraně, které by šly vylepšit!",
    "en": "You don't have any weapons that can be upgraded!",
@@ -3143,11 +3133,6 @@
   "/interface/scripted/allianceweaponimprovement/akkimariweaponimprovementgui.config|/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/scripted/allianceweaponimprovement/akkimariweaponimprovementgui.config|/gui/newLevelLabel/value": {
-   "cs": "-",
-   "en": "-",
    "status": "draft"
   },
   "/interface/scripted/allianceweaponimprovement/akkimariweaponimprovementgui.config|/gui/windowtitle/subtitle": {
@@ -3165,11 +3150,6 @@
    "en": "Upgrade",
    "status": "draft"
   },
-  "/interface/scripted/allianceweaponimprovement/allianceweaponimprovementgui.config|/gui/currentLevelLabel/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
   "/interface/scripted/allianceweaponimprovement/allianceweaponimprovementgui.config|/gui/emptyLabel/value": {
    "cs": "Nemáš žádné zbraně, které by šly vylepšit!",
    "en": "You don't have any weapons that can be upgraded!",
@@ -3183,11 +3163,6 @@
   "/interface/scripted/allianceweaponimprovement/allianceweaponimprovementgui.config|/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/scripted/allianceweaponimprovement/allianceweaponimprovementgui.config|/gui/newLevelLabel/value": {
-   "cs": "-",
-   "en": "-",
    "status": "draft"
   },
   "/interface/scripted/allianceweaponimprovement/allianceweaponimprovementgui.config|/gui/windowtitle/subtitle": {
@@ -3250,11 +3225,6 @@
    "en": "Token of Merit",
    "status": "draft"
   },
-  "/interface/scripted/avikandrodenshop/avikandrodenshopgui.config|/gui/lblTradeItemQuantity/value": {
-   "cs": "20/20",
-   "en": "20/20",
-   "status": "draft"
-  },
   "/interface/scripted/avikandrodenshop/avikandrodenshopgui.config|/gui/lblWarningText/value": {
    "cs": "Ujisti se, že tvá posádka není plná. Vrácení peněz není možné!",
    "en": "Make sure your crew isn't full. No refunds possible!",
@@ -3295,11 +3265,6 @@
    "en": "TOTAL VALUE",
    "status": "draft"
   },
-  "/interface/scripted/avikanmaterialmerchant/avikanmaterialmerchantgui.config|/gui/lblTokens/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/scripted/uniqueweaponcollection/uniqueweaponcollectiongui.config|/gui/btnCancel/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
@@ -3313,11 +3278,6 @@
   "/interface/scripted/uniqueweaponcollection/uniqueweaponcollectiongui.config|/gui/emptyLabel/value": {
    "cs": "Ve svých sbírkách nemáš žádné unikátní vybavení!",
    "en": "You don't have Unique Equipment in your Collections!",
-   "status": "draft"
-  },
-  "/interface/scripted/uniqueweaponcollection/uniqueweaponcollectiongui.config|/gui/essenceCost/value": {
-   "cs": "0 / --",
-   "en": "0 / --",
    "status": "draft"
   },
   "/interface/scripted/uniqueweaponcollection/uniqueweaponcollectiongui.config|/gui/essenceCostDescription/value": {
@@ -3350,16 +3310,6 @@
    "en": "Destroy equipment to upgrade a Unique item",
    "status": "draft"
   },
-  "/interface/scripted/uniqueweaponinfusion/uniqueweaponinfusiongui.config|/gui/itemLevelLabel/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
-  "/interface/scripted/uniqueweaponinfusion/uniqueweaponinfusiongui.config|/gui/sacrificeLevelLabel/value": {
-   "cs": "-",
-   "en": "-",
-   "status": "draft"
-  },
   "/interface/scripted/uniqueweaponinfusion/uniqueweaponinfusiongui.config|/gui/windowtitle/subtitle": {
    "cs": " Posil své unikátní vybavení",
    "en": " Strengthen your Unique equipment",
@@ -3373,11 +3323,6 @@
   "/interface/scripted/vehiclerepair/alliance-vehiclerepairgui.config|/gui/cancel/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
-   "status": "draft"
-  },
-  "/interface/scripted/vehiclerepair/alliance-vehiclerepairgui.config|/gui/chipCost/value": {
-   "cs": "0 / --",
-   "en": "0 / --",
    "status": "draft"
   },
   "/interface/scripted/vehiclerepair/alliance-vehiclerepairgui.config|/gui/chipCostDescription/value": {
@@ -3413,11 +3358,6 @@
   "/interface/scripted/vehiclerepair/avikan-vehiclerepairgui.config|/gui/cancel/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
-   "status": "draft"
-  },
-  "/interface/scripted/vehiclerepair/avikan-vehiclerepairgui.config|/gui/chipCost/value": {
-   "cs": "0 / --",
-   "en": "0 / --",
    "status": "draft"
   },
   "/interface/scripted/vehiclerepair/avikan-vehiclerepairgui.config|/gui/chipCostDescription/value": {
@@ -3675,11 +3615,6 @@
    "en": "^gray;level^reset;",
    "status": "draft"
   },
-  "/interface/tooltips/thea-armor-unique.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/thea-armorwide-unique.tooltip|/customRarityLabel/value": {
    "cs": "Unikátní",
    "en": "Unique",
@@ -3690,25 +3625,10 @@
    "en": "^gray;level^reset;",
    "status": "draft"
   },
-  "/interface/tooltips/thea-armorwide-unique.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/thea-attachment-unique.tooltip|/customRarityLabel/value": {
    "cs": "Unikátní",
    "en": "Unique",
    "status": "draft"
-  },
-  "/interface/tooltips/thea-attachment-unique.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
-  "/interface/tooltips/thea-attachment.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/tooltips/thea-bow-mf-attachment.tooltip|/descriptionLabel/value": {
    "cs": "Získává maso a další zboží z příšer.",
@@ -4610,11 +4530,6 @@
    "en": "Unique",
    "status": "draft"
   },
-  "/interface/tooltips/thea-food-patreon.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/thea-gun-descriptive-mf.tooltip|/damagePerShotTitleLabel/value": {
    "cs": "Poškození/výstřel:",
    "en": "Damage Per Shot:",
@@ -5175,20 +5090,10 @@
    "en": "^gray;lvl^reset;",
    "status": "draft"
   },
-  "/interface/tooltips/thea-sealedcache-unique.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/thea-sealedcache.tooltip|/levelTitleLabel/value": {
    "cs": "^gray;úr.^reset;",
    "en": "^gray;lvl^reset;",
    "status": "draft"
-  },
-  "/interface/tooltips/thea-sealedcache.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/tooltips/thea-shield-mf.tooltip|/cooldownTitleLabel/value": {
    "cs": "Doba zotavení:",
@@ -5565,20 +5470,10 @@
    "en": "Unique",
    "status": "draft"
   },
-  "/interface/tooltips/thea-tool-unique.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
-  },
   "/interface/tooltips/thea-unique.tooltip|/customRarityLabel/value": {
    "cs": "Unikátní",
    "en": "Unique",
    "status": "draft"
-  },
-  "/interface/tooltips/thea-unique.tooltip|/priceLabel/value": {
-   "cs": "",
-   "en": "0",
-   "status": "todo"
   },
   "/interface/windowconfig/akkimaricrafting.config|/paneLayout/btnCraft/caption": {
    "cs": "Vykovat",
@@ -5608,11 +5503,6 @@
   "/interface/windowconfig/akkimaricrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/akkimaricrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/akkimaricrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -5655,11 +5545,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/akkimarifurnacecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/akkimarifurnacecrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Tav věci!",
    "en": "  Melt things!",
@@ -5698,11 +5583,6 @@
   "/interface/windowconfig/akkimariinventorcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/akkimariinventorcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/akkimariinventorcrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -5745,11 +5625,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/alliancecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/alliancecrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Předměty a vybavení Aliance.",
    "en": "  Alliance items and equipment.",
@@ -5788,11 +5663,6 @@
   "/interface/windowconfig/alliancefurnacecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/alliancefurnacecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/alliancefurnacecrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -5835,11 +5705,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/allianceinventorcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/allianceinventorcrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  ^#b9b5b2;Specializované výrobní nástroje",
    "en": "  ^#b9b5b2;Specialized crafting tools",
@@ -5878,11 +5743,6 @@
   "/interface/windowconfig/avikanbonecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/avikanbonecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/avikanbonecrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -5925,11 +5785,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/avikanfurnacecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/avikanfurnacecrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Tav věci!",
    "en": "  Melt things!",
@@ -5968,11 +5823,6 @@
   "/interface/windowconfig/avikaninventorcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/avikaninventorcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/avikaninventorcrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -6015,11 +5865,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/avikanleathercrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/avikanleathercrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Kožený nábytek a další předměty.",
    "en": "  Leather furniture and other items.",
@@ -6058,11 +5903,6 @@
   "/interface/windowconfig/avikanmetalcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/avikanmetalcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/avikanmetalcrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -6105,11 +5945,6 @@
    "en": "Replace Me",
    "status": "draft"
   },
-  "/interface/windowconfig/drodenframecrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/drodenframecrafting.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  ^#b9b5b2;Zbroj a vybavení Droden",
    "en": "  ^#b9b5b2;Droden armour and equipment",
@@ -6148,11 +5983,6 @@
   "/interface/windowconfig/jumpgateuplinkstationcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/jumpgateuplinkstationcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/jumpgateuplinkstationcrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -6195,11 +6025,6 @@
    "en": "Lvl. 100",
    "status": "draft"
   },
-  "/interface/windowconfig/theacraftingstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
-   "status": "draft"
-  },
   "/interface/windowconfig/theacraftingstation.config|/paneLayout/windowtitle/subtitle": {
    "cs": "  Vyráběj tu sjednocené předměty Aliance!",
    "en": "  Craft your unified Alliance items here!",
@@ -6208,11 +6033,6 @@
   "/interface/windowconfig/theacraftingstation.config|/paneLayout/windowtitle/title": {
    "cs": "  SJEDNOCENÁ VÝROBNÍ STANICE ALIANCE",
    "en": "  UNIFIED ALLIANCE CRAFTING STATION",
-   "status": "draft"
-  },
-  "/interface/windowconfig/theacraftingstation.config|/tooltip/itemList/schema/listTemplate/count/value": {
-   "cs": "19/99",
-   "en": "19/99",
    "status": "draft"
   },
   "/interface/windowconfig/theacraftingstation.config|/tooltip/itemList/schema/listTemplate/itemName/value": {
@@ -6248,11 +6068,6 @@
   "/interface/windowconfig/trinkcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
    "cs": "Nahraď mě",
    "en": "Replace Me",
-   "status": "draft"
-  },
-  "/interface/windowconfig/trinkcrafting.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "0",
-   "en": "0",
    "status": "draft"
   },
   "/interface/windowconfig/trinkcrafting.config|/paneLayout/windowtitle/subtitle": {
@@ -82295,19 +82110,9 @@
    "en": "A tenant might move into a properly built home with such a colony deed in it.",
    "status": "draft"
   },
-  "/objects/events/allianceholidaybanner/allianceholidaybanner.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/events/allianceholidaybanner/allianceholidaybanner.object|/shortdescription": {
    "cs": "Prapor události",
    "en": "Event Banner",
-   "status": "draft"
-  },
-  "/objects/events/allianceholidaylights/allianceholidaylights.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/events/allianceholidaylights/allianceholidaylights.object|/shortdescription": {
@@ -82523,11 +82328,6 @@
   "/objects/events/harrowing/harrowingbannershort/harrowingbannershort.object|/trinkDescription": {
    "cs": "Potrhaný prapor. Aegiové je vyvěšují během Strašení.",
    "en": "A tattered banner. The Aegi put these out during the Harrowing.",
-   "status": "draft"
-  },
-  "/objects/events/harrowing/harrowingpumpkin/harrowingpumpkin-event.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/events/harrowing/harrowingpumpkin/harrowingpumpkin-event.object|/shortdescription": {
@@ -83060,11 +82860,6 @@
    "en": "A gift wrapped in decorative paper. Not very efficient.",
    "status": "draft"
   },
-  "/objects/events/landingfestival/landingpresentbig/landingpresentbig.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/events/landingfestival/landingpresentbig/landingpresentbig.object|/shortdescription": {
    "cs": "Dárek Festivalu přistání",
    "en": "Landing Festival Present",
@@ -83593,11 +83388,6 @@
   "/objects/events/landingfestival/landingtreelarge/landingtreelarge.object|/trinkDescription": {
    "cs": "Úplně nechápu, proč Aegiové zdobí své stromy.",
    "en": "I don't fully understand why the Aegi decorate their trees.",
-   "status": "draft"
-  },
-  "/objects/events/landingfestival/landingtreemedium/landingtreemedium-event.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/events/landingfestival/landingtreemedium/landingtreemedium-event.object|/shortdescription": {
@@ -87700,19 +87490,9 @@
    "en": "Avikan Teleporter",
    "status": "draft"
   },
-  "/objects/mission/theacrowdsounds/theacrowdsounds.object|/description": {
-   "cs": "...",
-   "en": "...",
-   "status": "draft"
-  },
   "/objects/mission/theacrowdsounds/theacrowdsounds.object|/shortdescription": {
    "cs": "Zdroj zvuků davu",
    "en": "Crowd Sounds Source",
-   "status": "draft"
-  },
-  "/objects/mission/theahiddenlight/theahiddenlight.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/mission/theahiddenlight/theahiddenlight.object|/shortdescription": {
@@ -88268,11 +88048,6 @@
   "/objects/remnant/remnantdoompillar/remnantdoompillar.object|/shortdescription": {
    "cs": "Prokletý pilíř",
    "en": "Cursed Pillar",
-   "status": "draft"
-  },
-  "/objects/remnant/remnantfogprimer/remnantfogprimer.object|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/objects/remnant/remnantfogprimer/remnantfogprimer.object|/shortdescription": {
@@ -109073,11 +108848,6 @@
   "/tiles/materials/generic/avikanthickpipetop.material|/shortdescription": {
    "cs": "Velká roura (vrch)",
    "en": "Big Pipe Top",
-   "status": "draft"
-  },
-  "/tiles/materials/other/thea-hiddenmaterial.material|/description": {
-   "cs": "...",
-   "en": "...",
    "status": "draft"
   },
   "/tiles/materials/other/thea-hiddenmaterial.material|/shortdescription": {
