@@ -58,3 +58,25 @@ Update FU:
    zmeny (`grep -n "sb2_fu_cs" mod_fu_cs/zb/researchTree/researchTree.lua` ukáže všetky miesta).
 3. `grep -n 'setText\|drawText' <nový originál>` a skontroluj nové texty natvrdo; doplň kľúč do configu.
 4. Aktualizuj SHA1 a verziu FU tu aj v hlavičke súboru.
+
+## Ručně udržiavané súbory: S.A.I.L., questy a upgrade table (+ `sb2_fu_cs_strings/ui.config`)
+
+Rovnaký mechanizmus ako výskumný strom, ale texty sú v jednom spoločnom configu
+`/sb2_fu_cs_strings/ui.config` (kľúče s prefixom `sail_`, `questlist_`, `upgrade_`). Pomocná funkcia
+`sb2_fu_cs_t(kľúč, anglický_fallback)` je vo všetkých kópiách rovnaká a config načíta lenivo pri prvom
+volaní (chýbajúci súbor alebo kľúč = angličtina). Kópie FU 6.5.8 (CC BY 4.0, autor zimberzimber / tím FU),
+každá zmena je označená `-- sb2_fu_cs:`:
+
+| Kópia | SHA1 originálu | Čo sa mení |
+|---|---|---|
+| `zb/newSail/newSail.lua` (nové S.A.I.L.) | `287b04d646eb4913c4191851fbac9d605e1a2e31` | tlačidlá CONFIRM, DISMISS, CRAFT, Loading Crew, Active/Inactive, Primary/Secondary, Customisable A.I. Panel; „GO! >“ sa číta z už preloženého `gui.buttonScreenRight.caption` |
+| `zb/questList/questList.lua` | `2dc341b9ffbc8a30b73319218837bd043dea1b31` | Select, Receive, Select a questline/quest, chybové hlášky (s `%s`) |
+| `interface/scripted/fu_upgradetable/fu_upgradetable.lua` | `cd893ebf7c9417b0590bca251d67c0aeeb96f4cf` | Infuse, Error:/Warning:, dôvody „equipped in … slot“, hláška o preťaženom UI; „Upgrade“ sa číta z preloženého `gui.btnUpgrade.caption` |
+
+`build_patches.py` tieto súbory nemaže (maže iba vygenerované `.patch` zo svojho zoznamu).
+
+Update FU: pre každú kópiu `sha1sum <fu>/<cesta>`; ak sa líši od SHA1 v tabuľke, porovnaj nový originál so
+starou kópiou bez `sb2_fu_cs` riadkov, skopíruj nový originál, znovu aplikuj zmeny (`grep -n sb2_fu_cs <kópia>`),
+skontroluj `grep -n 'setText\|textTyper.init' <originál>` na nové texty natvrdo, doplň kľúče do `ui.config`
+a aktualizuj SHA1 tu aj v hlavičke kópie. Originály majú CRLF, kópie LF (SHA1 sa počíta z originálu).
+Overenie syntaxe: `lupa.lua54` `load()` nad každou kópiou (lupa 5.5 hlási `const` slučku pri `newSail.lua`, 5.1 nie).

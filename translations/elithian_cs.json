@@ -91,7 +91,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegiambassadornotes.codex|/contentPages/3": {
-   "cs": "Teď, když se můj výcvik blíží ke konci, jsem si jistý, že vstup do Protektorátu bylo to nejlepší rozhodnutí, jaké jsem mohl udělat. Dozvěděl jsem se toho tolik o lidech i o ostatních rasách Protektorátu. Zakládají se obchodní trasy mezi Aliancí a Protektorátem a s ostatními smlouvami, které se píší a podepisují, to vypadá, že nás všechny čeká zářivá budoucnost!",
+   "cs": "Teď, když se můj výcvik blíží ke konci, jsem si jistý, že vstoupit do Protektorátu bylo to nejlepší rozhodnutí, jaké jsem mohl udělat. Dozvěděl jsem se toho tolik o lidech i o ostatních rasách Protektorátu. Zakládají se obchodní trasy mezi Aliancí a Protektorátem a když se píší a podepisují další smlouvy, vypadá to, že nás všechny čeká zářivá budoucnost!",
    "en": "As I'm nearing the end of my training, I am certain that joining the Protectorate was the best decision I could have made. I have learned so much about the Humans, and the other races of the Protectorate as well. Trade routes between the Alliance and the Protectorate are being set up, and with all the other treaties being written and signed, it looks like we all have a bright future ahead of us!",
    "status": "draft"
   },
@@ -111,12 +111,12 @@
    "status": "draft"
   },
   "/codex/aegi/aegihistory1.codex|/contentPages/0": {
-   "cs": "^orange;Kapitola 0 – Úvod^reset;\n\nToto je shrnutí zaznamenaných dějin o tom, jak aeginský lid uprchl ze své domovské planety Terra a našel Elithii, čímž vznikla Aeginská federální unie a základ, na němž se později postavila Elithijská aliance. Shrnutí napsala Aena z Hythe, profesorka literatury na Univerzitě v Creonu.",
+   "cs": "^orange;Kapitola 0 – Úvod^reset;\n\nToto je shrnutí zaznamenaných dějin o tom, jak aeginský lid uprchl ze své domovské planety Terra a našel Elithii, čímž vznikla Aeginská federální unie a základ, na němž později vyrostla Elithijská aliance. Shrnutí napsala Aena z Hythe, profesorka literatury na Univerzitě v Creonu.",
    "en": "^orange;Chapter 0 - Introduction^reset;\n\nThis is the summarized recorded history of how the Aeginian people fled from their home planet of Terra and found Elithia, creating the Aeginian Federal Union and shaping the basis on which the Elithian Alliance would later be built. This summary was written by Aena of Hythe, literary professor at the University of Creon.",
    "status": "draft"
   },
   "/codex/aegi/aegihistory1.codex|/contentPages/1": {
-   "cs": "^orange;Kapitola 1 – Terra^reset;\n\nV roce 247 př. p. (před příchodem) objevili lidští vědci velký asteroid, který mířil na kolizní kurz s Terrou. Odhadované datum dopadu bylo jen pár měsíců daleko a lidstvu zbývalo jen málo času na přípravu. Téměř okamžitě byly zahájeny dva projekty: operace Strážce a operace Exodus.\n\nOperace Strážce byla pokusem odklonit asteroid z jeho dráhy.",
+   "cs": "^orange;Kapitola 1 – Terra^reset;\n\nV roce 247 př. p. (před příchodem) objevili lidští vědci velký asteroid, který byl na kolizním kurzu s Terrou. Odhadované datum dopadu bylo jen pár měsíců daleko a lidstvu zbývalo jen málo času na přípravu. Téměř okamžitě byly zahájeny dva projekty: operace Strážce a operace Exodus.\n\nOperace Strážce byla pokusem odklonit asteroid z jeho dráhy.",
    "en": "^orange;Chapter 1 - Terra^reset;\n\nIn 247 BA (Before Arrival), Human scientists discovered a large asteroid that was on a collision course with Terra. The estimated date of impact was only months away, giving mankind only a small window of time to prepare. Two projects were almost immediately started: Operation Guardian and Operation Exodus.\n\nOperation Guardian was an attempt to deflect the asteroid and bring it off course.",
    "status": "draft"
   },
@@ -136,7 +136,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegihistory2.codex|/contentPages/0": {
-   "cs": "Po neúspěchu operace Strážce zůstala operace Exodus poslední nadějí lidstva a práce na ní se výrazně urychlily.\n\nOperace Exodus byl mezinárodní projekt, v němž kosmické agentury všech zúčastněných států spolupracovaly na stavbě velkého množství kosmických lodí. Ty měly vyrazit hledat pro lidstvo nový domov.",
+   "cs": "Po neúspěchu operace Strážce zůstala operace Exodus poslední nadějí lidstva a práce na ní se výrazně urychlily.\n\nOperace Exodus byla mezinárodním projektem, v němž kosmické agentury všech zúčastněných států spolupracovaly na stavbě velkého množství kosmických lodí. Ty měly vyrazit hledat pro lidstvo nový domov.",
    "en": "After the failure of Operation Guardian, Operation Exodus remained as humanity's last hope, and work on the project was greatly accelerated.\n\nOperation Exodus was a multinational project that had all the participating nations' space agencies cooperate in the construction of a large number of spaceships. These spaceships would be sent out to look for a new home for mankind.",
    "status": "draft"
   },
@@ -196,7 +196,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegihistory4.codex|/contentPages/2": {
-   "cs": "^orange;Kapitola 3 – Příchod^reset;\n\nPlaneta vypadala překvapivě jako Terra: modrá planeta se svěže zelenými kontinenty a povědomými bílými mraky. Skeny planety a její atmosféry odhalily ještě větší podobnost s Terrou: dýchatelnou atmosféru a atmosférický tlak i gravitaci jen o málo vyšší než na Terře.",
+   "cs": "^orange;Kapitola 3 – Příchod^reset;\n\nPlaneta se Terře překvapivě podobala: modrá planeta se svěže zelenými kontinenty a povědomými bílými mraky. Skeny planety a její atmosféry odhalily ještě větší podobnost s Terrou: dýchatelnou atmosféru a atmosférický tlak i gravitaci jen o málo vyšší než na Terře.",
    "en": "^orange;Chapter 3 - Arrival^reset;\n\nThe planet looked surprisingly much like Terra: a blue marble with lush green continents and familiar white clouds. Scans of the planet and its atmosphere revealed an even greater likeness to Terra, with a breathable atmosphere, and an atmospheric pressure and gravity only slightly higher than that of Terra.",
    "status": "draft"
   },
@@ -211,7 +211,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegihistory5.codex|/contentPages/0": {
-   "cs": "Planeta dostala jméno Elithia a po nalezení vhodného místa přistání bylo zahájeno přistávací manévr. Sestup atmosférou byl drsný a mnoho lodí se při přiblížení poškodilo, ale všichni členové posádek přistání přežili.\n\nOsadníci našli pozemek vhodný pro své potřeby a založili první lidské sídlo na Elithii: Creon City.",
+   "cs": "Planeta dostala jméno Elithia a po nalezení vhodného místa přistání byl zahájen přistávací manévr. Sestup atmosférou byl drsný a mnoho lodí se při přiblížení poškodilo, ale všichni členové posádek přistání přežili.\n\nOsadníci našli pozemek vhodný pro své potřeby a založili první lidské sídlo na Elithii: Creon City.",
    "en": "The planet was named Elithia, and after a suitable landing location was located, the landing procedure was initiated. The descend into the atmosphere was rough, and while many of the ships were damaged on approach, all of the crew survived the landing.\n\nThe settlers located a plot of land suitable to their needs and created the first Human settlement on Elithia: Creon City.",
    "status": "draft"
   },
@@ -271,7 +271,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegivoyagercompany.codex|/contentPages/1": {
-   "cs": "^orange;Společnost Voyager^reset;\n\nSpolečnost Voyager byla flotila 21 kosmických lodí postavených lidstvem v rámci operace Exodus: poslední zoufalé snahy zachránit lidstvo před možným vyhynutím. V roce 246 př. p., jediný den předtím, než Zemi zasáhl obrovský asteroid, vypustila Společnost Voyager svých 21 lodí spolu s 21 loděmi Společnosti Endurance.",
+   "cs": "^orange;Společnost Voyager^reset;\n\nSpolečnost Voyager byla flotila 21 kosmických lodí postavených lidstvem v rámci operace Exodus: poslední zoufalé snahy zachránit lidstvo před možným vyhynutím. V roce 246 př. p., pouhý den předtím, než Zemi zasáhl obrovský asteroid, vypustila Společnost Voyager svých 21 lodí spolu s 21 loděmi Společnosti Endurance.",
    "en": "^orange;The Voyager Company^reset;\n\nThe Voyager Company was a fleet of 21 spaceships built by mankind as part of Operation Exodus: a last-ditch effort to save humanity from potential extinction. In 246 BA, only a day before Earth was hit by a massive asteroid, the Voyager Company launched its 21 ships alongside the 21 ships of the Endurance Company.",
    "status": "draft"
   },
@@ -286,7 +286,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegivoyagercompany.codex|/contentPages/4": {
-   "cs": "Nebyly žádné jasné známky střetu ani nehody a dodnes se neví, co se Společnosti Voyager stalo. Po zbývajících 239 let cesty se Endurance snažila obnovit spojení se sesterskou flotilou, ale marně. V roce 48 po p. vyslali osadníci Společnosti Endurance – nyní známí jako Aegi – průzkumnou flotilu do systému RS341023, ale nenašla žádné stopy po Společnosti Voyager (která měla do systému dorazit v roce 22 po p.).",
+   "cs": "Nebyly žádné jasné známky střetu ani nehody a dodnes se neví, co se Společnosti Voyager stalo. Po celých zbývajících 239 let cesty se Endurance snažila obnovit spojení se sesterskou flotilou, ale marně. V roce 48 po p. vyslali osadníci Společnosti Endurance – nyní známí jako Aegi – průzkumnou flotilu do systému RS341023, ale nenašla žádné stopy po Společnosti Voyager (která měla do systému dorazit v roce 22 po p.).",
    "en": "There were no clear signs of a conflict or accident, and to this day, what happened to the Voyager Company is unknown. For the remaining 239 years of the Endurance's journey, it attempted to re-establish communications with its sister fleet, but to no avail. In 48 AA, the settlers of the Endurance Company - now known as the Aegi - sent out a scouting flotilla to investigate the RS341023 system, but it found no signs of the Voyager Company (which was meant to arrive in the system in 22 AA).",
    "status": "draft"
   },
@@ -296,7 +296,7 @@
    "status": "draft"
   },
   "/codex/aegi/aegivoyagercompany.codex|/contentPages/6": {
-   "cs": "Byla vyslána ještě jedna poslední průzkumná mise, která měla projít cestu Společnosti Voyager ze Země k RS341023-02, ale ani tentokrát se po flotile nenašly žádné stopy.\n\nDodnes zůstává ztráta Společnosti Voyager jednou z největších nevyřešených záhad Aeginské federální unie.",
+   "cs": "Byla vyslána ještě jedna poslední průzkumná mise, která měla zpětně projít trasu Společnosti Voyager ze Země k RS341023-02, ale ani tentokrát se po flotile nenašly žádné stopy.\n\nDodnes zůstává ztráta Společnosti Voyager jednou z největších nevyřešených záhad Aeginské federální unie.",
    "en": "One final scouting mission was deployed, tasked with retracing the path of the Voyager Company from Earth to RS341023-02, but again no traces of the fleet were found.\n\nTo this day, the loss of the Voyager Company remains one of the largest unsolved mysteries in the Aeginian Federal Union.",
    "status": "draft"
   },
@@ -366,7 +366,7 @@
    "status": "draft"
   },
   "/codex/aegi/excaliburshieldblade.codex|/contentPages/2": {
-   "cs": "V režimu Útok promítal Xanafský střep na čepel vrstvu energie, která jí dodávala zvláštní jasný lesk a pomáhala roztrhat molekuly všeho, co zbraň zasáhla. V režimu Obrana se energie rozprostřela po celé délce zbraně a zvýšila její obranné schopnosti. Pokaždé, když byl energetický štít zasažen, uvolnil výbuch energie, který poškodil a odhodil všechno, co úder zasadilo.",
+   "cs": "V režimu Útok promítal Xanafský střep na čepel vrstvu energie, která jí dodávala zvláštní jasný lesk a pomáhala roztrhat molekuly všeho, co zbraň zasáhla. V režimu Obrana se energie rozprostřela po celé délce zbraně a zvýšila její obranné schopnosti. Pokaždé, když byl energetický štít zasažen, uvolnil výbuch energie, který poškodil a odhodil cokoli, co ránu zasadilo.",
    "en": "In Offence Mode, the Xanafian Shard would project a layer of energy over the blade, granting it a strange, bright glow that would help tear apart the molecules of whatever the weapon would strike. In Defence Mode, the energy would be projected across the length of the weapon, enhancing its defensive capabilities. Every time the energized shield was struck, it would release a burst of energy that damages and knocks back whatever landed the blow.",
    "status": "draft"
   },
@@ -386,12 +386,12 @@
    "status": "draft"
   },
   "/codex/aegi/landingfestivalposter.codex|/contentPages/0": {
-   "cs": "^orange;Otevření každoroční Slavnostní haly^reset;\n\nSlavnostní hala opět otevírá své brány veřejnosti! Pojď oslavit Slavnost přistání s přáteli a rodinou do zasněžené říše divů hned za Creon City. Poznej Stopaře a jeho Poutníky nebo navštiv velký Slavnostní strom a vyzvedni si dárek zdarma!\n\nZahraniční návštěvníci se do Slavnostní haly snadno dostanou veřejnou dopravou z Creonského velvyslanectví.",
+   "cs": "^orange;Otevření každoroční Slavnostní haly^reset;\n\nSlavnostní hala opět otevírá své brány veřejnosti! Přijď oslavit Slavnost přistání s přáteli a rodinou do zasněžené říše divů hned za Creon City. Poznej Stopaře a jeho Poutníky nebo navštiv velký Slavnostní strom a vyzvedni si dárek zdarma!\n\nZahraniční návštěvníci se do Slavnostní haly snadno dostanou veřejnou dopravou z Creonského velvyslanectví.",
    "en": "^orange;Opening of the annual Festival Hall^reset;\n\nThe Festival Hall opens its doors to the public yet again! Come and celebrate the Landing Festival with friends and family in a snowy wonderland just outside of Creon City. Meet the Pathfinder and his Pilgrims, or visit the great Festival Tree to pick up a free present!\n\nFor international visitors, you can easily travel to the Festival Hall using public transportation available at the Creon Embassy.",
    "status": "draft"
   },
   "/codex/aegi/landingfestivalposter.codex|/contentPages/1": {
-   "cs": "^orange;Slavnost přistání^reset;\n\nPři Slavnosti přistání slavíme výročí prvního přistání našich předků na Elithii. Slavnost značí konec roku, zatímco Den přistání – poslední den Slavnosti – značí začátek zcela nového kalendářního roku. Unie všechny povzbuzuje, aby v tomto čase oslav trávili čas s přáteli a rodinou!",
+   "cs": "^orange;Slavnost přistání^reset;\n\nPři Slavnosti přistání slavíme výročí prvního přistání našich předků na Elithii. Slavnost značí konec roku, zatímco Den přistání – poslední den Slavnosti – značí začátek zcela nového kalendářního roku. Unie všechny povzbuzuje, aby v tomto slavnostním období věnovali čas přátelům a rodině!",
    "en": "^orange;The Landing Festival^reset;\n\nDuring the Landing Festival, we celebrate the anniversary of our ancestors' first landing on Elithia. The Festival marks the end of the year, while Landing Day - the final day of the Festival - marks the beginning of a brand new calendar year. The Union encourages everyone to spend time with friends and family during this time of celebration!",
    "status": "draft"
   },
@@ -411,12 +411,12 @@
    "status": "draft"
   },
   "/codex/aegi/mehrosavanpamphlet.codex|/contentPages/0": {
-   "cs": "^orange;Slavný návrat Mehrose Avana do Creonského Domu umění^reset;\n\nBrzy se do Creonského Domu umění vrací kompletní expozice neuvěřitelných kinetických soch Mehrose Avana. Expozice zahrnuje některé z Mehrosových nejlepších děl, jako 'Větry Aeviri', 'Chtíč', 'Stellaria' a stále oblíbené 'Sny Hymida'. Poprvé bude vystaveno také Mehrosovo nejnovější dílo 'Deště Scii'.",
+   "cs": "^orange;Slavný návrat Mehrose Avana do Creonského Domu umění^reset;\n\nBrzy se do Creonského Domu umění vrací kompletní expozice neuvěřitelných kinetických soch Mehrose Avana. Expozice zahrnuje některé z Mehrosových nejlepších děl, jako „Větry Aeviri“, „Chtíč“, „Stellaria“ a stále oblíbené „Sny Hymida“. Poprvé bude vystaveno také Mehrosovo nejnovější dílo „Deště Scii“.",
    "en": "^orange;Mehros Avan's glorious return to the Creon City Arthouse^reset;\n\nReturning to the Creon City Arthouse soon: the full exposition of Mehros Avan's incredible kinetic sculptures. The exposition includes some of Mehros's best works, like 'The Winds of Aeviri', 'Lust', 'Stellaria' and the ever-popular 'Dreams of a Hymid'. Mehros Avan's latest work, titled 'The Rains of Scii', will also be on display for the first time.",
    "status": "draft"
   },
   "/codex/aegi/mehrosavanpamphlet.codex|/contentPages/1": {
-   "cs": "Nenech si ujít tuto úžasnou příležitost zažít to nejlepší umění, co Aeginská federální unie nabízí. Expozice bude přístupná všem a vstup je zcela zdarma.\n\nDalší informace najdeš na ain.mehrosavan.afu nebo sleduj výbor Mehrose Avana na HoloMe.",
+   "cs": "Nenech si ujít tuto úžasnou příležitost zažít to nejlepší umění, které Aeginská federální unie nabízí. Expozice bude přístupná všem a vstup je zcela zdarma.\n\nDalší informace najdeš na ain.mehrosavan.afu nebo sleduj výbor Mehrose Avana na HoloMe.",
    "en": "Do not miss out on this amazing opportunity to experience the best art the Aeginian Federal Union has to offer. The exposition will be open to all, and entry is completely free of charge.\n\nFor additional information, visit ain.mehrosavan.afu, or follow the Mehros Avan committee on HoloMe.",
    "status": "draft"
   },
@@ -431,7 +431,7 @@
    "status": "draft"
   },
   "/codex/akkimari/akkimariprotectornotes.codex|/contentPages/0": {
-   "cs": "Akki není dobrý spisovatel. Ale Akki řekli, ať píše deník, tak Akki píše.\n\nAkki cestoval s Akkimari, drancoval a bojoval. Sundali velkou loď, spousta součástí. Ale vetřelci odpověděli, zavolali posily. Pak moc lodí a Akkimari musel utéct. Akki byl zraněn, nechán za sebou. Přežíval dny, ale cítil slabost. Pak Akki volal o pomoc a pomoc přišla.",
+   "cs": "Akki není dobrý spisovatel. Ale Akkimu řekli, ať píše deník, tak Akki píše.\n\nAkki cestoval s Akkimari, drancoval a bojoval. Sundali velkou loď, spousta součástí. Ale vetřelci odpověděli, zavolali posily. Pak moc lodí a Akkimari musel utéct. Akki byl zraněn, nechán za sebou. Přežíval dny, ale cítil slabost. Pak Akki volal o pomoc a pomoc přišla.",
    "en": "Akki not great writer. But Akki was told to write journal, so Akki writes.\n\nAkki was traveling with Akkimari, scavenging and fighting. Took down large ship, many components. But aliens responded, called for help. Too many ships then, and Akkimari had to flee. Akki was wounded, left behind. Survived for days, but felt weak. Akki call for help then, and help comes.",
    "status": "draft"
   },
@@ -461,7 +461,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanbestiary.codex|/contentPages/1": {
-   "cs": "^orange;Sandcrawler: ^reset;Snad nejikoničtější kadavanské zvíře, Sandcrawler, je velké červovité stvoření, které se zavrtává pod písek. Svou kořist zjišťuje podle vibrací v zemi a vynoří se, když se kořist přiblíží dostatečně blízko.\n\nSandcrawlera najdeš na místech bohatých na tekuté písky: ty se nejčastěji vyskytují na pouštních planetách. Hledej na zemi malé hromádky sypkého písku a brzy na Sandcrawlera narazíš.",
+   "cs": "^orange;Sandcrawler: ^reset;Snad nejikoničtější kadavanské zvíře, Sandcrawler, je velké červovité stvoření, které se zavrtává pod písek. Kořist vycítí podle vibrací v zemi a vynoří se, když se kořist přiblíží dostatečně blízko.\n\nSandcrawlera najdeš na místech bohatých na tekuté písky: ty se nejčastěji vyskytují na pouštních planetách. Hledej na zemi malé hromádky sypkého písku a brzy na Sandcrawlera narazíš.",
    "en": "^orange;Sandcrawler: ^reset;Perhaps the most iconic of Kadavan animals, the Sandcrawler is a large worm-like creature that burrows beneath the sand. It detects its prey through vibrations in the earth, and will surface when its prey draws close enough.\n\nThe Sandcrawler can be found in places rich in quicksand: these are most commonly found on desert planets. Look for small piles of loose sand along the ground, and you'll run into a Sandcrawler soon enough.",
    "status": "draft"
   },
@@ -471,7 +471,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanbestiary.codex|/contentPages/3": {
-   "cs": "^orange;Valahr: ^reset;Létající Valahr je okřídlené červovité stvoření s tmavomodrou kůží. Rád se skrývá v jeskyních a ze spánku mu z tlamy často kape sliny.\n\nValahra najdeš nejčastěji v malých jeskyních a skalních převisech v biomech s tekutým pískem. Často žijí v malých skupinkách a odpočívají zavěšení hlavou dolů ze stropu jeskyně.",
+   "cs": "^orange;Valahr: ^reset;Létající Valahr je okřídlené červovité stvoření s tmavomodrou kůží. Rád se skrývá v jeskyních a za spánku mu z tlamy často kape slina.\n\nValahra najdeš nejčastěji v malých jeskyních a skalních převisech v biomech s tekutým pískem. Často žijí v malých skupinkách a odpočívají zavěšení hlavou dolů ze stropu jeskyně.",
    "en": "^orange;Valahr: ^reset;The flying Valahr is a winged worm-like creature with a dark blue skin. It likes to hide in caves, and saliva often drips from its mouth while it sleeps.\n\nThe Valahr is most commonly found in small caverns and rocky overhangs in quicksand biomes. They often live in small groups, and tend to rest hanging upside-down from the cavern ceiling.",
    "status": "draft"
   },
@@ -506,7 +506,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanblackmarketshipment.codex|/description": {
-   "cs": "Seznam zásilky zboží pro 'Tuláka'.",
+   "cs": "Seznam zásilky zboží pro „Tuláka“.",
    "en": "A manifest for a shipment of goods to the 'Drifter'.",
    "status": "draft"
   },
@@ -516,7 +516,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikangods1.codex|/contentPages/0": {
-   "cs": "Prastaří jsou prastará rasa inteligentních vetřelců, kteří navštívili mnoho světů, než záhadně zmizeli. Mají mnoho jmen: Prastaří, Povznášitelé, Centenové nebo Ce'Tennan jsou jen některé známé příklady. První dvě jména jsou výtvorem avikanské kultury, zatímco označení „Centenové“ je nejuniverzálněji přijímané. Ce'Tennan je však pravděpodobně jméno, které se nejvíce blíží tomu, jak se sami nazývali.",
+   "cs": "Prastaří jsou prastará rasa inteligentních mimozemšťanů, kteří navštívili mnoho světů, než záhadně zmizeli. Mají mnoho jmen: Prastaří, Povznášitelé, Centenové nebo Ce'Tennan jsou jen některé známé příklady. První dvě jména jsou výtvorem avikanské kultury, zatímco označení „Centenové“ je nejuniverzálněji přijímaný název. Ce'Tennan je však pravděpodobně jméno, které se nejvíce blíží tomu, jak se sami nazývali.",
    "en": "The Old Ones are an an ancient race of sentient aliens, who visited many worlds before they mysteriously vanished. They go by many names: the Old Ones, the Uplifters, the Centens, or the Ce'Tennan are just a few well-known examples. The first two of these names are products of Avikan culture, while the term \"Centens\" is the most universally accepted name. Ce'Tennan, however, is likely the name that most resembles what the creatures called themselves.",
    "status": "draft"
   },
@@ -526,7 +526,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikangods1.codex|/contentPages/2": {
-   "cs": "Rhaiod učí, že Rhadeis sestoupil k našemu lidu poté, co našel Vas Vha'leih, a ukázal našim předkům, jak používat relikvie, které jeho lid zanechal. Vědci si nejsou jisti, zda se Rhadeis našim předkům skutečně zjevil v těle, ale shodují se, že v Vas Vha'leih došlo přinejmenším k nějaké formě setkání Centenů s Avikany.",
+   "cs": "Rhaiod učí, že Rhadeis sestoupil k našemu lidu poté, co náš lid nalezl Vas Vha'leih, a ukázal našim předkům, jak používat relikvie, které jeho lid zanechal. Vědci si nejsou jisti, zda se Rhadeis našim předkům skutečně zjevil v těle, ale shodují se, že v Vas Vha'leih došlo přinejmenším k nějaké formě interakce mezi Centeny a Avikany.",
    "en": "The Rhaiod teaches that Rhadeis descended upon our people after they found Vas Vha'leih, and that he showed our ancestors how to use the relics His people had left behind. While scientists are uncertain whether or not Rhadeis truly appeared to our ancestors in the flesh, they do agree that there was at least some form of Centensian-Avikan interaction in Vas Vha'leih.",
    "status": "draft"
   },
@@ -566,17 +566,17 @@
    "status": "draft"
   },
   "/codex/avikan/avikanhistory2.codex|/contentPages/0": {
-   "cs": "Khodenové z Vas Vha'leih ve svém starobylém městě vzkvétali a věnovali se studiu mnoha artefaktů, které po sobě Prastaří zanechali. Právě zde pravděpodobně vzniklo Rhaiod, náboženství Rhadeise, ale na toto téma existují celé svazky. Většina našich moderních technologií vychází z artefaktů Prastarých nalezených na místech jako Vas Vha'leih a rychlý rozvoj našeho lidu máme na svědomí to, co po sobě zanechali.",
+   "cs": "Khodenové z Vas Vha'leih ve svém starobylém městě vzkvétali a věnovali se studiu mnoha artefaktů, které po sobě Prastaří zanechali. Právě zde pravděpodobně vzniklo Rhaiod, náboženství Rhadeise, ale na toto téma existují celé svazky. Většina našich moderních technologií vychází z artefaktů Prastarých nalezených na místech jako Vas Vha'leih a rychlý rozvoj našeho lidu vděčíme tomu, co po sobě zanechali.",
    "en": "The Khoden of Vas Vha'leih prospered in their ancient city, and took to studying the many artefacts left behind by the Old Ones. This is where the Rhaiod, the religion of Rhadeis, is believed to have originated, but there are entire volumes written on that subject. Most of our modern technologies are based on the Old Ones' artefacts found in places like Vas Vha'leih, and the quick development of our people is thanks to what they left behind.",
    "status": "draft"
   },
   "/codex/avikan/avikanhistory2.codex|/contentPages/1": {
-   "cs": "Khodenové z Vas Vha'leih dlouho žili v míru a blahobytu, ale to nemělo trvat. Kolem roku 2150 př. L. dosáhla populace kritické úrovně. Zásoby nestačily, docházelo místo a lidé se začali bouřit. Výsledkem byla Vha'leihenská válka, první velká občanská válka v avikanských dějinách. Zpustošila khodenskou populaci a zničila velkou část města. Nakonec byli Khodenové nuceni město opustit ve velkém exodu.",
+   "cs": "Khodenové z Vas Vha'leih dlouho žili v míru a blahobytu, ale to nemělo trvat. Kolem roku 2150 př. L. dosáhla populace kritické úrovně. Zásoby nestačily, docházelo místo a lidé se začali bouřit. Výsledkem byla Vha'leihanská válka, první velká občanská válka v avikanských dějinách. Zpustošila khodenskou populaci a zničila velkou část města. Nakonec byli Khodenové nuceni město opustit ve velkém exodu.",
    "en": "For a long time, the Khoden of Vas Vha'leih lived in peace and prosperity, but this would not last. Around 2150 BF, the population reached a critical level. Supplies fell short and space ran out, and the people began to riot. The result was the Vha'leihen War, the first large civil war in Avikan history. It ravaged the Khoden population and destroyed much of the city. In the end, the Khoden were forced to abandon the city in a great exodus.",
    "status": "draft"
   },
   "/codex/avikan/avikanhistory2.codex|/contentPages/2": {
-   "cs": "Tehdy se Khodenové rozdělili. Mnoho skupin odešlo do vzdálených pohoří a postavilo si tam nové domovy, zatímco jiné skupiny se vrátily na poušť a opět přijaly nomádský způsob života. Tyto poslední skupiny se spojily s malými skupinami nomádů, kteří o Vas Vha'leih nikdy nevěděli, a začali se jim říkat Nomenové, nomádi.",
+   "cs": "Tehdy se Khodenové rozdělili. Mnoho skupin odešlo do vzdálených pohoří a postavilo si tam nové domovy, zatímco jiné skupiny se vrátily na poušť a opět přijaly nomádský způsob života. Tyto poslední skupiny se spojily s malými skupinami nomádů, kteří o Vas Vha'leih nikdy nevěděli, a začalo se jim říkat Nomenové, nomádi.",
    "en": "This is where the Khoden split up. Many groups travelled to distant mountain ranges and built new homes there, while other groups returned to the desert to reassume a nomadic way of life. These last groups joined up with the small groups of nomads that never knew of Vas Vha'leih, and became known as the Nomen, the nomads.",
    "status": "draft"
   },
@@ -591,7 +591,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanhistory3.codex|/contentPages/0": {
-   "cs": "V letech po exodu se Khodenové usadili v mnoha pohořích a vybudovali ve skále velká města, zvaná Terve. Každá skupina Khodenů utvořila vlastní národ a Khodenové mezi sebou občas válčili. Lid byl rozdělen a mezi národy panovala jen malá spolupráce. Až do roku 1372 př. L., kdy se v Terve Vhelin dostal k moci velký Ilyalat ande Vhelin.",
+   "cs": "V letech po exodu se Khodenové usadili v mnoha pohořích a vybudovali ve skále velká města, zvaná Terve. Každá skupina Khodenů utvořila vlastní národ a Khodenové mezi sebou občas válčili. Lid byl rozdělen a mezi národy panovala jen malá spolupráce. Tak to bylo až do roku 1372 př. L., kdy se v Terve Vhelin dostal k moci velký Ilyalat ande Vhelin.",
    "en": "In the years following the exodus, the Khoden settled in many mountain ranges and built great cities, known as Terves, in the stone. Each group of Khoden formed a nation of its own, and at times the Khoden would war amongst each other. The people were divided, and there was little cooperation between nations. That was until 1372 BF, when the great Ilyalat ande Vhelin rose to power in the Terve of Vhelin.",
    "status": "draft"
   },
@@ -621,7 +621,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanhistory4.codex|/contentPages/1": {
-   "cs": "Trvalo dlouho a stálo to ještě víc zdrojů, ale nakonec Avikané zvítězili. Theleanští vetřelci byli poraženi a vyhnáni z Kadavanu, ale avikanský národ ležel v troskách. Obnova trvala léta a když přišla druhá invaze, sotva jsme se z první vzpamatovali. Byl rok 212 př. L., kdy na naši planetu dorazila další malá armáda thelejských vetřelců.",
+   "cs": "Trvalo dlouho a stálo to ještě víc zdrojů, ale nakonec Avikané zvítězili. Thelejští vetřelci byli poraženi a vyhnáni z Kadavanu, ale avikanský národ ležel v troskách. Obnova trvala léta a když přišla druhá invaze, sotva jsme se z první vzpamatovali. Byl rok 212 př. L., kdy na naši planetu dorazila další malá armáda thelejských vetřelců.",
    "en": "It took much time and more resources, but in the end the Avikan emerged victorious. The Thelean invaders were defeated and driven off Kadavan, but the Avikan nation was in shambles. It took years to rebuild, and when the second invasion came, we had only just recovered from the first. The year was 212 BF, when another small army of Thelean invaders arrived on our planet.",
    "status": "draft"
   },
@@ -691,12 +691,12 @@
    "status": "draft"
   },
   "/codex/avikan/avikanhistory7.codex|/contentPages/0": {
-   "cs": "Po Exodu z Kadavanu jsme se snažili najít nový svět, kde bychom se usadili. Ale pokaždé, když jsme našli vhodnou planetu, Theleané dorazili a flotilu napadli. Neustále nás pronásledují Errasmeyr, theleanští lovci, a jsme tak předurčeni žít jako nomádi mezi hvězdami.",
+   "cs": "Po Exodu z Kadavanu jsme se snažili najít nový svět, kde bychom se usadili. Ale pokaždé, když jsme našli vhodnou planetu, Theleané dorazili a flotilu napadli. Neustále nás pronásledují Errasmeyr, thelejští lovci, a jsme tak předurčeni žít jako nomádi mezi hvězdami.",
    "en": "After the Exodus from Kadavan, we tried to find a new world to settle on. But every time we found a suitable planet, the Theleans would arrive and attack the fleet. We are always hunted by the Errasmeyr, the Thelean hunters, and so destined to live as nomads amongst the stars.",
    "status": "draft"
   },
   "/codex/avikan/avikanhistory7.codex|/contentPages/1": {
-   "cs": "Nevíme jistě, jaký osud potkal ty, které jsme nechali za sebou. Čas od času od Kadavanu zachytíme slabé signály, které nás vedou k přesvědčení, že odboj stále žije, ale jistotu nemáme. Nyní, v roce 82 po L., jsme dorazili do zcela nového sektoru galaxie a poznáváme nové mimozemské rasy alarmujícím tempem.",
+   "cs": "Nevíme jistě, jaký osud potkal ty, které jsme nechali za sebou. Čas od času z Kadavanu zachytíme slabé signály, které nás vedou k přesvědčení, že odboj stále žije, ale jistotu nemáme. Nyní, v roce 82 po L., jsme dorazili do zcela nového sektoru galaxie a poznáváme nové mimozemské rasy závratným tempem.",
    "en": "We are not certain of the fate of those we left behind. From time to time, we receive faint signals from Kadavan, leading us to believe that the resistance is still alive, but we cannot be certain. Now, in the year 82 AF, we have arrived in a completely new sector of the galaxy, and are meeting new alien races at an alarming rate.",
    "status": "draft"
   },
@@ -751,7 +751,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanlineriflewarning.codex|/contentPages/1": {
-   "cs": "- Nedotýkej se hlavně při používání liniové pušky. Hlaveň se stejně jako kondenzátory při nabíjení výrazně zahřívá.\n\n- Nestřílej ve stísněných prostorách a vždy zajisti, aby kolem tebe a zbraně při použití zbývalo alespoň půl metru volného místa. Pokud toto opatření nedodržíš, může náboj zbraně ve vzácných případech přeskočit z kondenzátorů na vodivé povrchy kolem tebe.",
+   "cs": "- Při používání liniové pušky se nedotýkej její hlavně. Hlaveň se stejně jako kondenzátory při nabíjení výrazně zahřívá.\n\n- Nestřílej ve stísněných prostorách a vždy zajisti, aby kolem tebe a zbraně při použití zbývalo alespoň půl metru volného místa. Pokud toto opatření nedodržíš, může náboj zbraně ve vzácných případech přeskočit z kondenzátorů na vodivé povrchy kolem tebe.",
    "en": "- Do not touch the barrel during the use of your line rifle. The barrel, like the capacitors, heats up drastically while charging.\n\n- Do not fire your weapon in cramped spaces, and always ensure that there is at least half a meter of free space around yourself and the weapon when in use. The weapon's charge may, in rare cases, jump from the capacitors to conductive surfaces around you if this precaution is not followed.",
    "status": "draft"
   },
@@ -776,17 +776,17 @@
    "status": "draft"
   },
   "/codex/avikan/avikanorders1.codex|/contentPages/0": {
-   "cs": "^red;-- UTAJENO --^white;\n\nVas Vha'leih, agente Hlídačů.\n\nMise, na kterou jsi vysílán, je velmi neobvyklá, ale pro naši Nomadu má velký význam. Naše zpravodajské informace popisují sebeprohlášenou mírovou organizaci, Pozemský Protektorát, jako organizaci s velkou přítomností v této části galaxie.",
+   "cs": "^red;-- UTAJENO --^white;\n\nVas Vha'leih, agente Hlídačů.\n\nMise, na kterou jsi vysílán, je velmi neobvyklá, ale pro naši Nomadu má velký význam. Podle našich zpravodajských zpráv má samozvaná mírová organizace, Pozemský Protektorát, v této části galaxie velkou přítomnost.",
    "en": "^red;-- CLASSIFIED --^white;\n\nVas Vha'leih, Watcher Agent.\n\nThe mission you are being sent on is highly unusual, but it is also of great importance to our Nomada. Our intelligence reports describe a self-proclaimed peacekeeping organization, the Terrene Protectorate, to have a large presence in this sector of the galaxy.",
    "status": "draft"
   },
   "/codex/avikan/avikanorders1.codex|/contentPages/1": {
-   "cs": "^red;-- UTAJENO --^white;\n\nPodle zpráv byla tato organizace před několika staletími založena lidmi ze Země. Údajným cílem tohoto Protektorátu je „chránit vesmír a pomáhat potřebným“, ale podezíráme, že jeho existence skrývá víc.\n\nNejspolehlivějším zdrojem dalších informací je agent uvnitř – a tady přicházíš ty.",
+   "cs": "^red;-- UTAJENO --^white;\n\nPodle zpráv byla tato organizace před několika staletími založena lidmi ze Země. Údajným cílem tohoto Protektorátu je „chránit vesmír a pomáhat potřebným“, ale podezíráme, že za jeho existencí se skrývá víc.\n\nNejspolehlivějším zdrojem dalších informací je agent uvnitř – a tady přicházíš ty.",
    "en": "^red;-- CLASSIFIED --^white;\n\nThe reports say that this organization was founded several centuries ago by the humans of Earth. The supposed goal of this Protectorate is to \"protect the universe and help those in need\", but we suspect there to be more to its existence.\n\nThe most reliable source for more information is to have an agent on the inside - this is where you come in.",
    "status": "draft"
   },
   "/codex/avikan/avikanorders1.codex|/contentPages/2": {
-   "cs": "^red;-- UTAJENO --^white;\n\nTvým cílem je infiltrovat Pozemský Protektorát tím, že se přihlásíš do jeho řad. Absolvuj jeho výcvikové programy a zjisti vše o jeho hierarchii, motivech a o všem dalším, co uznáš za důležité.\n\nMise také bude vyžadovat, abys získal jeden z manipulátorů hmoty Protektorátu spolu s jakoukoli další technologií, kterou bezpečně získáš.",
+   "cs": "^red;-- UTAJENO --^white;\n\nTvým cílem je infiltrovat Pozemský Protektorát tím, že se přihlásíš do jeho řad. Absolvuj jeho výcvikové programy a zjisti vše o jeho hierarchii, motivech a o všem dalším, co uznáš za důležité.\n\nMise také vyžaduje, abys získal jeden z manipulátorů hmoty Protektorátu spolu s jakoukoli další technologií, kterou bezpečně získáš.",
    "en": "^red;-- CLASSIFIED --^white;\n\nYour goal is to infiltrate the Terrene Protectorate by signing up for their ranks. Follow their training programs and learn all you can about its hierarchy, motives and whatever else you judge relevant.\n\nThe mission will also require you to obtain one of the Protectorate's matter manipulators, along with any other technology you can safely obtain.",
    "status": "draft"
   },
@@ -806,7 +806,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanramblings.codex|/contentPages/0": {
-   "cs": "Den 14\n\nNikdo mi nevěří. Samozřejmě, že ne. Ani nevím, proč to ještě zapisuju... Ale vím, co jsem viděl, slyšel a cítil. Možná to jednou někdo znovu přečte a můj popis mu ještě pomůže. Stalo se to poblíž jedné z drobných ruin Prastarých, v malém údolí v severních oblastech rhakoriské vysočiny.",
+   "cs": "Den 14\n\nNikdo mi nevěří. Samozřejmě, že ne. Ani nevím, proč to ještě zapisuju... Ale vím, co jsem viděl, slyšel a cítil. Možná to jednou někdo znovu přečte a můj popis mu ještě pomůže. Stalo se to poblíž jedné z drobných ruin Prastarých, v malém údolí v severních oblastech rhakorské vysočiny.",
    "en": "Day 14\n\nNo-one believes me. Of course they don't. I'm not even sure why I'm writing this down any longer... But I know what I saw, what I heard and what I felt. Perhaps one day someone will read this again, and perhaps my account might still be of use to someone. It happened near one of those minor ruins of the Old Ones, in a small valley in the northern reaches of the Rhakori highlands.",
    "status": "draft"
   },
@@ -861,7 +861,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis1.codex|/contentPages/2": {
-   "cs": "Prastaří jsou téma pro zcela jinou sérii svitků, ale ve zkratce jde o prastarou rasu inteligentních vetřelců, kteří navštívili Kadavan dlouho předtím, než tam Avikané žili. Zanechali po sobě mnoho artefaktů, velkých i malých, a také dvě velká města, Vas Vha'leih a Vhalas Vha'leih.",
+   "cs": "Prastaří jsou téma pro zcela jinou sérii svitků, ale ve zkratce jde o prastarou rasu inteligentních mimozemšťanů, kteří navštívili Kadavan dlouho předtím, než se tam usadili Avikané. Zanechali po sobě mnoho artefaktů, velkých i malých, a také dvě velká města, Vas Vha'leih a Vhalas Vha'leih.",
    "en": "The Old Ones are a topic for another series of scrolls entirely, but in short, they are a race of ancient sentient aliens who visited Kadavan long before the Avikan lived there. They left behind many artefacts, both large and small, as well as two great cities, Vas Vha'leih and Vhalas Vha'leih.",
    "status": "draft"
   },
@@ -881,12 +881,12 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis2.codex|/contentPages/1": {
-   "cs": "Většinu artefaktů lidé prostě našli, ale prvních pár, které naši dávní předkové získali, jim prý předal přímo jeden z Prastarých. Naši předkové to pochopili jako znamení, že nad námi bdí božská bytost, Rhadeis, tehdy známý prostě jako Dhas, tedy Bůh, a že stvořil nejen artefakty, ale i svět a nás samotné.",
+   "cs": "Většinu artefaktů prostě našli, ale prvních pár, které naši dávní předkové získali, jim prý předal přímo jeden z Prastarých. Naši předkové to pochopili jako znamení, že nad námi bdí božská bytost, Rhadeis, tehdy známý prostě jako Dhas, tedy Bůh, a že stvořil nejen artefakty, ale i svět a nás samotné.",
    "en": "While most artefacts were simply found, the first few artefacts our ancient ancestors acquired are said to have been given to them directly by one of the Old Ones. Our ancestors took this as a sign that a divine creature, Rhadeis, then known simply as Dhas, or God, looked over us and that he created not only the artefacts, but the world and ourselves as well.",
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis2.codex|/contentPages/2": {
-   "cs": "Kolem roku 2500 před F nalezli naši kočovní předkové město, stavbu, jakou nikdy předtím neviděli, ozdobenou ve stejném stylu jako artefakty. Předkové věřili, že je to Sídlo Dhase, a nakonec se tam usadili.",
+   "cs": "Kolem roku 2500 př. L. nalezli naši kočovní předkové město, stavbu, jakou nikdy předtím neviděli, ozdobenou ve stejném stylu jako artefakty. Předkové věřili, že je to Sídlo Dhase, a nakonec se tam usadili.",
    "en": "Sometime around 2500 BF, our nomadic ancestors found a city, a construct they had never seen before, which was decorated in the same style as the artefacts. Our ancestors believed it to be the Seat of Dhas, and eventually settled there.",
    "status": "draft"
   },
@@ -896,7 +896,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis2.codex|/title": {
-   "cs": "Rhadeis – část 2",
+   "cs": "Rhadeis – 2. část",
    "en": "Rhadeis - Part 2",
    "status": "draft"
   },
@@ -921,7 +921,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis3.codex|/title": {
-   "cs": "Rhadeis – část 3",
+   "cs": "Rhadeis – 3. část",
    "en": "Rhadeis - Part 3",
    "status": "draft"
   },
@@ -946,7 +946,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis4.codex|/title": {
-   "cs": "Rhadeis – část 4",
+   "cs": "Rhadeis – 4. část",
    "en": "Rhadeis - Part 4",
    "status": "draft"
   },
@@ -971,12 +971,12 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis5.codex|/title": {
-   "cs": "Rhadeis – část 5",
+   "cs": "Rhadeis – 5. část",
    "en": "Rhadeis - Part 5",
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis6.codex|/contentPages/0": {
-   "cs": "Ačkoli kvůli všem objevům o Rhadeisovi mnozí přestali vidět v bohu, protože je, nebo snad byl, smrtelný Ce'Tennan, jeho činy z něj pro mnohé další udělaly víc než boha. Nestvořil nás, ale vedl nás, a bez něj bychom dnes nežili.",
+   "cs": "Ačkoli kvůli všem objevům o Rhadeisovi připadal mnohým méně jako bůh, protože je, nebo snad byl, smrtelný Ce'Tennan, jeho činy z něj pro mnohé další udělaly víc než boha. Nestvořil nás, ale vedl nás, a bez něj bychom dnes nežili.",
    "en": "Although all the discoveries about Rhadeis made him look less like a god to many, for he is, or perhaps was, a mortal Ce'Tennan, his actions have made him more than a god to many more. He did not create us, but he did guide us, and without him, we would not be alive today.",
    "status": "draft"
   },
@@ -986,7 +986,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis6.codex|/contentPages/2": {
-   "cs": "Každý den přicházejí nové zprávy o zázračných událostech a o vizích Rhadeise, který poskytuje podporu ve snech. Technologie Prastarých umožňuje komunikaci na jakoukoli vzdálenost a jejich artefakty někdy podivně působí na lidskou mysl, takže možná s námi Rhadeis skutečně komunikuje skrze prostor, nebo třeba skrze čas.",
+   "cs": "Každý den přicházejí nové zprávy o zázračných událostech a o vizích Rhadeise, který lidem ve snech poskytuje podporu. Technologie Prastarých umožňuje komunikaci na jakoukoli vzdálenost a jejich artefakty někdy podivně působí na lidskou mysl, takže možná s námi Rhadeis skutečně komunikuje skrze prostor, nebo třeba skrze čas.",
    "en": "Every day, there are new reports of miracular events, and of visions of Rhadeis offering support in people's dreams. The technology of the Old Ones makes communication over any distance possible, and their artefacts sometimes have strange effects on people's minds, so perhaps Rhadeis is, in fact, communicating with us through space, or perhaps, through time.",
    "status": "draft"
   },
@@ -996,7 +996,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis6.codex|/title": {
-   "cs": "Rhadeis – část 6",
+   "cs": "Rhadeis – 6. část",
    "en": "Rhadeis - Part 6",
    "status": "draft"
   },
@@ -1011,12 +1011,12 @@
    "status": "draft"
   },
   "/codex/avikan/avikanrhadeis7.codex|/title": {
-   "cs": "Rhadeis – část 7",
+   "cs": "Rhadeis – 7. část",
    "en": "Rhadeis - Part 7",
    "status": "draft"
   },
   "/codex/avikan/drodenlegion.codex|/contentPages/0": {
-   "cs": "Před válkou s Droden a během ní byla Legie velkou vojenskou silou sestávající výhradně z droden těl. Typickou zbraní Legie byla Čepel Legie: vystřelovací nůž, který se dal i uprostřed boje přeměnit v energetickou pušku. Myšlenka za těmito vystřelovacími noži byla prostá: snížit náklady na zdroje při stavbě droden armády. Vystřelovací nůž sice stavba trvá déle než meč nebo běžná puška, ale potřebuje méně zdrojů než samostatný meč a puška.",
+   "cs": "Před Drodenskou válkou a během ní byla Legie velkou vojenskou silou sestávající výhradně z drodenských bojových rámů. Typickou zbraní Legie byla Čepel Legie: vystřelovací nůž, který se dal i uprostřed boje přeměnit v energetickou pušku. Myšlenka za těmito vystřelovacími noži byla prostá: snížit náklady na zdroje při stavbě drodenské armády. Vystřelovací nůž se sice staví déle než meč nebo běžná puška, ale vyžaduje méně zdrojů než samostatný meč a puška dohromady.",
    "en": "Before and during the Droden War, the Legion was a great military force consisting solely of Droden warframes. The Legion's signature weapon was the Legion Blade: a switchblade that could be transformed into an energy rifle even in the heat of combat. The idea behind the switchblades was simple: to reduce resource costs for the construction of the Droden army. While a switchblade is more time-consuming to build than either a sword or a conventional rifle, they required fewer resources than a seperate sword and rifle would.",
    "status": "draft"
   },
@@ -1096,7 +1096,7 @@
    "status": "draft"
   },
   "/codex/trink/primecircuit.codex|/contentPages/0": {
-   "cs": "Jedním z mnoha experimentálních návrhů zbraní NivRAM je Prime Circuit – elektrický obušek poháněný zakázkově vyrobeným přebuzeným generátorem. Přebuzený generátor dává zbrani vyšší energetický výstup při prvním úderu i vyšší trvalý výstup. Navíc lze generátor na krátkou dobu superbuzení, takže elektrická energie přeskakuje přímo na okolní cíle.",
+   "cs": "Jedním z mnoha experimentálních návrhů zbraní NivRAM je Prime Circuit – elektrický obušek poháněný zakázkově vyrobeným přebuzeným generátorem. Přebuzený generátor dává zbrani vyšší energetický výstup při prvním úderu i vyšší trvalý výstup. Navíc lze generátor na krátkou dobu přepnout do režimu superbuzení, takže elektrická energie přeskakuje přímo na okolní cíle.",
    "en": "One of NivRAM's many experimental weapon designs is the Prime Circuit - a prod powered by a custom-built, overcharged generator. The overcharged generator would give the weapon a higher energy output on the initial strike, as well as greater sustained energy output. Additionally, the overcharged generator could be supercharged for short periods of time, allowing the electric energy to arc directly to nearby targets.",
    "status": "draft"
   },
@@ -1111,12 +1111,12 @@
    "status": "draft"
   },
   "/codex/trink/trinkambassadornotes.codex|/contentPages/0": {
-   "cs": "DATALOG – ZÁZNAM 42\n\nKdyž vůdci Elithijské aliance před několika lety zjistili, že existuje Pozemský Protektorát, rozhodli se navázat s organizací přátelskou komunikaci. Bylo stanoveno, že každý národ Aliance pošle na Zemi hrstku ambasadorů, a já patřil k několika šťastlivcům vybraným pro tento úkol.",
+   "cs": "DATALOG – ZÁZNAM 42\n\nKdyž vůdci Elithijské aliance před několika lety zjistili, že existuje Pozemský Protektorát, rozhodli se navázat s organizací přátelskou komunikaci. Bylo stanoveno, že každý národ Aliance pošle na Zemi hrstku vyslanců, a já patřil k několika šťastlivcům vybraným pro tento úkol.",
    "en": "DATALOG - ENTRY 42\n\nWhen the leaders of the Elithian Alliance discovered the existence of the Terrene Protectorate a few years ago, the decision was made to initiate friendly communication with the organization. It was decided that every nation in the Alliance was to send a handful of ambassadors to Earth, and I was one of the lucky few to be chosen for the task.",
    "status": "draft"
   },
   "/codex/trink/trinkambassadornotes.codex|/contentPages/1": {
-   "cs": "Mým úkolem bylo zapsat se do výcvikového programu Protektorátu, a stát se tak protektorem. Mezitím jsem měl působit jako ambasador Trink Circuit a celé Aliance a podporovat vzájemné porozumění a spolupráci.",
+   "cs": "Mým úkolem bylo zapsat se do výcvikového programu Protektorátu, a stát se tak protektorem. Mezitím jsem měl působit jako vyslanec Trink Circuit a celé Aliance a podporovat vzájemné porozumění a spolupráci.",
    "en": "My task was to enroll in the Protectorate training program, and thus become a Protector. In the meanwhile, I would act as an ambassador for the Trink Circuit and the Alliance as a whole, to foster mutual understanding and cooperation.",
    "status": "draft"
   },
@@ -1126,7 +1126,7 @@
    "status": "draft"
   },
   "/codex/trink/trinkambassadornotes.codex|/contentPages/3": {
-   "cs": "Až zde výcvik skončí, vrátím se na nějaký čas do Aliance, abych dále probral své zkušenosti odtud. Protektorát mi bude chybět, ale bude fajn být zase doma.",
+   "cs": "Až zde výcvik skončí, vrátím se na nějaký čas do Aliance, abych dále probral své zdejší zkušenosti. Protektorát mi bude chybět, ale bude fajn být zase doma.",
    "en": "Once my training here is over, I'll return to the Alliance for some time, to further discuss my experiences here. I'll miss the Protectorate, but it'll be good to be home again.",
    "status": "draft"
   },

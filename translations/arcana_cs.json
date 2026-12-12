@@ -151,7 +151,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_astral/arcana_astral_4.codex|/contentPages/0": {
-   "cs": "Kromě běžných holí nosí mágové města jako záložní zbraně také řadu nemagických zbraní a speciálně vyrobené magické výzbroje. Chladné zbraně, jako meče a rukavice, jsou oblíbenou volbou mágů boje zblízka, protože je mohou nasytit elementem a zesílit tak své útoky. Zkušení lovci vystřelují elementární šípy nebo nasycují vrhací zbraně. S dostatečným výcvikem mohou nadaní kouzelníci používat magii i bez výzbroje.",
+   "cs": "Kromě běžných holí nosí mágové města jako záložní zbraně také řadu nemagických zbraní a speciálně vyrobené magické výzbroje. Zbraně na blízko, jako meče a rukavice, jsou oblíbenou volbou mágů boje zblízka, protože je mohou nasytit elementem a zesílit tak své útoky. Zkušení hraničáři vystřelují elementární šípy nebo nasycují vrhací zbraně. S dostatečným výcvikem mohou nadaní kouzelníci používat magii i bez výzbroje.",
    "en": "In addition to regular staves, the mages of the city also wield a variety of non-magic weapons as sidearms and specially made magic armaments. Melee weapons such as swords and gaunlets are a popular choice for close-combat mages, as they can infuse their weapons with an element to enhance their attacks. Experienced rangers can fire off elemental arrows, or infuse their throwing weapons. With enough training, talented sorcerers can also wield magic without an armament.",
    "status": "draft"
   },
@@ -271,7 +271,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_boss/arcana_codex_herald.codex|/contentPages/0": {
-   "cs": "Odložený experiment Všeotce Voidscience. Když se Všeotec zcela omrzel studiem erchia, nezbývalo z něj mnoho užitku, i když si ponechali malého erchiového ducha na žerty. Po jeho vyřazení se zdá, že pozůstatky objevili zbytky Occasus a okouzlila je jeho ničivá síla.",
+   "cs": "Odložený experiment Všeotce Voidscience. Když Všeotce studium erchia zcela omrzelo, zbylo z experimentu málo užitku, i když si Všeotec ponechal malého erchiového ducha na žerty. Po vyřazení experimentu jeho pozůstatky zřejmě objevily zbytky Occasus a jeho ničivá síla je okouzlila.",
    "en": "A discarded experimentation from the Allfather of Voidscience. Little use of it remained when the Allfather grew fully bored of erchius studies, though they did keep a mini erchius ghost around for pranks. After its disposal, some remnants of the Occasus appear to have discovered its remains, and became fascinated to its destructive power.",
    "status": "draft"
   },
@@ -431,7 +431,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_exousia/arcana_codex_exousia_1.codex|/contentPages/0": {
-   "cs": "Exousia je známá jako obrovská autoritářská říše pod vládou lvího srdce, císaře Zelheima. Říše je rozdělena do čtyř hlavních mocností: Panovníka, Císařské armády, Císařské policie a Církve Dunamis. Ačkoli je Říše s většinou ostatních frakcí v míru, mnozí při obchodování s Exousijci stále zachovávají zvýšenou opatrnost ze strachu z obrovské vojenské moci Říše.",
+   "cs": "Exousia je známá jako obrovská autoritářská říše pod vládou císaře Lvího srdce, Zelheima. Říše je rozdělena do čtyř hlavních mocností: Panovníka, Císařské armády, Císařské policie a Církve Dunamis. Ačkoli je Říše s většinou ostatních frakcí v míru, mnozí při obchodování s Exousijci stále zachovávají zvýšenou opatrnost ze strachu z obrovské vojenské moci Říše.",
    "en": "Exousia is known for being an enormous authoritarian empire under the rule of the Lionheart Emperor, Zelheim. The Empire is divided into four major powers, the Sovereign, the Imperial Army, the Imperial Police, and the Church of Dunamis. While the Empire is at peace with most other factions, many still take increased caution when conducting business with Exousians out of fear of the Empire's massive military power.",
    "status": "draft"
   },
@@ -446,12 +446,12 @@
    "status": "draft"
   },
   "/codex/arcana_codex_exousia/arcana_codex_exousia_2.codex|/contentPages/0": {
-   "cs": "\nTypická divize v Císařské armádě se řadí do jedné z následujících skupin.\n\nDivize první linie, Schwarzritteři\nPodpalovací divize, Nashorni\nVýsadkové divize, Nordwolfové\nDivize zvláštní podpory\nInženýrské divize\nVědecké divize\nBehemoti (obrněné, pozemní)\nLeviatani (obrněné, nebeské)\n",
+   "cs": "\nTypická divize v Císařské armádě se řadí do jedné z následujících skupin.\n\nDivize první linie, Schwarzritteři\nPodpalovací divize, Nashorni\nUtajené divize, Nordwolfové\nDivize zvláštní podpory\nInženýrské divize\nVědecké divize\nBehemoti (obrněné, pozemní)\nLeviatani (obrněné, nebeské)\n",
    "en": "\nA typical division within the Imperial Army is classified into one of the following groups.\n\nFrontline Divisions, Schwarzritters\nIncendiary Divisions, Nashorns\nStealth Divisions, Nordwolves\nSpecial Support Divisions\nEngineering Divisions \nScience Divisions\nBehemoths (Armored, Terrestrial)\nLeviathans (Armored, Celestial)\n",
    "status": "draft"
   },
   "/codex/arcana_codex_exousia/arcana_codex_exousia_2.codex|/contentPages/1": {
-   "cs": "\nVelké vojenské střety obvykle zajišťují pěchotní a obrněné divize, zatímco inženýrské a vědecké divize se starají o údržbu, výrobu a výzkum. Divize zvláštní podpory obvykle řeší lékařské úkoly, ale někdy spolupracují s vědeckými divizemi při chemické a kryogenní válce.\n",
+   "cs": "\nVelké vojenské střety obvykle zajišťují pěchotní a obrněné divize, zatímco inženýrské a vědecké divize se starají o údržbu, výrobu a výzkum. Divize zvláštní podpory obvykle řeší lékařské úkoly, ale někdy spolupracují s vědeckými divizemi při vedení chemické a kryogenní války.\n",
    "en": "\nLarge scale military confrontation are typically handled by the infantry and armored divisions, while the engineering and science divisions handle maintenance, production and research. The special support divisions generally handle medical tasks, but sometimes work with science divisions to enforce chemical and cryogenic warfare.\n",
    "status": "draft"
   },
@@ -561,7 +561,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_guide/arcana_codex_guide_3.codex|/contentPages/0": {
-   "cs": "\n^yellow;Arcana^reset; - Postup\n\nSystém postupu v Arcaně se rozprostírá především přes nově přidané hvězdy, kde najdeš různé výrobní materiály buď průzkumem, nebo poražením silných nepřátel.\n\n^#6cc13d;[T1-T6]^reset; Kouzelnický stůl, Arkánní hvězda\n^#3dacc1;[T7]^reset; Akademikův stůl, Osvětlená hvězda\n^#a43dc1;[T8]^reset; Kyberneticův stůl, Hvězda superbouře\n^yellow;[T9]^reset; Konstruktérův stůl, Tripolární hvězda\n",
+   "cs": "\n^yellow;Arcana^reset; - Postup\n\nSystém postupu v Arcaně je rozprostřen především po nově přidaných hvězdách, kde najdeš různé výrobní materiály buď průzkumem, nebo poražením silných nepřátel.\n\n^#6cc13d;[T1-T6]^reset; Kouzelnický stůl, Arkánní hvězda\n^#3dacc1;[T7]^reset; Akademikův stůl, Osvětlená hvězda\n^#a43dc1;[T8]^reset; Kyberneticův stůl, Hvězda superbouře\n^yellow;[T9]^reset; Konstruktérův stůl, Tripolární hvězda\n",
    "en": "\n^yellow;Arcana^reset; - Progression\n\nArcana's progression system is primarily spread through the newly added stars, where you can find various crafting materials either by exploring or defeating strong foes.\n\n^#6cc13d;[T1-T6]^reset; Magician's Table, Arcane Star\n^#3dacc1;[T7]^reset; Academician's Table, Illuminated Star\n^#a43dc1;[T8]^reset; Cyberneticist's Table, Superstorm Star\n^yellow;[T9]^reset; Artificer's Table, Tripolar Star\n",
    "status": "draft"
   },
@@ -576,7 +576,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_havencrest/arcana_codex_havencrest_1.codex|/contentPages/0": {
-   "cs": "Dávno předtím žili předkové Arcanianů ve městě z oblaků, obklopeni konstrukty, které vytvořili Prastarí.",
+   "cs": "Kdysi dávno žili předkové Arcanianů ve městě z oblaků, obklopeni konstrukty, které vytvořili Prastarí.",
    "en": "Long ago, ancestors of the Arcanians dwelled in a city of clouds, surrounded by constructs created by the ancients.",
    "status": "draft"
   },
@@ -596,7 +596,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_havencrest/arcana_codex_havencrest_1.codex|/contentPages/4": {
-   "cs": "Jako semínka pampelišek unášená větrem od té doby osadníci založili mnoho dalších osad ve vzdálených zemích. Nyní prázdné město, Brightstill Ark, zůstává dodnes nerušeno na nebi.",
+   "cs": "Jako semínka pampelišek unášená větrem založili osadníci od té doby mnoho dalších osad ve vzdálených zemích. Nyní prázdné město, Brightstill Ark, zůstává dodnes nerušené na nebi.",
    "en": "Like seeds of dandelion carried by the wind, the settlers have since then founded many more settlements in distant lands. The now empty city, the Brightstill Ark, remains undisturbed in the skies to this day.",
    "status": "draft"
   },
@@ -641,7 +641,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_havencrest/arcana_codex_havencrest_3.codex|/contentPages/1": {
-   "cs": "Nad nimi stojí Archiváři, kteří dohlížejí na arcanianské právo a pořádek za pomoci elitní jednotky vojáků zvaných Paladinové. Z Archivářů je jeden zvolen Velkým Archivářem, který diplomaticky zastupuje všechny Arcaniany a funguje jako symbolická hlava.",
+   "cs": "Nad nimi stojí Archiváři, kteří dohlížejí na arcanianské právo a pořádek za pomoci elitní jednotky vojáků zvaných Paladinové. Z Archivářů je jeden zvolen jako Velký Archivář, který diplomaticky zastupuje všechny Arcaniany a funguje jako symbolická hlava.",
    "en": "Above those are the Archivists, who oversee Arcanian law and order with the assistance of an elite unit of soldiers, known as the Paladins. Among the Archivists, one is selected as the Grand Archivist, who diplomatically represents the whole of the Arcanians and act as a figurehead.",
    "status": "draft"
   },
@@ -751,7 +751,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_2.codex|/contentPages/0": {
-   "cs": "Zdánlivě jednoduchý krok za běžné fúzní reakce, ale téměř nemožný k provedení. Navíc nepraktický, protože spojení tří elementů v jeden vytváří předměty, které jsou mnohem slabší než soustředění všech zdrojů do jediného elementu. Produkt trojfúze by byl také vysoce nestabilní a pravděpodobně by k ničemu nebyl.",
+   "cs": "Zdánlivě jednoduchý krok nad rámec běžných fúzních reakcí, ale téměř nemožný k provedení. Navíc nepraktický, protože spojení tří elementů v jeden vytváří předměty, které jsou mnohem slabší než soustředění všech zdrojů do jediného elementu. Produkt trojfúze by byl také vysoce nestabilní a pravděpodobně by k ničemu nebyl.",
    "en": "A seemingly simple step beyond the regular fusion reactions, but nearly impossible to produce. Not to mention impractical as well, fusing three elements into one produces items that are far weaker than concentrating all resources into only one element. A Tri-Fusion's product would also be highly unstable and likely won't be of any use.",
    "status": "draft"
   },
@@ -766,7 +766,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_3.codex|/contentPages/0": {
-   "cs": "^orange;Urban Edge: Moderní bydlení^reset;\nPřipraven proměnit své obydlí v útulný domov? S Urban Edge to zvládneš! Našim posláním je dát tvému domovu nádech moderního stylu a pohodlné atmosféry. Pojďme se podívat, čím se z nás stane tvůj oblíbený obchod s nábytkem.\n\n^#8a9855;Moderní elegance^reset;\nPředstav si to: elegantní design, špičkové materiály a dokonalé geometrické rozvržení. Naše kolekce Moderní elegance je pro ty, kdo se chtějí vyjádřit prostřednictvím minimalismu.",
+   "cs": "^orange;Urban Edge: Moderní bydlení^reset;\nPřipraven proměnit své obydlí v útulný domov? S Urban Edge to zvládneš! Našim posláním je dát tvému domovu nádech moderního stylu a pohodlné atmosféry. Pojďme se podívat, čím se stáváme tvým oblíbeným obchodem s nábytkem.\n\n^#8a9855;Moderní elegance^reset;\nPředstav si to: elegantní design, špičkové materiály a dokonalé geometrické rozvržení. Naše kolekce Moderní elegance je pro ty, kdo se chtějí vyjádřit prostřednictvím minimalismu.",
    "en": "^orange;Urban Edge: Modern Living^reset;\nReady to turn your living space into a cozy haven? Urban Edge has got you covered! We're all about giving your home that touch of modern flair and comfy vibes. Let's dive into what makes us your go-to furnishing haven.\n\n^#8a9855;Modern Elegance^reset;\nPicture this: sleek designs, top-notch materials, and perfect geometric layouts. Our Modern Elegance collection is for those who want to express themselves through minimalism.",
    "status": "draft"
   },
@@ -786,7 +786,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_4.codex|/contentPages/0": {
-   "cs": "Představujeme Exterminator 3000 od Ecolife: průlom v biologickém hubení škůdců. Naše zařízení, zrozené z rozsáhlého biovědeckého výzkumu, využívá špičkovou technologii k odhalování a přirozenému hubení škůdců. S biodetekčními senzory, simulací přirozené predace a organickými složkami nabízí Exterminator 3000 ekologické a účinné řešení, které překonává tradiční hubení škůdců.\n\nNevahej a kup si Exterminator 3000 ještě dnes!",
+   "cs": "Představujeme Exterminator 3000 od Ecolife: průlom v biologickém hubení škůdců. Naše zařízení, zrozené z rozsáhlého biovědeckého výzkumu, využívá špičkovou technologii k odhalování a přirozenému hubení škůdců. S biodetekčními senzory, simulací přirozené predace a organickými složkami nabízí Exterminator 3000 ekologické a účinné řešení, které překonává tradiční hubení škůdců.\n\nNeváhej a kup si Exterminator 3000 ještě dnes!",
    "en": "Introducing the Exterminator 3000 by Ecolife: a breakthrough in bioscience pest eradication. Our device, born from extensive bioscience research, utilizes cutting-edge technology to detect and eliminate pests naturally. With bio-detection sensors, natural predation simulation, and organic formulations, the Exterminator 3000 offers an eco-friendly and effective solution that goes beyond traditional pest control.\n\nDon't hesitate, purchase the Exterminator 3000 today!",
    "status": "draft"
   },
@@ -801,7 +801,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_5.codex|/contentPages/0": {
-   "cs": "Už ani naše vlastní myšlenky nejsou naše. Megakorporace sklízejí data a neviditelnýma rukama manipulují našimi životy. Vzepři se jejich všudypřítomnému pohledu; chraň své soukromí a získej zpět svou svobodu. Život pod dohledem není žádný život.\n\nBoj za soukromí je bojem za naši budoucnost. Každý bajt dat, který shromáždí, je kus naší samostatnosti, který nám ukradnou. Postav se proti přílivu korporátní kontroly a pamatuj: skutečná svoboda existuje jen tam, kde je soukromí ctěno a chráněno.",
+   "cs": "Už ani naše vlastní myšlenky nejsou naše. Megakorporace sklízejí data a neviditelnýma rukama manipulují našimi životy. Vzepři se jejich všudypřítomnému pohledu; chraň své soukromí a získej zpět svou svobodu. Život pod dohledem není žádný život.\n\nBoj za soukromí je bojem za naši budoucnost. Každý bajt dat, který shromáždí, je kus naší autonomie, který nám ukradnou. Postav se proti přílivu korporátní kontroly a pamatuj: skutečná svoboda existuje jen tam, kde je soukromí ctěno a chráněno.",
    "en": "Our very thoughts are no longer our own. Megacorps harvest data, manipulating our lives with unseen hands. Resist their omnipresent gaze; safeguard your privacy and reclaim your freedom. A life under surveillance is no life at all.\n\nThe fight for privacy is the fight for our future. Every byte of data they collect is a piece of our autonomy they steal. Stand against the tide of corporate control, and remember: true freedom exists only where privacy is honored and protected.",
    "status": "draft"
   },
@@ -816,7 +816,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_6.codex|/contentPages/0": {
-   "cs": "Jako přední představitel technologického pokroku je Orion Cybernetics jednou z předních společností ve vývoji samořídicích strojů i ve výzkumu neuroimplantátů a datové inteligence. \n\nZatímco jejich technologické produkty jsou v Koalici oblíbené, hlavní příjmy Orionu pocházejí z výroby energie, sběru dat a obchodu s nimi. Mnoho společností v rámci koalice odebírá od Orionu energii nebo datové služby a Orion také zajišťuje komunikaci mezi koloniálními IPN.",
+   "cs": "Jako průkopník technologického pokroku je Orion Cybernetics jednou z předních společností ve vývoji samořídicích strojů i ve výzkumu neuroimplantátů a datové inteligence. \n\nZatímco jejich technologické produkty jsou v Koalici oblíbené, hlavní příjmy Orionu pocházejí z výroby energie, sběru dat a obchodu s nimi. Mnoho společností v rámci Koalice odebírá od Orionu energii nebo datové služby a Orion také zajišťuje komunikaci mezi koloniálními IPN.",
    "en": "As the forefront of technological advances, Orion Cybernetics is one of the leading companies in the development of self-driven machines, as well as the research in neuro-implants and data intelligence. \n\nWhilst their tech products are popular within the Coalition, Orion's main source of revenue comes from energy production, data collection, and trade of the aforementioned. Many companies within the coalition receive energy or data services from the Orion, while it also provides communication between colony IPNs.",
    "status": "draft"
   },
@@ -841,7 +841,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_mission/arcana_codex_desertstart1.codex|/contentPages/1": {
-   "cs": "\n^blue;[---]^reset;: Hááách.. víš, že ten původ má svůj význam?\n\n^#893EC5;[---]^reset;: Budou v pohodě. Bude to v dobrých rukou! Musí projít zkouškami a tak.\n\n^blue;[---]^reset;: Jasně, určitě vůbec ne těžkými zkouškami.\n\n^#893EC5;[---]^reset;: Hmm... Možná tam přidám ještě pár pásů s hroty a laserů...\n",
+   "cs": "\n^blue;[---]^reset;: Hááách.. víš, že ten původ má svůj význam?\n\n^#893EC5;[---]^reset;: Budou v pohoděěě. Bude to v dobrých rukou! Musí projít zkouškami a tak.\n\n^blue;[---]^reset;: Jasně, ty rozhodně ne zrovna snadné zkoušky.\n\n^#893EC5;[---]^reset;: Hmm... Možná tam přidám ještě pár pásů s hroty a laserů...\n",
    "en": "\n^blue;[---]^reset;: Haaah.. there's a significance to its origin, you know?\n\n^#893EC5;[---]^reset;: They'll be finnnnnne. It'll be good hands! They have to pass the trials and everything.\n\n^blue;[---]^reset;: Sure, the definitely not very easy to pass trials.\n\n^#893EC5;[---]^reset;: Hmm... Maybe I'll just add a few more spike strips and lasers...\n",
    "status": "draft"
   },
@@ -876,7 +876,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_monarch/arcana_codex_monarch_2.codex|/contentPages/0": {
-   "cs": "Protektorát se pokusil Bezbarvé zastavit, ale bylo už příliš pozdě. Když povstala Šedá záře, nesčetné planety byly ponořeny do Světla. Ti, které zasáhlo, byli buď osvětleni, nebo zanecháni v zpustošení.",
+   "cs": "Protektorát se pokusil Bezbarvého zastavit, ale bylo už příliš pozdě. Když povstala Šedá záře, nesčetné planety byly ponořeny do Světla. Ti, které zasáhlo, byli buď osvětleni, nebo zanecháni ve zpustošení.",
    "en": "The Protectorate made attempts to stop the Colorless, but it was already far too late. When the Gray Radiance rose, countless planets were submerged in the Light. Those who were hit were either illuminated, or left in desolation.",
    "status": "draft"
   },
@@ -896,7 +896,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_steelblades/arcana_codex_steelblades_1.codex|/contentPages/0": {
-   "cs": "Steelblades sídlí převážně v Badlands a zdají se být jen další skupinou žoldnéřů. Možná jsou o něco rytířštější než většina, a také se zdá, že dodržují přísný soubor morálních zásad. Ačkoli jsou malí, jejich zbraně jsou vysoce schopné a převyšují průměrné žoldnéře.",
+   "cs": "Steelblades sídlí převážně v Badlands a zdají se být jen další skupinou žoldnéřů. Možná jsou o něco rytířštější než většina, a také se zdá, že dodržují přísný soubor morálních zásad. Ačkoli je jich málo, jejich výzbroj je vysoce kvalitní a převyšuje výzbroj průměrných žoldnéřů.",
    "en": "Residing primarily in the Badlands, the Steelblades appear to be just another group of mercenaries. Perhaps a bit more chivalrous than most, they also seem to follow a strict set of moral codes. While they're small in size, their weaponry is highly capable and surpasses the average mercenaries.",
    "status": "draft"
   },
@@ -921,7 +921,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_steelblades/arcana_codex_steelblades_2.codex|/contentPages/1": {
-   "cs": "Když jsem byl na pokraji ukončení svého nesmyslného života, objevil se on. „Připoj se ke mně,“ řekl. Tím mi dal bezpečí a mnohem víc. Nebýt jeho, nikdy bych nenašel svůj smysl. Proto budu následovat Rytíře, svého zachránce, až do posledního dechu.",
+   "cs": "Když jsem byl na pokraji ukončení svého nesmyslného života, objevil se on. „Připoj se ke mně,“ řekl. Tím mi dal bezpečí a mnohem víc. Kdyby nebylo jeho, nikdy bych nenašel svůj smysl. Proto budu následovat Rytíře, svého zachránce, až do posledního dechu.",
    "en": "When I was on the brink of ending my meaningless life, he appeared. 'Join me', he said. With that, I was given safety and much more. If it weren't for him, I would have never found my purpose. That is why I will follow the Knight, my savior, till my dying breath.",
    "status": "draft"
   },
@@ -951,7 +951,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_viridescent/arcana_codex_viridescent_2.codex|/contentPages/0": {
-   "cs": "Gelsemisové jsou rasa vysoce vyvinutých rostlinných humanoidů pocházejících z viridescentních planet. Přizpůsobili se jedovatému prostředí Viridescentních planet, a proto jsou velmi odolní vůči jakémukoli jedu či kyselině. Přestože se vyvinuli z rostlin podobným způsobem jako Floranové, Gelsemisové se vyhýbají boji, pokud to není absolutně nezbytné. Většina Gelsemisů dosud sídlí v rozlehlých jedovatých městech viridescentních planet.",
+   "cs": "Gelsemisové jsou rasa vysoce vyvinutých rostlinných humanoidů pocházejících z viridescentních planet. Přizpůsobili se jedovatému prostředí viridescentních planet, a proto jsou velmi odolní vůči jakémukoli jedu či kyselině. Přestože se vyvinuli z rostlin podobným způsobem jako Floranové, Gelsemisové se vyhýbají boji, pokud to není absolutně nezbytné. Většina Gelsemisů dosud sídlí v rozlehlých jedovatých městech viridescentních planet.",
    "en": "The Gelsemis are a race of highly evolved plant-humanoids originating from Viridescent planets. Having adapted to the Viridescent's toxic environments Gelsemis are heavily resistant to any type of toxin or acid. Despite having evolved from plants in a similar manner to the Florans, Gelsemis tend to avoid engaging in combat unless it is absolutely necessary. Most Gelsemis still reside in the sprawling toxic cities of the Viridescent planets.",
    "status": "draft"
   },
@@ -981,7 +981,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_workshop/arcana_codex_workshop_2.codex|/contentPages/0": {
-   "cs": "Workshop je známý rozebíráním planet a těžbou co nejvíce zdrojů z nalezišť, přičemž planety často zanechává znečištěné. Zdroje, které shromáždí, však pomáhají pohánět terraformační zařízení vyráběná jinými korporacemi, zejména S.E.E.D. vyvinutý společností Ecolife Solutions.",
+   "cs": "Workshop je známý rozebíráním planet a těžbou co největšího množství zdrojů z nalezišť, přičemž planety často zanechává znečištěné. Zdroje, které shromáždí, však pomáhají pohánět terraformační zařízení vyráběná jinými korporacemi, zejména S.E.E.D. vyvinutý společností Ecolife Solutions.",
    "en": "The Workshop is known for dismantling planets and extracting as many resourcesas they can from sites, often leaving planets polluted. Though, the resources they gather help to fuel terraforming devices produced by other corporations, notably the S.E.E.D. developed by Ecolife Solutions.",
    "status": "draft"
   },
