@@ -4,7 +4,7 @@ Design doc pre rozhodnutie z 2026-12-12 (`docs/vision.md`, sekcia Engine). Pravi
 
 ## 1. Cieľ
 
-Mod Starbound 2.0 beží na vlastnom forku OpenStarboundu, ktorý nám dovolí pridať engine funkcie, ktoré vanilla Lua API nedá. Herná logika ostáva v Lua a JSON. Fork je čo najtenší: každá zmena je samostatný commit s testom, ponúknutý upstream ako PR; čo upstream prijme, z forku zmizne pri ďalšom rebase.
+Mod Starbound 2.0 beží na vlastnom forku OpenStarboundu. **Fork je náš engine** (spresnenie autora 2026-12-12): zmeny môžu byť hlboké, upstream PR je voliteľný. Herná logika smie ísť do C++, keď to prinesie hodnotu (simulácia galaxie na serveri, universe tick, cenový model, sieťové zrkadlenie stavu); obsah ostáva data-driven JSON, UI a pravidlá v Lua, lebo tam sa iteruje rýchlejšie. Čo ostáva povinné: riadok v sekcii 3 pred zmenou, test pri zmene, CI build.
 
 Primárny používateľ je autor a jeho skupinka, takže všetci hrajú na rovnakom engine. Vanilla kompatibilita modu sa drží tam, kde je lacná (detekcia API za behu), ale nie je podmienka.
 
@@ -32,6 +32,10 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F3 | `world.setProperty` s voliteľným universe scope alebo atomický multi-key zápis | dnešný manifest+checksum vzor je workaround neatomického zápisu | M | možno (mod storage to z časti rieši) |
 | F4 | Sieťová správa server → všetci klienti bez entity (`universe.broadcast`) | zrkadlenie stavu frakcií na klientov dnes ide cez entity na spoločnom svete | M | áno |
 | F5 | Vlastný typ okna pre mapu sektora (canvas s world súradnicami galaxie) | ScriptPane canvas stačí pre v0.5 plánovač; toto až pre v1.0 mapu vplyvu | L | nie |
+| F6 | Natívna simulácia galaxie na serveri (`UniverseServer` modul: stanice, konvoje, vplyv, denný krok v C++, Lua len číta a nastavuje pravidlá cez JSON) | Lua jadrá fungujú, ale bežia iba v načítanom svete alebo u hostiteľa; natívny modul ich spustí nad celou galaxiou bez ohľadu na hráčov a bez 1 ms Lua stropu | L–XL | nie |
+| F7 | Universe-level sieťový stav (stav frakcií a cien ako sieťovaná universe entita, klienti ho vidia bez spoločného sveta) | zrkadlenie cez entity na spoločnom svete je workaround | L | nie |
+
+F6 a F7 sú „do extrému“ kandidáti: presun jadier z Lua do C++. Lua moduly `sb2_pricing`, `sb2_market_state`, `sb2_trade_flow`, `sb2_faction_rules` ostávajú referenčná implementácia a testovací oracle (rovnaký vstup, rovnaký výstup), takže port do C++ je overiteľný.
 
 Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
 
@@ -44,11 +48,11 @@ Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
 
 ## 5. Pravidlá pre fork
 
-1. Vetva `sb2` nad upstream `main`; rebase pri každom upstream release, nie merge.
-2. Každá zmena: commit `engine: <F#> <čo>`, test (unit v C++ alebo Lua test cez novú API), riadok v sekcii 3.
-3. PR upstream do 7 dní od zmeny; v commit správe odkaz na PR. Zamietnuté PR sa zaznamená s dôvodom.
-4. Žiadne zmeny formátu savu alebo sieťového protokolu bez verzie a migrácie; klient a server musia hlásiť nekompatibilitu, nie ticho padať.
-5. Stop kritérium: ak build + rebase + opravy forku berú viac než 20 % času projektu dva mesiace po sebe, nové F# sa zmrazia a riešia sa v Lua alebo čakajú na upstream.
+1. Vetva `sb2` nad upstream `main`; pri každom upstream release rebase alebo merge, aby sme dostali ich opravy. Ak sa rozídeme natoľko, že to nejde, oddelíme sa vedome a zapíšeme to vo vision.md.
+2. Každá zmena: commit `engine: <F#> <čo>`, test (unit v C++ alebo Lua test cez novú API), riadok v sekcii 3. Toto je jediný formalizmus.
+3. Upstream PR je voliteľný: ponúkneme, čo je všeobecne užitočné a malé (F1, F2); hlboké zmeny (F6, F7) ostávajú naše.
+4. Žiadne zmeny formátu savu alebo sieťového protokolu bez verzie a migrácie; klient a server hlásia nekompatibilitu, nie ticho padajú. Skupinka hrá na jednej verzii z release balíka E3.
+5. Kontrolná otázka pri každom release (nie stop kritérium): koľko času išlo do enginu a čo za to skupinka dostala. Rozhodnutie je vedomé.
 
 ## 6. Riziká
 

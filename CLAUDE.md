@@ -47,7 +47,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - **JSON** pre konfigy a content
 - **Sprites**: PNG, paleta a štýl Starbound (16x16 alebo násobky)
 - **Dependencia**: Frackin' Universe (tvrdá, nie optional)
-- **Engine**: cieľový engine je **vlastný fork OpenStarboundu** (rozhodnutie 2026-12-12, `docs/vision.md` sekcia Engine, plán `docs/engine-fork.md`); herná logika ostáva v Lua 5.1 + JSON, do C++ idú iba funkcie, ktoré Lua nedá (universe úložisko, merchant hook, universe tick), každá s design docom a ponúknutá upstream; vanilla Starbound 1.4.4 nie je podmienka, kompatibilita sa drží kde je lacná (detekcia API za behu, vzor `sb2_fu_check`)
+- **Engine**: cieľový engine je **vlastný fork OpenStarboundu** (rozhodnutie 2026-12-12, `docs/vision.md` sekcia Engine, plán `docs/engine-fork.md`); fork je náš engine, zmeny môžu byť hlboké a herná logika smie ísť do C++, keď to prinesie hodnotu (simulácia galaxie, universe tick, cenový model, sieťové zrkadlenie), upstream PR je voliteľný; obsah ostáva data-driven JSON, UI a pravidlá v Lua 5.1; každá engine zmena má riadok v `docs/engine-fork.md` sekcii 3 a test; vanilla Starbound 1.4.4 nie je podmienka
 
 ## Frakčná AI (incremental)
 - **v0.1**: pure rules-based (quick & dirty)

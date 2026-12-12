@@ -28,7 +28,7 @@ Starbound 2.0 je vrstva nad Frackin' Universe, v ktorej galaxia žije aj keď sa
 Najprv autor a jeho co-op skupinka 2 až 8 kamarátov na spoločnom engine (rozhodnutie 2026-12-12). Profil, podľa ktorého sa ladí hĺbka mechaník, je FU veterán s 200+ hodinami, ktorý vyčerpal techtree a hľadá dôvod lietať medzi planétami; druhotne Stellaris/X4 hráč a trader/builder. Či mod bude chcieť širšia komunita, sa uvidí po v0.1. Learning curve rádovo hodín je zámer.
 
 ### Technický rámec
-Lua 5.1 a JSON pre celú hernú logiku, tvrdá závislosť na FU. Cieľový engine je vlastný fork OpenStarboundu (`docs/vision.md` Engine, `docs/engine-fork.md`): do C++ idú iba funkcie, ktoré Lua nedá, každá ponúknutá upstream. Vanilla Starbound nie je podmienka; kde je kompatibilita lacná (detekcia API za behu, vzor `sb2_fu_check`), drží sa. Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
+Lua 5.1 a JSON pre celú hernú logiku, tvrdá závislosť na FU. Cieľový engine je vlastný fork OpenStarboundu (`docs/vision.md` Engine, `docs/engine-fork.md`): fork je náš engine, herná logika smie ísť do C++, keď to prinesie hodnotu; upstream PR je voliteľný, rebase na upstream release sa drží kvôli ich opravám. Vanilla Starbound nie je podmienka. Každý perzistentný JSON má `schema_version`, migrácie robia backup, pri nečitateľnom stave mod radšej padne než ticho poškodí save. Rozpočet <1 ms per entity tick.
 
 ---
 

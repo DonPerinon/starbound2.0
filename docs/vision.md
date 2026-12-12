@@ -69,11 +69,11 @@ Pocit, ktorý hra má vyvolávať naprieč všetkými profilmi: *"galaxia žije 
 Rozhodnutie 2026-12-12 (autor): **cieľový engine je vlastný fork OpenStarboundu**, nie vanilla Starbound 1.4.4.
 
 - **Prečo**: vanilla nemá universe úložisko pre mody (`world.setProperty` je per-world, `io` je blokované, viď `prototypes/results/`), nemá hook na ceny u obchodníka a jeho strop sa už nikdy nezmení. OpenStarbound má `root.setModStorage` (serverové úložisko 4 MiB per mod), asset skripty pri načítaní, širšie API a aktívny vývoj. Fork nám dovolí pridať, čo mod potrebuje (universe tick, merchant hook, nové okná), bez čakania na niekoho iného.
-- **Ako**: fork repozitára OpenStarbound pod účtom autora, zmeny ako malé, oddelené commity s testom, každá ponúknutá upstream ako PR. Čo upstream prijme, z forku zmizne. Fork sa drží čo najbližšie k upstream `main`, aby rebase nebol projekt sám o sebe.
-- **Čo sa nemení**: mod ostáva Lua 5.1 + JSON vrstva nad FU. Engine zmeny sú iba tam, kde Lua nestačí, a každá má design doc v `docs/` (`docs/engine-fork.md`). Herná logika do C++ nejde.
+- **Ako**: fork repozitára OpenStarbound pod účtom autora. **Fork je náš engine, nie tenká sada patchov** (spresnenie 2026-12-12): zmeny môžu byť hlboké, upstream PR je voliteľný bonus, nie povinnosť. Jediná väzba na upstream je pravidelný rebase alebo merge pri ich release, aby sme nestrácali ich opravy; ak sa rozídeme natoľko, že to nejde, oddelíme sa vedome a zapíšeme to tu.
+- **Čo sa nemení**: obsah (komodity, frakcie, lode, texty) ostáva data-driven JSON a mod ostáva vrstvou nad FU. **Herná logika smie ísť do C++**, keď to prinesie hodnotu: simulácia galaxie na serveri, universe tick, cenový model, sieťové zrkadlenie stavu. Lua ostáva tam, kde je rýchlejšie iterovať (UI, pravidlá, obsah). Každá engine zmena má riadok v `docs/engine-fork.md` sekcii 3 a test; to je jediný formalizmus, ktorý ostáva.
 - **Vanilla**: kompatibilita sa drží, kde je lacná (detekcia API za behu, vzor `sb2_fu_check`), ale nie je podmienka vydania. Feature smie vyžadovať fork.
 - **Právny rámec**: OpenStarbound stojí na zdrojovom kóde Starbound 1.4.4, ktorý nebol oficiálne otvorený. Fork je neziskový, vyžaduje vlastnú kópiu hry pre assety (ako OSB) a nedistribuuje herné assety. Rovnaká pozícia ako OpenStarbound, žiadna lepšia.
-- **Riziko**: údržba C++ enginu popri mode. Zmiernenie: engine fork je samostatná pracovná vetva E0–E2 v roadmape, s jasným „stop“ kritériom (ak buildy a rebase zoberú viac než 20 % času, feature sa vracia do Lua alebo čaká na upstream).
+- **Riziko**: údržba C++ enginu popri mode jedným autorom a jeho skupinkou. Zmiernenie: CI build od prvého dňa, testy pri každej engine zmene, a kontrolná otázka pri každom release (nie stop kritérium): koľko času išlo do enginu a čo za to hráči v skupinke dostali. Rozhodnutie je vedomé, nie automatické.
 
 ## Success criteria
 
