@@ -4,6 +4,7 @@
 -- Used by: sb2_market_state (recompute, transakcie, day tick), sb2_market UI
 -- Performance: hot path (compute_price < 0.2 ms, O(pocet modifikatorov))
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
 -- global) aj v standalone Lua (package.path, modul vracia tabulku).

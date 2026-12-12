@@ -5,6 +5,7 @@
 -- Used by: sb2_economy_init (day tick), merchant hook (recompute, transakcia), sb2_market UI
 -- Performance: recomputeItem hot path (<0.2 ms); dayTick cold path (<2 ms per market)
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
 -- global) aj v standalone Lua (package.path, modul vracia tabulku).

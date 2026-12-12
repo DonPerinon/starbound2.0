@@ -9,6 +9,7 @@
 -- aritmetika je presna a kod bezi identicky v Lua 5.1 aj 5.3.
 -- Perioda 2^31 - 2 staci pre jitter (jeden ci dva ťahy per market per den).
 -- math.random() sa nepouziva – nie je seedovatelne per instancia.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 local sb2_prng = {}
 

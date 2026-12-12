@@ -6,6 +6,7 @@
 -- Used by: sb2_faction_rules (day tick), buduci universe backend, sb2_market (toModifiers)
 -- Performance: vsetko O(stanice x frakcie), bezi iba v day ticku / pri nacitani stanice
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
 -- global) aj v standalone Lua (package.path, modul vracia tabulku).

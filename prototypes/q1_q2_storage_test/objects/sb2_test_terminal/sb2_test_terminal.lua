@@ -3,6 +3,7 @@
 -- Deleguje vsetky volania na sb2_test_world_property.lua a sb2_test_atomic_write.lua.
 -- Used by: ScriptPane (interactAction v sb2_test_terminal.object)
 -- Performance: event-driven (nie per-tick), spusti sa len pri kliknuti tlacidla
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Vsetky sb2_test_* kluce ktore tento mod moze vytvarat
 local SB2_ALL_TEST_KEYS = {

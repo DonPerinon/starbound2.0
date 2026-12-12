@@ -6,6 +6,7 @@
 -- Used by: universe day tick (M5/M8), testy
 -- Performance: O(frakcie x stanice) raz za day tick, nie per frame
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
 -- global) aj v standalone Lua (package.path, modul vracia tabulku).

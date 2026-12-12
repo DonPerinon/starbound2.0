@@ -4,6 +4,7 @@
 -- Used by: sb2_market objekt, merchant hook (neskor), FIS
 -- Performance: one-time per interakcia
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 local sb2_station = {}
 

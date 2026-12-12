@@ -11,6 +11,7 @@
 -- Used by: sb2_economy_day (cez ctx.faction_events), merchant hook (eventsForStation)
 -- Performance: cold path (day tick, nacitanie stanice); O(stanice x aktivne eventy)
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
 -- global) aj v standalone Lua (package.path, modul vracia tabulku).

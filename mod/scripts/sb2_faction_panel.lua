@@ -6,6 +6,7 @@
 -- Used by: objects/sb2_market/sb2_market.lua (demo, kluce), sb2_market_pane.lua (riadky)
 -- Performance: cold path (otvorenie / obnovenie pohladu Factions)
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde aj v standalone Lua (vzor sb2_load)
 local function sb2_load(name)

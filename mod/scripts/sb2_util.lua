@@ -3,6 +3,7 @@
 -- Used by: sb2_pricing, sb2_market_state, sb2_migrations, sb2_storage
 -- Performance: hot path safe (ziadne alokacie okrem deepCopy)
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 local sb2_util = {}
 

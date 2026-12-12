@@ -8,6 +8,7 @@
 -- Used by: sb2_market (object init), sb2_market_pane (pane init), neskor day tick host
 -- Performance: jeden prechod pri init, vysledok sa cache-uje per Lua kontext
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 local function sb2_load(name)
   if _G[name] ~= nil then return _G[name] end

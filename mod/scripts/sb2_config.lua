@@ -4,6 +4,7 @@
 -- Used by: sb2_economy_init, testy
 -- Performance: one-time pri init (vysledok cache-ovat, nie volat v hot path)
 -- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 -- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
 -- global) aj v standalone Lua (package.path, modul vracia tabulku).
