@@ -241,7 +241,7 @@
    "status": "draft"
   },
   "/cinematics/peacekeeper/peacekeeper.cinematic|/panels/10/text": {
-   "cs": "Byl to hezký cíl, ale to neznamená, že se nenajdou tací, co by rádi vlítli do prvního boje. A tam jsme přišli my.",
+   "cs": "Byl to hezký cíl, ale to neznamená, že se nenajdou tací, kteří by chtěli udeřit první. A tam jsme přišli my.",
    "en": "It was a nice goal, but it don't mean you ain't gonna have some folks wantin' to throw the first punch. That's where we came in.",
    "status": "draft"
   },
@@ -271,7 +271,7 @@
    "status": "draft"
   },
   "/cinematics/peacekeeper/peacekeeper.cinematic|/panels/4/text": {
-   "cs": "No to je ale moje štěstí. Takže jeden z vás utekl, co? A vypadá to, že se o sebe umíš postarat.",
+   "cs": "To je ale můj šťastný den. Takže jeden z vás utekl, co? A vypadá to, že se o sebe umíš postarat.",
    "en": "Well ain't this my lucky day. One of you managed to escape, huh? Looks like you can take care of yourself as well.",
    "status": "draft"
   },
@@ -386,7 +386,7 @@
    "status": "draft"
   },
   "/cinematics/story/esther/esther.cinematic|/panels/10/text": {
-   "cs": "Objevila jsem věci dávno zapomenuté, které těžce dolehnou na přítomnost.",
+   "cs": "Objevila jsem věci dávno zapomenuté, které těžce doléhají na přítomnost.",
    "en": "I discovered things long forgotten that weigh heavy on the present.",
    "status": "draft"
   },
@@ -456,12 +456,12 @@
    "status": "draft"
   },
   "/cinematics/story/esther/esther.cinematic|/panels/5/text": {
-   "cs": "Dobrý den, drahoušku! To je Manipulátor hmoty, co nosíš? Výborně, takže jsi protektor.",
+   "cs": "Ahoj, drahoušku! To je Manipulátor hmoty, co nosíš? Výborně, takže jsi protektor.",
    "en": "Hello, dear! Is that a Matter Manipulator you're carrying? Excellent, so you're a Protector.",
    "status": "draft"
   },
   "/cinematics/story/esther/esther.cinematic|/panels/6/text": {
-   "cs": "Je mi líto, že snad poslední, po... Té strašné zkáze Země...",
+   "cs": "Bohužel možná poslední, po... Té strašné zkáze Země...",
    "en": "I'm sorry to say, perhaps the last, after the... The terrible destruction of Earth...",
    "status": "draft"
   },
@@ -476,7 +476,7 @@
    "status": "draft"
   },
   "/cinematics/story/esther/esther.cinematic|/panels/9/text": {
-   "cs": "Před lety jsem odešla, byla to nemožná volba; ale můj výzkum nesnesl odklad.",
+   "cs": "Před lety jsem odešla, bylo to nemožné rozhodnutí; ale můj výzkum se odkládat nedal.",
    "en": "I left some years ago, an impossible decision; but my research could not be neglected.",
    "status": "draft"
   },
@@ -506,12 +506,12 @@
    "status": "draft"
   },
   "/cinematics/story/finale/finale.cinematic|/panels/46/text": {
-   "cs": "Protektore... Nenásleduj ty nesčetné duše těch, co byli před tebou.",
+   "cs": "Protektore... Nenásleduj nesčetné duše těch, kdo přišli před tebou.",
    "en": "Protector... Do not follow the myriad souls of those that came before you.",
    "status": "draft"
   },
   "/cinematics/story/finale/finale.cinematic|/panels/47/text": {
-   "cs": "I já jsem podlehl Ruinu... Když jsme bojovali, roztříštil jsem se; rozpadl na téměř nekonečně mnoho kousků...",
+   "cs": "I já jsem podlehl Ruinu... Když jsme bojovali, roztříštil jsem se; rozpadl se na téměř nekonečně mnoho kousků...",
    "en": "Though even I succumbed to the Ruin... When we fought, I shattered; broke apart into near infinite pieces...",
    "status": "draft"
   },
@@ -661,7 +661,7 @@
    "status": "draft"
   },
   "/cinematics/story/opengate/opengate.cinematic|/panels/36/text": {
-   "cs": "Chybí už jen jeden artefakt!",
+   "cs": "Chybí už jen jeden artefaktsss!",
    "en": "Only one artifact missssing now!",
    "status": "draft"
   },
@@ -676,17 +676,17 @@
    "status": "draft"
   },
   "/cinematics/story/opengate/opengate.cinematic|/panels/39/text": {
-   "cs": "Správně. Důvod je ten, že jej máme celou dobu ve vlastnictví.",
+   "cs": "Správně. Důvodem je, že jsme ho měli celou dobu u sebe.",
    "en": "Correct. The reason being that it has been in our possession all along.",
    "status": "draft"
   },
   "/cinematics/story/opengate/opengate.cinematic|/panels/40/text": {
-   "cs": "Tento Matter Manipulator, který držím, je jediný svého druhu.",
+   "cs": "Tento Manipulátor hmoty, který držím, je jediný svého druhu.",
    "en": "This Matter Manipulator that I'm holding is the only one of its kind.",
    "status": "draft"
   },
   "/cinematics/story/opengate/opengate.cinematic|/panels/41/text": {
-   "cs": "Je to originál - ^orange;Master Manipulator^white; - a zároveň je to artefakt darovaný lidem.",
+   "cs": "Je to originál - ^orange;Mistrovský manipulátor^white; - a zároveň je to artefakt darovaný lidem.",
    "en": "It is the original - the ^orange;Master Manipulator^white; - and it also happens to be the artifact gifted to the humans.",
    "status": "draft"
   },
@@ -29641,7 +29641,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/arena1/subtitle": {
-   "cs": "Aréna: Gladiátoři",
+   "cs": "Bitva v aréně: Gladiátoři",
    "en": "Arena Battle : The Gladiators",
    "status": "draft"
   },
@@ -29651,7 +29651,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/arena2/subtitle": {
-   "cs": "Aréna: Krotitel zvířat Volo",
+   "cs": "Bitva v aréně: Krotitel zvířat Volo",
    "en": "Arena Battle : Pet Tamer Volo",
    "status": "draft"
   },
@@ -29691,7 +29691,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/mechunlock/subtitle": {
-   "cs": "Testovací dráha pro mechy",
+   "cs": "Testovací dráha mechů",
    "en": "Mech Test Course",
    "status": "draft"
   },
@@ -29701,7 +29701,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/mechupgrade2/subtitle": {
-   "cs": "Pokročilá testovací dráha pro mechy",
+   "cs": "Pokročilá testovací dráha mechů",
    "en": "Advanced Mech Test Course",
    "status": "draft"
   },
@@ -29721,7 +29721,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/penguinmission2/subtitle": {
-   "cs": "Testovací místo Tučňáčích zbraní",
+   "cs": "Zkušebna tučňáčích zbraní",
    "en": "Penguin Arms Testing Site",
    "status": "draft"
   },
@@ -29731,7 +29731,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/techscientist_dash/subtitle": {
-   "cs": "Test výpadu",
+   "cs": "Test dashe",
    "en": "Dash Test",
    "status": "draft"
   },
@@ -30006,7 +30006,7 @@
    "status": "draft"
   },
   "/interface/optionsmenu/optionsmenu.config|/paneLayout/sfxLabel/value": {
-   "cs": "Zvukové efekty",
+   "cs": "Zvuky",
    "en": "SFX",
    "status": "draft"
   },
@@ -30026,7 +30026,7 @@
    "status": "draft"
   },
   "/interface/optionsmenu/optionsmenu.config|/paneLayout/tutorialMessagesLabel/value": {
-   "cs": "UKÁZKOVÉ ZPRÁVY",
+   "cs": "ZPRÁVY TUTORIÁLU",
    "en": "TUTORIAL MESSAGES",
    "status": "draft"
   },
@@ -30106,12 +30106,12 @@
    "status": "draft"
   },
   "/interface/scripted/bountyboard/bountyboardgui.config|/gui/summaryOverlay/children/lblCreditsHeader/value": {
-   "cs": "Titulky",
+   "cs": "Autoři",
    "en": "Credits",
    "status": "draft"
   },
   "/interface/scripted/bountyboard/bountyboardgui.config|/gui/summaryOverlay/children/lblCreditsList/value": {
-   "cs": "Titulky",
+   "cs": "Autoři",
    "en": "Credits",
    "status": "draft"
   },
@@ -30201,7 +30201,7 @@
    "status": "draft"
   },
   "/interface/scripted/cropshipper/cropshippergui.config|/gui/btnShip/caption": {
-   "cs": "Loď",
+   "cs": "Odeslat",
    "en": "Ship",
    "status": "draft"
   },
@@ -30241,7 +30241,7 @@
    "status": "draft"
   },
   "/interface/scripted/keytrader/keytradergui.config|/gui/btnTrade/caption": {
-   "cs": "Obchod",
+   "cs": "Vyměnit",
    "en": "Trade",
    "status": "draft"
   },
@@ -30341,12 +30341,12 @@
    "status": "draft"
   },
   "/interface/scripted/mmupgrade/mmupgradegui.config|/defaultDescription": {
-   "cs": "Vyber vylepšení, aby se zobrazila jeho cena a přínosy",
+   "cs": "Vyber vylepšení pro zobrazení ceny a přínosů",
    "en": "Select an upgrade to view its cost and benefits",
    "status": "draft"
   },
   "/interface/scripted/mmupgrade/mmupgradegui.config|/gui/lblGroup1/value": {
-   "cs": "^green;JEDNOTKA ZPRACOVÁNÍ HMOTY^white;",
+   "cs": "^green;PROCESOR HMOTY^white;",
    "en": "^green;MATTER PROC UNIT^white;",
    "status": "draft"
   },
@@ -30391,7 +30391,7 @@
    "status": "draft"
   },
   "/interface/scripted/mmupgrade/mmupgradegui.config|/upgrades/liquidcollection/description": {
-   "cs": "Umožní sbírat kapaliny v režimu vykopávek",
+   "cs": "Umožní sbírat kapaliny v režimu hloubení",
    "en": "Enable the collection of liquids using Excavation Mode",
    "status": "draft"
   },
@@ -30456,7 +30456,7 @@
    "status": "draft"
   },
   "/interface/scripted/playerstationconsole/playerstationconsolegui.config|/gui/lblHideExpansionSlots/value": {
-   "cs": "SKRÝT ROZŠIŘUJÍCÍ SLOTY",
+   "cs": "SKRÝT ROZŠIŘOVACÍ SLOTY",
    "en": "HIDE EXPANSION SLOTS",
    "status": "draft"
   },
@@ -30591,7 +30591,7 @@
    "status": "draft"
   },
   "/interface/scripted/vaultconsole/vaultconsolegui.config|/gui/costDescription/value": {
-   "cs": "KLÍČ K TREZORU",
+   "cs": "KLÍČ OD TREZORU",
    "en": "VAULT KEY",
    "status": "draft"
   },
@@ -30601,7 +30601,7 @@
    "status": "draft"
   },
   "/interface/scripted/vaultconsole/vaultconsolegui.config|/gui/windowtitle/subtitle": {
-   "cs": "Aktivuje se klíčem k trezoru",
+   "cs": "Aktivuje se klíčem od trezoru",
    "en": "Activated with a Vault Key",
    "status": "draft"
   },
@@ -30806,7 +30806,7 @@
    "status": "todo"
   },
   "/interface/tooltips/eppaugment.tooltip|/instructionLabel/value": {
-   "cs": "Nasaď do EPP pravým klikem",
+   "cs": "Nasaď do EPP pravým kliknutím",
    "en": "Equip to EPP with right-click",
    "status": "draft"
   },
@@ -30831,7 +30831,7 @@
    "status": "todo"
   },
   "/interface/tooltips/fishingupgrade.tooltip|/instructionLabel/value": {
-   "cs": "Nasaď na rybářský prut pravým klikem",
+   "cs": "Nasaď na rybářský prut pravým kliknutím",
    "en": "Equip to fishing rod with right-click",
    "status": "draft"
   },
@@ -30951,7 +30951,7 @@
    "status": "todo"
   },
   "/interface/tooltips/petcollar.tooltip|/instructionLabel/value": {
-   "cs": "Nasaď na zajímací modul pravým klikem",
+   "cs": "Nasaď na zajímací modul pravým kliknutím",
    "en": "Equip to capture pod with right-click",
    "status": "draft"
   },
@@ -31246,7 +31246,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/craftingfarming.config|/paneLayout/windowtitle/subtitle": {
-   "cs": " ^#b9b5b2;Lov, farmaření a sběr",
+   "cs": " ^#b9b5b2;Lov, pěstování a sběr",
    "en": " ^#b9b5b2;Hunting, farming and foraging",
    "status": "draft"
   },
@@ -31336,7 +31336,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/craftingfurnace.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Taviž věci!",
+   "cs": "  Tav věci!",
    "en": "  Melt things!",
    "status": "draft"
   },
@@ -31486,7 +31486,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/craftingmedical.config|/paneLayout/windowtitle/title": {
-   "cs": "  LÉKAŘ",
+   "cs": "  LÉKÁRNÍK",
    "en": "  APOTHECARY",
    "status": "draft"
   },
@@ -31641,12 +31641,12 @@
    "status": "draft"
   },
   "/interface/windowconfig/craftingwheel.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Prameny a nitě",
+   "cs": "  Vlákna a nitě",
    "en": "  Strands and threads",
    "status": "draft"
   },
   "/interface/windowconfig/craftingwheel.config|/paneLayout/windowtitle/title": {
-   "cs": "  PŘESLICE",
+   "cs": "  KOLOVRAT",
    "en": "  SPINNING WHEEL",
    "status": "draft"
   },
@@ -31701,7 +31701,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/graphicsmenu.config|/paneLayout/borderlessLabel/value": {
-   "cs": "OKNO BEZ OBRANDY",
+   "cs": "OKNO BEZ RÁMEČKU",
    "en": "BORDERLESS WINDOW",
    "status": "draft"
   },
@@ -31741,7 +31741,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/graphicsmenu.config|/paneLayout/speechBubbleLabel/value": {
-   "cs": "MLUVENÉ BUBLINY",
+   "cs": "ŘEČOVÉ BUBLINY",
    "en": "SPEECH BUBBLES",
    "status": "draft"
   },
@@ -31836,7 +31836,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/keybindingsmenu.config|/keyActions/game/0/label": {
-   "cs": "Zvýraznit interaktivní",
+   "cs": "Zvýraznit interaktivní objekty",
    "en": "Highlight Interactable",
    "status": "draft"
   },
@@ -31886,17 +31886,17 @@
    "status": "draft"
   },
   "/interface/windowconfig/keybindingsmenu.config|/keyActions/game/4/label": {
-   "cs": "Chat předchozí řádek",
+   "cs": "Chat: předchozí řádek",
    "en": "Chat Previous Line",
    "status": "draft"
   },
   "/interface/windowconfig/keybindingsmenu.config|/keyActions/game/5/label": {
-   "cs": "Chat další řádek",
+   "cs": "Chat: další řádek",
    "en": "Chat Next Line",
    "status": "draft"
   },
   "/interface/windowconfig/keybindingsmenu.config|/keyActions/game/6/label": {
-   "cs": "Chat odeslat řádek",
+   "cs": "Chat: odeslat řádek",
    "en": "Chat Send Line",
    "status": "draft"
   },
@@ -31996,7 +31996,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/keybindingsmenu.config|/keyActions/player/3/label": {
-   "cs": "Kachna",
+   "cs": "Dřep",
    "en": "Duck",
    "status": "draft"
   },
@@ -32266,7 +32266,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/pixelcompressor.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  ^#b9b5b2;Stlač své pixely pro uložení",
+   "cs": "  ^#b9b5b2;Zkomprimuj své pixely pro uložení",
    "en": "  ^#b9b5b2;Compress your pixels for storage",
    "status": "draft"
   },
@@ -77081,7 +77081,7 @@
    "status": "draft"
   },
   "/objects/apex/apexlocker/apexlocker.object|/floranDescription": {
-   "cs": "SSSHLEDAT.",
+   "cs": "Sssprohledávat.",
    "en": "SSsssearch.",
    "status": "draft"
   },
@@ -78211,17 +78211,17 @@
    "status": "draft"
   },
   "/objects/apex/apexstoragelocker/apexstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/apex/apexstoragelocker/apexstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/apex/apexstoragelocker/apexstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -83531,17 +83531,17 @@
    "status": "draft"
   },
   "/objects/avian/avianstoragelocker/avianstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/avian/avianstoragelocker/avianstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/avian/avianstoragelocker/avianstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -121731,17 +121731,17 @@
    "status": "draft"
   },
   "/objects/floran/floranstoragelocker/floranstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/floran/floranstoragelocker/floranstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/floran/floranstoragelocker/floranstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -134896,17 +134896,17 @@
    "status": "draft"
   },
   "/objects/glitch/glitchstoragelocker/glitchstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/glitch/glitchstoragelocker/glitchstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/glitch/glitchstoragelocker/glitchstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -144331,17 +144331,17 @@
    "status": "draft"
   },
   "/objects/human/humanstoragelocker/humanstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/human/humanstoragelocker/humanstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/human/humanstoragelocker/humanstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -151381,17 +151381,17 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlstoragelocker/hylotlstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/hylotl/hylotlstoragelocker/hylotlstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/hylotl/hylotlstoragelocker/hylotlstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -158861,17 +158861,17 @@
    "status": "draft"
   },
   "/objects/novakid/novakidstoragelocker/novakidstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
   "/objects/novakid/novakidstoragelocker/novakidstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/novakid/novakidstoragelocker/novakidstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -173036,7 +173036,7 @@
    "status": "draft"
   },
   "/objects/ship/apexcaptainschair/apexcaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -173046,7 +173046,7 @@
    "status": "draft"
   },
   "/objects/ship/apexcaptainschair/apexcaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -173121,7 +173121,7 @@
    "status": "draft"
   },
   "/objects/ship/apexshipdoor/apexshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -173141,7 +173141,7 @@
    "status": "draft"
   },
   "/objects/ship/apexshipdoor/apexshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -173166,7 +173166,7 @@
    "status": "draft"
   },
   "/objects/ship/apexshipdoor/apexshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -173231,7 +173231,7 @@
    "status": "draft"
   },
   "/objects/ship/apexshipdoorbroken/apexshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -173441,7 +173441,7 @@
    "status": "draft"
   },
   "/objects/ship/aviancaptainschair/aviancaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -173451,7 +173451,7 @@
    "status": "draft"
   },
   "/objects/ship/aviancaptainschair/aviancaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -173526,7 +173526,7 @@
    "status": "draft"
   },
   "/objects/ship/avianshipdoor/avianshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -173546,7 +173546,7 @@
    "status": "draft"
   },
   "/objects/ship/avianshipdoor/avianshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -173571,7 +173571,7 @@
    "status": "draft"
   },
   "/objects/ship/avianshipdoor/avianshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -173636,7 +173636,7 @@
    "status": "draft"
   },
   "/objects/ship/avianshipdoorBroken/avianshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -173746,7 +173746,7 @@
    "status": "draft"
   },
   "/objects/ship/aviantechstation/aviantechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -173781,7 +173781,7 @@
    "status": "draft"
   },
   "/objects/ship/aviantechstation/aviantechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -173801,7 +173801,7 @@
    "status": "draft"
   },
   "/objects/ship/aviantechstation/aviantechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -173841,12 +173841,12 @@
    "status": "draft"
   },
   "/objects/ship/aviantechstationTier0/aviantechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/aviantechstationTier0/aviantechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -173901,7 +173901,7 @@
    "status": "draft"
   },
   "/objects/ship/avianteleporter/avianteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -173921,7 +173921,7 @@
    "status": "draft"
   },
   "/objects/ship/avianteleporterTier0/avianteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -173981,7 +173981,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/bigboosterflame.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174021,7 +174021,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/bigboosterflameavian.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174061,7 +174061,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/bigboosterflameglitch.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174101,7 +174101,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/bigboosterflamehuman.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174141,7 +174141,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/encounterbigboosterflame.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174181,7 +174181,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflame.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174221,7 +174221,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflameapex.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174261,7 +174261,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflameapex2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174301,7 +174301,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflameapex3.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174341,7 +174341,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamehuman2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174381,7 +174381,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamehuman3.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174421,7 +174421,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamenovakid.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174461,7 +174461,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/encounterboosterflame.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174501,7 +174501,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflamehuman/boosterflamehuman.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174541,7 +174541,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflamehuman/encounterboosterflamehuman.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174581,7 +174581,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflame/encountersmallboosterflame.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174621,7 +174621,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflame/encountersmallboosterflame2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174661,7 +174661,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflame/smallboosterflame.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174701,7 +174701,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflame/smallboosterflameglitch.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174741,7 +174741,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflame/smallboosterflamehuman2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -174781,7 +174781,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenapexfuelhatch/brokenapexfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -174826,7 +174826,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenavianfuelhatch/brokenavianfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -174871,7 +174871,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenfloranfuelhatch/brokenfloranfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -174916,7 +174916,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenglitchfuelhatch/brokenglitchfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -174961,7 +174961,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenhumanfuelhatch/brokenhumanfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -175006,7 +175006,7 @@
    "status": "draft"
   },
   "/objects/ship/brokenhylotlfuelhatch/brokenhylotlfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -175051,7 +175051,7 @@
    "status": "draft"
   },
   "/objects/ship/brokennovakidfuelhatch/brokennovakidfuelhatch.object|/floranDescription": {
-   "cs": "Jdeme na to!",
+   "cs": "Jdemesss na to!",
    "en": "Let'ss get going!",
    "status": "draft"
   },
@@ -175096,12 +175096,12 @@
    "status": "draft"
   },
   "/objects/ship/florancaptainschair/florancaptainschair.object|/floranDescription": {
-   "cs": "Nejlepší židle na lodi. Floran tu sedí, používá navigátor a odlétá pryč!",
+   "cs": "Nejlepsssí židle na lodi. Floran tu sssedí, používá navigátor a odlétá pryč!",
    "en": "Bessst chair on ship. Floran sit here to ussse navigator and fly away!",
    "status": "draft"
   },
   "/objects/ship/florancaptainschair/florancaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -175111,7 +175111,7 @@
    "status": "draft"
   },
   "/objects/ship/florancaptainschair/florancaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -175186,7 +175186,7 @@
    "status": "draft"
   },
   "/objects/ship/floranshipdoor/floranshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -175206,7 +175206,7 @@
    "status": "draft"
   },
   "/objects/ship/floranshipdoor/floranshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -175231,7 +175231,7 @@
    "status": "draft"
   },
   "/objects/ship/floranshipdoor/floranshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -175296,7 +175296,7 @@
    "status": "draft"
   },
   "/objects/ship/floranshipdoorBroken/floranshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -175321,7 +175321,7 @@
    "status": "draft"
   },
   "/objects/ship/floranshiplocker/floranshiplocker.object|/floranDescription": {
-   "cs": "Floran tu sssklade spoustu užitečných věcí na zkoumání vesmíru.",
+   "cs": "Floran tu ssskladuje spoustu užitečných věcí na zkoumání vesmíru.",
    "en": "Floran sstore many usseful thingss in here for exploring universse.",
    "status": "draft"
   },
@@ -175366,7 +175366,7 @@
    "status": "draft"
   },
   "/objects/ship/floranshiplockerTier0/floranshiplockerTier0.object|/floranDescription": {
-   "cs": "Floran tu sssklade spoustu užitečných věcí na zkoumání vesmíru, až to bude spravené.",
+   "cs": "Floran tu sssklada spoustu užitečných věcí na zkoumání vesmíru, až to bude spravené.",
    "en": "Floran sstore many usseful thingss in here for exploring universse, when it isss fixed.",
    "status": "draft"
   },
@@ -175406,7 +175406,7 @@
    "status": "draft"
   },
   "/objects/ship/florantechstation/florantechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -175441,7 +175441,7 @@
    "status": "draft"
   },
   "/objects/ship/florantechstation/florantechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -175461,7 +175461,7 @@
    "status": "draft"
   },
   "/objects/ship/florantechstation/florantechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -175501,12 +175501,12 @@
    "status": "draft"
   },
   "/objects/ship/florantechstationTier0/florantechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/florantechstationTier0/florantechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -175561,7 +175561,7 @@
    "status": "draft"
   },
   "/objects/ship/floranteleporter/floranteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -175581,7 +175581,7 @@
    "status": "draft"
   },
   "/objects/ship/floranteleporterTier0/floranteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -175646,7 +175646,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchcaptainschair/glitchcaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -175656,7 +175656,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchcaptainschair/glitchcaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -175731,7 +175731,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchshipdoor/glitchshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -175751,7 +175751,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchshipdoor/glitchshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -175776,7 +175776,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchshipdoor/glitchshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -175841,7 +175841,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchshipdoorBroken/glitchshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -175866,7 +175866,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchshiplocker/glitchshiplocker.object|/floranDescription": {
-   "cs": "Glitch tu sssklade dobrůtky.",
+   "cs": "Glitch tu sssklada dobrůtky.",
    "en": "Glitch sstore goodiess in here.",
    "status": "draft"
   },
@@ -175911,12 +175911,12 @@
    "status": "draft"
   },
   "/objects/ship/glitchshiplockerTier0/glitchshiplockerTier0.object|/floranDescription": {
-   "cs": "Glitch tu sssklade dobrůtky. Když to funguje.",
+   "cs": "Glitch tu sssklada dobrůtky. Když to sss funguje.",
    "en": "Glitch sstore goodiess in here. When itsss working.",
    "status": "draft"
   },
   "/objects/ship/glitchshiplockerTier0/glitchshiplockerTier0.object|/glitchDescription": {
-   "cs": "Úzkostně. Tahle skříňka vypadá rozbitě.",
+   "cs": "Rozrušeně. Tahle skříňka vypadá rozbitě.",
    "en": "Distressed. This locker seems to be broken.",
    "status": "draft"
   },
@@ -175951,7 +175951,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchtechstation/glitchtechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -175986,7 +175986,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchtechstation/glitchtechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -176006,7 +176006,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchtechstation/glitchtechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -176046,12 +176046,12 @@
    "status": "draft"
   },
   "/objects/ship/glitchtechstationTier0/glitchtechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/glitchtechstationTier0/glitchtechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -176106,7 +176106,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchteleporter/glitchteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -176126,7 +176126,7 @@
    "status": "draft"
   },
   "/objects/ship/glitchteleporterTier0/glitchteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -176191,7 +176191,7 @@
    "status": "draft"
   },
   "/objects/ship/humancaptainschair/humancaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -176201,7 +176201,7 @@
    "status": "draft"
   },
   "/objects/ship/humancaptainschair/humancaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -176276,7 +176276,7 @@
    "status": "draft"
   },
   "/objects/ship/humanshipdoor/humanshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -176296,7 +176296,7 @@
    "status": "draft"
   },
   "/objects/ship/humanshipdoor/humanshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -176321,7 +176321,7 @@
    "status": "draft"
   },
   "/objects/ship/humanshipdoor/humanshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -176386,7 +176386,7 @@
    "status": "draft"
   },
   "/objects/ship/humanshipdoorBroken/humanshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -176496,7 +176496,7 @@
    "status": "draft"
   },
   "/objects/ship/humantechstation/humantechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -176531,7 +176531,7 @@
    "status": "draft"
   },
   "/objects/ship/humantechstation/humantechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -176551,7 +176551,7 @@
    "status": "draft"
   },
   "/objects/ship/humantechstation/humantechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -176591,12 +176591,12 @@
    "status": "draft"
   },
   "/objects/ship/humantechstationTier0/humantechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/humantechstationTier0/humantechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -176651,7 +176651,7 @@
    "status": "draft"
   },
   "/objects/ship/humanteleporter/humanteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -176671,7 +176671,7 @@
    "status": "draft"
   },
   "/objects/ship/humanteleporterTier0/humanteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -176736,7 +176736,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlcaptainschair/hylotlcaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -176746,7 +176746,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlcaptainschair/hylotlcaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -176821,7 +176821,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlshipdoor/hylotlshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -176841,7 +176841,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlshipdoor/hylotlshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -176866,7 +176866,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlshipdoor/hylotlshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -176931,7 +176931,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlshipdoorBroken/hylotlshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -176941,7 +176941,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlshiplocker/hylotlshiplocker.object|/apexDescription": {
-   "cs": "Skříňka. Dá se snadno vykrást!",
+   "cs": "Skříňka. Dá se snadno vypáčit!",
    "en": "A locker. Pretty easy to break into!",
    "status": "draft"
   },
@@ -176956,7 +176956,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlshiplocker/hylotlshiplocker.object|/floranDescription": {
-   "cs": "Floran se se skříňkou potrápí, ale nakonec se dostane dovnitř.",
+   "cs": "Floran se sss skříňkou potrápí, ale nakonec ssse dostane dovnitř.",
    "en": "Floran ssstruggle to break into locker, but manage eventually.",
    "status": "draft"
   },
@@ -177041,7 +177041,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotltechstation/hylotltechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -177076,7 +177076,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotltechstation/hylotltechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -177096,7 +177096,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotltechstation/hylotltechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -177136,12 +177136,12 @@
    "status": "draft"
   },
   "/objects/ship/hylotltechstationTier0/hylotltechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/hylotltechstationTier0/hylotltechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -177196,7 +177196,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlteleporter/hylotlteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -177216,7 +177216,7 @@
    "status": "draft"
   },
   "/objects/ship/hylotlteleporterTier0/hylotlteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -177281,7 +177281,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidcaptainschair/novakidcaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -177291,7 +177291,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidcaptainschair/novakidcaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -177366,7 +177366,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidshipdoor/novakidshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -177386,7 +177386,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidshipdoor/novakidshipdoor.object|/novakidDescription": {
-   "cs": "Dveře, jaký najdeš na lodi.",
+   "cs": "Dveře, jaké najdeš na lodi.",
    "en": "A door, the type you'd find on a ship.",
    "status": "draft"
   },
@@ -177411,7 +177411,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidshipdoor/novakidshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -177476,7 +177476,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidshipdoorBroken/novakidshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -177501,7 +177501,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidshiplocker/novakidshiplocker.object|/floranDescription": {
-   "cs": "Floran prohledává novakidskou skříňku kvůli cennostem.",
+   "cs": "Floran prohledává novakidskou skříňku, hledá cennosssti.",
    "en": "Floran ssearch Novakid locker for valuabless.",
    "status": "draft"
   },
@@ -177521,7 +177521,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidshiplocker/novakidshiplocker.object|/novakidDescription": {
-   "cs": "Bezpečný místo na uložení kořisti.",
+   "cs": "Bezpečné místo na uložení kořisti.",
    "en": "A safe place to store my loot.",
    "status": "draft"
   },
@@ -177586,7 +177586,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidtechstation/novakidtechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -177621,7 +177621,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidtechstation/novakidtechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -177641,7 +177641,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidtechstation/novakidtechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -177681,12 +177681,12 @@
    "status": "draft"
   },
   "/objects/ship/novakidtechstationTier0/novakidtechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/novakidtechstationTier0/novakidtechstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -177741,7 +177741,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidteleporter/novakidteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -177761,7 +177761,7 @@
    "status": "draft"
   },
   "/objects/ship/novakidteleporterTier0/novakidteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -177821,7 +177821,7 @@
    "status": "draft"
   },
   "/objects/ship/researchstation/researchstation.object|/floranDescription": {
-   "cs": "Floran umí vyrábět sssspecializované věci.",
+   "cs": "Floran umí vyrábět ssspecializované věci.",
    "en": "Floran can create ssspecialised thingsss.",
    "status": "draft"
   },
@@ -177871,7 +177871,7 @@
    "status": "draft"
   },
   "/objects/ship/techstation/techstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -177906,7 +177906,7 @@
    "status": "draft"
   },
   "/objects/ship/techstation/techstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -177926,7 +177926,7 @@
    "status": "draft"
   },
   "/objects/ship/techstation/techstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -177966,12 +177966,12 @@
    "status": "draft"
   },
   "/objects/ship/techstationTier0/techstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
   "/objects/ship/techstationTier0/techstationTier0.object|/floranDescription": {
-   "cs": "Floran opraví tenhle panel, aby probudil loď!",
+   "cs": "Floran opraví tenhle panel, ať ssse loď probudí!",
    "en": "Floran fix thisss panel to wake ship up!",
    "status": "draft"
   },
@@ -178026,7 +178026,7 @@
    "status": "draft"
   },
   "/objects/ship/teleporter/teleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -178046,7 +178046,7 @@
    "status": "draft"
   },
   "/objects/ship/teleporterTier0/teleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },
@@ -191526,7 +191526,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_bounties.config|/beamout/clues/planetBounty/dialog/beamout/floran/default/0": {
-   "cs": "Čas, aby Floran ussstoupil na ^orange;<next.coordinate.name>^reset;!",
+   "cs": "Je čassss, aby Floran utekl na ^orange;<next.coordinate.name>^reset;!",
    "en": "Time for Floran to essscape to ^orange;<next.coordinate.name>^reset;!",
    "status": "draft"
   },
@@ -191631,7 +191631,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_bounties.config|/beamout/clues/scan/dialog/beamout/floran/default/0": {
-   "cs": "Čas, aby Floran ussstoupil na ^orange;<next.coordinate.name>^reset;!",
+   "cs": "Je čassss, aby Floran utekl na ^orange;<next.coordinate.name>^reset;!",
    "en": "Time for Floran to essscape to ^orange;<next.coordinate.name>^reset;!",
    "status": "draft"
   },
@@ -191736,7 +191736,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_bounties.config|/beamout/clues/shipBounty/dialog/beamout/floran/default/0": {
-   "cs": "Čas, aby Floran ussstoupil na ^orange;<next.coordinate.systemName>^reset;!",
+   "cs": "Je čassss, aby Floran utekl na ^orange;<next.coordinate.systemName>^reset;!",
    "en": "Time for Floran to essscape to ^orange;<next.coordinate.systemName>^reset;!",
    "status": "draft"
   },
@@ -192186,7 +192186,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_npcs.config|/interrogate/clues/planetBounty/dialog/interrogateStart/hylotl/default/2": {
-   "cs": "Jsem Hylotl cti! <bounty.name> nikdy nezradím!",
+   "cs": "Jsem čestný Hylotl! <bounty.name> nikdy nezradím!",
    "en": "I am a Hylotl of honour! I will never betray <bounty.name>!",
    "status": "draft"
   },
@@ -192461,7 +192461,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_npcs.config|/interrogate/clues/planetClue/dialog/interrogateStart/hylotl/default/2": {
-   "cs": "Jsem Hylotl cti! <bounty.name> nikdy nezradím!",
+   "cs": "Jsem čestný Hylotl! <bounty.name> nikdy nezradím!",
    "en": "I am a Hylotl of honour! I will never betray <bounty.name>!",
    "status": "draft"
   },
@@ -192736,7 +192736,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_npcs.config|/interrogate/clues/scan/dialog/interrogateStart/hylotl/default/2": {
-   "cs": "Jsem Hylotl cti! <bounty.name> nikdy nezradím!",
+   "cs": "Jsem čestný Hylotl! <bounty.name> nikdy nezradím!",
    "en": "I am a Hylotl of honour! I will never betray <bounty.name>!",
    "status": "draft"
   },
@@ -193011,7 +193011,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_npcs.config|/interrogate/clues/spaceBounty/dialog/interrogateStart/hylotl/default/2": {
-   "cs": "Jsem Hylotl cti! <bounty.name> nikdy nezradím!",
+   "cs": "Jsem čestný Hylotl! <bounty.name> nikdy nezradím!",
    "en": "I am a Hylotl of honour! I will never betray <bounty.name>!",
    "status": "draft"
   },
@@ -193286,7 +193286,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_npcs.config|/interrogate/clues/spaceClue/dialog/interrogateStart/hylotl/default/2": {
-   "cs": "Jsem Hylotl cti! <bounty.name> nikdy nezradím!",
+   "cs": "Jsem čestný Hylotl! <bounty.name> nikdy nezradím!",
    "en": "I am a Hylotl of honour! I will never betray <bounty.name>!",
    "status": "draft"
   },
@@ -193661,7 +193661,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_npcs.config|/interrogate/clues/vaultClue/dialog/interrogateStart/novakid/default/5": {
-   "cs": "Chceš ^orange;kód^reset; k trezoru? Jediné, co TY dostaneš, je tělo plný děr!",
+   "cs": "Chceš ^orange;kód^reset; k trezoru? Jediné, co TY dostaneš, je tělo plné děr!",
    "en": "You want the ^orange;code^reset; to the vault? The only thing YOU'RE gettin' is shot full o' holes!",
    "status": "draft"
   },
@@ -193676,7 +193676,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_scans.config|/scanclue1/planetBounty/description": {
-   "cs": "^#60b8ea;[DNA VZOREK POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
+   "cs": "^#60b8ea;[VZOREK DNA POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
    "en": "^#60b8ea;[DNA SAMPLE CONFIRMED: ^yellow;UPLOADING CO-ORDINATES^#60b8ea;]",
    "status": "draft"
   },
@@ -193691,7 +193691,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_scans.config|/scanclue1/spaceClue/description": {
-   "cs": "^#60b8ea;[DNA VZOREK POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
+   "cs": "^#60b8ea;[VZOREK DNA POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
    "en": "^#60b8ea;[DNA SAMPLE CONFIRMED: ^yellow;UPLOADING CO-ORDINATES^#60b8ea;]",
    "status": "draft"
   },
@@ -193701,7 +193701,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_scans.config|/scanclue2/planetBounty/description": {
-   "cs": "^#60b8ea;[DNA VZOREK POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
+   "cs": "^#60b8ea;[VZOREK DNA POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
    "en": "^#60b8ea;[DNA SAMPLE CONFIRMED: ^yellow;UPLOADING CO-ORDINATES^#60b8ea;]",
    "status": "draft"
   },
@@ -193716,7 +193716,7 @@
    "status": "draft"
   },
   "/quests/bounty/clue_scans.config|/scanclue2/spaceClue/description": {
-   "cs": "^#60b8ea;[DNA VZOREK POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
+   "cs": "^#60b8ea;[VZOREK DNA POTVRZEN: ^yellow;ODESÍLÁM SOUŘADNICE^#60b8ea;]",
    "en": "^#60b8ea;[DNA SAMPLE CONFIRMED: ^yellow;UPLOADING CO-ORDINATES^#60b8ea;]",
    "status": "draft"
   },
@@ -194006,7 +194006,7 @@
    "status": "draft"
   },
   "/quests/ftlrepairmain.questtemplate|/text": {
-   "cs": "Teď, když můžu navštívit planety v této soustavě, ^green;musím začít zjišťovat, jak opravit svůj FTL pohon, ^orange;SAIL o tom pravděpodobně ví víc.",
+   "cs": "Teď, když můžu navštívit planety v této soustavě, ^green;musím začít zjišťovat, jak opravit svůj FTL pohon, ^orange;S.A.I.L. o tom pravděpodobně ví víc.",
    "en": "Now that I can visit the planets within this solar system ^green;I need to start looking at how to repair my FTL drive, ^orange;SAIL will probably know more.",
    "status": "draft"
   },
@@ -194271,7 +194271,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/hat.questtemplate|/scriptConfig/parcelDescription/0": {
-   "cs": "Je to pro <questGiver>. Neměl bych to otvírat.",
+   "cs": "Je to pro <questGiver>. Neměl bych to otevírat.",
    "en": "It's for <questGiver>. I shouldn't open it.",
    "status": "draft"
   },
@@ -194286,7 +194286,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/helmet.questtemplate|/scriptConfig/parcelDescription/0": {
-   "cs": "Je to pro <questGiver>. Neměl bych to otvírat.",
+   "cs": "Je to pro <questGiver>. Neměl bych to otevírat.",
    "en": "It's for <questGiver>. I shouldn't open it.",
    "status": "draft"
   },
@@ -194346,7 +194346,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/kill_monster.questtemplate|/scriptConfig/objectives/0/text": {
-   "cs": "Uloveň: <monster>",
+   "cs": "Ulov: <monster>",
    "en": "Hunt the <monster>",
    "status": "draft"
   },
@@ -194426,7 +194426,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/new_stock1.questtemplate|/scriptConfig/parcelDescription/0": {
-   "cs": "Je to pro <questGiver>. Neměl bych to otvírat.",
+   "cs": "Je to pro <questGiver>. Neměl bych to otevírat.",
    "en": "It's for <questGiver>. I shouldn't open it.",
    "status": "draft"
   },
@@ -194441,7 +194441,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/new_stock2.questtemplate|/scriptConfig/parcelDescription/0": {
-   "cs": "Je to pro <questGiver>. Neměl bych to otvírat.",
+   "cs": "Je to pro <questGiver>. Neměl bych to otevírat.",
    "en": "It's for <questGiver>. I shouldn't open it.",
    "status": "draft"
   },
@@ -194636,7 +194636,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/spread_rumors.questtemplate|/scriptConfig/generatedText/failureText/2": {
-   "cs": "Nepomohl jsem <questGiver> s pikle na zničení přátelství <target>. Byl to ošklivý plán, takže kvůli tomu nepřijdu o spánek.",
+   "cs": "Nepodařilo se mi pomoct <questGiver> s piklem na zničení přátelství <target>. Byl to ošklivý plán, takže kvůli jeho opuštění nepřijdu o spánek.",
    "en": "I was unable to assist in <questGiver>'s plot to ruin <target>'s friendship. It was a mean plan, so I won't lose sleep over abandoning it.",
    "status": "draft"
   },
@@ -194676,7 +194676,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/themed_build.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepomohl jsem <questGiver> s nápadem (<questGiver.pronoun.possessiveDet>) postavit dům. Nepotřebuje další sousedku, ostatně.",
+   "cs": "Nepomohl jsem <questGiver> s nápadem (<questGiver.pronoun.possessiveDet>) postavit dům. Stejně nepotřebuje další sousedku.",
    "en": "I didn't help <questGiver> with <questGiver.pronoun.possessiveDet> idea to make a home. She doesn't need another neighbour anyhow.",
    "status": "draft"
   },
@@ -194736,7 +194736,7 @@
    "status": "draft"
   },
   "/quests/outpost/floranarena1.questtemplate|/scriptConfig/descriptions/enterInstance": {
-   "cs": "Promluv si s ^orange;Nuru^reset;, aby ses dostal na ^orange;arénu^reset;",
+   "cs": "Promluv si s ^orange;Nuru^reset;, aby ses dostal do ^orange;arény^reset;",
    "en": "Talk to ^orange;Nuru^reset; to travel to the ^orange;arena^reset;",
    "status": "draft"
   },
@@ -194751,7 +194751,7 @@
    "status": "draft"
   },
   "/quests/outpost/floranarena1.questtemplate|/text": {
-   "cs": "Hej, šampióne! Jeden chlap mě pozval na ^orange;gladiátorský turnaj v aréně^white;, ale myssslím, že máš jít ty. Jestli se cítíš dossst silný, ^green;promluv si ssse mnou a pošlu tě na první kolo^white;!",
+   "cs": "Hej, šampióne! Jeden chlap mě pozval na ^orange;gladiátorský turnaj v aréně^white;, ale myssslím, že místo mě bys měl jít ty. Jestli se cítíš dossst silný, ^green;promluv si ssse mnou a pošlu tě na první kolo^white;!",
    "en": "Hey, champion! A guy invited me to a ^orange;gladiator arena tournament^white;, but I think you should go inssstead. If you're feeling tough, ^green;talk to me and I can ssend you there for the first round^white;!",
    "status": "draft"
   },
@@ -194766,7 +194766,7 @@
    "status": "draft"
   },
   "/quests/outpost/floranarena2.questtemplate|/scriptConfig/descriptions/enterInstance": {
-   "cs": "Promluv si s ^orange;Nuru^reset;, aby ses dostal na ^orange;arénu^reset;",
+   "cs": "Promluv si s ^orange;Nuru^reset;, aby ses dostal do ^orange;arény^reset;",
    "en": "Talk to ^orange;Nuru^reset; to travel to the ^orange;arena^reset;",
    "status": "draft"
   },
@@ -194796,7 +194796,7 @@
    "status": "draft"
   },
   "/quests/outpost/floranarena3.questtemplate|/scriptConfig/descriptions/enterInstance": {
-   "cs": "Promluv si s ^orange;Nuru^reset;, aby ses dostal na ^orange;arénu^reset;",
+   "cs": "Promluv si s ^orange;Nuru^reset;, aby ses dostal do ^orange;arény^reset;",
    "en": "Talk to ^orange;Nuru^reset; to travel to the ^orange;arena^reset;",
    "status": "draft"
   },
@@ -194861,7 +194861,7 @@
    "status": "draft"
   },
   "/quests/outpost/mechupgrade1.questtemplate|/completionText": {
-   "cs": "Tyhle součástky mi stačí na dokončení nové ^orange;raketové paže^white;! Jako projev vděku jsem poslal kopii ^green;schématu^white; na ^green;výrobní stůl součástí mechů^white;, takže si ji teď můžeš vyrobit sám!",
+   "cs": "Tyhle součástky mi stačí na dokončení nové ^orange;raketové paže^white;! Jako projev vděku jsem poslala kopii ^green;schématu^white; na ^green;výrobní stůl součástí mechů^white;, takže si ji teď můžeš vyrobit sám!",
    "en": "These parts are enough for me to finish my new ^orange;Missile Rack arm^white;! As a token of my appreciation, I've sent a copy of the ^green;blueprint^white; to the ^green;mech part crafting table^white; - you can go and make your own now!",
    "status": "draft"
   },
@@ -194876,7 +194876,7 @@
    "status": "draft"
   },
   "/quests/outpost/mechupgrade1.questtemplate|/text": {
-   "cs": "Pracuju na nové zářivé zbrani pro mecha, ale potřebuju pomoct se sháněním dílů. Kdybys ^green;vyrazil do vesmíru^white; a ^green;našel mi 5^orange; zachráněných rozhraní čipů^white; a ^green;10 ^orange;zachráněných napájecích spojek^white;, myslím, že to bude stačit na dokončení!",
+   "cs": "Pracuju na nové zářivé zbrani pro mecha, ale potřebuju pomoct se sháněním dílů. Kdybys ^green;vyrazil do vesmíru^white; a ^green;našel mi 5^orange; zachráněných čipů rozhraní^white; a ^green;10 ^orange;zachráněných napájecích spojek^white;, myslím, že to bude stačit na dokončení!",
    "en": "I'm working on a shiny new mech weapon, but I need some help gathering some pieces. If you could ^green;go into space^white; and ^green;find me 5^orange; salvaged interface chips^white; and ^green;10 ^orange;salvaged power couplings^white;, I think that'll be enough to finish it!",
    "status": "draft"
   },
@@ -194886,7 +194886,7 @@
    "status": "draft"
   },
   "/quests/outpost/mechupgrade2.questtemplate|/completionText": {
-   "cs": "Zvládl jsi to! Asi jsem nenamontoval dost obřích pilových kotoučů. Poslal jsem schéma tvého nového ^green;dílu těla mecha^white; na ^green;výrobní stůl součástí mechů^white;. Ještě jednou díky, laboratorní asistent se vždycky hodí!",
+   "cs": "Zvládl jsi to! Asi jsem nenamontovala dost obřích pilových kotoučů. Poslala jsem schéma tvého nového ^green;dílu těla mecha^white; na ^green;výrobní stůl součástí mechů^white;. Ještě jednou díky, laboratorní asistent se vždycky hodí!",
    "en": "You made it! I guess I didn't install enough giant sawblades. I've sent the blueprint for your new ^green;mech body part^white; to the ^green;mech part crafting table^white;. Thanks again - it sure is helpful having a lab assistant!",
    "status": "draft"
   },
@@ -194916,7 +194916,7 @@
    "status": "draft"
   },
   "/quests/outpost/mechupgrade2.questtemplate|/text": {
-   "cs": "Mám návrh nového ^green;těla mecha^white;, které ti padne jako ulité! Taky jsem v asteroidovém poli postavil pokročilejší testovací trať, která samozřejmě potřebuje zkušební jízdu. Pokud ^green;projedeš ^orange;pokročilou testovací trať^green; s vlastním mechem^white;, dám ti schéma. Oběma nám to prospěje, ne?",
+   "cs": "Mám návrh nového ^green;těla mecha^white;, které ti padne jako ulité! Taky jsem v asteroidovém poli postavila pokročilejší testovací trať, která samozřejmě potřebuje zkušební jízdu. Pokud ^green;projedeš ^orange;pokročilou testovací trať^green; s vlastním mechem^white;, dám ti schéma. Oběma nám to prospěje, ne?",
    "en": "I have a design for a new ^green;mech body^white; that fits you perfectly! I've also been making a more advanced test course in an asteroid field that, of course, needs a trial run. If you can ^green;get through the ^orange;advanced test course^green; with your own mech^white;, I can give you the blueprint. It's a win-win scenario, right?",
    "status": "draft"
   },
@@ -194961,7 +194961,7 @@
    "status": "draft"
   },
   "/quests/outpost/museumcurator3.questtemplate|/text": {
-   "cs": "Ehm, ukázalo se, že Floran muzea moc nezajímají. Mluvil jsem dřív o svých plánech a Nuru se mě ptala, co je to „mesuam“... ^green;Možná kdybys mi přinesl ^orange;Floranskou sochu^white; z floranské vesnice nebo loviště, muzeum by vypadalo lákavěji?",
+   "cs": "Ehm, ukázalo se, že Florany muzea moc nezajímají. Mluvil jsem dřív o svých plánech a Nuru se mě ptala, co je to „mesuam“... ^green;Možná kdybys mi přinesl ^orange;Floranskou sochu^white; z floranské vesnice nebo loviště, muzeum by vypadalo lákavěji?",
    "en": "Um, it turns out Florans aren't very interested in museums; I was talking about my plans earlier and Nuru asked me what a \"mesuam\" was... ^green;Maybe if you brought me a ^orange;Floran Statue^white; from a Floran village or hunting ground, it might make the museum seem more enticing?",
    "status": "draft"
   },
@@ -194971,12 +194971,12 @@
    "status": "draft"
   },
   "/quests/outpost/museumcurator4.questtemplate|/completionText": {
-   "cs": "Skvělé! Moje muzeum bude nejvzdělávacím místem na téhle straně galaxie. Děkuju, tohle je přesně ono.",
+   "cs": "Skvělé! Moje muzeum bude nejpoučnějším místem na téhle straně galaxie. Děkuju, tohle je přesně ono.",
    "en": "Fantastic! My museum will be the most educational venue on this side of the galaxy. Thank you, this item is perfect.",
    "status": "draft"
   },
   "/quests/outpost/museumcurator4.questtemplate|/text": {
-   "cs": "Glitche mě fascinují. Jsou to nádherné stroje, a přesto se zdá, že většina z nich je pevně zakotvena v archaickém myšlení. Možná kdybys navštívil nějaký glitchský hrad, mohl bys mi ^green;přinést ^orange;Vystavenou zbroj se zbraní^white; pro muzeum?",
+   "cs": "Glitchové mě fascinují. Jsou to nádherné stroje, a přesto se zdá, že většina z nich je pevně zakotvena v archaickém myšlení. Možná kdybys navštívil nějaký glitchský hrad, mohl bys mi ^green;přinést ^orange;Vystavenou zbroj se zbraní^white; pro muzeum?",
    "en": "The Glitch fascinate me. They're such magnificent machines, and yet the majority of them appear to be hardwired into an archaic mindset. Perhaps if you visit any Glitch castles you could ^green;bring me a set of ^orange;Armed Display Armour^white; for the museum?",
    "status": "draft"
   },
@@ -195151,7 +195151,7 @@
    "status": "draft"
   },
   "/quests/outpost/penguin1.questtemplate|/text": {
-   "cs": "Pomůžeš mi, jo? Obchody tu šly dolů, odkdy jsou všichni moji štamgasti na útěku před ^orange;Dreadwingem^white; a jeho bandou lumpů! Můžeš ^green;jít a porazit Dreadwinga^white;? Přijď si promluvit, až budeš připravený, pošlu tě rovnou k němu!",
+   "cs": "Pomůžeš mi, jo? Obchody tu šly dolů od té doby, co jsou všichni moji štamgasti na útěku před ^orange;Dreadwingem^white; a jeho bandou lumpů! Můžeš ^green;jít a porazit Dreadwinga^white;? Přijď si promluvit, až budeš připravený, pošlu tě rovnou k němu!",
    "en": "Help me out, would ya? Business around here hasn't been so great since all my regulars are on the run from ^orange;Dreadwing^white; and his gang of crooks! Can you ^green;go and defeat Dreadwing^white; for me? Come speak when you're ready, I'll send ya right to him!",
    "status": "draft"
   },
@@ -195161,7 +195161,7 @@
    "status": "draft"
   },
   "/quests/outpost/penguin2.questtemplate|/completionText": {
-   "cs": "Díky za intenzivní testování, kamaráde, dalo mi to spoustu užitečných dat! Poslal jsem také zásilku svému distributorovi zbraní, ^green;jeho stánek by už měl být tady na Základně otevřený^white;.",
+   "cs": "Díky za intenzivní testování, kamaráde, dalo mi to spoustu užitečných dat! Poslala jsem také zásilku svému distributorovi zbraní, ^green;jeho stánek by už měl být tady na Základně otevřený^white;.",
    "en": "Thanks for the intense testing session, friendo - it gave me a lot of useful data! I've also sent out a shipment to my weapon distributor - ^green;his stall should be open right here on the Outpost^white; already.",
    "status": "draft"
   },
@@ -195191,7 +195191,7 @@
    "status": "draft"
   },
   "/quests/outpost/penguin2.questtemplate|/text": {
-   "cs": "Jeden můj distributor zbraní potřebuje zásilku, ale já jsem zaneprázdněn dolaďováním svého nového experimentálního ^orange;mecha Shockhopper^white;. Přirozeně ^green;potřebuju nadějného bojovníka, na kterém ho vyzkouším^white;, chápeš, co tím myslím? Promluv si se mnou, až budeš vybavený a připravený, a půjdeme na mé ^orange;testovací místo zbraní^white;.",
+   "cs": "Jeden můj distributor zbraní potřebuje zásilku, ale já jsem zaneprázdněná dolaďováním svého nového experimentálního ^orange;mecha Shockhopper^white;. Přirozeně ^green;potřebuju nadějného bojovníka, na kterém ho vyzkouším^white;, chápeš, co tím myslím? Promluv si se mnou, až budeš vybavený a připravený, a půjdeme na mé ^orange;testovací místo zbraní^white;.",
    "en": "A weapon distributor of mine needs a shipment from me, but I've been busy fixing up my new experimental ^orange;Shockhopper mech^white;. Naturally ^green;I'll need a budding warrior to test it against^white; - catch my drift? Speak to me when you're geared up and ready, and we can go to my ^orange;weapon testing site^white;.",
    "status": "draft"
   },
@@ -195236,7 +195236,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/illegalshipupgrade1.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195266,7 +195266,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/illegalshipupgrade2.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195281,7 +195281,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/illegalshipupgrade3.questtemplate|/completionText": {
-   "cs": "Jedno vylepšení lodi se právě chystá!",
+   "cs": "Jedno vylepšení lodi, hned to bude!",
    "en": "One ship upgrade comin' up!",
    "status": "draft"
   },
@@ -195296,7 +195296,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/illegalshipupgrade3.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195326,7 +195326,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/illegalshipupgrade4.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195356,7 +195356,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/illegalshipupgrade5.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195386,7 +195386,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/shipupgrade1.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195416,7 +195416,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/shipupgrade2.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195431,7 +195431,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/shipupgrade3.questtemplate|/completionText": {
-   "cs": "Jedno vylepšení lodi se právě chystá!",
+   "cs": "Jedno vylepšení lodi, hned to bude!",
    "en": "One ship upgrade comin' up!",
    "status": "draft"
   },
@@ -195446,7 +195446,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/shipupgrade3.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195476,7 +195476,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/shipupgrade4.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195506,7 +195506,7 @@
    "status": "draft"
   },
   "/quests/outpost/shipupgrade/shipupgrade5.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Peteovi^reset; na ^orange;Základně^reset;.",
+   "cs": "Doruč ^orange;Vylepšovací moduly^reset; k ^orange;Penguin Petovi^reset; na ^orange;Základně^reset;.",
    "en": "Deliver ^orange;Upgrade Modules^reset; to ^orange;Penguin Pete^reset; at the ^orange;outpost^reset;.",
    "status": "draft"
   },
@@ -195521,7 +195521,7 @@
    "status": "draft"
   },
   "/quests/outpost/techscientist1.questtemplate|/completionText": {
-   "cs": "Přinesl jsi díly! Úžasné! S nimi by měl být ^orange;Dash Tech^white; připravený k akci, ale jen jeden způsob, jak si být jistý...",
+   "cs": "Přinesl jsi díly! Úžasné! S nimi by měl být ^orange;Dash Tech^white; připravený k akci, ale existuje jediný způsob, jak si být jistý...",
    "en": "You brought me the parts! Wonderful! With these the ^orange;Dash Tech^white; should be ready for action, but there's only one way to be sure...",
    "status": "draft"
   },
@@ -195656,7 +195656,7 @@
    "status": "draft"
   },
   "/quests/outpost/techscientist4.questtemplate|/title": {
-   "cs": "^orange;Skok k správnému závěru",
+   "cs": "^orange;Skok ke správnému závěru",
    "en": "^orange;Jumping To The Right Conclusion",
    "status": "draft"
   },
@@ -195886,7 +195886,7 @@
    "status": "draft"
   },
   "/quests/story/apex_mission1.questtemplate|/scriptConfig/radioMessages/genericProgress/6/text": {
-   "cs": "To potvrzuje něco, o čem jsem spekuloval!",
+   "cs": "To potvrzuje něco, o čem jsem spekulovala!",
    "en": "This confirms something that I had speculated upon!",
    "status": "draft"
   },
@@ -195941,7 +195941,7 @@
    "status": "draft"
   },
   "/quests/story/apex_mission1.questtemplate|/text": {
-   "cs": "Myslím, že bychom měli začít s hledáním ^orange;apexského artefaktu^reset;. Apexy se obvykle nacházejí na ^orange;zamrzlých planetách^reset; kolem ^orange;zamrzlých hvězd^reset;, takže to jsou ^green;nejlepší místa k hledání ^orange;stop^green;, které potřebujeme^reset;. Obleč se teple, drahý, a pamatuj: apexská společnost je nyní v rozvratu, tak buď ve střehu.",
+   "cs": "Myslím, že bychom měli začít s hledáním ^orange;apexského artefaktu^reset;. Apexové se obvykle nacházejí na ^orange;zamrzlých planetách^reset; kolem ^orange;zamrzlých hvězd^reset;, takže to jsou ^green;nejlepší místa k hledání ^orange;stop^green;, které potřebujeme^reset;. Obleč se teple, drahý, a pamatuj: apexská společnost je nyní v rozvratu, tak buď ve střehu.",
    "en": "I think we should begin our hunt for the ^orange;Apex artifact^reset;. The Apex are generally found on ^orange;frozen planets^reset; around ^orange;frozen stars^reset;, so those are ^green;the best places to search for the ^orange;clues^green; we need^reset;. Wrap up warm dear, and remember: Apex society is in upheaval at the moment, so be on your guard.",
    "status": "draft"
   },
@@ -195966,7 +195966,7 @@
    "status": "draft"
   },
   "/quests/story/apex_mission2.questtemplate|/scriptConfig/missionRadioMessage/text": {
-   "cs": "Obdržel jsem souřadnice ^orange;pevnosti Miniknogu^reset;. ^green;Použij lodní počítač^reset; a získáš k ní přístup.",
+   "cs": "Obdržela jsem souřadnice ^orange;pevnosti Miniknogu^reset;. ^green;Použij lodní počítač^reset; a získáš k ní přístup.",
    "en": "I have received coordinates for the ^orange;Miniknog Stronghold^reset;. ^green;Use the ship computer^reset; to access the location.",
    "status": "draft"
   },
@@ -196111,7 +196111,7 @@
    "status": "draft"
   },
   "/quests/story/avian_mission2.questtemplate|/scriptConfig/missionRadioMessage/text": {
-   "cs": "Obdržel jsem souřadnice ^orange;Velkého Chrámu Panovníka^reset;. ^green;Použij lodní počítač^reset; a získáš k němu přístup.",
+   "cs": "Obdržela jsem souřadnice ^orange;Velkého Chrámu Panovníka^reset;. ^green;Použij lodní počítač^reset; a získáš k němu přístup.",
    "en": "I have received coordinates for ^orange;The Great Sovereign Temple^reset;. ^green;Use the ship computer^reset; to access the location.",
    "status": "draft"
   },
@@ -196136,7 +196136,7 @@
    "status": "draft"
   },
   "/quests/story/bootship.questtemplate|/text": {
-   "cs": "Loď je poškozená a ty se vznášíš sám ve vesmíru. Nejlepší, co můžeš udělat, je spustit lodní počítač a uvidíš, co z toho vzejde.",
+   "cs": "Loď je poškozená a ty se vznášíš sám ve vesmíru. Nejlepší, co můžeš udělat, je spustit lodní počítač a uvidět, co z toho vzejde.",
    "en": "The ship is damaged and you are floating alone in space. Your best bet is to boot up the ship computer and see if anything good comes of it.",
    "status": "draft"
   },
@@ -196176,7 +196176,7 @@
    "status": "draft"
   },
   "/quests/story/floran_mission1.questtemplate|/scriptConfig/descriptions/findClues": {
-   "cs": "^green;Skenuj předměty^reset; a najdi ^orange;stopy Florana^reset;",
+   "cs": "^green;Skenuj předměty^reset; a najdi ^orange;floranské stopy^reset;",
    "en": "^green;Scan objects^reset; to find ^orange;Floran clues^reset;",
    "status": "draft"
   },
@@ -196211,12 +196211,12 @@
    "status": "draft"
   },
   "/quests/story/floran_mission1.questtemplate|/scriptConfig/radioMessages/genericProgress/4/text": {
-   "cs": "Násilí ve floranské kultuře vládne - někdy nespořádané, jindy organizované.",
+   "cs": "Násilí ve floranské kultuře vládne - někdy chaotické, jindy organizované.",
    "en": "Violence reigns in Floran culture - sometimes disorderly, sometimes organised in nature.",
    "status": "draft"
   },
   "/quests/story/floran_mission1.questtemplate|/scriptConfig/radioMessages/genericProgress/5/text": {
-   "cs": "To potvrzuje něco, o čem jsem spekuloval!",
+   "cs": "To potvrzuje něco, o čem jsem spekulovala!",
    "en": "This confirms something that I had speculated upon!",
    "status": "draft"
   },
@@ -196241,7 +196241,7 @@
    "status": "draft"
   },
   "/quests/story/floran_mission1.questtemplate|/scriptConfig/radioMessages/startAlreadyComplete/text": {
-   "cs": "Jsi velký sběratel floranských starožitností! Zdá se, že jsi už našel dost stop, abych mohl určit polohu Artefaktu!",
+   "cs": "Jsi velký sběratel floranských starožitností! Zdá se, že jsi už našel dost stop, abych mohla určit polohu Artefaktu!",
    "en": "You're quite the collector of Floran antiquities! It appears you've already located enough clues to to allow me to identify the location of the Artifact!",
    "status": "draft"
   },
@@ -196256,7 +196256,7 @@
    "status": "draft"
   },
   "/quests/story/floran_mission1.questtemplate|/scriptConfig/radioMessages/uniqueProgress/floranhunterpainting/text": {
-   "cs": "Tento obraz zobrazuje floranského lovce, jehož oděv působí téměř obřadně.",
+   "cs": "Tento obraz zachycuje floranského lovce, jehož oděv působí téměř obřadně.",
    "en": "This image depicts a Floran hunter, their garb seems almost ceremonial.",
    "status": "draft"
   },
@@ -196276,7 +196276,7 @@
    "status": "draft"
   },
   "/quests/story/floran_mission1.questtemplate|/text": {
-   "cs": "Teď, když umíš skenovat, ^green;musíme začít hledat tyto ^orange;artefakty^white;, drahý. Ano, floranský první... Jejich kolonie budou obsahovat zásadní ^orange;stopy^reset; o jeho poloze. Floranové žijí dnes všude, ale stále dávají přednost hustým ^orange;lesním^white; porostům planet kolem ^orange;mírných hvězd^white;. Hodně štěstí, drahý, a děkuju.",
+   "cs": "Teď, když umíš skenovat, ^green;musíme začít hledat tyto ^orange;artefakty^white;, drahý. Ano, nejdřív ten floranský... Jejich kolonie budou obsahovat zásadní ^orange;stopy^reset; o jeho poloze. Floranové žijí dnes všude, ale stále dávají přednost hustým ^orange;lesním^white; porostům planet kolem ^orange;mírných hvězd^white;. Hodně štěstí, drahý, a děkuju.",
    "en": "Now that you're familiar with scanning, ^green;we need to start finding these ^orange;artifacts^white;, dear. Yes, the Floran one first... Their colonies will contain vital ^orange;clues^reset; to its whereabouts. Floran live all over nowadays, but still prefer the dense ^orange;forest^white; vegetation of planets found around ^orange;gentle stars^white;. Good luck dear, and thank you.",
    "status": "draft"
   },
@@ -196286,12 +196286,12 @@
    "status": "draft"
   },
   "/quests/story/floran_mission2.questtemplate|/completionText": {
-   "cs": "Výborně, byl jsi úžasný! Je to jedna šestina cesty, drahý. Není to k zahození. A teď nám pomáhá i ^orange;Nuru^reset;.",
+   "cs": "Výborně, byl jsi úžasný! Máme za sebou šestinu cesty, drahý. Není to k zahození. A teď nám pomáhá i ^orange;Nuru^reset;.",
    "en": "Excellent, you did wonderfully! We're one sixth of the way there, dear. Nothing to sniff at. And now we have ^orange;Nuru^reset; to help us, too.",
    "status": "draft"
   },
   "/quests/story/floran_mission2.questtemplate|/scriptConfig/descriptions/artifact": {
-   "cs": "Najdi ^orange;artefakt^reset; v ^green;Loviští^reset;",
+   "cs": "Najdi ^orange;artefakt^reset; v ^green;Lovišti^reset;",
    "en": "Find the ^orange;artifact^reset; in ^green;the Hunting Grounds^reset;",
    "status": "draft"
   },
@@ -196301,7 +196301,7 @@
    "status": "draft"
   },
   "/quests/story/floran_mission2.questtemplate|/scriptConfig/missionRadioMessage/text": {
-   "cs": "Obdržel jsem souřadnice ^orange;Obřadních loveckých jeskyní^reset;. ^green;Použij misijní rozhraní^reset;, abys k nim získal přístup.",
+   "cs": "Obdržela jsem souřadnice ^orange;Obřadních loveckých jeskyní^reset;. ^green;Použij misijní rozhraní^reset;, abys k nim získal přístup.",
    "en": "I have received coordinates for the ^orange;The Ceremonial Hunting Caverns^reset;. ^green;Use the mission interface^reset; to access the location.",
    "status": "draft"
   },
@@ -196316,12 +196316,12 @@
    "status": "draft"
   },
   "/quests/story/gaterepair.questtemplate|/completionText": {
-   "cs": "Děkuju, že jsi se ke mně připojil, drahý. S tvou pomocí vím, že zvítězíme.",
+   "cs": "Děkuju, že ses ke mně připojil, drahý. S tvou pomocí vím, že zvítězíme.",
    "en": "Thank you for joining me dear. With your help I know we can triumph.",
    "status": "draft"
   },
   "/quests/story/gaterepair.questtemplate|/scriptConfig/descriptions/collectRepairItem": {
-   "cs": "Sbírej ^orange;úlomky jádra^reset;",
+   "cs": "Sbírej ^orange;fragmenty jádra^reset;",
    "en": "Collect ^orange;Core Fragments^reset;",
    "status": "draft"
   },
@@ -196341,7 +196341,7 @@
    "status": "draft"
   },
   "/quests/story/gaterepair.questtemplate|/scriptConfig/descriptions/repairGate": {
-   "cs": "Použij ^orange;úlomky jádra^reset; k aktivaci Brány",
+   "cs": "Použij ^orange;fragmenty jádra^reset; k aktivaci Brány",
    "en": "Use the ^orange;Core Fragments^reset; to activate the Gate",
    "status": "draft"
   },
@@ -196406,7 +196406,7 @@
    "status": "draft"
   },
   "/quests/story/glitch_mission1.questtemplate|/scriptConfig/radioMessages/genericProgress/6/text": {
-   "cs": "To potvrzuje něco, o čem jsem spekuloval!",
+   "cs": "To potvrzuje něco, o čem jsem spekulovala!",
    "en": "This confirms something that I had speculated upon!",
    "status": "draft"
   },
@@ -196461,7 +196461,7 @@
    "status": "draft"
   },
   "/quests/story/glitch_mission1.questtemplate|/text": {
-   "cs": "Nyní musíme najít ^orange;glitchský artefakt^reset;. Glitche obvykle sídlí na planetách s mnoha ^orange;sopečnou činností^reset; (zdá se, že jim to připadá nějak uklidňující). Sopečné planety se vyskytují kolem ^orange;ohnivých hvězd^reset;. ^green;Nejlepší je tam hledat ^orange;stopy^white;. Vím, že Glitche jsou trochu výstřední, ale nepodceňuj je: dej na sebe pozor, drahý.",
+   "cs": "Nyní musíme najít ^orange;glitchský artefakt^reset;. Glitchové obvykle sídlí na planetách s hojnou ^orange;sopečnou činností^reset; (zdá se, že jim to připadá nějak uklidňující). Sopečné planety se vyskytují kolem ^orange;ohnivých hvězd^reset;. ^green;Nejlepší je tam hledat ^orange;stopy^white;. Vím, že Glitchové jsou trochu výstřední, ale nepodceňuj je: dej na sebe pozor, drahý.",
    "en": "Now we need to find the ^orange;Glitch artifact^reset;. Glitch tend to reside on planets with a lot of ^orange;volcanic activity^reset; (they seem to find them vaguely comforting). Volcanic planets occur around ^orange;fiery stars^reset;. ^green;Best to search there for ^orange;clues^white;. I know the Glitch are a little offbeat, but don't underestimate them: look after yourself dear.",
    "status": "draft"
   },
@@ -196471,7 +196471,7 @@
    "status": "draft"
   },
   "/quests/story/glitch_mission2.questtemplate|/completionText": {
-   "cs": "Jsem na tebe tak hrdá! Po všem, co jsi udělal, vím, že jsi výzvě, které čelíme, vyrovnaný. A co se týče ženy, se kterou jsi znovu bojoval... ^orange;Můj starý deník^white; ti možná dá odpovědi.",
+   "cs": "Jsem na tebe tak hrdá! Po všem, co jsi udělal, vím, že výzvě, které čelíme, dostojíš. A co se týče ženy, se kterou jsi znovu bojoval... ^orange;Můj starý deník^white; ti možná dá odpovědi.",
    "en": "I'm so proud of you! After all you've done, I know that you're equal to the challenge we face. And as for the woman you fought again... ^orange;My old journal^white; might give you some answers.",
    "status": "draft"
   },
@@ -196486,7 +196486,7 @@
    "status": "draft"
   },
   "/quests/story/glitch_mission2.questtemplate|/scriptConfig/missionRadioMessage/text": {
-   "cs": "Obdržel jsem souřadnice ^orange;Baronovy tvrze^reset;. ^green;Použij lodní počítač^reset; a získáš k ní přístup.",
+   "cs": "Obdržela jsem souřadnice ^orange;Baronovy tvrze^reset;. ^green;Použij lodní počítač^reset; a získáš k ní přístup.",
    "en": "I have received coordinates for ^orange;The Baron's Keep^reset;. ^green;Use the ship computer^reset; to access the location.",
    "status": "draft"
   },
@@ -196516,7 +196516,7 @@
    "status": "draft"
   },
   "/quests/story/human_mission1.questtemplate|/scriptConfig/missionRadioMessage/text": {
-   "cs": "Obdržel jsem souřadnice ^orange;erchiového těžebního zařízení^reset;. Pokud se ^green;vrátíš na loď^reset;, můžeš se tam teleportovat pomocí mého misijního rozhraní.",
+   "cs": "Obdržela jsem souřadnice ^orange;erchiového těžebního zařízení^reset;. Pokud se ^green;vrátíš na loď^reset;, můžeš se tam teleportovat pomocí mého misijního rozhraní.",
    "en": "I have received the coordinates for the ^orange;Erchius Mining Facility^reset;. If you ^green;return to the ship^reset; you can teleport there using my mission interface.",
    "status": "draft"
   },
@@ -196591,7 +196591,7 @@
    "status": "draft"
   },
   "/quests/story/hylotl_mission1.questtemplate|/scriptConfig/radioMessages/genericProgress/6/text": {
-   "cs": "To potvrzuje něco, o čem jsem spekuloval!",
+   "cs": "To potvrzuje něco, o čem jsem spekulovala!",
    "en": "This confirms something that I had speculated upon!",
    "status": "draft"
   },
@@ -196621,7 +196621,7 @@
    "status": "draft"
   },
   "/quests/story/hylotl_mission1.questtemplate|/scriptConfig/radioMessages/uniqueProgress/hylotllibraryposter1/text": {
-   "cs": "Tento obraz je ručně vyroben a zjevně zobrazuje budovu kulturního významu...",
+   "cs": "Tento obraz je ručně vyrobený a zjevně zobrazuje budovu kulturního významu...",
    "en": "This image is hand made and obviously depicts a building of cultural importance...",
    "status": "draft"
   },
@@ -196631,7 +196631,7 @@
    "status": "draft"
   },
   "/quests/story/hylotl_mission1.questtemplate|/scriptConfig/radioMessages/uniqueProgress/librarycodex/text": {
-   "cs": "Hylotlové chrání a uchovávají znalosti jako ten nejvzácnější poklad... Knihy jsou jejich nejcennějším zbožím, mohl by být jejich artefakt uložen mezi sbírkou svazků?",
+   "cs": "Hylotlové chrání a uchovávají znalosti jako ten nejvzácnější poklad... Knihy jsou jejich nejcennějším zbožím, mohl by být jejich artefakt uložen ve sbírce knih?",
    "en": "The Hylotl protect and preserve knowledge like the most precious treasure... Books are their most precious commodity, could their artifact be stored amongst a repository of tomes?",
    "status": "draft"
   },
@@ -196671,7 +196671,7 @@
    "status": "draft"
   },
   "/quests/story/hylotl_mission2.questtemplate|/scriptConfig/missionRadioMessage/text": {
-   "cs": "Obdržel jsem souřadnice ^orange;Velké pagodové knihovny^reset;. ^green;Použij lodní počítač^reset; a získáš k ní přístup.",
+   "cs": "Obdržela jsem souřadnice ^orange;Velké pagodové knihovny^reset;. ^green;Použij lodní počítač^reset; a získáš k ní přístup.",
    "en": "I have received coordinates for ^orange;The Grand Pagoda Library^reset;. ^green;Use the ship computer^reset; to access the location.",
    "status": "draft"
   },
@@ -196796,7 +196796,7 @@
    "status": "draft"
   },
   "/radiomessages/exploration.radiomessages|/erchiussickness/text": {
-   "cs": "Detekuju entity přitahované ložisky erchia na měsíci. Jejich zájem o tebe poroste, jak budeš sbírat víc paliva. Tyto entity bych označila za „nezvladatelně smrtící“. Smekám před tvou nebojácností.",
+   "cs": "Detekuju entity přitahované ložisky erchiusu na měsíci. Jejich zájem o tebe poroste, jak budeš sbírat víc paliva. Tyto entity bych označila za „nezvladatelně smrtící“. Smekám před tvou nebojácností.",
    "en": "I am detecting entities attracted by the moon's erchius deposits. Their interest in you will grow as you collect more fuel. I would define these entities as 'intractably deadly'. I salute your fearlessness.",
    "status": "draft"
   },
@@ -196836,7 +196836,7 @@
    "status": "draft"
   },
   "/radiomessages/intro.radiomessages|/protectorateDuctPester/text": {
-   "cs": "Dochází nám čas. Radím ti seskočit touto plošinou tak, že ^#71f2f6;podržíš S pro přikrčení a pak klepneš na mezerník^white;.",
+   "cs": "Dochází nám čas. Radím ti seskočit skrz tuto plošinu tak, že ^#71f2f6;podržíš S pro přikrčení a pak klepneš na mezerník^white;.",
    "en": "We are running out of time. I advise that you drop down through this platform by ^#71f2f6;holding S to crouch, then tapping spacebar^white;.",
    "status": "draft"
   },
@@ -196846,7 +196846,7 @@
    "status": "draft"
   },
   "/radiomessages/intro.radiomessages|/protectorateFloodedDoor/text": {
-   "cs": "Skeny ukazují, že místnost za těmito dveřmi je zaplavená. Bylo by nejlepší tam nevcházet... Radím ti najít cestu přes ni, ^#71f2f6;použij mezerník ke skoku^white; na vyšší plošiny.",
+   "cs": "Skeny ukazují, že místnost za těmito dveřmi je zaplavená. Bylo by nejlepší tam nevcházet... Radím ti najít cestu přes ni – ^#71f2f6;použij mezerník ke skoku^white; na vyšší plošiny.",
    "en": "Scans show the room beyond this door has flooded. It would be best not to go in... I advise you find a way over it - ^#71f2f6;use spacebar to jump^white; up to higher platforms.",
    "status": "draft"
   },
@@ -196926,7 +196926,7 @@
    "status": "draft"
   },
   "/radiomessages/mech.radiomessages|/testdrive03/text": {
-   "cs": "Tvůj mech se v prostředí s gravitací přepne do konfigurace pro pohyb po zemi. Doporučuju pokračovat v mechovi.",
+   "cs": "Tvůj mech se v prostředí s gravitací přepne do konfigurace pro pohyb po zemi. Doporučuju pokračovat v mechu.",
    "en": "Your mech switches to a ground-movement configuration when in an environment with gravity. I would advise you continue to proceed in your mech.",
    "status": "draft"
   },
@@ -196951,7 +196951,7 @@
    "status": "draft"
   },
   "/radiomessages/mech.radiomessages|/testdrive08/text": {
-   "cs": "Počáteční skeny prostředí naznačují, že tato oblast je obzvlášť nebezpečná, i v mechovi. Doporučuje se opatrnost.",
+   "cs": "Počáteční skeny prostředí naznačují, že tato oblast je obzvlášť nebezpečná, i v mechu. Doporučuje se opatrnost.",
    "en": "Initial environmental scans indicate that this area is particularly hazardous, even when in a mech. Caution is advised.",
    "status": "draft"
   },
@@ -197016,7 +197016,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/avianmission02/text": {
-   "cs": "Předchozí data naznačují, že tak prastarý chrám by nemohl udržovat tak smrtící bezpečnostní systém... Rekalibruji parametry Intimace.",
+   "cs": "Předchozí data naznačují, že tak prastarý chrám by nemohl udržovat tak smrtící bezpečnostní systém... Rekalibruji parametry odhadu.",
    "en": "Previous data would imply that a temple this ancient could not maintain a security system this deadly... Recalibrating Intimation Parameters.",
    "status": "draft"
   },
@@ -197116,7 +197116,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/cultistmission09a/text": {
-   "cs": "Nenech mě čekat, \"Protektore\".",
+   "cs": "Nenech mě čekat, „Protektore“.",
    "en": "Don't keep me waiting, \"Protector\".",
    "status": "draft"
   },
@@ -197126,7 +197126,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/floranmission101/text": {
-   "cs": "Tyto ruiny jsou prastaré a zdá se, že jsou pro Floran posvátné. Měření ukazují, že jsou také temné a zlověstné.",
+   "cs": "Tyto ruiny jsou prastaré a zdá se, že jsou pro Florany posvátné. Měření ukazují, že jsou také temné a zlověstné.",
    "en": "These ruins are ancient and appear to be sacred to the Floran. Readings show they are also dark and ominous.",
    "status": "draft"
   },
@@ -197136,12 +197136,12 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/floranmission103/text": {
-   "cs": "To je ale zuřivý Floran! Připomíná mi mě v mládí, i když jsem měl méně listů.",
+   "cs": "To je ale bojovný Floran! Připomíná mi mě v mládí, i když jsem měl méně listů.",
    "en": "What a feisty Floran! Reminds me of myself when I was younger, though I had fewer leaves.",
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/floranmission104/text": {
-   "cs": "Ať už Floran pronásledují cokoli, je to pro ně zjevně nesmírně důležité. Jsou horší než já při lovu brouků! Buď opatrný, drahý.",
+   "cs": "Ať už Floranové pronásledují cokoli, je to pro ně zjevně nesmírně důležité. Jsou horší než já při lovu brouků! Buď opatrný, drahý.",
    "en": "Whatever these Floran are pursuing is obviously of grave importance to them. They're worse than me on a bug hunt! Be careful, dear.",
    "status": "draft"
   },
@@ -197166,7 +197166,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/hylotlmission01/text": {
-   "cs": "Na tomto ostrově je vchod do \"Velké pagodové knihovny\".",
+   "cs": "Na tomto ostrově je vchod do „Velké pagodové knihovny“.",
    "en": "This island is home to the \"Grand Pagoda Library\" entrance.",
    "status": "draft"
   },
@@ -197181,7 +197181,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/hylotlmission03a/text": {
-   "cs": "O těch kultistech jsem slyšel, ale vím o nich málo... Zajímalo by mě, jestli...? Kdo ví.",
+   "cs": "O těch kultistech jsem slyšela, ale vím o nich málo... Zajímalo by mě, jestli...? Kdo ví.",
    "en": "I've heard of these cultists, but I know little about them... I wonder if...? Who can say.",
    "status": "draft"
   },
@@ -197206,17 +197206,17 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase02/text": {
-   "cs": "Zdá se, že byla spuštěna blokace. Musíš najít jistič, aby se obnovilo plné napájení. Za slabého osvětlení postupuj opatrně.",
+   "cs": "Zdá se, že bylo spuštěno uzamčení zařízení. Musíš najít jistič, aby se obnovilo plné napájení. Za slabého osvětlení postupuj opatrně.",
    "en": "It appears lockdown has been instigated. You must locate a breaker to restore full power. Please proceed with caution in conditions of low light.",
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase03/text": {
-   "cs": "U těchto bytostí detekuji chemické signatury Erchia i lidskou DNA. Předpokládá se vysoká pravděpodobnost nestálého chování.",
+   "cs": "U těchto bytostí detekuji chemické signatury Erchiusu i lidskou DNA. Předpokládá se vysoká pravděpodobnost nestálého chování.",
    "en": "I detect both Erchius chemical signatures and human DNA in these entities. High likelihood of behavioural volatility predicted.",
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase04/text": {
-   "cs": "Hodnoty Erchia dosáhly 94 radů. Jsi v nebezpečí. Tvá úroveň Nebezpečí je nyní 14 607 mortů.",
+   "cs": "Hodnoty Erchiusu dosáhly 94 radů. Jsi v nebezpečí. Tvá úroveň Nebezpečí je nyní 14 607 mortů.",
    "en": "Erchius readings have reached 94 rad. You are in peril. Your Peril level is currently 14,607 morts.",
    "status": "draft"
   },
@@ -197226,12 +197226,12 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase05/text": {
-   "cs": "Podívej se na ně; dlouhý kontakt s krystaly Erchia zřejmě denaturoval jejich samotnou podstatu! Ubohá stvoření se úplně ztratila.",
+   "cs": "Podívej se na ně; dlouhý kontakt s krystaly Erchiusu zřejmě denaturoval jejich samotnou podstatu! Ubohá stvoření se úplně ztratila.",
    "en": "Look at them; prolonged contact with the Erchius crystals seems to have denatured their very being! The poor creatures have lost themselves completely.",
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase06/text": {
-   "cs": "Hodnoty Erchia dosáhly 101 radů. Tvá aktuální úroveň Nebezpečí je 18 472 mortů...",
+   "cs": "Hodnoty Erchiusu dosáhly 101 radů. Tvá aktuální úroveň Nebezpečí je 18 472 mortů...",
    "en": "Erchius readings have reached 101 rad. Your current Peril level is 18,472 morts...",
    "status": "draft"
   },
@@ -197241,7 +197241,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase07/text": {
-   "cs": "Konvenční zbraně mají odhadem 0% šanci krystal Erchia poškodit. Vyzývám tě, abys vymyslel jiný způsob útoku.",
+   "cs": "Konvenční zbraně mají odhadem 0% šanci krystal Erchiusu poškodit. Vyzývám tě, abys vymyslel jiný způsob útoku.",
    "en": "Conventional weapons have an estimated 0% chance of damaging the Erchius crystal. You are invited to devise another means of attack.",
    "status": "draft"
   },
@@ -197251,7 +197251,7 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/lunarbase08a/text": {
-   "cs": "Je tu dost Erchia na úplnou opravu lodi.",
+   "cs": "Je tu dost Erchiusu na úplnou opravu lodi.",
    "en": "There is enough Erchius here to fully repair the ship.",
    "status": "draft"
   },
@@ -197281,12 +197281,12 @@
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/tentaclemission-bottom/text": {
-   "cs": "Měření ukazují, že pod tebou je rozsáhlá propast sahající mnoho sáhů do hloubky. Radím ti, abys se pokusil nespadnout do záhuby.",
+   "cs": "Měření ukazují, že pod tebou je rozsáhlá propast sahající mnoho sáhů do hloubky. Radím ti, aby ses vyvaroval pádu na smrt.",
    "en": "Readings show that there is a vast chasm beneath you that extends fathoms deep. I advise you to try and avoid falling to your death.",
    "status": "draft"
   },
   "/radiomessages/missions.radiomessages|/tentaclemission-bottom2/text": {
-   "cs": "SAIL má pravdu, přímo pod nohama máš prázdnotu; obrovskou mezeru mezi tebou a středovou strukturou Ruiny. Budeš muset vymyslet, jak se dostat dolů bezpečně.",
+   "cs": "S.A.I.L. má pravdu, přímo pod nohama máš prázdnotu; obrovskou mezeru mezi tebou a středovou strukturou Ruiny. Budeš muset vymyslet, jak se dostat dolů bezpečně.",
    "en": "SAIL's right, there's a void just under your feet; a huge gap between you and the central structure of the Ruin. You're going to have to figure out a safe way to get down.",
    "status": "draft"
   },
@@ -197306,22 +197306,22 @@
    "status": "draft"
   },
   "/radiomessages/quests.radiomessages|/gaterepair-findGate/text": {
-   "cs": "Moje skeny ukazují, že na této planetě je jakýsi ^orange;prastarý zdroj energie^reset;. Odhaduji ^green;32% šanci, že stojí za prozkoumání^reset;, a 98% šanci, že nemáš nic lepšího na práci.",
+   "cs": "Moje skeny ukazují, že na této planetě je jakýsi ^orange;archaický zdroj energie^reset;. Odhaduji ^green;32% šanci, že stojí za prozkoumání^reset;, a 98% šanci, že nemáš nic lepšího na práci.",
    "en": "My scans indicate there is some kind of ^orange;archaic energy source^reset; on this planet. I estimate a ^green;32% chance that it is worth investigating^reset;, and a 98% chance that you have nothing better to do.",
    "status": "draft"
   },
   "/radiomessages/quests.radiomessages|/gaterepair-gateFound1/text": {
-   "cs": "Moje skenery zachycují kolem tohoto ^orange;prastarého zdroje energie^reset; neznámý rádiový signál. Hned ti ho přepojím.",
+   "cs": "Moje skenery zachycují kolem tohoto ^orange;archaického zdroje energie^reset; neznámý rádiový signál. Hned ti ho přepojím.",
    "en": "My scans are picking up an unknown radio signal around this ^orange;archaic energy source^reset;. I will patch it through to you now.",
    "status": "draft"
   },
   "/radiomessages/quests.radiomessages|/gaterepair-gateFound1b/text": {
-   "cs": "Pokud jsi zachytil tuto zprávu, musel jsi najít ^orange;Prastarou bránu^reset; - prosím, použij ji a přijď za mnou. ^green;Bránu můžeš napájet ^orange;Fragmenty jádra^reset;.",
+   "cs": "Pokud jsi zachytil tuto zprávu, musel jsi najít ^orange;Prastarou bránu^reset; - prosím, použij ji a přijď za mnou. ^green;Bránu můžeš napájet ^orange;fragmenty jádra^reset;.",
    "en": "If you've picked up this message, you must have found an ^orange;Ancient Gateway^reset; - please use it to come and find me. ^green;You can power up the Gate with ^orange;Core Fragments^reset;.",
    "status": "draft"
   },
   "/radiomessages/quests.radiomessages|/gaterepair-gateFound2/text": {
-   "cs": "Prohledal jsem okolí kvůli ^orange;Fragmentům jádra^reset;. Přirozeně se vyskytují v geologii této planety; měření naznačují mnoho rudných ložisek hluboko pod zemí, poblíž středu planety.",
+   "cs": "Prohledala jsem okolí kvůli ^orange;fragmentům jádra^reset;. Přirozeně se vyskytují v geologii této planety; měření naznačují mnoho rudných ložisek hluboko pod zemí, poblíž středu planety.",
    "en": "I have scanned for nearby ^orange;Core Fragments^reset;. They appear naturally within the geology of this planet; readings suggest numerous ore clusters deep below the ground, near the planet's centre.",
    "status": "draft"
   },
@@ -197351,7 +197351,7 @@
    "status": "draft"
   },
   "/radiomessages/techchallenge.radiomessages|/techchallenge_dash1/text": {
-   "cs": "Tato překážková dráha vyžaduje ^orange;Dash tech^white;, který jsi dostal. Použiješ ho tak, že ^#71f2f6;dvakrát klepneš na A nebo D a rychle uhneš doleva nebo doprava^white;.",
+   "cs": "Tato překážková dráha vyžaduje ^orange;Dash Tech^white;, který jsi dostal. Použiješ ho tak, že ^#71f2f6;dvakrát klepneš na A nebo D a rychle uhneš doleva nebo doprava^white;.",
    "en": "This obstacle course requires the use of the ^orange;Dash Tech^white; you have been given. To use it ^#71f2f6;double tap A or D to quickly dash left or right^white;.",
    "status": "draft"
   },
@@ -197371,7 +197371,7 @@
    "status": "draft"
   },
   "/radiomessages/techchallenge.radiomessages|/techchallenge_doublejump1/text": {
-   "cs": "Chceš-li použít ^orange;Pulse Jump tech^white;, ^#71f2f6;stiskni mezerník ve vzduchu^white;. Dostaneš tak malý vzestupný impuls.",
+   "cs": "Chceš-li použít ^orange;Pulse Jump Tech^white;, ^#71f2f6;stiskni mezerník ve vzduchu^white;. Dostaneš tak malý vzestupný impuls.",
    "en": "To use the ^orange;Pulse Jump Tech^white; ^#71f2f6;press spacebar while in the air^white;. Doing so will give you a small upwards boost.",
    "status": "draft"
   },
@@ -197381,12 +197381,12 @@
    "status": "draft"
   },
   "/radiomessages/techchallenge.radiomessages|/techchallenge_morphball1/text": {
-   "cs": "^#71f2f6;Stisknutím F použiješ ^orange;Distortion Sphere tech^white; a přeměníš se na stlačenou podobu a zpět.",
+   "cs": "^#71f2f6;Stisknutím F použiješ ^orange;Distortion Sphere Tech^white; a přeměníš se na stlačenou podobu a zpět.",
    "en": "^#71f2f6;Press F to make use of the ^orange;Distortion Sphere Tech^white; to transform in and out of a compressed form.",
    "status": "draft"
   },
   "/radiomessages/techchallenge.radiomessages|/techchallenge_morphball2/text": {
-   "cs": "Zdá se, že budeš muset ^#71f2f6;aktivovat svou ^orange;Distortion Sphere ^#71f2f6;za skoku^white;, abys se dostal do tohoto průchodu.",
+   "cs": "Zdá se, že budeš muset ^#71f2f6;aktivovat svou ^orange;Distortion Sphere ^#71f2f6;během skoku^white;, abys se dostal do tohoto průchodu.",
    "en": "It appears you will have to ^#71f2f6;activate your ^orange;Distortion Sphere ^#71f2f6;mid-jump^white; to get into this passageway.",
    "status": "draft"
   },
@@ -197396,7 +197396,7 @@
    "status": "draft"
   },
   "/radiomessages/tutorial.radiomessages|/fuel/text": {
-   "cs": "Erchium pro tvůj FTL pohon lze těžit na měsících. Je třeba poznamenat, že od zničení Země poskytly všechny naskenované měsíce zvláštní, nepříjemné a nerozluštitelné údaje.",
+   "cs": "Erchiové palivo pro tvůj FTL pohon lze těžit na měsících. Je třeba poznamenat, že od zničení Země poskytly všechny naskenované měsíce zvláštní, nepříjemné a nerozluštitelné údaje.",
    "en": "Erchius fuel for your FTL drive can be mined from moons. It should be noted that since Earth's destruction, all moons scanned have delivered strange, unpleasant and indecipherable readings.",
    "status": "draft"
   },
@@ -197416,12 +197416,12 @@
    "status": "draft"
   },
   "/radiomessages/tutorial.radiomessages|/naturalcave2/text": {
-   "cs": "Pokud si nejsi dostatečně jistý svými bojovými schopnostmi, alternativním řešením by bylo kopat blíže ke středu planety a najít fragmenty jádra tam.",
+   "cs": "Pokud si nejsi dostatečně jistý svými bojovými schopnostmi, alternativním řešením by bylo kopat blíže ke středu planety, kde najdeš fragmenty jádra.",
    "en": "If you are not sufficiently confident in your personal combat capabilities, an alternative solution would be to dig closer to the planet's center to find the core fragments.",
    "status": "draft"
   },
   "/radiomessages/tutorial.radiomessages|/peacekeeper02/text": {
-   "cs": "Doufám, že se ti nová stanice líbí, parťáku! Máme tu teď dokonce ^orange;obchod se zásobami Peacekeeperů^white;!",
+   "cs": "Doufám, že se ti nová stanice líbí, parťáku! Máme tu teď dokonce ^orange;obchod se zásobami strážců míru^white;!",
    "en": "Hope you like the new station, partner! We've even got a ^orange;Peacekeeper supply store^white; now!",
    "status": "draft"
   },
@@ -197431,12 +197431,12 @@
    "status": "draft"
   },
   "/radiomessages/tutorial.radiomessages|/peacekeeper04/text": {
-   "cs": "Vítej v našem báječným novým domově, parťáku! Proč se nepodívat do našeho ^orange;obchodu s vybavením Peacekeeperů^white;?",
+   "cs": "Vítej v našem skvělém novém sídle, parťáku! Proč se nepodívat do našeho ^orange;obchodu s vybavením strážců míru^white;?",
    "en": "Welcome to our mighty fine new place, partner! Why not check out our ^orange;Peacekeeper Furnishing store^white;?",
    "status": "draft"
   },
   "/radiomessages/tutorial.radiomessages|/peacekeeper05/text": {
-   "cs": "Konečně jsme to dotáhli daleko, parťáku! Peacekeepeři jsou zpátky a vypadají lépe než kdy dřív!",
+   "cs": "Konečně jsme to dotáhli daleko, parťáku! Strážci míru jsou zpátky a vypadají lépe než kdy dřív!",
    "en": "We've finally hit the big time, partner! The Peacekeepers are well an' truly back, and lookin' finer than ever!",
    "status": "draft"
   },
@@ -198941,7 +198941,7 @@
    "status": "draft"
   },
   "/tech/distortionsphere/distortionsphere.tech|/shortDescription": {
-   "cs": "Zkreslující koule",
+   "cs": "Deformační koule",
    "en": "Distortion Sphere",
    "status": "draft"
   },

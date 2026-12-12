@@ -13236,7 +13236,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_currency/arcana_currency_credit.item|/shortdescription": {
-   "cs": "Titulky",
+   "cs": "Autoři",
    "en": "Credits",
    "status": "draft"
   },
@@ -43046,7 +43046,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniancaptainschair/arcaniancaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -43056,7 +43056,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniancaptainschair/arcaniancaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -43131,7 +43131,7 @@
    "status": "draft"
   },
   "/objects/ship/arcanianshipdoor/arcanianshipdoor.object|/floranDescription": {
-   "cs": "Dveře vesmírné lodi.",
+   "cs": "Dveře ssvesmírné lodi.",
    "en": "Ssspaceship door.",
    "status": "draft"
   },
@@ -43176,7 +43176,7 @@
    "status": "draft"
   },
   "/objects/ship/arcanianshipdoor/arcanianshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -43241,7 +43241,7 @@
    "status": "draft"
   },
   "/objects/ship/arcanianshipdoorBroken/arcanianshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -43351,7 +43351,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniantechstation/arcaniantechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -43386,7 +43386,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniantechstation/arcaniantechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -43446,7 +43446,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniantechstationTier0/arcaniantechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -43516,7 +43516,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/bigboosterflamearcanian.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43556,7 +43556,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/bigboosterflame/bigboosterflamespectwing.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43596,7 +43596,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamearcanian2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43636,7 +43636,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamearcanian3.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43676,7 +43676,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamespectwing2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43716,7 +43716,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflame/boosterflamespectwing3.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43756,7 +43756,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflamearcanian/boosterflamearcanian.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43796,7 +43796,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflamespectwing/boosterflamespectwing.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43846,7 +43846,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflame/smallboosterflamespectwing2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -43976,7 +43976,7 @@
    "status": "draft"
   },
   "/objects/ship/giltencaptainschair/giltencaptainschair.object|/shortdescription": {
-   "cs": "Kapitánské křeslo",
+   "cs": "Kapitánská židle",
    "en": "Captain's Chair",
    "status": "draft"
   },
@@ -44021,7 +44021,7 @@
    "status": "draft"
   },
   "/objects/ship/giltentechstation/giltentechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -44056,7 +44056,7 @@
    "status": "draft"
   },
   "/objects/ship/giltentechstation/giltentechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -44116,7 +44116,7 @@
    "status": "draft"
   },
   "/objects/ship/giltentechstationTier0/giltentechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -44191,7 +44191,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingcaptainschair/spectwingcaptainschair.object|/glitchDescription": {
-   "cs": "Natěšeně. Sedadlo kapitána mi umožňuje řídit tuto loď. Kam dál?",
+   "cs": "Natěšeně. Kapitánská židle mi umožňuje řídit tuto loď. Kam dál?",
    "en": "Excited. Sitting on the Captain's chair allows me to fly this ship. Where to next?",
    "status": "draft"
   },
@@ -44201,7 +44201,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingcaptainschair/spectwingcaptainschair.object|/hylotlDescription": {
-   "cs": "Posadím-li se do kapitánského křesla, mohu tuhle loď řídit.",
+   "cs": "Pokud se posadím do kapitánské židle, mohu tuhle loď řídit.",
    "en": "Sitting on the Captain's chair allows me to fly this ship.",
    "status": "draft"
   },
@@ -44286,7 +44286,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingshipdoor/spectwingshiphatch.object|/floranDescription": {
-   "cs": "Poklop vesmírné lodi.",
+   "cs": "Poklop ssvesmírné lodi.",
    "en": "Ssspaceship hatch.",
    "status": "draft"
   },
@@ -44351,7 +44351,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingshipdoorBroken/spectwingshipdoorBroken.object|/novakidDescription": {
-   "cs": "Dveře jsou rozbitý, tak brzo se neotevřou.",
+   "cs": "Dveře jsou rozbité, tak brzo se neotevřou.",
    "en": "The door is broken, it ain't opening any time soon.",
    "status": "draft"
   },
@@ -44461,7 +44461,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingtechstation/spectwingtechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -44496,7 +44496,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingtechstation/spectwingtechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -44556,7 +44556,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingtechstationTier0/spectwingtechstationTier0.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -44636,7 +44636,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingteleporterTier0/spectwingteleporterTier0.object|/apexDescription": {
-   "cs": "Lodní teleport. Musím ho zapnout.",
+   "cs": "Lodní teleportér. Musím ho zapnout.",
    "en": "The ship's teleporter. I need to power it up.",
    "status": "draft"
   },

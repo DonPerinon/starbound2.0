@@ -5661,7 +5661,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/akkimarifurnacecrafting.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Taviž věci!",
+   "cs": "  Tav věci!",
    "en": "  Melt things!",
    "status": "draft"
   },
@@ -5796,7 +5796,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/alliancefurnacecrafting.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Taviž věci!",
+   "cs": "  Tav věci!",
    "en": "  Melt things!",
    "status": "draft"
   },
@@ -5931,7 +5931,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/avikanfurnacecrafting.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  Taviž věci!",
+   "cs": "  Tav věci!",
    "en": "  Melt things!",
    "status": "draft"
   },
@@ -38451,7 +38451,7 @@
    "status": "draft"
   },
   "/objects/alliance/containers/alliancestoragelocker/alliancestoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
@@ -38471,12 +38471,12 @@
    "status": "draft"
   },
   "/objects/alliance/containers/alliancestoragelocker/alliancestoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/alliance/containers/alliancestoragelocker/alliancestoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -67296,7 +67296,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanstoragelocker/avikanstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
@@ -67316,12 +67316,12 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanstoragelocker/avikanstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanstoragelocker/avikanstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
@@ -89116,12 +89116,12 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/aegiDescription": {
-   "cs": "Křeslo kapitána zpřístupňuje navigační konzoli.",
+   "cs": "Tato kapitánská židle zpřístupňuje navigační konzoli.",
    "en": "This Captain's chair grants access to the navigation console.",
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/akkimariDescription": {
-   "cs": "Křeslo-kapitán. Propojeno s konzolí-navigace.",
+   "cs": "Židle-kapitán. Propojeno s konzolí-navigace.",
    "en": "Chair-captain. Linked to console-navigation.",
    "status": "draft"
   },
@@ -89136,7 +89136,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/avikanDescription": {
-   "cs": "Kapitánské křeslo – je opravdová čest v něm sedět.",
+   "cs": "Kapitánská židle – je opravdová čest v ní sedět.",
    "en": "The Captain's chair - it is a true honour to sit on one of these.",
    "status": "draft"
   },
@@ -89151,7 +89151,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/draunaarDescription": {
-   "cs": "Kapitánské křeslo. Dává přístup k navigační konzoli a řízení letu.",
+   "cs": "Kapitánská židle. Dává přístup k navigační konzoli a řízení letu.",
    "en": "The Captain's chair. It grants access to the navigation console and flight controls.",
    "status": "draft"
   },
@@ -89161,7 +89161,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/drodenDescription": {
-   "cs": "Zjištěno kapitánské křeslo. Poskytuje přístup k navigační konzoli.",
+   "cs": "Zjištěna kapitánská židle. Poskytuje přístup k navigační konzoli.",
    "en": "Detected Captain's chair. Grants access to navigation console.",
    "status": "draft"
   },
@@ -89186,7 +89186,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/hymidDescription": {
-   "cs": "Kapitánské křeslo. Je k němu připojená navigační konzole lodi.",
+   "cs": "Kapitánská židle. Je k ní připojená navigační konzole lodi.",
    "en": "A Captain's chair. The ship's navigation console is linked to it.",
    "status": "draft"
   },
@@ -89196,12 +89196,12 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/jorgasianDescription": {
-   "cs": "Z tohoto kapitánského křesla se dá ovládat navigační konzole lodi.",
+   "cs": "Z této kapitánské židle se dá ovládat navigační konzole lodi.",
    "en": "The ship's navigation console can be accessed from this Captain's chair.",
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/notixDescription": {
-   "cs": "Kapitánské křeslo, které dává přístup k navigátoru hvězdné lodi.",
+   "cs": "Kapitánská židle, která dává přístup k navigátoru hvězdné lodi.",
    "en": "The Captain's chair, granting access to the starship's navigator.",
    "status": "draft"
   },
@@ -89216,7 +89216,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegicaptainschair/aegicaptainschair.object|/trinkDescription": {
-   "cs": "Toto kapitánské křeslo má speciální senzory, takže navigátor může používat jen jeho majitel.",
+   "cs": "Tato kapitánská židle má speciální senzory, takže navigátor může používat jen její majitel.",
    "en": "This Captain's chair has specialized sensors, allowing only its owner to use the navigator.",
    "status": "draft"
   },
@@ -89731,7 +89731,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegitechstation/aegitechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -89766,7 +89766,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegitechstation/aegitechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -89801,7 +89801,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegitechstation/aegitechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -89916,7 +89916,7 @@
    "status": "draft"
   },
   "/objects/ship/aegi/aegiteleporter/aegiteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -90166,7 +90166,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/aegiDescription": {
-   "cs": "Křeslo kapitána zpřístupňuje navigační konzoli.",
+   "cs": "Tato kapitánská židle zpřístupňuje navigační konzoli.",
    "en": "This Captain's chair grants access to the navigation console.",
    "status": "draft"
   },
@@ -90186,7 +90186,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/avikanDescription": {
-   "cs": "Kapitánské křeslo – je opravdová čest v něm sedět.",
+   "cs": "Kapitánská židle – je opravdová čest v ní sedět.",
    "en": "The Captain's chair - it is a true honour to sit on one of these.",
    "status": "draft"
   },
@@ -90201,7 +90201,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/draunaarDescription": {
-   "cs": "Kapitánské křeslo. Dává přístup k navigační konzoli a řízení letu.",
+   "cs": "Kapitánská židle. Dává přístup k navigační konzoli a řízení letu.",
    "en": "The Captain's chair. It grants access to the navigation console and flight controls.",
    "status": "draft"
   },
@@ -90211,7 +90211,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/drodenDescription": {
-   "cs": "Zjištěno kapitánské křeslo. Poskytuje přístup k navigační konzoli.",
+   "cs": "Zjištěna kapitánská židle. Poskytuje přístup k navigační konzoli.",
    "en": "Detected Captain's chair. Grants access to navigation console.",
    "status": "draft"
   },
@@ -90236,7 +90236,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/hymidDescription": {
-   "cs": "Kapitánské křeslo. Je k němu připojená navigační konzole lodi.",
+   "cs": "Kapitánská židle. Je k ní připojená navigační konzole lodi.",
    "en": "A Captain's chair. The ship's navigation console is linked to it.",
    "status": "draft"
   },
@@ -90246,12 +90246,12 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/jorgasianDescription": {
-   "cs": "Z tohoto kapitánského křesla se dá ovládat navigační konzole lodi.",
+   "cs": "Z této kapitánské židle se dá ovládat navigační konzole lodi.",
    "en": "The ship's navigation console can be accessed from this Captain's chair.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/notixDescription": {
-   "cs": "Kapitánské křeslo, které dává přístup k navigátoru hvězdné lodi.",
+   "cs": "Kapitánská židle, která dává přístup k navigátoru hvězdné lodi.",
    "en": "The Captain's chair, granting access to the starship's navigator.",
    "status": "draft"
   },
@@ -90266,7 +90266,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaricaptainschair/akkimaricaptainschair.object|/trinkDescription": {
-   "cs": "Toto kapitánské křeslo má speciální senzory, takže navigátor může používat jen jeho majitel.",
+   "cs": "Tato kapitánská židle má speciální senzory, takže navigátor může používat jen její majitel.",
    "en": "This Captain's chair has specialized sensors, allowing only its owner to use the navigator.",
    "status": "draft"
   },
@@ -90991,7 +90991,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaritechstation/akkimaritechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -91026,7 +91026,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaritechstation/akkimaritechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -91061,7 +91061,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimaritechstation/akkimaritechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -91176,7 +91176,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimariteleporter/akkimariteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -91426,12 +91426,12 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/aegiDescription": {
-   "cs": "Křeslo kapitána zpřístupňuje navigační konzoli.",
+   "cs": "Tato kapitánská židle zpřístupňuje navigační konzoli.",
    "en": "This Captain's chair grants access to the navigation console.",
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/akkimariDescription": {
-   "cs": "Křeslo-kapitán. Propojeno s konzolí-navigace.",
+   "cs": "Židle-kapitán. Propojeno s konzolí-navigace.",
    "en": "Chair-captain. Linked to console-navigation.",
    "status": "draft"
   },
@@ -91446,7 +91446,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/avikanDescription": {
-   "cs": "Kapitánské křeslo – je opravdová čest v něm sedět.",
+   "cs": "Kapitánská židle – je opravdová čest v ní sedět.",
    "en": "The Captain's chair - it is a true honour to sit on one of these.",
    "status": "draft"
   },
@@ -91461,7 +91461,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/draunaarDescription": {
-   "cs": "Kapitánské křeslo. Dává přístup k navigační konzoli a řízení letu.",
+   "cs": "Kapitánská židle. Dává přístup k navigační konzoli a řízení letu.",
    "en": "The Captain's chair. It grants access to the navigation console and flight controls.",
    "status": "draft"
   },
@@ -91471,7 +91471,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/drodenDescription": {
-   "cs": "Zjištěno kapitánské křeslo. Poskytuje přístup k navigační konzoli.",
+   "cs": "Zjištěna kapitánská židle. Poskytuje přístup k navigační konzoli.",
    "en": "Detected Captain's chair. Grants access to navigation console.",
    "status": "draft"
   },
@@ -91496,7 +91496,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/hymidDescription": {
-   "cs": "Kapitánské křeslo. Je k němu připojená navigační konzole lodi.",
+   "cs": "Kapitánská židle. Je k ní připojená navigační konzole lodi.",
    "en": "A Captain's chair. The ship's navigation console is linked to it.",
    "status": "draft"
   },
@@ -91506,12 +91506,12 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/jorgasianDescription": {
-   "cs": "Z tohoto kapitánského křesla se dá ovládat navigační konzole lodi.",
+   "cs": "Z této kapitánské židle se dá ovládat navigační konzole lodi.",
    "en": "The ship's navigation console can be accessed from this Captain's chair.",
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/notixDescription": {
-   "cs": "Kapitánské křeslo, které dává přístup k navigátoru hvězdné lodi.",
+   "cs": "Kapitánská židle, která dává přístup k navigátoru hvězdné lodi.",
    "en": "The Captain's chair, granting access to the starship's navigator.",
    "status": "draft"
   },
@@ -91526,7 +91526,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikancaptainschair/avikancaptainschair.object|/trinkDescription": {
-   "cs": "Toto kapitánské křeslo má speciální senzory, takže navigátor může používat jen jeho majitel.",
+   "cs": "Tato kapitánská židle má speciální senzory, takže navigátor může používat jen její majitel.",
    "en": "This Captain's chair has specialized sensors, allowing only its owner to use the navigator.",
    "status": "draft"
   },
@@ -92356,7 +92356,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikantechstation/avikantechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -92391,7 +92391,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikantechstation/avikantechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -92426,7 +92426,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikantechstation/avikantechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -92541,7 +92541,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikanteleporter/avikanteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -92841,7 +92841,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflamethea/boosterflamethea.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -92946,7 +92946,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/boosterflametrink/boosterflametrink.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93051,7 +93051,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/giantboosterflamethea/giantboosterflamethea.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93156,7 +93156,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/largeboosterflamethea/largeboosterflamethea.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93261,7 +93261,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/mediumboosterflamethea/mediumboosterflamethea.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93366,7 +93366,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/mediumboosterflamethea2/mediumboosterflamethea2.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93471,7 +93471,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/smallboosterflamethea/smallboosterflamethea.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93576,7 +93576,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/thrusterakkimari/thrusterakkimari.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93681,7 +93681,7 @@
    "status": "draft"
   },
   "/objects/ship/boosters/thrusterakkimari/thrusterakkimaritop.object|/floranDescription": {
-   "cs": "Strašný oheň.",
+   "cs": "Ssstrašný oheň.",
    "en": "Ssscary fire.",
    "status": "draft"
   },
@@ -93841,7 +93841,7 @@
    "status": "draft"
   },
   "/objects/ship/trink/trinkcaptainschair/trinkcaptainschair.object|/akkimariDescription": {
-   "cs": "Křeslo-kapitán. Propojeno s konzolí-navigace.",
+   "cs": "Židle-kapitán. Propojeno s konzolí-navigace.",
    "en": "Chair-captain. Linked to console-navigation.",
    "status": "draft"
   },
@@ -94871,7 +94871,7 @@
    "status": "draft"
   },
   "/objects/ship/trink/trinktechstation/trinktechstation.object|/description": {
-   "cs": "Lodní umělá inteligence Lattice, zkráceně S.A.I.L.",
+   "cs": "Lodní mřížka umělé inteligence, zkráceně S.A.I.L.",
    "en": "Ship-based Artificial Intelligence Lattice, or S.A.I.L for short.",
    "status": "draft"
   },
@@ -94906,7 +94906,7 @@
    "status": "draft"
   },
   "/objects/ship/trink/trinktechstation/trinktechstation.object|/dialog/wakeUp/1/0": {
-   "cs": "Jsem S.A.I.L., tvá lodní umělá inteligenční mřížka. Spravuji údržbu tvé lodi.",
+   "cs": "Jsem S.A.I.L., tvá lodní mřížka umělé inteligence. Spravuji údržbu tvé lodi.",
    "en": "I am S.A.I.L, your Ship-based Artificial Intelligence Lattice. I manage the maintainance of your ship.",
    "status": "draft"
   },
@@ -94941,7 +94941,7 @@
    "status": "draft"
   },
   "/objects/ship/trink/trinktechstation/trinktechstation.object|/floranDescription": {
-   "cs": "Floran použije tenhle kouzelný panel, aby mluvil sss SAIL!",
+   "cs": "Floran použije tenhle kouzelný panel, aby mluvil ssse SAIL!",
    "en": "Floran use thisss magic panel to talk to SAIL!",
    "status": "draft"
   },
@@ -95056,7 +95056,7 @@
    "status": "draft"
   },
   "/objects/ship/trink/trinkteleporter/trinkteleporter.object|/humanDescription": {
-   "cs": "Teleport! Teleportování je hotový adrenalin.",
+   "cs": "Teleportér! Teleportování je hotový adrenalin.",
    "en": "The teleporter! Teleporting is such a rush.",
    "status": "draft"
   },
@@ -98271,7 +98271,7 @@
    "status": "draft"
   },
   "/objects/trink/container/trinkstoragelocker/trinkstoragelocker.object|/description": {
-   "cs": "Pěkné, prostorné řešení pro úložný prostor na zeď.",
+   "cs": "Pěkné prostorné úložné řešení na zeď.",
    "en": "A nice, spacious, wall-mounted storage solution.",
    "status": "draft"
   },
@@ -98291,12 +98291,12 @@
    "status": "draft"
   },
   "/objects/trink/container/trinkstoragelocker/trinkstoragelocker.object|/floranDescription": {
-   "cs": "Floran může do skříňky nacpat věcci.",
+   "cs": "Floran může do skříňky nassscpat věci.",
    "en": "Floran can ssstuff things into locker.",
    "status": "draft"
   },
   "/objects/trink/container/trinkstoragelocker/trinkstoragelocker.object|/glitchDescription": {
-   "cs": "Neutrální. Kovová úložná skříňka.",
+   "cs": "Neutrálně. Kovová úložná skříňka.",
    "en": "Neutral. A metallic storage locker.",
    "status": "draft"
   },
