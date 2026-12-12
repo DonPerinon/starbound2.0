@@ -29936,9 +29936,9 @@
    "status": "todo"
   },
   "/interface/objectcrafting/fossilstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/objectcrafting/fossilstation.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -30211,9 +30211,9 @@
    "status": "todo"
   },
   "/interface/scripted/cropshipper/cropshippergui.config|/gui/lblMoney/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/scripted/cropshipper/cropshippergui.config|/gui/lblMoneyLabel/value": {
    "cs": "",
@@ -30816,9 +30816,9 @@
    "status": "draft"
   },
   "/interface/windowconfig/crafting3dprinter.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/crafting3dprinter.config|/paneLayout/lblProduct/value": {
    "cs": "",
@@ -30841,9 +30841,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/crafting3dprinter.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/crafting3dprinter.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -30886,9 +30886,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftinganvil.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftinganvil.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -30931,9 +30931,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingcampfire.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingcampfire.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -30976,9 +30976,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingfarming.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingfarming.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31021,9 +31021,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingfood.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingfood.config|/paneLayout/windowtitle/subtitle": {
    "cs": " ^#b9b5b2;Příprava a vaření jídla",
@@ -31066,9 +31066,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingfurnace.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingfurnace.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31111,9 +31111,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingfurniture.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingfurniture.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31151,9 +31151,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingfurniturestore.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingfurniturestore.config|/paneLayout/lblProduct/value": {
    "cs": "",
@@ -31176,9 +31176,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingfurniturestore.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingmedical.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
@@ -31211,9 +31211,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingmedical.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingmedical.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31236,9 +31236,9 @@
    "status": "draft"
   },
   "/interface/windowconfig/craftingmerchant.config|/paneLayout/lblPlayerMoney/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingmerchant.config|/paneLayout/lblProduct/value": {
    "cs": "",
@@ -31261,9 +31261,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingmerchant.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingnocategories.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
@@ -31291,9 +31291,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingnocategories.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingnocategories.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31326,9 +31326,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingterraforge.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingterraforge.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31371,9 +31371,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/craftingwheel.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/craftingwheel.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31531,9 +31531,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/inventorstable.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/inventorstable.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -31876,9 +31876,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/merchant.config|/paneLayout/buySellTabs/tabs/0/children/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/merchant.config|/paneLayout/buySellTabs/tabs/1/children/btnSell/caption": {
    "cs": "Prodat",
@@ -31886,9 +31886,9 @@
    "status": "draft"
   },
   "/interface/windowconfig/merchant.config|/paneLayout/buySellTabs/tabs/1/children/lblSellTotal/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/merchant.config|/paneLayout/buySellTabs/tabs/1/children/lblSellTotalCaption/value": {
    "cs": "",
@@ -31996,9 +31996,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/pixelcompressor.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/pixelcompressor.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
@@ -32091,14 +32091,14 @@
    "status": "todo"
   },
   "/interface/windowconfig/playerinventory.config|/paneLayout/lblEssence/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/playerinventory.config|/paneLayout/lblMoney/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/playerinventory.config|/paneLayout/legs/data/tooltipText": {
    "cs": "",
@@ -32406,9 +32406,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/vendingmachine.config|/paneLayout/buySellTabs/tabs/0/children/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/vendingmachine.config|/paneLayout/buySellTabs/tabs/1/children/btnSell/caption": {
    "cs": "Prodat",
@@ -32416,9 +32416,9 @@
    "status": "draft"
   },
   "/interface/windowconfig/vendingmachine.config|/paneLayout/buySellTabs/tabs/1/children/lblSellTotal/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/vendingmachine.config|/paneLayout/buySellTabs/tabs/1/children/lblSellTotalCaption/value": {
    "cs": "",
@@ -32481,9 +32481,9 @@
    "status": "todo"
   },
   "/interface/windowconfig/wiringstation.config|/paneLayout/scrollArea/children/itemList/schema/listTemplate/priceLabel/value": {
-   "cs": "",
+   "cs": "0",
    "en": "0",
-   "status": "todo"
+   "status": "draft"
   },
   "/interface/windowconfig/wiringstation.config|/paneLayout/windowtitle/subtitle": {
    "cs": "",
