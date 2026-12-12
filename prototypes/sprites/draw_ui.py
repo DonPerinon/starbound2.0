@@ -63,3 +63,21 @@ buttons(os.path.join(market, "sb2_btn_wide"), 120)
 term = os.path.join(ROOT, "prototypes", "q1_q2_storage_test", "objects", "sb2_test_terminal")
 write_png(os.path.join(term, "sb2_test_terminal_bg.png"), 300, 290, panel(300, 290))
 buttons(os.path.join(term, "sb2_test_btn"), 260, 16)
+
+
+def row(w, h, selected):
+    """List row background. The list widget takes its click area from these images;
+    the panes used /interface/crafting/craftable(un)selected.png, which does not exist,
+    so rows were not clickable (in-game 2026-12-12)."""
+    fill = (70, 86, 120, 255) if selected else (38, 43, 57, 255)
+    edge = (120, 140, 190, 255) if selected else (46, 52, 68, 255)
+    def px(x, y):
+        if y == 0 or y == h - 1 or x == 0 or x == w - 1:
+            return edge
+        return fill
+    return px
+
+
+for name, w, h in (("sb2_row", 456, 13), ("sb2_row_tall", 456, 24)):
+    write_png(os.path.join(market, name + ".png"), w, h, row(w, h, False))
+    write_png(os.path.join(market, name + "_selected.png"), w, h, row(w, h, True))
