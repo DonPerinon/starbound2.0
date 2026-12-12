@@ -142,7 +142,10 @@ local function onBreakdown(result)
   end
   all_rows = result.rows or {}
   render()
-  local status = T("market.stationDay", result.station_id, result.day_index, result.last_recompute_day, #all_rows)
+  -- generovane id sveta (world_<uuid>) je dlhe a zalomilo riadok cez tlacidla; staci zaciatok
+  local shown_id = tostring(result.station_id)
+  if #shown_id > 16 then shown_id = shown_id:sub(1, 14) .. ".." end
+  local status = T("market.stationDay", shown_id, result.day_index, result.last_recompute_day, #all_rows)
   if show_font_check then
     -- po Seed demo: diakritika aktivneho jazyka, overi ci ju vanilla font vykresli
     show_font_check = false
