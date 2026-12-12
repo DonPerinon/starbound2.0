@@ -564,6 +564,90 @@ def _eval_q1_xworld(recs):
             steps.append(_step("q1xw.scope", t, ST_PASS, "scope: " + scope, crit, src, shown))
     return steps
 
+# ---- Q1d OpenStarbound mod storage (E0) ------------------------------------------
+Q1D_ROW_RE = re.compile(r"^\s*(\d+) KB -> write: (.*?) \| read: (.*?) \| integrity: (.*)$")
+
+
+def _eval_q1d(recs):
+    src = "docs/tasks/local-agent-openstarbound.md časť B; sb2_test_mod_storage.lua runQ1d"
+    q = _tag(recs, "SB2_TEST_Q1D")
+    steps = []
+    avail = _find(q, lambda m: m.startswith("AVAILABLE:"))
+    t = "Q1d AVAILABLE: root.setModStorage existuje"
+    crit = "riadok 'AVAILABLE: yes' (OpenStarbound); 'AVAILABLE: no' = vanilla, ostatné kroky sa nespúšťajú"
+    if not avail:
+        return [_step("q1d.available", t, ST_NOT_RUN, "žiadny riadok AVAILABLE (tlačidlo [9] nespustené)", crit, src)]
+    yes = [r for r in avail if r["msg"].startswith("AVAILABLE: yes")]
+    if not yes:
+        return [_step("q1d.available", t, ST_REVIEW, "vanilla engine: " + avail[-1]["msg"], crit, src, avail[-1:])]
+    steps.append(_step("q1d.available", t, ST_PASS, "OpenStarbound mod storage je dostupné", crit, src, yes[-1:]))
+
+    writes = _find(q, lambda m: m.startswith("WRITE:"))
+    t = "Q1d zápis a čítanie markera na svete A"
+    crit = "riadok 'WRITE: PASS'"
+    if not writes:
+        steps.append(_step("q1d.write", t, ST_NOT_RUN, "žiadny riadok WRITE", crit, src))
+    else:
+        w = writes[-1]
+        steps.append(_step("q1d.write", t, ST_PASS if w["msg"].startswith("WRITE: PASS") else ST_FAIL, w["msg"], crit, src, [w]))
+
+    limits = _find(q, lambda m: m.startswith("LIMIT:"))
+    t = "Q1d LIMIT: veľkosť dát na mod"
+    crit = ("riadok 'LIMIT: ...'; dokumentácia OSB: 4 MiB serializovaných dát na mod "
+            "(prvá chyba medzi 4000 a 4200 KB je v súlade); limit pod 1 MB = FAIL")
+    if not limits:
+        steps.append(_step("q1d.limit", t, ST_NOT_RUN, "žiadny riadok LIMIT", crit, src))
+    else:
+        l = limits[-1]
+        m = re.search(r"last ok (\d+) KB, first fail (\d+) KB", l["msg"])
+        rows = [r for r in q if Q1D_ROW_RE.match(r["msg"])]
+        bad_integrity = [r for r in rows if "integrity: FAIL" in r["msg"]]
+        if bad_integrity:
+            steps.append(_step("q1d.limit", t, ST_FAIL, "integrita zlyhala: " + bad_integrity[-1]["msg"], crit, src, bad_integrity))
+        elif m and int(m.group(1)) < 1024:
+            steps.append(_step("q1d.limit", t, ST_FAIL, "limit pod 1 MB: " + l["msg"], crit, src, [l]))
+        elif m:
+            steps.append(_step("q1d.limit", t, ST_PASS, "limit medzi %s a %s KB" % (m.group(1), m.group(2)), crit, src, [l]))
+        else:
+            steps.append(_step("q1d.limit", t, ST_PASS, l["msg"], crit, src, [l]))
+
+    scopes = _find(q, lambda m: m.startswith("SCOPE:"))
+    t = "Q1d SCOPE: marker zo sveta A čitateľný na svete B"
+    crit = "riadok 'SCOPE: SHARED' = universe scope na serveri; 'SCOPE: NOT_SHARED' = FAIL"
+    if not scopes:
+        steps.append(_step("q1d.scope", t, ST_NOT_RUN, "žiadny riadok SCOPE (po warpe sa [9] nestlačilo)", crit, src))
+    else:
+        sc = scopes[-1]
+        steps.append(_step("q1d.scope", t, ST_PASS if sc["msg"].startswith("SCOPE: SHARED") else ST_FAIL, sc["msg"], crit, src, [sc]))
+
+    reloads = _find(q, lambda m: m.startswith("RELOAD:"))
+    restarts = _find(q, lambda m: m.startswith("RESTART_DETECTED:"))
+    t = "Q1d RELOAD: dáta prežijú reštart hry"
+    crit = ("riadok 'RELOAD: CONFIRMED' po úplnom reštarte hry; 'LOST' = FAIL; "
+            "RESTART_DETECTED iné ako 'yes' = na posúdenie (možno bez reštartu)")
+    if not reloads:
+        steps.append(_step("q1d.reload", t, ST_NOT_RUN, "žiadny riadok RELOAD (po reštarte sa [9] nestlačilo)", crit, src))
+    else:
+        rl = reloads[-1]
+        shown = restarts[-1:] + [rl]
+        if rl["msg"].startswith("RELOAD: LOST"):
+            steps.append(_step("q1d.reload", t, ST_FAIL, rl["msg"], crit, src, shown))
+        elif restarts and not restarts[-1]["msg"].startswith("RESTART_DETECTED: yes"):
+            steps.append(_step("q1d.reload", t, ST_REVIEW,
+                               rl["msg"] + "; reštart nepotvrdený (" + restarts[-1]["msg"] + ")", crit, src, shown))
+        else:
+            steps.append(_step("q1d.reload", t, ST_PASS, rl["msg"], crit, src, shown))
+
+    cleans = _find(q, lambda m: m.startswith("CLEANUP:"))
+    t = "Q1d cleanup sb2_test_* kľúčov"
+    crit = "riadok 'CLEANUP: removed=N failed=0'"
+    if not cleans:
+        steps.append(_step("q1d.cleanup", t, ST_NOT_RUN, "žiadny riadok CLEANUP", crit, src))
+    else:
+        c = cleans[-1]
+        steps.append(_step("q1d.cleanup", t, ST_PASS if "failed=0" in c["msg"] else ST_FAIL, c["msg"], crit, src, [c]))
+    return steps
+
 
 # ---- Q2 atomic writes / chunks -------------------------------------------------
 def _eval_q2(recs):
@@ -780,14 +864,14 @@ def classify_error(rec):
 
 
 GROUP_TITLES = [("q1_size", "Q1: size sweep world.setProperty"), ("q1_xworld", "Q1: cross-world marker"),
-                ("q2", "Q2: atomic zápis a chunky po reloade"), ("cleanup", "Q1/Q2: cleanup"),
+                ("q2", "Q2: atomic zápis a chunky po reloade"), ("q1d", "Q1d: OpenStarbound mod storage (S-D)"), ("cleanup", "Q1/Q2: cleanup"),
                 ("q3", "Q3: ceny obchodníka (statický / dynamický shop)"), ("m3", "M3: terminál sb2_market a i18n")]
 
 
 def analyze_records(recs, sources, now=None):
     """Pure: records -> report dict (schema_version 1)."""
     errors = [r for r in recs if r["error"]]
-    groups = [("q1_size", _eval_q1_size(recs)), ("q1_xworld", _eval_q1_xworld(recs)), ("q2", _eval_q2(recs)),
+    groups = [("q1_size", _eval_q1_size(recs)), ("q1_xworld", _eval_q1_xworld(recs)), ("q2", _eval_q2(recs)), ("q1d", _eval_q1d(recs)),
               ("cleanup", _eval_cleanup(recs)), ("q3", _eval_q3(recs, errors)), ("m3", _eval_m3(recs, errors))]
     counts = {ST_PASS: 0, ST_FAIL: 0, ST_NOT_RUN: 0, ST_REVIEW: 0}
     tag_counts = {}
