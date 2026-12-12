@@ -48,15 +48,50 @@ function sb2_market_view.categories(rows)
   return sb2_util.sortedKeys(seen)
 end
 
+-- Internal: pocet UTF-8 znakov (Lua 5.1 nema utf8 kniznicu; %-14s pocita bajty).
+local function utf8Len(s)
+  local _, n = string.gsub(s, "[^\128-\191]", "")
+  return n
+end
+
+-- Internal: prvych n UTF-8 znakov (nerozreze viacbajtovy znak).
+local function utf8Sub(s, n)
+  local count, i = 0, 1
+  while i <= #s do
+    local c = string.byte(s, i)
+    if c < 128 or c >= 192 then
+      count = count + 1
+      if count > n then return string.sub(s, 1, i - 1) end
+    end
+    i = i + 1
+  end
+  return s
+end
+
+-- Public API (stable)
+-- Zobrazovany nazov polozky: farebne tagy (^orange;) prec, prazdny -> item id.
+function sb2_market_view.cleanName(name, fallback)
+  if type(name) ~= "string" then return fallback end
+  name = string.gsub(name, "%^[^;]*;", "")
+  name = string.gsub(name, "^%s+", "")
+  name = string.gsub(name, "%s+$", "")
+  if name == "" then return fallback end
+  return name
+end
+
 -- Public API (stable)
 -- Jeden riadok tabulky podla formatu z pane configu.
 -- fmt ma 8 miest: item, base, M_local, A_regional, M_global, tlak %, final, delta %
-function sb2_market_view.formatRow(row, fmt, item_width)
+-- display_name (volitelne): herny nazov polozky (napr. z root.itemConfig); inak row.item.
+-- Sirka sa pocita v znakoch, nie bajtoch, aby cesky nazov nerozbil stlpce.
+function sb2_market_view.formatRow(row, fmt, item_width, display_name)
   item_width = item_width or 14
-  local name = row.item
-  if #name > item_width then
-    name = string.sub(name, 1, item_width - 1) .. "~"
+  local name = display_name or row.item
+  if utf8Len(name) > item_width then
+    name = utf8Sub(name, item_width - 1) .. "~"
   end
+  -- dorovnanie na sirku v znakoch; %-Ns v fmt potom uz nic neprida
+  name = name .. string.rep(" ", item_width - utf8Len(name))
   return string.format(fmt,
     name, row.base, row.m_local, row.a_regional, row.m_global,
     sb2_util.round(row.p_pressure * 100), row.final, row.delta_pct)

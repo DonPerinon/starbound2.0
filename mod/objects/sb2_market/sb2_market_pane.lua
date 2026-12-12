@@ -113,13 +113,25 @@ local function onFactions(result)
   safeRenderFactions()
 end
 
+-- Internal: herny nazov polozky (shortdescription, po instalacii sb2_fu_cs cesky).
+-- Nazov je v jazyku hry, nie v jazyku terminalu: preklad predmetov robia patche.
+local item_names = {}
+local function itemName(item_id)
+  if item_names[item_id] == nil then
+    local ok, cfg = pcall(root.itemConfig, item_id)
+    local raw = ok and type(cfg) == "table" and type(cfg.config) == "table" and cfg.config.shortdescription or nil
+    item_names[item_id] = sb2_market_view.cleanName(raw, item_id)
+  end
+  return item_names[item_id]
+end
+
 local function render()
   shown_rows = sb2_market_view.filterRows(all_rows, filter_category, changed_only)
   widget.clearListItems("scrollArea.rowList")
   for i = 1, #shown_rows do
     local item = widget.addListItem("scrollArea.rowList")
     widget.setText("scrollArea.rowList." .. item .. ".label",
-      sb2_market_view.formatRow(shown_rows[i], ui.rowFormat, ui.itemWidth))
+      sb2_market_view.formatRow(shown_rows[i], ui.rowFormat, ui.itemWidth, itemName(shown_rows[i].item)))
   end
   setText("reasonLabel", T("market.selectHint"))
 end
