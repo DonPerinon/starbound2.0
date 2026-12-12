@@ -103,7 +103,33 @@ python3 tools/local_dev.py install-fu-cs      # vygeneruje patche z tabuľky (aj
 
 Postup a pravidlá prekladu: `docs/fu-translation-cs.md`.
 
-## 5. Čo poslať späť po každom teste
+## 5. Statická kontrola kompatibility s enginom
+
+Lua testy bežia v čistom Lua a nezachytia chyby špecifické pre Starbound (KI-001, KI-010..KI-013).
+Pred každou inštaláciou do hry spusti:
+
+```
+python3 tools/check_engine_compat.py
+python3 tools/test_check_engine_compat.py   # testy samotného checkera
+```
+
+Kontroluje `mod/`, `prototypes/q1_q2_storage_test`, `prototypes/q3_merchant_price_test` (a v `mod_fu_cs/`
+iba cesty k assetom):
+
+- `API`: volanie `root.`/`world.`/`sb.`/... funkcie, ktorá nie je vo vanilla Starbound (zoznam
+  `tools/engine_api_vanilla.json`, zostavený z vanilla skriptov; OpenStarbound-only veci ako `world.id`
+  alebo `root.assetExists` sú chyba, ak nie sú strážené `type(x.fn) == "function"` (vtedy INFO)).
+- `GLOBAL`: použitie `_G` bez `local _G = _G or _ENV` pred prvým použitím.
+- `ASSET`: cesta k assetu, ktorá neexistuje v modi, vanilla ani FU.
+- `PANE`: callback widgetu chýba v `scriptWidgetCallbacks` (chyba); uvedený callback nie je globálna funkcia (varovanie).
+
+Cesty k rozbaleným assetom: `--vanilla`, `--fu` alebo `SB2_VANILLA_DIR`, `SB2_FU_DIR` (default
+`C:/Users/rasti/sb_vanilla_unpacked`, `C:/Users/rasti/fu_unpacked`). Výstupný kód: 0 v poriadku, 1 chyby,
+2 niektoré kontroly boli preskočené (chýba rozbalený strom). Zámerné sondy (napr. čítanie neexistujúceho
+assetu) sa umlčia komentárom `sb2-compat-ignore` na tom istom riadku. Zoznam API sa pregeneruje
+`python3 tools/check_engine_compat.py --build-allowlist`.
+
+## 6. Čo poslať späť po každom teste
 
 - Výstup `python3 tools/local_dev.py log` (text, nie screenshot).
 - Pri UI testoch aj screenshot.

@@ -41,7 +41,7 @@ local function _runAssetJsonProbe()
 
   -- Read probe: skusime precitat neexistujuci asset (ocakavame "no such asset" error)
   local read_ok, read_val = pcall(function()
-    return root.assetJson("/sb2_nonexistent_probe_path.config")
+    return root.assetJson("/sb2_nonexistent_probe_path.config") -- sb2-compat-ignore: deliberate missing-asset probe
   end)
   if read_ok then
     log("[SB2_TEST_Q2] ASSETJSON_READ: available (returned value for nonexistent path – unexpected)")
@@ -65,7 +65,7 @@ local function _runAssetJsonProbe()
 
   local write_verdict = "unavailable"
   for _, name in ipairs(write_candidates) do
-    local result = _probeSymbol(root, name, "/sb2_probe_write_test.config", {probe = true})
+    local result = _probeSymbol(root, name, "/sb2_probe_write_test.config", {probe = true}) -- sb2-compat-ignore: deliberate missing-asset probe
     log("[SB2_TEST_Q2] ASSETJSON_WRITE." .. name .. ": " .. result)
     if result == "ok" then
       write_verdict = "ok via root." .. name
