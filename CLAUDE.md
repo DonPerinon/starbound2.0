@@ -113,7 +113,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 ## Aktuálny stav projektu
 - **Fáza**: Implementácia jadra DPS (čisté moduly hotové), engine hooky čakajú na prototypy
 - **Aktívny systém**: Dynamic Pricing System (v0.1)
-- **Hotové moduly**: `sb2_util`, `sb2_config`, `sb2_prng`, `sb2_economy_tags`, `sb2_pricing`, `sb2_market_state`, `sb2_migrations`, `sb2_storage`, `sb2_station`, `sb2_market_view`, `sb2_i18n`, `sb2_faction_state`, `sb2_faction_rules`, `sb2_fu_check` (testy: `python3 tools/run_lua_tests.py`, 225 kontrol × Lua 5.1/5.3/5.4)
+- **Hotové moduly**: `sb2_util`, `sb2_config`, `sb2_prng`, `sb2_economy_tags`, `sb2_pricing`, `sb2_market_state`, `sb2_migrations`, `sb2_storage`, `sb2_station`, `sb2_market_view`, `sb2_i18n`, `sb2_faction_state`, `sb2_faction_rules`, `sb2_fu_check`, `sb2_trade_flow`, `sb2_economy_day`, `sb2_faction_economy` (testy: `python3 tools/run_lua_tests.py`, 374 kontrol × Lua 5.1/5.3/5.4)
 - **Jazyková vrstva**: všetky UI texty cez `sb2_i18n.t("kluc")`, balíky `mod/configs/lang/en|sk|cs.config` (rovnaké kľúče vo všetkých), default en, prepínanie tlačidlom v termináli; nový text = nový kľúč vo všetkých troch balíkoch (test to kontroluje)
 - **Závislosť na FU**: `_metadata` má `includes` (nie `requires`, to s Workshop FU zhodí štart hry); tvrdosť vynucuje `sb2_fu_check.assertPresent()` v každom engine `init()` (config `mod/configs/sb2_dependencies.config`)
 - **Companion mod `mod_fu_cs/`**: český preklad FU + základnej hry + Arcana + Elithian Races, generovaný z `translations/{fu,vanilla,arcana,elithian}_cs.json` nástrojom `tools/fu_i18n/` (patche nie sú v gite, vznikajú pri `local_dev.py install`; jediný ručný súbor je `mod_fu_cs/zb/zb_textTyper.lua`, UTF-8 oprava S.A.I.L.); všetky 4 tabuľky 100 % `draft` (122 973 reťazcov), čaká na in-game kontrolu a prepnutie na `done`; hromadný preklad robia lacné agenty podľa `docs/tasks/translator-agent-brief.md` a `translations/glossary_cs.md`; design `docs/fu-translation-cs.md`
@@ -133,7 +133,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - `docs/fu-translation-cs.md` – companion mod s českým prekladom FU: workflow, fázy T0–T3
 - `docs/local-testing.md` – in-game testy M0/M3 a extrakcia FU cez `tools/local_dev.py`
 - `docs/MODDING.md` – API pre tretie strany (v0.5+)
-- `KNOWN_ISSUES.md` – aktívne bugy (vytvoríme pri prvom bugu)
+- `KNOWN_ISSUES.md` – aktívne a vyriešené bugy (P0–P3)
 
 ## Testovanie
 - Claude (a Claude Code agenti) nemôžu spúšťať Starbound

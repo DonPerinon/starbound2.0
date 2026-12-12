@@ -124,11 +124,11 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 | M2 | `sb2_faction_rules.lua` + `sb2_faction_state.lua` + `sb2_factions.config`, testy podľa influence 9.1; jazyková vrstva `sb2_i18n` | **hotové** | – | agent |
 | M3 | In-game test terminálu `sb2_market` | **čaká** | M0 nie, stačí nainštalovať mod | autor |
 | M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | nie | M0 | agent |
-| M5 | Universe backend + day tick host + `sb2_economy_day` | nie | M0, M4 | agent |
+| M5 | Universe backend + day tick host + `sb2_economy_day` | čisté jadro `sb2_economy_day` **hotové** (abstraktný backend), skutočný backend a host čakajú | M0, M4 | agent |
 | M6 | Merchant hook (tvar podľa Q3), fallback cez terminál | nie | M0, M4 | agent |
-| M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | nie | M1, M5 | agent |
-| M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | nie | M2, M5 | agent |
-| M9 | `KNOWN_ISSUES.md`, 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
+| M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | čisté jadro **hotové** (62 kontrol), napojenie na day tick čaká | M1, M5 | agent |
+| M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | čisté jadro `sb2_faction_economy` **hotové** (blokáda, vojna), terminál čaká | M2, M5 | agent |
+| M9 | `KNOWN_ISSUES.md` (založený), 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |
 | T0 | Nástroj `tools/fu_i18n/` (extrakcia, generovanie patchov, test), skeleton `mod_fu_cs/` | **hotové** | – | agent |
 | T1 | Prvá extrakcia nad reálnymi FU assetmi, tabuľka `translations/fu_cs.json`, glosár, preklad názvov | draft hotový (in-game kontrola čaká) | – | autor + agent |
 | T2 | Popisy itemov a rasové popisy (27 903 položiek) | draft hotový | – | agent |
