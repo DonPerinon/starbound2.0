@@ -1,0 +1,151 @@
+-- mod/scripts/sb2_host_protocol.lua
+-- Spolocny protokol medzi host skriptom hraca (universe stav), svetom stanice (agent v
+-- objekte sb2_market) a panelom terminalu (docs/m4-decision-options.md 2.2, variant S-B).
+-- Obsahuje nazvy sprav, config hosta a validatory payloadov, aby obe strany ticho
+-- neinterpretovali zly tvar dat (no silent failures). Cisty modul, ziadne engine API.
+-- Sprava = request/reply cez world.sendEntityMessage, odpoved je tabulka { ok, ... }.
+--   sb2.agent.hello    host -> agent (unique id)  { protocol, uid, day } -> { ok, station_id, has_state, state_ok, market_day }
+--   sb2.agent.deliver  host -> agent              { protocol, uid, day, delivery } -> { ok, result } | { ok=false, reason }
+--   sb2.host.register  pane -> host (player id)   { station_id, info } -> status reply
+--   sb2.host.status    pane -> host               { station_id } -> status reply
+--   sb2.host.getFactions pane -> host             {} -> { ok, day, state, stations }
+-- Used by: sb2_host_core, sb2_station_agent, sb2_market (object), sb2_market_pane
+-- Performance: cold path
+-- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
+
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+local sb2_config = sb2_load("sb2_config")
+
+local sb2_host_protocol = {}
+
+sb2_host_protocol.CONFIG_PATH = "/configs/sb2_host.config"
+sb2_host_protocol.MSG = {
+  hello = "sb2.agent.hello",
+  deliver = "sb2.agent.deliver",
+  register = "sb2.host.register",
+  status = "sb2.host.status",
+  factions = "sb2.host.getFactions",
+}
+
+local NUMBER_FIELDS = {
+  protocol_version = 1, step_seconds = 0.0001, hello_interval_seconds = 0.0001,
+  hello_after_warp_seconds = 0, request_timeout_seconds = 0.0001, retry_seconds = 0.0001,
+  autosave_seconds = 0.0001, universe_id_length = 4, agent_default_base_price = 0.0001,
+}
+
+-- Internal
+local function _isInt(v) return type(v) == "number" and v == math.floor(v) and v == v end
+local function _nonEmpty(v) return type(v) == "string" and #v > 0 end
+
+-- Public API (stable)
+function sb2_host_protocol.validateConfig(cfg)
+  sb2_util.require(type(cfg) == "table", "host config must be a table")
+  sb2_util.require(cfg.schema_version == 1, "host config schema_version must be 1")
+  for name, minimum in pairs(NUMBER_FIELDS) do
+    sb2_util.require(type(cfg[name]) == "number" and cfg[name] >= minimum,
+      "host config: '" .. name .. "' must be a number >= " .. minimum)
+  end
+  sb2_util.require(cfg.universe_id_length <= 32, "host config: universe_id_length must be <= 32")
+  sb2_util.require(_nonEmpty(cfg.agent_unique_id), "host config: agent_unique_id must be a non-empty string")
+  sb2_util.require(_nonEmpty(cfg.agent_uid_property), "host config: agent_uid_property must be a non-empty string")
+  sb2_host_protocol.validateStationInfo(cfg.default_station_info, "host config default_station_info")
+  return true
+end
+
+-- Public API (stable)
+function sb2_host_protocol.loadConfig()
+  local cfg = sb2_config.load(sb2_host_protocol.CONFIG_PATH)
+  sb2_host_protocol.validateConfig(cfg)
+  return cfg
+end
+
+-- Public API (stable)
+-- uid = kratke id vesmiru hraca (8+ znakov [A-Za-z0-9]); pouziva sa v kluci market stavu.
+function sb2_host_protocol.validateUid(uid)
+  sb2_util.require(type(uid) == "string" and uid:match("^%w+$") ~= nil and #uid >= 4 and #uid <= 32,
+    "protocol: uid must be 4-32 alphanumeric characters, got " .. tostring(uid))
+  return true
+end
+
+-- Public API (stable)
+-- info stanice: { home_race = string, exports = {string}, world_coords = {x, y, z} }, vsetko volitelne.
+function sb2_host_protocol.validateStationInfo(info, where)
+  where = where or "station info"
+  sb2_util.require(type(info) == "table", where .. " must be a table")
+  sb2_util.require(info.home_race == nil or _nonEmpty(info.home_race), where .. ": home_race must be a non-empty string")
+  if info.exports ~= nil then
+    sb2_util.require(type(info.exports) == "table", where .. ": exports must be a list")
+    for i = 1, #info.exports do
+      sb2_util.require(_nonEmpty(info.exports[i]), where .. ": exports must contain non-empty strings")
+    end
+  end
+  if info.world_coords ~= nil then
+    local c = info.world_coords
+    sb2_util.require(type(c) == "table" and #c >= 3 and type(c[1]) == "number" and type(c[2]) == "number"
+      and type(c[3]) == "number", where .. ": world_coords must be {x, y, z} numbers")
+  end
+  return true
+end
+
+-- Public API (stable)
+function sb2_host_protocol.validateHelloArgs(args, protocol_version)
+  sb2_util.require(type(args) == "table", "hello: args must be a table")
+  sb2_util.require(args.protocol == protocol_version, "hello: protocol " .. tostring(args.protocol)
+    .. " != " .. tostring(protocol_version))
+  sb2_host_protocol.validateUid(args.uid)
+  sb2_util.require(_isInt(args.day) and args.day >= 0, "hello: day must be an integer >= 0")
+  return true
+end
+
+-- Public API (stable)
+function sb2_host_protocol.validateHelloReply(reply)
+  sb2_util.require(type(reply) == "table", "hello reply must be a table")
+  if reply.ok ~= true then return false end
+  sb2_util.require(_nonEmpty(reply.station_id), "hello reply: station_id missing")
+  sb2_util.require(type(reply.has_state) == "boolean", "hello reply: has_state missing")
+  sb2_util.require(reply.market_day == nil or _isInt(reply.market_day), "hello reply: market_day must be an integer")
+  return true
+end
+
+-- Public API (stable)
+function sb2_host_protocol.validateDeliverArgs(args, protocol_version)
+  sb2_util.require(type(args) == "table", "deliver: args must be a table")
+  sb2_util.require(args.protocol == protocol_version, "deliver: protocol " .. tostring(args.protocol)
+    .. " != " .. tostring(protocol_version))
+  sb2_host_protocol.validateUid(args.uid)
+  sb2_util.require(_isInt(args.day) and args.day >= 0, "deliver: day must be an integer >= 0")
+  sb2_util.require(type(args.delivery) == "table" and _nonEmpty(args.delivery.station_id),
+    "deliver: delivery with station_id required")
+  return true
+end
+
+-- Public API (stable)
+-- Vrati true (ok), false (ok=false, caller si precita reason), alebo error pri znetvorenom tvare.
+function sb2_host_protocol.validateDeliverReply(reply, station_id, delivery_id)
+  sb2_util.require(type(reply) == "table", "deliver reply must be a table")
+  if reply.ok ~= true then return false end
+  local r = reply.result
+  sb2_util.require(type(r) == "table" and r.station_id == station_id, "deliver reply: result is for another station")
+  sb2_util.require(r.delivery_id == delivery_id, "deliver reply: result is for another delivery")
+  sb2_util.require(type(r.snapshot) == "table" and _isInt(r.day), "deliver reply: result lacks snapshot/day")
+  return true
+end
+
+-- Public API (stable)
+function sb2_host_protocol.validateRegisterArgs(args)
+  sb2_util.require(type(args) == "table" and _nonEmpty(args.station_id), "register: station_id required")
+  if args.info ~= nil then sb2_host_protocol.validateStationInfo(args.info, "register info") end
+  return true
+end
+
+_G["sb2_host_protocol"] = sb2_host_protocol
+return sb2_host_protocol

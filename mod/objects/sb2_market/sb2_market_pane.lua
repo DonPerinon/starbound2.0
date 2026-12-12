@@ -17,6 +17,7 @@ require("/scripts/sb2_fu_check.lua")
 require("/scripts/sb2_faction_state.lua")
 require("/scripts/sb2_faction_view.lua")
 require("/scripts/sb2_faction_panel.lua")
+require("/scripts/sb2_host_protocol.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -33,6 +34,12 @@ local fac_data = nil        -- posledne data z sb2_market.getFactions (alebo nil
 local fac_lines = {}        -- riadky listu z sb2_faction_panel.toLines
 local fac_configs = nil     -- { fcfg, vcfg } nacitane lazy pri prvom otvoreni Factions
 local T = nil             -- sb2_i18n.t (skratka)
+local MSG = nil           -- sb2_host_protocol.MSG
+local host_line = nil     -- text stavu ekonomiky hosta (po odpovedi na register), nil = ziadny
+local register_sent = false  -- registracia stanice u hosta sa posiela raz za otvorenie panelu
+local auto_refresh_in = nil  -- sekundy do automatickeho obnovenia po registracii (stav este nevznikol)
+local auto_refresh_left = 3  -- najviac tolko automatickych obnoveni
+local registerWithHost   -- forward declaration (definovana nizsie, volana z onBreakdown)
 
 local function log(msg)
   sb.logInfo("[SB2_MARKET_PANE] " .. msg)
@@ -51,8 +58,9 @@ local function requestBreakdown()
 end
 
 local function requestFactions()
-  pending = world.sendEntityMessage(pane.sourceEntity(), "sb2_market.getFactions")
-  pending_kind = "factions"
+  -- najprv host (realny stav); ak nebezi alebo nema stanice, objekt (demo z Seed demo)
+  pending = world.sendEntityMessage(player.id(), MSG.factions)
+  pending_kind = "hostfactions"
   setText("statusLabel", T("market.loading"))
 end
 
@@ -133,7 +141,20 @@ local function render()
     widget.setText("scrollArea.rowList." .. item .. ".label",
       sb2_market_view.formatRow(shown_rows[i], ui.rowFormat, ui.itemWidth, itemName(shown_rows[i].item)))
   end
-  setText("reasonLabel", T("market.selectHint"))
+  setText("reasonLabel", T("market.selectHint") .. (host_line and ("  |  " .. host_line) or ""))
+end
+
+-- Internal: line z odpovede hosta na register (alebo chyba)
+local function hostLineFrom(reply)
+  if type(reply) ~= "table" then return T("market.hostOff") end
+  if reply.ok ~= true then
+    if reply.reason == "host_failed" or reply.reason == "host_unavailable" then return T("market.hostFailed") end
+    return T("market.hostOff")
+  end
+  if reply.blocked then return T("market.hostBlocked") end
+  if reply.new then return T("market.hostRegistered") end
+  if reply.last_delivery_day ~= nil then return T("market.hostLine", reply.day, reply.last_delivery_day) end
+  return T("market.hostLineNone", reply.day)
 end
 
 local function onBreakdown(result)
@@ -146,6 +167,8 @@ local function onBreakdown(result)
     render()
     if result.reason == "no_state" then
       setText("statusLabel", T("market.noState"))
+      if not register_sent then registerWithHost(result.station_id, result.info) end
+      if auto_refresh_left > 0 then auto_refresh_in = 6 end  -- host vytvori stav po registracii
     else
       setText("statusLabel", T("market.error"))
       log("breakdown error: " .. tostring(result.detail))
@@ -153,7 +176,9 @@ local function onBreakdown(result)
     return
   end
   all_rows = result.rows or {}
+  auto_refresh_in = nil
   render()
+  if not register_sent then registerWithHost(result.station_id, result.info) end
   -- generovane id sveta (world_<uuid>) je dlhe a zalomilo riadok cez tlacidla; staci zaciatok
   local shown_id = tostring(result.station_id)
   if #shown_id > 16 then shown_id = shown_id:sub(1, 14) .. ".." end
@@ -164,6 +189,25 @@ local function onBreakdown(result)
     status = status .. "  (" .. T("market.fontCheck") .. ")"
   end
   setText("statusLabel", status)
+end
+
+-- Internal: svetove suradnice systemu (celestial) pre registraciu, nil ak API nie je k dispozicii
+local function systemCoords()
+  local ok, sys = pcall(celestial.currentSystem)
+  if ok and type(sys) == "table" and type(sys.location) == "table" and #sys.location >= 3 then
+    return { sys.location[1], sys.location[2], sys.location[3] }
+  end
+  return nil
+end
+
+-- Internal: zaregistruje stanicu u hosta (raz); odpoved ukaze stav ekonomiky
+registerWithHost = function(station_id, info)
+  register_sent = true
+  local args = { station_id = station_id, info = {} }
+  for k, v in pairs(type(info) == "table" and info or {}) do args.info[k] = v end
+  args.info.world_coords = args.info.world_coords or systemCoords()
+  pending = world.sendEntityMessage(player.id(), MSG.register, args)
+  pending_kind = "register"
 end
 
 -- Internal: nastavi vsetky staticke texty podla aktivneho jazyka
@@ -190,6 +234,7 @@ function init()
   ui = config.getParameter("sb2")
   sb2_util.require(type(ui) == "table", "sb2_market_pane: missing 'sb2' section in pane config")
   T = sb2_i18n.t
+  MSG = sb2_host_protocol.MSG
   sb2_i18n.load(nil)   -- player property sb2_language -> default z sb2_i18n.config
   applyLanguage()
 
@@ -201,16 +246,48 @@ function init()
 end
 
 function update(dt)
-  if pending == nil then return end
+  if pending == nil then
+    if auto_refresh_in ~= nil then
+      auto_refresh_in = auto_refresh_in - dt
+      if auto_refresh_in <= 0 then
+        auto_refresh_in, auto_refresh_left = nil, auto_refresh_left - 1
+        requestCurrent()
+      end
+    end
+    return
+  end
   if not pending:finished() then return end
   local promise, kind = pending, pending_kind
   pending, pending_kind = nil, nil
   if not promise:succeeded() then
+    if kind == "register" then
+      host_line = T("market.hostOff")   -- host skript nebezi (patch player.config nenacitany?)
+      log("host register failed: " .. tostring(promise:error()))
+      if current_view == "market" then render() end
+      return
+    elseif kind == "hostfactions" then
+      -- host neodpoveda: pokracuj objektom (demo)
+      pending = world.sendEntityMessage(pane.sourceEntity(), "sb2_market.getFactions")
+      pending_kind = "factions"
+      return
+    end
     setText("statusLabel", T("market.error"))
     log("entity message failed: " .. tostring(promise:error()))
     return
   end
-  if kind == "breakdown" then
+  if kind == "register" then
+    local reply = promise:result()
+    host_line = hostLineFrom(reply)
+    if current_view == "market" then render() end
+  elseif kind == "hostfactions" then
+    local reply = promise:result()
+    if type(reply) == "table" and reply.ok == true and type(reply.stations) == "table" and #reply.stations > 0 then
+      onFactions(reply)
+    else
+      pending = world.sendEntityMessage(pane.sourceEntity(), "sb2_market.getFactions")
+      pending_kind = "factions"
+    end
+  elseif kind == "breakdown" then
     onBreakdown(promise:result())
   elseif kind == "factions" then
     onFactions(promise:result())

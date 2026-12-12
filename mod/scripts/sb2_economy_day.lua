@@ -438,7 +438,9 @@ local function _routeOutbound(universe, rec, events, ctx)
       for n = 1, #targets do
         _hookInboxAdd(universe, targets[n], { type = "regional_event", label = ev.type .. "_" .. sid,
           magnitude = ev.magnitude, day = ev.day, expires_day = ev.expires_day, categories = { "*" },
-          items = { ev.item }, source_station = sid, outbound_seq = ev.seq }, ctx)
+          items = { ev.item }, source_station = sid, outbound_seq = ev.seq,
+          -- dovod pre UI (KI-007): world-derived station id obsahuje "_", label sa neda rozdelit
+          reason = { key = "econ_spill." .. ev.type, params = { { value = rec.display_name or sid } } } }, ctx)
         routed = routed + 1
       end
       if #targets == 0 then _log(ctx, "info: " .. ev.type .. " from " .. sid .. " has no neighbors, not routed") end

@@ -328,7 +328,14 @@ function sb2_storage.newUniverseBackend(inner)
 end
 
 -- Public API (stable)
-function sb2_storage.marketKey(station_id)
+-- Volitelny `uid` = id vesmiru hraca (S-B, m4 doc 2.2): viac postav zdiela svety, ale kazda
+-- ma vlastnu ekonomiku, preto market stav dostane kluc `<prefix><uid>_<station>`.
+-- Bez uid ostava povodny kluc (demo, standalone).
+function sb2_storage.marketKey(station_id, uid)
+  if uid ~= nil then
+    sb2_util.require(type(uid) == "string" and uid:match("^%w+$") ~= nil, "marketKey: uid must be alphanumeric")
+    return MARKET_KEY_PREFIX .. uid .. "_" .. station_id
+  end
   return MARKET_KEY_PREFIX .. station_id
 end
 
