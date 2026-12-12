@@ -25,9 +25,24 @@ local function log(msg)
   sb.logInfo("[SB2_MARKET] " .. msg)
 end
 
+-- Internal: stabilne id sveta. world.id() ma iba OpenStarbound; vanilla ho nema
+-- (in-game 2026-12-12: "attempt to call a nil value (field 'id')", KI-013). Bez neho
+-- si svet raz vygeneruje id a ulozi ho do world property (per-world, overene testom Q1).
+local WORLD_ID_KEY = "sb2_world_id"
+local function _worldId()
+  if type(world.id) == "function" then return world.id() end
+  local id = world.getProperty(WORLD_ID_KEY)
+  if type(id) ~= "string" or id == "" then
+    id = "world_" .. sb.makeUuid()
+    world.setProperty(WORLD_ID_KEY, id)
+    log("new world id " .. id)
+  end
+  return id
+end
+
 -- Internal: station id z parametra objektu alebo zo sveta (sb2_station)
 local function _stationId()
-  return sb2_station.resolveStationId(config.getParameter("sb2_station_id"), world.id())
+  return sb2_station.resolveStationId(config.getParameter("sb2_station_id"), _worldId())
 end
 
 -- Internal: nacita stav stanice (s migraciou) alebo nil
@@ -116,8 +131,8 @@ local function handleSeedDemo()
     -- trochu pohybu: blokada, konvoj, predaj hraca, dva day ticky
     sb2_market_state.queueEvent(state, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, categories = { "*" }, day = 2, expires_day = 9 })
     sb2_market_state.queueEvent(state, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.12, day = 2 })
-    sb2_market_state.dayTick(state, cfg, world.id())
-    sb2_market_state.dayTick(state, cfg, world.id())
+    sb2_market_state.dayTick(state, cfg, _worldId())
+    sb2_market_state.dayTick(state, cfg, _worldId())
     if state.items.liquidwater then
       sb2_market_state.applyTransaction(state, "liquidwater", 150, true, cfg)
     end
