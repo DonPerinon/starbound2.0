@@ -51,10 +51,41 @@ def check_walk_rules():
     assert got == expected, got
 
 
+def check_two_tables(tmp):
+    """FU + vanilla table into one mod: earlier table wins on the same key; skip-files-in."""
+    def entry(en, cs):
+        return {"en": en, "cs": cs, "status": "done"}
+    fu = {"schema_version": 1, "language": "cs", "entries": {
+        "/items/a.item|/shortdescription": entry("A", "FU A")}}
+    van = {"schema_version": 1, "language": "cs", "entries": {
+        "/items/a.item|/shortdescription": entry("A", "vanilla A"),
+        "/items/b.item|/shortdescription": entry("B", "vanilla B")}}
+    paths = []
+    for name, t in (("fu.json", fu), ("van.json", van)):
+        paths.append(os.path.join(tmp, name))
+        json.dump(t, open(paths[-1], "w", encoding="utf-8"), ensure_ascii=False)
+    mod_dir = os.path.join(tmp, "mod_two")
+    out = run(os.path.join(HERE, "build_patches.py"), *paths, mod_dir)
+    assert "patch files: 2" in out, out
+    a = json.load(open(os.path.join(mod_dir, "items/a.item.patch"), encoding="utf-8"))
+    assert a[0]["value"] == "FU A", a
+    # skip-files-in: vanilla asset that FU also ships is left out of the vanilla table
+    van_root, fu_root = os.path.join(tmp, "van_root"), os.path.join(tmp, "fu_root")
+    for root in (van_root, fu_root):
+        os.makedirs(os.path.join(root, "items"))
+    for root, name in ((van_root, "a.item"), (van_root, "b.item"), (fu_root, "a.item")):
+        json.dump({"shortdescription": name}, open(os.path.join(root, "items", name), "w"))
+    table = os.path.join(tmp, "van_table.json")
+    out = run(os.path.join(HERE, "extract_strings.py"), van_root, table, "--skip-files-in", fu_root)
+    keys = set(json.load(open(table, encoding="utf-8"))["entries"])
+    assert keys == {"/items/b.item|/shortdescription"}, keys
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="fu_i18n_")
     check_lenient_parser(tmp)
     check_walk_rules()
+    check_two_tables(tmp)
     table = os.path.join(tmp, "table.json")
     out = run(os.path.join(HERE, "extract_strings.py"), os.path.join(HERE, "fixture"), table, "--source", "fixture@1")
     assert "strings: 5" in out, out

@@ -12,6 +12,8 @@ Everything is driven from the repository checkout:
   python3 tools/local_dev.py log [--all]               # print [SB2...] lines from starbound.log
   python3 tools/local_dev.py unpack-fu [<out_dir>]     # asset_unpacker on FU contents.pak
   python3 tools/local_dev.py extract-fu [<out_dir>]    # run fu_i18n extractor on unpacked FU
+  python3 tools/local_dev.py unpack-vanilla [<out_dir>]   # asset_unpacker on assets/packed.pak
+  python3 tools/local_dev.py extract-vanilla [<out_dir>]  # base game texts -> translations/vanilla_cs.json
 
 Override detection with --starbound <dir> or env SB2_STARBOUND_DIR.
 Symlinks are preferred (edit in repo, restart game); --copy copies instead
@@ -162,11 +164,16 @@ def _remove(dst):
 
 
 def _build_fu_cs(final=False):
-    """Generate mod_fu_cs/ patches from translations/fu_cs.json. Returns False if no table."""
+    """Generate mod_fu_cs/ patches from translations/fu_cs.json (+ vanilla_cs.json if present).
+    Returns False if there is no FU table."""
     table = os.path.join(REPO, "translations", "fu_cs.json")
     if not os.path.isfile(table):
         return False
-    cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "build_patches.py"), table, os.path.join(REPO, "mod_fu_cs")]
+    tables = [table]  # FU first: on the same key its text wins
+    vanilla = os.path.join(REPO, "translations", "vanilla_cs.json")
+    if os.path.isfile(vanilla):
+        tables.append(vanilla)
+    cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "build_patches.py"), *tables, os.path.join(REPO, "mod_fu_cs")]
     if not final:
         cmd.append("--include-draft")
     print(" ".join(cmd))
@@ -271,6 +278,38 @@ def cmd_extract_fu(args):
     print(f"\nTable written: {table}\nCommit it (git add translations/fu_cs.json) or send it back.")
 
 
+def cmd_unpack_vanilla(args):
+    sb = paths(args)
+    pak = os.path.join(sb, "assets", "packed.pak")
+    if not os.path.isfile(pak):
+        sys.exit(f"Base game assets not found: {pak}")
+    unpacker = find_unpacker(sb)
+    if not unpacker:
+        sys.exit("asset_unpacker not found next to the game (win32/, linux/ or osx/ folder).")
+    out = os.path.abspath(args.out or os.path.join(REPO, "..", "sb_vanilla_unpacked"))
+    os.makedirs(out, exist_ok=True)
+    print(f"Unpacking {pak}\n      -> {out}\n(this takes a minute or two)")
+    subprocess.check_call([unpacker, pak, out])
+    print("Done. Next:\n  python3 tools/local_dev.py extract-vanilla", out)
+
+
+def cmd_extract_vanilla(args):
+    """Base game texts into translations/vanilla_cs.json, without assets FU replaces whole
+    (their FU version is already in fu_cs.json)."""
+    src = os.path.abspath(args.out or os.path.join(REPO, "..", "sb_vanilla_unpacked"))
+    if not os.path.isdir(os.path.join(src, "items")):
+        sys.exit(f"{src} does not look like unpacked base game assets. Run unpack-vanilla first.")
+    fu = os.path.abspath(args.fu or os.path.join(REPO, "..", "fu_unpacked"))
+    if not os.path.isfile(os.path.join(fu, "_metadata")):
+        sys.exit(f"Unpacked FU not found at {fu} (needed to skip files FU replaces). Run unpack-fu or pass --fu.")
+    table = os.path.join(REPO, "translations", "vanilla_cs.json")
+    cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "extract_strings.py"),
+           src, table, "--source", "Starbound@vanilla", "--skip-files-in", fu]
+    print(" ".join(cmd))
+    subprocess.check_call(cmd)
+    print(f"\nTable written: {table}\nCommit it (git add translations/vanilla_cs.json).")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--starbound", help="Starbound install dir (auto-detected if omitted)")
@@ -285,6 +324,9 @@ def main():
     p = sub.add_parser("log"); p.add_argument("--all", action="store_true"); p.set_defaults(fn=cmd_log)
     p = sub.add_parser("unpack-fu"); p.add_argument("out", nargs="?"); p.set_defaults(fn=cmd_unpack_fu)
     p = sub.add_parser("extract-fu"); p.add_argument("out", nargs="?"); p.set_defaults(fn=cmd_extract_fu)
+    p = sub.add_parser("unpack-vanilla"); p.add_argument("out", nargs="?"); p.set_defaults(fn=cmd_unpack_vanilla)
+    p = sub.add_parser("extract-vanilla"); p.add_argument("out", nargs="?")
+    p.add_argument("--fu", help="unpacked FU dir (default ../fu_unpacked)"); p.set_defaults(fn=cmd_extract_vanilla)
     args = ap.parse_args()
     args.fn(args)
 

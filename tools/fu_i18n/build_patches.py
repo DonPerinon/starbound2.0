@@ -11,7 +11,10 @@ English source in count are skipped with a warning (a broken tag would garble
 the whole name in game).
 
 Usage:
-  python3 tools/fu_i18n/build_patches.py <table.json> <out_mod_dir> [--include-draft]
+  python3 tools/fu_i18n/build_patches.py <table.json> [<table2.json> ...] <out_mod_dir> [--include-draft]
+
+Several tables (e.g. fu_cs.json and vanilla_cs.json) go into one mod; when two tables
+have the same key, the earlier table wins (list FU first: its text is what the game shows).
 """
 import json, os, re, shutil, sys
 
@@ -74,24 +77,39 @@ def clean_generated(out_dir):
             os.rmdir(dirpath)
 
 
+def load_tables(paths):
+    """Merge several tables into one; an earlier table wins on the same key."""
+    merged = {"schema_version": 1, "language": None, "entries": {}}
+    for path in paths:
+        with open(path, encoding="utf-8") as fh:
+            table = json.load(fh)
+        if table.get("schema_version") != 1:
+            raise SystemExit(f"{path}: unsupported table schema_version {table.get('schema_version')}")
+        lang = table.get("language", "cs")
+        if merged["language"] not in (None, lang):
+            raise SystemExit(f"{path}: language {lang} differs from {merged['language']}")
+        merged["language"] = lang
+        for key, entry in table.get("entries", {}).items():
+            merged["entries"].setdefault(key, entry)
+    merged["language"] = merged["language"] or "cs"
+    return merged
+
+
 def main(argv):
-    if len(argv) < 3:
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    if len(args) < 2:
         print(__doc__)
         return 2
-    table_path, out_dir = argv[1], argv[2]
-    include_draft = "--include-draft" in argv[3:]
-    with open(table_path, encoding="utf-8") as fh:
-        table = json.load(fh)
-    if table.get("schema_version") != 1:
-        raise SystemExit(f"unsupported table schema_version {table.get('schema_version')}")
+    table_paths, out_dir = args[:-1], args[-1]
+    include_draft = "--include-draft" in argv[1:]
+    table = load_tables(table_paths)
     clean_generated(out_dir)
     per_file = build(table, out_dir, include_draft)
     with open(os.path.join(out_dir, GENERATED_MARKER), "w", encoding="utf-8") as fh:
         fh.write("\n".join(p.lstrip("/") + ".patch" for p in sorted(per_file)))
     total = sum(len(v) for v in per_file.values())
-    done = total
     all_entries = len(table.get("entries", {}))
-    print(f"patch files: {len(per_file)}  operations: {total}  translated: {done}/{all_entries} ({(100 * done // all_entries) if all_entries else 0}%)"
+    print(f"patch files: {len(per_file)}  operations: {total}  translated: {total}/{all_entries} ({(100 * total // all_entries) if all_entries else 0}%)"
           + ("  [draft included]" if include_draft else ""))
     return 0
 
