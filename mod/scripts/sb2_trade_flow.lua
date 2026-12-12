@@ -1,0 +1,493 @@
+-- mod/scripts/sb2_trade_flow.lua
+-- NPC konvoje ako abstraktny modifikator ceny (docs/trade-flow-v01.md): scheduler,
+-- inbox pre nenacitane svety, doruci efektu do sb2_market_state, trade_presence pre FIS.
+-- Cisty modul nad universe stavom (sb2_economy_global) – ziadne engine API, bez entit.
+-- Znamienko (2.1): odchod = mensia ponuka na zdroji = cena stupa (+magnitude),
+-- prichod = vacsia ponuka na ciely = cena klesa (-magnitude); aplikuje
+-- sb2_market_state._applyEvent, tento modul iba generuje eventy.
+-- Used by: universe day tick (po DPS, pred FIS), merchant hook / sb2_market (deliverInbox)
+-- Performance: cold path (day tick, nacitanie stanice); nic per frame
+-- Lua 5.1 striktne.
+
+-- Internal: nacita zavislost v Starbounde (asset cesta, modul sa registruje ako
+-- global) aj v standalone Lua (package.path, modul vracia tabulku).
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+local sb2_config = sb2_load("sb2_config")
+local sb2_prng = sb2_load("sb2_prng")
+local sb2_market_state = sb2_load("sb2_market_state")
+local sb2_faction_state = sb2_load("sb2_faction_state")
+local sb2_storage = sb2_load("sb2_storage")
+local sb2_station = sb2_load("sb2_station")
+
+local sb2_trade_flow = {}
+
+-- schema universe stavu (sb2_economy_global); trade-flow polia su aditivne, bez migracie
+sb2_trade_flow.SCHEMA_VERSION = 1
+sb2_trade_flow.CONFIG_PATH = "/configs/sb2_trade_flow.config"
+sb2_trade_flow.UNIVERSE_STATE_TYPE = "economy_global"
+sb2_trade_flow.UNIVERSE_KEY = "sb2_economy_global"
+
+-- Internal: povinne polia configu a ich minimum
+local CONFIG_FIELDS = {
+  max_departures_per_day = 1, max_route_distance = 0, max_targets_per_source = 1,
+  distance_per_day = 0.0001, base_magnitude = 0, blockade_delay_days = 0,
+  blockade_magnitude_factor = 0, retention_days = 0, max_active_convoys = 1,
+  max_inbox_per_station = 1, items_per_convoy = 1, presence_window_days = 1,
+}
+
+-- Internal
+local function _log(ctx, msg)
+  if ctx and ctx.log then ctx.log("[SB2] trade_flow: " .. msg) end
+end
+
+-- Internal
+local function _contains(list, value)
+  for i = 1, #list do
+    if list[i] == value then return true end
+  end
+  return false
+end
+
+-- Public API (stable)
+-- Validacia configu (no silent failures).
+function sb2_trade_flow.validateConfig(cfg)
+  sb2_util.require(type(cfg) == "table", "trade flow config must be a table")
+  sb2_util.require(cfg.schema_version == 1, "trade flow config schema_version must be 1")
+  for name, minimum in pairs(CONFIG_FIELDS) do
+    sb2_util.require(type(cfg[name]) == "number" and cfg[name] >= minimum,
+      "trade flow config: '" .. name .. "' must be a number >= " .. minimum)
+  end
+  return true
+end
+
+-- Public API (stable)
+function sb2_trade_flow.loadConfig()
+  local cfg = sb2_config.load(sb2_trade_flow.CONFIG_PATH)
+  sb2_trade_flow.validateConfig(cfg)
+  return cfg
+end
+
+-- Public API (stable)
+-- Novy universe stav (iba polia potrebne pre trade flow; realny sb2_economy_global
+-- ich dostane aditivne). world_seed: string|number.
+function sb2_trade_flow.newUniverse(world_seed, day)
+  sb2_util.require(world_seed ~= nil and world_seed ~= "", "newUniverse: world_seed required")
+  return {
+    schema_version = sb2_trade_flow.SCHEMA_VERSION,
+    current_day = day or 0,
+    world_seed = world_seed,
+    known_stations = {},
+    trade_flows = {},
+    station_inbox = {},
+    next_convoy_seq = 1,
+    migration_history = {},
+  }
+end
+
+-- Public API (stable)
+-- Strukturalna validacia; chybajuce trade flow polia su OK (stary stav), zle typy nie.
+function sb2_trade_flow.validateUniverse(universe)
+  sb2_util.require(type(universe) == "table", "universe state must be a table")
+  sb2_util.require(universe.schema_version == sb2_trade_flow.SCHEMA_VERSION,
+    "universe schema_version " .. tostring(universe.schema_version) .. " != " .. sb2_trade_flow.SCHEMA_VERSION)
+  sb2_util.require(universe.world_seed ~= nil and universe.world_seed ~= "", "universe has no world_seed")
+  for _, name in ipairs({ "known_stations", "trade_flows", "station_inbox" }) do
+    sb2_util.require(universe[name] == nil or type(universe[name]) == "table",
+      "universe." .. name .. " must be a table")
+  end
+  sb2_util.require(universe.next_convoy_seq == nil or type(universe.next_convoy_seq) == "number",
+    "universe.next_convoy_seq must be a number")
+  return true
+end
+
+-- Internal: validuje a doplni lazy polia
+local function _ensure(universe)
+  sb2_trade_flow.validateUniverse(universe)
+  universe.known_stations = universe.known_stations or {}
+  universe.trade_flows = universe.trade_flows or {}
+  universe.station_inbox = universe.station_inbox or {}
+  universe.next_convoy_seq = universe.next_convoy_seq or 1
+end
+
+-- Public API (stable)
+-- Nacita universe stav cez storage (migracie + backup) a zvaliduje. nil ak neexistuje.
+function sb2_trade_flow.loadUniverse(backend, hooks)
+  local state = sb2_storage.loadState(backend, sb2_trade_flow.UNIVERSE_KEY,
+    sb2_trade_flow.UNIVERSE_STATE_TYPE, sb2_trade_flow.SCHEMA_VERSION, hooks)
+  if state ~= nil then sb2_trade_flow.validateUniverse(state) end
+  return state
+end
+
+-- Public API (stable)
+function sb2_trade_flow.saveUniverse(backend, universe)
+  sb2_trade_flow.validateUniverse(universe)
+  sb2_storage.saveState(backend, sb2_trade_flow.UNIVERSE_KEY, universe)
+end
+
+-- Internal: najde zaznam stanice (lineárne, <= ~50 stanic) alebo nil
+local function _findStation(universe, station_id)
+  for i = 1, #universe.known_stations do
+    if universe.known_stations[i].station_id == station_id then return universe.known_stations[i] end
+  end
+  return nil
+end
+
+-- Public API (stable)
+-- Zaregistruje/aktualizuje znamu stanicu. info (vsetko volitelne): world_coords {x,y,z},
+-- system_key, home_race, exports {kategorie}, export_items {kategoria = {item,...}}.
+function sb2_trade_flow.registerStation(universe, station_id, info)
+  _ensure(universe)
+  sb2_util.require(type(station_id) == "string" and #station_id > 0, "registerStation: station_id required")
+  info = info or {}
+  if info.exports ~= nil then
+    sb2_util.require(type(info.exports) == "table", "registerStation: exports must be a list")
+    for i = 1, #info.exports do
+      sb2_util.require(type(info.exports[i]) == "string", "registerStation: exports must contain strings")
+    end
+  end
+  local rec = _findStation(universe, station_id)
+  if rec == nil then
+    rec = { station_id = station_id }
+    universe.known_stations[#universe.known_stations + 1] = rec
+  end
+  for _, key in ipairs({ "world_coords", "system_key", "home_race", "exports", "export_items" }) do
+    if info[key] ~= nil then rec[key] = sb2_util.deepCopy(info[key]) end
+  end
+  return rec
+end
+
+-- Public API (stable)
+-- Snapshot dopytu (2.5): priemer supply_demand per kategoria z zivého market state.
+-- Scheduler cita iba tento snapshot, nikdy zivy stav. Stanica musi byt zaregistrovana.
+function sb2_trade_flow.recordSnapshot(universe, market_state, day)
+  _ensure(universe)
+  local rec = _findStation(universe, market_state.station_id)
+  sb2_util.require(rec ~= nil, "recordSnapshot: station not registered: " .. tostring(market_state.station_id))
+  local sums, counts = {}, {}
+  for _, name in ipairs(sb2_util.sortedKeys(market_state.items)) do
+    local item = market_state.items[name]
+    local category = item.params and item.params.category
+    if category then
+      sums[category] = (sums[category] or 0) + (item.local_modifiers.supply_demand or 1.0)
+      counts[category] = (counts[category] or 0) + 1
+    end
+  end
+  local snapshot = {}
+  for category, sum in pairs(sums) do snapshot[category] = sum / counts[category] end
+  rec.category_snapshot = snapshot
+  rec.snapshot_day = day or market_state.day_index
+  return snapshot
+end
+
+-- Internal: vzdialenost Cebysev v X/Y; chybajuce suradnice = max_route_distance
+local function _dist(a, b, cfg)
+  if type(a) ~= "table" or type(b) ~= "table" or type(a[1]) ~= "number" or type(a[2]) ~= "number"
+    or type(b[1]) ~= "number" or type(b[2]) ~= "number" then
+    return cfg.max_route_distance
+  end
+  return math.max(math.abs(a[1] - b[1]), math.abs(a[2] - b[2]))
+end
+
+-- Internal: dopyt cielovej stanice po kategorii zo snapshotu (neznamy = 0.5)
+local function _demand(rec, category)
+  local snap = rec.category_snapshot and rec.category_snapshot[category]
+  if type(snap) == "number" then return 1 - snap end
+  return 0.5
+end
+
+-- Internal: itemy konvoja pre kategoriu: export_items zdroja, inak item_overrides z tags configu
+local function _itemsFor(rec, category, ctx)
+  local list = rec.export_items and rec.export_items[category]
+  local names = {}
+  if type(list) == "table" and #list > 0 then
+    for i = 1, #list do names[i] = list[i] end
+  elseif ctx.tags and ctx.tags.item_overrides then
+    for _, name in ipairs(sb2_util.sortedKeys(ctx.tags.item_overrides)) do
+      if ctx.tags.item_overrides[name].category == category then names[#names + 1] = name end
+    end
+  end
+  table.sort(names)
+  local out = {}
+  for i = 1, math.min(#names, ctx.cfg.items_per_convoy) do out[i] = names[i] end
+  return out
+end
+
+-- Internal: kluc systemu stanice alebo nil
+local function _systemKey(rec)
+  if rec.system_key then return rec.system_key end
+  if type(rec.world_coords) == "table" and #rec.world_coords >= 3 then
+    return sb2_station.systemKey(rec.world_coords)
+  end
+  return nil
+end
+
+-- Internal: frakcia konvoja = vlastnik sfery zdroja (FIS), fallback home_race, "neutral"
+local function _convoyFaction(rec, ctx)
+  if ctx.faction_state and ctx.factions then
+    local owner = sb2_faction_state.sphereOwner(ctx.faction_state, rec.station_id, ctx.factions)
+    if owner then return owner end
+    if ctx.factions and rec.home_race then
+      local by_race = sb2_faction_state.factionForRace(rec.home_race, ctx.factions)
+      if by_race then return by_race end
+    end
+  elseif ctx.factions and rec.home_race then
+    local by_race = sb2_faction_state.factionForRace(rec.home_race, ctx.factions)
+    if by_race then return by_race end
+  end
+  return "neutral"
+end
+
+-- Internal: frakcia blokady inej ako frakcia konvoja v systeme zdroja/ciela (2.6) alebo nil
+local function _blockedBy(src, dst, faction, day, ctx)
+  if not ctx.faction_state then return nil end
+  local keys = { _systemKey(src), _systemKey(dst) }
+  local events = sb2_faction_state.activeEvents(ctx.faction_state, day, "blockade")
+  for i = 1, #events do
+    local ev = events[i]
+    if ev.faction ~= faction and (ev.regional_key == keys[1] or ev.regional_key == keys[2]) then
+      return ev.faction
+    end
+  end
+  return nil
+end
+
+-- Internal: pridanie eventu do inboxu s limitom (zahadzuje najstarsie, 2.4)
+local function _inboxAdd(universe, station_id, event, ctx)
+  local list = universe.station_inbox[station_id]
+  if list == nil then
+    list = {}
+    universe.station_inbox[station_id] = list
+  end
+  list[#list + 1] = event
+  while #list > ctx.cfg.max_inbox_per_station do
+    local oldest = 1
+    for i = 2, #list do
+      if list[i].day < list[oldest].day then oldest = i end
+    end
+    table.remove(list, oldest)
+    _log(ctx, "info: inbox of " .. station_id .. " over limit, dropped oldest event")
+  end
+end
+
+-- Public API (stable)
+-- Stavy konvojov podla dna (scheduled -> departed -> arrived) a retencia (2.7).
+function sb2_trade_flow.refreshConvoys(universe, day, cfg)
+  _ensure(universe)
+  local keep = {}
+  for i = 1, #universe.trade_flows do
+    local c = universe.trade_flows[i]
+    if c.arrive_day <= day then
+      c.status = "arrived"
+    elseif c.depart_day <= day then
+      c.status = "departed"
+    else
+      c.status = "scheduled"
+    end
+    if not (c.status == "arrived" and c.arrive_day < day - cfg.retention_days) then
+      keep[#keep + 1] = c
+    end
+  end
+  universe.trade_flows = keep
+end
+
+-- Internal: vsetky trasy (zdroj, ciel, kategoria) s skore pre den (2.3 body 1-3)
+local function _buildRoutes(universe, day, ctx)
+  local cfg = ctx.cfg
+  local stations = {}
+  for i = 1, #universe.known_stations do stations[#stations + 1] = universe.known_stations[i] end
+  table.sort(stations, function(a, b) return a.station_id < b.station_id end)
+  local routes = {}
+  for _, src in ipairs(stations) do
+    local exports = {}
+    for _, c in ipairs(src.exports or {}) do
+      if not _contains(exports, c) then exports[#exports + 1] = c end
+    end
+    table.sort(exports)
+    for _, category in ipairs(exports) do
+      local items = _itemsFor(src, category, ctx)
+      if #items == 0 then
+        _log(ctx, "info: " .. src.station_id .. " exports " .. category .. " but no items known, skipped")
+      else
+        local targets = {}
+        for _, dst in ipairs(stations) do
+          if dst ~= src and not _contains(dst.exports or {}, category) then
+            local dist = _dist(src.world_coords, dst.world_coords, cfg)
+            if dist <= cfg.max_route_distance then
+              targets[#targets + 1] = { rec = dst, dist = dist }
+            end
+          end
+        end
+        table.sort(targets, function(a, b)
+          if a.dist ~= b.dist then return a.dist < b.dist end
+          return a.rec.station_id < b.rec.station_id
+        end)
+        for i = 1, math.min(#targets, cfg.max_targets_per_source) do
+          local dst, dist = targets[i].rec, targets[i].dist
+          local demand = _demand(dst, category)
+          local tie = sb2_prng.hash(universe.world_seed, src.station_id, dst.station_id, day) % 1000 / 100000
+          routes[#routes + 1] = {
+            src = src, dst = dst, category = category, items = items, dist = dist, demand = demand,
+            score = demand - 0.5 * dist / math.max(cfg.max_route_distance, 1e-9) + tie,
+          }
+        end
+      end
+    end
+  end
+  table.sort(routes, function(a, b)
+    if a.score ~= b.score then return a.score > b.score end
+    if a.src.station_id ~= b.src.station_id then return a.src.station_id < b.src.station_id end
+    if a.dst.station_id ~= b.dst.station_id then return a.dst.station_id < b.dst.station_id end
+    return a.category < b.category
+  end)
+  return routes
+end
+
+-- Internal: vytvori konvoj + inbox eventy (2.3 body 5-6, 2.6)
+local function _createConvoy(universe, route, day, ctx)
+  local cfg = ctx.cfg
+  local faction = _convoyFaction(route.src, ctx)
+  local magnitude = cfg.base_magnitude * sb2_util.clamp(0.5 + route.demand, 0.5, 1.5)
+  local arrive_day = day + 1 + math.floor(route.dist / cfg.distance_per_day)
+  local blocked_by = _blockedBy(route.src, route.dst, faction, day, ctx)
+  if blocked_by then
+    arrive_day = arrive_day + cfg.blockade_delay_days
+    magnitude = magnitude * cfg.blockade_magnitude_factor
+  end
+  local prng = sb2_prng.new(sb2_prng.hash(universe.world_seed, "items", route.src.station_id,
+    route.dst.station_id, day, route.category))
+  local items = {}
+  for i = 1, #route.items do items[route.items[i]] = prng:nextInt(50, 150) end
+  local convoy = {
+    id = string.format("convoy_%06d", universe.next_convoy_seq),
+    source_station = route.src.station_id,
+    dest_station = route.dst.station_id,
+    faction = faction,
+    category = route.category,
+    items = items,
+    depart_day = day,
+    arrive_day = arrive_day,
+    magnitude = magnitude,
+    status = "departed",
+    blocked_by = blocked_by,
+    created_by = "scheduler",
+  }
+  universe.next_convoy_seq = universe.next_convoy_seq + 1
+  universe.trade_flows[#universe.trade_flows + 1] = convoy
+  for _, name in ipairs(route.items) do
+    _inboxAdd(universe, convoy.source_station, { type = "trade_flow_departure", item = name,
+      magnitude = magnitude, day = day, convoy_id = convoy.id }, ctx)
+    _inboxAdd(universe, convoy.dest_station, { type = "trade_flow_arrival", item = name,
+      magnitude = magnitude, day = arrive_day, convoy_id = convoy.id }, ctx)
+  end
+  return convoy
+end
+
+-- Public API (stable)
+-- Jeden den scheduleru (2.3). ctx = { cfg = trade flow config (povinne),
+--   tags = tags config (volitelne, fallback itemov), factions + faction_state (volitelne, FIS),
+--   log = fn(msg) (volitelne) }. Vrati zoznam novych konvojov.
+function sb2_trade_flow.scheduleDay(universe, day, ctx)
+  sb2_util.require(type(day) == "number", "scheduleDay: day must be a number")
+  sb2_util.require(type(ctx) == "table" and ctx.cfg, "scheduleDay: ctx.cfg required")
+  sb2_trade_flow.validateConfig(ctx.cfg)
+  _ensure(universe)
+  sb2_trade_flow.refreshConvoys(universe, day, ctx.cfg)
+
+  local created = {}
+  if #universe.known_stations < 2 then
+    _log(ctx, "info: fewer than 2 known stations, nothing to schedule")
+    return created
+  end
+  local room = ctx.cfg.max_active_convoys - #universe.trade_flows
+  if room <= 0 then
+    _log(ctx, "info: max_active_convoys reached, no new convoys on day " .. day)
+    return created
+  end
+  local limit = math.min(ctx.cfg.max_departures_per_day, room)
+  local routes = _buildRoutes(universe, day, ctx)
+  local used_src, used_dst = {}, {}
+  for i = 1, #routes do
+    if #created >= limit then break end
+    local r = routes[i]
+    local sid, did = r.src.station_id, r.dst.station_id
+    if not used_src[sid] and not used_dst[did] then
+      used_src[sid], used_dst[did] = true, true
+      created[#created + 1] = _createConvoy(universe, r, day, ctx)
+    end
+  end
+  return created
+end
+
+-- Public API (stable)
+-- Scheduler za zameskane dni (2.3 catch-up): najviac inactivity_threshold_days
+-- poslednych dni (ctx.inactivity_threshold_days, default 5), starsie sa preskocia
+-- (log raz). Sleduje universe.trade_flow_last_day. Vrati pocet odsimulovanych dni.
+function sb2_trade_flow.runDays(universe, target_day, ctx)
+  sb2_util.require(type(target_day) == "number", "runDays: target_day must be a number")
+  _ensure(universe)
+  local threshold = ctx.inactivity_threshold_days or 5
+  local last = universe.trade_flow_last_day or (target_day - 1)
+  if target_day <= last then return 0 end
+  local first = last + 1
+  if target_day - last > threshold then
+    first = target_day - threshold + 1
+    _log(ctx, "info: inactivity catch-up, skipped scheduling for days " .. (last + 1) .. ".." .. (first - 1))
+  end
+  for day = first, target_day do
+    sb2_trade_flow.scheduleDay(universe, day, ctx)
+  end
+  universe.trade_flow_last_day = target_day
+  return target_day - first + 1
+end
+
+-- Public API (stable)
+-- Doruci inbox stanice do jej market state (2.4): vyprazdni inbox do pending_events
+-- a zavola applyPendingEvents(state, current_day); eventy s day > current_day ostanu
+-- cakat v state.pending_events. Caller potom zavola recomputeAll. Idempotentne
+-- (druhe volanie = inbox je prazdny). Vrati pocet doruenych eventov.
+function sb2_trade_flow.deliverInbox(universe, market_state, current_day)
+  _ensure(universe)
+  sb2_util.require(type(market_state) == "table" and type(market_state.station_id) == "string",
+    "deliverInbox: market_state with station_id required")
+  sb2_util.require(type(current_day) == "number", "deliverInbox: current_day must be a number")
+  local list = universe.station_inbox[market_state.station_id]
+  if list == nil or #list == 0 then return 0 end
+  -- najprv validacia, aby chybny zaznam nestratil ostatne (no silent failures)
+  for i = 1, #list do
+    local ev = list[i]
+    sb2_util.require(type(ev.type) == "string" and type(ev.item) == "string"
+      and type(ev.magnitude) == "number" and type(ev.day) == "number",
+      "deliverInbox: malformed inbox event for " .. market_state.station_id)
+  end
+  for i = 1, #list do sb2_market_state.queueEvent(market_state, list[i]) end
+  universe.station_inbox[market_state.station_id] = nil
+  sb2_market_state.applyPendingEvents(market_state, current_day)
+  return #list
+end
+
+-- Public API (stable)
+-- trade_presence frakcie na stanici (sekcia 3): podiel dorazenych konvojov frakcie
+-- v okne presence_window_days. Vstup pre FIS.
+function sb2_trade_flow.tradePresence(universe, faction_id, station_id, day, cfg)
+  _ensure(universe)
+  local total, mine = 0, 0
+  for i = 1, #universe.trade_flows do
+    local c = universe.trade_flows[i]
+    if c.dest_station == station_id and c.arrive_day <= day and c.arrive_day > day - cfg.presence_window_days then
+      total = total + 1
+      if c.faction == faction_id then mine = mine + 1 end
+    end
+  end
+  return mine / math.max(1, total)
+end
+
+_G["sb2_trade_flow"] = sb2_trade_flow
+return sb2_trade_flow
