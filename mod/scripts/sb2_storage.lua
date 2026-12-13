@@ -44,6 +44,32 @@ function sb2_storage.newMemoryBackend()
 end
 
 -- Public API (stable)
+-- Normalizacia tabulky nacitanej z engine (KI-019): engine dava JSON objektom metatabulku
+-- __typehint=2, takze pole zalozene ako prazdny {} a neskor doplnene sa ulozi ako objekt
+-- {"1": ...}; po nacitani ma kluce "1".."n" ako stringy (#t == 0, kontrolny sucet nesedi).
+-- Vrati hlboku kopiu bez metatabuliek; tabulka s klucmi presne "1".."n" (n >= 1) sa
+-- prevedie spat na pole. Mapy so ziadnymi cisto ciselnymi klucmi sa nemenia.
+function sb2_storage.normalizeLoaded(v)
+  if type(v) ~= "table" then return v end
+  local out, n, all_digits = {}, 0, true
+  for k, x in pairs(v) do
+    n = n + 1
+    out[k] = sb2_storage.normalizeLoaded(x)
+    if type(k) ~= "string" or not k:match("^[1-9]%d*$") then all_digits = false end
+  end
+  if n > 0 and all_digits then
+    local arr = {}
+    for i = 1, n do
+      local x = out[tostring(i)]
+      if x == nil then return out end  -- diery: nie je to pole, nechaj mapu
+      arr[i] = x
+    end
+    return arr
+  end
+  return out
+end
+
+-- Public API (stable)
 -- Backend nad world.getProperty / world.setProperty (per-world).
 -- Starbound uklada JSON tabulky priamo, netreba serializovat do stringu.
 function sb2_storage.newWorldPropertyBackend()
@@ -55,7 +81,7 @@ function sb2_storage.newWorldPropertyBackend()
       local value = world.getProperty(key)
       if value == nil then return nil end
       sb2_util.require(type(value) == "table", "worldProperty.load: property " .. key .. " is not a table")
-      return value
+      return sb2_storage.normalizeLoaded(value)
     end,
     save = function(key, value)
       sb2_util.require(type(value) == "table", "worldProperty.save: value must be table")
@@ -78,7 +104,7 @@ function sb2_storage.newPlayerPropertyBackend()
       local value = player.getProperty(key)
       if value == nil then return nil end
       sb2_util.require(type(value) == "table", "playerProperty.load: property " .. key .. " is not a table")
-      return value
+      return sb2_storage.normalizeLoaded(value)
     end,
     save = function(key, value)
       sb2_util.require(type(value) == "table", "playerProperty.save: value must be table")
@@ -518,7 +544,7 @@ function sb2_storage.newModStorageBackend(opts)
     local value = call("get", api.get, mapKey(key))
     if value == nil then return nil end
     sb2_util.require(type(value) == "table", "mod_storage.load: key " .. key .. " is not a table")
-    return value
+    return sb2_storage.normalizeLoaded(value)
   end
 
   function backend.save(key, value)

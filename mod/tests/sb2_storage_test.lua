@@ -334,5 +334,37 @@ do
   root = nil
 end
 
+-- KI-019: engine ulozi pole zalozene ako prazdny JSON objekt ako {"1": ...}; load ho musi vratit ako pole
+do
+  local n1 = storage.normalizeLoaded({ ["1"] = "a", ["2"] = "b" })
+  t.check(#n1 == 2 and n1[1] == "a" and n1[2] == "b", "normalizeLoaded turns '1'..'n' keys back into an array")
+  local n2 = storage.normalizeLoaded({ ["1"] = "a", ["3"] = "c" })
+  t.check(n2["1"] == "a" and n2["3"] == "c" and #n2 == 0, "normalizeLoaded keeps maps with gaps as maps")
+  local n3 = storage.normalizeLoaded({ station = { ["1"] = { id = "x" } }, by_station = {} })
+  t.check(#n3.station == 1 and n3.station[1].id == "x" and next(n3.by_station) == nil, "normalizeLoaded works recursively")
+  t.check(getmetatable(storage.normalizeLoaded(setmetatable({}, { __typehint = 2 }))) == nil, "normalizeLoaded drops engine metatables")
+
+  root = newRootStub()
+  local ms_k = storage.newModStorageBackend({ marker = false })
+  local sec_k = storage.newUniverseBackend(ms_k)
+  local st = { schema_version = 2, known_stations = { { station_id = "s1" } }, trade_flows = {},
+    station_inbox = {}, station_event_inbox = {} }
+  sec_k.save("sb2_economy_global", st)
+  local touched = 0
+  for k, v in pairs(root.files) do
+    if type(v) == "table" and type(v.data) == "table" and type(v.data.known_stations) == "table" then
+      v.data.known_stations = { ["1"] = v.data.known_stations[1] }  -- tak to ulozi engine
+      touched = touched + 1
+    end
+  end
+  t.check(touched == 1, "regression setup found the stations section part")
+  local loaded
+  local ok, err = pcall(function() loaded = storage.newUniverseBackend(storage.newModStorageBackend({ marker = false })).load("sb2_economy_global") end)
+  t.check(ok, "sectioned load accepts an array stored as an engine object (no checksum P0): " .. tostring(err))
+  t.check(ok and #loaded.known_stations == 1 and loaded.known_stations[1].station_id == "s1",
+    "known_stations comes back as an array after the engine round trip")
+  root = nil
+end
+
 m.reset()
 t.finish()

@@ -19,6 +19,7 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 
 | ID | Prio | Oblasť | Popis | Oprava |
 |---|---|---|---|---|
+| KI-019 | P0 | `sb2_storage` (mod storage, player/world property) | Ekonomika sa v hre vypla: `sectioned 'sb2_economy_global' section 'stations' checksum mismatch`. Engine dáva JSON objektom metatabuľku `__typehint=2`; pole založené ako prázdny `{}` a neskôr doplnené sa uložilo ako objekt `{"1": ...}`, po načítaní malo kľúče ako stringy. | `sb2_storage.normalizeLoaded` pri každom load z engine (pole `"1".."n"` späť na pole, bez metatabuliek), regresný test v `sb2_storage_test.lua`; existujúci save sa načíta bez zásahu |
 | KI-001 | P0 | `sb2_test_terminal`, `sb2_market` | Otvorenie terminálu zhodilo klienta: `WidgetParserException: Failed to find callback named: button1`. ScriptPane config nemal `scriptWidgetCallbacks`. | `9ad6814` |
 | KI-002 | P0 | `sb2`, `sb2_fu_cs` | Hra spadla pri štarte: `"requires": ["FrackinUniverse"]` zlyhá, lebo Workshop mody sa načítajú až po `mods/`. | `6595990` (`includes`), runtime kontrola `sb2_fu_check` (`9f7fe4a`) |
 | KI-010 | P2 | `sb2_market`, `sb2_test_terminal` | Okná nemali pozadie a texty tlačidiel boli orezané: pane odkazoval na `/interface/scripted/blockbuilder/*.png`, ktorý vo vanilla ani FU neexistuje, a vanilla tlačidlo má 54 px. | vlastné pozadie a tlačidlá (`prototypes/sprites/draw_ui.py`), `45fb649` |
