@@ -83,3 +83,11 @@ starou kópiou bez `sb2_fu_cs` riadkov, skopíruj nový originál, znovu aplikuj
 skontroluj `grep -n 'setText\|textTyper.init' <originál>` na nové texty natvrdo, doplň kľúče do `ui.config`
 a aktualizuj SHA1 tu aj v hlavičke kópie. Originály majú CRLF, kópie LF (SHA1 sa počíta z originálu).
 Overenie syntaxe: `lupa.lua54` `load()` nad každou kópiou (lupa 5.5 hlási `const` slučku pri `newSail.lua`, 5.1 nie).
+
+## Voľba jazyka (iba OpenStarbound, `table` build)
+
+`scripts/assets/sb2_fu_cs_onload.lua` číta kľúč `sb2Language` zo `storage/starbound.config`: nenastavený alebo `"cs"` =
+čeština, `"en"` = angličtina (nič sa nepoužije, `ui.config` a `zb/researchTree/sb2_fu_cs_strings.config` sa vyprázdnia),
+iná hodnota = varovanie v logu a angličtina. Zmena platí po reštarte hry. Na našom forku je v Options menu tlačidlo
+„Jazyk“/„Language“ (pane `interface/sb2_fu_cs_language/`, ručne udržiavaný, `build_patches.py` ho nemaže). Patch build
+nastavenie ignoruje. Podrobnosti: `docs/fu-translation-cs.md` 9.2.

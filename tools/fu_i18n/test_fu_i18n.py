@@ -235,6 +235,140 @@ def check_onload_lua(tmp):
     """)
     assert out[0] == 1 and out[1].startswith("ERR"), out
     print("  onLoad Lua: pointer setter, guards, escapes, tags, glyphs OK")
+    check_onload_language(rt)
+
+
+def check_onload_language(rt):
+    """sb2Language: cs (default) applies, en applies nothing and empties the UI string tables,
+    unknown warns and acts like en; the options menu button only on an engine with scriptPaneButtons."""
+    make = rt.execute(r"""
+      local run = SB2_RUN
+      -- language: value returned by getConfiguration ("NOCALL" = engine without getConfiguration)
+      -- menu: "fork" (scriptPaneButtons present), "upstream" (absent) or nil (no options menu)
+      return function(language, menu, noTables)
+        local H = {logs = {}, warns = {}, added = {}, erased = {}, store = {}, configKeys = {}}
+        H.store["/items/a.item"] = {shortdescription = "Ore"}
+        H.store["/sb2_fu_cs_strings/ui.config"] = {sail_confirm = "POTVRDIT"}
+        H.store["/zb/researchTree/sb2_fu_cs_strings.config"] = {consume = "Spotrebuje"}
+        if menu then
+          H.store["/interface/optionsmenu/optionsmenu.config"] = {paneLayout = {volumeLabel = {value = "VOLUME"}},
+            scriptPaneButtons = (menu == "fork") and {} or nil}
+        end
+        local data = {schema_version = 1, language = "cs", assets = {
+          ["/items/a.item"] = {{"/shortdescription", "Ore", "Ruda"}},
+          ["/interface/optionsmenu/optionsmenu.config"] = {{"/paneLayout/volumeLabel/value", "VOLUME", "HLASITOST"}}}}
+        local erasedNow = {}
+        local assets = {
+          scan = function() if noTables then return {} end return {"/sb2_fu_cs_strings/translations.json"} end,
+          json = function(path)
+            if erasedNow[path] then error("asset erased: " .. path) end
+            if path == "/sb2_fu_cs_strings/translations.json" then return data end
+            return H.store[path]
+          end,
+          exists = function(path)
+            if erasedNow[path] then return false end
+            return path == "/sb2_fu_cs_strings/translations.json" or H.store[path] ~= nil
+          end,
+          erase = function(path) erasedNow[path] = true H.erased[#H.erased + 1] = path return true end,
+          add = function(path, doc) H.added[path] = doc end,
+        }
+        if language ~= "NOCALL" then
+          assets.getConfiguration = function(key) H.configKeys[#H.configKeys + 1] = key return language end
+        end
+        local sb = {
+          logInfo = function(fmt, ...) H.logs[#H.logs + 1] = string.format(fmt, ...) end,
+          logWarn = function(fmt, ...) H.warns[#H.warns + 1] = string.format(fmt, ...) end,
+          logError = function(fmt, ...) H.logs[#H.logs + 1] = "ERR " .. string.format(fmt, ...) end,
+          printJson = function(v) return '"' .. tostring(v) .. '"' end,
+        }
+        H.stats = run(assets, sb)
+        return H
+      end
+    """)
+    menu_path = "/interface/optionsmenu/optionsmenu.config"
+    ui_paths = ["/sb2_fu_cs_strings/ui.config", "/zb/researchTree/sb2_fu_cs_strings.config"]
+
+    # unset key (nil) = cs; fork menu: translation and button land in ONE added doc, erased once
+    H = make(None, "fork")
+    assert H.configKeys[1] == "sb2Language" and H.stats.language == "cs"
+    assert H.added["/items/a.item"].shortdescription == "Ruda"
+    m = H.added[menu_path]
+    assert m.paneLayout.volumeLabel.value == "HLASITOST", "translation of the menu lost"
+    assert m.scriptPaneButtons.sb2FuCsLanguage == "/interface/sb2_fu_cs_language/sb2_fu_cs_language.config"
+    btn = m.paneLayout.sb2FuCsLanguage
+    assert btn.type == "button" and btn.caption == "Jazyk" and btn.position[1] == 140, dict(btn)
+    assert list(H.erased.values()).count(menu_path) == 1 and H.stats.button
+    assert all(p not in H.added for p in ui_paths), "cs must keep the Czech UI strings"
+    assert len(H.warns) == 0 and len(H.logs) == 1 and "language cs (sb2Language)" in H.logs[1], list(H.logs.values())
+    assert "options button yes" in H.logs[1]
+
+    # explicit cs and an engine without getConfiguration behave the same
+    for lang in ("cs", "NOCALL"):
+        H = make(lang, None)
+        assert H.stats.language == "cs" and H.added["/items/a.item"].shortdescription == "Ruda" and not H.stats.button
+
+    # en: nothing translated, both UI string tables replaced by "{}", button captioned in English
+    H = make("en", "fork")
+    assert H.stats.language == "en" and H.stats.applied == 0 and "/items/a.item" not in H.added
+    assert all(H.added[p] == "{}" for p in ui_paths) and H.stats.uiEmptied == 2
+    m = H.added[menu_path]
+    assert m.paneLayout.volumeLabel.value == "VOLUME" and m.paneLayout.sb2FuCsLanguage.caption == "Language"
+    assert len(H.warns) == 0 and "options button yes" in H.logs[1]
+
+    # upstream engine (no scriptPaneButtons): no button, menu untouched
+    H = make("en", "upstream")
+    assert menu_path not in H.added and not H.stats.button and "options button no" in H.logs[1]
+
+    # unknown value: one warning naming the key and value, Czech not applied, UI strings emptied
+    H = make("de", "fork")
+    assert H.stats.language == "unknown" and H.stats.applied == 0 and "/items/a.item" not in H.added
+    assert len(H.warns) == 1 and "sb2Language" in H.warns[1] and '"de"' in H.warns[1], list(H.warns.values())
+    assert all(H.added[p] == "{}" for p in ui_paths)
+    H = make(42, None)
+    assert H.stats.language == "unknown" and len(H.warns) == 1
+
+    # patch build: the setting is ignored, nothing is touched, getConfiguration is not even read
+    H = make("en", "fork", True)
+    assert len(H.added) == 0 and len(H.erased) == 0 and len(H.configKeys) == 0
+    assert "patch build" in H.logs[1]
+    print("  onLoad Lua: sb2Language cs/en/unknown/unset, UI strings, options button OK")
+    check_language_pane(rt)
+
+
+def check_language_pane(rt):
+    """The options-menu pane stores sb2Language and tells the player to restart."""
+    root_dir = os.path.join(HERE, "..", "..", "mod_fu_cs", "interface", "sb2_fu_cs_language")
+    cfg = json.load(open(os.path.join(root_dir, "sb2_fu_cs_language.config"), encoding="utf-8"))
+    assert cfg["scriptWidgetCallbacks"] == ["selectLanguage"] and cfg["configKey"] == "sb2Language"
+    gui = cfg["gui"]
+    assert gui["csButton"]["data"] == "cs" and gui["enButton"]["data"] == "en" and "close" in gui
+    assert "restart" in cfg["texts"]["note"] and "restart" in cfg["texts"]["saved"].lower()
+    rt.globals().SB2_PANE_CFG = rt.table_from(
+        {"texts": rt.table_from({**{k: v for k, v in cfg["texts"].items() if k != "names"},
+                                 "names": rt.table_from(cfg["texts"]["names"])}),
+         "configKey": cfg["configKey"], "defaultLanguage": cfg["defaultLanguage"]})
+    src = open(os.path.join(root_dir, "sb2_fu_cs_language.lua"), encoding="utf-8").read()
+    H = rt.execute(r"""
+      local src = ...
+      local H = {text = {}, conf = {}}
+      root = {getConfiguration = function(k) return H.conf[k] end,
+              setConfiguration = function(k, v) H.conf[k] = v end}
+      widget = {setText = function(n, t) H.text[n] = t end}
+      config = {getParameter = function(n, d) local v = SB2_PANE_CFG[n] if v == nil then return d end return v end}
+      sb = {printJson = function(v) return tostring(v) end}
+      assert(loadstring(src, "pane"))()
+      init()
+      H.initial = H.text.currentLabel
+      H.note = H.text.noteLabel
+      selectLanguage("enButton", "en")
+      H.afterEn = H.text.currentLabel
+      H.saved = H.text.noteLabel
+      return H
+    """, src)
+    assert "Čeština" in H.initial and "default" in H.initial, H.initial   # unset = cs (default)
+    assert "restart" in H.note
+    assert H.conf["sb2Language"] == "en" and "English" in H.afterEn and "Restart" in H.saved
+    print("  language pane: stores sb2Language, restart note OK")
 
 
 def main():
