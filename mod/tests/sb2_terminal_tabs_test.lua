@@ -191,6 +191,14 @@ i18n.reset()
 init()
 pump()
 t.check(#(lists["scrollArea.rowList"] or {}) == 1, "pane: market tab renders rows (unchanged behaviour)")
+t.check(texts["scrollArea.rowList.it1.item"] == "Name titaniumore" and texts["scrollArea.rowList.it1.delta"] == "-12%"
+  and texts.colItem == T("market.col.item") and texts.colDelta == T("market.col.delta"), "pane: market row cells and column headers")
+t.check(visible.marketEmpty == false, "pane: market note hidden when there are rows")
+filterFuel()
+t.check(visible.scrollArea == false and visible.marketEmpty == true and texts.marketEmpty == T("market.emptyFilter"),
+  "pane: empty filter shows a note instead of an empty list with a scroll bar")
+filterAll()
+t.check(visible.scrollArea == true and visible.marketEmpty == false, "pane: rows back, note hidden")
 t.check(visible.scrollArea == true and visible.convArea == false and visible.logArea == false, "pane: only the market widgets are visible at first")
 
 tabConvoys()
@@ -204,6 +212,8 @@ mirror_ok = false
 refresh()
 pump()
 t.check(texts.statusLabel == T("convoy.unavailable"), "pane: convoys without mirror show 'not available', no crash")
+t.check(visible.convArea == false and visible.convEmpty == true and texts.convEmpty == T("convoy.unavailable"),
+  "pane: unavailable convoys are a centred note, not a list row under the column header")
 mirror_ok = true
 
 tabLog()
@@ -262,7 +272,8 @@ pump()
 t.check(texts.formulaLabel:find(">=3", 1, true) and texts["bossArea.bossList.it1.count"]:find(">=", 1, true), "pane: compacted log marks counts as >=")
 boss_compacted = false
 logToggleHide()
-t.check(texts.statusLabel == T("eventlog.hiddenNote") and #(lists["bossArea.bossList"] or {}) == 1, "pane: hidden log shows the same note in the boss overview")
+t.check(texts.statusLabel == T("eventlog.hiddenNote") and texts.bossEmpty == T("eventlog.hiddenNote") and visible.bossEmpty == true
+  and visible.bossArea == false, "pane: hidden log shows the same note in the boss overview (note instead of the list)")
 logToggleHide()
 log_mode = "unhandled"
 refresh()
@@ -271,7 +282,8 @@ t.check(texts.statusLabel == T("eventlog.unavailable"), "pane: unavailable log s
 log_mode = "ok"
 logToggleBosses()
 pump()
-t.check(visible.bossArea == false and visible.logArea == true and visible.logAll == true, "pane: toggling back restores the log list")
+t.check(visible.bossArea == false and visible.bossEmpty == false and (visible.logArea == true or visible.logEmpty == true)
+  and visible.logAll == true, "pane: toggling back restores the log list (or its note)")
 refresh()
 pump()
 

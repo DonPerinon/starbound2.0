@@ -98,6 +98,26 @@ function sb2_market_view.formatRow(row, fmt, item_width, display_name)
 end
 
 -- Public API (stable)
+-- Bunky jedneho riadku tabulky pre stlpcovy list (jeden label na stlpec, font hry nie je
+-- monospace, takze zarovnanie medzerami v jednom labeli nesedi s hlavickou).
+-- formats: 8 formatov v poradi item, base, M_local, A_regional, M_global, tlak %, final, delta %
+-- (z pane configu, sekcia sb2.marketColumns). Nazov sa skrati na item_width znakov (UTF-8).
+-- Vrati pole 8 retazcov. Chybajuci format = error (no silent fallback).
+function sb2_market_view.formatCells(row, formats, item_width, display_name)
+  sb2_util.require(type(formats) == "table" and #formats == 8, "formatCells: 8 column formats required")
+  item_width = item_width or 14
+  local name = display_name or row.item
+  if utf8Len(name) > item_width then
+    name = utf8Sub(name, item_width - 1) .. "~"
+  end
+  local values = { name, row.base, row.m_local, row.a_regional, row.m_global,
+    sb2_util.round(row.p_pressure * 100), row.final, row.delta_pct }
+  local cells = {}
+  for i = 1, 8 do cells[i] = string.format(formats[i], values[i]) end
+  return cells
+end
+
+-- Public API (stable)
 -- Text dovodov pre vybrany riadok: "+30% Blokada Apexov" per riadok.
 -- labels: mapa label -> zobrazeny text (sb2_i18n.section("reason")), chybajuci
 -- label sa zobrazi ako surovy kluc (vidno, ze chyba preklad, nie ticho).

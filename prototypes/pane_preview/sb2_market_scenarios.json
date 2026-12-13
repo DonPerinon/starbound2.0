@@ -1,0 +1,175 @@
+{
+  "pane": "mod/objects/sb2_market/sb2_market_pane.config",
+  "lang": "mod/configs/lang/{lang}.config",
+  "common": ["close", "tabMarket", "tabFactions", "tabConvoys", "tabLog", "refreshButton", "langButton", "statusLabel"],
+  "commonTexts": {
+    "tabMarket": "@tabs.market", "tabFactions": "@tabs.factions", "tabConvoys": "@tabs.convoys", "tabLog": "@tabs.log",
+    "refreshButton": "@market.refresh", "langButton": { "key": "market.language", "args": ["CS"] },
+    "seedButton": "@market.seedDemo",
+    "title": "@market.title",
+    "catAll": "@market.cat.all", "catOre": "@market.cat.ore", "catFood": "@market.cat.food", "catFuel": "@market.cat.fuel",
+    "catMetal": "@market.cat.refined_metal", "catMed": "@market.cat.medicine", "catAdv": "@market.cat.advanced_component",
+    "changedToggle": "@market.changedOff",
+    "colItem": "@market.col.item", "colBase": "@market.col.base", "colLocal": "@market.col.m_local",
+    "colRegional": "@market.col.a_regional", "colGlobal": "@market.col.m_global", "colPressure": "@market.col.pressure",
+    "colFinal": "@market.col.final", "colDelta": "@market.col.delta",
+    "convHdrId": "@convoy.col.id", "convHdrRoute": "@convoy.col.route", "convHdrCargo": "@convoy.col.cargo",
+    "convHdrStatus": "@convoy.col.status", "convHdrArrive": "@convoy.col.arrive", "impactHeader": "@convoy.impactHeader",
+    "causeHeader": "@eventlog.causeHeader",
+    "logAll": { "key": "eventlog.filterActive", "args": ["vše"] }, "logMarket": "@eventlog.filter.market",
+    "logFactions": "@eventlog.filter.factions", "logBounty": "@eventlog.filter.bounty",
+    "logConvoys": "@eventlog.convoysHidden", "logHide": "@eventlog.hideOff", "logOlder": "@eventlog.older",
+    "logBosses": "@bossov.toggle", "logSort": "@bossov.sort.last"
+  },
+  "commonImages": {
+    "catAll": "/interface/buttonactive.png", "logAll": "/interface/buttonactive.png"
+  },
+  "scenarios": [
+    {
+      "name": "01_market", "caption": "Trh: 14 polozek, vybrany radek, admin",
+      "subtitle": { "key": "market.subtitle", "args": ["Terramart 01", 162] },
+      "visibleFrom": [["sb2", "viewWidgets", "market"]], "visible": ["seedButton"],
+      "images": { "tabMarket": "/interface/tabs/tabselected.png" },
+      "texts": {
+        "statusLabel": { "key": "market.stationDay", "args": ["Terramart 01", 162, 162, 14] },
+        "reasonLabel": "Titanová ruda: +30% Blokáda Apex  |  -12% Konvoj dorazil ze stanice Apex 02  |  +4% Hráčský tlak (24h)  |  +1% Tržní šum",
+        "formulaLabel": "final = base x M_loc x (1 + A_reg) x M_glob x (1 + tlak)   clamp [0.1x .. 10x]"
+      },
+      "lists": { "scrollArea.rowList": [
+        { "item": "Titanová ruda", "base": "120", "mloc": "1.18", "areg": "+0.30", "mglob": "1.00", "press": "+4%", "final": "189", "delta": "+22%" },
+        { "item": "Uhlí", "base": "30", "mloc": "0.94", "areg": "+0.00", "mglob": "1.00", "press": "+0%", "final": "28", "delta": "-3%" },
+        { "item": "Durasteelový prut", "base": "460", "mloc": "1.05", "areg": "-0.08", "mglob": "1.02", "press": "-2%", "final": "443", "delta": "-1%" },
+        { "item": "Žluťoučký kůň úpěl ďábel~", "base": "12500", "mloc": "10.00", "areg": "+10.00", "mglob": "10.00", "press": "+100%", "final": "125000", "delta": "+100%" },
+        { "item": "Kapalný vodík", "base": "75", "mloc": "1.00", "areg": "+0.12", "mglob": "0.98", "press": "+0%", "final": "82", "delta": "+5%" },
+        { "item": "Lékárnička", "base": "200", "mloc": "1.30", "areg": "+0.00", "mglob": "1.00", "press": "+8%", "final": "281", "delta": "+9%" },
+        { "item": "Konzervované jídlo", "base": "40", "mloc": "0.80", "areg": "-0.10", "mglob": "1.00", "press": "+0%", "final": "29", "delta": "-7%" },
+        { "item": "Kvantový procesor", "base": "2400", "mloc": "1.10", "areg": "+0.05", "mglob": "1.04", "press": "+0%", "final": "2883", "delta": "+0%" },
+        { "item": "Měděná ruda", "base": "25", "mloc": "0.90", "areg": "+0.00", "mglob": "1.00", "press": "-5%", "final": "21", "delta": "-2%" },
+        { "item": "Erchius", "base": "300", "mloc": "1.00", "areg": "+0.00", "mglob": "1.20", "press": "+0%", "final": "360", "delta": "+4%" },
+        { "item": "Ocelový prut", "base": "90", "mloc": "1.00", "areg": "+0.00", "mglob": "1.00", "press": "+0%", "final": "90", "delta": "+0%" },
+        { "item": "Bandáž", "base": "60", "mloc": "1.00", "areg": "+0.00", "mglob": "1.00", "press": "+0%", "final": "60", "delta": "+0%" }
+      ] },
+      "selected": { "scrollArea.rowList": 0 }
+    },
+    {
+      "name": "02_market_nostate", "caption": "Trh: stanice bez stavu (prazdny stav)",
+      "subtitle": { "key": "market.subtitle", "args": ["world_3f2a9c1e-77d0-4b1..", 3] },
+      "visibleFrom": [["sb2", "viewWidgets", "market"]], "visible": ["marketEmpty"], "hide": ["scrollArea"],
+      "images": { "tabMarket": "/interface/tabs/tabselected.png" },
+      "texts": {
+        "statusLabel": "@market.noState", "marketEmpty": "@market.noState",
+        "reasonLabel": "Vyber řádek pro důvody ceny.  |  Ekonomika: den 3, zatím bez dodávky",
+        "formulaLabel": "final = base x M_loc x (1 + A_reg) x M_glob x (1 + tlak)   clamp [0.1x .. 10x]"
+      }
+    },
+    {
+      "name": "03_factions", "caption": "Frakce: sfery vlivu, blokada, valka",
+      "subtitle": { "key": "market.subtitle", "args": ["Terramart 01", 162] },
+      "visibleFrom": [["sb2", "viewWidgets", "factions"]],
+      "images": { "tabFactions": "/interface/tabs/tabselected.png", "catAll": "/interface/button.png" },
+      "texts": {
+        "statusLabel": { "key": "factionpanel.status", "args": [162, 3, 1, 1] },
+        "reasonLabel": "Apex blokuje Floran 04, zbývá 4 dní (ceny +30 %)  |  Proč: Apex: agrese 3/5 po útoku na konvoj #000123 (den 158)"
+      },
+      "lists": { "facArea.facList": [
+        { "single": "^#9be3d6;Systémy (3)^reset;" },
+        { "label": "Apex ovládá Fenrir (vliv 64 %, potřebuje 50 %)", "reason": "Proč: 3 stanice Apexů, kapitál 1 200" },
+        { "label": "Floran 04 je sporný: Floran 42 % proti Apex 38 %", "reason": "Proč: žádná frakce nemá 50 %" },
+        { "single": "Gamma nikdo neovládá: žádná frakce nemá 50 %" },
+        { "single": "^#9be3d6;Blokády (1)^reset;" },
+        { "label": "Apex blokuje Floran 04, zbývá 4 dní (ceny +30 %)", "reason": "Proč: Apex: agrese 3/5" },
+        { "single": "^#9be3d6;Války (1)^reset;" },
+        { "label": "Apex proti Floran: den 6, zbývá 24 dní (ceny +15 %)", "reason": "Proč: válka skončí nejpozději po 30 dnech (pravidlo R1)" }
+      ] },
+      "selected": { "facArea.facList": 5 }
+    },
+    {
+      "name": "04_convoys_empty", "caption": "Konvoje: zadne konvoje (prazdny stav)",
+      "subtitle": { "key": "market.subtitle", "args": ["Terramart 01", 162] },
+      "visibleFrom": [["sb2", "viewWidgets", "convoys"]], "visible": ["convEmpty", "impactEmpty"], "hide": ["convArea", "impactArea"],
+      "images": { "tabConvoys": "/interface/tabs/tabselected.png", "catAll": "/interface/button.png" },
+      "texts": {
+        "statusLabel": { "key": "convoy.statusLine", "args": [162, 0, 0] },
+        "convTradeLabel": "Vyváží: zatím žádné  |  Dováží: zatím žádné",
+        "convEmpty": "@convoy.empty", "impactEmpty": "@convoy.noImpact", "formulaLabel": "@convoy.note"
+      }
+    },
+    {
+      "name": "05_convoys", "caption": "Konvoje: 3 konvoje + dopad na ceny",
+      "subtitle": { "key": "market.subtitle", "args": ["Terramart 01", 162] },
+      "visibleFrom": [["sb2", "viewWidgets", "convoys"]],
+      "images": { "tabConvoys": "/interface/tabs/tabselected.png", "catAll": "/interface/button.png" },
+      "texts": {
+        "statusLabel": { "key": "convoy.statusLine", "args": [162, 3, 5] },
+        "convTradeLabel": "Vyváží: jídlo, palivo  |  Dováží: medicína, ruda",
+        "formulaLabel": "@convoy.note"
+      },
+      "lists": {
+        "convArea.convList": [
+          { "id": "#000001", "route": "Apex refinery -> zde", "cargo": "ruda", "status": "na cestě", "arrive": "den 163" },
+          { "id": "#000003", "route": "Floran 04 -> zde", "cargo": "medicína", "status": "^red;zdržen^reset;", "arrive": "^red;den 165^reset;" },
+          { "id": "#000002", "route": "zde -> Floran 04", "cargo": "jídlo", "status": "^green;doručen^reset;", "arrive": "^green;den 160^reset;" }
+        ],
+        "impactArea.impactList": [
+          { "pct": "^green;-12 %^reset;", "item": "Titanová ruda", "reason": "Konvoj dorazil ze stanice Apex 02" },
+          { "pct": "^red;+5 %^reset;", "item": "Konzervované jídlo", "reason": "Konvoj odjel na stanici Floran 04" }
+        ]
+      },
+      "selected": { "convArea.convList": 1 }
+    },
+    {
+      "name": "06_log", "caption": "Denik: zaznamy, vybrany zaznam a priciny",
+      "subtitle": { "key": "market.subtitle", "args": ["Fenrir hub", 168] },
+      "visibleFrom": [["sb2", "viewWidgets", "log"]], "hideFrom": [["sb2", "logBossWidgets"]], "visible": ["logOlder"],
+      "images": { "tabLog": "/interface/tabs/tabselected.png", "catAll": "/interface/button.png" },
+      "texts": {
+        "statusLabel": "120 záznamů v deníku  |  zobrazeno 30  |  konvoje skryté přepínačem (denní souhrn)",
+        "causeLabel": "den 168: Apex blokuje stanici Fenrir hub do dne 175\n  den 166: Apex: agrese 3/5\n    den 165: Nedostatek: Lékárnička na stanici Fenrir hub (index nabídky 0.29)\n      starší záznam #2101 není dostupný",
+        "formulaLabel": "@eventlog.footer"
+      },
+      "lists": { "logArea.logList": [
+        { "head": "den 168  ^#ff6056;FRAKCE^reset;", "label": "Apex blokuje stanici Fenrir hub do dne 175", "stripe": { "image": "/objects/sb2_market/sb2_stripe_3.png" } },
+        { "head": "den 168  ^#ffd65c;BOSS^reset;  velitel", "label": "Boss Major Kruul poražen (velitel, úroveň 4..", "stripe": { "image": "/objects/sb2_market/sb2_stripe_2.png" } },
+        { "head": "den 167  ^#ffd65c;TRH^reset;", "label": "Nedostatek: Lékárnička na stanici Fenrir h..", "stripe": { "image": "/objects/sb2_market/sb2_stripe_2.png" } },
+        { "head": "den 166  FRAKCE", "label": "Apex: agrese 3/5", "stripe": { "image": "/objects/sb2_market/sb2_stripe_1.png" } },
+        { "head": "den 165  TRH", "label": "Nová stanice: Terramart 01", "stripe": { "image": "/objects/sb2_market/sb2_stripe_1.png" } },
+        { "head": "den 164  BOUNTY", "label": "Odměna Peacekeeperů: Gang Lebka (2 000 px)", "stripe": { "image": "/objects/sb2_market/sb2_stripe_1.png" } },
+        { "head": "den 163  TRH", "label": "Nedostatek skončil: Uhlí na stanici Apex 02", "stripe": { "image": "/objects/sb2_market/sb2_stripe_1.png" } },
+        { "head": "den 162  SYSTÉM", "label": "Stanice zaregistrována", "stripe": { "image": "/objects/sb2_market/sb2_stripe_1.png" } }
+      ] },
+      "selected": { "logArea.logList": 0 }
+    },
+    {
+      "name": "07_log_empty", "caption": "Denik: denik neni dostupny (prazdny stav)",
+      "subtitle": { "key": "market.subtitle", "args": ["Fenrir hub", 168] },
+      "visibleFrom": [["sb2", "viewWidgets", "log"]], "hideFrom": [["sb2", "logBossWidgets"]], "visible": ["logEmpty"], "hide": ["logArea"],
+      "images": { "tabLog": "/interface/tabs/tabselected.png", "catAll": "/interface/button.png" },
+      "texts": {
+        "statusLabel": "@eventlog.unavailable", "logEmpty": "@eventlog.unavailable", "formulaLabel": "@eventlog.footer"
+      }
+    },
+    {
+      "name": "08_bosses", "caption": "Denik: prehled bossu (prepinac bossove)",
+      "subtitle": { "key": "market.subtitle", "args": ["Fenrir hub", 168] },
+      "visibleFrom": [["sb2", "viewWidgets", "log"]], "hideFrom": [["sb2", "logRecordWidgets"]],
+      "images": { "tabLog": "/interface/tabs/tabselected.png", "catAll": "/interface/button.png", "logAll": "/interface/button.png",
+        "logBosses": "/interface/buttonactive.png" },
+      "texts": {
+        "statusLabel": { "key": "bossov.status", "args": ["7"] },
+        "logBosses": { "key": "eventlog.filterActive", "args": ["bossové"] },
+        "formulaLabel": "Poraženo 4 z 25 bossů  |  zabití: 7  |  nejlepší zabiják: Gamma (4)  |  starší záznamy deníku mohou chybět"
+      },
+      "lists": { "bossArea.bossList": [
+        { "name": "Velký Opičák", "origin": "^orange;Mise^reset;", "count": "3x", "detail": "první: den 20, Jan  |  poslední: den 160, Gamma, Vela" },
+        { "name": "Dreadwing", "origin": "^#9be3d6;Quest^reset;", "count": "2x", "detail": "první: den 40, Eva  |  poslední: den 150, Miro" },
+        { "name": "Kostěný drak", "origin": "^violet;Přivolaný^reset;", "count": "1x", "detail": "poražen: den 167, Gamma, Vela" },
+        { "name": "Shoggoth", "origin": "^gray;FU^reset;", "count": "1x", "detail": "poražen: den 164, Gamma, Miro, Vela" },
+        { "name": "? ? ?", "detail": "zatím neporažen", "icon": { "image": "/objects/sb2_market/sb2_boss_unknown.png" } },
+        { "name": "? ? ?", "detail": "zatím neporažen", "icon": { "image": "/objects/sb2_market/sb2_boss_unknown.png" } },
+        { "name": "? ? ?", "detail": "zatím neporažen", "icon": { "image": "/objects/sb2_market/sb2_boss_unknown.png" } },
+        { "name": "? ? ?", "detail": "zatím neporažen", "icon": { "image": "/objects/sb2_market/sb2_boss_unknown.png" } },
+        { "name": "? ? ?", "detail": "zatím neporažen", "icon": { "image": "/objects/sb2_market/sb2_boss_unknown.png" } }
+      ] }
+    }
+  ]
+}

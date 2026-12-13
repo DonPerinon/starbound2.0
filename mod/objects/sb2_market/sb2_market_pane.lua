@@ -14,6 +14,9 @@
 -- player hosta (`sb2.host.mirror`, okamzite, bez cesty na server); ked zrkadlo nie je ok
 -- (vanilla, ziadny snapshot, diera), pokracuje povodna request cesta.
 -- Performance: update() iba polluje jeden RpcPromise, inak nic
+-- Vzhlad (2026-12-13): nepriehladne okno v style vanilla (hlavicka s titulkom a zatvaracim X, patka so
+-- stavom), stlpce trhu ako samostatne labely, prazdny list = poznamka namiesto scroll area (setEmpty).
+-- Rozlozenie: sb2_market_pane.config; nahlad bez hry: tools/render_pane_preview.py.
 -- Lua 5.1 striktne.
 local _G = _G or _ENV
 
@@ -59,7 +62,7 @@ local registerWithHost   -- forward declaration (definovana nizsie, volana z onB
 local requestLogFirst, safeRenderLog, onLogReply, applyViewVisibility  -- forward declarations (zalozka Denik, tab row)
 local requestBossFirst, onBossReply, applyLogMode  -- forward declarations (Prehled bossu)
 local queued_fn = nil       -- akcia, ktora sa spusti, ked skonci rozpracovany request (prepnutie zalozky pocas loadu)
-local my_station_id, my_info = nil, nil  -- z posledneho breakdownu (stanica tohto terminalu)
+local my_station_id, my_info, my_day = nil, nil, nil  -- z posledneho breakdownu (stanica tohto terminalu, den)
 local is_admin = false
 local convoy_mirror = nil   -- posledna odpoved `sb2.host.mirrorKeys` (alebo nil = zrkadlo nie je k dispozicii)
 local convoy_checked = false  -- odpoved na mirrorKeys uz prisla (rozlisi "nacitavam" od "nedostupne")
@@ -71,14 +74,58 @@ local log_state = { known = {}, filter = "all", show_convoys = false, hidden = f
 local boss_state = { on = false, sort = "count", collect = nil, view = nil, loaded = false, registry = nil,
   registry_error = false }
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
+local STATUS_WIDTH = 80      -- znakov v riadku stavu (patka okna ma jeden riadok, dlhsie id stanic sa skratia)
+-- Prazdne stavy: scroll area s prazdnym listom sa skryje a namiesto nej sa ukaze poznamka (label z
+-- ui.emptyNotes); scroll bar prazdneho listu ani "riadok" s poznamkou pod hlavickou stlpcov uz nie su.
+local empty_text = {}       -- scroll area -> text poznamky (nil = list ma riadky)
+local view_shown = {}       -- widgety aktualnej zalozky / rezimu (z applyViewVisibility)
+local market_empty_key = "market.loading"  -- poznamka prazdneho trhu (loading / noState / error)
 
 local function log(msg)
   sb.logInfo("[SB2_MARKET_PANE] " .. msg)
 end
 
 local function setText(name, text)
+  if name == "statusLabel" and type(text) == "string" then
+    text = sb2_eventlog_view.truncate(text, STATUS_WIDTH)
+  end
   local ok, err = pcall(widget.setText, name, text)
   if not ok then log("setText " .. name .. " failed: " .. tostring(err)) end
+end
+
+-- Internal: obrazky tlacidla podla stavu (aktivny filter / prepinac = zlte tlacidlo ako vo vanilla);
+-- bez widget.setButtonImages ostava text so zatvorkami (updateTabs, eventlog.filterActive)
+local function setButtonState(name, active, images, active_images)
+  if type(widget.setButtonImages) ~= "function" or images == nil or active_images == nil then return end
+  local ok, err = pcall(widget.setButtonImages, name, active and active_images or images)
+  if not ok then log("setButtonImages " .. name .. " failed: " .. tostring(err)) end
+end
+
+-- Internal: zobrazi / skryje scroll area a jej poznamku podla empty_text a aktualnej zalozky
+local function refreshEmpty(area)
+  local note = ui.emptyNotes[area]
+  local on = view_shown[area] == true
+  pcall(widget.setVisible, area, on and empty_text[area] == nil)
+  if note then pcall(widget.setVisible, note, on and empty_text[area] ~= nil) end
+end
+
+-- Internal: text = poznamka prazdneho listu (zobrazi sa namiesto scroll area), nil = list ma riadky
+local function setEmpty(area, text)
+  empty_text[area] = text
+  if ui.emptyNotes[area] then setText(ui.emptyNotes[area], text or "") end
+  refreshEmpty(area)
+end
+
+-- Internal: titulok okna (hlavicka ako vanilla okna): "SB2 Market" + stanica a den
+local function updateTitle()
+  if type(pane.setTitle) ~= "function" then return end
+  local subtitle = ""
+  if my_station_id ~= nil then
+    local shown_id = sb2_eventlog_view.truncate(tostring(my_station_id), ui.subtitleStationWidth)
+    subtitle = my_day and T("market.subtitle", shown_id, my_day) or shown_id
+  end
+  local ok, err = pcall(pane.setTitle, T("market.title"), subtitle)
+  if not ok then log("pane.setTitle failed: " .. tostring(err)) end
 end
 
 local function requestBreakdown()
@@ -125,7 +172,10 @@ end
 local function renderFactions()
   widget.clearListItems("facArea.facList")
   fac_lines = {}
-  if fac_data == nil then return end
+  if fac_data == nil then
+    setEmpty("facArea", T("market.loading"))
+    return
+  end
   if fac_configs == nil then
     fac_configs = { fcfg = sb2_config.load("/configs/sb2_factions.config"), vcfg = sb2_faction_view.loadConfig() }
   end
@@ -135,9 +185,15 @@ local function renderFactions()
   for i = 1, #fac_lines do
     local item = widget.addListItem("facArea.facList")
     widget.setData("facArea.facList." .. item, i)
-    widget.setText("facArea.facList." .. item .. ".label", fac_lines[i].text)
-    widget.setText("facArea.facList." .. item .. ".reason", fac_lines[i].reason or "")
+    -- hlavicka sekcie (Systemy / Blokady / Valky) farebne ako nadpisy vo vanilla dialogoch
+    local text = fac_lines[i].kind == "header" and (ui.sectionColor .. fac_lines[i].text .. "^reset;") or fac_lines[i].text
+    -- riadok bez dovodu (hlavicka, "ziadne") je zvisle v strede riadku, s dovodom dva riadky
+    local reason = fac_lines[i].reason
+    widget.setText("facArea.facList." .. item .. ".label", reason and text or "")
+    widget.setText("facArea.facList." .. item .. ".reason", reason or "")
+    widget.setText("facArea.facList." .. item .. ".single", reason and "" or text)
   end
+  setEmpty("facArea", nil)
   setText("reasonLabel", T("factionpanel.selectHint"))
   setText("statusLabel", T("factionpanel.status", fac_data.day, #r.systems + r.hidden.systems,
     #r.blockades + r.hidden.blockades, #r.wars + r.hidden.wars)
@@ -162,12 +218,10 @@ local function onFactions(result)
   if result.ok ~= true then
     fac_data = nil
     safeRenderFactions()
-    if result.reason == "no_state" then
-      setText("statusLabel", T("factionpanel.noState"))
-    else
-      setText("statusLabel", T("market.error"))
-      log("factions error: " .. tostring(result.detail))
-    end
+    local note = result.reason == "no_state" and T("factionpanel.noState") or T("market.error")
+    if result.reason ~= "no_state" then log("factions error: " .. tostring(result.detail)) end
+    setText("statusLabel", note)
+    setEmpty("facArea", note)
     return
   end
   fac_data = { state = result.state, stations = result.stations, day = result.day }
@@ -190,11 +244,25 @@ end
 local function render()
   shown_rows = sb2_market_view.filterRows(all_rows, filter_category, changed_only)
   widget.clearListItems("scrollArea.rowList")
+  local cols = ui.marketColumns
+  local formats = {}
+  for c = 1, #cols do formats[c] = cols[c].format end
   for i = 1, #shown_rows do
     local item = widget.addListItem("scrollArea.rowList")
-    widget.setText("scrollArea.rowList." .. item .. ".label",
-      sb2_market_view.formatRow(shown_rows[i], ui.rowFormat, ui.itemWidth, itemName(shown_rows[i].item)))
+    local base = "scrollArea.rowList." .. item
+    widget.setData(base, i)
+    local cells = sb2_market_view.formatCells(shown_rows[i], formats, ui.itemWidth, itemName(shown_rows[i].item))
+    for c = 1, #cols do widget.setText(base .. "." .. cols[c].cell, cells[c]) end
   end
+  if #shown_rows > 0 then
+    setEmpty("scrollArea", nil)
+  else
+    setEmpty("scrollArea", #all_rows > 0 and T("market.emptyFilter") or T(market_empty_key))
+  end
+  for widget_name, category in pairs(ui.categoryButtons) do
+    setButtonState(widget_name, category == filter_category, ui.filterImages, ui.filterActiveImages)
+  end
+  setButtonState("changedToggle", changed_only, ui.toggleImages, ui.toggleActiveImages)
   setText("reasonLabel", T("market.selectHint") .. (host_line and ("  |  " .. host_line) or ""))
 end
 
@@ -218,10 +286,12 @@ local function onBreakdown(result)
     setText("statusLabel", T("market.error"))
     return
   end
-  my_station_id, my_info = result.station_id, result.info
+  my_station_id, my_info, my_day = result.station_id, result.info, result.day_index
+  updateTitle()
   if current_view == "convoys" then queued_fn = requestConvoysMirror end  -- po breakdowne (stanica, dopad) zrkadlo konvojov
   if result.ok ~= true then
     all_rows = {}
+    market_empty_key = result.reason == "no_state" and "market.noState" or "market.error"
     render()
     if result.reason == "no_state" then
       setText("statusLabel", T("market.noState"))
@@ -234,6 +304,7 @@ local function onBreakdown(result)
     return
   end
   all_rows = result.rows or {}
+  market_empty_key = "market.empty"
   auto_refresh_in = nil
   render()
   if not register_sent then registerWithHost(result.station_id, result.info) end
@@ -276,10 +347,8 @@ local updateTabs, updateLogTexts  -- forward declarations (definovane nizsie)
 local function applyLanguage()
   reason_labels = sb2_i18n.section("reason")
   faction_labels = sb2_i18n.section("faction")
-  local cols = {}
-  for i = 1, 8 do cols[i] = T(ui.columnKeys[i]) end
-  setText("headerLabel", string.format(ui.headerFormat,
-    cols[1], cols[2], cols[3], cols[4], cols[5], cols[6], cols[7], cols[8]))
+  for i = 1, #ui.marketColumns do setText(ui.marketColumns[i].header, T(ui.marketColumns[i].key)) end
+  updateTitle()
   setText("formulaLabel", current_view == "convoys" and T("convoy.note")
     or (current_view == "log" and T("eventlog.footer") or ui.formulaText))
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
@@ -309,19 +378,14 @@ requestConvoysMirror = function()
   setText("statusLabel", T("market.loading"))
 end
 
--- Internal: prida jednu textovu "info" polozku do listu (prazdny stav, nedostupne)
-local function addNoteRow(list, label_name, text)
-  local item = widget.addListItem(list)
-  widget.setText(list .. "." .. item .. "." .. label_name, text)
-end
-
 local function renderConvoys()
   widget.clearListItems("convArea.convList")
   widget.clearListItems("impactArea.impactList")
   convoy_lines = {}
   if convoy_mirror == nil then
     setText("convTradeLabel", "")
-    addNoteRow("convArea.convList", "route", convoy_checked and T("convoy.unavailable") or T("market.loading"))
+    setEmpty("convArea", convoy_checked and T("convoy.unavailable") or T("market.loading"))
+    setEmpty("impactArea", "")
     setText("statusLabel", convoy_checked and T("convoy.unavailable") or T("market.loading"))
     return
   end
@@ -329,9 +393,7 @@ local function renderConvoys()
   local view = sb2_convoy_view.build(convoy_mirror.entries, my_station_id, day, T,
     { station_width = ui.stationWidth, explicit_exports = my_info and my_info.exports or nil })
   setText("convTradeLabel", sb2_convoy_view.tradeLine(view, T))
-  if #view.rows == 0 then
-    addNoteRow("convArea.convList", "route", T("convoy.empty"))
-  end
+  setEmpty("convArea", #view.rows == 0 and T("convoy.empty") or nil)
   for i = 1, #view.rows do
     local r = view.rows[i]
     local item = widget.addListItem("convArea.convList")
@@ -346,9 +408,7 @@ local function renderConvoys()
     convoy_lines[i] = r
   end
   local impact = sb2_convoy_view.impactLines(all_rows, T, itemName)
-  if #impact == 0 then
-    addNoteRow("impactArea.impactList", "item", T("convoy.noImpact"))
-  end
+  setEmpty("impactArea", #impact == 0 and T("convoy.noImpact") or nil)
   for i = 1, #impact do
     local l = impact[i]
     local item = widget.addListItem("impactArea.impactList")
@@ -466,7 +526,7 @@ local function renderLog()
   log_state.shown = {}
   updateLogTexts()
   local function note(text)
-    addNoteRow("logArea.logList", "label", text)
+    setEmpty("logArea", text)
     setText("statusLabel", text)
     setText("causeLabel", "")
   end
@@ -486,7 +546,7 @@ local function renderLog()
     pcall(widget.setImage, base .. ".stripe", string.format(ui.logStripeImage, f.severity))
     log_state.shown[i] = list[i].n
   end
-  if #list == 0 then addNoteRow("logArea.logList", "label", T("eventlog.empty")) end
+  setEmpty("logArea", #list == 0 and T("eventlog.empty") or nil)
   setText("statusLabel", T("eventlog.status", log_state.total, #list)
     .. (log_state.show_convoys and "" or ("  |  " .. T("eventlog.convoysHiddenNote"))))
   renderCause()
@@ -498,7 +558,7 @@ local function renderBosses()
   widget.clearListItems("bossArea.bossList")
   updateLogTexts()
   local function note(text)
-    addNoteRow("bossArea.bossList", "name", text)
+    setEmpty("bossArea", text)
     setText("statusLabel", text)
     setText("formulaLabel", T("eventlog.footer"))
   end
@@ -510,6 +570,7 @@ local function renderBosses()
   if not boss_state.loaded or boss_state.view == nil then return note(T("market.loading")) end
   local view = boss_state.view
   local rows = sb2_boss_overview_view.sorted(view.rows, boss_state.sort, T)
+  setEmpty("bossArea", #rows == 0 and T("bossov.registryError") or nil)
   for i = 1, #rows do
     local f = sb2_boss_overview_view.formatRow(rows[i], T, view.truncated)
     local base = "bossArea.bossList." .. widget.addListItem("bossArea.bossList")
@@ -642,6 +703,13 @@ updateLogTexts = function()
   setText("logOlder", T("eventlog.older"))
   setText("logBosses", boss_state.on and T("eventlog.filterActive", T("bossov.toggle")) or T("bossov.toggle"))
   setText("logSort", T("bossov.sort." .. boss_state.sort))
+  setButtonState("logAll", f == "all", ui.filterImages, ui.filterActiveImages)
+  setButtonState("logMarket", f == "market", ui.filterImages, ui.filterActiveImages)
+  setButtonState("logFactions", f == "factions", ui.filterImages, ui.filterActiveImages)
+  setButtonState("logBounty", f == "bounty", ui.filterImages, ui.filterActiveImages)
+  setButtonState("logBosses", boss_state.on, ui.filterImages, ui.filterActiveImages)
+  setButtonState("logConvoys", log_state.show_convoys, ui.wideImages, ui.wideActiveImages)
+  setButtonState("logHide", log_state.hidden, ui.wideImages, ui.wideActiveImages)
   pcall(widget.setVisible, "logOlder", current_view == "log" and log_state.more and not log_state.hidden
     and not log_state.unavailable and log_state.error_key == nil and not boss_state.on)
 end
@@ -707,26 +775,13 @@ end
 -- ---------------------------------------------------------------------------------------------
 -- Tab row
 -- ---------------------------------------------------------------------------------------------
-local VIEW_WIDGETS = {
-  market = { "changedToggle", "headerLabel", "scrollArea", "formulaLabel", "reasonLabel" },
-  factions = { "facArea", "reasonLabel" },
-  convoys = { "convTradeLabel", "convHdrId", "convHdrRoute", "convHdrCargo", "convHdrStatus", "convHdrArrive",
-    "convArea", "impactHeader", "impactArea", "formulaLabel" },
-  log = { "logAll", "logMarket", "logFactions", "logBounty", "logConvoys", "logHide", "logArea", "causeHeader",
-    "causeLabel", "formulaLabel", "logBosses", "bossArea", "logSort" },
-}
+-- Widgety zaloziek su v pane configu (sb2.viewWidgets, sb2.logRecordWidgets, sb2.logBossWidgets),
+-- aby nahlad rozlozenia (tools/render_pane_preview.py) kreslil presne to iste.
 
 -- Internal: v rezime Prehled bossu sa filtre, zoznam zaznamov a panel pricin skryju, ukaze sa bossArea + zoradenie
 applyLogMode = function()
   if current_view ~= "log" then return end
-  local boss = boss_state.on
-  for _, name in ipairs({ "logAll", "logMarket", "logFactions", "logBounty", "logConvoys", "logArea", "causeHeader",
-    "causeLabel" }) do
-    pcall(widget.setVisible, name, not boss)
-  end
-  pcall(widget.setVisible, "bossArea", boss)
-  pcall(widget.setVisible, "logSort", boss)
-  pcall(widget.setVisible, "logOlder", log_state.more and not log_state.hidden and not boss)
+  applyViewVisibility()
 end
 
 -- Internal: tlacidlo aktivnej zalozky ma svetlejsi obrazok; bez widget.setButtonImages sa aktivna
@@ -742,19 +797,20 @@ updateTabs = function()
 end
 
 applyViewVisibility = function()
-  for _, widgets in pairs(VIEW_WIDGETS) do
-    for i = 1, #widgets do pcall(widget.setVisible, widgets[i], false) end
-  end
-  for widget_name in pairs(ui.categoryButtons) do widget.setVisible(widget_name, current_view == "market") end
-  local shown = VIEW_WIDGETS[current_view]
-  for i = 1, #shown do widget.setVisible(shown[i], true) end
-  widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
+  view_shown = {}
+  for _, name in ipairs(ui.viewWidgets[current_view]) do view_shown[name] = true end
   if current_view == "log" then
-    widget.setVisible("logOlder", log_state.more and not log_state.hidden and not boss_state.on)
-  else
-    widget.setVisible("logOlder", false)
+    local off = boss_state.on and ui.logRecordWidgets or ui.logBossWidgets
+    for _, name in ipairs(off) do view_shown[name] = nil end
   end
-  applyLogMode()
+  for _, widgets in pairs(ui.viewWidgets) do
+    for i = 1, #widgets do
+      local name = widgets[i]
+      if ui.emptyNotes[name] then refreshEmpty(name) else pcall(widget.setVisible, name, view_shown[name] == true) end
+    end
+  end
+  widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
+  widget.setVisible("logOlder", current_view == "log" and log_state.more and not log_state.hidden and not boss_state.on)
 end
 
 -- Internal: naplni zalozku po prepnuti (cache hned, data lazy)
@@ -798,6 +854,7 @@ function init()
   pcall(widget.setVisible, "seedButton", is_admin)
   local pok, hidden = pcall(player.getProperty, ui.eventLogHiddenProperty, false)
   log_state.hidden = pok and hidden == true
+  setEmpty("scrollArea", T("market.loading"))   -- trh este nema riadky: poznamka namiesto prazdneho listu
   applyViewVisibility()
 
   requestBreakdown()

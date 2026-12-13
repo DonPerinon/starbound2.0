@@ -150,3 +150,116 @@ def sprite(rows, body, hole):
 
 write_png(os.path.join(market, "sb2_boss_icon.png"), 16, 16, sprite(SKULL, (214, 206, 188, 255), (30, 24, 28, 255)))
 write_png(os.path.join(market, "sb2_boss_unknown.png"), 16, 16, sprite(QUESTION, (84, 90, 110, 255), (0, 0, 0, 0)))
+
+
+# ---------------------------------------------------------------------------------------------
+# sb2_market window in the vanilla style (2026-12-13, in-game feedback "terrible"):
+# opaque header / body / footer like the vanilla crafting window (blue bands, dark body,
+# framed content well), vanilla-coloured wide buttons, rows, detail boxes. Fully opaque:
+# the old body had alpha 245 and the world showed through. Layout: sb2_market_pane.config.
+# ---------------------------------------------------------------------------------------------
+RIM, BAND, BASE, WELL, BLACK = (28, 79, 111, 255), (15, 49, 69, 255), (40, 40, 45, 255), (20, 20, 20, 255), (0, 0, 0, 255)
+CLEAR = (0, 0, 0, 0)
+PANE_W, HEADER_H, BODY_H, FOOTER_H = 488, 25, 300, 22
+WELL_TOP, WELL_BOTTOM = 300, 48   # gui y of the content well (body spans gui y 22..322)
+
+
+def corner(x, y, w, h, top):
+    """Rounded 2 px corners (transparent outside the window)."""
+    yy = y if top else h - 1 - y
+    return (x in (0, w - 1) and yy in (0, 1)) or (x in (1, w - 2) and yy == 0)
+
+
+def market_header(w, h):
+    def px(x, y):
+        if corner(x, y, w, h, True):
+            return CLEAR
+        if y == 0 or x in (0, w - 1) or (y == 1 and x in (1, w - 2)):
+            return RIM
+        if y == h - 1:
+            return BLACK
+        return BAND
+    return px
+
+
+def market_footer(w, h):
+    def px(x, y):
+        if corner(x, y, w, h, False):
+            return CLEAR
+        if y == h - 1 or x in (0, w - 1) or (y == h - 2 and x in (1, w - 2)):
+            return RIM
+        if y == 0:
+            return BLACK
+        return BAND
+    return px
+
+
+def market_body(w, h):
+    top_row = (FOOTER_H + h) - WELL_TOP          # image row of the well's top edge
+    bottom_row = (FOOTER_H + h) - WELL_BOTTOM - 1
+
+    def px(x, y):
+        if x in (0, w - 1):
+            return RIM
+        if x in (1, w - 2):
+            return BLACK
+        if 4 <= x <= w - 5 and top_row <= y <= bottom_row:
+            if x in (4, w - 5) or y in (top_row, bottom_row):
+                return BLACK
+            return WELL
+        return BASE
+    return px
+
+
+def flat_button(w, h, rim, face, inner, low):
+    """Vanilla button look (interface/button.png): black outline, light top rim, framed face."""
+    def px(x, y):
+        if (x in (0, w - 1)) and (y in (0, h - 1)):
+            return CLEAR
+        if x in (0, w - 1) or y in (0, h - 1):
+            return BLACK
+        if y == 1:
+            return rim
+        if y == h - 2:
+            return low
+        if x in (1, 2, w - 3, w - 2) or y == h - 3:
+            return inner
+        return face
+    return px
+
+
+GREY_BTN = ((147, 147, 149, 255), (38, 38, 38, 255), (81, 84, 87, 255), (39, 42, 43, 255))
+GREY_HOVER = ((193, 193, 197, 255), (81, 84, 87, 255), (147, 147, 149, 255), (81, 84, 87, 255))
+GOLD_BTN = ((193, 161, 0, 255), (112, 93, 0, 255), (160, 133, 0, 255), (73, 61, 0, 255))
+GOLD_HOVER = ((230, 196, 30, 255), (140, 117, 0, 255), (193, 161, 0, 255), (90, 75, 0, 255))
+
+
+def vbuttons(prefix, w, h=14):
+    write_png(prefix + ".png", w, h, flat_button(w, h, *GREY_BTN))
+    write_png(prefix + "_hover.png", w, h, flat_button(w, h, *GREY_HOVER))
+    write_png(prefix + "_press.png", w, h, flat_button(w, h, *GREY_HOVER))
+    write_png(prefix + "_active.png", w, h, flat_button(w, h, *GOLD_BTN))
+    write_png(prefix + "_active_hover.png", w, h, flat_button(w, h, *GOLD_HOVER))
+
+
+def framed(w, h, fill, edge):
+    return lambda x, y: edge if x in (0, w - 1) or y in (0, h - 1) else fill
+
+
+def list_row(w, h, selected):
+    fill = (52, 66, 84, 255) if selected else (32, 32, 36, 255)
+    edge = (110, 150, 190, 255) if selected else (46, 46, 52, 255)
+    return framed(w, h, fill, edge)
+
+
+write_png(os.path.join(market, "sb2_market_header.png"), PANE_W, HEADER_H, market_header(PANE_W, HEADER_H))
+write_png(os.path.join(market, "sb2_market_body.png"), PANE_W, BODY_H, market_body(PANE_W, BODY_H))
+write_png(os.path.join(market, "sb2_market_footer.png"), PANE_W, FOOTER_H, market_footer(PANE_W, FOOTER_H))
+vbuttons(os.path.join(market, "sb2_btn_wide"), 120)
+vbuttons(os.path.join(market, "sb2_btn_toggle"), 86)
+for name, w, h in (("sb2_row", 462, 13), ("sb2_row_tall", 462, 24), ("sb2_row_log", 250, 24)):
+    write_png(os.path.join(market, name + ".png"), w, h, list_row(w, h, False))
+    write_png(os.path.join(market, name + "_selected.png"), w, h, list_row(w, h, True))
+write_png(os.path.join(market, "sb2_colhdr.png"), 462, 12, framed(462, 12, (44, 44, 50, 255), (56, 56, 62, 255)))
+write_png(os.path.join(market, "sb2_detail_box.png"), 472, 46, framed(472, 46, (14, 14, 16, 255), (64, 64, 70, 255)))
+write_png(os.path.join(market, "sb2_cause_box.png"), 206, 212, framed(206, 212, (14, 14, 16, 255), (64, 64, 70, 255)))
