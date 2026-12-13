@@ -22,7 +22,7 @@ from local_dev import find_starbound  # noqa: E402
 
 MODS = {"sb2": "mod", "sb2_history": "mod_history", "sb2_fu_cs": "mod_fu_cs"}
 EXCLUDE_DIRS = {"tests", "__pycache__"}
-EXCLUDE_FILES = {".generated_by_sb2_fu_i18n", "README.md"}
+EXCLUDE_FILES = {".generated_by_sb2_fu_i18n", ".generated_layout_patches", "README.md"}
 
 
 def run(cmd, quiet=False):

@@ -1,0 +1,35 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/techScrollArea/children/techList/schema/listTemplate/techName/position",
+   "value": [
+    25,
+    6
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/techScrollArea/children/techList/schema/listTemplate/techName/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/techScrollArea/children/techList/schema/listTemplate/techName/position",
+   "value": [
+    25,
+    11
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/techScrollArea/children/techList/schema/listTemplate/techName/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/techScrollArea/children/techList/schema/listTemplate/techName/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

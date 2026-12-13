@@ -1,0 +1,68 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/specialsScrollList/children/itemList/schema/listTemplate/name/position",
+   "value": [
+    25,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/specialsScrollList/children/itemList/schema/listTemplate/name/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/specialsScrollList/children/itemList/schema/listTemplate/name/position",
+   "value": [
+    25,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/specialsScrollList/children/itemList/schema/listTemplate/name/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/specialsScrollList/children/itemList/schema/listTemplate/name/lineSpacing",
+   "value": 1.0
+  }
+ ],
+ [
+  {
+   "op": "test",
+   "path": "/gui/shopScrollList/children/itemList/schema/listTemplate/name/position",
+   "value": [
+    24,
+    10
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/shopScrollList/children/itemList/schema/listTemplate/name/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/shopScrollList/children/itemList/schema/listTemplate/name/position",
+   "value": [
+    24,
+    18
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/shopScrollList/children/itemList/schema/listTemplate/name/vAnchor",
+   "value": "top"
+  },
+  {
+   "op": "add",
+   "path": "/gui/shopScrollList/children/itemList/schema/listTemplate/name/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

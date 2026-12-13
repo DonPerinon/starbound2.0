@@ -1,0 +1,101 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    25,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    25,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/lineSpacing",
+   "value": 1.0
+  }
+ ],
+ [
+  {
+   "op": "test",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    25,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    25,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemName/lineSpacing",
+   "value": 1.0
+  }
+ ],
+ [
+  {
+   "op": "test",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemCost/position",
+   "value": [
+    152,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemCost/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemCost/position",
+   "value": [
+    152,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemCost/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/costScrollArea/children/itemList/schema/listTemplate/itemCost/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

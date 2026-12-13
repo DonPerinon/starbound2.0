@@ -83,3 +83,16 @@ starou kópiou bez `sb2_fu_cs` riadkov, skopíruj nový originál, znovu aplikuj
 skontroluj `grep -n 'setText\|textTyper.init' <originál>` na nové texty natvrdo, doplň kľúče do `ui.config`
 a aktualizuj SHA1 tu aj v hlavičke kópie. Originály majú CRLF, kópie LF (SHA1 sa počíta z originálu).
 Overenie syntaxe: `lupa.lua54` `load()` nad každou kópiou (lupa 5.5 hlási `const` slučku pri `newSail.lua`, 5.1 nie).
+
+## Ručne generované: rozloženie riadkov zoznamov (`**/*.patch1`) a obrázok „NOVÉ“
+
+`*.patch1` (170 súborov, zoznam v `.generated_layout_patches`) píše
+`python tools/fu_i18n/list_layout.py --write` z rozbalených assetov vanilla/FU/Arcana/Elithian; sú v gite,
+lebo assety v repozitári nie sú. Opravujú labely názvov v šablónach zoznamov (crafting, obchody,
+stanica), aby sa dvojriadkový český názov zmestil do riadku. OpenStarbound číta `.patch0`–`.patch9`
+popri `.patch` (`source/base/StarAssets.cpp`), takže nekolidujú s vygenerovaným textovým patchom;
+vanilla Starbound ich ignoruje. Po update FU spusti `--write` znova a commitni zmeny.
+
+`interface/crafting/new.png` je kópia vanilla odznaku „NEW“ (32×9) s nápisom „NOVÉ“, prekreslená
+po pixeloch (rovnaké farby, čiarka nad É v svetlom pruhu). Prepisuje vanilla obrázok celý; FU ho nemá.
+

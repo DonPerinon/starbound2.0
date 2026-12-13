@@ -1,0 +1,35 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    25,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    25,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/itemScrollArea/children/itemList/schema/listTemplate/itemName/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

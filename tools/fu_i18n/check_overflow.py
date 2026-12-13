@@ -14,6 +14,12 @@ For every translated table entry that sits in a GUI widget (label `value`, butto
           (not in a scroll area, where more lines just scroll)
   ratio   no width derivable: cs is `--ratio` times wider than en (and 12+ px wider)
 
+  --lists  labels of list templates (crafting / shop / station rows, see list_layout.py)
+          that show item names: every item `shortdescription` of the tables is wrapped
+          at the label's wrapWidth and compared with the lines that fit the row (after
+          the mod_fu_cs .patch1 layout fix); prints how many names wrap to 2 / 3+ lines
+          in en and cs and lists the cs names that do not fit (en does)
+
 A widget is reported only when the cs text does not fit and the en text does, so
 layouts the heuristic misreads (en would overflow too) are left out; `--all`
 lists them as well. Widths are in GUI pixels (interface scale 1).
@@ -22,10 +28,13 @@ lists them as well. Widths are in GUI pixels (interface scale 1).
   python3 tools/fu_i18n/check_overflow.py --top 30
   python3 tools/fu_i18n/check_overflow.py --json out.json  (or --json - for stdout)
   python3 tools/fu_i18n/check_overflow.py --table translations/vanilla_cs.json --root vanilla=../sb_vanilla_unpacked
+  python3 tools/fu_i18n/check_overflow.py --lists [--top 40]
 
 Asset roots default to <repo>/../<name>_unpacked or ~/<name>_unpacked
 (fu_unpacked, sb_vanilla_unpacked, arcana_unpacked, elithian_unpacked); the font
-is hobo.ttf in the vanilla root (override with --font). Needs Pillow for the font.
+is the engine fork's hobo.ttf (<repo>/../openstarbound/assets/opensb/hobo.ttf or
+~/openstarbound/..., the game loads it over the base one; its glyphs are 0-4 px narrower
+per name), else hobo.ttf in the vanilla root (override with --font). Needs Pillow.
 """
 import argparse, json, os, re, sys, unicodedata
 
@@ -53,6 +62,7 @@ class Measurer:
         self.font_path = font_path
         self._fonts = {}
         self._notdef = {}
+        self._widths = {}
 
     def _font(self, size):
         if size not in self._fonts:
@@ -65,6 +75,12 @@ class Measurer:
         return ch.isspace() or bytes(font.getmask(ch)) != self._notdef[size]
 
     def line_width(self, line, size):
+        key = (line, size)
+        if key not in self._widths:
+            self._widths[key] = self._line_width(line, size)
+        return self._widths[key]
+
+    def _line_width(self, line, size):
         if self.font_path is None:
             return 5 * len(line) * size / DEFAULT_FONT_SIZE
         font = self._font(size)
@@ -399,6 +415,92 @@ def check_entry(assets, measure, root_name, key, entry, lang, ratio):
     return f
 
 
+# ---------------------------------------------------------------- list rows
+
+# assets whose shortdescription is an item / object name (what crafting and shop lists show)
+ITEM_EXT = (".item", ".object", ".consumable", ".matitem", ".liquitem", ".thrownitem", ".activeitem",
+            ".augment", ".back", ".chest", ".head", ".legs", ".beamaxe", ".harvestingtool",
+            ".miningtool", ".flashlight", ".instrument", ".painttool", ".wiretool", ".tillingtool",
+            ".inspectiontool", ".currency", ".codexitem")
+NAME_KEYS = ("itemName", "name", "title")
+
+
+def item_names(tables):
+    """{key: (en, cs)} of item names; an earlier table wins on the same key (as in build)."""
+    names = {}
+    for _, table_path in tables:
+        table = json.load(open(table_path, encoding="utf-8"))
+        lang = table.get("language", "cs")
+        for key, e in table["entries"].items():
+            asset, _, pointer = key.partition("|")
+            if pointer != "/shortdescription" or not asset.lower().endswith(ITEM_EXT) or key in names:
+                continue
+            en, cs = e.get("en") or "", e.get(lang) or ""
+            if en.strip() and cs.strip() and e.get("status") in ("done", "draft"):
+                names[key] = (en, cs)
+    return names
+
+
+def shows_item_names(entry):
+    """A name label in a row with an item slot (the S.A.I.L. mission / crew lists also call
+    their label itemName, but show no items)."""
+    tmpl = entry.get("template") or {}
+    has_slot = any(isinstance(w, dict) and w.get("type") == "itemslot" for w in tmpl.values())
+    return has_slot and entry["key"] in NAME_KEYS
+
+
+def run_lists(tables, roots, font, top=0):
+    """Wrap statistics of item names in list rows; returns (report text, data dict)."""
+    import list_layout
+    measure = Measurer(font)
+    found = [e for e in list_layout.scan(roots) if shows_item_names(e)]
+    names = item_names(tables)
+    groups = {}
+    for e in found:
+        fs = font_size(e["label"])
+        fs_before, ls_before, va_before = list_layout.label_style(e["label"])
+        pos = e["label"].get("position")
+        before = list_layout.max_lines(pos[1], va_before, fs_before, ls_before, e["row_h"]) \
+            if isinstance(pos, list) and len(pos) == 2 else 0
+        g = (e["label"]["wrapWidth"], fs, before, list_layout.fitting_lines(e))
+        groups.setdefault(g, []).append(e["asset"])
+    out, data = [], {"names": len(names), "groups": []}
+    for (wrap, fs, before, after), assets in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        dist = {"en": {}, "cs": {}}
+        bad = []
+        for key, (en, cs) in names.items():
+            en_l, cs_l = measure.lines(en, fs, wrap), measure.lines(cs, fs, wrap)
+            for lang, n in (("en", en_l), ("cs", cs_l)):
+                b = str(min(n, 3)) if n < 3 else "3+"
+                dist[lang][b] = dist[lang].get(b, 0) + 1
+            if cs_l > after and en_l <= after:
+                bad.append((cs_l, round(measure.width(cs, fs)), cs, en, key))
+        bad.sort(key=lambda b: (-b[0], -b[1], b[2]))
+        fmt = lambda d: "  ".join(f"{k} line{'s' if k != '1' else ''}: {d.get(k, 0)}" for k in ("1", "2", "3+"))
+        out.append(f"wrapWidth {wrap}, font {fs}: {len(assets)} list(s), e.g. {', '.join(sorted(set(assets))[:3])}")
+        out.append(f"  rows fit {before} line(s) as shipped, {after} with the mod_fu_cs layout patch")
+        out.append(f"  en  {fmt(dist['en'])}")
+        out.append(f"  cs  {fmt(dist['cs'])}")
+        out.append(f"  cs names that do not fit ({len(bad)}, en fits):")
+        for cs_l, w, cs, en, key in (bad[:top] if top else bad):
+            out.append(f"    {cs_l} lines {w:4} px  {cs}  ({en})  {key}")
+        data["groups"].append({"wrapWidth": wrap, "font_size": fs, "lists": sorted(set(assets)),
+                               "fit_before": before, "fit_after": after, "lines": dist,
+                               "not_fitting": [{"lines": b[0], "width": b[1], "cs": b[2], "en": b[3], "key": b[4]}
+                                               for b in bad]})
+    out.append(f"\nitem names: {len(names)}  list labels with item names: {len(found)}")
+    return "\n".join(out) + "\n", data
+
+
+def default_font(roots):
+    """The font the game draws with: the fork's opensb hobo.ttf, else the base game's."""
+    for base in (os.path.join(REPO, ".."), os.path.expanduser("~")):
+        cand = os.path.join(base, "openstarbound", "assets", "opensb", "hobo.ttf")
+        if os.path.isfile(cand):
+            return os.path.abspath(cand)
+    return os.path.join(roots["vanilla"], "hobo.ttf") if "vanilla" in roots else None
+
+
 def default_roots():
     roots = {}
     for name, d in ROOT_DIRS.items():
@@ -452,11 +554,12 @@ def main(argv=None):
     ap.add_argument("--table", action="append", default=[],
                     help="table json (repeatable; name from file: fu/vanilla/arcana/elithian_cs.json); default all four")
     ap.add_argument("--root", action="append", default=[], help="name=dir of unpacked assets (repeatable)")
-    ap.add_argument("--font", help="path to hobo.ttf (default <vanilla root>/hobo.ttf)")
+    ap.add_argument("--font", help="path to hobo.ttf (default: the fork's opensb hobo.ttf, else <vanilla root>/hobo.ttf)")
     ap.add_argument("--top", type=int, default=0, help="show only the N worst")
     ap.add_argument("--json", help="write findings as JSON to this file ('-' = stdout)")
     ap.add_argument("--ratio", type=float, default=1.5, help="cs/en width factor when no width is known")
     ap.add_argument("--all", action="store_true", help="also list widgets where en overflows too")
+    ap.add_argument("--lists", action="store_true", help="wrap statistics of item names in list rows")
     a = ap.parse_args(argv)
 
     roots = default_roots()
@@ -467,12 +570,24 @@ def main(argv=None):
     for t in a.table or [os.path.join(REPO, "translations", f) for f in TABLES.values()]:
         name = next((n for n, f in TABLES.items() if os.path.basename(t) == f), os.path.basename(t).split("_")[0])
         tables.append((name, t))
-    font = a.font or (os.path.join(roots["vanilla"], "hobo.ttf") if "vanilla" in roots else None)
+    font = a.font or default_font(roots)
     if not font or not os.path.isfile(font):
         sys.exit("hobo.ttf not found; pass --font or --root vanilla=<unpacked base assets>")
     missing = [n for n, _ in tables if n not in roots]
     if missing:
         print("warning: no unpacked assets for " + ", ".join(missing) + " (use --root name=dir)", file=sys.stderr)
+
+    if a.lists:
+        text, data = run_lists(tables, roots, font, a.top)
+        if a.json:
+            out = json.dumps(data, ensure_ascii=False, indent=1)
+            if a.json == "-":
+                sys.stdout.buffer.write(out.encode("utf-8") + b"\n")
+                return 0
+            with open(a.json, "w", encoding="utf-8") as fh:
+                fh.write(out + "\n")
+        sys.stdout.buffer.write(text.encode("utf-8"))
+        return 0
 
     findings, checked = run(tables, roots, font, a.ratio, a.all)
     shown = findings[: a.top] if a.top else findings

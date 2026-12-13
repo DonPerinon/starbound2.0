@@ -1,0 +1,35 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/bossPane/children/bossArea/children/bossList/schema/listTemplate/name/position",
+   "value": [
+    55,
+    12
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/bossPane/children/bossArea/children/bossList/schema/listTemplate/name/vAnchor",
+   "value": "top"
+  },
+  {
+   "op": "replace",
+   "path": "/gui/bossPane/children/bossArea/children/bossList/schema/listTemplate/name/position",
+   "value": [
+    55,
+    8
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/bossPane/children/bossArea/children/bossList/schema/listTemplate/name/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/bossPane/children/bossArea/children/bossList/schema/listTemplate/name/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]
