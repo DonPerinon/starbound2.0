@@ -9,6 +9,7 @@
 --   sb2.host.register  pane -> host (player id)   { station_id, info } -> status reply
 --   sb2.host.status    pane -> host               { station_id } -> status reply
 --   sb2.host.getFactions pane -> host             {} -> { ok, day, state, stations }
+--   sb2.host.mirror    pane -> host (player id)   { station_id } -> { ok, source="mirror", seq, day, state, stations, station } | { ok=false, reason }
 -- Used by: sb2_host_core, sb2_station_agent, sb2_market (object), sb2_market_pane
 -- Performance: cold path
 -- Lua 5.1 striktne.
@@ -34,6 +35,7 @@ sb2_host_protocol.MSG = {
   register = "sb2.host.register",
   status = "sb2.host.status",
   factions = "sb2.host.getFactions",
+  mirror = "sb2.host.mirror",
 }
 -- Spravy hosta hraca <-> serverovy universe kontext (OpenStarbound, sb2_universe_host):
 --   status    {} -> { ok, context="universe", since, day, backend, uid, protocol, awaiting_migration }
@@ -48,6 +50,18 @@ sb2_host_protocol.UMSG = {
   relayHello = "sb2.universe.relayHello",
   relayCommit = "sb2.universe.relayCommit",
   migrate = "sb2.universe.migrate",
+  mirrorResync = "sb2.universe.mirrorResync",
+}
+-- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
+-- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.
+--   full   { v, epoch, seq, kind="full", day, part, parts, more, set = {kluc = hodnota}, truncated? }
+--   delta  { v, epoch, seq, kind="delta", day, part, parts, more, set?, del? = {kluc} }
+--   reset  { v, epoch, seq, reason, parts? }   (marker "potrebny resync")
+-- resync (klient -> server, UMSG.mirrorResync): { client_id, reason, seq, epoch } -> { ok, seq, parts } | { ok=false, reason }
+sb2_host_protocol.MIRROR = {
+  full = "sb2.mirror.full",
+  delta = "sb2.mirror.delta",
+  reset = "sb2.mirror.reset",
 }
 -- reason v odpovedi player hosta: "stav je na serveri, posli to isste cez UMSG" (pane)
 sb2_host_protocol.REASON_USE_UNIVERSE = "use_universe"
@@ -57,6 +71,9 @@ local NUMBER_FIELDS = {
   hello_after_warp_seconds = 0, request_timeout_seconds = 0.0001, retry_seconds = 0.0001,
   autosave_seconds = 0.0001, universe_id_length = 4, agent_default_base_price = 0.0001,
   probe_timeout_seconds = 0.0001, migration_grace_seconds = 0,
+  mirror_throttle_seconds = 0, mirror_max_delta_parts = 1, mirror_max_full_parts = 1,
+  mirror_resync_cooldown_seconds = 0.0001, mirror_initial_wait_seconds = 0,
+  mirror_server_resync_cooldown_seconds = 0,
 }
 local MOD_STORAGE_HARD_LIMIT = 4194304  -- engine konstanta (StarModStorage.hpp), zhodna so sb2_storage
 
@@ -75,6 +92,12 @@ function sb2_host_protocol.validateConfig(cfg)
   sb2_util.require(type(cfg.mod_storage_soft_limit_bytes) == "number" and cfg.mod_storage_soft_limit_bytes >= 1024
     and cfg.mod_storage_soft_limit_bytes <= MOD_STORAGE_HARD_LIMIT and cfg.mod_storage_soft_limit_bytes == math.floor(cfg.mod_storage_soft_limit_bytes),
     "host config: 'mod_storage_soft_limit_bytes' must be an integer in 1024.." .. MOD_STORAGE_HARD_LIMIT)
+  -- co-op zrkadlo (sb2_mirror): limit spravy musi byt pod broadcastMaxBytes enginu (65536)
+  sb2_util.require(_isInt(cfg.mirror_max_bytes) and cfg.mirror_max_bytes >= 1024 and cfg.mirror_max_bytes <= 65536,
+    "host config: 'mirror_max_bytes' must be an integer in 1024..65536")
+  sb2_util.require(_isInt(cfg.mirror_max_delta_parts) and _isInt(cfg.mirror_max_full_parts),
+    "host config: mirror_max_delta_parts / mirror_max_full_parts must be integers")
+  sb2_util.require(type(cfg.mirror_enabled) == "boolean", "host config: 'mirror_enabled' must be a boolean")
   sb2_util.require(cfg.universe_id_length <= 32, "host config: universe_id_length must be <= 32")
   sb2_util.require(_nonEmpty(cfg.agent_unique_id), "host config: agent_unique_id must be a non-empty string")
   sb2_util.require(_nonEmpty(cfg.agent_uid_property), "host config: agent_uid_property must be a non-empty string")
