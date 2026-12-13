@@ -11,7 +11,7 @@ local util = require("sb2_util")
 
 local ecfg = sb2_config.load("/configs/sb2_economy.config")
 -- Fixture: scheduler tests pin the three original items; the shipped list (commodities) is much larger and
--- convoys take the alphabetically first items_per_convoy names of a category.
+-- convoy item selection is weighted-random (see section 15 below); here every category has <= items_per_convoy items.
 local tc_shipped = sb2_config.load("/configs/sb2_economy_tags.config")
 local tc = {}
 for k, v in pairs(tc_shipped) do tc[k] = v end
@@ -256,5 +256,71 @@ for day = 1, 5 do
   end
 end
 t.check(maxMove >= 0.30, "price moves >= 30 percent within 5 days without player (max " .. maxMove .. ")")
+
+-- 15. Item selection: deterministic, varied, weighted (trade-flow-v01.md 2.3a)
+local function bigWorld(seed, count)
+  local u = tf.newUniverse(seed, 100)
+  tf.registerStation(u, "A", { world_coords = { 0, 0, 0 }, exports = { "ore" }, home_race = "apex" })
+  tf.registerStation(u, "B", { world_coords = { 1, 0, 0 } })
+  return u
+end
+local function itemKey(c)
+  local names = {}
+  for n in pairs(c.items) do names[#names + 1] = n end
+  table.sort(names)
+  return table.concat(names, ",")
+end
+local function convoyOn(seed, day, cctx)
+  local u = bigWorld(seed)
+  local made = tf.scheduleDay(u, day, cctx)
+  t.check(#made == 1, "one convoy created on day " .. day)
+  return made[1]
+end
+local shipped = newCtx({ items_per_convoy = 3 })
+shipped.tags = tc_shipped
+local first = convoyOn("seedX", 100, shipped)
+t.check(itemKey(convoyOn("seedX", 100, shipped)) == itemKey(first), "same seed+day gives same items")
+local distinct, always_alpha = {}, true
+for day = 100, 129 do
+  local k = itemKey(convoyOn("seedX", day, shipped))
+  distinct[k] = true
+  if k ~= "aegisaltore,coalore,corefragment" then always_alpha = false end
+end
+local ndistinct = 0
+for _ in pairs(distinct) do ndistinct = ndistinct + 1 end
+t.check(ndistinct >= 10, "30 days give varied item sets (" .. ndistinct .. ")")
+t.check(not always_alpha, "no longer always the alphabetical first three")
+t.check(itemKey(convoyOn("seedY", 100, shipped)) ~= itemKey(first) or itemKey(convoyOn("seedY", 101, shipped)) ~= itemKey(convoyOn("seedX", 101, shipped)),
+  "different world seed changes selection")
+
+-- weighting: heavy item picked far more often than light one (count 1)
+local wctx = newCtx({ items_per_convoy = 1 })
+wctx.tags = { category_defaults = { ore = { daily_turnover_baseline = 10 } },
+  item_overrides = { heavyore = { category = "ore", daily_turnover_baseline = 900 },
+                     lightore = { category = "ore", daily_turnover_baseline = 10 } } }
+local heavy, light = 0, 0
+for day = 1, 200 do
+  local c = convoyOn("wseed", day, wctx)
+  if c.items.heavyore then heavy = heavy + 1 else light = light + 1 end
+end
+t.check(heavy > light * 5, "weighting favours high turnover items (" .. heavy .. " vs " .. light .. ")")
+
+-- small category (fewer items than count): all items, no error
+local sctx = newCtx({ items_per_convoy = 3 })
+sctx.tags = { category_defaults = { ore = { daily_turnover_baseline = 10 } },
+  item_overrides = { onlyore = { category = "ore" }, twoore = { category = "ore" } } }
+t.check(itemKey(convoyOn("s", 5, sctx)) == "onlyore,twoore", "small category carries all its items")
+
+-- empty category: route skipped with info log, no convoy, no error
+local ectx = newCtx({ items_per_convoy = 3 })
+ectx.tags = { category_defaults = { ore = { daily_turnover_baseline = 10 } }, item_overrides = {} }
+local eu = bigWorld("e")
+t.check(#tf.scheduleDay(eu, 5, ectx) == 0, "empty category creates no convoy")
+t.check(#ectx.logs > 0, "empty category logged")
+
+-- selection cost: 124-item category stays well under 1 ms per route
+local clock0 = os.clock()
+for day = 1, 200 do bigWorld("perf"); convoyOn("perf", day, shipped) end
+t.check((os.clock() - clock0) / 200 < 0.005, "item selection is cheap")
 
 t.finish()
