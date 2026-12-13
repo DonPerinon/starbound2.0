@@ -124,7 +124,7 @@ Notes:
 - `scanTaxonomyDrift` checks (on a sorted sample of 20 overrides) whether an override item still carries its
   category as a tag; an override into a category the item has no tag for counts as drift. It is advisory and not
   wired to anything yet.
-- **Not wired:** the merchant hook that calls `resolveCategory` for real merchant items is milestone M6. Today only
+- **Wired since M6 (PR #8)**, see `docs/merchant-hook.md`; the note below is historical. Before M6 only
   the terminal's admin "Seed demo" (which builds a demo market from `item_overrides`) and the convoy fallback above
   read this config in-game. Which item config field supplies the item's tag list is decided with M6.
 
@@ -166,7 +166,7 @@ There is no market config file yet. What exists:
 |---|---|---|
 | Station id | `sb2_market` object parameter `sb2_station_id` (string); else derived from `world.id()`. Characters outside `[A-Za-z0-9_-]` become `_`. | Yes: place the object with a parameter, or ship an object that sets it. One station = one world in v0.1. |
 | System key | `system_<x>_<y>_<z>` from celestial coordinates (`sb2_station.systemKey`). | Fixed format. |
-| Station record in universe state | `world_coords`, `system_key`, `home_race`, `exports` (list of categories), `export_items` (category -> list of item ids), passed to `sb2_trade_flow.registerStation`. | **Not wired**: filled by engine glue (M5/M6), there is no JSON source for exports yet. |
+| Station record in universe state | `world_coords`, `system_key`, `home_race`, `exports` (list of categories), `export_items` (category -> list of item ids), passed to `sb2_trade_flow.registerStation`. | **Wired** (M7, PR #14): a registration without `exports` gets 2 categories assigned deterministically from the world seed (`sb2_trade_flow.assignExports`, `exports_source = "assigned"`); explicit exports are kept (`"explicit"`). There is no JSON source for per-station exports yet. |
 | `station_specialization` local modifier | Always `1.0` in `sb2_market_state.ensureItem`. | **Not wired**: nothing sets it yet. |
 | Base price | Passed in by the caller (merchant hook, M6). SB2 never rewrites FU prices. | Not configurable in SB2. |
 

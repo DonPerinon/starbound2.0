@@ -99,6 +99,6 @@ Pozri popis PR. Test: `mod/tests/sb2_auto_station_test.lua`.
 
 1. Prvé otvorenie na FU cenách, ekonomické ceny po prvom doručení (desiatky sekúnd).
 2. Hráč musí byť online a mať host script (žiadosť ide cez neho); obchodník otvorený cez iný mechanizmus ako hráč (bez `sourceId`) nič nepožiada.
-3. `exports` auto stanice = `default_station_info` (ore) až do vyriešenia Q3 (kategórie z inventára obchodníka, trade-flow 2.5).
+3. `exports` auto stanice priradí host deterministicky zo seedu (2 kategórie, `sb2_trade_flow.assignExports`, M7 PR #14); `default_station_info` už exports nemá. Kategórie z inventára obchodníka (trade-flow 2.5) ostávajú otvorené.
 4. Zoznam sledovaných komodít je zatiaľ `item_overrides` (iný agent ho rozširuje).
 5. Ak stagehand zmizne (reset sveta), po `retry_seconds` ho pri otvorení obchodníka hook založí znova.
