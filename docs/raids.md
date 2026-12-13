@@ -480,6 +480,23 @@ Mimo rozsahu vo všetkých fázach: obliehacie stroje ničiace stavby, trvalé s
 
 ## 14. Otvorené otázky pre autora
 
+**Rozhodnutia autora (2026-12-13): prijaté navrhnuté odpovede.** Kde návrh nemal jednoznačnú odpoveď, je doplnená voľba pri prijatí (označené *); autor ju môže zmeniť.
+
+| # | Rozhodnutie |
+|---|---|
+| 1 | vlastné nepriateľstvo `hostility[frakcia]` hneď, zlúčiť s 05 Standing, keď vznikne |
+| 2 | neutrálna osada* nestráca nič okrem odmien viazaných na nájazdy (kořisť veliteľa, bonus vplyvu za obranu) |
+| 3 | hráčske lode a `playerstation` až vo fáze D |
+| 4 | fáza B stačí so zámkom dlaždíc aj pre hráčov (max 10 min); F10 je vylepšenie pre fázu D, nie podmienka |
+| 5 | systémový trest stačí; opt-in „sklad kolónie“ až vo fáze D |
+| 6 | 1 nájazd naraz, min. 3 dni medzi nájazdmi |
+| 7 | boss-veliteľ až vo fáze C |
+| 8 | áno, fázy A+B do v1.0 (roadmapa upravená) |
+| 9 | áno*, odrazený nájazd mierne zvýši nepriateľstvo (pomsta), so stropom |
+
+Pôvodné znenie otázok:
+
+
 1. **Hostility vs. Standing (05)**: vlastné číslo nepriateľstva v tomto module (návrh pre fázu A), alebo počkať na 05 a čítať záporný standing? Odporúčanie: vlastné číslo, pri 05 zlúčiť.
 2. **Opt-in cez listinu**: súhlasíš, že prepadnúť sa dá iba svet s `sb2_colony_charter` (alebo Trade Post Core) a že ho hráč môže prepnúť na „neutrálnu osadu“? Má neutrálna osada niečo stratiť, alebo je to čistý vypínač?
 3. **Lode a `playerstation`**: nechať mimo do fázy D (návrh), alebo chceš nájazdy aj na hráčsku vesmírnu stanicu skôr?

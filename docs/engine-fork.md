@@ -37,6 +37,9 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 
 | F8 | Hook pre tlačidlá modov v okne Options (`scriptPaneButtons`) a voľba jazyka `sb2Language` čítaná cez `assets.getConfiguration` | implementované vo forku (PR DonPerinon/OpenStarbound#3): tlačidlo Jazyk v Options otvára pane `sb2_fu_cs_language`, zmena platí po reštarte; použité v `mod_fu_cs` (PR starbound2.0#5) | S | možno |
 | F9 | Export kroniky / denníka udalostí do súboru (Lua callback zapisujúci JSON/text do `storage/exports/`, iba z universe kontextu, s limitom veľkosti) a prípadne konfigurovateľný limit mod storage | engine nemá `io`, kronika „navždy“ (`docs/event-log.md` rozhodnutie 4) potrebuje export mimo mod storage | S | možno |
+| F10 | Ochrana dlaždíc s filtrom zdroja (hráči smú opravovať, nájazdníci nie) | `docs/raids.md` fáza D | S | možno |
+| F11 | Boss health bar pre NPC (veliteľ ako boss) | `docs/bosses.md` | S | možno |
+| F12 | Lua callback smrti monštra/NPC pre universe/world skripty | `docs/bosses.md`, `docs/gang-networks.md` | S | možno |
 | E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
 
 Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.

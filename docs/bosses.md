@@ -384,6 +384,24 @@ Riadky sa do `docs/engine-fork.md` sekcie 3 pridajú až po rozhodnutí autora (
 
 ## 9. Otvorené otázky pre autora
 
+**Rozhodnutia autora (2026-12-13): prijaté navrhnuté odpovede.** Kde návrh nemal jednoznačnú odpoveď, je doplnená voľba pri prijatí (označené *); autor ju môže zmeniť.
+
+| # | Rozhodnutie |
+|---|---|
+| 1 | summon cez položený objekt (oltár) |
+| 2 | farmenie obmedzuje cena receptu + jeden súboj na svete naraz, bez cooldownu sveta |
+| 3 | privolaný Dreadwing neodomyká Penguin Bay |
+| 4 | trofeje ako komodita ekonomiky vo v1.0 |
+| 5 | co-op HP × (1 + 0.5 × (n−1)), max 4 hráči |
+| 6 | funkcia 26 (v0.5, po 25) |
+| 7 | áno: riadky F11 (boss bar pre NPC) a F12 (callback smrti monštra) v `docs/engine-fork.md` |
+| 8 | áno, summon blízko kolónie odmietnuť |
+| 9 | áno*, prvý vlastný boss vo v1.0 viazaný na ekonomiku („Kráľovná škodcov“ pri dlhom hladomore) |
+| 10 | FU sirotu dollboss ako summon až po teste v hre, v2.0+ |
+
+Pôvodné znenie otázok:
+
+
 | # | Otázka | Návrh |
 |---|---|---|
 | 1 | Summon ako položiteľný objekt (beta) alebo spotrebný item v ruke? | objekt (beta štýl, FU sprity existujú) |

@@ -460,6 +460,28 @@ Engine: v0.5 nič nové (vanilla API + F2/F4 + mod storage). Žiadny nový riado
 
 ## 14. Otvorené otázky pre autora
 
+**Rozhodnutia autora (2026-12-13): prijaté navrhnuté odpovede.** Kde návrh nemal jednoznačnú odpoveď, je doplnená voľba pri prijatí (označené *); autor ju môže zmeniť.
+
+| # | Rozhodnutie |
+|---|---|
+| 1 | v0.5, po funkcii 25 a denníku udalostí |
+| 2 | áno, gangy sú konkrétna podoba pirátskej hrozby 07 (heat = súčet tlaku gangov) |
+| 3 | zdieľaný intel pre celú skupinu |
+| 4 | šéf sa odhalí pri ≤ 1 aktívnom poručíkovi |
+| 5 | áno, gangy sa zotavujú (nábor, povýšenia, presuny) |
+| 6 | áno, informátor aj datapad sú vanilla-like |
+| 7 | áno, vlastný strop 4 gang zákaziek |
+| 8 | mená gangov ostávajú po anglicky ako vo vanille |
+| 9 | áno, aditívna zmena `docs/event-log.md` (druhy `gang`, `name`, subjekt `gng:`) pri implementácii |
+| 10 | áno, `gang_warlord` spúšťa odhalenie šéfa, nie Regional Heat (`docs/bosses.md` 3.2 upraviť pri implementácii) |
+| 11 | áno, vanilla bounty v území gangu = fáma |
+| 12 | vo v0.5 iba vendeta |
+| 13 | funkcia 27 |
+| 14 | čísla sú odhady, cieľ ~10 ekonomických dní na rozbitie gangu, kalibrácia v playteste |
+
+Pôvodné znenie otázok:
+
+
 | # | Otázka | Návrh |
 |---|---|---|
 | 1 | Verzia: v0.5 (po 25 a Event Logu), alebo v1.0? | v0.5 jadro, v1.0 combat napojenia (sekcia 12) |
