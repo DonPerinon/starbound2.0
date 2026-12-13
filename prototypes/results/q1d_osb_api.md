@@ -44,6 +44,13 @@ Dôsledky pre `sb2_storage` (pre zadanie 02):
    (`sb2_storage` by mal počítať veľkosť pred zápisom a hlásiť blížiaci sa limit).
 4. `set` nad limit vyhodí chybu a nič nezmení: obaliť do `pcall`, pri chybe `P0`, nie ticho.
 5. `flushModStorage` po dennom kroku: pád hry stratí najviac ~2 s, nie celý deň.
+6. **Volať binding iba z Lua funkcie v našom súbore, nikdy `pcall(root.setModStorage, k, v)`.**
+   Engine určuje mod podľa funkcie, ktorá binding volá priamo (`engine.debugInfo(1, "S")`,
+   `StarRootLuaBindings.cpp:358–363`). Pri `pcall(root.setModStorage, ...)` je volajúci `pcall` (C funkcia,
+   chunk `=[C]`) a volanie skončí chybou `Mod storage is only available to scripts loaded from assets`.
+   Správne: `pcall(function() root.setModStorage(k, v) end)`. Overené v hre na forku 2026-12-12
+   (prvý beh Q1d zlyhal presne takto). To isté platí pre `xpcall`, `coroutine.wrap(root.x)` a podobne.
+   Kandidát na opravu vo forku: preskočiť C rámce pri hľadaní volajúceho (zapísať do `docs/engine-fork.md`).
 
 ## 2. Ďalšie OSB API zo zadania
 
@@ -91,3 +98,34 @@ Dôsledky pre `sb2_storage` (pre zadanie 02):
 
 Odporúčanie: onLoad iba ako voliteľná cesta na OSB, patche ostávajú pre vanillu; prínos je hlavne odolnosť
 voči iným modom, nie výkon.
+
+## 5. Výsledok testu v hre (časť B, tlačidlo [9]), 2026-12-13
+
+Engine: vlastný build forku `DonPerinon/openstarbound` (= upstream `83126b4`), `OpenStarbound Client v0.1.15.1`,
+Windows x86_64, single player, FU 6.5.8 + Arcana + Elithian + naše mody. Vyhodnotenie
+`local_dev.py results`: `prototypes/results/m0_m3_results_20261213-100428.md`.
+
+| Krok | Výsledok | Z logu |
+|---|---|---|
+| AVAILABLE | PASS | `root.setModStorage` existuje |
+| WRITE (svet A = planéta) | PASS | marker zapísaný a prečítaný |
+| LIMIT | PASS | posledná OK 4 090 KB, prvá zlyhala 4 200 KB (= 4 MiB na mod, sedí so zdrojmi) |
+| SCOPE (svet B = loď) | PASS, **SHARED** | marker z planéty prečítaný na lodi |
+| RELOAD (úplný reštart hry) | PASS | `RESTART_DETECTED: yes`, marker aj 1 MB hodnota celé |
+| CLEANUP | PASS | `removed=4 failed=0`, súbor `modstorage/sb2_q1_q2_storage_test.json` má 2 B |
+
+Prvý beh (2026-12-12) zlyhal na `WRITE: FAIL ... only available to scripts loaded from assets`, príčina a oprava
+sú v časti 1, bod 6. Po oprave prešli všetky kroky.
+
+Pozorovanie: Smart App Control (Windows 11) blokuje nepodpísaný vlastný build (`SDL3.dll`, `game_tests.exe`);
+autor ho vypol. Fork aj vanilla používajú Steam ID 211820, preto nesmú bežať naraz (Steam inak odmietne Play).
+
+### Čo z toho plynie pre S-D (zadanie 02)
+
+- S-D je použiteľný: jeden spoločný stav galaxie pre všetky svety, prežije reštart, zápis je atomický.
+- 4 MiB je limit **uložených údajov modu**, nie veľkosti modu (assety FU majú 720 MB a limit nemajú).
+  Odhad: stanica 5–20 KB, teda rádovo 200–800 staníc; treba strop na históriu cien a schránky.
+  Keď to nebude stačiť: veľké a vzdialené časti nechať v `world.setProperty` (S-B, bez limitu do 5 MB/svet),
+  alebo zvýšiť konštantu limitu vo forku (`StarModStorage.cpp`, riadok v `docs/engine-fork.md` sekcia 3).
+- Neoverené v hre: co-op (zápis z klientskeho skriptu hosťa ide na jeho počítač) a poškodený súbor
+  (načíta sa ako prázdny, viď časť 1).

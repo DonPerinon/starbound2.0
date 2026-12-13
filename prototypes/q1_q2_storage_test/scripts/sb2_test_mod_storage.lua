@@ -66,21 +66,25 @@ local function payload(kb, salt)
   return string.sub(s, 1, n)
 end
 
+-- The engine picks the mod from the Lua function that calls the binding directly
+-- (debugInfo level 1). pcall(root.getModStorage, key) makes pcall (a C function) the
+-- caller and fails with "only available to scripts loaded from assets", so every call
+-- goes through a closure defined in this file.
 local function get(key)
-  local ok, v = pcall(root.getModStorage, key)
+  local ok, v = pcall(function() return root.getModStorage(key) end)
   if not ok then return nil, tostring(v) end
   return v, nil
 end
 
 local function set(key, value)
-  local ok, err = pcall(root.setModStorage, key, value)
+  local ok, err = pcall(function() root.setModStorage(key, value) end)
   if not ok then return false, tostring(err) end
   return true, nil
 end
 
 local function flush()
   if type(root.flushModStorage) == "function" then
-    local ok, err = pcall(root.flushModStorage)
+    local ok, err = pcall(function() root.flushModStorage() end)
     log("FLUSH: " .. (ok and "ok" or ("error " .. tostring(err))))
   else
     log("FLUSH: root.flushModStorage missing")
@@ -154,7 +158,7 @@ local function cleanup()
   local removed, failed = 0, 0
   local keys = {}
   if type(root.modStorageKeys) == "function" then
-    local ok, list = pcall(root.modStorageKeys)
+    local ok, list = pcall(function() return root.modStorageKeys() end)
     if ok and type(list) == "table" then keys = list end
   end
   for _, k in ipairs({KEY_STAGE, KEY_MARKER, KEY_SWEEP, KEY_KEEP}) do keys[#keys + 1] = k end
