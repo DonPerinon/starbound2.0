@@ -16876,7 +16876,7 @@
    "status": "draft"
   },
   "/interface/catalystfuelrefinery/refinery.config|/gui/windowtitle/subtitle": {
-   "cs": "  ^#b9b5b2;Rafinuje palivo pro mecha",
+   "cs": "  ^#b9b5b2;Rafinuje palivo mechů",
    "en": "  ^#b9b5b2;Refines mech fuel",
    "status": "draft"
   },
@@ -16896,7 +16896,7 @@
    "status": "draft"
   },
   "/interface/chests/cdx/chest1.config|/gui/openCodex/caption": {
-   "cs": "Přidat do kodexu",
+   "cs": "Do kodexu",
    "en": "Add To Codex",
    "status": "draft"
   },
@@ -18061,7 +18061,7 @@
    "status": "draft"
   },
   "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/helpLabel/value": {
-   "cs": "^yellow;Režim nápovědy^reset;:",
+   "cs": "^yellow;Nápověda^reset;:",
    "en": "^yellow;Help Mode^reset;:",
    "status": "draft"
   },
@@ -18206,7 +18206,7 @@
    "status": "draft"
   },
   "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/leaveOneItemMode/caption": {
-   "cs": "Nechat jeden",
+   "cs": "Nechat 1",
    "en": "Leave One",
    "status": "draft"
   },
@@ -18221,7 +18221,7 @@
    "status": "draft"
   },
   "/interface/kheAA/kheAA_router/kheAA_routerGui.config|/gui/roundRobinMode/caption": {
-   "cs": "Rovnoměrně",
+   "cs": "Rozdělit",
    "en": "Even Split",
    "status": "draft"
   },
@@ -18231,7 +18231,7 @@
    "status": "draft"
   },
   "/interface/kheAA/kheAA_terminal/kheAA_terminalGui.config|/gui/clearInputs/caption": {
-   "cs": "Vyčistit vstupy",
+   "cs": "Vymazat",
    "en": "Clear Inputs",
    "status": "draft"
   },
@@ -18321,7 +18321,7 @@
    "status": "draft"
   },
   "/interface/mechfuelrefinery/fuelrefinery.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož olej do levého slotu a vyrafinuje se na palivo pro mecha.",
+   "cs": "^#b9b5b2;Vlož olej do levého slotu, rafinuje se na palivo mechů.",
    "en": "^#b9b5b2;Place oil in the left slot to refine into mech fuel.",
    "status": "draft"
   },
@@ -18441,32 +18441,32 @@
    "status": "draft"
   },
   "/interface/objectcrafting/fu_atmosfilter0.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož augmenty do slotů a jejich účinky se uplatní v dosahu.",
+   "cs": "^#b9b5b2;Vlož augmenty do slotů, jejich účinky platí v dosahu.",
    "en": "^#b9b5b2;Place augments in slots to apply their effects in range.",
    "status": "draft"
   },
   "/interface/objectcrafting/fu_atmosfilter1.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož augmenty do slotů a jejich účinky se uplatní v dosahu.",
+   "cs": "^#b9b5b2;Vlož augmenty do slotů, jejich účinky platí v dosahu.",
    "en": "^#b9b5b2;Place augments in slots to apply their effects in range.",
    "status": "draft"
   },
   "/interface/objectcrafting/fu_atmosfilter2.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož augmenty do slotů a jejich účinky se uplatní v dosahu.",
+   "cs": "^#b9b5b2;Vlož augmenty do slotů, jejich účinky platí v dosahu.",
    "en": "^#b9b5b2;Place augments in slots to apply their effects in range.",
    "status": "draft"
   },
   "/interface/objectcrafting/fu_atmosfilter3.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož augmenty do slotů a jejich účinky se uplatní v dosahu.",
+   "cs": "^#b9b5b2;Vlož augmenty do slotů, jejich účinky platí v dosahu.",
    "en": "^#b9b5b2;Place augments in slots to apply their effects in range.",
    "status": "draft"
   },
   "/interface/objectcrafting/fu_atmosfilter4.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož augmenty do slotů a jejich účinky se uplatní v dosahu.",
+   "cs": "^#b9b5b2;Vlož augmenty do slotů, jejich účinky platí v dosahu.",
    "en": "^#b9b5b2;Place augments in slots to apply their effects in range.",
    "status": "draft"
   },
   "/interface/objectcrafting/fu_atmosfilter5.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož augmenty do slotů a jejich účinky se uplatní v dosahu.",
+   "cs": "^#b9b5b2;Vlož augmenty do slotů, jejich účinky platí v dosahu.",
    "en": "^#b9b5b2;Place augments in slots to apply their effects in range.",
    "status": "draft"
   },
@@ -18481,7 +18481,7 @@
    "status": "draft"
   },
   "/interface/objectcrafting/fu_pethouse/fu_pethouse.config|/gui/changeObjectPet/caption": {
-   "cs": "Změnit mazlíčka objektu",
+   "cs": "Změnit mazlíčka",
    "en": "Change Object Pet",
    "status": "draft"
   },
@@ -18531,7 +18531,7 @@
    "status": "draft"
   },
   "/interface/objectcrafting/fu_precursorspawner.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož pivo do levého a zajímací modul do pravého slotu.",
+   "cs": "^#b9b5b2;Vlož pivo vlevo a zajímací modul vpravo.",
    "en": "^#b9b5b2;Place beer in the left and a capture pod in the right.",
    "status": "draft"
   },
@@ -18596,7 +18596,7 @@
    "status": "draft"
   },
   "/interface/scripted/fm_musicplayer/fm_musicplayer.config|/gui/settings/children/labelLabel/value": {
-   "cs": "Přepnout zobrazení aktuální skladby nad objektem",
+   "cs": "Zobrazit název skladby nad objektem",
    "en": "Toggle current track label above object",
    "status": "draft"
   },
@@ -19481,7 +19481,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/essenceCostDescription/value": {
-   "cs": "POTŘEBNÉ SOUPRAVY",
+   "cs": "SOUPRAVY",
    "en": "REQUIRED KITS",
    "status": "draft"
   },
@@ -19586,7 +19586,7 @@
    "status": "draft"
   },
   "/interface/scripted/logicgates/3statecyclerGUI.config|/gui/labelReset/value": {
-   "cs": "^black;Resetovat",
+   "cs": "^black;Reset",
    "en": "^black;Reset",
    "status": "draft"
   },
@@ -19721,7 +19721,7 @@
    "status": "draft"
   },
   "/interface/scripted/spaceStation/spaceStation.config|/gui/investButton/caption": {
-   "cs": "Investovat",
+   "cs": "Vklad",
    "en": "Invest",
    "status": "draft"
   },
@@ -20726,7 +20726,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fist2.tooltip|/shiftClickLabel/value": {
-   "cs": "^green;[Shift + levé tlačítko]^reset; : speciální útok",
+   "cs": "^green;[Shift + LTM]^reset; : speciální útok",
    "en": "^green;[Shift + Left Click]^reset; : Use Special",
    "status": "draft"
   },
@@ -20761,7 +20761,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fist2aetherium.tooltip|/shiftClickLabel/value": {
-   "cs": "^green;[Shift + levé tlačítko]^reset; : speciální útok",
+   "cs": "^green;[Shift + LTM]^reset; : speciální útok",
    "en": "^green;[Shift + Left Click]^reset; : Use Special",
    "status": "draft"
   },
@@ -20791,7 +20791,7 @@
    "status": "draft"
   },
   "/interface/tooltips/fistweapon.tooltip|/shiftClickLabel/value": {
-   "cs": "^green;[Shift + levé tlačítko]^reset; : speciální útok",
+   "cs": "^green;[Shift + LTM]^reset; : speciální útok",
    "en": "^green;[Shift + Left Click]^reset; : Use Special",
    "status": "draft"
   },
@@ -21781,7 +21781,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/charcreation.config|/paneLayout/labelToggleClothing/value": {
-   "cs": "Zobrazit oblečení",
+   "cs": "Oblečení",
    "en": "Show clothing",
    "status": "draft"
   },
@@ -22521,7 +22521,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/fuburgerfool.config|/paneLayout/lblSubTitle/value": {
-   "cs": " Nejméně důvěryhodné rychlé občerstvení v galaxii.",
+   "cs": " Nejpochybnější rychlé občerstvení galaxie.",
    "en": " The galaxies least reputable fast food.",
    "status": "draft"
   },
@@ -106271,12 +106271,12 @@
    "status": "draft"
   },
   "/objects/crafting/petpicrepair/petpicrepair.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož modul do libovolného slotu.",
+   "cs": "^#b9b5b2;Vlož modul do slotu.",
    "en": "^#b9b5b2;Place Pod in any slot.",
    "status": "draft"
   },
   "/objects/crafting/petpicrepair/petpicrepair.config|/gui/scanButton/caption": {
-   "cs": "Opravit obraz",
+   "cs": "Opravit",
    "en": "Repair Image",
    "status": "draft"
   },
@@ -106606,12 +106606,12 @@
    "status": "draft"
   },
   "/objects/crafting/servitorloader/servitorloader.config|/gui/lblText/value": {
-   "cs": "^#b9b5b2;Vlož služebníka do levého slotu.",
+   "cs": "^#b9b5b2;Vlož služebníka vlevo.",
    "en": "^#b9b5b2;Place Servitor in the left slot.",
    "status": "draft"
   },
   "/objects/crafting/servitorloader/servitorloader.config|/gui/scanButton/caption": {
-   "cs": "Naložit služebníka",
+   "cs": "Nahrát",
    "en": "Load Servitor",
    "status": "draft"
   },

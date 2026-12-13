@@ -30166,7 +30166,7 @@
    "status": "draft"
   },
   "/interface/scripted/cropshipper/cropshippergui.config|/gui/lblMoneyLabel/value": {
-   "cs": "CELKOVÁ HODNOTA",
+   "cs": "CELKEM",
    "en": "TOTAL VALUE",
    "status": "draft"
   },
@@ -30181,7 +30181,7 @@
    "status": "draft"
   },
   "/interface/scripted/goodstrader/goodstradergui.config|/gui/windowtitle/subtitle": {
-   "cs": " Obchoduj se zbožím mezi stanicemi se ziskem",
+   "cs": " Vydělávej na obchodu mezi stanicemi",
    "en": " Trade goods between stations for profit",
    "status": "draft"
   },
@@ -30401,7 +30401,7 @@
    "status": "draft"
   },
   "/interface/scripted/playerstationconsole/playerstationconsolegui.config|/gui/lblHideExpansionSlots/value": {
-   "cs": "SKRÝT ROZŠIŘOVACÍ SLOTY",
+   "cs": "SKRÝT ROZŠÍŘENÍ",
    "en": "HIDE EXPANSION SLOTS",
    "status": "draft"
   },
@@ -30501,7 +30501,7 @@
    "status": "draft"
   },
   "/interface/scripted/vaultaccess/vaultaccessgui.config|/gui/enterVaultButton/caption": {
-   "cs": "Vstup do trezoru",
+   "cs": "Vstoupit",
    "en": "Enter Vault",
    "status": "draft"
   },
@@ -30686,7 +30686,7 @@
    "status": "draft"
   },
   "/interface/tooltips/eppaugment.tooltip|/instructionLabel/value": {
-   "cs": "Nasaď do EPP pravým kliknutím",
+   "cs": "Nasaď do EPP pravým klikem",
    "en": "Equip to EPP with right-click",
    "status": "draft"
   },
@@ -31866,7 +31866,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/merchant.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "  ^#b9b5b2;Nakupuj a prodávej tu své zboží!",
+   "cs": "  ^#b9b5b2;Nakupuj a prodávej zboží!",
    "en": "  ^#b9b5b2;Buy and sell your goods here!",
    "status": "draft"
   },
@@ -31876,7 +31876,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/multiplayer.config|/connect/caption": {
-   "cs": "Připojit k serveru",
+   "cs": "Připojit se",
    "en": "Join server",
    "status": "draft"
   },
@@ -32141,7 +32141,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/questlog.config|/paneLayout/btnToggleTracking/caption": {
-   "cs": "Přepnout sledování",
+   "cs": "Sledování",
    "en": "Toggle Tracking",
    "status": "draft"
   },
@@ -32211,7 +32211,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/songbook.config|/paneLayout/lblBand/value": {
-   "cs": "Zadej stejný název kapely jako ostatní\n hráči, abyste hráli společně",
+   "cs": "Zadej stejný název kapely jako\n ostatní hráči a hrajte společně",
    "en": "Enter the same band name as other\n players to play music in unison",
    "status": "draft"
   },
@@ -32226,7 +32226,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/songbook.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "^#b9b5b2;Veškerá tvoje hudba na jednom místě",
+   "cs": "^#b9b5b2;Tvá hudba pohromadě",
    "en": "^#b9b5b2;All your music in one space",
    "status": "draft"
   },
@@ -32296,7 +32296,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/teleportdialog.config|/paneLayout/btnTeleport/caption": {
-   "cs": "Teleportovat",
+   "cs": "Teleport",
    "en": "Teleport",
    "status": "draft"
   },
@@ -127291,7 +127291,7 @@
    "status": "draft"
   },
   "/objects/generic/frogmerchant/frogmerchant.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "Podivný obojživelný podomní obchodník",
+   "cs": " Podivný obojživelný kramář",
    "en": " A strange amphibious peddler",
    "status": "draft"
   },
@@ -157626,7 +157626,7 @@
    "status": "draft"
   },
   "/objects/neon/neonstore/neonstore.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": " Zařiď si domov jako strážce míru!",
+   "cs": " Zařiď se jako strážce míru!",
    "en": " Decorate like a Peacekeeper!",
    "status": "draft"
   },
@@ -166116,7 +166116,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabscientistshop.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": " ^#b9b5b2;Prodává stanice pro instalaci techů.",
+   "cs": " ^#b9b5b2;Prodává stanice techů.",
    "en": " ^#b9b5b2;Sells tech installation stations.",
    "status": "draft"
   },
@@ -166211,7 +166211,7 @@
    "status": "draft"
   },
   "/objects/outpost/terramart/terramart.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "^#b9b5b2;Jídlo, potřeby pro farmaření a mazlíčky",
+   "cs": "^#b9b5b2;Jídlo, farmaření a mazlíčci",
    "en": "^#b9b5b2;Food, farming and pet supplies",
    "status": "draft"
   },
@@ -166786,7 +166786,7 @@
    "status": "draft"
   },
   "/objects/peacekeeper/peacekeeperfurnishings/peacekeeperfurnishings.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": " Zařiď si domov jako strážce míru!",
+   "cs": " Zařiď se jako strážce míru!",
    "en": " Decorate like a Peacekeeper!",
    "status": "draft"
   },
