@@ -44,6 +44,13 @@ local cz = view.formatRow(rows[1], fmt, 14, "Úlomek jádra")
 t.check(string.find(cz, "^Úlomek jádra   ", 1) ~= nil, "display name padded by characters, not bytes (got '" .. cz .. "')")
 local czlong = view.formatRow(rows[1], fmt, 14, "Žluťoučký kůň úpěl")
 t.check(string.find(czlong, "^Žluťoučký kůň~ ") ~= nil, "UTF-8 name truncated on a character boundary (got '" .. czlong .. "')")
+local cell_fmts = { "%s", "%d", "%.2f", "%+.2f", "%.2f", "%+d%%", "%d", "%+d%%" }
+local cells = view.formatCells({ item = "x", base = 100, m_local = 1.2, a_regional = -0.05, m_global = 1, p_pressure = 0.123,
+  final = 113, delta_pct = -4 }, cell_fmts, 14, "Žluťoučký kůň úpěl")
+t.check(#cells == 8 and cells[1] == "Žluťoučký kůň~" and cells[2] == "100" and cells[3] == "1.20" and cells[4] == "-0.05"
+  and cells[6] == "+12%" and cells[7] == "113" and cells[8] == "-4%", "formatCells: one string per column, UTF-8 truncated name")
+t.check(view.formatCells(rows[1], cell_fmts, 14)[1] == "corefragment", "formatCells: item id without display name")
+t.expectError(function() view.formatCells(rows[1], { "%s" }, 14) end, "8 column formats", "formatCells: wrong format count is an error")
 t.check(view.cleanName("^orange;Core Fragment^reset;", "corefragment") == "Core Fragment", "colour tags stripped")
 t.check(view.cleanName(nil, "corefragment") == "corefragment" and view.cleanName("  ", "x") == "x", "missing name falls back to id")
 

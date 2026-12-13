@@ -60,6 +60,14 @@ pip install lupa
 python3 tools/run_lua_tests.py
 ```
 
+### Náhľad okien (bez hry)
+`tools/render_pane_preview.py` vykreslí ScriptPane config do PNG (Pillow, vanilla `hobo.ttf`): pozadie header/body/footer, titulok, labely s kotvami a zalamovaním, tlačidlá, scroll area s ukážkovými riadkami. Obrázky hľadá v `mod/`, potom vo vanilla a FU unpacked; chýbajúci obrázok je magenta + varovanie. Varuje aj pri texte za okrajom okna, prekryvoch, bunkách mimo riadku a priesvitnom pozadí. Scenáre (viditeľné widgety podľa záložky, ukážkové texty a `@kľúče` z jazykových balíkov) sú v JSON, napr. `prototypes/pane_preview/sb2_market_scenarios.json`; výstup ide do `prototypes/pane_preview/out/` (git-ignored):
+```
+python tools/render_pane_preview.py prototypes/pane_preview/sb2_market_scenarios.json [--lang cs|sk|en] [--strict]
+python tools/test_render_pane_preview.py
+```
+Šírku textu meria s rezervou 8 % (`--text-slack`), lebo engine zalamuje skôr ako Pillow; finálny vzhľad treba aj tak overiť v hre.
+
 ## Status
 
 **Aktuálna fáza:** Pred-implementácia, prototypovanie storage vrstvy
