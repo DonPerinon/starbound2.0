@@ -40,3 +40,62 @@ Rozhodnuté pojmy sa presúvajú do `glossary_cs.md` (sekcia „Dohodnuté pojmy
 | 24 | assflute | prdelová flétna |
 
 Tieto stačí pozrieť v hre; ak nájdeš lepší vtip, napíš ho.
+
+## Skrátené UI texty (pretekali widget)
+
+Nájdené nástrojom `tools/fu_i18n/check_overflow.py` (2026-12-13), opravené iba v tabuľkách,
+`status` sa nemenil. Ak sa niektorá skratka nepáči, napíš lepšiu (musí sa zmestiť do šírky
+v zátvorke, px pri fonte 8). Spolu 61 položiek (rovnaký text vo viacerých súboroch je jeden riadok).
+
+| EN | Bolo | Teraz | Kde |
+|---|---|---|---|
+| Make sure your crew isn't full. No refunds possible! | …Vrácení peněz není možné! | Ujisti se, že posádka není plná. Peníze nevracíme! | Elithian nábor posádky (2×) |
+| Use contracts to recruit Alliance crewmembers | Používej smlouvy k najímání členů posádky z Aliance | Smlouvami najímej členy posádky z Aliance | Elithian nábor |
+| All your music in one space | Veškerá tvoje hudba na jednom místě | Tvá hudba pohromadě | songbook titulok |
+| Enter the same band name as other\n players… | …jako ostatní\n hráči, abyste hráli společně | Zadej stejný název kapely jako\n ostatní hráči a hrajte společně | songbook |
+| Reclaim lost Unique equipment | Získej zpět ztracené unikátní vybavení | Získej zpět unikátní vybavení | Elithian titulok |
+| Food, farming and pet supplies | Jídlo, potřeby pro farmaření a mazlíčky | Jídlo, farmaření a mazlíčci | Terramart titulok |
+| A strange amphibious peddler | Podivný obojživelný podomní obchodník | Podivný obojživelný kramář | žabí obchodník |
+| For all your semi-legal goods | Pro všechno vaše polozákonné zboží | Pro vaše polozákonné zboží | čierny trh Aliance |
+| Sells tech installation stations. | Prodává stanice pro instalaci techů. | Prodává stanice techů. | techlab |
+| Buy and sell your goods here! | Nakupuj a prodávej tu své zboží! | Nakupuj a prodávej zboží! | merchant |
+| Trade goods between stations for profit | Obchoduj se zbožím mezi stanicemi se ziskem | Vydělávej na obchodu mezi stanicemi | goods trader |
+| Decorate like a Peacekeeper! | Zařiď si domov jako strážce míru! | Zařiď se jako strážce míru! | 2 obchody |
+| Refines mech fuel | Rafinuje palivo pro mecha | Rafinuje palivo mechů | rafinéria |
+| The galaxies least reputable fast food. | Nejméně důvěryhodné rychlé občerstvení v galaxii. | Nejpochybnější rychlé občerstvení galaxie. | FU burger |
+| Change Object Pet | Změnit mazlíčka objektu | Změnit mazlíčka (74) | pet house |
+| Help Mode: | Režim nápovědy: | Nápověda: (42) | kheAA router |
+| Leave One / Even Split | Nechat jeden / Rovnoměrně | Nechat 1 / Rozdělit (44) | kheAA router |
+| Clear Inputs | Vyčistit vstupy | Vymazat (58) | kheAA terminál |
+| Auto Trash Enabled | Automatické mazání zapnuto | Automatické mazání (96) | Arcana blacklist |
+| Load Servitor | Naložit služebníka | Nahrát (54) | servitor loader |
+| Reset Level | Resetovat úroveň | Reset úrovně (54) | Arcana Seeker |
+| TOTAL VALUE | CELKOVÁ HODNOTA | CELKEM (50) | crop shipper, Avikan obchod |
+| Enter Vault | Vstup do trezoru | Vstoupit (54) | trezor |
+| REQUIRED KITS | POTŘEBNÉ SOUPRAVY | SOUPRAVY (64) | upgrade stôl 3 |
+| Add To Codex | Přidat do kodexu | Do kodexu (54) | FU truhla |
+| Reset (label pri tlačidle) | Resetovat | Reset (28) | logic gate cycler |
+| Show clothing | Zobrazit oblečení | Oblečení (60) | tvorba postavy (FU) |
+| Toggle Tracking | Přepnout sledování | Sledování (69) | questlog |
+| HIDE EXPANSION SLOTS | SKRÝT ROZŠIŘOVACÍ SLOTY | SKRÝT ROZŠÍŘENÍ (95) | konzola stanice |
+| Invest | Investovat | Vklad (31) | vesmírna stanica |
+| Teleport | Teleportovat | Teleport (47) | teleport dialóg |
+| Toggle current track label above object | Přepnout zobrazení aktuální skladby nad objektem | Zobrazit název skladby nad objektem | music player |
+| Beam Up | Vyslat nahoru | Na loď (54) | Arcana atlas |
+| Reconnect | Znovu připojit | Obnovit (54) | Elithian jumpgate |
+| Join server | Připojit k serveru | Připojit se (71) | multiplayer |
+| Repair Image | Opravit obraz | Opravit (54) | pet pic repair |
+| [Shift + Left Click] : Use Special | [Shift + levé tlačítko] : … | [Shift + LTM] : speciální útok | 3 tooltipy päste |
+| Equip to EPP with right-click | …pravým kliknutím | Nasaď do EPP pravým klikem | tooltip EPP |
+| Place augments in slots to apply… | Vlož augmenty do slotů a jejich účinky se uplatní v dosahu. | Vlož augmenty do slotů, jejich účinky platí v dosahu. | 6 atmo filtrov |
+| Place oil in the left slot… | …a vyrafinuje se na palivo pro mecha. | Vlož olej do levého slotu, rafinuje se na palivo mechů. | rafinéria |
+| Place beer in the left and a capture pod… | Vlož pivo do levého a zajímací modul do pravého slotu. | Vlož pivo vlevo a zajímací modul vpravo. | precursor spawner |
+| Place Pod in any slot. / Place Servitor in the left slot. | …do libovolného slotu. / …do levého slotu. | Vlož modul do slotu. / Vlož služebníka vlevo. | 2 stroje |
+| Arcana burner / pump popis, „10 Wooden Log“, „20 Plant Fibre“ | dlhšie vety | kratšie vety, „10 polen“, „20 vláken“ | Arcana auto |
+| Navigate the galactic map… / Increase your seeker level… / Max level reached! | dlhšie | kratšie (1 riadok) | Arcana atlas, Seeker |
+
+Neopravené (na rozhodnutie, presah malý alebo text je dlhý odstavec):
+- „Load“ → „Načíst“ pri tlačidle logic gate cyclera (o 6 px širšie, iné krátke sloveso nie je).
+- „Rank“ → „Hodnost“ na nástenke odmien (o 4 px).
+- „ Elemental Assembler“ → „ Elementální sestavovač“ (o 4 px; je to názov objektu, mení sa s ním).
+- Dlhé odstavce, ktoré pri zalomení pridajú riadok: Arcana relikvie (2×), Seeker lblDescription2, oznámenie Festivalu přistání; questtracker „Gather 8 Mangy Wolf Pelts“ je len vzorový text, skript ho prepisuje.

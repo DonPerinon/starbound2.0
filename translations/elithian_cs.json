@@ -3046,7 +3046,7 @@
    "status": "draft"
   },
   "/interface/scripted/alliancerecruitment/alliancerecruitmentgui.config|/gui/lblInformationText/value": {
-   "cs": "Používej smlouvy k najímání členů posádky z Aliance",
+   "cs": "Smlouvami najímej členy posádky z Aliance",
    "en": "Use contracts to recruit Alliance crewmembers",
    "status": "draft"
   },
@@ -3076,7 +3076,7 @@
    "status": "draft"
   },
   "/interface/scripted/alliancerecruitment/alliancerecruitmentgui.config|/gui/lblWarningText/value": {
-   "cs": "Ujisti se, že tvá posádka není plná. Vrácení peněz není možné!",
+   "cs": "Ujisti se, že posádka není plná. Peníze nevracíme!",
    "en": "Make sure your crew isn't full. No refunds possible!",
    "status": "draft"
   },
@@ -3226,7 +3226,7 @@
    "status": "draft"
   },
   "/interface/scripted/avikandrodenshop/avikandrodenshopgui.config|/gui/lblWarningText/value": {
-   "cs": "Ujisti se, že tvá posádka není plná. Vrácení peněz není možné!",
+   "cs": "Ujisti se, že posádka není plná. Peníze nevracíme!",
    "en": "Make sure your crew isn't full. No refunds possible!",
    "status": "draft"
   },
@@ -3261,7 +3261,7 @@
    "status": "draft"
   },
   "/interface/scripted/avikanmaterialmerchant/avikanmaterialmerchantgui.config|/gui/lblTokenLabel/value": {
-   "cs": "CELKOVÁ HODNOTA",
+   "cs": "CELKEM",
    "en": "TOTAL VALUE",
    "status": "draft"
   },
@@ -3291,7 +3291,7 @@
    "status": "draft"
   },
   "/interface/scripted/uniqueweaponcollection/uniqueweaponcollectiongui.config|/gui/windowtitle/subtitle": {
-   "cs": " Získej zpět ztracené unikátní vybavení",
+   "cs": " Získej zpět unikátní vybavení",
    "en": " Reclaim lost Unique equipment",
    "status": "draft"
   },
@@ -5956,7 +5956,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/jumpgateuplinkstationcrafting.config|/paneLayout/btnCraft/caption": {
-   "cs": "Znovu připojit",
+   "cs": "Obnovit",
    "en": "Reconnect",
    "status": "draft"
   },
@@ -50546,7 +50546,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/allianceblackmarket/allianceblackmarket.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "  Pro všechno vaše polozákonné zboží",
+   "cs": "  Pro vaše polozákonné zboží",
    "en": "  For all your semi-legal goods",
    "status": "draft"
   },

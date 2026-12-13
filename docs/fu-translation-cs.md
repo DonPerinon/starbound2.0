@@ -33,6 +33,8 @@ FU assety (rozbalené)  --extract_strings.py-->  translations/fu_cs.json  --buil
 
 Smoke test nástroja: `python3 tools/fu_i18n/test_fu_i18n.py` (fixture v `tools/fu_i18n/fixture/`).
 
+**Kontrola pretečenia UI** (`python3 tools/fu_i18n/check_overflow.py [--top N] [--json out.json]`): pre preložené texty v GUI widgetoch (label `value`, `caption` tlačidla, `title`/`subtitle` panelu, labely v `.tooltip`) zmeria šírku en a cs fontom hobo.ttf (veľkosť z `fontSize`, default 8) a porovná ju s dostupným miestom (`wrapWidth`, šírka tlačidla, šírka panelu pri titulku, medzera k ďalšiemu widgetu v riadku). Hlási iba prípady, kde en sa zmestí a cs nie; bez známej šírky pravidlo cs > 1,5 × en. Potrebuje rozbalené assety (`../fu_unpacked`, `../sb_vanilla_unpacked`, …, alebo `--root meno=priečinok`) a Pillow. Je to odhad: layouty, ktoré mení skript alebo engine fork (napr. grafické nastavenia OpenStarboundu), nevidí. Test: `tools/fu_i18n/test_check_overflow.py`.
+
 ## 4. Rozsah a poradie
 
 FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je samostatný, hrateľný stav:

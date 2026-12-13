@@ -1041,12 +1041,12 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_auto/burner.config|/gui/lblInput2/value": {
-   "cs": "^white;^orange;10 dřevěných polen^reset; / 1 min^reset;",
+   "cs": "^white;^orange;10 polen^reset; / 1 min^reset;",
    "en": "^white;^orange;10 Wooden Log^reset; / 1 min^reset;",
    "status": "draft"
   },
   "/interface/arcana/arcana_auto/burner.config|/gui/lblInput3/value": {
-   "cs": "^white;^orange;20 rostlinných vláken^reset; / 1 min^reset;",
+   "cs": "^white;^orange;20 vláken^reset; / 1 min^reset;",
    "en": "^white;^orange;20 Plant Fibre^reset; / 1 min^reset;",
    "status": "draft"
   },
@@ -1061,7 +1061,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_auto/burner.config|/gui/lblText/value": {
-   "cs": "^white;Jednoduchá pec, která pálí dřevo, rostlinná vlákna nebo uhlí a vyrábí energii. ^orange;Lze ji propojit s dalšími stroji.^reset;",
+   "cs": "^white;Jednoduchá pec, která pálí dřevo, vlákna nebo uhlí a vyrábí energii. ^orange;Lze ji propojit s dalšími stroji.^reset;",
    "en": "^white;A simple furnace that burns wood, plant fibre or coal to produce power. ^orange;Can be wired to other machines.^reset;",
    "status": "draft"
   },
@@ -1196,7 +1196,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_auto/pump.config|/gui/lblText/value": {
-   "cs": "^white;Automatické čerpadlo pro výrobu tekutiny, pokud je umístěno ve vodě nebo jiném druhu tekutiny. ^orange;Vyžaduje 5 kW energie. Lze ho propojit s dalšími stroji.^reset;",
+   "cs": "^white;Automatické čerpadlo, které ve vodě nebo jiné tekutině vyrábí tekutinu. ^orange;Vyžaduje 5 kW energie. Lze ho propojit s dalšími stroji.^reset;",
    "en": "^white;An automatic pump for producing liquid when this is placed inside water or other types of liquid. ^orange;Requires 5kW of Power. This can be wired to other machines.^reset;",
    "status": "draft"
   },
@@ -2641,7 +2641,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_atlas/arcana_atlas.config|/gui/lblDescription/value": {
-   "cs": "Prohlížej galaktickou mapu a využívej další funkce Hledačů.",
+   "cs": "Prohlížej galaktickou mapu a další funkce Hledačů.",
    "en": "Navigate the galactic map and other Seeker functions.",
    "status": "draft"
   },
@@ -2916,7 +2916,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_galacticAtlas/arcana_galacticAtlas.config|/gui/beamToShipButton/caption": {
-   "cs": "Vyslat nahoru",
+   "cs": "Na loď",
    "en": "Beam Up",
    "status": "draft"
   },
@@ -2986,7 +2986,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lblDescription/value": {
-   "cs": "Zvyšuj svou úroveň Hledače a získávej bonusy ke statistikám.",
+   "cs": "Zvyšuj úroveň Hledače a získávej bonusy statistik.",
    "en": "Increase your seeker level to gain stat boosts.",
    "status": "draft"
   },
@@ -3001,12 +3001,12 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/lbl_upgrade/value": {
-   "cs": "^orange;Dosažena maximální úroveň!^reset;",
+   "cs": "^orange;Maximální úroveň!^reset;",
    "en": "^orange;Max level reached!^reset;",
    "status": "draft"
   },
   "/interface/scripted/arcana_seekerLevel/arcana_seekerLevel.config|/gui/resetButton/caption": {
-   "cs": "Resetovat úroveň",
+   "cs": "Reset úrovně",
    "en": "Reset Level",
    "status": "draft"
   },
@@ -3096,7 +3096,7 @@
    "status": "draft"
   },
   "/interface/scripted/itemBlacklist/itemBlacklist.config|/gui/checkboxlabel/value": {
-   "cs": "Automatické mazání zapnuto",
+   "cs": "Automatické mazání",
    "en": "Auto Trash Enabled",
    "status": "draft"
   },

@@ -67,6 +67,7 @@ def main():
     if not a.skip_tests:
         run([sys.executable, "tools/run_lua_tests.py"], quiet=True)
         run([sys.executable, "tools/fu_i18n/test_fu_i18n.py"], quiet=True)
+        run([sys.executable, "tools/fu_i18n/test_check_overflow.py"], quiet=True)
     tables = ["translations/fu_cs.json"]
     for name in ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json"):
         if os.path.isfile(os.path.join(REPO, "translations", name)):
