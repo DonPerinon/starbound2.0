@@ -1,0 +1,27 @@
+{
+  "id" : "sb2_bounty_report",
+  "title" : " ",
+  "text" : " ",
+  "showAcceptDialog" : false,
+  "showCompleteDialog" : false,
+  "showFailDialog" : false,
+  "hideCrossServer" : true,
+  "parameters" : {},
+  "completionText" : " ",
+  "moneyRange" : [0, 0],
+  "canBeAbandoned" : false,
+  "ephemeral" : true,
+
+  "updateDelta" : 10,
+  "script" : "/quests/sb2/sb2_bounty_report.lua",
+  "scriptConfig" : {
+    "portraits" : {
+      "default" : "player"
+    },
+    "generatedText" : {
+      "text" : {
+        "default" : [ " " ]
+      }
+    }
+  }
+}

@@ -65,6 +65,10 @@ sb2_host_protocol.UMSG = {
   --   players = {meno}, player_count } (world skript sb2_world_deaths, hook entityDeath F12; sb2_boss_death.check)
   --   -> { ok = true, accepted, duplicate?, n? } | { ok = false, error }
   bossDeath = "sb2.universe.bossDeath",
+  -- Bounty Integration (docs/bounty-integration.md 3.4): bountyReport { report } -> { ok, result = accepted|duplicate|rejected,
+  -- effect?, reason? } | { ok = false, error }; bountyOffers {} -> { ok, day, offers, recent, stats } | { ok = false, error }
+  bountyReport = "sb2.universe.bountyReport",
+  bountyOffers = "sb2.universe.bountyOffers",
 }
 -- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
 -- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.

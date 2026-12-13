@@ -100,6 +100,10 @@ function sb2_economy_day.validateContext(ctx)
     "ctx.faction_events must be a function")
   sb2_util.require(ctx.event_sink == nil or type(ctx.event_sink) == "function",
     "ctx.event_sink must be a function")
+  -- Bounty Integration (docs/bounty-integration.md 3.4): beforeFaction(day, universe, faction_state) -> external|nil
+  -- (pred FIS), afterFaction(day, universe, faction_state, applied) -> hook eventy|nil (po FIS); volane ako metody (self = ctx.bounty)
+  sb2_util.require(ctx.bounty == nil or (type(ctx.bounty) == "table" and type(ctx.bounty.beforeFaction) == "function"
+    and type(ctx.bounty.afterFaction) == "function"), "ctx.bounty needs beforeFaction and afterFaction functions")
   sb2_util.require(ctx.notable_cfg == nil or (type(ctx.notable_cfg) == "table"
     and type(ctx.notable_cfg.price_shock_pct) == "number" and type(ctx.notable_cfg.player_pressure_pct) == "number"
     and type(ctx.notable_cfg.max_notable) == "number"), "ctx.notable_cfg needs price_shock_pct, player_pressure_pct, max_notable")
@@ -230,7 +234,8 @@ end
 -- Universe krok pre cielovy den `target_day` (cele cislo, z dayFromClock). Poradie
 -- za kazdy den d v okne: (1) trade flow: refresh konvojov + scheduleDay (inbox eventy),
 -- (2) FIS dayTick (vplyv + rozhodovaci strom nad snapshotmi/trade_presence),
--- (3) ctx.faction_events hook -> hook-inbox. Okno = najviac inactivity_threshold_days
+-- (3) ctx.faction_events hook -> hook-inbox; volitelne ctx.bounty: efekty bounty tesne pred FIS (external) a ponuky +
+-- cenove eventy tesne po FIS (docs/bounty-integration.md 3.4). Okno = najviac inactivity_threshold_days
 -- poslednych dni; starsie zameskane dni sa preskocia (log raz). Idempotentne:
 -- target_day <= economy_last_day = no-op. Prvy beh = iba target_day.
 -- Vrati { ran = pocet odsimulovanych dni, skipped = pocet preskocenych, reason = nil|"already_done"|"clock_backwards",
@@ -266,8 +271,25 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     result.convoys = result.convoys + #made
     local first_event_seq = faction_state.next_event_seq or 1
     local fctx = _factionContext(universe, faction_state, d, ctx)
-    result.actions = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d)
+    -- (2) bounty efekty pred FIS (iba pocita CO sa ma stat, faction_state meni vyhradne FIS); chyba bounty ekonomiku nezastavi
+    local external = nil
+    if ctx.bounty ~= nil then
+      local bok, bres = pcall(ctx.bounty.beforeFaction, ctx.bounty, d, universe, faction_state)
+      if bok then external = bres else _log(ctx, "error: bounty effects step failed on day " .. d .. ": " .. tostring(bres)) end
+    end
+    local applied
+    result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
+    -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)
+    if ctx.bounty ~= nil then
+      local aok, ares = pcall(ctx.bounty.afterFaction, ctx.bounty, d, universe, faction_state, applied)
+      if aok then
+        local rok, rerr = pcall(_routeHookEvents, universe, ares, ctx)
+        if not rok then _log(ctx, "error: bounty price events not routed on day " .. d .. ": " .. tostring(rerr)) end
+      else
+        _log(ctx, "error: bounty contracts step failed on day " .. d .. ": " .. tostring(ares))
+      end
+    end
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
     end

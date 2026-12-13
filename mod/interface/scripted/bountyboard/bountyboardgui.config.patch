@@ -1,0 +1,15 @@
+[
+  { "op": "add", "path": "/scripts/-", "value": "/interface/scripted/sb2_bounty_board/sb2_bounty_board_ext.lua" },
+  { "op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2OpenContracts" },
+  { "op": "add", "path": "/gui/sb2ContractsButton", "value": {
+      "type" : "button",
+      "zlevel" : 6,
+      "position" : [196, 292],
+      "base" : "/objects/sb2_market/sb2_btn_wide.png",
+      "hover" : "/objects/sb2_market/sb2_btn_wide_hover.png",
+      "pressed" : "/objects/sb2_market/sb2_btn_wide_press.png",
+      "pressedOffset" : [0, 0],
+      "caption" : "",
+      "callback" : "sb2OpenContracts"
+  } }
+]
