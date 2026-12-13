@@ -79,6 +79,8 @@ function sb2_economy_day.buildContext(overrides)
     tfcfg = sb2_trade_flow.loadConfig(),
     tags = sb2_config.load(sb2_economy_day.TAGS_CONFIG_PATH),
     factions = sb2_config.load(sb2_economy_day.FACTIONS_CONFIG_PATH),
+    -- prahy `result.notable` (Galaxy Event Log, docs/event-log.md): pocita ich krok stanice
+    notable_cfg = sb2_config.load("/configs/sb2_event_log.config").thresholds,
   }
   for k, v in pairs(overrides or {}) do ctx[k] = v end
   sb2_economy_day.validateContext(ctx)
@@ -96,6 +98,11 @@ function sb2_economy_day.validateContext(ctx)
     "ctx.factions (factions config) required")
   sb2_util.require(ctx.faction_events == nil or type(ctx.faction_events) == "function",
     "ctx.faction_events must be a function")
+  sb2_util.require(ctx.event_sink == nil or type(ctx.event_sink) == "function",
+    "ctx.event_sink must be a function")
+  sb2_util.require(ctx.notable_cfg == nil or (type(ctx.notable_cfg) == "table"
+    and type(ctx.notable_cfg.price_shock_pct) == "number" and type(ctx.notable_cfg.player_pressure_pct) == "number"
+    and type(ctx.notable_cfg.max_notable) == "number"), "ctx.notable_cfg needs price_shock_pct, player_pressure_pct, max_notable")
   return true
 end
 
@@ -255,13 +262,22 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
   end
   local tfctx = _tfCtx(ctx, faction_state)
   for d = first, target_day do
-    local made = sb2_trade_flow.scheduleDay(universe, d, tfctx)
+    local made, delayed = sb2_trade_flow.scheduleDay(universe, d, tfctx)
     result.convoys = result.convoys + #made
+    local first_event_seq = faction_state.next_event_seq or 1
     local fctx = _factionContext(universe, faction_state, d, ctx)
     result.actions = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
+    end
+    -- Event Log: akcie KAZDEHO simulovaneho dna (nie iba posledneho); chyba sinku nezastavi ekonomiku
+    if ctx.event_sink then
+      local info = { day = d, actions = result.actions, faction_state = faction_state, universe = universe,
+        first_event_seq = first_event_seq, convoys = made, delayed = delayed }
+      if d == first and result.skipped > 0 then info.skipped = { from = last + 1, to = first - 1 } end
+      local sok, serr = pcall(ctx.event_sink, info)
+      if not sok then _log(ctx, "error: event sink failed on day " .. d .. ": " .. tostring(serr)) end
     end
     -- globalny strop inboxov (m4 doc 2.2): jednou za den, zahodene sa pocitaju a loguju
     result.inbox_dropped = result.inbox_dropped
@@ -375,6 +391,48 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
   }
 end
 
+-- Internal: ceny a hracsky tlak pred dnovym krokom (pre result.notable); tlak sa pri kroku nuluje
+local function _priceSnapshot(market_state)
+  local snap = {}
+  for name, item in pairs(market_state.items) do
+    snap[name] = { price = item.last_final_price, pressure = item.player_pressure or 0 }
+  end
+  return snap
+end
+
+-- Internal: pozoruhodne zmeny pre Event Log: skok ceny >= price_shock_pct a hracsky tlak
+-- >= player_pressure_pct; zoradene podla |pct| (potom druh, item), najviac max_notable.
+-- Polozka { kind = "price_shock"|"player_pressure", item, pct, reason?, player? } (player ak ho vie obchod:
+-- item.pressure_player); smer tlaku je znamienko pct (kupa = +, predaj = -).
+local function _notable(market_state, before, cfg)
+  local list = {}
+  for _, name in ipairs(sb2_util.sortedKeys(market_state.items)) do
+    local item, old = market_state.items[name], before[name]
+    if old ~= nil then
+      if old.price > 0 and item.last_final_price ~= nil then
+        local pct = (item.last_final_price - old.price) / old.price * 100
+        if math.abs(pct) >= cfg.price_shock_pct then
+          local reasons = item.top_reasons_cache or {}
+          list[#list + 1] = { kind = "price_shock", item = name, pct = sb2_util.round(pct),
+            reason = reasons[1] and reasons[1].label or "supply_demand" }
+        end
+      end
+      if math.abs(old.pressure * 100) >= cfg.player_pressure_pct then
+        list[#list + 1] = { kind = "player_pressure", item = name, pct = sb2_util.round(old.pressure * 100),
+          player = type(item.pressure_player) == "string" and item.pressure_player or nil }
+      end
+    end
+  end
+  table.sort(list, function(a, b)
+    local x, y = math.abs(a.pct), math.abs(b.pct)
+    if x ~= y then return x > y end
+    if a.kind ~= b.kind then return a.kind < b.kind end
+    return a.item < b.item
+  end)
+  while #list > cfg.max_notable do list[#list] = nil end
+  return list
+end
+
 -- Public API (stable)
 -- World strana kroku stanice: bezi nad market stavom, nepotrebuje universe ani faction
 -- state. (1) validacia eventov, (2) DPS advanceTo, (3) trade eventy + applyPending,
@@ -402,6 +460,8 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   local out = { station_id = market_state.station_id, delivery_id = delivery.delivery_id, day = day,
     days_advanced = 0, delivered_trade = 0, delivered_events = 0, duplicate = duplicate }
   if market_state.day_index < day then out.turnover = _turnover(market_state) end
+  local before = (ctx.notable_cfg ~= nil and not duplicate and market_state.day_index < day)
+    and _priceSnapshot(market_state) or nil
   out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed)
   if not duplicate then
     for i = 1, #trade do sb2_market_state.queueEvent(market_state, trade[i]) end
@@ -419,6 +479,10 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   end
   out.outbound_events = sb2_market_state.pendingOutbound(market_state, delivery.ack_outbound or 0)
   out.snapshot = sb2_trade_flow.computeSnapshot(market_state)
+  if before ~= nil then
+    local notable = _notable(market_state, before, ctx.notable_cfg)
+    if #notable > 0 then out.notable = notable end
+  end
   return out
 end
 
@@ -511,7 +575,7 @@ function sb2_economy_day.commitDelivery(universe, station_id, delivery_id, resul
       sb2_trade_flow.enforceInboxCap(universe, ctx.day_cfg.max_inbox_total, { log = ctx.log, day = result.day })
     end
   end
-  return { routed_outbound = routed }
+  return { routed_outbound = routed, notable = result.notable }
 end
 
 -- Public API (stable)

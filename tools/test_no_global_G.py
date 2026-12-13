@@ -6,10 +6,12 @@ import lupa.lua54 as L
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 lua = L.LuaRuntime(unpack_returned_tuples=True)
-lua.execute('package.path = [[%s/mod/scripts/?.lua;]] .. package.path' % ROOT.replace("\\", "/"))
+_root = ROOT.replace("\\", "/")
+lua.execute("package.path = [[%s/mod/scripts/?.lua;%s/mod_history/scripts/?.lua;]] .. package.path" % (_root, _root))
 lua.execute("SB2_TEST_CONFIGS = {}; _G = nil")
 fails = []
-for path in sorted(glob.glob(os.path.join(ROOT, "mod", "scripts", "sb2_*.lua"))):
+for path in sorted(glob.glob(os.path.join(ROOT, "mod", "scripts", "sb2_*.lua"))
+                   + glob.glob(os.path.join(ROOT, "mod_history", "scripts", "sb2_*.lua"))):
     name = os.path.splitext(os.path.basename(path))[0]
     ok, err = lua.execute('local ok, e = pcall(require, "%s"); return ok, tostring(e)' % name)
     registered = lua.execute('return rawget(_ENV, "%s") ~= nil' % name)

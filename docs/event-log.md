@@ -1,6 +1,6 @@
 # Galaxy Event Log (`sb2_event_log`) – denník udalostí galaxie
 
-> **Stav:** design v1 (2026-12-13), bez kódu. Vznikol z rozhodnutia autora v `docs/bounty-integration.md` sekcia 11, bod 1: Event Log má vlastný krátky design pred implementáciou bounty. Je to v0.5 jadro (`docs/roadmap.md`) a spoločný základ pre features 02 Dynamic Contract Board, 18 Station Siege & Relief, 23 Sector Chronicle a 25 Bounty Integration.
+> **Stav:** design v1 (2026-12-13), implementované v0.5 (PR `claude/event-log`, poznámky „Implementácia“ v sekciách 5 a 6.1). Vznikol z rozhodnutia autora v `docs/bounty-integration.md` sekcia 11, bod 1: Event Log má vlastný krátky design pred implementáciou bounty. Je to v0.5 jadro (`docs/roadmap.md`) a spoločný základ pre features 02 Dynamic Contract Board, 18 Station Siege & Relief, 23 Sector Chronicle a 25 Bounty Integration.
 
 Event Log je **append-only denník** toho, čo sa v galaxii stalo: cenové šoky, blokády, vojny, mier, konvoje, bounty, nové stanice. Každý záznam nesie odkazy na príčiny, takže z denníka sa dá poskladať reťaz „hlad Floranov, lebo blokáda Apexov, lebo hráč vykúpil potraviny na Fenrire“. Denník **nie je zdroj pravdy**: žiadne herné rozhodnutie (ceny, FIS, konvoje, bounty efekty) z neho nečíta. Je to výstup systémov, nie ich vstup.
 
@@ -179,6 +179,16 @@ Pri mazaní najstaršieho segmentu:
 4. Chronicle tier má strop `chronicle_max = 400` záznamov; nad ním sa mažú najstaršie (kronika je dlhodobá, ale nie nekonečná).
 5. `cause_index` sa prečistí od `n` mimo hot ringu.
 
+### 5.0 Implementácia: vlastné úložisko (rozhodnutie autora, bod 1 v sekcii 11)
+
+- **Voľba**: samostatný zdroj assetov `mod_history/` (mod `starbound-2.0-history`, v `mods/` ako `sb2_history`) s jediným skriptom `sb2_history_store.lua`. Engine počíta mod storage podľa modu *priameho volajúceho* `root.*ModStorage` (`prototypes/results/q1d_osb_api.md`), preto volania z closures v tomto súbore majú vlastný limit 4 MiB a vlastný súbor `storage/modstorage/<mod>.json`; stanice hlavného modu si nechávajú celé 4 MiB. Nič vo forku sa nemení.
+- **Overenie za behu, nie viera**: universe host pri štarte zapíše probe kľúč cez closure v `sb2_history_store` a skontroluje, či ho vidí closure z hlavného modu (`engineMainKeys` v `sb2_universe_host.lua`). Ak áno (engine nepočíta podľa modu), alebo mod `sb2_history` nie je nainštalovaný, denník ide **do hlavného storage** v kľúčoch `sb2/universe/sb2_event_log*` s malým stropom (`shared` v `sb2_event_log.config`: 256 KiB, 20 hot segmentov, kronika 48 KiB) a ustupuje pri soft limite (sekcia 5.4). Dôvod sa píše do logu (`event log storage: OWN ...` alebo `... using the main mod storage ...`), KI-017.
+- **Čísla pre vlastné úložisko** (`own` v configu): hot ring 100 segmentov × 50 záznamov (5000 záznamov, ~125–250 B na záznam, ≈ 0,6–1,2 MiB), dlhodobá vrstva (kronika) 100 záznamov v segmente a strop 2 MiB (≈ 10 000+ záznamov, bez počtového stropu), celkový strop denníka `log_max_bytes` 3 MiB, soft limit backendu 3,5 MiB, 0,5–1 MiB rezerva do tvrdého limitu 4 MiB. Manifest ≤ ~45 KiB (cause_index 256 položiek, pins 1024, zoznamy segmentov). Zápis za deň: otvorený segment (~10 KiB) + manifest.
+- Hráčsky skript (vanilla S-B): denník je vypnutý jedným info riadkom `[SB2] event log: disabled in the player-script (S-B) host ...`, ekonomika nie je dotknutá.
+- Boss reporty (`docs/bosses.md` 11.4): encounter pošle hráčovi `sb2.host.bossReport`; player host (`sb2_economy_host`) ho dá do outboxu (`sb2_boss_report`, retry, dedupe) a preposlať `sb2.universe.bossReport { report, system = celestial.currentSystem().location }`; server dedupuje podľa `report_id` (posledných 64 v manifeste, prežije reštart), prijme iba typ `boss.defeated` (s=2, `p` = boss, context, level, players + `system` z `system_<x>_<y>_<z>` alebo `?`, `sub` = `sys:` + `pl:` max 4) a odpovie `{ ok, accepted, duplicate?, n? }`. Vypnutý denník = `accepted = false` (hráč report zahodí, ostáva vo world property). V S-B hosta hráča sa report odmietne (`no_event_log`).
+- Reset je správa `sb2.universe.eventLogReset { uuids }` (iba admin, rovnaké overenie ako migrácia). Kľúče sa **premenujú** na `sb2_event_log_bak_<deň>...` (kopia by pri veľkom denníku mohla prekročiť strop); drží sa jedna záloha.
+- Odchýlky od návrhu: parametre sú iba vykresliteľné (druh `ref` sa nepoužíva, id eventu frakcie `fev` sa drží v `cause_index` ako `fev:<id>`); `until` je `until_day`, `from`/`to` pri nedostatku dní sú `from_day`/`to_day`; smer tlaku hráča je znamienko `pct`; neznáme meno hráča je `?`; druhy `lang:<prefix>` (hodnota sa vykreslí cez `<prefix>.<hodnota>`) a `text`. Poradie `%s` vo vete `event.<t>` je poradie kľúčov `p` zoradených abecedne (`sb2_event_log.formatArgs`).
+
 ### 5.4 Bajtový rozpočet (4 MiB mod storage)
 
 | Spotrebiteľ | Rozpočet | Zdroj čísla |
@@ -217,6 +227,8 @@ Pravidlá:
 Iné moduly z denníka **nečítajú pre rozhodnutia**. Contract Board (02) a Siege (18) berú stav z `faction_state` a vlastných stavov; do denníka iba píšu a v UI naň odkazujú cez `n`.
 
 Správy: `sb2.universe.eventLog { filter }` → `{ ok, events, next_before_n, log_uid }` (server), `sb2.host.eventLog` (player host → universe alebo zrkadlo). Odpoveď je obmedzená na 100 záznamov a < 32 KB.
+
+**Implementácia (v0.5):** `sb2.universe.eventLog { since?, before?, limit ≤ 100, prefix? }` → `{ ok = true, disabled, total, records = [ {n,d,t,s,p,c,sub} ... ], log_uid, last }` od najnovšieho, kde `since` je **vrátane** (`n >= since`) a `before` **vylučuje** (`n < before`); jeden záznam: `{ since = n, before = n + 1, limit = 1 }`, strana: `{ before = najstarsie_n, limit }`. Číta hot ring a potom kroniku. `total` = počet čitateľných záznamov. Chyba: `{ ok = false, error = "event.error.bad_request" | "event.error.unavailable" | "event.error.not_admin" }`. Vypnutý denník: `{ ok = true, disabled = true, total = 0, records = {} }`.
 
 ### 6.2 Zrkadlenie (F4, `sb2_mirror`)
 
@@ -365,6 +377,6 @@ Pôvodné znenie otázok:
 
 ## 13. Stav
 
-- **Fáza**: design v1, bez kódu
+- **Fáza**: v0.5 implementované (modul, emittery, mirror, správy), čaká in-game test
 - **Cieľová release**: v0.5 (pred bounty 25, kronikou 23, kontraktmi 02 a obliehaním 18)
 - **Závislosti**: universe host (F2), mod storage backend (S-D, S-B fallback), `sb2_mirror` (F4), `sb2_i18n`, `sb2_economy_day` sink, `result.notable` v protokole agenta

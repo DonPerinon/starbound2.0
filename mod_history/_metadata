@@ -1,0 +1,8 @@
+{
+  "name": "starbound-2.0-history",
+  "friendlyName": "Starbound 2.0 - History storage",
+  "description": "Own 4 MiB mod storage for the Starbound 2.0 galaxy event log (OpenStarbound counts mod storage per calling mod). Install together with starbound-2.0; the log falls back to the main storage without it.",
+  "author": "DonPerinon",
+  "version": "0.0.1",
+  "priority": 9998
+}

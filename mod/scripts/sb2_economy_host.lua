@@ -39,6 +39,7 @@ local sb2_agent_relay = sb2_load("sb2_agent_relay")
 local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_convoy_view = sb2_load("sb2_convoy_view")
 local sb2_fu_check = sb2_load("sb2_fu_check")
+local sb2_boss_report = sb2_load("sb2_boss_report")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
@@ -52,6 +53,7 @@ local promise, promise_id = nil, nil
 local probe, migrate_promise = nil, nil
 local mirror_client = nil -- sb2_mirror klient (iba keby cfg.mirror_enabled); aktivny az v standby
 local mirror_promise = nil
+local boss_outbox, boss_promise = nil, nil  -- reporty o zabitych bossoch -> sb2.universe.bossReport (docs/bosses.md 11.4)
 
 local function log(msg, level)
   if level == "error" then sb.logError(msg)
@@ -161,6 +163,7 @@ local function startStandalone()
       script.setUpdateDelta(ctx.day_cfg.host_update_delta)
     end
     host:init()
+    log("[SB2] event log: disabled in the player-script (S-B) host, it needs the universe host and its own storage; economy unaffected")
   end)
   if not ok then
     init_error = tostring(err)
@@ -273,6 +276,49 @@ local function standbyStep(dt)
   end
 end
 
+-- Internal: `sb2.host.bossReport` od encounteru bossa: zaradi report do outboxu (retry, dedupe podla report_id).
+-- Bez universe hosta (S-B) denník nie je, report ostane iba vo world property encounteru.
+local function setupBossReports()
+  boss_outbox = sb2_boss_report.newOutbox({ log = log })
+  message.setHandler(sb2_host_protocol.MSG.bossReport, function(_, _, report)
+    if mode == "standalone" or mode == "failed" then return { ok = false, reason = "no_event_log" } end
+    local coords = nil
+    local cok, sys = pcall(function() return celestial.currentSystem() end)
+    if cok and type(sys) == "table" and type(sys.location) == "table" and #sys.location >= 3 then
+      coords = { sys.location[1], sys.location[2], sys.location[3] }
+    end
+    local status, why = boss_outbox:add(report, coords)
+    if status == nil then
+      log("[SB2] host: boss report refused: " .. tostring(why), "warn")
+      return { ok = false, reason = "bad_report", detail = why }
+    end
+    return { ok = true, status = status }
+  end)
+end
+
+-- Internal: odosle dalsi report serveru (po jednom); odpoved { ok } vyhodi report, chyba = retry
+local function bossStep(dt)
+  if boss_promise ~= nil then
+    if not boss_promise.p:finished() then return end
+    local bp = boss_promise
+    boss_promise = nil
+    local good = false
+    if bp.p:succeeded() then
+      local r = bp.p:result()
+      good = type(r) == "table" and r.ok == true  -- aj accepted = false (denník vypnutý): server rozhodol, nezasielat znova
+      if good and r.accepted == false then log("[SB2] host: boss report " .. bp.id .. " not logged (event log disabled)", "info") end
+    else
+      log("[SB2] host: boss report " .. bp.id .. " failed: " .. tostring(bp.p:error()) .. ", retrying later", "warn")
+    end
+    boss_outbox:onReply(bp.id, good)
+    return
+  end
+  local req = boss_outbox:poll(dt)
+  if req == nil then return end
+  boss_promise = { id = req.report.report_id, p = universe.sendServerUniverseMessage(UMSG.bossReport,
+    { report = req.report, system = req.system }) }
+end
+
 function init()
   sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
   local ok, err = pcall(function()
@@ -283,6 +329,11 @@ function init()
   guarded(sb2_host_protocol.MSG.register, function(args) return host:registerStation(args) end)
   guarded(sb2_host_protocol.MSG.status, function(args) return host:statusReply(args.station_id) end)
   guarded(sb2_host_protocol.MSG.factions, function() return host:factionsView() end)
+  local bok, berr = pcall(setupBossReports)
+  if not bok then
+    boss_outbox = nil
+    log("[SB2] host: boss reports disabled, setup failed: " .. tostring(berr), "warn")
+  end
   if ok and cfg.mirror_enabled == true then
     local mok, merr = pcall(setupMirror)
     if not mok then
@@ -308,6 +359,13 @@ function init()
 end
 
 function update(dt)
+  if boss_outbox ~= nil and mode == "standby" and universeApi() then
+    local bok, berr = pcall(bossStep, dt)
+    if not bok then
+      boss_promise = nil
+      log("[SB2] host: boss report step failed: " .. tostring(berr), "warn")
+    end
+  end
   if mode == "probing" then
     local ok, err = pcall(probeStep, dt)
     if not ok then

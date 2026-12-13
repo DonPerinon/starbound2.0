@@ -40,6 +40,7 @@ local function _prio(key)
   if key == "m" then return 0 end
   local p = key:sub(1, 2)
   if p == "f/" then return 1 elseif p == "e/" then return 2 elseif p == "i/" then return 3 end
+  if key == "lm" or p == "l/" then return 5 end  -- dennik udalosti: pri orezanom full snapshote odpadne ako prvy
   return 4
 end
 
@@ -89,7 +90,9 @@ local function _isInt(v) return type(v) == "number" and v == math.floor(v) and v
 -- Public API (stable)
 -- Ploska mapa kluc -> hodnota zo serverovho universe + faction stavu. Kopie (server si ju smie
 -- ponechat). Ceny stanic: `s/<id>.p` = priemer supply_demand per kategoria (snapshot z doruceni).
-function sb2_mirror.collect(universe, faction)
+-- Volitelny treti argument `event_log` (sb2_event_log instancia): pridava `l/<n>` (poslednych mirror_tail
+-- zaznamov s mirror = true) a `lm` = { last, disabled } (docs/event-log.md 6.2).
+function sb2_mirror.collect(universe, faction, event_log)
   sb2_util.require(type(universe) == "table" and type(universe.known_stations) == "table",
     "mirror.collect: universe state required")
   sb2_util.require(type(faction) == "table" and type(faction.influence) == "table"
@@ -126,6 +129,11 @@ function sb2_mirror.collect(universe, faction)
       sb2_util.require(type(ev.id) == "string", "mirror.collect: event without id")
       e["e/" .. ev.id] = sb2_util.deepCopy(ev)
     end
+  end
+  if event_log ~= nil then
+    local tail = event_log:mirrorTail()
+    for i = 1, #tail do e["l/" .. tail[i].n] = sb2_util.deepCopy(tail[i]) end
+    e["lm"] = event_log:mirrorMeta()
   end
   return e
 end

@@ -103,6 +103,15 @@ local function _reconcileExports(self)
 end
 
 -- Public API (stable)
+-- Pripoji Galaxy Event Log (sb2_event_emit instancia): sink dennych udalosti, hooky registracie a
+-- dorucenia, flush spolu so stavom. Bez volania sa host spravuje ako doteraz (S-B hrac: bez dennika).
+function Host:attachEvents(events)
+  sb2_util.require(type(events) == "table" and type(events.onDay) == "function", "attachEvents: event emitter required")
+  self.events = events
+  self.ctx.event_sink = function(info) events:onDay(info) end
+end
+
+-- Public API (stable)
 -- Nacita stav z backendu alebo zalozi novy vesmir. Vrati true (running) / false (failed).
 function Host:init()
   local ok, err = pcall(function()
@@ -229,6 +238,7 @@ function Host:flush()
     return false
   end
   self.dirty, self.faction_dirty, self.last_save = {}, false, self.now
+  if self.events ~= nil then self.events:flush() end  -- chyba dennika ho iba vypne, nikdy nezhodi host
   return true
 end
 
@@ -252,6 +262,7 @@ local function _dayStep(self, dt)
     self.dirty.stations, self.dirty.flows, self.dirty.inbox = true, true, true
     self.faction_dirty = true
     if self:flush() then sb2_storage.flush(self.backend) end  -- mod_storage: na disk hned po dni
+    if self.events ~= nil then self.events:sync() end
   end
 end
 
@@ -369,6 +380,7 @@ local function _applyDeliverReply(self, payload, sid, delivery_id)
   local cok, cerr = pcall(sb2_economy_day.commitDelivery, self.universe, sid, delivery_id, payload.result, self.ctx)
   if not cok then _fail(self, "commitDelivery failed: " .. tostring(cerr)); return "failed" end
   self.dirty.stations, self.dirty.inbox = true, true
+  if self.events ~= nil then self.events:onDelivery(sid, payload.result, self:day()) end
   _log(self, string.format("station %s delivered, day %d (trade %d, events %d, advanced %d%s)", sid,
     payload.result.day, payload.result.delivered_trade or 0, payload.result.delivered_events or 0,
     payload.result.days_advanced or 0, payload.result.duplicate and ", duplicate" or ""))
@@ -517,6 +529,7 @@ function Host:registerStation(args)
     if is_auto then _findStation(self, sid).origin = sb2_auto_station.ORIGIN end
     _findStation(self, sid).exports_source = exports_source
     isnew = true
+    if self.events ~= nil then self.events:onRegister(_findStation(self, sid), self:day()) end
     self.dirty.stations, self.faction_dirty = true, true
     self:flush()
     _log(self, "station " .. sid .. " registered (" .. tostring(info.home_race) .. ", exports "

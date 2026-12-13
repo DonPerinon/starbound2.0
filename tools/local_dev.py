@@ -37,6 +37,7 @@ STARBOUND_APP_ID = "211820"
 # name in mods/ -> path in repo
 INSTALL_SET = {
     "sb2": "mod",
+    "sb2_history": "mod_history",  # own 4 MiB mod storage for the event log (docs/event-log.md 5)
     "sb2_q1_q2_storage_test": os.path.join("prototypes", "q1_q2_storage_test"),
     "sb2_q3_merchant_price_test": os.path.join("prototypes", "q3_merchant_price_test"),
 }

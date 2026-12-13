@@ -18,6 +18,9 @@
 -- throttlom broadcastne delta (`sb2.mirror.*`), novemu klientovi posle full cez sendToClient
 -- (acceptConnection) a na `sb2.universe.mirrorResync` aj dalsie full. Vyzaduje env.net
 -- (universe.broadcast/sendToClient/clientSupportsBroadcast); bez nej (vanilla, stary engine) sa nic nedeje.
+-- Galaxy Event Log (docs/event-log.md): host je jediny zapisovatel; env.make_events(universe_uid) -> emitter|nil
+-- (engine glue ho sklada nad vlastnym 4 MiB storage mod_history alebo nad spolocnym). Sprava
+-- sb2.universe.eventLog cita dennik, sb2.universe.eventLogReset (admin) ho zalohuje a zacne novy.
 -- Used by: OpenStarbound UniverseServer (init/update/uninit/acceptConnection/doDisconnection)
 -- Performance: update() bez prace = jedno os.time() a porovnanie; ziadny prechod stanic per tick
 -- Lua 5.1 striktne.
@@ -38,6 +41,8 @@ local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_host_core = sb2_load("sb2_host_core")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_mirror = sb2_load("sb2_mirror")
+local sb2_event_log = sb2_load("sb2_event_log")
+local sb2_event_emit = sb2_load("sb2_event_emit")
 
 local sb2_universe_host = {}
 
@@ -157,7 +162,7 @@ local function _mirrorPublish(self)
   local core = self.core
   self.mirror_dirty = false
   self.mirror_wait = self.env.cfg.mirror_throttle_seconds
-  local entries = sb2_mirror.collect(core.universe, core.faction)
+  local entries = sb2_mirror.collect(core.universe, core.faction, self.events and self.events.log or nil)
   local messages = self.mirror:publish(entries)
   if #messages == 0 then return end
   local n = _mirrorBroadcast(self, messages, true)
@@ -214,7 +219,7 @@ local function _mirrorStart(self)
   local cfg = self.env.cfg
   self.mirror = sb2_mirror.newServer({ epoch = "e" .. tostring(self.env.clock()), max_bytes = cfg.mirror_max_bytes,
     max_delta_parts = cfg.mirror_max_delta_parts, max_full_parts = cfg.mirror_max_full_parts, log = self.env.log })
-  self.mirror:baseline(sb2_mirror.collect(self.core.universe, self.core.faction))
+  self.mirror:baseline(sb2_mirror.collect(self.core.universe, self.core.faction, self.events and self.events.log or nil))
   self.mirror_dirty, self.mirror_wait = false, 0
   for id in pairs(self.clients) do
     if _mirrorRegisterClient(self, id) then _mirrorSendFull(self, id) end
@@ -224,6 +229,16 @@ end
 -- Internal: spolocny start po tom, co core bezi (init, migracia, koniec cakania)
 local function _start(self)
   local core = self.core
+  -- Event Log: chyba pri otvarani ho iba vypne (ekonomika ide dalej)
+  if type(self.env.make_events) == "function" then
+    local eok, events = pcall(self.env.make_events, core.universe.universe_id)
+    if eok and events ~= nil then
+      self.events = events
+      core:attachEvents(events)
+    elseif not eok then
+      _log(self, "[SB2_UNIVERSE] error: event log disabled, setup failed: " .. tostring(events), "error")
+    end
+  end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
@@ -326,6 +341,7 @@ function UniverseHost:uninit()
   if self.state == "running" then
     self.core:flush()
     sb2_storage.flush(self.env.inner)
+    if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
     pcall(self.env.inner.delete, sb2_universe_host.HOST_ACTIVE_KEY)
     sb2_storage.flush(self.env.inner)
@@ -437,6 +453,47 @@ function UniverseHost:migrate(args)
 end
 
 -- Public API (stable)
+-- Odpoved na sb2.universe.eventLog (viz sb2_event_emit:reply). Bez dennika (vanilla, zlyhane otvorenie)
+-- je to { ok, disabled = true }; host, ktory nebezi, vrati chybu s i18n klucom.
+function UniverseHost:eventLogReply(args)
+  if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  if self.events == nil then return { ok = true, disabled = true, total = 0, records = {} } end
+  return self.events:reply(args)
+end
+
+-- Public API (stable)
+-- Report o zabitom bossovi od hraca (docs/bosses.md 11.4): zapise `boss.defeated` do dennika.
+-- args = { report, system = {x,y,z}|nil }; chyba = { ok = false, error = i18n key }.
+function UniverseHost:bossReport(args)
+  if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  if type(args) ~= "table" then return { ok = false, error = sb2_event_emit.ERR_BAD_REQUEST } end
+  if self.events == nil then return { ok = true, accepted = false } end
+  local r = self.events:onBossReport(args.report, args.system, self.core:day())
+  if r.ok and r.accepted and not r.duplicate then
+    sb2_storage.flush(self.env.inner)
+    self.core:flush()  -- vola aj flush dennika
+    self.mirror_dirty = true
+  end
+  return r
+end
+
+-- Public API (stable)
+-- Admin reset dennika (so zalohou). args = { uuids } ako pri migracii; ostatni dostanu `not_admin`.
+function UniverseHost:eventLogReset(args)
+  if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  if self.events == nil then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  if type(self.env.is_admin_uuid) ~= "function" or type(args) ~= "table" or not self.env.is_admin_uuid(args.uuids) then
+    _log(self, "[SB2_UNIVERSE] warning: event log reset refused, sender is not a connected admin client", "warn")
+    return { ok = false, error = sb2_event_emit.ERR_NOT_ADMIN }
+  end
+  local ok, info = self.events.log:reset(self.core:day(), self.core.universe.universe_id)
+  if not ok then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  self.events:sync()
+  self.mirror_dirty, self.mirror_wait = true, 0
+  return { ok = true, log_uid = info.log_uid, backed_up = info.backed_up }
+end
+
+-- Public API (stable)
 -- Dispatcher sprav (UMSG). Chyba v handleri sa vrati ako { ok = false } (server nespadne).
 function UniverseHost:handleMessage(name, args, caller_id)
   local M = sb2_host_protocol.UMSG
@@ -450,6 +507,9 @@ function UniverseHost:handleMessage(name, args, caller_id)
       if r.new then sb2_storage.flush(self.env.inner); self.mirror_dirty = true end
       return r
     end
+    if name == M.eventLog then return self:eventLogReply(args) end
+    if name == M.eventLogReset then return self:eventLogReset(args) end
+    if name == M.bossReport then return self:bossReport(args) end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
@@ -526,6 +586,36 @@ local function engineNet()
   }
 end
 
+-- Internal: kluce storage HLAVNEHO modu; closure musi zit v subore hlavneho modu (engine pocita mod
+-- podla priameho volajuceho), preto ho tu nepozyvame zo sb2_history_store. Pouziva ho probe.
+local function engineMainKeys()
+  if type(root) ~= "table" or type(root.modStorageKeys) ~= "function" then return {} end
+  local v = root.modStorageKeys()
+  return v
+end
+
+-- Internal: backend denniku. Preferovane vlastne 4 MiB (mod starbound-2.0-history, subor
+-- sb2_history_store.lua); ak mod chyba alebo probe ukaze spolocny kontajner, namespace v hlavnom storage
+-- s malym stropom. Vrati backend, mode ("own"/"shared"), limity, pressure fn|nil.
+local function engineHistory(inner, ecfg)
+  local okm, store = pcall(sb2_load, "sb2_history_store")
+  if okm and type(store) == "table" and store.available() then
+    local sep, why = store.probeSeparate(engineMainKeys)
+    if sep then
+      engineLog("[SB2_UNIVERSE] event log storage: OWN 4 MiB (mod starbound-2.0-history, probe: separate from the main mod storage)", "info")
+      local backend = sb2_storage.newModStorageBackend({ api = store.api(), marker = false, log = engineLog,
+        soft_limit_bytes = ecfg.own.soft_limit_bytes })
+      return backend, "own", ecfg.own, nil
+    end
+    engineLog("[SB2_UNIVERSE] warning: event log storage: mod starbound-2.0-history is loaded but its storage is not separate ("
+      .. tostring(why) .. "), using the main mod storage with a small cap (KI-017)", "warn")
+  else
+    engineLog("[SB2_UNIVERSE] event log storage: mod starbound-2.0-history is not installed, using the main mod storage "
+      .. "with a small cap (install the mod sb2_history for the own 4 MiB, KI-017)", "info")
+  end
+  return inner, "shared", ecfg.shared, function() local u = inner.usage(); return u.bytes > u.soft end
+end
+
 local function engineInit()
   if not engineAvailable() then
     if not warned_unavailable then
@@ -546,6 +636,15 @@ local function engineInit()
       await_migration = admin_api and cfg.migration_grace_seconds > 0,
       is_admin_uuid = admin_api and engineIsAdminUuid or nil, net = engineNet(), backend = sb2_storage.newUniverseBackend(inner),
       ctx = ctx, cfg = cfg, auto_cfg = auto_cfg, log = engineLog,
+      make_events = function(uid)
+        local ecfg = sb2_event_log.loadConfig()
+        local backend, mode, limits, pressure = engineHistory(inner, ecfg)
+        local elog = sb2_event_log.new({ backend = backend, types = sb2_event_log.loadTypes(), cfg = ecfg,
+          limits = limits, mode = mode, log = engineLog })
+        elog:open(uid)  -- zlyhanie = disabled (hlasny error); emitter ostava, panel dostane disabled = true
+        return sb2_event_emit.new({ log = elog, cfg = ecfg, factions = ctx.factions, tfcfg = ctx.tfcfg,
+          food_category = ctx.day_cfg.food_category, pressure = pressure })
+      end,
       make_seed = function() return sb.makeUuid() end,
       make_uid = function() return string.sub(sb.makeUuid(), 1, cfg.universe_id_length) end,
       clock = function()

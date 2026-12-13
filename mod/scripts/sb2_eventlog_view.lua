@@ -111,9 +111,15 @@ end
 -- Public API (stable)
 -- Text zaznamu: translate("event."..t, params...). Chybajuci kluc alebo nesedi format ->
 -- surovy typ (+ parametre), nikdy error a nikdy prazdny riadok.
-function sb2_eventlog_view.text(rec, translate)
+-- format_args (volitelne): function(rec) -> zoznam uz naformatovanych parametrov v poradi
+-- zoradenych klucov p (sb2_event_log.formatArgs); pri chybe sa pouziju surove hodnoty.
+function sb2_eventlog_view.text(rec, translate, format_args)
   local key = "event." .. rec.t
   local params = _paramList(rec.p)
+  if format_args ~= nil then
+    local okf, formatted = pcall(format_args, rec)
+    if okf and type(formatted) == "table" and #formatted == #params then params = formatted end
+  end
   local ok, text = pcall(translate, key, unpack(params, 1, #params))
   if ok and type(text) == "string" and text ~= key then return text end
   local shown = {}
@@ -125,11 +131,11 @@ end
 -- Public API (stable)
 -- Riadok zoznamu: { n, day, severity, group, head, text }. head = "den 157  BLOKADA" (domena z i18n
 -- kluca "eventlog.group.<skupina>"), text = veta zaznamu.
-function sb2_eventlog_view.formatRecord(rec, translate)
+function sb2_eventlog_view.formatRecord(rec, translate, format_args)
   local group = sb2_eventlog_view.group(rec.t)
   return { n = rec.n, day = rec.d, severity = rec.s, group = group,
     head = translate("eventlog.head", rec.d, translate("eventlog.group." .. group)),
-    text = sb2_eventlog_view.text(rec, translate) }
+    text = sb2_eventlog_view.text(rec, translate, format_args) }
 end
 
 -- Public API (stable)
@@ -187,11 +193,11 @@ end
 -- Text panelu "Proc se to stalo": riadok na uzol, odsadenie podla hlbky, farba pruhu podla zavaznosti
 -- (^colour; tagy Starbound labelu). missing_unknown = mnozina id, ktore sa nepodarilo dotiahnut.
 local SEV_COLOR = { "^gray;", "^yellow;", "^red;" }
-function sb2_eventlog_view.chainText(chain, translate, unresolved)
+function sb2_eventlog_view.chainText(chain, translate, unresolved, format_args)
   local lines = {}
   for i = 1, #chain.nodes do
     local node = chain.nodes[i]
-    local f = sb2_eventlog_view.formatRecord(node.rec, translate)
+    local f = sb2_eventlog_view.formatRecord(node.rec, translate, format_args)
     lines[#lines + 1] = string.rep("  ", node.depth) .. (node.depth > 0 and "< " or "")
       .. SEV_COLOR[node.rec.s] .. translate("eventlog.chainLine", f.day, f.text) .. "^reset;"
   end

@@ -38,6 +38,8 @@ sb2_host_protocol.MSG = {
   factions = "sb2.host.getFactions",
   mirror = "sb2.host.mirror",
   mirrorKeys = "sb2.host.mirrorKeys",
+  -- encounter bossa -> player host: report o zabitom bossovi (docs/bosses.md 11.4), host ho preposle serveru
+  bossReport = "sb2.host.bossReport",
 }
 -- Spravy hosta hraca <-> serverovy universe kontext (OpenStarbound, sb2_universe_host):
 --   status    {} -> { ok, context="universe", since, day, backend, uid, protocol, awaiting_migration }
@@ -53,6 +55,12 @@ sb2_host_protocol.UMSG = {
   relayCommit = "sb2.universe.relayCommit",
   migrate = "sb2.universe.migrate",
   mirrorResync = "sb2.universe.mirrorResync",
+  -- Galaxy Event Log: eventLog { since?, before?, limit?, prefix? } -> { ok, disabled, total, records } | { ok = false, error };
+  -- eventLogReset { uuids } (iba admin) -> { ok, log_uid, backed_up } | { ok = false, error }
+  eventLog = "sb2.universe.eventLog",
+  eventLogReset = "sb2.universe.eventLogReset",
+  -- bossReport { report, system = {x,y,z}|nil } -> { ok = true, accepted, duplicate?, n? } | { ok = false, error }
+  bossReport = "sb2.universe.bossReport",
 }
 -- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
 -- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.

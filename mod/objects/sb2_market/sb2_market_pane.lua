@@ -14,6 +14,7 @@
 -- (vanilla, ziadny snapshot, diera), pokracuje povodna request cesta.
 -- Performance: update() iba polluje jeden RpcPromise, inak nic
 -- Lua 5.1 striktne.
+local _G = _G or _ENV
 
 require("/scripts/sb2_util.lua")
 require("/scripts/sb2_config.lua")
@@ -419,6 +420,20 @@ local function fetchNextCause(chain)
   end
 end
 
+-- Formatovanie parametrov udalosti podla registra typov (percenta so znamienkom, lang hodnoty);
+-- register sa nacita raz, chyba = surove hodnoty (nikdy pad UI).
+local _log_types = nil
+local function logFormatArgs(rec)
+  if _log_types == nil then
+    local ok_mod, mod = pcall(require, "/scripts/sb2_event_log.lua")
+    local log_mod = _G["sb2_event_log"] or (ok_mod and mod) or nil
+    local ok, types = pcall(function() return log_mod.loadTypes() end)
+    _log_types = (ok and type(types) == "table") and { mod = log_mod, types = types } or false
+  end
+  if not _log_types then return nil end
+  return _log_types.mod.formatArgs(_log_types.types, rec, { lang = function(key) return T(key) end })
+end
+
 local function renderCause()
   local rec = log_state.selected and log_state.known[log_state.selected] or nil
   if rec == nil then
@@ -434,7 +449,7 @@ local function renderCause()
   if log_state.cause_fetches >= MAX_CAUSE_FETCHES then
     for i = 1, #chain.missing do log_state.unresolved[chain.missing[i]] = true end
   end
-  setText("causeLabel", sb2_eventlog_view.chainText(chain, T, log_state.unresolved))
+  setText("causeLabel", sb2_eventlog_view.chainText(chain, T, log_state.unresolved, logFormatArgs))
   fetchNextCause(chain)
 end
 
@@ -454,7 +469,7 @@ local function renderLog()
   if not log_state.loaded then return note(T("market.loading")) end
   local list = sb2_eventlog_view.visibleList(log_state.known, log_state.filter, log_state.show_convoys)
   for i = 1, #list do
-    local f = sb2_eventlog_view.formatRecord(list[i], T)
+    local f = sb2_eventlog_view.formatRecord(list[i], T, logFormatArgs)
     local item = widget.addListItem("logArea.logList")
     local base = "logArea.logList." .. item
     widget.setData(base, i)
