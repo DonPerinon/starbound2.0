@@ -311,6 +311,19 @@ Základné pravidlo: denník je **nepodstatný pre správnosť hry**, preto jeho
 
 ## 11. Otvorené otázky pre autora
 
+**Rozhodnutia autora (2026-12-13):**
+
+| # | Otázka | Rozhodnutie |
+|---|---|---|
+| 1 | Rozpočet | denník dostane **vlastné úložisko 4 MiB**, oddelené od staníc (stanice si nechajú celé 4 MiB); rozpočet denníka v sekcii 5 sa preto zväčší (hot ring aj dlhodobá vrstva), presné čísla pri implementácii. Spôsob: samostatný zdroj assetov `starbound-2.0-history` (mod storage sa počíta podľa modu priameho volajúceho, `q1d_osb_api.md`) alebo konfigurovateľný limit vo forku; voľba pri implementácii |
+| 2 | Meno hráča pri tlaku hráča | áno, merchant hook pošle meno hráča spolu s obchodom |
+| 3 | Prahy (šok 25 %, tlak 10 %, nedostatok < 0.35, koniec > 0.5) | áno, ostávajú |
+| 4 | Kronika navždy a export | áno: dlhodobá vrstva bez pevného stropu v rámci vlastného úložiska + export cez fork (nový riadok F9 v `docs/engine-fork.md`) |
+| 5 | Konvoje v denníku | áno, denný súhrn konvojov s nízkou závažnosťou, v UI predvolene skrytý filtrom (zobraziteľný jedným prepínačom, nerušivý) |
+| 6 | Reset a skrytie | reset iba admin (so zálohou); skrytie per hráč: prepínač v záložke Denník terminálu `sb2_market` (neskôr aj v PDA Trade Ledger), uložený u hráča, nemení nič ostatným v co-ope |
+
+Pôvodné znenie otázok:
+
 1. **Rozpočet 256 KiB**: stačí, alebo chceš dlhšiu pamäť (512 KiB = ~100 h hrania) na úkor rezervy pre stanice? Odporúčanie: 256 KiB, zmerať po 10 h hry.
 2. **Meno hráča v `market.player_pressure`**: agent stanice dnes nevie, ktorý hráč obchodoval. Stačí v0.5 „hráč“ bez mena (v SP vždy ty), alebo chceš meno v co-ope (vyžaduje, aby merchant hook poslal meno do agenta)?
 3. **Prahy udalostí** (`price_shock_pct` 25 %, `player_pressure_pct` 10 %, shortage < 0,35 / koniec > 0,5): sú to rozumné štartovacie čísla, alebo chceš denník hustejší/redší?
