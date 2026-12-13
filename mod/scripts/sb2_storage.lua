@@ -21,6 +21,7 @@ end
 local sb2_util = sb2_load("sb2_util")
 local sb2_migrations = sb2_load("sb2_migrations")
 
+local unpack = unpack or table.unpack -- Lua 5.1 global vs 5.2+ table.unpack
 local sb2_storage = {}
 
 local MARKET_KEY_PREFIX = "sb2_market_state_"
@@ -325,6 +326,281 @@ end
 -- Universe backend: sekciovany obal nad `inner` s predvolenym layoutom.
 function sb2_storage.newUniverseBackend(inner)
   return sb2_storage.newSectionedBackend(inner, sb2_storage.universeLayout())
+end
+
+-- ---------------------------------------------------------------------------
+-- Backend S-D: OpenStarbound mod storage (m4 doc 2.6). Overene v hre na forku 2026-12-13
+-- (prototypes/results/q1d_osb_api.md). Pravidla, ktore backend vynucuje:
+--  * binding `root.*ModStorage` sa vola VYHRADNE z lokalnej funkcie v tomto subore: engine
+--    urcuje mod podla priameho volajuceho (`pcall(root.setModStorage, ...)` by zlyhalo);
+--  * limit 4 MiB za cely mod (kazdy kluc: len(json) + len(key) + 4): odhad pred zapisom,
+--    varovanie nad soft limitom, nad hard limitom P0 error (nic sa nezapise);
+--  * prazdne uloziste NIE JE novy vesmir (poskodeny subor sa nacita ako prazdny): nezavisly
+--    marker v S-B ulozisku; nezhoda = P0 a backend odmieta zapisovat aj citat;
+--  * zapis iba na serveri (klientsky zapis v co-ope pristane na stroji klienta).
+-- Kluce: `sb2/universe/<kluc>` a `sb2/station/<station_id>` (market stav).
+
+local MOD_STORAGE_HARD_LIMIT = 4194304   -- 4 MiB, engine konstanta (StarModStorage.hpp)
+local MOD_STORAGE_SOFT_DEFAULT = 3145728 -- 3 MiB, prepisatelne cez sb2_host.config
+local MOD_STORAGE_KEY_OVERHEAD = 4
+local UNIVERSE_PREFIX = "sb2/universe/"
+local STATION_PREFIX = "sb2/station/"
+
+-- Internal: odhad dlzky JSON serializacie (engine pocita len(json(value)))
+local function _jsonSize(v)
+  local t = type(v)
+  if t == "string" then
+    local extra = select(2, v:gsub('[%c"\\]', ""))
+    return #v + extra + 2
+  elseif t == "number" then
+    return #string.format("%.14g", v)
+  elseif t == "boolean" then
+    return v and 4 or 5
+  elseif t == "table" then
+    local n, count = 0, 0
+    for _ in pairs(v) do count = count + 1 end
+    if count == 0 then return 2 end
+    if #v == count then
+      for i = 1, #v do n = n + _jsonSize(v[i]) end
+      return n + (count - 1) + 2
+    end
+    for k, val in pairs(v) do n = n + _jsonSize(tostring(k)) + 1 + _jsonSize(val) end
+    return n + (count - 1) + 2
+  end
+  return 4
+end
+
+-- Public API (stable)
+-- Odhad poctu bajtov, ktore hodnota zabera v mod storage (bez kluca).
+function sb2_storage.estimateJsonSize(value) return _jsonSize(value) end
+
+-- Internal: tenke obaly. Binding sa MUSI volat priamo z funkcie definovanej v nasom subore
+-- a NIE ako tail call (`return root.x()` zahodi nas ramec, engine by nasiel cudzieho volajuceho).
+local function _msGet(key) local v = root.getModStorage(key); return v end
+local function _msSet(key, value) root.setModStorage(key, value) end
+local function _msKeys() local v = root.modStorageKeys(); return v end
+local function _msFlush()
+  if type(root.flushModStorage) == "function" then root.flushModStorage() end
+end
+
+-- Public API (stable)
+-- "mod_storage" ak je k dispozicii OpenStarbound API, inak "playerProperty" (S-B, vanilla).
+function sb2_storage.detectUniverseBackend()
+  if type(root) == "table" and type(root.setModStorage) == "function"
+    and type(root.getModStorage) == "function" and type(root.modStorageKeys) == "function" then
+    return "mod_storage"
+  end
+  return "playerProperty"
+end
+
+-- Public API (stable)
+-- Kontext skriptu: "universe" (bez world API), "server", "client" alebo "unknown" (vanilla
+-- world bez isServer). Zapis do mod storage je dovoleny len v "universe" a "server".
+function sb2_storage.contextKind()
+  if type(world) ~= "table" then return "universe" end
+  if type(world.isServer) == "function" then
+    return world.isServer() and "server" or "client"
+  end
+  return "unknown"
+end
+
+-- Public API (stable)
+-- Marker (S-B ulozisko, nezavisle od mod storage): { get = fn()->table|nil, set = fn(table) }.
+-- Player property hostitela:
+function sb2_storage.newPlayerMarker(property_name)
+  sb2_util.require(type(property_name) == "string" and #property_name > 0, "marker: property name required")
+  sb2_util.require(type(player) == "table" and player.getProperty and player.setProperty,
+    "player marker requires player API (not available in this context)")
+  return {
+    get = function() return player.getProperty(property_name) end,
+    set = function(v) player.setProperty(property_name, v) end,
+  }
+end
+
+-- Public API (stable)
+-- Marker vo world property (napr. svet hostitela, ak nie je k dispozicii player).
+function sb2_storage.newWorldMarker(property_name)
+  sb2_util.require(type(property_name) == "string" and #property_name > 0, "marker: property name required")
+  sb2_util.require(type(world) == "table" and world.getProperty and world.setProperty,
+    "world marker requires world API (not available in this context)")
+  return {
+    get = function() return world.getProperty(property_name) end,
+    set = function(v) world.setProperty(property_name, v) end,
+  }
+end
+
+-- Public API (stable)
+-- opts = { marker = <marker>|false (povinne; false = vedome bez ochrany), log = fn(msg, level),
+--          soft_limit_bytes = number, hard_limit_bytes = number, allow_client = bool,
+--          api = { get, set, keys, flush } (iba testy) }
+-- Rozhranie ako ostatne backendy: load/save/delete/keys + flush(). Hodnoty musia byt tabulky.
+function sb2_storage.newModStorageBackend(opts)
+  opts = opts or {}
+  sb2_util.require(opts.api ~= nil or sb2_storage.detectUniverseBackend() == "mod_storage",
+    "mod_storage backend requires OpenStarbound root.*ModStorage (not available in this engine)")
+  sb2_util.require(opts.marker ~= nil, "mod_storage backend: opts.marker required (pass false to opt out explicitly)")
+  local kind = sb2_storage.contextKind()
+  sb2_util.require(opts.allow_client or kind == "universe" or kind == "server",
+    "mod_storage backend: writes are allowed only in server/universe scripts (context: " .. kind .. ")")
+  local soft = opts.soft_limit_bytes or MOD_STORAGE_SOFT_DEFAULT
+  local hard = opts.hard_limit_bytes or MOD_STORAGE_HARD_LIMIT
+  sb2_util.require(type(soft) == "number" and type(hard) == "number" and soft > 0 and soft <= hard,
+    "mod_storage backend: soft limit must be > 0 and <= hard limit")
+  local log = opts.log or function() end
+  local api = opts.api or { get = _msGet, set = _msSet, keys = _msKeys, flush = _msFlush }
+
+  local backend = { name = "mod_storage" }
+  local marker = opts.marker or nil
+  local sizes, total, scanned, locked, warned = {}, 0, false, nil, false
+
+  -- Internal: kazde volanie bindingu ide cez pcall(function() ... end) (viz vyssie)
+  local function call(what, fn, ...)
+    local args, n = { ... }, select("#", ...)
+    local ok, res = pcall(function() return fn(unpack(args, 1, n)) end)
+    sb2_util.require(ok, "P0: mod storage " .. what .. " failed: " .. tostring(res))
+    return res
+  end
+
+  local function mapKey(key)
+    sb2_util.require(type(key) == "string" and #key > 0, "mod_storage: key must be a non-empty string")
+    if key:sub(1, #MARKET_KEY_PREFIX) == MARKET_KEY_PREFIX then
+      return STATION_PREFIX .. key:sub(#MARKET_KEY_PREFIX + 1)
+    end
+    return UNIVERSE_PREFIX .. key
+  end
+
+  local function ownKeys()
+    local out = {}
+    for _, k in ipairs(call("keys", api.keys) or {}) do
+      if k:sub(1, #UNIVERSE_PREFIX) == UNIVERSE_PREFIX then out[#out + 1] = k end
+      if k:sub(1, #STATION_PREFIX) == STATION_PREFIX then out[#out + 1] = k end
+    end
+    table.sort(out)
+    return out
+  end
+
+  -- Internal: jednorazovy sken (velkosti vsetkych kluciov modu) + kontrola markera
+  local function ensureReady()
+    if locked then error(locked, 0) end
+    if scanned then return end
+    local all = call("keys", api.keys) or {}
+    for _, k in ipairs(all) do
+      local size = _jsonSize(call("get", api.get, k)) + #k + MOD_STORAGE_KEY_OVERHEAD
+      sizes[k] = size
+      total = total + size
+    end
+    scanned = true
+    if marker then
+      local mk = marker.get()
+      local has_state = #ownKeys() > 0
+      if mk ~= nil and mk.had_state and not has_state then
+        locked = "P0: mod storage is empty but state existed before (marker says so): the file "
+          .. "storage/modstorage/*.json is probably corrupt or deleted. Refusing to read or write; "
+          .. "restore the file or call backend.resetMarker() to start a new universe on purpose"
+        error(locked, 0)
+      end
+      if has_state and (mk == nil or not mk.had_state) then
+        marker.set({ schema_version = 1, had_state = true, backend = "mod_storage" })
+      end
+    end
+  end
+
+  function backend.load(key)
+    ensureReady()
+    local value = call("get", api.get, mapKey(key))
+    if value == nil then return nil end
+    sb2_util.require(type(value) == "table", "mod_storage.load: key " .. key .. " is not a table")
+    return value
+  end
+
+  function backend.save(key, value)
+    sb2_util.require(type(value) == "table", "mod_storage.save: value must be table")
+    ensureReady()
+    local skey = mapKey(key)
+    local new_size = _jsonSize(value) + #skey + MOD_STORAGE_KEY_OVERHEAD
+    local projected = total - (sizes[skey] or 0) + new_size
+    sb2_util.require(projected <= hard, string.format(
+      "P0: mod storage would exceed %d bytes (estimated %d after writing '%s', %d bytes); nothing written. "
+      .. "Trim history/inbox or raise the limit in the engine fork", hard, projected, key, new_size))
+    if projected > soft and not warned then
+      warned = true
+      log(string.format("[SB2] storage: mod storage at %d of %d bytes (soft limit %d), trim state soon",
+        projected, hard, soft), "warn")
+    end
+    call("set", api.set, skey, value)  -- engine nad limit vyhodi chybu a nic nezmeni
+    total = projected
+    sizes[skey] = new_size
+    if marker then marker.set({ schema_version = 1, had_state = true, backend = "mod_storage" }) end
+  end
+
+  function backend.delete(key)
+    ensureReady()
+    local skey = mapKey(key)
+    call("set", api.set, skey, nil)
+    total = total - (sizes[skey] or 0)
+    sizes[skey] = nil
+  end
+
+  -- keys() vracia povodne (neprefixovane) kluce
+  function backend.keys()
+    ensureReady()
+    local out = {}
+    for _, k in ipairs(ownKeys()) do
+      if k:sub(1, #UNIVERSE_PREFIX) == UNIVERSE_PREFIX then out[#out + 1] = k:sub(#UNIVERSE_PREFIX + 1)
+      else out[#out + 1] = MARKET_KEY_PREFIX .. k:sub(#STATION_PREFIX + 1) end
+    end
+    table.sort(out)
+    return out
+  end
+
+  -- Zapise na disk hned (inak ~2 s oneskorenie); volat po dennom kroku. No-op bez API.
+  function backend.flush()
+    if api.flush then call("flush", api.flush) end
+  end
+
+  -- Odhad vyuzitia pre diagnostiku: { bytes, hard, soft }
+  function backend.usage()
+    ensureReady()
+    return { bytes = total, hard = hard, soft = soft }
+  end
+
+  -- Vedome zahodi zamok/marker (hrac chce novy vesmir po poskodenom subore). Internal.
+  function backend.resetMarker()
+    locked = nil
+    if marker then marker.set(nil) end
+  end
+
+  return backend
+end
+
+-- Public API (stable)
+-- Zavola flush() backendu, ak ho ma (mod_storage). Volat po dennom kroku.
+function sb2_storage.flush(backend)
+  if type(backend) == "table" and type(backend.flush) == "function" then backend.flush() end
+end
+
+-- Public API (stable)
+-- Jednorazova migracia S-B -> S-D: pre kazdy kluc z `keys`, ak `src` stav ma a `dst` nema,
+-- skopiruje ho do `dst` a ulozi zalohu `<key>_bak_from_player` (cez dst, overi sa spatnym
+-- citanim). src a dst su (sekciovane) backendy. Vrati zoznam migrovanych klucov.
+-- Ak `dst` hlasi P0 (marker vs. prazdne uloziste), chyba sa nechyti: nic sa neprepise.
+function sb2_storage.migrateBackendState(src, dst, keys, log)
+  log = log or function() end
+  local migrated = {}
+  for _, key in ipairs(keys) do
+    local existing = dst.load(key)
+    local old = (existing == nil) and src.load(key) or nil
+    if old ~= nil then
+      local bak = key .. "_bak_from_player"
+      dst.save(bak, old)
+      sb2_util.require(dst.load(bak) ~= nil, "P0: migration backup of '" .. key .. "' failed, nothing migrated")
+      dst.save(key, old)
+      sb2_util.require(dst.load(key) ~= nil, "P0: migration of '" .. key .. "' failed on read-back")
+      migrated[#migrated + 1] = key
+      log("[SB2] storage: migrated '" .. key .. "' from player property to mod storage", "info")
+    end
+  end
+  return migrated
 end
 
 -- Public API (stable)
