@@ -46,3 +46,8 @@ Default cesta je `C:/Users/rasti/sb_vanilla_unpacked` (rozbalenie `python3 tools
 `out_real/` (1920×1080, `*_native.png` 640×360 a sheet). Obsahujú originálny art hry, preto sú v `.gitignore`
 a necommitujú sa. `*_native.png` kreslí text fontom v 8 px (interface scale 1), kde je hobo stiesnený
 (háčky na veľkých písmenách), referencia je verzia 1920×1080.
+
+Druhý sheet `sb2_mockup_sheet_2.png` („bossovia a nájazdy“, `docs/bosses.md`, `docs/raids.md`) pridáva obrazovky
+21–24 (privolanie bossa, súboj s Kosteným drakom, zákazka veliteľa vojny, živý nájazd na kolóniu), diagram
+životného cyklu nájazdu a inventár bossov. Summon rekvizitu berie z rozbalenej FU (voliteľný druhý argument,
+default `C:/Users/rasti/fu_unpacked`).

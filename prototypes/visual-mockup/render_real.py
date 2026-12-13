@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 MOD = os.path.join(REPO, "mod")
 ASSETS = sys.argv[1] if len(sys.argv) > 1 else "C:/Users/rasti/sb_vanilla_unpacked"
+FU = sys.argv[2] if len(sys.argv) > 2 else "C:/Users/rasti/fu_unpacked"   # optional, sheet 2 summon props
 OUT = os.path.join(HERE, "out_real")
 W, H, SCALE = 640, 360, 3
 
@@ -48,7 +49,7 @@ NAVY = (2, 3, 59)              # bounty board header label colour #02033B
 # ------------------------------------------------------------ asset access --
 def apath(rel):
     rel = rel.lstrip("/")
-    for root in (ASSETS, MOD):
+    for root in (ASSETS, MOD, FU):
         p = os.path.join(root, rel)
         if os.path.exists(p):
             return p
@@ -77,7 +78,7 @@ def _frames_file(rel):
     while True:
         for cand in (stem + ".frames", "default.frames"):
             c = os.path.join(d, cand)
-            for root in (ASSETS, MOD):
+            for root in (ASSETS, MOD, FU):
                 if os.path.exists(os.path.join(root, c)):
                     return c
         if not d:
@@ -123,6 +124,16 @@ def recolor(im, mapping):
             r, g, b, a = px[x, y]
             if a and (r, g, b) in src:
                 px[x, y] = src[(r, g, b)] + (a,)
+    return out
+
+
+def hue(im, deg):
+    """Starbound ?hueshift directive (armour in faction colours)."""
+    a = im.split()[3]
+    h, s_, v = im.convert("RGB").convert("HSV").split()
+    h = h.point(lambda x: (x + int(deg * 256 / 360)) % 256)
+    out = Image.merge("HSV", (h, s_, v)).convert("RGB")
+    out.putalpha(a)
     return out
 
 
@@ -193,13 +204,13 @@ class Shot:
         d = ImageDraw.Draw(self.base)
         d.rectangle([x, y, x + w - 1, y + h - 1], fill=fill, outline=outline)
 
-    def text(self, x, y, s, col=WHITE, size=8, anchor="l"):
-        """Label with its cap top at native (x, y). anchor l / m / r."""
+    def text(self, x, y, s, col=WHITE, size=8, anchor="l", border=0):
+        """Label with its cap top at native (x, y). anchor l / m / r; border = ?border px (black)."""
         if anchor == "m":
             x -= tw(s, size) / 2
         elif anchor == "r":
             x -= tw(s, size)
-        self.texts.append((x, y, s, col, size))
+        self.texts.append((x, y, s, col, size, border))
         return tw(s, size)
 
     def runs(self, x, y, parts, size=8):
@@ -222,8 +233,14 @@ class Shot:
         big = self.base.resize((W * SCALE, H * SCALE), Image.NEAREST)
         d = ImageDraw.Draw(big)
         d.fontmode = "1"
-        for x, y, s, col, size in self.texts:
-            d.text((round(x * SCALE), round(y * SCALE)), s, font=font(size * SCALE), fill=col)
+        for x, y, s, col, size, border in self.texts:
+            pos = (round(x * SCALE), round(y * SCALE))
+            if border:
+                b = border * SCALE // 2
+                for dx in range(-b, b + 1, max(1, b)):
+                    for dy in range(-b, b + 1, max(1, b)):
+                        d.text((pos[0] + dx, pos[1] + dy), s, font=font(size * SCALE), fill=(0, 0, 0))
+            d.text(pos, s, font=font(size * SCALE), fill=col)
         return big
 
     def render_native(self):
@@ -232,7 +249,11 @@ class Shot:
         out = self.base.copy()
         d = ImageDraw.Draw(out)
         d.fontmode = "1"
-        for x, y, s, col, size in self.texts:
+        for x, y, s, col, size, border in self.texts:
+            if border:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        d.text((round(x) + dx, round(y) + dy), s, font=font(size), fill=(0, 0, 0))
             d.text((round(x), round(y)), s, font=font(size), fill=col)
         return out
 
@@ -248,7 +269,7 @@ def species(name):
 
 
 def humanoid(race="human", gender="male", hair="1", body_color=2, hair_color=1,
-             chest=None, legs=None, facing=1, emote="idle.1"):
+             chest=None, legs=None, facing=1, emote="idle.1", armor_hue=0):
     """43x43 idle frame built like the engine: arms, body, armour, head, emote, hair."""
     sp = species(race)
     bc = sp["genders"][0 if gender == "male" else 1]
@@ -265,17 +286,21 @@ def humanoid(race="human", gender="male", hair="1", body_color=2, hair_color=1,
         im = frame(rel, name)
         return recolor(im, cmap) if cmap else im
 
+    def armour(rel, name="idle.1"):
+        im = frame(rel, name)
+        return hue(im, armor_hue) if armor_hue else im
+
     layers.append(part(base + "backarm.png", "idle.1", body_map))
     if chest:
-        layers.append(frame("items/armors/%s/bsleeve.png" % chest, "idle.1"))
+        layers.append(armour("items/armors/%s/bsleeve.png" % chest))
     layers.append(part(base + "%sbody.png" % g, "idle.1", body_map))
     if legs:
-        layers.append(frame("items/armors/%s/pants.png" % legs, "idle.1"))
+        layers.append(armour("items/armors/%s/pants.png" % legs))
     if chest:
         try:
-            layers.append(frame("items/armors/%s/chest%s.png" % (chest, g[0]), "idle.1"))
+            layers.append(armour("items/armors/%s/chest%s.png" % (chest, g[0])))
         except FileNotFoundError:
-            layers.append(frame("items/armors/%s/chest.png" % chest, "idle.1"))
+            layers.append(armour("items/armors/%s/chest.png" % chest))
     layers.append(part(base + "%shead.png" % g, "normal", body_map))
     layers.append(part(base + "emote.png", emote, body_map))
     try:
@@ -284,7 +309,7 @@ def humanoid(race="human", gender="male", hair="1", body_color=2, hair_color=1,
         pass
     layers.append(part(base + "frontarm.png", "idle.1", body_map))
     if chest:
-        layers.append(frame("items/armors/%s/fsleeve.png" % chest, "idle.1"))
+        layers.append(armour("items/armors/%s/fsleeve.png" % chest))
     out = Image.new("RGBA", (43, 43))
     for l in layers:
         out.alpha_composite(l)
@@ -427,7 +452,7 @@ def bar(shot, x, y, frac, col=None, art="interface/energybar.png"):
     shot.paste(im.crop((0, 0, int(60 * frac), 8)), x, y)
 
 
-def hud(shot, name="Gamma", hp=0.82, en=0.64, food=0.7, chat=None, selected=0):
+def hud(shot, name="Gamma", hp=0.82, en=0.64, food=0.7, chat=None, selected=0, chat_bottom=H - 8):
     # party bar (top left)
     shot.paste(img("interface/party/playerbar.png"), 0, 0)
     me = humanoid("human", "male", "male3", 2, 3, chest="human/human-tier3", legs="human/human-tier3")
@@ -461,7 +486,7 @@ def hud(shot, name="Gamma", hp=0.82, en=0.64, food=0.7, chat=None, selected=0):
         im = frame(p, "base") if rel in ("collections", "mmupgrade") else img(p)
         shot.paste(im, W - 22, 7 + i * 20)
     if chat:
-        y = H - 8 - 10 * len(chat)
+        y = chat_bottom - 10 * len(chat)
         for prefix, line, col in chat:
             x = shot.text(5, y, prefix, ORANGE) + 5
             shot.text(x + 3, y, line, col)
@@ -559,10 +584,12 @@ def poster(shot, x, y, color, major, name, figure, capture=None, title_img=1, ti
         ny += 9
 
 
-def scene_bounty_board():
-    shot = ship_scene(cam=150, with_terminal=False)
-    hud(shot)
-    BB = "interface/scripted/bountyboard/"
+BB = "interface/scripted/bountyboard/"
+
+
+def draw_board(shot, special, gang="Lebka"):
+    """Vanilla bounty board window (bountyboardgui.config) with five vanilla posters;
+    special(shot, x, y) draws the SB2 contract poster in the top-right slot."""
     px, py = 4, 33
     PH = 313
 
@@ -581,8 +608,8 @@ def scene_bounty_board():
     shot.text(px + 168, py + PH - 273 - 3, "Detektiv   330 / 760", WHITE, anchor="m")
     # assignment
     shot.paste(img(BB + "gangbar.png"), px + 22, gy(251, 14))
-    x = px + 172 - tw("Vyšetři gang Lebka poblíž Fenrir hub") / 2
-    shot.runs(x, py + PH - 258 - 3, [("Vyšetři gang ", WHITE), ("Lebka", (255, 255, 0)), (" poblíž ", WHITE),
+    x = px + 172 - tw("Vyšetři gang %s poblíž Fenrir hub" % gang) / 2
+    shot.runs(x, py + PH - 258 - 3, [("Vyšetři gang ", WHITE), (gang, (255, 255, 0)), (" poblíž ", WHITE),
                                      ("Fenrir hub", (0, 255, 255))])
     # posters on the 3x2 board grid (boardLayout rect [3, 23, 333, 252])
     def slot(i, j, major):
@@ -596,20 +623,40 @@ def scene_bounty_board():
     avian = humanoid("avian", "female", "1", 3, 3)
     glitch = humanoid("glitch", "male", "1", 1, 1)
     novakid = humanoid("human", "female", "fem9", 5, 2, chest="human/human-tier1", legs="human/human-tier1")
-    captain = humanoid("apex", "male", "1", 1, 1, chest="apex/apexofficer", legs="apex/apexofficer")
-    poster(shot, *slot(1, 2, True), "FBBC64", True, "Durn Lebka", thug, "CENNÝ CÍL", title_img=3)
+    poster(shot, *slot(1, 2, True), "FBBC64", True, "Durn " + gang, thug, "CENNÝ CÍL", title_img=3)
     poster(shot, *slot(2, 2, False), "7CBAF4", False, "Kruk", thief, title_img=5)
-    # SB2 faction contract: large poster recoloured to Peacekeeper red, text title instead of WANTED
-    red = recolor(img(BB + "poster_large_F77EC8.png"), {"f77ec8": "e8564a", "7cbaf4": "f6c45a"})
     fx, fy = slot(3, 2, True)
     shot.rect(fx - 2, fy - 2, 71, 97, outline=(255, 214, 92, 255))
-    poster(shot, fx, fy, "F77EC8", True, "Kapitán blokády", captain, "FRAKČNÍ", title_text="ZAKÁZKA",
-           art=red, name_col=(246, 196, 90))
-    shot.mark(1, fx + 78, fy + 30)
+    special(shot, fx, fy)
     poster(shot, *slot(1, 1, False), "BCE68A", False, "Sela Vorn", avian, title_img=8)
     poster(shot, *slot(2, 1, False), "F77EC8", False, "Bzz-7", glitch, title_img=2)
     poster(shot, *slot(3, 1, False), "FBBC65", False, "Jeb Sloan", novakid, title_img=13)
-    shot.mark(2, slot(1, 2, True)[0] - 10, slot(1, 2, True)[1] + 30)
+    return (fx, fy), slot(1, 2, True)
+
+
+def popup_pane(shot, qx, qy, qw, qh, icon, title, sub):
+    """Vanilla popup art (header/body/footer) 9-slice stretched to qw x qh."""
+    shot.paste(stretch(img("interface/popup/header.png"), qw, 26, 12, 4, 12, 4), qx, qy)
+    shot.paste(stretch(img("interface/popup/body.png"), qw, qh - 49, 12, 2, 12, 2), qx, qy + 26)
+    shot.paste(stretch(img("interface/popup/footer.png"), qw, 23, 12, 4, 12, 6), qx, qy + qh - 23)
+    pane_title(shot, qx, qy, icon, title, sub)
+    close_x(shot, qx + qw - 22, qy + 7)
+
+
+def scene_bounty_board():
+    shot = ship_scene(cam=150, with_terminal=False)
+    hud(shot)
+    captain = humanoid("apex", "male", "1", 1, 1, chest="apex/apexofficer", legs="apex/apexofficer")
+
+    def special(shot, fx, fy):
+        # SB2 faction contract: large poster recoloured to Peacekeeper red, text title instead of WANTED
+        red = recolor(img(BB + "poster_large_F77EC8.png"), {"f77ec8": "e8564a", "7cbaf4": "f6c45a"})
+        poster(shot, fx, fy, "F77EC8", True, "Kapitán blokády", captain, "FRAKČNÍ", title_text="ZAKÁZKA",
+               art=red, name_col=(246, 196, 90))
+
+    (fx, fy), (vx, vy) = draw_board(shot, special)
+    shot.mark(1, fx + 78, fy + 30)
+    shot.mark(2, vx - 10, vy + 30)
 
     # --- SB2 side panel in vanilla popup art: "Dopad na galaxii"
     qx, qy, qw, qh = 356, 33, 258, 238
@@ -846,15 +893,16 @@ def fill_tiles(shot, material, tx0, ty0, tx1, ty1, hue=0, dark=1.0, top_mod=None
             shot.paste(mat_blob(top_mod, (tx * 3) % 5, 0), tx * 8 - 2, ty0 * 8 - 4)
 
 
-def sky(top, bottom):
+def sky(top, bottom, stars=True):
     bg = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(bg)
     for y in range(H):
         t = min(1.0, y / 260)
         d.line([0, y, W, y], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,))
-    st = img("parallax/images/stars/base/1.png").crop((300, 0, 300 + W, H))
-    st = Image.merge("RGBA", st.split()[:3] + (st.split()[3].point(lambda v: v // 3),))
-    bg.alpha_composite(st)
+    if stars:
+        st = img("parallax/images/stars/base/1.png").crop((300, 0, 300 + W, H))
+        st = Image.merge("RGBA", st.split()[:3] + (st.split()[3].point(lambda v: v // 3),))
+        bg.alpha_composite(st)
     return bg
 
 
@@ -870,14 +918,10 @@ def turret(shot, gx, gy, flip=False):
     shot.paste(im, gx - 16, gy - im.size[1])
 
 
-def scene_raid():
-    shot = Shot(sky((40, 30, 70), (214, 120, 92)))
-    fb = img("parallax/images/forestback/base/1.png")
-    shot.paste(fb.crop((60, 30, 60 + W, 600)), 0, 96)
-    ground = 40  # tile row of the surface (y = 320)
+def colony(shot, ground, hx0=38, hx1=58):
+    """Small player colony: darkwood house, doors, colony deed, lamps, dirt + grass ground."""
     gy = ground * 8
-    # house: background wood wall, foreground roof and floor
-    hx0, hx1 = 38, 58
+
     fill_tiles(shot, "darkwood", hx0 + 1, ground - 7, hx1 - 1, ground, dark=0.55)
     fill_tiles(shot, "dirt", 0, ground, 80, 46, top_mod="grassy")
     fill_tiles(shot, "darkwood", hx0, ground - 8, hx1, ground - 7)
@@ -889,11 +933,22 @@ def scene_raid():
         except Exception as ex:
             print("skip", name, ex)
     place_object(shot, find_object("colonydeed"), 48 * 8, gy - 4 * 8)
-    for name, x in (("woodenlamp1", 41 * 8), ("woodenlamp1", 55 * 8), ("flaghuman", 64 * 8), ("metalbarrel1", 61 * 8)):
+    for name, x in (("woodenlamp1", 41 * 8), ("woodenlamp1", 55 * 8)):
         try:
             place_object(shot, find_object(name), x, gy)
         except Exception as ex:
             print("skip", name, ex)
+    return gy
+
+
+def scene_raid():
+    shot = Shot(sky((40, 30, 70), (214, 120, 92)))
+    fb = img("parallax/images/forestback/base/1.png")
+    shot.paste(fb.crop((60, 30, 60 + W, 600)), 0, 96)
+    ground = 40  # tile row of the surface (y = 320)
+    gy = colony(shot, ground)
+    for name, x in (("flaghuman", 64 * 8), ("metalbarrel1", 61 * 8)):
+        place_object(shot, find_object(name), x, gy)
     turret(shot, 35 * 8, gy, flip=True)
     turret(shot, 68 * 8, gy)
     turret(shot, 74 * 8, gy)
@@ -976,6 +1031,267 @@ def scene_raid():
     return shot
 
 
+# ---------------------------------------------------- sheet 2: bosses, raids --
+def check(shot, x, y, ok=True):
+    """Tiny pixel check / cross mark (hobo has no check glyph)."""
+    col = GREEN if ok else RED
+    pts = [(0, 3), (1, 4), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)] if ok else \
+          [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (4, 0), (3, 1), (1, 3), (0, 4)]
+    for px_, py_ in pts:
+        shot.rect(x + px_, y + py_, 1, 2 if ok else 1, fill=col + (255,))
+
+
+def planet(sky_top, sky_bottom, stars=False, fb_x=60, fb_y=96):
+    shot = Shot(sky(sky_top, sky_bottom, stars))
+    fb = img("parallax/images/forestback/base/1.png")
+    shot.paste(fb.crop((fb_x, 30, fb_x + W, 600)), 0, fb_y)
+    return shot
+
+
+def trimmed(im):
+    return im.crop(im.getbbox())
+
+
+def confirmation_pane(shot, qx, qy, qw, qh, icon, title, sub):
+    """Vanilla confirmation dialog art (interface/confirmation), stretched."""
+    shot.paste(stretch(img("interface/confirmation/header.png"), qw, 26, 12, 4, 12, 4), qx, qy)
+    shot.paste(stretch(img("interface/confirmation/body.png"), qw, qh - 61, 12, 2, 12, 2), qx, qy + 26)
+    shot.paste(stretch(img("interface/confirmation/footer.png"), qw, 35, 12, 4, 12, 8), qx, qy + qh - 35)
+    pane_title(shot, qx, qy, icon, title, sub)
+    close_x(shot, qx + qw - 22, qy + 7)
+
+
+def coop_party(shot, gy, xs):
+    figs = [humanoid("human", "male", "male3", 2, 3, chest="human/human-tier3", legs="human/human-tier3"),
+            humanoid("floran", "male", "1", 2, 2, chest="floran/floran-tier3", legs="floran/floran-tier3"),
+            humanoid("human", "female", "fem5", 3, 5, chest="human/human-tier2", legs="human/human-tier2")]
+    for f, x in zip(figs, xs):
+        place_figure(shot, f, x, gy)
+
+
+def scene_summon():
+    shot = planet((86, 140, 214), (186, 212, 232))
+    ground = 40
+    gy = ground * 8
+    fill_tiles(shot, "dirt", 0, ground, 80, 46, top_mod="grassy")
+    place_object(shot, "objects/legacy/inactiverobotprop/inactiverobotprop.object", 26 * 8, gy)
+    coop_party(shot, gy, (19 * 8, 35 * 8, 39 * 8))
+    hud(shot, chat=[("[SB2]", "Na Gamma Base nelze: kolonie do 40 dlaždic", (255, 150, 140)),
+                    ("[SB2]", "Miro a Vela jsou v aréně (3 hráči)", WHITE)])
+    shot.mark(1, 26 * 8 + 22, gy - 64)
+    shot.mark(6, 214, H - 26)
+    qx, qy, qw, qh = 322, 34, 286, 290
+    confirmation_pane(shot, qx, qy, qw, qh, img("objects/legacy/inactiverobotprop/inactiverobotpropicon.png"),
+                      "Inactive Robot", "Přivolat bosse?")
+    ix, y = qx + 12, qy + 34
+    robot = trimmed(frame("monsters/boss/robotboss/robot/robotbody.png", "idle.1"))
+    arm = frame("monsters/boss/robotboss/robot/robotarm.png", "idle.1")
+    full = frame("monsters/boss/robotboss/robot/robotbody.png", "idle.1").copy()
+    full.alpha_composite(arm)
+    full = trimmed(full)
+    bw_, bh_ = full.size[0] + 8, full.size[1] + 6
+    shot.paste(stretch(img(BB + "portrait_bg.png"), bw_, bh_, 3, 3, 3, 3), ix, y)
+    shot.paste(full, ix + 4, y + 3)
+    tx = ix + bw_ + 8
+    shot.text(tx, y + 1, "SHOCKHOPPER MK I", GOLD)
+    shot.runs(tx, y + 12, [("Síla: ", SUB), ("úroveň 5", WHITE)])
+    shot.text(tx, y + 22, "(úroveň planety, nejméně 3)", SUB)
+    shot.runs(tx, y + 34, [("Ničí bloky: ", SUB), ("ne", GREEN)])
+    shot.mark(2, qx + qw - 18, y + 14)
+    y += bh_ + 6
+    hline(shot, ix, y, qw - 34)
+    y += 6
+    shot.text(ix, y, "CO-OP", TEAL)
+    shot.runs(ix + 48, y, [("3 hráči v aréně: ", WHITE), ("HP ×2,0", GOLD)])
+    shot.text(ix + 48, y + 10, "poškození beze změny", SUB)
+    shot.mark(3, qx + qw - 18, y + 4)
+    y += 24
+    shot.text(ix, y, "ODMĚNA", TEAL)
+    shot.text(ix + 48, y, "pásmo FU bosse tieru 5", WHITE)
+    shot.text(ix + 48, y + 10, "pixely, materiály, 5 % figurka", SUB)
+    shot.text(ix + 48, y + 20, "1 hod na hráče (max 4)", SUB)
+    shot.mark(4, qx + qw - 18, y + 4)
+    y += 34
+    hline(shot, ix, y, qw - 34)
+    y += 6
+    shot.text(ix, y, "KONTROLA", TEAL)
+    shot.mark(5, qx + qw - 18, y + 4)
+    y += 12
+    for line, ok in (("povrch a volné nebe nad objektem", True), ("není loď, outpost ani mise", True),
+                     ("žádná kolonie do 40 dlaždic", True), ("na světě neběží jiný souboj", True)):
+        check(shot, ix + 2, y + 1, ok)
+        shot.text(ix + 12, y, line, WHITE)
+        y += 10
+    by = qy + qh - 27
+    button(shot, qx + qw // 2 - 62, by, 58, "Zrušit")
+    button(shot, qx + qw // 2 + 4, by, 58, "Přivolat", "buttonactive")
+    cursor(shot, qx + qw // 2 + 40, by + 8)
+    return shot
+
+
+def boss_bar(shot, name, frac):
+    """specialDamageBar from interface.config: bottom centre, name above with a black border."""
+    bx, by = W // 2 - 160, H - 20 - 13
+    shot.paste(img("interface/specialbar.png"), bx, by)
+    shot.paste(img("interface/specialbarfill.png").resize((int(314 * frac), 7), Image.NEAREST), W // 2 - 157, H - 23 - 7)
+    shot.text(W // 2, H - 30 - 15, name, WHITE, size=14, anchor="m", border=2)
+
+
+def scene_boss_fight():
+    shot = planet((70, 118, 196), (176, 202, 226))
+    ground = 40
+    gy = ground * 8
+    fill_tiles(shot, "dirt", 0, ground, 80, 46, top_mod="grassy")
+    body = frame("monsters/boss/dragonboss/body.png", "stage2.fly.2").transpose(Image.FLIP_LEFT_RIGHT)
+    head = frame("monsters/boss/dragonboss/head.png", "stage2.idle.1").transpose(Image.FLIP_LEFT_RIGHT)
+    cx, cy = 440, 132
+    shot.paste(body, cx - body.size[0] // 2, cy - body.size[1] // 2)
+    shot.paste(head, cx - 45 - head.size[0] // 2, cy - 28 - head.size[1] // 2)
+    coop_party(shot, gy, (236, 276, 316))
+    for bxx, byy in ((258, 300), (298, 288), (338, 296)):
+        shot.paste(img("projectiles/guns/bullets/standardbullet/standardbullet.png").rotate(25, expand=True), bxx, byy - 30)
+    hud(shot, hp=0.55, chat=[("[SB2]", "Kostěný drak, úroveň 6, 3 hráči: HP ×2,0", GOLD),
+                             ("[SB2]", "Drak ničí bloky; kolonie v okolí chráněny", WHITE)], chat_bottom=H - 40)
+    boss_bar(shot, "Kostěný drak", 0.62)
+    shot.mark(1, cx + 60, cy - 110)
+    shot.mark(2, W // 2 + 170, H - 26)
+    shot.mark(3, 236, gy - 50)
+    shot.mark(4, 8, H - 74)
+    return shot
+
+
+def scene_war_commander():
+    shot = ship_scene(cam=150, with_terminal=False)
+    hud(shot)
+    kruul = humanoid("apex", "male", "1", 1, 1, chest="apex/apexofficer", legs="apex/apexofficer", armor_hue=250)
+    violet = (196, 150, 246)
+
+    def special(shot, fx, fy):
+        art = recolor(img(BB + "poster_large_F77EC8.png"), {"f77ec8": "9a5ce0", "7cbaf4": "d8b4ff"})
+        poster(shot, fx, fy, "F77EC8", True, "Major Kruul", kruul, "VÁLKA", title_text="VELITEL",
+               art=art, name_col=violet)
+
+    (fx, fy), _ = draw_board(shot, special)
+    shot.mark(1, fx + 78, fy + 30)
+    qx, qy, qw, qh = 356, 33, 258, 270
+    popup_pane(shot, qx, qy, qw, qh, img("interface/quests/quest.png"), "Velitel války",
+               "Peacekeepers  ·  Apex × Floran")
+    ix, y = qx + 12, qy + 34
+    shot.paste(stretch(img(BB + "portrait_bg.png"), 40, 38, 3, 3, 3, 3), ix, y)
+    shot.paste(scaled(kruul, 2).crop((22, 12, 60, 48)), ix + 1, y + 1)
+    tx = ix + 48
+    shot.text(tx, y + 1, "MAJOR KRUUL", violet)
+    shot.text(tx, y + 12, "Apex  ·  velitel války", SUB)
+    shot.text(tx, y + 22, "Gamma IV, Fenrir systém", WHITE)
+    shot.text(tx, y + 32, "válka 6. den (zakázka od 4.)", SUB)
+    shot.mark(2, qx + qw - 18, y + 6)
+    y += 46
+    shot.text(ix, y, "ODMĚNA:", TEAL)
+    shot.paste(img("interface/merchant/pixels.png"), ix + 50, y + 1)
+    shot.runs(ix + 63, y, [("1 800", WHITE), ("   +60 bodů hodnosti", SUB)])
+    y += 13
+    hline(shot, ix, y, qw - 32)
+    y += 6
+    shot.text(ix, y, "DOPAD NA GALAXII", TEAL)
+    shot.mark(3, qx + qw - 18, y + 3)
+    y += 13
+    for s_, col in (("válka Apex × Floran kratší o 3 dny", TEAL),
+                    ("vliv Apex v systému -0,05", RED),
+                    ("agrese Apex -1", GREEN),
+                    ("ústup při 15 % HP: poloviční efekt", GOLD)):
+        bullet(shot, ix + 2, y, col)
+        shot.text(ix + 10, y, s_, col)
+        y += 11
+    y += 3
+    hline(shot, ix, y, qw - 32)
+    y += 6
+    shot.text(ix, y, "V DENÍKU PO PORÁŽCE", TEAL)
+    shot.mark(4, qx + qw - 18, y + 3)
+    y += 12
+    shot.paste(row_bg(qw - 24, 24, True), ix - 2, y)
+    shot.rect(ix - 1, y + 1, 2, 22, fill=RED + (255,))
+    shot.paste(img("items/augments/back/peacekeeperaugment.png"), ix + 4, y + 4)
+    shot.runs(ix + 24, y + 3, [("den 166  ", DIM), ("BOSS", RED), ("  boss.defeated", MUTE)])
+    shot.text(ix + 24, y + 13, "Major Kruul poražen (Gamma, Miro)", WHITE)
+    y += 28
+    shot.text(ix, y, "-> válka -3 dny, vliv Apex -0,05, agrese -1", SUB)
+    y += 10
+    shot.text(ix, y, "   efekt v příštím denním kroku", MUTE)
+    by = qy + qh - 21
+    button(shot, qx + qw // 2 - 60, by, 54, "Odmítnout", "interface/popup/declineup.png")
+    button(shot, qx + qw // 2 + 6, by, 54, "Přijmout", "interface/popup/acceptup.png")
+    cursor(shot, fx + 44, fy + 52)
+    return shot
+
+
+def quest_tracker(shot, title, lines, frac):
+    """Vanilla quest tracker (top right, offset [-25, -5]) with an expanded objective list."""
+    x, y = W - 25 - 131, 32
+    body_h = 10 * len(lines) + 6
+    shot.paste(stretch(img("interface/questtracker/expandedframetop.png"), 132, 23 + body_h, 4, 20, 4, 2), x, y)
+    shot.paste(img("interface/questtracker/expandedframebottom.png"), x, y + 23 + body_h)
+    shot.paste(img("interface/questtracker/compassframe_expanded.png"), x - 22, y)
+    shot.paste(img("interface/questtracker/compass.png"), x - 21, y)
+    shot.text(x + 6, y + 3, title, WHITE, size=7)
+    shot.paste(img("interface/questtracker/emptyprogress.png"), x + 3, y + 14)
+    shot.paste(img("interface/questtracker/progress.png").crop((0, 0, int(114 * frac), 6)), x + 3, y + 14)
+    ly = y + 25
+    for line, col in lines:
+        shot.text(x + 6, ly, line, col, size=7)
+        ly += 10
+    return x, y + 23 + body_h + 5
+
+
+def scene_raid_live():
+    shot = planet((52, 34, 74), (226, 128, 90), stars=True)
+    ground = 40
+    gy = colony(shot, ground)
+    place_object(shot, find_object("flaghuman"), 60 * 8, gy)       # stand-in art for sb2_colony_charter
+    place_object(shot, find_object("metalbarrel1"), 36 * 8, gy)
+    turret(shot, 63 * 8, gy)
+    turret(shot, 33 * 8, gy, flip=True)
+    tenant = humanoid("floran", "female", "1", 2, 2)
+    me = humanoid("human", "male", "male3", 2, 3, chest="human/human-tier3", legs="human/human-tier3")
+    guard = humanoid("human", "female", "fem5", 3, 5, chest="human/human-tier2", legs="human/human-tier2")
+    friend = humanoid("floran", "male", "1", 2, 2, chest="floran/floran-tier3", legs="floran/floran-tier3")
+    place_figure(shot, tenant, 44 * 8, gy)
+    place_figure(shot, me, 57 * 8, gy)
+    place_figure(shot, friend, 30 * 8, gy)
+    place_figure(shot, guard, 66 * 8, gy)
+    raider = lambda: humanoid("apex", "male", "1", 1, 1, chest="apex/apexofficer", legs="apex/apexofficer",
+                              facing=-1, armor_hue=250)
+    place_figure(shot, raider(), 73 * 8, gy)
+    place_figure(shot, raider(), 77 * 8, gy)
+    place_figure(shot, humanoid("apex", "female", "1", 2, 2, chest="apex/apexofficer", legs="apex/apexofficer",
+                                facing=-1, armor_hue=250), 3 * 8, gy)
+    # one raider beaming in (vanilla beamin effect frames)
+    warp = frame("animations/teleport/playerwarpin.png", "4")
+    ghost = raider()
+    ghost.putalpha(ghost.split()[3].point(lambda v: v // 2))
+    place_figure(shot, ghost, 69 * 8, gy)
+    shot.paste(warp, 69 * 8 - 21, gy - 40)
+    bullet_im = img("projectiles/guns/bullets/standardbullet/standardbullet.png")
+    for bxx, byy in ((520, gy - 20), (540, gy - 18), (470, gy - 22)):
+        shot.paste(bullet_im, bxx, byy)
+    shot.base = light_glow(shot.base, [(41 * 8, gy - 30, 40), (55 * 8, gy - 30, 40)], gy - 70, gy)
+    hud(shot, hp=0.58, chat=[("[SB2]", "Vlna 2/3: 6 nájezdníků (3 hráči: ×2,0)", (255, 150, 140)),
+                             ("[SB2]", "Ochrana stavby aktivní do konce boje (max 10 min)", WHITE)])
+    shot.text(W // 2, 36, "VLNA 2/3", (255, 120, 100), size=14, anchor="m", border=2)
+    shot.mark(1, W // 2 + 52, 42)
+    tx, ty = quest_tracker(shot, "Nájezd Apex: Gamma Base",
+                           [("- Jádro: integrita 72/100", WHITE), ("- Nájezdníci: 5 naživu", WHITE),
+                            ("- Velitel přijde ve 3. vlně", SUB)], 0.72)
+    shot.mark(2, W - 25 - 140, 43)
+    shot.paste(img("interface/lockicon.png"), tx, ty)
+    shot.text(tx + 22, ty + 2, "Ochrana stavby  7:40", GOLD, size=7)
+    shot.text(tx + 22, ty + 11, "kopání vypnuto i pro hráče", SUB, size=7)
+    shot.mark(3, tx - 10, ty + 8)
+    shot.mark(4, 60 * 8 + 4, gy - 58)
+    shot.mark(5, 69 * 8, gy - 52)
+    shot.mark(6, 63 * 8, gy - 30)
+    return shot
+
+
 # ------------------------------------------------------------ mockup sheet --
 SHEET_BG = (18, 20, 28)
 CARD = (28, 31, 43)
@@ -1022,6 +1338,143 @@ SCREENS = [
 ]
 
 
+SCREENS2 = [
+    ("21_boss_summon", "Privolanie bossa", "docs/bosses.md 3.1  ·  summon, v0.5", scene_summon, [
+        ("Summon objekt", "FU rekvizita Inactive Robot (odkaz na FU sprite, nie kópia) na povrchu; interakcia otvorí "
+                          "potvrdenie, objekt sa pri privolaní rozbije ako v becie."),
+        ("Kto a aká sila", "Shockhopper MK I, úroveň = úroveň planéty, najmenej 3. Hráč vie silu vopred, nie až "
+                           "v boji."),
+        ("Co-op škálovanie", "HP ×(1 + 0,5 × (hráči − 1)), započíta najviac 4 hráčov v aréne. Poškodenie sa "
+                             "nemení, číslo je viditeľné pred aj po spawne."),
+        ("Odmena", "Pásmo FU tieru (pixely, materiály, 5–10 % unikát ako AF figúrka, kódex), jeden hod na hráča, "
+                   "najviac 4. Nič OP."),
+        ("Kontroly", "Povrch a voľné nebo, nie loď/outpost/misia, žiadna kolónia do 40 dlaždíc, jeden súboj na svet. "
+                     "Čo neprejde, je napísané, objekt ostane."),
+        ("Odmietnutie", "Pri zlyhaní kontroly popup a riadok v chate s dôvodom (i18n), nikdy tiché zlyhanie."),
+    ]),
+    ("22_boss_fight", "Súboj s bossom v otvorenom svete", "docs/bosses.md 3.3–3.5  ·  vanilla boss bar",
+     scene_boss_fight, [
+        ("Vanilla boss", "Kostený drak (dragonboss) s pôvodným monster typom a FU patchmi odolností; náš "
+                         "stagehand mu dá úroveň a hover pozíciu."),
+        ("Boss bar", "Vanilla specialDamageBar dole v strede, meno z i18n. Žiadne vlastné HUD navyše."),
+        ("Co-op skupina", "Traja hráči v aréne: HP ×2,0. Kto príde neskôr, HP už nezvýši; porážka = jeden efekt "
+                          "v galaxii, odmena pre každého účastníka."),
+        ("Chat oznámenia", "Pri spawne úroveň, počet hráčov a násobok HP; varovanie, že drak ničí bloky a "
+                           "kolónie v okolí sú chránené."),
+    ]),
+    ("23_war_commander", "Zákazka: veliteľ vojny", "docs/bosses.md 3.2.1  ·  bounty systém, v0.5",
+     scene_war_commander, [
+        ("Plagát VELITEĽ", "Nový druh frakčnej zákazky na vanilla Bounty Board, keď vojna trvá aspoň 4 dni. "
+                           "Fialová = frakcia vo vojne."),
+        ("Portrét veliteľa", "NPC sb2_commander s výstrojom frakcie (Apex officer v jej farbách), meno a miesto "
+                             "zo stavu vojny."),
+        ("Dopad na galaxiu", "Vojna o 3 dni kratšia, vplyv Apex −0,05, agresia −1. Ústup pri 15 % HP = útek, "
+                             "polovičný efekt."),
+        ("Denník", "Porážka sa zapíše ako boss.defeated (závažnosť 3) s menami hráčov; efekt sa prejaví v "
+                   "najbližšom dennom kroku."),
+    ]),
+    ("24_raid_live", "Nájazd naživo: obrana kolónie", "docs/raids.md 5  ·  fáza B, návrh v1.0", scene_raid_live, [
+        ("Počítadlo vĺn", "Tri vlny; ďalšia príde, keď žije menej ako 30 % útočníkov alebo po 90 s. Veliteľ "
+                          "v poslednej vlne."),
+        ("Integrita jadra", "Vanilla quest tracker: integrita 100, −1/s za každého útočníka do 12 dlaždíc od "
+                            "chartru. 0 = nájazd uspel."),
+        ("Ochrana blokov", "Počas boja setTileProtection: útočníci nekopú, ale ani hráči. Najviac 10 minút, "
+                           "odpočet je vidieť."),
+        ("Charter kolónie", "sb2_colony_charter (tu zástupná vlajka) robí z kolónie holding s ≥ 3 nájomníkmi; "
+                            "jadro, ktoré sa bráni."),
+        ("Beam-in útočníkov", "Vanilla teleport efekt 60–90 dlaždíc od jadra, striedavo zľava a sprava; strop "
+                              "12 živých + 2 na hráča."),
+        ("Obrana", "Veže, stráže (friendlyguardtenant), hradby a spoluhráči sa počítajú do sily obrany D aj pri "
+                   "abstraktnom vyhodnotení."),
+    ]),
+]
+
+
+def raid_flow_and_bosses(im, d, x, y, w):
+    """Bottom panel of sheet 2: raid lifecycle flow (docs/raids.md) and boss inventory (docs/bosses.md 2.1)."""
+    fh, fb, fs = sfont(24), sfont(26, True), sfont(21)
+    d.text((x, y), "Životný cyklus nájazdu", font=sfont(38, True), fill=INK)
+    d.text((x, y + 48), "docs/raids.md 2–6  ·  od nepriateľstva po dôsledky v galaxii", font=sfont(22), fill=INK_DIM)
+    fw = 1920
+    cols = [
+        ("1  Nepriateľstvo", (120, 140, 200), [
+            "zákazka na frakciu +0,15", "zničený konvoj +0,25", "pomoc nepriateľovi +0,10",
+            "markový list +0,05/deň", "odrazený nájazd +0,10", "rozpad −0,02/deň",
+            "≥ 0,5: akcia RAID vo frakčnej AI"]),
+        ("2  Varovanie 2 dni", (240, 170, 70), [
+            "raid.declared (závažnosť 3)", "rádio správa + denník", "cieľ: holding s chartrom",
+            "sila útoku A podľa frakcie", "okno nájazdu 1 deň"]),
+        ("3  Voľba hráča", (90, 190, 170), [
+            "pripraviť: veže, stráže, hradby", "výkupné: 500 px × sila", "  × (1 + 0,5 × počet)",
+            "  = koniec bez boja", "spojenci: +2–4 body,", "  oddiel vo vlne 2"]),
+        ("4  Vyhodnotenie", (200, 110, 220), [
+            "živo (hráč na svete):", "  3 vlny, integrita jadra,", "  ochrana blokov, max 10 min",
+            "abstraktne (nikto tam):", "  p = logistic((D − A) / 3)", "  0,05–0,95, deterministický hod"]),
+        ("5  Dôsledky", (230, 96, 86), [
+            "odrazený: agresia −1, vplyv −0,05,", "  cooldown 10 dní, ceny −5 % / 3 dni",
+            "úspešný: vplyv +0,05,", "  ceny +20 % / 5 dní, budovy ostanú",
+            "výkupné: nepriateľstvo −0,30", "-> denník, vplyv a ceny"]),
+    ]
+    bw, gap = 360, (fw - 5 * 360) // 4
+    by, bh = y + 100, 380
+    for i, (title, col, lines) in enumerate(cols):
+        bx = x + i * (bw + gap)
+        d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=14, fill=(22, 25, 35), outline=col, width=3)
+        d.rounded_rectangle([bx, by, bx + bw, by + 52], radius=14, fill=col)
+        d.rectangle([bx, by + 38, bx + bw, by + 52], fill=col)
+        d.text((bx + 18, by + 10), title, font=fb, fill=(16, 16, 22))
+        ly = by + 70
+        for line in lines:
+            d.text((bx + 18, ly), line, font=fs, fill=(206, 210, 224) if not line.startswith("  ") else INK_DIM)
+            ly += 42
+        if i < 4:
+            ax0, ax1, ay = bx + bw + 8, bx + bw + gap - 8, by + bh // 2
+            d.line([ax0, ay, ax1 - 10, ay], fill=INK_DIM, width=5)
+            d.polygon([(ax1, ay), (ax1 - 18, ay - 12), (ax1 - 18, ay + 12)], fill=INK_DIM)
+    # ransom shortcut arrow from column 3 to 5 under the boxes
+    x3, x5 = x + 2 * (bw + gap) + bw // 2, x + 4 * (bw + gap) + bw // 2
+    ry = by + bh + 34
+    d.line([x3, by + bh + 4, x3, ry, x5, ry, x5, by + bh + 16], fill=(240, 170, 70), width=4, joint="curve")
+    d.polygon([(x5, by + bh + 4), (x5 - 11, by + bh + 20), (x5 + 11, by + bh + 20)], fill=(240, 170, 70))
+    lab = "výkupné preskočí vyhodnotenie"
+    d.text(((x3 + x5) / 2 - fs.getlength(lab) / 2, ry + 8), lab, font=fs, fill=(240, 170, 70))
+
+    # boss inventory table
+    tx = x + fw + 90
+    tw_ = w - fw - 90
+    d.text((tx, y), "Inventár bossov", font=sfont(38, True), fill=INK)
+    d.text((tx, y + 48), "docs/bosses.md 2.1  ·  vanilla + FU, overené v súboroch", font=sfont(22), fill=INK_DIM)
+    groups = [
+        ("Privolateľní (SB2 summon)", (90, 190, 120), [
+            "Kostený drak (dragonboss) · Decoy Princess · úr. ≥ 4",
+            "Shockhopper MK I (robotboss) · Inactive Robot · ≥ 3",
+            "Dreadwing (penguinUfo) · Iron Beacon · ≥ 2"]),
+        ("Príbehoví, bez summonu", (120, 140, 200), [
+            "apeboss, crystalboss, spiderboss, kluexboss,",
+            "eyeboss, cultistboss, swansong, guardian bossovia"]),
+        ("Aktívni vo FU", (240, 170, 70), [
+            "fleshtyrant, warbot (kandidát na vojnový stroj v1.0),",
+            "shoggoth, bighairyfrankboss, precursorwarbot,",
+            "kluexsentry2, infernusdroid"]),
+        ("Siroty a nepoužité", (230, 96, 86), [
+            "dollboss: FU sirota, kandidát na summon po teste",
+            "warbot2, shoggoth2: bez spawnu",
+            "tentaclecomet: nefunkčný (beta Ruin)",
+            "jellyboss: odstránený, ostal iba skript"]),
+    ]
+    gy_ = y + 100
+    for title, col, lines in groups:
+        d.rounded_rectangle([tx, gy_, tx + tw_, gy_ + 44 + 32 * len(lines) + 10], radius=12, fill=(22, 25, 35),
+                            outline=(52, 58, 78), width=2)
+        d.rectangle([tx, gy_ + 10, tx + 8, gy_ + 44 + 32 * len(lines)], fill=col)
+        d.text((tx + 26, gy_ + 8), title, font=fb, fill=col)
+        ly = gy_ + 46
+        for line in lines:
+            d.text((tx + 26, ly), line, font=fs, fill=(206, 210, 224))
+            ly += 32
+        gy_ = ly + 20
+
+
 @lru_cache(None)
 def sfont(size, bold=False):
     for name in (("segoeuib.ttf" if bold else "segoeui.ttf"), ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")):
@@ -1061,27 +1514,29 @@ def legend_height(items, colw):
     return hs
 
 
-def sheet(shots):
+def sheet(shots, screens=None, title="Starbound 2.0 – mockupy v0.5+", subtitle=None, extra=None):
+    """Presentation sheet: 2x2 screens with callouts and legends; extra = (height, draw(im, d, x, y, w))."""
+    screens = screens or SCREENS
+    subtitle = subtitle or ("In-game obrazovky zložené z reálnych assetov Starboundu (vanilla GUI, loď, parallax, "
+                            "sprity) a artu terminálu sb2_market; text vo vanilla fonte hobo, čeština ako jazyk hry.")
     M, CW, G = 72, 1440, 80
     SW, SH = CW, CW * H // W
     k = SW / W
     width = 2 * M + 2 * CW + G
     colw = (CW - 40) // 2
     cells = []
-    for (name, cap, ref, _, items), shot in zip(SCREENS, shots):
+    for (name, cap, ref, _, items), shot in zip(screens, shots):
         hs = legend_height(items, colw)
         half = (len(items) + 1) // 2
         lh = max(sum(hs[:half]), sum(hs[half:]))
         cells.append((name, cap, ref, items, shot, hs, half, 70 + SH + 30 + lh + 20))
     head = 236
     rows = [max(cells[0][7], cells[1][7]), max(cells[2][7], cells[3][7])]
-    height = head + sum(rows) + 60 * 2 + 90
+    height = head + sum(rows) + 60 * 2 + 90 + (extra[0] + 84 if extra else 0)
     im = Image.new("RGB", (width, height), SHEET_BG)
     d = ImageDraw.Draw(im)
-    d.text((M, 50), "Starbound 2.0 – mockupy v0.5+", font=sfont(72, True), fill=INK)
-    d.text((M, 140), "In-game obrazovky zložené z reálnych assetov Starboundu (vanilla GUI, loď, parallax, sprity) "
-                     "a artu terminálu sb2_market; text vo vanilla fonte hobo, čeština ako jazyk hry.",
-           font=sfont(28), fill=INK_DIM)
+    d.text((M, 50), title, font=sfont(72, True), fill=INK)
+    d.text((M, 140), subtitle, font=sfont(28), fill=INK_DIM)
     note = "mockup, čísla sú ilustračné"
     nf = sfont(26, True)
     nw = nf.getlength(note)
@@ -1121,6 +1576,10 @@ def sheet(shots):
                     d.text((tx, ly + li * 32), line, font=f, fill=(206, 210, 224))
                 ly += hs[idx]
         y += rows[r] + 60 + 24
+    if extra:
+        d.rounded_rectangle([M - 24, y - 24, width - M + 24, y + extra[0] + 8], radius=18, fill=CARD,
+                            outline=CARD_LINE, width=2)
+        extra[1](im, d, M, y, width - 2 * M)
     d.text((M, height - 70), "Generátor: prototypes/visual-mockup/render_real.py  ·  výstupy obsahujú originálne "
                              "herné assety, preto sú v out_real/ mimo gitu", font=sfont(22), fill=(110, 116, 136))
     return im
@@ -1135,4 +1594,13 @@ if __name__ == "__main__":
         save(shot, name)
         shots.append(shot)
     sheet(shots).save(os.path.join(OUT, "sb2_mockup_sheet.png"))
+    shots2 = []
+    for name, _, _, fn, _ in SCREENS2:
+        shot = fn()
+        save(shot, name)
+        shots2.append(shot)
+    sheet(shots2, SCREENS2, "Starbound 2.0 – bossovia a nájazdy",
+          "Privolateľní bossovia, bossovia viazaní na vojny a nájazdy na kolónie hráča; reálne assety vanilla a FU, "
+          "text vo vanilla fonte hobo, čeština ako jazyk hry.",
+          extra=(770, raid_flow_and_bosses)).save(os.path.join(OUT, "sb2_mockup_sheet_2.png"))
     print("ok")
