@@ -15,6 +15,10 @@ def load_configs(runtime):
     for path in glob.glob("mod/configs/**/*.config", recursive=True):
         with open(path, encoding="utf-8") as fh:
             configs["/" + os.path.relpath(path, "mod").replace(os.sep, "/")] = json.load(fh)
+    # pane configs (widget layout + "sb2" section) so the pane glue test can load them
+    for path in glob.glob("mod/objects/**/*_pane.config", recursive=True):
+        with open(path, encoding="utf-8") as fh:
+            configs["/" + os.path.relpath(path, "mod").replace(os.sep, "/")] = json.load(fh)
     runtime.globals()["SB2_TEST_CONFIGS"] = runtime.table_from(configs, recursive=True)
 
 def run(modname, test_files):

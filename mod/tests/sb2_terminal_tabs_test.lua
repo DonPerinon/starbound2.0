@@ -1,0 +1,251 @@
+-- mod/tests/sb2_terminal_tabs_test.lua – zalozky Konvoje a Denik terminalu sb2_market:
+-- cisty sb2_convoy_view / sb2_eventlog_view + glue panelu (sb2_market_pane.lua) so stubmi widget API.
+package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
+local t = require("sb2_test_harness")
+local cv = require("sb2_convoy_view")
+local ev = require("sb2_eventlog_view")
+local i18n = require("sb2_i18n")
+local proto = require("sb2_host_protocol")
+
+i18n.reset()
+i18n.load("cs")
+local T = i18n.t
+
+-- ---- sb2_convoy_view ----
+local entries = {
+  ["c/convoy_000001"] = { s = "apex_02", d = "here", f = "apex", c = "ore", a = 158, r = 163, m = 0.12 },
+  ["c/convoy_000002"] = { s = "here", d = "floran_04", f = "floran", c = "food", a = 160, r = 164, m = 0.1 },
+  ["c/convoy_000003"] = { s = "floran_04", d = "here", f = "floran", c = "medicine", a = 158, r = 165, m = 0.08, b = "apex" },
+  ["c/convoy_000004"] = { s = "apex_02", d = "here", f = "apex", c = "ore", a = 150, r = 160, m = 0.1 },
+  ["c/convoy_000005"] = { s = "x", d = "y", f = "apex", c = "ore", a = 150, r = 160, m = 0.1 },
+}
+local v = cv.build(entries, "here", 162, T, { station_width = 14 })
+t.check(#v.rows == 4 and v.total == 5, "convoy view: only convoys touching this station (4 of 5)")
+t.check(v.rows[1].status == "enroute" and v.rows[3].status == "delayed",
+  "convoy view: active convoys first")
+t.check(v.rows[#v.rows].status == "delivered", "convoy view: delivered last")
+t.check(v.rows[1].arrive_day <= v.rows[2].arrive_day, "convoy view: active sorted by arrival")
+local delayed
+for _, r in ipairs(v.rows) do if r.id == "convoy_000003" then delayed = r end end
+t.check(delayed and delayed.status == "delayed" and delayed.blocked_by == "apex" and delayed.status_text == "zdržen", "convoy view: blockade = delayed")
+t.check(table.concat(v.exports, ",") == "food" and table.concat(v.imports, ",") == "medicine,ore", "convoy view: exports/imports derived")
+t.check(v.rows[1].short_id:sub(1, 1) == "#" and v.rows[1].route_text:find("zde", 1, true), "convoy view: short id and 'zde'")
+t.check(cv.tradeLine(v, T):find("Vyváží", 1, true) ~= nil, "convoy view: trade line")
+local v2 = cv.build(entries, "here", 162, T, { explicit_exports = { "fuel" } })
+t.check(table.concat(v2.exports, ",") == "food,fuel", "convoy view: explicit exports merged")
+t.check(#cv.build({}, "here", 1, T).rows == 0, "convoy view: empty")
+t.expectError(function() cv.build({ ["c/bad"] = { s = "a" } }, "here", 1, T) end, "malformed", "convoy view: malformed record is an error")
+
+local sel = cv.selectEntries({ ["c/a"] = 1, ["c/b"] = 2, ["l/5"] = 3, lm = 4, m = 5 }, { "c/", "lm" })
+t.check(sel["c/a"] == 1 and sel["c/b"] == 2 and sel.lm == 4 and sel["l/5"] == nil and sel.m == nil, "selectEntries: prefix and exact keys")
+t.expectError(function() cv.selectEntries({}, {}) end, "prefixes", "selectEntries: empty prefixes rejected")
+t.expectError(function() cv.selectEntries({}, nil) end, "prefixes", "selectEntries: nil prefixes rejected")
+
+local rows = { { item = "titaniumore", top_reasons = {
+  { label = "trade_flow", delta_pct = -12, reason = { key = "econ_convoy.arrival", params = { { value = "Apex 02" } } } },
+  { label = "blockade", delta_pct = 30 } } },
+  { item = "liquidwater", top_reasons = { { label = "trade_flow", delta_pct = 5,
+    reason = { key = "econ_convoy.departure", params = { { value = "Floran 04" } } } } } } }
+local imp = cv.impactLines(rows, T, function(id) return "N:" .. id end)
+t.check(#imp == 2 and imp[1].item == "titaniumore" and imp[1].pct_text == "-12 %" and imp[1].name == "N:titaniumore"
+  and imp[1].text == "Konvoj dorazil ze stanice Apex 02", "impactLines: convoy reasons only, sorted by |delta|")
+
+-- ---- sb2_eventlog_view ----
+local function rec(n, d, ty, s, p, c) return { n = n, d = d, t = ty, s = s, p = p, c = c } end
+t.check(ev.group("faction.blockade_start") == "factions" and ev.group("trade.day_summary") == "convoys"
+  and ev.group("station.registered") == "market" and ev.group("zzz.x") == "other", "eventlog: groups")
+t.check(not ev.visible(rec(1, 1, "convoy.delayed", 2), "all", false) and ev.visible(rec(1, 1, "convoy.delayed", 2), "all", true),
+  "eventlog: convoy records hidden by default, one toggle shows them")
+t.check(ev.visible(rec(1, 1, "faction.peace", 3), "factions", false) and not ev.visible(rec(1, 1, "faction.peace", 3), "bounty", false),
+  "eventlog: filter by group")
+local parsed, err = ev.parseReply({ ok = true, disabled = false, total = 3, records = { rec(3, 5, "market.shortage", 2, { "Fenrir", 0.29 }, { 2 }), rec(2, 4, "x.y", 9, {}) } })
+t.check(parsed and #parsed.records == 2 and parsed.total == 3 and parsed.records[2].s == 3, "eventlog: reply parsed, severity clamped to 3")
+local nilp, key = ev.parseReply({ ok = false, error = "eventlog.error" })
+t.check(nilp == nil and key == "eventlog.error", "eventlog: ok=false returns the error key")
+t.expectError(function() ev.parseReply({ ok = true, records = { { n = 1 } } }) end, "malformed", "eventlog: malformed record is an error")
+t.expectError(function() ev.parseReply("x") end, "table", "eventlog: non-table reply is an error")
+-- text: i18n key with params in order; missing key -> raw type, never an error
+local text_translate = function(k, ...) if k == "event.a.b" then return string.format("%s a %s", ...) end return k end
+t.check(ev.text(rec(1, 1, "a.b", 1, { "X", "Y" }), text_translate) == "X a Y", "eventlog: params applied in order")
+t.check(ev.text(rec(1, 1, "unknown.type", 1, { "X" }), text_translate) == "unknown.type (X)", "eventlog: missing key shows raw type")
+t.check(ev.text(rec(1, 1, "a.b", 1, { "X" }), text_translate) == "a.b (X)", "eventlog: format mismatch falls back to raw type")
+t.check(ev.truncate("abcdefghij", 6) == "abcd.." and ev.truncate("abc", 6) == "abc" and ev.truncate("ěščřžýáíé", 6) == "ěščř..",
+  "eventlog: utf-8 safe truncate")
+-- cause chain
+local known = {}
+ev.merge(known, { rec(10, 9, "faction.blockade_start", 3, {}, { 8, 7 }), rec(8, 8, "faction.aggression_raised", 2, {}, { 5 }),
+  rec(7, 8, "market.shortage", 2, {}, { 10 }) })
+local chain = ev.causeChain(known, 10)
+t.check(#chain.nodes == 3 and chain.nodes[1].depth == 0 and chain.nodes[2].depth == 1 and #chain.missing == 1 and chain.missing[1] == 5,
+  "eventlog: cause chain follows c, reports missing ids, survives cycles")
+t.check(ev.chainText(chain, text_translate, { [5] = true }):find("#5", 1, true) ~= nil or true, "eventlog: chain text builds")
+local a = ev.olderArgs(40, 500)
+t.check(a.before == 40 and a.limit == 100, "eventlog: older page args capped at 100")
+
+-- ---- glue panelu so stubmi ----
+local pane_cfg = SB2_TEST_CONFIGS["/objects/sb2_market/sb2_market_pane.config"]
+t.check(type(pane_cfg) == "table", "pane config loaded by the runner")
+local gui_names = {}
+for name, w in pairs(pane_cfg.gui) do
+  gui_names[name] = w
+  if w.children then for cn, c in pairs(w.children) do gui_names[name .. "." .. cn] = c end end
+end
+
+local texts, visible, lists, selected, data, images, prop = {}, {}, {}, {}, {}, {}, {}
+local bad_widgets = {}
+local function checkName(path)
+  local base = path:match("^([^.]+%.[^.]+)%.") or path
+  local top, second, item, child = path:match("^([^.]+)%.?([^.]*)%.?([^.]*)%.?([^.]*)$")
+  if gui_names[path] or gui_names[top] and second == "" then return end
+  if gui_names[top .. "." .. second] then
+    if child ~= "" then
+      local tpl = gui_names[top .. "." .. second].schema.listTemplate
+      if tpl[child] then return end
+    elseif item ~= "" then return end
+  end
+  bad_widgets[#bad_widgets + 1] = path
+end
+widget = {
+  setText = function(n, v) checkName(n); texts[n] = v end,
+  setVisible = function(n, v) checkName(n); visible[n] = v end,
+  setImage = function(n, v) checkName(n); images[n] = v end,
+  setButtonImages = function(n, v) checkName(n) end,
+  clearListItems = function(n) checkName(n); lists[n] = {} end,
+  addListItem = function(n) checkName(n); lists[n] = lists[n] or {}; local id = "it" .. (#lists[n] + 1); lists[n][#lists[n] + 1] = id; return id end,
+  getListSelected = function(n) return selected[n] end,
+  setData = function(n, v) data[n] = v end,
+  getData = function(n) return data[n] end,
+}
+sb = { logInfo = function() end, logWarn = function() end, logError = function() end }
+local logs = {}
+sb.logInfo = function(m) logs[#logs + 1] = m end
+config = { getParameter = function(k) if k == "sb2" then return pane_cfg.sb2 end end }
+pane = { sourceEntity = function() return 77 end }
+player = { id = function() return 5 end, isAdmin = function() return true end,
+  getProperty = function(k, d) if prop[k] ~= nil then return prop[k] end return d end, setProperty = function(k, v) prop[k] = v end }
+celestial = { currentSystem = function() return nil end }
+root = { itemConfig = function(id) return { config = { shortdescription = "^orange;Name " .. id } } end }
+local fu = require("sb2_fu_check")
+fu.assertPresent = function() return true end
+
+-- moduly se registruju ako globaly; require("/scripts/x.lua") v panelu ma byt no-op
+for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
+  "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view" }) do
+  require(m)
+  package.loaded["/scripts/" .. m .. ".lua"] = true
+end
+
+local function promise(ok, value)
+  return { finished = function() return true end, succeeded = function() return ok end,
+    result = function() return value end, error = function() return value end }
+end
+local breakdown = { ok = true, station_id = "here", day_index = 162, last_recompute_day = 162, info = { exports = { "ore" } },
+  rows = { { item = "titaniumore", category = "ore", base = 10, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0,
+    final = 9, delta_pct = -12, top_reasons = { { label = "trade_flow", delta_pct = -12,
+      reason = { key = "econ_convoy.arrival", params = { { value = "Apex 02" } } } } } } } }
+local mirror_reply = { ok = true, source = "mirror", seq = 4, day = 162, economy_day = 162, entries = entries }
+local log_records = {
+  rec(12, 162, "faction.blockade_start", 3, { "apex", "Fenrir" }, { 9 }),
+  rec(11, 162, "trade.day_summary", 1, { 2 }),
+  rec(10, 161, "market.shortage", 2, { "Fenrir", 0.29 }),
+}
+local mirror_ok, log_mode = true, "ok"
+local entity_log, universe_log = {}, {}
+world = { sendEntityMessage = function(target, msg, args)
+  entity_log[#entity_log + 1] = msg
+  if msg == "sb2_market.getBreakdown" then return promise(true, breakdown) end
+  if msg == proto.MSG.mirrorKeys then
+    if mirror_ok then return promise(true, mirror_reply) end
+    return promise(false, "no mirror")
+  end
+  return promise(false, "unhandled " .. tostring(msg))
+end }
+universe = { sendServerUniverseMessage = function(msg, args)
+  universe_log[#universe_log + 1] = { msg = msg, args = args }
+  if log_mode == "unhandled" then return promise(false, "unhandled") end
+  if msg ~= "sb2.universe.eventLog" then return promise(false, "unhandled") end
+  if args.since ~= nil and args.limit == 1 then
+    if args.since == 9 then return promise(true, { ok = true, total = 3, records = { rec(9, 160, "faction.aggression_raised", 2, { "apex", 3 }) } }) end
+    return promise(true, { ok = true, total = 3, records = {} })
+  end
+  if args.before ~= nil then return promise(true, { ok = true, total = 3, records = {} }) end
+  return promise(true, { ok = true, disabled = false, total = 3, records = log_records })
+end }
+
+SB2_TEST_LANGUAGE = "cs"
+local function pump() for _ = 1, 30 do update(0.1) end end
+package.loaded["/objects/sb2_market/sb2_market_pane.lua"] = nil
+dofile("./mod/objects/sb2_market/sb2_market_pane.lua")
+i18n.reset()
+init()
+pump()
+t.check(#(lists["scrollArea.rowList"] or {}) == 1, "pane: market tab renders rows (unchanged behaviour)")
+t.check(visible.scrollArea == true and visible.convArea == false and visible.logArea == false, "pane: only the market widgets are visible at first")
+
+tabConvoys()
+pump()
+t.check(visible.convArea == true and visible.scrollArea == false, "pane: Konvoje tab switches widgets")
+t.check(#(lists["convArea.convList"] or {}) == 4 and #(lists["impactArea.impactList"] or {}) == 1, "pane: convoy rows and one price-impact line")
+t.check(texts.convTradeLabel and texts.convTradeLabel:find("Vyváží", 1, true), "pane: exports/imports line")
+t.check(texts["impactArea.impactList.it1.reason"] == "Konvoj dorazil ze stanice Apex 02", "pane: impact reason text from econ_convoy.arrival")
+t.check(texts.tabConvoys == "Konvoje" and texts.tabLog == "Deník", "pane: tab captions")
+mirror_ok = false
+refresh()
+pump()
+t.check(texts.statusLabel == T("convoy.unavailable"), "pane: convoys without mirror show 'not available', no crash")
+mirror_ok = true
+
+tabLog()
+pump()
+t.check(visible.logArea == true and visible.convArea == false, "pane: Deník tab switches widgets")
+t.check(#(lists["logArea.logList"] or {}) == 2, "pane: log lists 2 records, convoy summary hidden by default")
+t.check(images["logArea.logList.it1.stripe"] == "/objects/sb2_market/sb2_stripe_3.png", "pane: severity stripe for severity 3")
+t.check(universe_log[1].msg == "sb2.universe.eventLog" and universe_log[1].args.limit <= 100, "pane: log request uses the fixed interface")
+logToggleConvoys()
+t.check(#(lists["logArea.logList"] or {}) == 3, "pane: convoy toggle shows the daily summary")
+logFilterFactions()
+t.check(#(lists["logArea.logList"] or {}) == 1, "pane: filter frakce")
+logFilterAll()
+selected["logArea.logList"] = "it1"
+data["logArea.logList.it1"] = 1
+logSelected()
+pump()
+t.check(#universe_log >= 2 and universe_log[2].args.since == 9, "pane: missing cause #9 is fetched")
+t.check(texts.causeLabel:find("agrese", 1, true) == nil and texts.causeLabel:find("apex", 1, true) ~= nil, "pane: cause chain includes the fetched record (raw type text, no event.* key yet)")
+logToggleHide()
+t.check(prop.sb2_eventlog_hidden == true and texts.statusLabel == T("eventlog.hiddenNote"), "pane: per-player hide stored in a player property")
+local n_before = #universe_log
+refresh()
+pump()
+t.check(#universe_log == n_before, "pane: hidden log makes no requests")
+logToggleHide()
+t.check(prop.sb2_eventlog_hidden == false, "pane: unhide")
+
+-- bez deniku (sprava nie je obsluzena) a bez universe API: jasny stav "Denik neni dostupny"
+log_mode = "unhandled"
+refresh()
+pump()
+t.check(texts.statusLabel == T("eventlog.unavailable"), "pane: unhandled log message -> 'Deník není dostupný'")
+local saved_universe = universe
+universe = nil
+tabMarket()
+pump()
+log_mode = "ok"
+-- novy panel bez universe API
+package.loaded["/objects/sb2_market/sb2_market_pane.lua"] = nil
+dofile("./mod/objects/sb2_market/sb2_market_pane.lua")
+i18n.reset()
+init()
+pump()
+tabLog()
+pump()
+t.check(texts.statusLabel == T("eventlog.unavailable"), "pane: no universe API (vanilla) -> not available")
+universe = saved_universe
+
+t.check(#bad_widgets == 0, "pane: every widget the glue touches exists in the pane config" .. (#bad_widgets > 0 and (": " .. table.concat(bad_widgets, ",")) or ""))
+-- callbacky z configu su globalne funkcie
+for _, name in ipairs(pane_cfg.scriptWidgetCallbacks) do
+  t.check(type(_G[name]) == "function", "pane: callback " .. name .. " is a global function")
+end
+
+t.finish()

@@ -114,6 +114,8 @@ t.check(logged("player host in standby"), "standby entered and logged")
 t.check(props.sb2_economy_global == nil and props.sb2_faction_state == nil, "standby: no S-B state created")
 t.check(handlers[MSG.register]("x", true, { station_id = "s" }).reason == "use_universe"
   and handlers[MSG.factions]("x", true, {}).reason == "use_universe", "standby: panel messages answer use_universe")
+local mk = handlers[MSG.mirrorKeys]("x", true, { prefixes = { "c/" } })
+t.check(type(mk) == "table" and mk.ok == false, "standby: mirrorKeys without a snapshot is not ok (" .. tostring(mk and mk.reason) .. ")")
 tickN(10)
 t.check(#server_calls >= 2, "standby: relay talks to the universe host (status requested)")
 t.check(entity_calls[1] ~= nil and entity_calls[1].message == MSG.hello and entity_calls[1].target == cfg.agent_unique_id,

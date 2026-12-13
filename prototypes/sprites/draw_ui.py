@@ -56,7 +56,8 @@ def buttons(prefix, w, h=14):
 
 
 market = os.path.join(ROOT, "mod", "objects", "sb2_market")
-write_png(os.path.join(market, "sb2_market_bg.png"), 488, 300, panel(488, 300))
+# 324 px high: 24 px more than before for the tab row (Trh / Frakce / Konvoje / Denik)
+write_png(os.path.join(market, "sb2_market_bg.png"), 488, 324, panel(488, 324))
 buttons(os.path.join(market, "sb2_btn"), 60)
 buttons(os.path.join(market, "sb2_btn_wide"), 120)
 
@@ -81,3 +82,21 @@ def row(w, h, selected):
 for name, w, h in (("sb2_row", 456, 13), ("sb2_row_tall", 456, 24)):
     write_png(os.path.join(market, name + ".png"), w, h, row(w, h, False))
     write_png(os.path.join(market, name + "_selected.png"), w, h, row(w, h, True))
+
+
+# Terminal tabs: tab buttons (76x14), the active tab is brighter and borderless at the bottom
+buttons(os.path.join(market, "sb2_tab"), 76)
+write_png(os.path.join(market, "sb2_tab_active.png"), 76, 14, button(76, 14, (30, 36, 52, 255)))
+
+
+def stripe(w, h, color):
+    """Severity stripe of an event log row (1 grey, 2 gold, 3 red)."""
+    return lambda x, y: color + (255,)
+
+
+for level, color in ((1, (120, 124, 136)), (2, (232, 190, 60)), (3, (226, 72, 72))):
+    write_png(os.path.join(market, "sb2_stripe_%d.png" % level), 3, 24, stripe(3, 24, color))
+
+# Event log row backgrounds (left column, narrower than the 456 px rows)
+write_png(os.path.join(market, "sb2_row_log.png"), 250, 24, row(250, 24, False))
+write_png(os.path.join(market, "sb2_row_log_selected.png"), 250, 24, row(250, 24, True))

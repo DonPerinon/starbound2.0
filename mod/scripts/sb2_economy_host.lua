@@ -37,6 +37,7 @@ local sb2_host_core = sb2_load("sb2_host_core")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_agent_relay = sb2_load("sb2_agent_relay")
 local sb2_mirror = sb2_load("sb2_mirror")
+local sb2_convoy_view = sb2_load("sb2_convoy_view")
 local sb2_fu_check = sb2_load("sb2_fu_check")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
@@ -110,6 +111,20 @@ local function setupMirror()
     if ok then return v end
     log("[SB2] host: mirror view failed: " .. tostring(v), "error")
     return { ok = false, reason = "error" }
+  end)
+  -- zalozky Konvoje / Denik: vyber kluca zrkadla podla prefixov (`c/`, `l/`, `lm`); rovnake brany
+  -- konzistencie ako view (ziadny ciastocny/zastaraly snapshot sa panelu nevydava)
+  message.setHandler(sb2_host_protocol.MSG.mirrorKeys, function(_, _, args)
+    if mode ~= "standby" then return { ok = false, reason = "no_mirror" } end
+    local ok, reply = pcall(function()
+      local v = mirror_client:view(nil)
+      if v.ok ~= true then return v end
+      local picked = sb2_convoy_view.selectEntries(mirror_client.entries, type(args) == "table" and args.prefixes or nil)
+      return { ok = true, source = "mirror", seq = v.seq, day = v.day, economy_day = v.economy_day, entries = picked }
+    end)
+    if ok then return reply end
+    log("[SB2] host: mirror keys failed: " .. tostring(reply), "error")
+    return { ok = false, reason = "error", detail = tostring(reply) }
   end)
 end
 

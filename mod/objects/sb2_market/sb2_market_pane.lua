@@ -1,7 +1,10 @@
 -- objects/sb2_market/sb2_market_pane.lua
 -- Klientsky ScriptPane skript terminalu sb2_market (economy-system.md 5.4).
--- Dva pohlady: "market" (rozpis cien) a "factions" (frakcny panel, data z servera ako
--- surovy stav, riadky sa stavaju lazy az pri otvoreni/obnoveni pohladu).
+-- Styri zalozky (tab row): "market" (rozpis cien), "factions" (frakcny panel, data z servera ako
+-- surovy stav, riadky sa stavaju lazy az pri otvoreni/obnoveni pohladu), "convoys" (konvoje
+-- dotykajuce sa stanice z mirror kluca `c/` + dopad na ceny, sb2_convoy_view) a "log" (denik udalosti
+-- z `sb2.universe.eventLog`, sb2_eventlog_view; bez dostupneho serveroveho deniku "Denik nie je
+-- dostupny"). Zalozky sa plnia lazy pri otvoreni / obnoveni, nie v update().
 -- Pyta si riadky od objektu (server) cez entity message, filtruje a formatuje
 -- ich cez sb2_market_view. Read-only, ziadny obchod. Vsetky texty cez sb2_i18n
 -- (jazykove baliky /configs/lang/), tlacidlo langButton prepina jazyk za behu.
@@ -21,6 +24,8 @@ require("/scripts/sb2_faction_state.lua")
 require("/scripts/sb2_faction_view.lua")
 require("/scripts/sb2_faction_panel.lua")
 require("/scripts/sb2_host_protocol.lua")
+require("/scripts/sb2_convoy_view.lua")
+require("/scripts/sb2_eventlog_view.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -32,7 +37,7 @@ local changed_only = false
 local reason_labels = {}
 local faction_labels = {}
 local show_font_check = false
-local current_view = "market"  -- "market" | "factions"
+local current_view = "market"  -- "market" | "factions" | "convoys" | "log"
 local fac_data = nil        -- posledne data z sb2_market.getFactions (alebo nil)
 local fac_lines = {}        -- riadky listu z sb2_faction_panel.toLines
 local fac_configs = nil     -- { fcfg, vcfg } nacitane lazy pri prvom otvoreni Factions
@@ -47,6 +52,17 @@ local rerouted = false    -- host request uz bol presmerovany na universe host (
 local fac_mirror_seq = nil  -- seq zrkadla, ak je aktualny frakcny pohlad z neho (inak nil)
 local register_args = nil   -- args registracie stanice (odoslu sa po dotaze na zrkadlo)
 local registerWithHost   -- forward declaration (definovana nizsie, volana z onBreakdown)
+local requestLogFirst, safeRenderLog, onLogReply, applyViewVisibility  -- forward declarations (zalozka Denik, tab row)
+local queued_fn = nil       -- akcia, ktora sa spusti, ked skonci rozpracovany request (prepnutie zalozky pocas loadu)
+local my_station_id, my_info = nil, nil  -- z posledneho breakdownu (stanica tohto terminalu)
+local is_admin = false
+local convoy_mirror = nil   -- posledna odpoved `sb2.host.mirrorKeys` (alebo nil = zrkadlo nie je k dispozicii)
+local convoy_checked = false  -- odpoved na mirrorKeys uz prisla (rozlisi "nacitavam" od "nedostupne")
+local convoy_lines = {}     -- riadky konvojov (pre convSelected)
+local log_state = { known = {}, filter = "all", show_convoys = false, hidden = false, oldest = nil, total = 0,
+  disabled = false, unavailable = false, error_key = nil, more = false, loaded = false, shown = {},
+  selected = nil, unresolved = {}, cause_asked = {}, cause_fetches = 0, cause_pending = nil }
+local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 
 local function log(msg)
   sb.logInfo("[SB2_MARKET_PANE] " .. msg)
@@ -91,7 +107,9 @@ local function requestFactions()
 end
 
 local function requestCurrent()
-  if current_view == "factions" then requestFactions() else requestBreakdown() end
+  if current_view == "factions" then requestFactions()
+  elseif current_view == "log" then requestLogFirst()
+  else requestBreakdown() end   -- market; convoys (zrkadlo nasleduje po breakdowne)
 end
 
 -- Internal: postavi riadky frakcneho pohladu z fac_data (lazy, iba ked je pohlad otvoreny).
@@ -185,11 +203,15 @@ local function hostLineFrom(reply)
   return T("market.hostLineNone", reply.day)
 end
 
+local requestConvoysMirror, safeRenderConvoys  -- forward declarations (definovane nizsie)
+
 local function onBreakdown(result)
   if type(result) ~= "table" then
     setText("statusLabel", T("market.error"))
     return
   end
+  my_station_id, my_info = result.station_id, result.info
+  if current_view == "convoys" then queued_fn = requestConvoysMirror end  -- po breakdowne (stanica, dopad) zrkadlo konvojov
   if result.ok ~= true then
     all_rows = {}
     render()
@@ -240,6 +262,8 @@ registerWithHost = function(station_id, info)
   pending_kind = "mirrorhost"
 end
 
+local updateTabs, updateLogTexts  -- forward declarations (definovane nizsie)
+
 -- Internal: nastavi vsetky staticke texty podla aktivneho jazyka
 local function applyLanguage()
   reason_labels = sb2_i18n.section("reason")
@@ -248,16 +272,361 @@ local function applyLanguage()
   for i = 1, 8 do cols[i] = T(ui.columnKeys[i]) end
   setText("headerLabel", string.format(ui.headerFormat,
     cols[1], cols[2], cols[3], cols[4], cols[5], cols[6], cols[7], cols[8]))
-  setText("formulaLabel", ui.formulaText)
+  setText("formulaLabel", current_view == "convoys" and T("convoy.note")
+    or (current_view == "log" and T("eventlog.footer") or ui.formulaText))
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("refreshButton", T("market.refresh"))
   setText("seedButton", T("market.seedDemo"))
-  setText("viewButton", current_view == "factions" and T("market.viewMarket") or T("market.viewFactions"))
+  setText("convHdrId", T("convoy.col.id"))
+  setText("convHdrRoute", T("convoy.col.route"))
+  setText("convHdrCargo", T("convoy.col.cargo"))
+  setText("convHdrStatus", T("convoy.col.status"))
+  setText("convHdrArrive", T("convoy.col.arrive"))
+  setText("impactHeader", T("convoy.impactHeader"))
+  setText("causeHeader", T("eventlog.causeHeader"))
+  updateTabs()
+  updateLogTexts()
   setText("langButton", T("market.language", string.upper(sb2_i18n.getLanguage())))
   for widget_name, category in pairs(ui.categoryButtons) do
     setText(widget_name, T("market.cat." .. category))
   end
 end
+
+-- ---------------------------------------------------------------------------------------------
+-- Zalozka KONVOJE: mirror `c/` (host sprava sb2.host.mirrorKeys) + dopad na ceny z breakdownu
+-- ---------------------------------------------------------------------------------------------
+requestConvoysMirror = function()
+  pending = world.sendEntityMessage(player.id(), MSG.mirrorKeys, { prefixes = ui.mirrorKeysConvoys })
+  pending_kind = "convmirror"
+  setText("statusLabel", T("market.loading"))
+end
+
+-- Internal: prida jednu textovu "info" polozku do listu (prazdny stav, nedostupne)
+local function addNoteRow(list, label_name, text)
+  local item = widget.addListItem(list)
+  widget.setText(list .. "." .. item .. "." .. label_name, text)
+end
+
+local function renderConvoys()
+  widget.clearListItems("convArea.convList")
+  widget.clearListItems("impactArea.impactList")
+  convoy_lines = {}
+  if convoy_mirror == nil then
+    setText("convTradeLabel", "")
+    addNoteRow("convArea.convList", "route", convoy_checked and T("convoy.unavailable") or T("market.loading"))
+    setText("statusLabel", convoy_checked and T("convoy.unavailable") or T("market.loading"))
+    return
+  end
+  local day = convoy_mirror.economy_day or convoy_mirror.day
+  local view = sb2_convoy_view.build(convoy_mirror.entries, my_station_id, day, T,
+    { station_width = ui.stationWidth, explicit_exports = my_info and my_info.exports or nil })
+  setText("convTradeLabel", sb2_convoy_view.tradeLine(view, T))
+  if #view.rows == 0 then
+    addNoteRow("convArea.convList", "route", T("convoy.empty"))
+  end
+  for i = 1, #view.rows do
+    local r = view.rows[i]
+    local item = widget.addListItem("convArea.convList")
+    local base = "convArea.convList." .. item
+    widget.setData(base, i)
+    local color = r.status == "delayed" and "^red;" or (r.status == "delivered" and "^green;" or "")
+    widget.setText(base .. ".id", r.short_id)
+    widget.setText(base .. ".route", r.route_text)
+    widget.setText(base .. ".cargo", r.category_text)
+    widget.setText(base .. ".status", color .. r.status_text .. "^reset;")
+    widget.setText(base .. ".arrive", color .. r.arrive_text .. "^reset;")
+    convoy_lines[i] = r
+  end
+  local impact = sb2_convoy_view.impactLines(all_rows, T, itemName)
+  if #impact == 0 then
+    addNoteRow("impactArea.impactList", "item", T("convoy.noImpact"))
+  end
+  for i = 1, #impact do
+    local l = impact[i]
+    local item = widget.addListItem("impactArea.impactList")
+    local base = "impactArea.impactList." .. item
+    widget.setText(base .. ".pct", (l.delta_pct < 0 and "^green;" or "^red;") .. l.pct_text .. "^reset;")
+    widget.setText(base .. ".item", l.name)
+    widget.setText(base .. ".reason", l.text)
+  end
+  setText("statusLabel", T("convoy.statusLine", day, #view.rows, view.total)
+    .. (convoy_mirror.seq and ("  |  " .. T("factionpanel.mirror", convoy_mirror.seq)) or ""))
+end
+
+safeRenderConvoys = function()
+  local ok, err = pcall(renderConvoys)
+  if not ok then
+    log("convoy view failed: " .. tostring(err))
+    setText("statusLabel", T("market.error"))
+  end
+end
+
+function convSelected()
+  local selected = widget.getListSelected("convArea.convList")
+  if selected == nil then return end
+  local index = tonumber(widget.getData("convArea.convList." .. selected))
+  local r = index and convoy_lines[index] or nil
+  if r == nil then return end
+  -- cele id stanic (v liste su skratene); dovod zdrzania ak je
+  setText("statusLabel", T("convoy.detail", r.id, r.from, r.to)
+    .. (r.blocked_by and ("  |  " .. T("convoy.blockedBy", r.blocked_by)) or ""))
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- Zalozka DENIK: `sb2.universe.eventLog` (server), skryvanie per hrac v player property
+-- ---------------------------------------------------------------------------------------------
+local function logSend(kind, args)
+  if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then
+    log_state.unavailable = true   -- bez universe API (vanilla) denik nie je k dispozicii
+    return false
+  end
+  local ok, promise = pcall(universe.sendServerUniverseMessage, ui.eventLogMessage, args)
+  if not ok or promise == nil then
+    log("event log send failed: " .. tostring(promise))
+    log_state.unavailable = true
+    return false
+  end
+  pending, pending_kind = promise, kind
+  return true
+end
+
+requestLogFirst = function()
+  if log_state.hidden then return end
+  log_state.known, log_state.oldest, log_state.unresolved, log_state.cause_asked = {}, nil, {}, {}
+  log_state.unavailable, log_state.error_key, log_state.disabled, log_state.loaded = false, nil, false, false
+  if logSend("logfirst", { limit = math.min(ui.logPageSize, sb2_eventlog_view.MAX_LIMIT) }) then
+    setText("statusLabel", T("market.loading"))
+  else
+    safeRenderLog()
+  end
+end
+
+-- Internal: dalsia chybajuca pricina vybraneho zaznamu (max MAX_CAUSE_FETCHES na vyber)
+local function fetchNextCause(chain)
+  if pending ~= nil or log_state.cause_fetches >= MAX_CAUSE_FETCHES then return end
+  for i = 1, #chain.missing do
+    local id = chain.missing[i]
+    if not log_state.unresolved[id] and not log_state.cause_asked[id] then
+      log_state.cause_asked[id] = true
+      log_state.cause_fetches = log_state.cause_fetches + 1
+      log_state.cause_pending = id
+      if not logSend("logcause", sb2_eventlog_view.singleArgs(id)) then
+        log_state.cause_pending = nil
+        log_state.unresolved[id] = true
+      end
+      return
+    end
+  end
+end
+
+local function renderCause()
+  local rec = log_state.selected and log_state.known[log_state.selected] or nil
+  if rec == nil then
+    setText("causeLabel", T("eventlog.selectHint"))
+    return
+  end
+  local chain = sb2_eventlog_view.causeChain(log_state.known, rec.n)
+  for i = 1, #chain.missing do   -- pricina, ktoru uz nedotiahneme (strop / neodpovedala), sa ukaze ako chybajuca
+    if log_state.cause_asked[chain.missing[i]] and not log_state.unresolved[chain.missing[i]] and pending == nil then
+      log_state.unresolved[chain.missing[i]] = true
+    end
+  end
+  if log_state.cause_fetches >= MAX_CAUSE_FETCHES then
+    for i = 1, #chain.missing do log_state.unresolved[chain.missing[i]] = true end
+  end
+  setText("causeLabel", sb2_eventlog_view.chainText(chain, T, log_state.unresolved))
+  fetchNextCause(chain)
+end
+
+local function renderLog()
+  widget.clearListItems("logArea.logList")
+  log_state.shown = {}
+  updateLogTexts()
+  local function note(text)
+    addNoteRow("logArea.logList", "label", text)
+    setText("statusLabel", text)
+    setText("causeLabel", "")
+  end
+  if log_state.hidden then return note(T("eventlog.hiddenNote")) end
+  if log_state.unavailable then return note(T("eventlog.unavailable")) end
+  if log_state.error_key ~= nil then return note(T(log_state.error_key)) end
+  if log_state.disabled then return note(T("eventlog.disabled")) end
+  if not log_state.loaded then return note(T("market.loading")) end
+  local list = sb2_eventlog_view.visibleList(log_state.known, log_state.filter, log_state.show_convoys)
+  for i = 1, #list do
+    local f = sb2_eventlog_view.formatRecord(list[i], T)
+    local item = widget.addListItem("logArea.logList")
+    local base = "logArea.logList." .. item
+    widget.setData(base, i)
+    widget.setText(base .. ".head", f.head)
+    widget.setText(base .. ".label", sb2_eventlog_view.truncate(f.text, ui.logTextWidth))
+    pcall(widget.setImage, base .. ".stripe", string.format(ui.logStripeImage, f.severity))
+    log_state.shown[i] = list[i].n
+  end
+  if #list == 0 then addNoteRow("logArea.logList", "label", T("eventlog.empty")) end
+  setText("statusLabel", T("eventlog.status", log_state.total, #list)
+    .. (log_state.show_convoys and "" or ("  |  " .. T("eventlog.convoysHiddenNote"))))
+  renderCause()
+end
+
+safeRenderLog = function()
+  local ok, err = pcall(renderLog)
+  if not ok then
+    log("event log view failed: " .. tostring(err))
+    setText("statusLabel", T("market.error"))
+  end
+end
+
+onLogReply = function(kind, reply)
+  local ok, parsed, key = pcall(sb2_eventlog_view.parseReply, reply)
+  if not ok then
+    log("event log reply invalid: " .. tostring(parsed))
+    log_state.error_key = "eventlog.badReply"
+  elseif parsed == nil then
+    log_state.error_key = key   -- { ok=false, error=<i18n kluc> }
+  else
+    local merged = sb2_eventlog_view.merge(log_state.known, parsed.records)
+    log_state.loaded, log_state.disabled, log_state.total = true, parsed.disabled, parsed.total
+    if kind ~= "logcause" then
+      local page = math.min(ui.logPageSize, sb2_eventlog_view.MAX_LIMIT)
+      if merged.oldest ~= nil and (log_state.oldest == nil or merged.oldest < log_state.oldest) then
+        log_state.oldest = merged.oldest
+      end
+      log_state.more = merged.count >= page and (log_state.oldest or 0) > 1
+    end
+  end
+  if kind == "logcause" then
+    local id = log_state.cause_pending
+    log_state.cause_pending = nil
+    if id ~= nil and log_state.known[id] == nil then log_state.unresolved[id] = true end
+  end
+  if current_view == "log" then safeRenderLog() end
+end
+
+updateLogTexts = function()
+  local f = log_state.filter
+  local function cap(name, key, active) setText(name, active and T("eventlog.filterActive", T(key)) or T(key)) end
+  cap("logAll", "eventlog.filter.all", f == "all")
+  cap("logMarket", "eventlog.filter.market", f == "market")
+  cap("logFactions", "eventlog.filter.factions", f == "factions")
+  cap("logBounty", "eventlog.filter.bounty", f == "bounty")
+  setText("logConvoys", log_state.show_convoys and T("eventlog.convoysShown") or T("eventlog.convoysHidden"))
+  setText("logHide", log_state.hidden and T("eventlog.hideOn") or T("eventlog.hideOff"))
+  setText("logOlder", T("eventlog.older"))
+  pcall(widget.setVisible, "logOlder", current_view == "log" and log_state.more and not log_state.hidden
+    and not log_state.unavailable and log_state.error_key == nil)
+end
+
+function logSelected()
+  local selected = widget.getListSelected("logArea.logList")
+  if selected == nil then return end
+  local index = tonumber(widget.getData("logArea.logList." .. selected))
+  local n = index and log_state.shown[index] or nil
+  if n == nil then return end
+  log_state.selected, log_state.cause_fetches = n, 0
+  renderCause()
+end
+
+local function setLogFilter(filter)
+  log_state.filter = filter
+  safeRenderLog()
+end
+function logFilterAll() setLogFilter("all") end
+function logFilterMarket() setLogFilter("market") end
+function logFilterFactions() setLogFilter("factions") end
+function logFilterBounty() setLogFilter("bounty") end
+
+function logToggleConvoys()
+  log_state.show_convoys = not log_state.show_convoys
+  safeRenderLog()
+end
+
+-- Per-hrac skrytie: ulozene v player property, nemeni nic ostatnym v co-ope (event-log.md 11, rozhodnutie 6)
+function logToggleHide()
+  log_state.hidden = not log_state.hidden
+  local ok, err = pcall(player.setProperty, ui.eventLogHiddenProperty, log_state.hidden)
+  if not ok then log("cannot store " .. ui.eventLogHiddenProperty .. ": " .. tostring(err)) end
+  if not log_state.hidden and not log_state.loaded and not log_state.unavailable and pending == nil then
+    requestLogFirst()
+  end
+  safeRenderLog()
+end
+
+function logOlder()
+  if pending ~= nil or log_state.oldest == nil then return end
+  if logSend("logolder", sb2_eventlog_view.olderArgs(log_state.oldest, ui.logPageSize)) then
+    setText("statusLabel", T("market.loading"))
+  else
+    safeRenderLog()
+  end
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- Tab row
+-- ---------------------------------------------------------------------------------------------
+local VIEW_WIDGETS = {
+  market = { "changedToggle", "headerLabel", "scrollArea", "formulaLabel", "reasonLabel" },
+  factions = { "facArea", "reasonLabel" },
+  convoys = { "convTradeLabel", "convHdrId", "convHdrRoute", "convHdrCargo", "convHdrStatus", "convHdrArrive",
+    "convArea", "impactHeader", "impactArea", "formulaLabel" },
+  log = { "logAll", "logMarket", "logFactions", "logBounty", "logConvoys", "logHide", "logArea", "causeHeader",
+    "causeLabel", "formulaLabel" },
+}
+
+-- Internal: tlacidlo aktivnej zalozky ma svetlejsi obrazok; bez widget.setButtonImages sa aktivna
+-- zalozka oznaci zatvorkami v texte (nikdy ticho bez vyznacenia)
+updateTabs = function()
+  for widget_name, view in pairs(ui.tabs) do
+    local active = view == current_view
+    local images = active and ui.tabActiveImages or ui.tabImages
+    local ok = type(widget.setButtonImages) == "function" and pcall(widget.setButtonImages, widget_name, images)
+    local caption = T("tabs." .. view)
+    setText(widget_name, (active and not ok) and ("[" .. caption .. "]") or caption)
+  end
+end
+
+applyViewVisibility = function()
+  for _, widgets in pairs(VIEW_WIDGETS) do
+    for i = 1, #widgets do pcall(widget.setVisible, widgets[i], false) end
+  end
+  for widget_name in pairs(ui.categoryButtons) do widget.setVisible(widget_name, current_view == "market") end
+  local shown = VIEW_WIDGETS[current_view]
+  for i = 1, #shown do widget.setVisible(shown[i], true) end
+  widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
+  if current_view == "log" then
+    widget.setVisible("logOlder", log_state.more and not log_state.hidden)
+  else
+    widget.setVisible("logOlder", false)
+  end
+end
+
+-- Internal: naplni zalozku po prepnuti (cache hned, data lazy)
+local function enterView()
+  if current_view == "market" then
+    render()
+    requestBreakdown()
+  elseif current_view == "factions" then
+    requestFactions()
+  elseif current_view == "convoys" then
+    safeRenderConvoys()
+    requestBreakdown()   -- stanica + dopad na ceny; po odpovedi (onBreakdown) nasleduje zrkadlo konvojov
+  else
+    safeRenderLog()
+    if not log_state.loaded and not log_state.hidden and not log_state.unavailable then requestLogFirst() end
+  end
+end
+
+local function switchTab(view)
+  if view == current_view then return end
+  current_view = view
+  applyViewVisibility()
+  applyLanguage()
+  if pending ~= nil then queued_fn = enterView else enterView() end   -- pocas loadu sa prepnutie odlozi
+end
+function tabMarket() switchTab("market") end
+function tabFactions() switchTab("factions") end
+function tabConvoys() switchTab("convoys") end
+function tabLog() switchTab("log") end
 
 function init()
   sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
@@ -268,15 +637,23 @@ function init()
   sb2_i18n.load(nil)   -- player property sb2_language -> default z sb2_i18n.config
   applyLanguage()
 
-  local is_admin = false
   pcall(function() is_admin = player.isAdmin() end)
   pcall(widget.setVisible, "seedButton", is_admin)
+  local pok, hidden = pcall(player.getProperty, ui.eventLogHiddenProperty, false)
+  log_state.hidden = pok and hidden == true
+  applyViewVisibility()
 
   requestBreakdown()
 end
 
 function update(dt)
   if pending == nil then
+    if queued_fn ~= nil then
+      local fn = queued_fn
+      queued_fn = nil
+      fn()
+      return
+    end
     if auto_refresh_in ~= nil then
       auto_refresh_in = auto_refresh_in - dt
       if auto_refresh_in <= 0 then
@@ -290,6 +667,23 @@ function update(dt)
   local promise, kind = pending, pending_kind
   pending, pending_kind = nil, nil
   if not promise:succeeded() then
+    if kind == "convmirror" then
+      convoy_mirror, convoy_checked = nil, true   -- host nema zrkadlo (vanilla / stary engine)
+      log("convoy mirror request failed: " .. tostring(promise:error()))
+      if current_view == "convoys" then safeRenderConvoys() end
+      return
+    elseif kind == "logfirst" or kind == "logolder" then
+      -- sprava nie je obsluzena (denik nie je nainstalovany / vanilla S-B cesta) -> jasny stav, nie error
+      log_state.unavailable = true
+      log("event log request failed: " .. tostring(promise:error()))
+      if current_view == "log" then safeRenderLog() end
+      return
+    elseif kind == "logcause" then
+      log_state.unresolved[log_state.cause_pending or 0] = true
+      log_state.cause_pending = nil
+      if current_view == "log" then safeRenderLog() end
+      return
+    end
     if kind == "mirrorfactions" then
       sendHost("hostfactions", MSG.factions, nil)  -- host nema zrkadlo (vanilla / stary engine)
       return
@@ -309,6 +703,21 @@ function update(dt)
     end
     setText("statusLabel", T("market.error"))
     log("entity message failed: " .. tostring(promise:error()))
+    return
+  end
+  if kind == "convmirror" then
+    local reply = promise:result()
+    convoy_checked = true
+    if type(reply) == "table" and reply.ok == true and type(reply.entries) == "table" then
+      convoy_mirror = reply
+    else
+      convoy_mirror = nil
+      log("convoy mirror not ready: " .. tostring(type(reply) == "table" and reply.reason or reply))
+    end
+    if current_view == "convoys" then safeRenderConvoys() end
+    return
+  elseif kind == "logfirst" or kind == "logolder" or kind == "logcause" then
+    onLogReply(kind, promise:result())
     return
   end
   if kind == "mirrorfactions" then
@@ -384,6 +793,8 @@ function cycleLanguage()
   applyLanguage()
   render()
   if current_view == "factions" then safeRenderFactions() end
+  if current_view == "convoys" then safeRenderConvoys() end
+  if current_view == "log" then safeRenderLog() end
 end
 
 function refresh()
@@ -395,29 +806,6 @@ function seedDemo()
   pending = world.sendEntityMessage(pane.sourceEntity(), "sb2_market.seedDemo")
   pending_kind = "seed"
   setText("statusLabel", T("market.loading"))
-end
-
--- Internal: prepne viditelnost widgetov podla pohladu
-local function applyViewVisibility()
-  local market = current_view == "market"
-  for widget_name in pairs(ui.categoryButtons) do widget.setVisible(widget_name, market) end
-  for _, widget_name in ipairs({ "changedToggle", "headerLabel", "formulaLabel", "scrollArea" }) do
-    widget.setVisible(widget_name, market)
-  end
-  widget.setVisible("facArea", not market)
-end
-
-function toggleView()
-  if pending ~= nil then return end
-  current_view = current_view == "market" and "factions" or "market"
-  applyViewVisibility()
-  applyLanguage()
-  if current_view == "factions" then
-    requestFactions()   -- lazy: data aj riadky az teraz
-  else
-    render()
-    requestBreakdown()
-  end
 end
 
 -- Vyber riadku vo Factions: cely text + dovod do reasonLabel

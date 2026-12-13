@@ -10,6 +10,7 @@
 --   sb2.host.status    pane -> host               { station_id } -> status reply
 --   sb2.host.getFactions pane -> host             {} -> { ok, day, state, stations }
 --   sb2.host.mirror    pane -> host (player id)   { station_id } -> { ok, source="mirror", seq, day, state, stations, station } | { ok=false, reason }
+--   sb2.host.mirrorKeys pane -> host              { prefixes = {"c/", "lm"} } -> { ok, source="mirror", seq, day, economy_day, entries } | { ok=false, reason }
 -- Used by: sb2_host_core, sb2_station_agent, sb2_market (object), sb2_market_pane
 -- Performance: cold path
 -- Lua 5.1 striktne.
@@ -36,6 +37,7 @@ sb2_host_protocol.MSG = {
   status = "sb2.host.status",
   factions = "sb2.host.getFactions",
   mirror = "sb2.host.mirror",
+  mirrorKeys = "sb2.host.mirrorKeys",
 }
 -- Spravy hosta hraca <-> serverovy universe kontext (OpenStarbound, sb2_universe_host):
 --   status    {} -> { ok, context="universe", since, day, backend, uid, protocol, awaiting_migration }
