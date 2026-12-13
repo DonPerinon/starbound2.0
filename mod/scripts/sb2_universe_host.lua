@@ -36,6 +36,7 @@ local sb2_storage = sb2_load("sb2_storage")
 local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_host_core = sb2_load("sb2_host_core")
+local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_mirror = sb2_load("sb2_mirror")
 
 local sb2_universe_host = {}
@@ -106,7 +107,8 @@ function sb2_universe_host.new(env)
     sb2_util.require(type(env[name]) == "function", "universe host: env." .. name .. " must be a function")
   end
   local core = sb2_host_core.new({ backend = env.backend, ctx = env.ctx, cfg = env.cfg, log = env.log,
-    make_seed = env.make_seed, make_uid = env.make_uid, allow_create = not env.await_migration })
+    make_seed = env.make_seed, make_uid = env.make_uid, allow_create = not env.await_migration,
+    auto_cfg = env.auto_cfg })
   if env.net ~= nil then
     sb2_util.require(type(env.net) == "table" and type(env.net.broadcast) == "function"
       and type(env.net.sendToClient) == "function" and type(env.net.supports) == "function"
@@ -535,6 +537,7 @@ local function engineInit()
   engineSetHandlers()
   local ok, err = pcall(function()
     local cfg = sb2_host_protocol.loadConfig()
+    local auto_cfg = sb2_auto_station.loadConfig()
     local ctx = sb2_economy_day.buildContext({ log = engineLog })
     local inner = sb2_storage.newModStorageBackend({ marker = sb2_universe_host.newConfigMarker(), log = engineLog,
       soft_limit_bytes = cfg.mod_storage_soft_limit_bytes })
@@ -542,7 +545,7 @@ local function engineInit()
     instance = sb2_universe_host.new({ inner = inner,
       await_migration = admin_api and cfg.migration_grace_seconds > 0,
       is_admin_uuid = admin_api and engineIsAdminUuid or nil, net = engineNet(), backend = sb2_storage.newUniverseBackend(inner),
-      ctx = ctx, cfg = cfg, log = engineLog,
+      ctx = ctx, cfg = cfg, auto_cfg = auto_cfg, log = engineLog,
       make_seed = function() return sb.makeUuid() end,
       make_uid = function() return string.sub(sb.makeUuid(), 1, cfg.universe_id_length) end,
       clock = function()

@@ -28,6 +28,7 @@ local sb2_market_state = sb2_load("sb2_market_state")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_merchant_hook = sb2_load("sb2_merchant_hook")
+local sb2_auto_station = sb2_load("sb2_auto_station")
 
 local sb2_merchant_glue = {}
 
@@ -40,7 +41,8 @@ Provider.__index = Provider
 -- Public API (stable)
 -- env = { cfg (merchant config), hcfg (sb2_host config), ecfg (economy config, nepouzite zatial),
 --         now() -> sekundy, get_property(key), world_id() -> string|nil, unit_price(name) -> number|nil,
---         log(msg, level), request_language(source_id) -> promise|nil, i18n = sb2_i18n (volitelne) }
+--         log(msg, level), request_language(source_id) -> promise|nil, i18n = sb2_i18n (volitelne),
+--         auto = sb2_auto_station requester (volitelne; bez neho sa stanica nezaklada automaticky) }
 function sb2_merchant_glue.new(env)
   sb2_util.require(type(env) == "table", "merchant glue: env required")
   sb2_merchant_hook.validateConfig(env.cfg)
@@ -91,7 +93,9 @@ local function _entry(self)
       _logOnce(self, key, "market state is invalid, merchants keep FU prices (agent will not overwrite it): " .. tostring(b), "warn")
     else
       _logOnce(self, key, "no market state for this world (" .. tostring(a) .. (b and (", station " .. tostring(b)) or "")
-        .. "), merchants keep FU prices; place an sb2_market terminal so the host can bootstrap the station", "info")
+        .. "), merchants keep FU prices; " .. (self.env.auto ~= nil
+          and "an automatic station is requested for this world (docs/auto-stations.md)"
+          or "place an sb2_market terminal so the host can bootstrap the station"), "info")
     end
   else
     c.state, c.station_id = state, a
@@ -150,6 +154,17 @@ local function _language(self, source_id)
   return cached and cached.lang or nil
 end
 
+-- Internal: svet este nema market stav -> pozadaj o automaticku stanicu (sb2_auto_station). Dedupe,
+-- kvalifikacia a stropy riesi requester a host; tu iba zachytime chybu (obchodnik sa musi otvorit).
+-- "invalid_state" sa nikdy nezaklada znova (agent poskodeny stav neprepise).
+local function _requestStation(self, kind, name, source_id)
+  local auto = self.env.auto
+  local c = self.cache
+  if auto == nil or c == nil or c.reason == "invalid_state" or c.reason == "error" then return end
+  local ok, err = pcall(auto.consider, auto, { kind = kind, name = name, source_id = source_id })
+  if not ok then _logOnce(self, "auto_error", "automatic station request failed: " .. tostring(err), "error") end
+end
+
 -- Public API (stable)
 -- Zdekoruje config obchodnika. Nikdy nehodi chybu; pri problemoch vrati ten isty `trading`.
 -- kind = "npc" | "object", name = npcType / objectName (pre log), source_id = entity id hraca.
@@ -158,7 +173,10 @@ function Provider:decorate(trading, kind, name, source_id)
   local ok, result, stats = pcall(function()
     local lang = _language(self, source_id)
     local snap = _snapshot(self, lang)
-    if snap == nil then return trading, nil end
+    if snap == nil then
+      _requestStation(self, kind, name, source_id)
+      return trading, nil
+    end
     return sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price })
   end)
   if not ok then
@@ -196,9 +214,15 @@ function sb2_merchant_glue.engineProvider()
     sb2_util.require(type(world) == "table" and type(world.getProperty) == "function", "world.getProperty not available")
     sb2_util.require(type(root) == "table" and type(root.itemConfig) == "function", "root.itemConfig not available")
     local unit_cache = {}
+    local hcfg = sb2_host_protocol.loadConfig()
+    local auto, auto_why = sb2_auto_station.engineRequester(hcfg, engineLog)
+    if auto == nil then
+      engineLog("[SB2_MERCHANT] automatic stations off: " .. tostring(auto_why), "info")
+    end
     return sb2_merchant_glue.new({
+      auto = auto,
       cfg = sb2_config.load(sb2_merchant_hook.CONFIG_PATH),
-      hcfg = sb2_host_protocol.loadConfig(),
+      hcfg = hcfg,
       now = function() return os.time() end,
       get_property = function(key) return world.getProperty(key) end,
       world_id = function()

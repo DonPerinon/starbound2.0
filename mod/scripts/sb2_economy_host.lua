@@ -34,6 +34,7 @@ local sb2_storage = sb2_load("sb2_storage")
 local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_host_core = sb2_load("sb2_host_core")
+local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_agent_relay = sb2_load("sb2_agent_relay")
 local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_fu_check = sb2_load("sb2_fu_check")
@@ -44,7 +45,7 @@ local UMSG = sb2_host_protocol.UMSG
 local mode = "probing"    -- probing | standalone | standby | failed
 local host = nil          -- sb2_host_core instance (standalone; nil = init zlyhal)
 local relay = nil         -- sb2_agent_relay instance (standby)
-local cfg, ctx = nil, nil
+local cfg, ctx, auto_cfg = nil, nil, nil
 local init_error = nil
 local promise, promise_id = nil, nil
 local probe, migrate_promise = nil, nil
@@ -138,7 +139,7 @@ local function startStandalone()
   mode = "standalone"
   local ok, err = pcall(function()
     local backend = sb2_storage.newUniverseBackend(sb2_storage.newPlayerPropertyBackend())
-    host = sb2_host_core.new({ backend = backend, ctx = ctx, cfg = cfg, log = log,
+    host = sb2_host_core.new({ backend = backend, ctx = ctx, cfg = cfg, auto_cfg = auto_cfg, log = log,
       make_seed = function() return sb.makeUuid() end,
       make_uid = function() return string.sub(sb.makeUuid(), 1, cfg.universe_id_length) end })
     if ctx.day_cfg.host_update_delta > 1 and type(script) == "table" and script.setUpdateDelta then
@@ -262,6 +263,7 @@ function init()
   local ok, err = pcall(function()
     cfg = sb2_host_protocol.loadConfig()
     ctx = sb2_economy_day.buildContext({ log = log })
+    auto_cfg = sb2_auto_station.loadConfig()
   end)
   guarded(sb2_host_protocol.MSG.register, function(args) return host:registerStation(args) end)
   guarded(sb2_host_protocol.MSG.status, function(args) return host:statusReply(args.station_id) end)

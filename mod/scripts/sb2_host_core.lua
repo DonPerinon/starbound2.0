@@ -30,6 +30,7 @@ local sb2_storage = sb2_load("sb2_storage")
 local sb2_trade_flow = sb2_load("sb2_trade_flow")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_economy_day = sb2_load("sb2_economy_day")
+local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 
 local sb2_host_core = {}
@@ -61,7 +62,9 @@ function sb2_host_core.new(env)
   end
   sb2_host_protocol.validateConfig(env.cfg)
   sb2_economy_day.validateContext(env.ctx)
-  return setmetatable({ env = env, cfg = env.cfg, ctx = env.ctx, backend = env.backend,
+  -- auto_cfg = sb2_auto_station config; bez neho host odmieta registracie s origin = "auto" (loguje)
+  if env.auto_cfg ~= nil then sb2_auto_station.validateConfig(env.auto_cfg) end
+  return setmetatable({ env = env, cfg = env.cfg, ctx = env.ctx, backend = env.backend, auto_cfg = env.auto_cfg,
     state = "new", error = nil, allow_create = env.allow_create ~= false, now = 0, acc = 0, last_save = 0, request_seq = 0, inflight = nil,
     hello_due = 0, retry_until = 0, world_key = nil, agent = nil, blocked = {}, warned = {},
     dirty = {}, faction_dirty = false, universe = nil, faction = nil }, Host)
@@ -452,15 +455,31 @@ function Host:registerStation(args)
   local ok, err = pcall(sb2_host_protocol.validateRegisterArgs, args)
   if not ok then return { ok = false, reason = "bad_request", detail = tostring(err) } end
   local sid, isnew = args.station_id, false
+  local is_auto = args.origin == sb2_auto_station.ORIGIN
+  if is_auto and _findStation(self, sid) == nil then
+    -- automaticka stanica (merchant hook): strop a validacia id na serveri, odmietnutie sa vzdy zaloguje
+    local why = sb2_auto_station.refusal(self.auto_cfg, self.universe.known_stations, sid)
+    if why ~= nil then
+      if not self.warned["auto:" .. sid .. ":" .. why] then
+        self.warned["auto:" .. sid .. ":" .. why] = true
+        _log(self, "automatic station " .. tostring(sid) .. " refused (" .. why .. "), stations: "
+          .. #self.universe.known_stations .. ", merchants on that world keep FU prices", "warn")
+      end
+      local reply = self:statusReply(sid)
+      reply.ok, reply.reason, reply.detail = false, sb2_auto_station.REFUSED, why
+      return reply
+    end
+  end
   if _findStation(self, sid) == nil then
     local info = sb2_util.deepCopy(self.cfg.default_station_info)
     for k, v in pairs(args.info or {}) do info[k] = sb2_util.deepCopy(v) end
     local rok, rerr = pcall(sb2_economy_day.registerStation, self.universe, self.faction, sid, info, self.ctx)
     if not rok then _fail(self, "registerStation failed: " .. tostring(rerr)); return self:statusReply(nil) end
+    if is_auto then _findStation(self, sid).origin = sb2_auto_station.ORIGIN end
     isnew = true
     self.dirty.stations, self.faction_dirty = true, true
     self:flush()
-    _log(self, "station " .. sid .. " registered (" .. tostring(info.home_race) .. ")")
+    _log(self, "station " .. sid .. " registered (" .. tostring(info.home_race) .. ")" .. (is_auto and " [auto]" or ""))
   end
   self.hello_due, self.retry_until = self.now, 0
   if self.agent and self.agent.station_id == sid then self.agent.known = true end

@@ -24,7 +24,7 @@ Univerzum drží iba kategóriové snapshoty (trade flow), per-item ceny sú v *
 - `uid` = world property `sb2_agent_uid` (agent ju nastaví pri `hello`).
 - `station_id` = sanitizované `world.id()` (rovnako ako `sb2_market`; svet = stanica, v0.1 rozhodnutie v `sb2_station`). Parameter objektu `sb2_station_id` sa v hooku nepoužíva.
 - Čítanie je read-only a bez migrácií: stav inej schémy alebo poškodený sa nepoužije (agent ho aj tak neprepíše).
-- **Stanicou je svet s `sb2_market` terminálom**, ktorý hostiteľ obslúžil (hello/deliver). Bez neho nie je market stav a obchodníci ostávajú na FU cenách (info log `no market state`). Spawn agenta z hooku (m4 doc 2.2) je mimo M6.
+- **Stanicou je svet s `sb2_market` terminálom**, ktorý hostiteľ obslúžil (hello/deliver), **alebo svet s obchodníkom, ktorý sa sám zaregistroval** (automatické stanice, `docs/auto-stations.md`: kvalifikácia sveta, stropy, agent ako stagehand). Kým stav nevznikne (prvé otvorenie), obchodníci ostávajú na FU cenách (info log `no market state`).
 
 ## 3. Čo je hooknuté
 
@@ -55,6 +55,6 @@ Pozri popis PR; skrátene: terminál → Seed demo → `sb2_trade_stall` → cen
 ## 7. Známe obmedzenia
 
 1. Iba 3 sledované položky (`item_overrides`), kým sa nerozšíri tag config (FU tag `ore/food/...` auto-sledovanie je v `sb2_economy_tags`, ale agent zakladá stav iba z `item_overrides`).
-2. Stanica potrebuje terminál (viď 2).
+2. Stanica už nepotrebuje terminál (viď `docs/auto-stations.md`); prvé otvorenie na svete bez stavu ostáva na FU cenách.
 3. S-B (bez universe hostu) funguje rovnako, ak je `sb2_agent_uid` nastavený; vanilla engine bez F1 ukáže iba nákupnú cenu.
 4. Prvé otvorenie v default jazyku (viď 4).
