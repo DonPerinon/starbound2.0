@@ -121,13 +121,13 @@ Poradie je dané závislosťami, nie preferenciou. Dve veci blokujú všetko ost
 
 | # | Balík | Stav | Blokuje ho | Kto |
 |---|---|---|---|---|
-| M0 | Prototypy Q1/Q2 (universe storage) a Q3 (merchant ceny), výsledky do economy docu sekcie 10 | **čaká** | nič, 30 až 60 minút v hre | autor |
+| M0 | Prototypy Q1/Q2 (universe storage) a Q3 (merchant ceny), výsledky do economy docu sekcie 10 | **hotové** (vanilla Q1/Q2 2026-12-13, Q1d mod storage na forku 6/6) | nič, 30 až 60 minút v hre | autor |
 | M1 | `docs/trade-flow-v01.md`: scheduler konvojov, inbox, znamienko trade flow (rozhodnuté: príchod znižuje cenu) | **hotové** | – | agent |
 | M2 | `sb2_faction_rules.lua` + `sb2_faction_state.lua` + `sb2_factions.config`, testy podľa influence 9.1; jazyková vrstva `sb2_i18n` | **hotové** | – | agent |
 | M3 | In-game test terminálu `sb2_market` | **čaká** | M0 nie, stačí nainštalovať mod | autor |
-| M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | varianty pripravené v `docs/m4-decision-options.md`, výber čaká na M0 | M0 | agent |
-| M5 | Universe backend + day tick host + `sb2_economy_day` | čisté jadro `sb2_economy_day` **hotové** (abstraktný backend), skutočný backend a host čakajú | M0, M4 | agent |
-| M6 | Merchant hook (tvar podľa Q3), fallback cez terminál | nie | M0, M4 | agent |
+| M4 | Revízia economy docu v2: 4.2, 5.1, 5.3, 6.5, 9.2 podľa M0 | **rozhodnuté**: S-D (mod storage na forku), S-B zostáva fallback na vanille | M0 | agent |
+| M5 | Universe backend + day tick host + `sb2_economy_day` | **hotové v PR** (#2 backend, #3 universe tick, #6 napojenie), čaká in-game test | M0, M4 | agent |
+| M6 | Merchant hook (tvar podľa Q3), fallback cez terminál | **hotové v PR** #8 (NPC a 24 objektov, F1 výkupné ceny a dôvod), čaká in-game test | M0, M4 | agent |
 | M7 | `sb2_trade_flow.lua` scheduler podľa M1, napojený na day tick | čisté jadro **hotové** (62 kontrol), napojenie na day tick čaká | M1, M5 | agent |
 | M8 | FIS napojené na storage a DPS (blokáda ako event), sféry v termináli | čisté jadro `sb2_faction_economy` **hotové** (blokáda, vojna); záložka Frakcie v termináli `sb2_market` **hotová** (`sb2_faction_view`, `sb2_faction_panel`, demo dáta); napojenie na storage čaká | M2, M5 | agent |
 | M9 | `KNOWN_ISSUES.md` (založený), 10-hodinový playtest proti definition of done | nie | M5–M8 | autor |

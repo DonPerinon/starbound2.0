@@ -8,6 +8,9 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 |---|---|---|---|---|
 | KI-003 | P2 | `sb2_fu_cs` | Texty natvrdo v Lua kóde FU ostávajú anglicky, JSON patch ich nepreloží. Preložené vlastnou kópiou: výskumný strom, S.A.I.L. (`newSail.lua`), `questList.lua`, `fu_upgradetable.lua`, stanice (`spaceStation.lua`), mech palivo (`mechfuel.lua`). Zostáva napr. `kheAA_routerGui.lua`, racializer, `fu_crewoverflow.lua` a engine („Common“, „2-Handed“). | otvorené, ďalšie kópie podľa vzoru `mod_fu_cs/zb/newSail/newSail.lua` |
 | KI-004 | P2 | `sb2_fu_cs` | Neoverené: ako hra zvláda patche na súbory Arcany / Elithian, keď hráč tieto mody nemá (ignoruje, alebo plní log chybami). | čaká na in-game test s vypnutou Arcanou |
+| KI-014 | P2 | `sb2_merchant_hook` | Ceny ekonomiky u obchodníkov iba na svetoch, kde stojí terminál `sb2_market` (stanica vzniká cez agenta terminálu); prvé otvorenie obchodu po načítaní sveta je v angličtine (jazyk hráča sa zisťuje správou). | PR na automatické stanice rozpracovaný |
+| KI-015 | P2 | `sb2_mirror`, co-op | Vanilla hosť na forku nedostáva zrkadlo (F4 iba pre OpenStarbound klientov) a ekonomiku vidí cez starú cestu otázok; tovar sa doručuje iba na svety s hráčom. | by design v0.1, `docs/coop-mirror.md` |
+| KI-016 | P3 | fork, Windows | Nepodpísaný build forku blokuje Windows Smart App Control (`SDL3.dll` Bad Image); výnimka Defendera nepomáha. | vypnúť SAC alebo podpísať build, `README-sb2.md` |
 | KI-005 | P3 | `sb2_fu_cs` | Celý preklad je `draft`; štylistické nezrovnalosti sú pravdepodobné, kým neprebehne kontrola v hre a prepnutie na `done`. | priebežne |
 
 ## Vyriešené

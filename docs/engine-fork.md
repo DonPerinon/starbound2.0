@@ -35,6 +35,11 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F6 | Natívna simulácia galaxie na serveri (`UniverseServer` modul: stanice, konvoje, vplyv, denný krok v C++, Lua len číta a nastavuje pravidlá cez JSON) | Lua jadrá fungujú, ale bežia iba v načítanom svete alebo u hostiteľa; natívny modul ich spustí nad celou galaxiou bez ohľadu na hráčov a bez 1 ms Lua stropu | L–XL | nie |
 | F7 | Universe-level sieťový stav (stav frakcií a cien ako sieťovaná universe entita, klienti ho vidia bez spoločného sveta) | zrkadlenie cez entity na spoločnom svete je workaround | L | nie |
 
+| F8 | Hook pre tlačidlá modov v okne Options (`scriptPaneButtons`) a voľba jazyka `sb2Language` čítaná cez `assets.getConfiguration` | implementované vo forku (PR DonPerinon/OpenStarbound#3): tlačidlo Jazyk v Options otvára pane `sb2_fu_cs_language`, zmena platí po reštarte; použité v `mod_fu_cs` (PR starbound2.0#5) | S | možno |
+| E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
+
+Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.
+
 F6 a F7 sú „do extrému“ kandidáti: presun jadier z Lua do C++. Lua moduly `sb2_pricing`, `sb2_market_state`, `sb2_trade_flow`, `sb2_faction_rules` ostávajú referenčná implementácia a testovací oracle (rovnaký vstup, rovnaký výstup), takže port do C++ je overiteľný.
 
 Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
@@ -74,4 +79,4 @@ Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-12
-- **Stav**: rozhodnuté (vision v4), fork založený (`DonPerinon/openstarbound`), zdroje preštudované (F2 existuje upstream, F1 je malá zmena), zadania 00–05 pripravené v `docs/tasks/engine/`. Čaká na E0 a prvé PR.
+- **Stav**: E0 hotové (Q1d 6/6 v hre na forku), E1 build a release skript (fork PR #1), F1 (fork PR #2), F8 (fork PR #3), F4 (fork PR #4) implementované; F2 použité z upstreamu (mod PR #3, #6). Lokálne spojené vo vetve forku `sb2/dev`, nainštalované v `C:\Users\rasti\sb2_engine`; čaká in-game test a zlúčenie. Aktualizované 2026-12-13.
