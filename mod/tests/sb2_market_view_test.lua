@@ -54,6 +54,25 @@ t.expectError(function() view.formatCells(rows[1], { "%s" }, 14) end, "8 column 
 t.check(view.cleanName("^orange;Core Fragment^reset;", "corefragment") == "Core Fragment", "colour tags stripped")
 t.check(view.cleanName(nil, "corefragment") == "corefragment" and view.cleanName("  ", "x") == "x", "missing name falls back to id")
 
+-- ikona polozky z root.itemConfig
+local FB = "/objects/sb2_market/sb2_item_unknown.png"
+local function icon(cfg) return { view.itemIconPath(cfg, FB) } end
+local r = icon({ directory = "/items/generic/crafting/", config = { inventoryIcon = "coalore.png" } })
+t.check(r[1] == "/items/generic/crafting/coalore.png" and r[2] == true, "itemIconPath: relative icon joined with directory")
+t.check(icon({ directory = "/items/x", config = { inventoryIcon = "a.png:default" } })[1] == "/items/x/a.png:default",
+  "itemIconPath: directory without trailing slash, frame kept")
+t.check(icon({ directory = "/items/x/", config = { inventoryIcon = "/interface/a.png" } })[1] == "/interface/a.png", "itemIconPath: absolute icon unchanged")
+t.check(icon({ directory = "/d/", config = { inventoryIcon = { { image = "l1.png" }, { image = "l2.png" } } } })[1] == "/d/l1.png",
+  "itemIconPath: drawable list uses the first layer")
+r = icon(nil)
+t.check(r[1] == FB and r[2] == false, "itemIconPath: unknown item -> fallback")
+t.check(icon({ directory = "/d/", config = {} })[1] == FB and icon({ config = { inventoryIcon = "a.png" } })[1] == FB
+  and icon({ directory = "/d/", config = { inventoryIcon = "" } })[1] == FB and icon({ directory = "/d/", config = { inventoryIcon = {} } })[1] == FB,
+  "itemIconPath: missing icon / directory -> fallback")
+t.check(view.iconScale({ 16, 16 }, 16) == nil and view.iconScale({ 12, 14 }, 16) == nil and view.iconScale(nil, 16) == nil,
+  "iconScale: icons up to 16 px keep their size")
+t.check(view.iconScale({ 16, 24 }, 16) == 16 / 24 and view.iconScale({ 32, 8 }, 16) == 0.5, "iconScale: longer side fitted to 16 px")
+
 local lines = view.reasonLines({ { label = "blockade_apex", delta_pct = 30 }, { label = "player_pressure", delta_pct = -8 }, { label = "mystery", delta_pct = 3 } }, reasons_cfg.labels, "%+d%% %s", sb2_i18n.section("faction"))
 t.check(lines[1] == "+30% Blokáda Apex", "prefix label + translated dynamic suffix (got '" .. lines[1] .. "')")
 t.check(view.reasonLines({ { label = "blockade_zzz", delta_pct = 1 } }, reasons_cfg.labels)[1] == "+1% Blokáda zzz", "unknown suffix shown raw")

@@ -99,6 +99,23 @@ class PanePreviewTest(unittest.TestCase):
             x, y = (rpp.MARGIN + 150 + 4) * rpp.SCALE, (rpp.MARGIN + 130 - 60 - 4) * rpp.SCALE
             self.assertEqual(im.convert("RGB").getpixel((x, y)), (255, 0, 255))
 
+    def test_centered_scaled_list_icon(self):
+        png(os.path.join(self.repo, "mod", "objects", "x", "icon.png"), (8, 16), (200, 10, 10, 255))
+        tpl = self.pane["gui"]["area"]["children"]["list"]["schema"]["listTemplate"]
+        tpl["icon"] = {"type": "image", "position": [75, 6], "centered": True, "file": "/objects/x/icon.png"}
+        self.write_pane()
+        res, out, _ = self.run_scenarios([{"name": "ic", "visible": ["area"],
+                                           "lists": {"area.list": [{"icon": {"image": "/objects/x/icon.png", "scale": 0.5}}]}}])
+        self.assertEqual(res["ic"], [])
+        with Image.open(os.path.join(out, "ic_cs.png")) as im:
+            # row 0 spans gui y 38..50; centre (5 + 75, 38 + 6) = (80, 44); scaled icon 4x8 -> x 78..82, y 40..48
+            px = lambda gx, gy: im.convert("RGB").getpixel((int((rpp.MARGIN + gx) * rpp.SCALE), int((rpp.MARGIN + 130 - gy) * rpp.SCALE)))
+            self.assertEqual(px(80, 44), (200, 10, 10))
+            self.assertNotEqual(px(83.5, 44), (200, 10, 10))
+            self.assertNotEqual(px(80, 49), (200, 10, 10))
+        res, _, _ = self.run_scenarios([{"name": "tall", "visible": ["area"], "lists": {"area.list": [{"icon": {"image": "/objects/x/icon.png"}}]}}])
+        self.assertIn("image icon (8x16) is taller than the row", "\n".join(res["tall"]))
+
     def test_translucent_background_and_missing_lang_key(self):
         self.pane["gui"]["background"]["fileBody"] = "/objects/x/glass.png"
         self.write_pane()

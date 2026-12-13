@@ -257,9 +257,39 @@ write_png(os.path.join(market, "sb2_market_body.png"), PANE_W, BODY_H, market_bo
 write_png(os.path.join(market, "sb2_market_footer.png"), PANE_W, FOOTER_H, market_footer(PANE_W, FOOTER_H))
 vbuttons(os.path.join(market, "sb2_btn_wide"), 120)
 vbuttons(os.path.join(market, "sb2_btn_toggle"), 86)
-for name, w, h in (("sb2_row", 462, 13), ("sb2_row_tall", 462, 24), ("sb2_row_log", 250, 24)):
+# sb2_row_icon: market rows with a 16x16 item icon (2026-12-13, 17 px instead of 13)
+for name, w, h in (("sb2_row", 462, 13), ("sb2_row_tall", 462, 24), ("sb2_row_log", 250, 24), ("sb2_row_icon", 462, 17)):
     write_png(os.path.join(market, name + ".png"), w, h, list_row(w, h, False))
     write_png(os.path.join(market, name + "_selected.png"), w, h, list_row(w, h, True))
+
+# Fallback icon of a market row whose item has no config / no loadable inventory icon:
+# a framed box with a question mark (x frame, , fill, o mark).
+ITEM_UNKNOWN = (
+    "................",
+    "................",
+    "..xxxxxxxxxxxx..",
+    "..x,,,,,,,,,,x..",
+    "..x,,,oooo,,,x..",
+    "..x,,oo,,oo,,x..",
+    "..x,,,,,,oo,,x..",
+    "..x,,,,,oo,,,x..",
+    "..x,,,,oo,,,,x..",
+    "..x,,,,oo,,,,x..",
+    "..x,,,,,,,,,,x..",
+    "..x,,,,oo,,,,x..",
+    "..x,,,,,,,,,,x..",
+    "..xxxxxxxxxxxx..",
+    "................",
+    "................",
+)
+
+
+def item_unknown(x, y):
+    c = ITEM_UNKNOWN[y][x]
+    return {"x": (96, 104, 124, 255), ",": (40, 44, 54, 255), "o": (170, 176, 196, 255)}.get(c, CLEAR)
+
+
+write_png(os.path.join(market, "sb2_item_unknown.png"), 16, 16, item_unknown)
 write_png(os.path.join(market, "sb2_colhdr.png"), 462, 12, framed(462, 12, (44, 44, 50, 255), (56, 56, 62, 255)))
 write_png(os.path.join(market, "sb2_detail_box.png"), 472, 46, framed(472, 46, (14, 14, 16, 255), (64, 64, 70, 255)))
 write_png(os.path.join(market, "sb2_cause_box.png"), 206, 212, framed(206, 212, (14, 14, 16, 255), (64, 64, 70, 255)))

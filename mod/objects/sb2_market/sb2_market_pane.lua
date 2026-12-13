@@ -229,16 +229,42 @@ local function onFactions(result)
   safeRenderFactions()
 end
 
--- Internal: herny nazov polozky (shortdescription, po instalacii sb2_fu_cs cesky).
--- Nazov je v jazyku hry, nie v jazyku terminalu: preklad predmetov robia patche.
-local item_names = {}
-local function itemName(item_id)
-  if item_names[item_id] == nil then
-    local ok, cfg = pcall(root.itemConfig, item_id)
-    local raw = ok and type(cfg) == "table" and type(cfg.config) == "table" and cfg.config.shortdescription or nil
-    item_names[item_id] = sb2_market_view.cleanName(raw, item_id)
+-- Internal: herny nazov a ikona polozky, cache podla item id (root.itemConfig a root.imageSize iba raz
+-- na polozku, az pri stavbe listu). Nazov (shortdescription, po instalacii sb2_fu_cs cesky) je v jazyku
+-- hry, nie terminalu: preklad predmetov robia patche. Ikona: inventoryIcon (sb2_market_view.itemIconPath),
+-- vacsia nez riadok sa zmensi (iconScale); neexistujuca polozka alebo nenacitatelny obrazok = genericka
+-- ikona ui.itemIconFallback a jeden riadok v logu (viditelne, nie ticho).
+local item_info = {}
+local function itemInfo(item_id)
+  local info = item_info[item_id]
+  if info ~= nil then return info end
+  local ok, cfg = pcall(root.itemConfig, item_id)
+  if not ok or type(cfg) ~= "table" then cfg = nil end
+  local raw = cfg and type(cfg.config) == "table" and cfg.config.shortdescription or nil
+  local icon, found = sb2_market_view.itemIconPath(cfg, ui.itemIconFallback)
+  info = { name = sb2_market_view.cleanName(raw, item_id), icon = icon, found = found, sized = false, scale = nil }
+  item_info[item_id] = info
+  return info
+end
+
+local function itemName(item_id) return itemInfo(item_id).name end
+
+-- Internal: ikona riadku trhu (cesta, mierka alebo nil); velkost obrazka sa overi raz na polozku.
+local function itemIcon(item_id)
+  local info = itemInfo(item_id)
+  if not info.sized then
+    info.sized = true
+    if info.found then
+      local size_ok, size = pcall(root.imageSize, info.icon)
+      if size_ok then
+        info.scale = sb2_market_view.iconScale(size, ui.itemIconMax)
+      else
+        info.found, info.icon = false, ui.itemIconFallback
+      end
+    end
+    if not info.found then log("no inventory icon for item " .. tostring(item_id) .. ", using generic icon") end
   end
-  return item_names[item_id]
+  return info.icon, info.scale
 end
 
 local function render()
@@ -253,6 +279,9 @@ local function render()
     widget.setData(base, i)
     local cells = sb2_market_view.formatCells(shown_rows[i], formats, ui.itemWidth, itemName(shown_rows[i].item))
     for c = 1, #cols do widget.setText(base .. "." .. cols[c].cell, cells[c]) end
+    local icon, scale = itemIcon(shown_rows[i].item)
+    widget.setImage(base .. ".icon", icon)
+    if scale then widget.setImageScale(base .. ".icon", scale) end
   end
   if #shown_rows > 0 then
     setEmpty("scrollArea", nil)

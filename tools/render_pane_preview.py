@@ -13,7 +13,8 @@ What it draws:
   label       hobo.ttf at fontSize (default 8), color, hAnchor / vAnchor, wrapWidth, ^color; codes
   button      base image (or a scenario override) with the caption centred
   scrollArea  children; a list gets sample rows from the scenario (memberSize, spacing, selected/
-              unselected BG, listTemplate cells); the vertical scroll bar is drawn like vanilla
+              unselected BG, listTemplate cells incl. "centered" images and a row "scale"
+              like widget.setImageScale); the vertical scroll bar is drawn like vanilla
 Images resolve from the mod folder, then vanilla, then FU unpacked assets; a missing image is a
 magenta box plus a warning.
 
@@ -28,7 +29,7 @@ Scenario file (JSON):
                      "title": "...", "subtitle": "...",
                      "texts": { "statusLabel": "@market.loading", "x": {"key": "k", "args": [1]} },
                      "images": { "widget": "/path.png" },      image / button base override
-                     "lists": { "scrollArea.rowList": [ {"label": "text", "icon": {"image": "/p.png"}} ] },
+                     "lists": { "scrollArea.rowList": [ {"label": "text", "icon": {"image": "/p.png", "scale": 0.5}} ] },
                      "selected": { "scrollArea.rowList": 0 } } ] }
   A text is a literal string, "@lang.key" or {"key": ..., "args": [...]} (printf like Lua).
 
@@ -601,8 +602,15 @@ class PaneRenderer:
                 if c.get("type") == "image":
                     file = val.get("image") if isinstance(val, dict) else c.get("file")
                     im = self.image_or_placeholder(file, path + "." + cname)
+                    scale = val.get("scale") if isinstance(val, dict) else None
+                    if scale:   # widget.setImageScale (nearest, like the engine's pixel-art quads)
+                        im = im.resize((max(1, round(im.size[0] * scale)), max(1, round(im.size[1] * scale))), Image.NEAREST)
                     px, py = c.get("position", [0, 0])
+                    if c.get("centered"):   # image widget "centered": position is the image centre
+                        px, py = px - im.size[0] / 2.0, py - im.size[1] / 2.0
                     self.paste(layer, im, area.x0 + px, ry + py)
+                    if ry + py < ry - 0.5 or ry + py + im.size[1] > ry + mh + 0.5:
+                        self.warn("%s row %d: image %s (%dx%d) is taller than the row" % (path, i, cname, im.size[0], im.size[1]))
                 elif c.get("type") == "label":
                     text = self.texts.resolve(val) if val is not None else c.get("value", "")
                     if not text:

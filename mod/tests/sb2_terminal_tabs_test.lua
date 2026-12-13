@@ -92,6 +92,7 @@ for name, w in pairs(pane_cfg.gui) do
 end
 
 local texts, visible, lists, selected, data, images, prop = {}, {}, {}, {}, {}, {}, {}
+local image_scales = {}
 local bad_widgets = {}
 local function checkName(path)
   local base = path:match("^([^.]+%.[^.]+)%.") or path
@@ -109,6 +110,7 @@ widget = {
   setText = function(n, v) checkName(n); texts[n] = v end,
   setVisible = function(n, v) checkName(n); visible[n] = v end,
   setImage = function(n, v) checkName(n); images[n] = v end,
+  setImageScale = function(n, v) checkName(n); image_scales[n] = v end,
   setButtonImages = function(n, v) checkName(n) end,
   clearListItems = function(n) checkName(n); lists[n] = {} end,
   addListItem = function(n) checkName(n); lists[n] = lists[n] or {}; local id = "it" .. (#lists[n] + 1); lists[n][#lists[n] + 1] = id; return id end,
@@ -124,7 +126,20 @@ pane = { sourceEntity = function() return 77 end }
 player = { id = function() return 5 end, isAdmin = function() return true end,
   getProperty = function(k, d) if prop[k] ~= nil then return prop[k] end return d end, setProperty = function(k, v) prop[k] = v end }
 celestial = { currentSystem = function() return nil end }
-root = { itemConfig = function(id) return { config = { shortdescription = "^orange;Name " .. id } } end }
+local image_size_calls = 0
+root = {
+  itemConfig = function(id)
+    if id == "nosuchitem" then error("no such item " .. id) end
+    local cfg = { shortdescription = "^orange;Name " .. id }
+    if id == "titaniumore" then cfg.inventoryIcon = "titaniumore.png" end
+    return { directory = "/items/generic/crafting/", config = cfg }
+  end,
+  imageSize = function(path)
+    image_size_calls = image_size_calls + 1
+    if path == "/items/generic/crafting/titaniumore.png" then return { 16, 24 } end
+    error("no image " .. path)
+  end,
+}
 local fu = require("sb2_fu_check")
 fu.assertPresent = function() return true end
 
@@ -143,7 +158,9 @@ end
 local breakdown = { ok = true, station_id = "here", day_index = 162, last_recompute_day = 162, info = { exports = { "ore" } },
   rows = { { item = "titaniumore", category = "ore", base = 10, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0,
     final = 9, delta_pct = -12, top_reasons = { { label = "trade_flow", delta_pct = -12,
-      reason = { key = "econ_convoy.arrival", params = { { value = "Apex 02" } } } } } } } }
+      reason = { key = "econ_convoy.arrival", params = { { value = "Apex 02" } } } } } },
+    { item = "nosuchitem", category = "ore", base = 5, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0,
+      final = 5, delta_pct = 0, top_reasons = {} } } }
 local mirror_reply = { ok = true, source = "mirror", seq = 4, day = 162, economy_day = 162, entries = entries }
 local log_records = {
   rec(12, 162, "faction.blockade_start", 3, { "apex", "Fenrir" }, { 9 }),
@@ -190,7 +207,17 @@ dofile("./mod/objects/sb2_market/sb2_market_pane.lua")
 i18n.reset()
 init()
 pump()
-t.check(#(lists["scrollArea.rowList"] or {}) == 1, "pane: market tab renders rows (unchanged behaviour)")
+t.check(#(lists["scrollArea.rowList"] or {}) == 2, "pane: market tab renders rows (unchanged behaviour)")
+t.check(images["scrollArea.rowList.it1.icon"] == "/items/generic/crafting/titaniumore.png"
+  and math.abs((image_scales["scrollArea.rowList.it1.icon"] or 0) - 16 / 24) < 1e-9,
+  "pane: market row icon from inventoryIcon relative to the item directory, oversized icon scaled to 16 px")
+t.check(images["scrollArea.rowList.it2.icon"] == pane_cfg.sb2.itemIconFallback and image_scales["scrollArea.rowList.it2.icon"] == nil
+  and texts["scrollArea.rowList.it2.item"] == "nosuchitem", "pane: unknown item gets the generic icon and its id as name")
+local size_calls_before = image_size_calls
+filterOre()
+filterAll()
+t.check(image_size_calls == size_calls_before and images["scrollArea.rowList.it1.icon"] == "/items/generic/crafting/titaniumore.png",
+  "pane: icons are cached per item (no second root.imageSize on re-render)")
 t.check(texts["scrollArea.rowList.it1.item"] == "Name titaniumore" and texts["scrollArea.rowList.it1.delta"] == "-12%"
   and texts.colItem == T("market.col.item") and texts.colDelta == T("market.col.delta"), "pane: market row cells and column headers")
 t.check(visible.marketEmpty == false, "pane: market note hidden when there are rows")

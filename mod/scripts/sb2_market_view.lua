@@ -118,6 +118,35 @@ function sb2_market_view.formatCells(row, formats, item_width, display_name)
 end
 
 -- Public API (stable)
+-- Cesta k ikone polozky z vysledku root.itemConfig ({ directory, config, parameters }).
+-- inventoryIcon: absolutna cesta ("/items/x.png") alebo relativna k directory (ako vanilla
+-- util.absolutePath); zoznam drawables -> prvy `image`. Chybajuca / nepouzitelna ikona -> fallback.
+-- Vrati (cesta, true) pre ikonu polozky, (fallback, false) inak.
+function sb2_market_view.itemIconPath(item_cfg, fallback)
+  if type(item_cfg) ~= "table" or type(item_cfg.config) ~= "table" then return fallback, false end
+  local icon = item_cfg.config.inventoryIcon
+  if type(icon) == "table" then
+    icon = type(icon[1]) == "table" and icon[1].image or nil
+  end
+  if type(icon) ~= "string" or icon == "" then return fallback, false end
+  if string.sub(icon, 1, 1) == "/" then return icon, true end
+  local dir = item_cfg.directory
+  if type(dir) ~= "string" or dir == "" then return fallback, false end
+  if string.sub(dir, -1) ~= "/" then dir = dir .. "/" end
+  return dir .. icon, true
+end
+
+-- Public API (stable)
+-- Mierka ikony, aby sa zmestila do stvorca max_px (riadok trhu ma 16x16): nil = netreba menit
+-- (ikona je mensia alebo rovnaka), inak max_px / dlhsia strana. size = {w, h} z root.imageSize.
+function sb2_market_view.iconScale(size, max_px)
+  if type(size) ~= "table" or type(size[1]) ~= "number" or type(size[2]) ~= "number" then return nil end
+  local longest = math.max(size[1], size[2])
+  if longest <= max_px then return nil end
+  return max_px / longest
+end
+
+-- Public API (stable)
 -- Text dovodov pre vybrany riadok: "+30% Blokada Apexov" per riadok.
 -- labels: mapa label -> zobrazeny text (sb2_i18n.section("reason")), chybajuci
 -- label sa zobrazi ako surovy kluc (vidno, ze chyba preklad, nie ticho).
