@@ -76,6 +76,7 @@ Features (všetky čistý výpočet nad dátami v0.1, bez combatu):
 | 02 | Dynamic Contract Board | iba šablóny z existujúcich eventov, bez quest generátora |
 | 13 | Colony Demand | prvá fáza: tenanti generujú dopyt, bez vlastného trade postu |
 | 18 | Station Siege & Relief | prvá fáza: timer, kapitulácia, relief kontrakty |
+| 24 | Bounty Integration | rozšírenie vanilla bounty systému (Peacekeeper Station, `quests/bounty/`), nie náhrada: dokončená bounty na cieľ spätý s frakciou je event v Galaxy Event Log (vplyv, Regional Heat, cena na stanici, napr. zničený pirátsky gang uvoľní blokádu); frakčné udalosti pridávajú na nástenku vlastné zákazky (blokáda → bounty na blokujúcu loď), dôvod ceny ukáže „bounty Peacekeeperov“; hook cez dokončenie questu, bez zásahu do FU |
 
 Otvorená otázka v0.5, **OpenStarbound fast path**: OSB má `root.setModStorage` (4 MiB per mod, serverové universe úložisko), `world.isServer()`, `onLoad` asset skripty a `.patch.lua`. Môže dať backend S-D pre universe stav a jednoduchší český preklad. Podmienka: vanilla cesta ostáva povinná, OSB sa deteguje za behu. Fakty a test plan v `docs/m4-decision-options.md` 2.6, zadanie pre lokálnu session v `docs/tasks/local-agent-openstarbound.md`. Vlastný fork enginu je mimo rozsahu (CLAUDE.md), pri reálnej potrebe engine funkcie je cesta PR do OpenStarboundu.
 
@@ -85,6 +86,8 @@ Otvorená otázka v0.5, **OpenStarbound fast path**: OSB má `root.setModStorage
 Jadro: modulárny vesmírny combat nad mech frameworkom a space encounter instancami, boarding v existujúcom combat engine, personality modifiers (Aggressor, Trader, Isolationist, Opportunist, Defender), hooky `onPriceCalculated`, `onFactionDecision`, `onShipModuleInstalled`.
 
 Features závislé na combate alebo na trade poste: 03 Player Trade Post, 06 Blockade Running, 09 Crew Roster & Officers, 10 Insurance & Salvage, 14 Letters of Marque, 17 Diplomatic Envoy, 19 Wanted Level & Bounty Hunters, 21 Ship Wear & Dock Services, 24 Trading Company, plné verzie 13 a 18.
+
+Bounties vo v1.0 (rozšírenie 24): frakčná AI generuje „wanted“ ciele z vlastných konfliktov (väzba na 14 Letters of Marque a 19), lodné a boarding bounty nad novým combatom, odmeny vo frakčnej reputácii a perkoch; vo v2.0+ ciele s pamäťou (utečený cieľ sa vráti, gang sa pomstí). Nápad autora 2026-12-13, autor chce mechaniku rozšíriť.
 
 ### v2.0+ – „Dlhá pamäť“
 Goals/agendas frakcií, inter-faction memory, 08 NPC Base Raids (ak sa udrží scope), prípadne Steam Workshop.
