@@ -39,6 +39,8 @@ local host_line = nil     -- text stavu ekonomiky hosta (po odpovedi na register
 local register_sent = false  -- registracia stanice u hosta sa posiela raz za otvorenie panelu
 local auto_refresh_in = nil  -- sekundy do automatickeho obnovenia po registracii (stav este nevznikol)
 local auto_refresh_left = 3  -- najviac tolko automatickych obnoveni
+local pending_args = nil  -- args posledneho host requestu (pre presmerovanie na server)
+local rerouted = false    -- host request uz bol presmerovany na universe host (jednorazovo)
 local registerWithHost   -- forward declaration (definovana nizsie, volana z onBreakdown)
 
 local function log(msg)
@@ -57,10 +59,27 @@ local function requestBreakdown()
   setText("statusLabel", T("market.loading"))
 end
 
+-- Internal: request na host ekonomiky. Player host v rezime standby (universe host bezi na
+-- serveri) odpovie reason "use_universe"; update() potom ten isty request posle serveru.
+local function sendHost(kind, msg, args)
+  pending = world.sendEntityMessage(player.id(), msg, args)
+  pending_kind, pending_args, rerouted = kind, args, false
+end
+
+-- Internal: odpoved hosta "use_universe" -> posli request serveru (universe.sendServerUniverseMessage).
+-- Vrati true ak sa presmerovalo (pending je novy promise).
+local function rerouteToUniverse(kind, reply)
+  if rerouted or type(reply) ~= "table" or reply.reason ~= sb2_host_protocol.REASON_USE_UNIVERSE then return false end
+  if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then return false end
+  local umsg = (kind == "register") and sb2_host_protocol.UMSG.register or sb2_host_protocol.UMSG.factions
+  pending = universe.sendServerUniverseMessage(umsg, pending_args)
+  pending_kind, rerouted = kind, true
+  return true
+end
+
 local function requestFactions()
   -- najprv host (realny stav); ak nebezi alebo nema stanice, objekt (demo z Seed demo)
-  pending = world.sendEntityMessage(player.id(), MSG.factions)
-  pending_kind = "hostfactions"
+  sendHost("hostfactions", MSG.factions, nil)
   setText("statusLabel", T("market.loading"))
 end
 
@@ -206,8 +225,7 @@ registerWithHost = function(station_id, info)
   local args = { station_id = station_id, info = {} }
   for k, v in pairs(type(info) == "table" and info or {}) do args.info[k] = v end
   args.info.world_coords = args.info.world_coords or systemCoords()
-  pending = world.sendEntityMessage(player.id(), MSG.register, args)
-  pending_kind = "register"
+  sendHost("register", MSG.register, args)
 end
 
 -- Internal: nastavi vsetky staticke texty podla aktivneho jazyka
@@ -275,6 +293,7 @@ function update(dt)
     log("entity message failed: " .. tostring(promise:error()))
     return
   end
+  if (kind == "register" or kind == "hostfactions") and rerouteToUniverse(kind, promise:result()) then return end
   if kind == "register" then
     local reply = promise:result()
     host_line = hostLineFrom(reply)

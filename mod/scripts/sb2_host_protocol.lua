@@ -35,12 +35,30 @@ sb2_host_protocol.MSG = {
   status = "sb2.host.status",
   factions = "sb2.host.getFactions",
 }
+-- Spravy hosta hraca <-> serverovy universe kontext (OpenStarbound, sb2_universe_host):
+--   status    {} -> { ok, context="universe", since, day, backend, uid, protocol, awaiting_migration }
+--   register/factions: ako sb2.host.* (pane, ked player host odpovie reason "use_universe")
+--   relayHello  { reply = hello reply agenta } -> { ok, deliver, args }   (args = payload pre sb2.agent.deliver)
+--   relayCommit { station_id, delivery_id, reply = deliver reply agenta } -> { ok, committed }
+--   migrate   { uuids, decision = "state"|"none", universe, faction } -> { ok, migrated }
+sb2_host_protocol.UMSG = {
+  status = "sb2.universe.status",
+  register = "sb2.universe.register",
+  factions = "sb2.universe.getFactions",
+  relayHello = "sb2.universe.relayHello",
+  relayCommit = "sb2.universe.relayCommit",
+  migrate = "sb2.universe.migrate",
+}
+-- reason v odpovedi player hosta: "stav je na serveri, posli to isste cez UMSG" (pane)
+sb2_host_protocol.REASON_USE_UNIVERSE = "use_universe"
 
 local NUMBER_FIELDS = {
   protocol_version = 1, step_seconds = 0.0001, hello_interval_seconds = 0.0001,
   hello_after_warp_seconds = 0, request_timeout_seconds = 0.0001, retry_seconds = 0.0001,
   autosave_seconds = 0.0001, universe_id_length = 4, agent_default_base_price = 0.0001,
+  probe_timeout_seconds = 0.0001, migration_grace_seconds = 0,
 }
+local MOD_STORAGE_HARD_LIMIT = 4194304  -- engine konstanta (StarModStorage.hpp), zhodna so sb2_storage
 
 -- Internal
 local function _isInt(v) return type(v) == "number" and v == math.floor(v) and v == v end
@@ -54,6 +72,9 @@ function sb2_host_protocol.validateConfig(cfg)
     sb2_util.require(type(cfg[name]) == "number" and cfg[name] >= minimum,
       "host config: '" .. name .. "' must be a number >= " .. minimum)
   end
+  sb2_util.require(type(cfg.mod_storage_soft_limit_bytes) == "number" and cfg.mod_storage_soft_limit_bytes >= 1024
+    and cfg.mod_storage_soft_limit_bytes <= MOD_STORAGE_HARD_LIMIT and cfg.mod_storage_soft_limit_bytes == math.floor(cfg.mod_storage_soft_limit_bytes),
+    "host config: 'mod_storage_soft_limit_bytes' must be an integer in 1024.." .. MOD_STORAGE_HARD_LIMIT)
   sb2_util.require(cfg.universe_id_length <= 32, "host config: universe_id_length must be <= 32")
   sb2_util.require(_nonEmpty(cfg.agent_unique_id), "host config: agent_unique_id must be a non-empty string")
   sb2_util.require(_nonEmpty(cfg.agent_uid_property), "host config: agent_uid_property must be a non-empty string")

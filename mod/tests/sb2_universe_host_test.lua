@@ -207,4 +207,163 @@ init()
 t.check(sblogHas("ERR [SB2_UNIVERSE] P0 init failed"), "engine: deleted storage with marker -> P0, not a new universe")
 t.check(next(files) == nil, "engine: nothing written after P0")
 
+-- 9) cakanie na migraciu: bez stavu host nic nezapisuje a po lehote vytvori novy vesmir
+local agent = require("sb2_station_agent")
+local util = require("sb2_util")
+local UMSG = proto.UMSG
+local function newAwaitHost(api2, marker2, admin)
+  local inner2 = storage.newModStorageBackend({ api = api2, marker = host_mod.newConfigMarker(newMarkerApi(marker2)), log = log })
+  local hh = host_mod.new({ inner = inner2, backend = storage.newUniverseBackend(inner2), ctx = ctx, cfg = cfg, log = log,
+    make_seed = function() seq = seq + 1; return "seed" .. seq end, make_uid = function() return "uid00009" end,
+    clock = function() return wall end, await_migration = true,
+    is_admin_uuid = admin })
+  return hh, inner2
+end
+local admin_ok = function(uuids) for _, u in pairs(uuids or {}) do if u == "uuid-host" then return true end end return false end
+local sb_src
+do  -- S-B zdroj: bezi hostitel nad pamatou a ma stanicu + par dni
+  local mem = storage.newMemoryBackend()
+  local core = require("sb2_host_core")
+  sb_src = core.new({ backend = storage.newUniverseBackend(mem), ctx = ctx, cfg = cfg, log = log,
+    make_seed = function() return "sbseed" end, make_uid = function() return "uidSB001" end })
+  sb_src:init()
+  sb_src:registerStation({ station_id = "world_sb1", info = { world_coords = { 1, 2, 3 } } })
+  for _ = 1, day_seconds * 3 + 2 do sb_src:poll(1, "w1") end
+end
+local sb_day = sb_src:day()
+t.check(sb_day >= 1, "S-B source has advanced")
+
+local a9, m9 = newApi(), { v = nil }
+logs = {}
+local h9, inner9 = newAwaitHost(a9, m9, admin_ok)
+t.check(h9:init() == true and h9.state == "awaiting", "no state + await_migration -> awaiting")
+t.check(next(a9.files) == nil and m9.v == nil, "awaiting host writes nothing (no host_active, no marker)")
+local st = h9:statusReply()
+t.check(st.ok and st.context == "universe" and st.awaiting_migration == true and st.host_state == "awaiting", "status says awaiting migration")
+tick(h9, 10)
+t.check(h9.state == "awaiting" and next(a9.files) == nil, "ticks wait during the grace period")
+t.check(h9:handleMessage(UMSG.register, { station_id = "x" }).reason == "host_awaiting", "register while awaiting says why")
+
+-- migracia: iba admin, iba raz
+local offer = { uuids = { "uuid-guest" }, decision = "state", universe = util.deepCopy(sb_src.universe), faction = util.deepCopy(sb_src.faction) }
+local r = h9:handleMessage(UMSG.migrate, offer)
+t.check(r.ok == false and r.reason == "not_admin" and h9.state == "awaiting" and next(a9.files) == nil, "non-admin sender refused, nothing written")
+t.check(h9:handleMessage(UMSG.migrate, { decision = "bogus" }).reason == "bad_request", "bad decision refused")
+offer.uuids = { "uuid-x", "uuid-host" }
+r = h9:handleMessage(UMSG.migrate, offer)
+t.check(r.ok and r.migrated == true and h9.state == "running" and h9.core:day() == sb_day, "admin migration adopts S-B state")
+t.check(h9.core.universe.universe_id == "uidSB001" and h9.core.universe.clock_source == "universe", "uid kept, clock_source = universe")
+t.check(inner9.load("sb2_economy_global_bak_from_player") ~= nil and a9.files["sb2/universe/sb2_economy_global_bak_from_player"] ~= nil,
+  "_bak_from_player backup in mod storage")
+t.check(host_mod.readHostActive(inner9) ~= nil and m9.v ~= nil and m9.v.had_state, "host_active and marker written after migration")
+t.check(h9.core.universe.backend == "mod_storage", "state records backend mod_storage")
+local again = h9:handleMessage(UMSG.migrate, offer)
+t.check(again.ok and again.migrated == false and again.reason == "has_state", "second offer is not applied (never overwrites)")
+local day_after = h9.core:day()
+offer.universe.economy_last_day = 99
+h9:handleMessage(UMSG.migrate, offer)
+t.check(h9.core:day() == day_after, "state in mod storage is not overwritten")
+
+-- decision none -> novy vesmir
+local a10, m10 = newApi(), { v = nil }
+local h10 = newAwaitHost(a10, m10, admin_ok)
+h10:init()
+r = h10:handleMessage(UMSG.migrate, { uuids = { "uuid-host" }, decision = "none" })
+t.check(r.ok and r.migrated == false and h10.state == "running" and h10.core.universe.universe_id == "uid00009", "decision none creates a new universe")
+
+-- bez is_admin_uuid sa migracia odmieta
+local h11 = newAwaitHost(newApi(), { v = nil }, nil)
+h11:init()
+t.check(h11:handleMessage(UMSG.migrate, { uuids = { "uuid-host" }, decision = "none" }).reason == "not_admin", "no admin check available -> refused")
+
+-- po lehote novy vesmir, S-B stav sa nepouzije
+logs = {}
+local a12, m12 = newApi(), { v = nil }
+local h12 = newAwaitHost(a12, m12, admin_ok)
+h12:init()
+tick(h12, cfg.migration_grace_seconds + 2)
+t.check(h12.state == "running" and count("no migration decision in time") == 1, "grace expiry creates a new universe and warns")
+tick(h12, 5)
+t.check(h12.state == "running", "host keeps running after the grace expiry")
+
+-- zlyhana migracia (poskodeny stav): host P0, nic dalsie
+local a13, m13 = newApi(), { v = nil }
+local h13 = newAwaitHost(a13, m13, admin_ok)
+h13:init()
+r = h13:handleMessage(UMSG.migrate, { uuids = { "uuid-host" }, decision = "state", universe = { schema_version = 99 }, faction = {} })
+t.check(r.ok == false and r.reason == "migration_failed" and h13.state == "failed", "invalid S-B state -> P0, host stops")
+t.check(next(a13.files) == nil, "nothing written for invalid S-B state")
+t.check(h13:handleMessage(UMSG.status).host_state == "failed", "status reports the failed host (player host must not start S-B)")
+
+-- 10) správy: status, register, factions, relay
+local a14, m14 = newApi(), { v = nil }
+local h14, inner14 = newHost(a14, m14)
+h14:init()
+local sr = h14:handleMessage(UMSG.status)
+t.check(sr.ok and sr.context == "universe" and sr.host_state == "running" and sr.uid == "uid00001" and sr.awaiting_migration == false
+  and sr.backend == "mod_storage" and sr.since == h14.host_since and sr.day == h14.core:day(), "status reply fields")
+local fl = a14.flushes
+local rg = h14:handleMessage(UMSG.register, { station_id = "world_msg1", info = { world_coords = { 1, 2, 3 } } })
+t.check(rg.ok and rg.new and a14.flushes > fl, "register through the message, flushed to disk")
+t.check(h14:handleMessage(UMSG.register, { station_id = "world_msg1" }).new == false, "register is idempotent")
+local fv = h14:handleMessage(UMSG.factions)
+t.check(fv.ok and #fv.stations == 1 and fv.state ~= nil, "factions view through the message")
+local mw = { props = storage.newMemoryBackend() }
+mw.env = { station_id = "world_msg1", backend = mw.props, ctx = ctx, hcfg = cfg, log = log, base_price = function() return 20 end }
+local hello = agent.handleHello(mw.env, { protocol = 1, uid = sr.uid, day = sr.day })
+local rh = h14:handleMessage(UMSG.relayHello, { reply = hello })
+t.check(rh.ok and rh.deliver, "relayHello through the message")
+fl = a14.flushes
+local rc = h14:handleMessage(UMSG.relayCommit, { station_id = "world_msg1", delivery_id = rh.args.delivery.delivery_id,
+  reply = agent.handleDeliver(mw.env, rh.args) })
+t.check(rc.ok and rc.committed and a14.flushes > fl, "relayCommit through the message, flushed to disk")
+t.check(h14:handleMessage("sb2.universe.nope").reason == "unknown_message", "unknown message answered, not thrown")
+logs = {}
+h14.core.factionsView = function() error("boom") end
+local bad_reply = h14:handleMessage(UMSG.factions)
+t.check(bad_reply.ok == false and count("boom") >= 1, "handler error becomes { ok = false }, logged")
+
+-- 11) engine glue: handlery sprav, migracia cez admin API, status pri zlyhanom setupe
+local handlers = {}
+message = { setHandler = function(name, fn) handlers[name] = fn end }
+universe = { clientIds = function() return { 1, 2 } end, isAdmin = function(id) return id == 1 end,
+  uuidForClient = function(id) return id == 1 and "uuid-host" or "uuid-guest" end }
+files, conf, sblog = {}, {}, {}
+reload()
+init()
+local all_registered = true
+for _, name in pairs(UMSG) do if type(handlers[name]) ~= "function" then all_registered = false end end
+t.check(all_registered, "engine init registers a handler for every universe message")
+local gst = handlers[UMSG.status]("sb2.universe.status", false)
+t.check(gst.ok and gst.host_state == "awaiting" and gst.awaiting_migration == true, "engine: empty storage + admin API -> awaiting migration")
+t.check(next(files) == nil, "engine: awaiting writes nothing")
+local gm = handlers[UMSG.migrate](UMSG.migrate, false, { uuids = { "uuid-guest" }, decision = "none" })
+t.check(gm.ok == false and gm.reason == "not_admin", "engine: non-admin uuid refused")
+gm = handlers[UMSG.migrate](UMSG.migrate, false, { uuids = { "x", "uuid-host" }, decision = "none" })
+t.check(gm.ok and files["sb2/universe/host_active"] ~= nil, "engine: admin uuid accepted, universe running")
+t.check(handlers[UMSG.status](UMSG.status, false).host_state == "running", "engine: status running after the decision")
+uninit()
+
+-- bez admin API (napr. starsi engine): ziadne cakanie, novy vesmir hned
+files, conf, sblog = {}, {}, {}
+universe = { clientIds = function() return {} end }
+reload()
+init()
+t.check(files["sb2/universe/host_active"] ~= nil, "engine: without admin API the universe starts immediately")
+uninit()
+
+-- zlyhany setup: status odpovie "failed", aby player host nespustil druhu ekonomiku
+files, conf, sblog = {}, {}, {}
+local orig_load = proto.loadConfig
+proto.loadConfig = function() error("config boom") end
+universe = { clientIds = function() return {} end }
+handlers = {}
+reload()
+init()
+proto.loadConfig = orig_load
+local fs = handlers[UMSG.status](UMSG.status, false)
+t.check(fs.ok and fs.context == "universe" and fs.host_state == "failed", "engine: failed setup still answers status as failed")
+t.check(handlers[UMSG.register](UMSG.register, false, {}).reason == "host_failed", "engine: other messages answer host_failed")
+t.check(sblogHas("ERR [SB2_UNIVERSE] P0 setup failed"), "engine: setup failure logged as P0")
+
 t.finish()
