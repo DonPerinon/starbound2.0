@@ -141,6 +141,11 @@ local function _fingerprint(value)
   return string.format("%08x", h) .. "-" .. n
 end
 
+-- Public API (stable)
+-- Odtlacok hodnoty (kanonicka serializacia, "%08x-<dlzka>"); pouziva ho aj sb2_event_log
+-- na kontrolu segmentov denniku (rovnaky vzorec ako sekcie universe stavu).
+function sb2_storage.fingerprint(value) return _fingerprint(value) end
+
 -- Internal: pocet prvkov sekcie (polia s tabulkami: sucet poloziek) pre kontrolu n
 local function _countEntries(data)
   local n = 0

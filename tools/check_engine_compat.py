@@ -474,6 +474,7 @@ def line_of_string(text, s):
 
 def default_scopes(repo):
     return [(os.path.join(repo, "mod"), "mod"),
+            (os.path.join(repo, "mod_history"), "mod"),
             (os.path.join(repo, "prototypes", "q1_q2_storage_test"), "mod"),
             (os.path.join(repo, "prototypes", "q3_merchant_price_test"), "mod"),
             (os.path.join(repo, "mod_fu_cs"), "fu_copy")]

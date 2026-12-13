@@ -11,6 +11,8 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 | KI-014 | P2 | `sb2_merchant_hook` | Ceny ekonomiky u obchodníkov iba na svetoch, kde stojí terminál `sb2_market` (stanica vzniká cez agenta terminálu); prvé otvorenie obchodu po načítaní sveta je v angličtine (jazyk hráča sa zisťuje správou). | PR na automatické stanice rozpracovaný |
 | KI-015 | P2 | `sb2_mirror`, co-op | Vanilla hosť na forku nedostáva zrkadlo (F4 iba pre OpenStarbound klientov) a ekonomiku vidí cez starú cestu otázok; tovar sa doručuje iba na svety s hráčom. | by design v0.1, `docs/coop-mirror.md` |
 | KI-016 | P3 | fork, Windows | Nepodpísaný build forku blokuje Windows Smart App Control (`SDL3.dll` Bad Image); výnimka Defendera nepomáha. | vypnúť SAC alebo podpísať build, `README-sb2.md` |
+| KI-017 | P3 | `sb2_event_log`, `mod_history` | Vlastné 4 MiB úložisko denníka udalostí (mod `sb2_history`) stojí na predpoklade, že engine počíta mod storage podľa modu priameho volajúceho; v hre ešte neoverené. Universe host to pri štarte skúša probe zápisom a pri neúspechu (alebo bez nainštalovaného `sb2_history`) použije hlavné storage s malým stropom (256 KiB). | in-game test podľa `docs/event-log.md` 5.0; log riadok `event log storage: OWN ...` vs `... using the main mod storage ...` |
+| KI-018 | P3 | `sb2_event_log`, `sb2_merchant_hook` | `market.player_pressure` ukáže meno hráča až keď obchod uloží `item.pressure_player` do market stavu; merchant hook to zatiaľ neposiela, takže sa zobrazí `?`. | follow-up v merchant hooku (rozhodnutie autora: meno posielať) |
 | KI-005 | P3 | `sb2_fu_cs` | Celý preklad je `draft`; štylistické nezrovnalosti sú pravdepodobné, kým neprebehne kontrola v hre a prepnutie na `done`. | priebežne |
 
 ## Vyriešené

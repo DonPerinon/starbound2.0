@@ -579,7 +579,8 @@ end
 -- Public API (stable)
 -- Jeden den scheduleru (2.3). ctx = { cfg = trade flow config (povinne),
 --   tags = tags config (volitelne, fallback itemov), factions + faction_state (volitelne, FIS),
---   log = fn(msg) (volitelne) }. Vrati zoznam novych konvojov.
+--   log = fn(msg) (volitelne) }. Vrati zoznam novych konvojov a (druha hodnota) podzoznam tych,
+--   ktore dostali blokadne oneskorenie (blocked_by ~= nil), pre Event Log.
 function sb2_trade_flow.scheduleDay(universe, day, ctx)
   sb2_util.require(type(day) == "number", "scheduleDay: day must be a number")
   sb2_util.require(type(ctx) == "table" and ctx.cfg, "scheduleDay: ctx.cfg required")
@@ -587,15 +588,15 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
   _ensure(universe)
   sb2_trade_flow.refreshConvoys(universe, day, ctx.cfg)
 
-  local created = {}
+  local created, delayed = {}, {}
   if #universe.known_stations < 2 then
     _log(ctx, "info: fewer than 2 known stations, nothing to schedule")
-    return created
+    return created, delayed
   end
   local room = ctx.cfg.max_active_convoys - #universe.trade_flows
   if room <= 0 then
     _log(ctx, "info: max_active_convoys reached, no new convoys on day " .. day)
-    return created
+    return created, delayed
   end
   local limit = math.min(ctx.cfg.max_departures_per_day, room)
   local routes = _buildRoutes(universe, day, ctx)
@@ -606,10 +607,12 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
     local sid, did = r.src.station_id, r.dst.station_id
     if not used_src[sid] and not used_dst[did] then
       used_src[sid], used_dst[did] = true, true
-      created[#created + 1] = _createConvoy(universe, r, day, ctx)
+      local convoy = _createConvoy(universe, r, day, ctx)
+      created[#created + 1] = convoy
+      if convoy.blocked_by then delayed[#delayed + 1] = convoy end
     end
   end
-  return created
+  return created, delayed
 end
 
 -- Public API (stable)

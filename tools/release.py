@@ -20,7 +20,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from local_dev import find_starbound  # noqa: E402
 
-MODS = {"sb2": "mod", "sb2_fu_cs": "mod_fu_cs"}
+MODS = {"sb2": "mod", "sb2_history": "mod_history", "sb2_fu_cs": "mod_fu_cs"}
 EXCLUDE_DIRS = {"tests", "__pycache__"}
 EXCLUDE_FILES = {".generated_by_sb2_fu_i18n", "README.md"}
 
