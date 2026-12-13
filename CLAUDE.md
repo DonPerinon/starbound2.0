@@ -134,6 +134,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - `docs/fu-translation-cs.md` – companion mod s českým prekladom FU: workflow, fázy T0–T3
 - `docs/local-testing.md` – in-game testy M0/M3 a extrakcia FU cez `tools/local_dev.py`
 - `docs/bounty-integration.md` – feature 25: vanilla/FU bounty ako udalosti galaxie, frakčné zákazky na nástenke (v0.5), wanted ciele (v1.0), ciele s pamäťou (v2.0+)
+- `docs/event-log.md` – Galaxy Event Log (`sb2_event_log`, v0.5 jadro pre 02, 18, 23, 25): append-only denník udalostí s príčinami, rozpočet 256 KiB v mod storage, mirror tail, i18n kľúče
 - `docs/MODDING.md` – API pre tretie strany (v0.5+)
 - `KNOWN_ISSUES.md` – aktívne a vyriešené bugy (P0–P3)
 
