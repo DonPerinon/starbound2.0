@@ -521,6 +521,22 @@ Encounter pošle po `defeated` každému hráčovi, ktorý bol pri bossovi, enti
 9. Recepty: Forge ukáže Iron Beacon, Replicator Inactive Robot a Decoy Princess (blueprinty z `player.config.patch`).
 10. Co-op (2-3 hráči): radio správa `x1.5/x2.0`, jeden report a každý účastník dostane správu v svojom jazyku.
 
+## 12. Záznam smrti všetkých bossov (hook `entityDeath`, F12)
+
+Každý zabitý boss z registra (vanilla aj FU) sa zapíše do Galaxy Event Logu ako `boss.defeated`, nielen summony z tohto dokumentu. Zdroj je world hook `entityDeath(event)` forku (PR DonPerinon/OpenStarbound#5, `doc/lua/openstarbound/hooks.md`); bez hooku (vanilla, starý fork) sa náš kód nikdy nezavolá a nič sa nerozbije.
+
+**Súbory:** `mod/configs/sb2_boss_registry.config` (schema 1: `categories` kategória -> src, `encounter_unique_id_prefixes`, `bosses` = `type`, `kind` monster/npc, `id`, `name_key` = `boss.name.<id>`, `category` summoned/mission/quest/fu/other), `sb2_boss_registry.lua` (validácia s názvom poľa, O(1) `lookup`, `worldSystem`), `sb2_boss_death.lua` (world forwarder + universe `toReport`), `sb2_world_deaths.lua` + `sb2_world_deaths_main.lua` (engine glue, hooky `init/update/entityDeath`), `mod/worldserver.config.patch` (pridá kontext do `scriptContexts`, `test` guard ako pri universe patchi), správa `sb2.universe.bossDeath` v `sb2_host_protocol` + handler `UniverseHost:bossDeath`. Test: `mod/tests/sb2_boss_death_test.lua`.
+
+**Tok:** `entityDeath` -> filter `typeName` (+ `entityType`) v registri (jedno hashovanie, ne-boss končí hneď) -> preskočiť entity encounteru -> payload `{ v, type_name, category, world_id, entity_id, unique_id, killer_uuid, killer_type, position, at, system, level, players, player_count }` -> `universe.sendOwnUniverseMessage("sb2.universe.bossDeath", payload)` -> universe host overí typ znova v registri (neverí world skriptu), zloží report a pošle ho cestou `bossReport` (`sb2_event_emit:onBossReport`). Odpoveď sa čaká v `update`; zlyhanie alebo `ok = false` = retry po 15 s, po 4 pokusoch hlasný error (dedupe je idempotentný).
+
+**Dedupe:** (1) world strana: entity s `uniqueId` začínajúcim `sb2_boss_` (naše summon encountery, `entity_unique_id = "sb2_boss_<seq>"` v `sb2_boss_summon`) sa preskočia, tie hlási encounter sám cez `sb2.host.bossReport`, takže zabitý summon sa nezapíše dvakrát; (2) universe strana: `report_id = "death:<unique id>"`, ak entita unique id nemá, `"death:<world_id>:<entity id>:<typ>:<čas sveta v s>"`; posledných 64 report id v manifeste denníka (prežije reštart), rovnaké ako pri summon reportoch. Hook sa volá raz na serveri, takže co-op = jeden záznam; players v `sub` sú zabijak + hráči na svete (max 4 spolu so `sys:`).
+
+**Záznam:** `boss.defeated` s=2, parametre `boss` (id bossa -> lang `boss.name.<id>`), `context` (src kategórie: summon/mission/quest/fu/other -> lang `boss.src.<src>`), `level` (`world.threatLevel()` zaokrúhlené, 0 ak nie je), `players` (počet hráčov na svete), `system` (zo world id `CelestialWorld:x:y:z:...`, inak `?`). Pôvodný summon report ostáva kompatibilný: jeho `boss` je kľúč z `sb2_bosses.config` (dreadwing, shockhopper, bonedragon) a `context` je `summon`, čo sú rovnaké lang kľúče. Typ udalosti sa zmenil iba tým, že `boss` a `context` sú teraz `lang:` druhy (staré záznamy sa vykreslia rovnako, neznáma hodnota sa ukáže ako kľúč).
+
+**Predpoklady (overiť v hre):** `universe.sendOwnUniverseMessage` vracia promise (`finished/succeeded/result/error`); `event.uniqueId` je uniqueId nastavené pri `world.spawnMonster`; registry sú hádané kategórie (mission/quest/other sú informatívne); `world.entityName` vráti meno hráča.
+
+**Test plan (hra vypnutá pri inštalácii):** (1) `/spawnmonster apeboss` v pozemskom svete, zabiť, v termináli (záložka Udalosti) sa objaví `Boss Big Ape defeated (Mission, level N, 1 players) in system ...`; (2) zabiť obyčajné monštrum a NPC: žiadny záznam, v logu bez `[SB2_DEATHS]`; (3) summon Dreadwing cez `sb2_ironbeacon`: presne jeden záznam (`Summoned`); vanilla beacon (nie náš): tiež jeden; (4) co-op: druhý hráč na svete, jeden záznam, obaja v `sub`; (5) po reštarte zabiť ďalšieho a skontrolovať, že starý sa nezduplikoval; (6) vanilla engine: žiadne chyby pri štarte, kontext sa nenačíta.
+
 ---
 
 ## Status

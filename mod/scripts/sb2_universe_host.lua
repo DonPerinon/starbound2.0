@@ -43,6 +43,8 @@ local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_event_log = sb2_load("sb2_event_log")
 local sb2_event_emit = sb2_load("sb2_event_emit")
+local sb2_boss_registry = sb2_load("sb2_boss_registry")
+local sb2_boss_death = sb2_load("sb2_boss_death")
 
 local sb2_universe_host = {}
 
@@ -478,6 +480,23 @@ function UniverseHost:bossReport(args)
 end
 
 -- Public API (stable)
+-- Smrt bossa z world skriptu (hook entityDeath, docs/bosses.md 12): prevedie payload na report a zapise
+-- `boss.defeated` rovnakou cestou ako summon report (dedupe cez report_id = unique id entity / world+entity+cas).
+-- Typ musi byt v registri bossov (config sa nacita pri prvom pouziti; chybny = error v logu, odpoved chyba).
+-- args = payload sb2_boss_death.check; chyba = { ok = false, error = i18n key }.
+function UniverseHost:bossDeath(args)
+  if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  if self.events == nil then return { ok = true, accepted = false } end
+  if self.boss_index == nil then self.boss_index = sb2_boss_registry.load() end
+  local req, why = sb2_boss_death.toReport(self.boss_index, args)
+  if req == nil then
+    _log(self, "[SB2_UNIVERSE] warning: boss death refused: " .. tostring(why), "warn")
+    return { ok = false, error = sb2_event_emit.ERR_BAD_REQUEST }
+  end
+  return self:bossReport(req)
+end
+
+-- Public API (stable)
 -- Admin reset dennika (so zalohou). args = { uuids } ako pri migracii; ostatni dostanu `not_admin`.
 function UniverseHost:eventLogReset(args)
   if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
@@ -510,6 +529,7 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.eventLog then return self:eventLogReply(args) end
     if name == M.eventLogReset then return self:eventLogReset(args) end
     if name == M.bossReport then return self:bossReport(args) end
+    if name == M.bossDeath then return self:bossDeath(args) end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
