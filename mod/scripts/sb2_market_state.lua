@@ -25,6 +25,7 @@ local sb2_migrations = sb2_load("sb2_migrations")
 local sb2_market_state = {}
 
 sb2_market_state.SCHEMA_VERSION = 2
+sb2_market_state.PLAYER_TRACK_CAP = 8   -- KI-018: max roznych hracov v atribucii tlaku na polozku za den
 sb2_market_state.STATE_TYPE = "market_state"
 
 -- Public API (stable)
@@ -65,6 +66,11 @@ function sb2_market_state.validate(state)
   end
   sb2_util.require(state.outbound_events == nil or type(state.outbound_events) == "table", "validate: outbound_events must be a list")
   sb2_util.require(state.outbound_seq == nil or type(state.outbound_seq) == "number", "validate: outbound_seq must be a number")
+  -- KI-018: kto dnes najviac tlacil cenu (volitelne, bez bumpu schemy)
+  for name, item in pairs(state.items) do
+    sb2_util.require(item.pressure_player == nil or type(item.pressure_player) == "string", "validate: item " .. name .. " pressure_player must be a string")
+    sb2_util.require(item.pressure_by_player == nil or type(item.pressure_by_player) == "table", "validate: item " .. name .. " pressure_by_player must be a table")
+  end
   return true
 end
 
@@ -139,13 +145,40 @@ function sb2_market_state.isStale(state, cfg)
   return (state.day_index - state.last_recompute_day) >= cfg.recompute_max_age_days
 end
 
+-- Internal (KI-018): pripise objem hracovi a prepocita vodcu (pressure_player).
+-- Co-op pravidlo: v dennom okne "vinnikom" je hrac s najvacsim hrubym objemom (kupa aj predaj);
+-- pri rovnosti ostava doterajsi vodca. Iba meno (nie uuid); max PLAYER_TRACK_CAP roznych mien za den
+-- (dalsi hrac sa do atribucie nedostane, tlak sa aplikuje normalne).
+local function _attributePlayer(item, player, volume)
+  local by = item.pressure_by_player
+  if by == nil then by = {}; item.pressure_by_player = by end
+  if by[player] == nil then
+    local n = 0
+    for _ in pairs(by) do n = n + 1 end
+    if n >= sb2_market_state.PLAYER_TRACK_CAP then return end
+  end
+  by[player] = (by[player] or 0) + volume
+  local leader = item.pressure_player
+  if leader == nil or by[player] > (by[leader] or 0) then item.pressure_player = player end
+end
+
+-- Internal: denny reset atribucie (spolu s player_pressure)
+local function _resetPlayer(item)
+  item.pressure_player = nil
+  item.pressure_by_player = nil
+end
+
 -- Public API (stable)
 -- Hracska transakcia (3.4, 6.2, 6.3). Vrati { pressure, delta, share, extreme }.
 -- extreme = nil alebo outbound event pre susedne stanice.
-function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cfg)
+-- player (volitelne, KI-018): meno hraca (neprazdny string, bez uuid); zapise sa do item.pressure_player
+-- a Event Log ho ukaze v market.player_pressure.
+function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cfg, player)
   local item = state.items[item_name]
   sb2_util.require(item ~= nil, "applyTransaction: unknown item " .. tostring(item_name))
   sb2_util.require(type(volume) == "number" and volume > 0, "applyTransaction: volume must be > 0")
+  sb2_util.require(player == nil or (type(player) == "string" and #player > 0), "applyTransaction: player must be a non-empty string or nil")
+  if player ~= nil then _attributePlayer(item, player, volume) end
 
   local baseline = item.params.daily_turnover_baseline
   local pressure, delta, share = sb2_pricing.applyPlayerPressure(item.player_pressure, volume, baseline, is_sell, cfg)
@@ -326,6 +359,7 @@ function sb2_market_state.dayTick(state, cfg, world_seed)
     item.previous_final_price = item.last_final_price   -- "delta vs vcera" pre breakdown (5.4)
     state.daily_turnover[names[i]] = 0
     item.player_pressure = 0.0
+    _resetPlayer(item)
     _decayItem(item, state.day_index, 1, cfg)
   end
   _applyJitter(state, world_seed, cfg)
@@ -353,6 +387,7 @@ function sb2_market_state.advanceTo(state, target_day, cfg, world_seed)
     item.previous_final_price = item.last_final_price
     state.daily_turnover[names[i]] = 0
     item.player_pressure = 0.0
+    _resetPlayer(item)
     _decayItem(item, state.day_index, elapsed, cfg)
   end
   _applyJitter(state, world_seed, cfg)

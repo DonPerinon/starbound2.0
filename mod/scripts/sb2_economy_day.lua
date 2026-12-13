@@ -417,7 +417,7 @@ end
 local function _priceSnapshot(market_state)
   local snap = {}
   for name, item in pairs(market_state.items) do
-    snap[name] = { price = item.last_final_price, pressure = item.player_pressure or 0 }
+    snap[name] = { price = item.last_final_price, pressure = item.player_pressure or 0, player = item.pressure_player }
   end
   return snap
 end
@@ -425,7 +425,7 @@ end
 -- Internal: pozoruhodne zmeny pre Event Log: skok ceny >= price_shock_pct a hracsky tlak
 -- >= player_pressure_pct; zoradene podla |pct| (potom druh, item), najviac max_notable.
 -- Polozka { kind = "price_shock"|"player_pressure", item, pct, reason?, player? } (player ak ho vie obchod:
--- item.pressure_player); smer tlaku je znamienko pct (kupa = +, predaj = -).
+-- item.pressure_player pred dnovym krokom, KI-018); smer tlaku je znamienko pct (kupa = +, predaj = -).
 local function _notable(market_state, before, cfg)
   local list = {}
   for _, name in ipairs(sb2_util.sortedKeys(market_state.items)) do
@@ -441,7 +441,7 @@ local function _notable(market_state, before, cfg)
       end
       if math.abs(old.pressure * 100) >= cfg.player_pressure_pct then
         list[#list + 1] = { kind = "player_pressure", item = name, pct = sb2_util.round(old.pressure * 100),
-          player = type(item.pressure_player) == "string" and item.pressure_player or nil }
+          player = type(old.player) == "string" and old.player or nil }
       end
     end
   end
