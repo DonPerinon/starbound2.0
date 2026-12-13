@@ -1,0 +1,22 @@
+[
+  [
+    {
+      "op": "test",
+      "path": "/scripts"
+    },
+    {
+      "op": "add",
+      "path": "/scripts/-",
+      "value": "/scripts/sb2_merchant_object.lua"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/scripts",
+      "value": [
+        "/scripts/sb2_merchant_object.lua"
+      ]
+    }
+  ]
+]

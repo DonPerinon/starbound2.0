@@ -1,0 +1,42 @@
+{
+  "objectName" : "sb2_trade_stall",
+  "colonyTags" : ["commerce"],
+  "rarity" : "Uncommon",
+  "category" : "decorative",
+  "price" : 0,
+  "printable" : false,
+  "description" : "SB2 test trade stall: sells liquid water, titanium bars and core fragments at the station price, plus a torch at the plain FU price.",
+  "shortdescription" : "SB2 Trade Stall",
+  "race" : "generic",
+  "objectType" : "object",
+  "health" : 3.0,
+  "interactive" : true,
+  "scripts" : ["/scripts/sb2_merchant_object.lua"],
+  "interactAction" : "OpenMerchantInterface",
+  "interactData" : {
+    "config" : "/interface/windowconfig/merchant.config",
+    "paneLayoutOverride" : {
+      "windowtitle" : {
+        "title" : "SB2 Trade Stall",
+        "subtitle" : "^#b9b5b2;Station prices from the SB2 economy"
+      }
+    },
+    "buyFactor" : 1.0,
+    "sellFactor" : 0.2,
+    "items" : [
+      { "item" : "liquidwater" },
+      { "item" : "titaniumbar" },
+      { "item" : "corefragment" },
+      { "item" : "torch" }
+    ]
+  },
+  "inventoryIcon" : "sb2_trade_stall_icon.png",
+  "orientations" : [
+    {
+      "image" : "sb2_trade_stall.png",
+      "imagePosition" : [-8, 0],
+      "spaceScan" : 0.1,
+      "anchors" : ["bottom"]
+    }
+  ]
+}
