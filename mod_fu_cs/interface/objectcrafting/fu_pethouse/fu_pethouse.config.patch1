@@ -1,0 +1,35 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/petList/children/petList/schema/listTemplate/name/position",
+   "value": [
+    25,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/petList/children/petList/schema/listTemplate/name/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/petList/children/petList/schema/listTemplate/name/position",
+   "value": [
+    25,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/petList/children/petList/schema/listTemplate/name/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/petList/children/petList/schema/listTemplate/name/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

@@ -1,0 +1,35 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/gui/scr_raceList/children/raceList/schema/listTemplate/title/position",
+   "value": [
+    25,
+    5
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/gui/scr_raceList/children/raceList/schema/listTemplate/title/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/gui/scr_raceList/children/raceList/schema/listTemplate/title/position",
+   "value": [
+    25,
+    10
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/gui/scr_raceList/children/raceList/schema/listTemplate/title/vAnchor",
+   "value": "mid"
+  },
+  {
+   "op": "add",
+   "path": "/gui/scr_raceList/children/raceList/schema/listTemplate/title/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

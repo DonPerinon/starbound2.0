@@ -5485,6 +5485,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/akkimaricrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/akkimaricrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5523,6 +5528,11 @@
   "/interface/windowconfig/akkimarifurnacecrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/akkimarifurnacecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/akkimarifurnacecrafting.config|/paneLayout/lblProduct/value": {
@@ -5565,6 +5575,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/akkimariinventorcrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/akkimariinventorcrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5603,6 +5618,11 @@
   "/interface/windowconfig/alliancecrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/alliancecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/alliancecrafting.config|/paneLayout/lblProduct/value": {
@@ -5645,6 +5665,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/alliancefurnacecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/alliancefurnacecrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5683,6 +5708,11 @@
   "/interface/windowconfig/allianceinventorcrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/allianceinventorcrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/allianceinventorcrafting.config|/paneLayout/lblProduct/value": {
@@ -5725,6 +5755,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/avikanbonecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/avikanbonecrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5763,6 +5798,11 @@
   "/interface/windowconfig/avikanfurnacecrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/avikanfurnacecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/avikanfurnacecrafting.config|/paneLayout/lblProduct/value": {
@@ -5805,6 +5845,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/avikaninventorcrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/avikaninventorcrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5843,6 +5888,11 @@
   "/interface/windowconfig/avikanleathercrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/avikanleathercrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/avikanleathercrafting.config|/paneLayout/lblProduct/value": {
@@ -5885,6 +5935,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/avikanmetalcrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/avikanmetalcrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5923,6 +5978,11 @@
   "/interface/windowconfig/drodenframecrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/drodenframecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/drodenframecrafting.config|/paneLayout/lblProduct/value": {
@@ -5965,6 +6025,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/jumpgateuplinkstationcrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/jumpgateuplinkstationcrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -5998,6 +6063,11 @@
   "/interface/windowconfig/theacraftingstation.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
+   "status": "draft"
+  },
+  "/interface/windowconfig/theacraftingstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/theacraftingstation.config|/paneLayout/lblProduct/value": {
@@ -6048,6 +6118,11 @@
   "/interface/windowconfig/trinkcrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/trinkcrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/trinkcrafting.config|/paneLayout/lblProduct/value": {

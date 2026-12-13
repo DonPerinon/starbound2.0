@@ -66,7 +66,12 @@ def check_walk_rules():
                                     "portrait": "/npcs/portrait.png", "mood": "angry"},
                          "turnInDescription": "Explore the ruins."},
         "gui": {"title": {"type": "label", "value": "Drag & Drop"},
-                "button": {"type": "button", "value": "should stay"}},
+                "button": {"type": "button", "value": "should stay"},
+                "count": {"type": "label", "value": "19/99"},
+                "filter": {"type": "textbox", "hint": "Search"},
+                "amount": {"type": "textbox", "hint": "0"},
+                "other": {"type": "image", "hint": "not a textbox"}},
+        "description": "...",
         "buttons": [{"name": "Frackin' Ship"}],
         "dialog": "/dialog/merchant.config",
     }
@@ -80,6 +85,7 @@ def check_walk_rules():
         "/scriptConfig/dialog/converse/default/default/0": "We will never be free.",
         "/scriptConfig/turnInDescription": "Explore the ruins.",
         "/gui/title/value": "Drag & Drop",
+        "/gui/filter/hint": "Search",
     }
     assert got == expected, got
 

@@ -1,0 +1,68 @@
+[
+ [
+  {
+   "op": "test",
+   "path": "/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    21,
+    11
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    21,
+    19
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/vAnchor",
+   "value": "top"
+  },
+  {
+   "op": "add",
+   "path": "/paneLayout/scrollArea/children/itemList/schema/listTemplate/itemName/lineSpacing",
+   "value": 1.0
+  }
+ ],
+ [
+  {
+   "op": "test",
+   "path": "/tooltip/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    22,
+    10
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/tooltip/itemList/schema/listTemplate/itemName/vAnchor",
+   "inverse": true
+  },
+  {
+   "op": "replace",
+   "path": "/tooltip/itemList/schema/listTemplate/itemName/position",
+   "value": [
+    22,
+    18
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/tooltip/itemList/schema/listTemplate/itemName/vAnchor",
+   "value": "top"
+  },
+  {
+   "op": "add",
+   "path": "/tooltip/itemList/schema/listTemplate/itemName/lineSpacing",
+   "value": 1.0
+  }
+ ]
+]

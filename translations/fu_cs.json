@@ -17750,6 +17750,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/cockpit/cockpit.config|/gui/editBookmarkFrame/children/name/hint": {
+   "cs": "Zadej název záložky",
+   "en": "Enter bookmark name",
+   "status": "draft"
+  },
   "/interface/cockpit/cockpit.config|/gui/editBookmarkFrame/children/ok/caption": {
    "cs": "Přijmout",
    "en": "Accept",
@@ -18235,6 +18240,11 @@
    "en": "Clear Inputs",
    "status": "draft"
   },
+  "/interface/kheAA/kheAA_terminal/kheAA_terminalGui.config|/gui/filterBox/hint": {
+   "cs": "filtr",
+   "en": "filter",
+   "status": "draft"
+  },
   "/interface/kheAA/kheAA_terminal/kheAA_terminalGui.config|/gui/refresh/caption": {
    "cs": "Obnovit",
    "en": "Refresh",
@@ -18273,6 +18283,11 @@
   "/interface/kheAA/kheAA_toolforge/kheAA_toolforgegui.config|/gui/craftButton/caption": {
    "cs": "Vyrobit nástroj",
    "en": "Craft tool",
+   "status": "draft"
+  },
+  "/interface/kheAA/kheAA_toolforge/kheAA_toolforgegui.config|/gui/filter/hint": {
+   "cs": "Pojmenuj nástroj",
+   "en": "Name your Tool",
    "status": "draft"
   },
   "/interface/kheAA/kheAA_toolforge/kheAA_toolforgegui.config|/gui/stats/value": {
@@ -18410,6 +18425,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/objectcrafting/colonystation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/objectcrafting/colonystation.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -18495,6 +18515,11 @@
    "en": "Interaction Type:",
    "status": "draft"
   },
+  "/interface/objectcrafting/fu_pethouse/fu_pethouse.config|/gui/petName/hint": {
+   "cs": "Jméno",
+   "en": "Name",
+   "status": "draft"
+  },
   "/interface/objectcrafting/fu_pethouse/fu_pethouse.config|/gui/randomiseSeed/caption": {
    "cs": "Náhodné semínko",
    "en": "Randomise Seed",
@@ -18520,9 +18545,19 @@
    "en": "Reset Added Pets",
    "status": "draft"
   },
+  "/interface/objectcrafting/fu_petnamer/fu_petnamer.config|/gui/nameTextbox/hint": {
+   "cs": "Jméno",
+   "en": "Name",
+   "status": "draft"
+  },
   "/interface/objectcrafting/fu_petnamer/fu_petnamer.config|/gui/toggleCrafting/caption": {
    "cs": "Přejmenovat",
    "en": "Rename",
+   "status": "draft"
+  },
+  "/interface/objectcrafting/fu_petrenamer/fu_petrenamer.config|/gui/nameTextbox/hint": {
+   "cs": "Jméno",
+   "en": "Name",
    "status": "draft"
   },
   "/interface/objectcrafting/fu_petrenamer/fu_petrenamer.config|/gui/toggleCrafting/caption": {
@@ -18593,6 +18628,11 @@
   "/interface/objectcrafting/warpedcompressor.config|/gui/toggleCrafting/caption": {
    "cs": "Warp",
    "en": "Warp",
+   "status": "draft"
+  },
+  "/interface/scripted/fm_musicplayer/fm_musicplayer.config|/gui/search/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/scripted/fm_musicplayer/fm_musicplayer.config|/gui/settings/children/labelLabel/value": {
@@ -18673,6 +18713,11 @@
   "/interface/scripted/fu_lootbox/lootboxData.config|/boxes/2/description": {
    "cs": "Moduly, léčení a další",
    "en": "Modules, Heals and more",
+   "status": "draft"
+  },
+  "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/gui/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/gui/scrollArea/children/itemList/schema/listTemplate/itemName/value": {
@@ -19415,6 +19460,11 @@
    "en": "To: ",
    "status": "draft"
   },
+  "/interface/scripted/fu_upgradetable/fu_upgradetable.config|/gui/upgradeTargetText/hint": {
+   "cs": "<X>",
+   "en": "<X>",
+   "status": "draft"
+  },
   "/interface/scripted/fu_upgradetable/fu_upgradetable.config|/gui/warningLabel/value": {
    "cs": "CHYBA SKRIPTU!",
    "en": "SCRIPT ERROR!",
@@ -19455,6 +19505,11 @@
    "en": "To: ",
    "status": "draft"
   },
+  "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/upgradeTargetText/hint": {
+   "cs": "<X>",
+   "en": "<X>",
+   "status": "draft"
+  },
   "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/warningLabel/value": {
    "cs": "CHYBA SKRIPTU!",
    "en": "SCRIPT ERROR!",
@@ -19493,6 +19548,11 @@
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/upgradeTargetLabel/value": {
    "cs": "Komu:",
    "en": "To: ",
+   "status": "draft"
+  },
+  "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/upgradeTargetText/hint": {
+   "cs": "<X>",
+   "en": "<X>",
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/warningLabel/value": {
@@ -19720,6 +19780,11 @@
    "en": "Station stock: ",
    "status": "draft"
   },
+  "/interface/scripted/spaceStation/spaceStation.config|/gui/investAmount/hint": {
+   "cs": "částka",
+   "en": "amount",
+   "status": "draft"
+  },
   "/interface/scripted/spaceStation/spaceStation.config|/gui/investButton/caption": {
    "cs": "Vklad",
    "en": "Invest",
@@ -19728,6 +19793,11 @@
   "/interface/scripted/spaceStation/spaceStation.config|/gui/investMax/caption": {
    "cs": "Max",
    "en": "Max",
+   "status": "draft"
+  },
+  "/interface/scripted/spaceStation/spaceStation.config|/gui/shopBuyAmount/hint": {
+   "cs": "x0",
+   "en": "x0",
    "status": "draft"
   },
   "/interface/scripted/spaceStation/spaceStation.config|/gui/shopBuyButton/caption": {
@@ -20170,6 +20240,16 @@
    "en": "Sticky Note Pad",
    "status": "draft"
   },
+  "/interface/scripted/stickynotepadfu/stickynotepadfu.config|/gui/writebox/hint": {
+   "cs": "Napiš něco...",
+   "en": "Write something...",
+   "status": "draft"
+  },
+  "/interface/scripted/techshop/techshop.config|/gui/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/scripted/techshop/techshop.config|/gui/lblProduct/value": {
    "cs": "MÁŠ MATERIÁLY",
    "en": "HAVE MATERIALS",
@@ -20258,6 +20338,11 @@
   "/interface/shipnameplate/fu_shipnameplate.config|/gui/lblType/value": {
    "cs": "Křižník",
    "en": "Cruiser",
+   "status": "draft"
+  },
+  "/interface/shipnameplate/fu_shipnameplate.config|/gui/tboxName/hint": {
+   "cs": "Název",
+   "en": "Name",
    "status": "draft"
   },
   "/interface/shipnameplate/fu_shipnameplate.config|/gui/windowtitle/subtitle": {
@@ -21605,6 +21690,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/armory.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/armory.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -21633,6 +21723,11 @@
   "/interface/windowconfig/beerefuge.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
+   "status": "draft"
+  },
+  "/interface/windowconfig/beerefuge.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/beerefuge.config|/paneLayout/lblProduct/value": {
@@ -21665,6 +21760,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/beestation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/beestation.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -21693,6 +21793,11 @@
   "/interface/windowconfig/boozekit.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/boozekit.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/boozekit.config|/paneLayout/lblProduct/value": {
@@ -21805,6 +21910,11 @@
    "en": "When you die your character stays dead!",
    "status": "draft"
   },
+  "/interface/windowconfig/charcreation.config|/paneLayout/name/hint": {
+   "cs": "Jméno",
+   "en": "Name",
+   "status": "draft"
+  },
   "/interface/windowconfig/charcreation.config|/paneLayout/saveChar/caption": {
    "cs": "Hotovo",
    "en": "Done",
@@ -21818,6 +21928,11 @@
   "/interface/windowconfig/chemlab.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/chemlab.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/chemlab.config|/paneLayout/lblProduct/value": {
@@ -21850,6 +21965,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/clothingfabricator.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/clothingfabricator.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -21880,6 +22000,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/coffee.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/coffee.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -21908,6 +22033,11 @@
   "/interface/windowconfig/crafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/crafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/crafting.config|/paneLayout/lblProduct/value": {
@@ -21950,6 +22080,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingcrewshop.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingcrewshop.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -21978,6 +22113,11 @@
   "/interface/windowconfig/craftingeasel.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftingeasel.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftingeasel.config|/paneLayout/lblProduct/value": {
@@ -22020,6 +22160,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingesoteric.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingesoteric.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22058,6 +22203,11 @@
   "/interface/windowconfig/craftingmech.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftingmech.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftingmech.config|/paneLayout/lblProduct/value": {
@@ -22100,6 +22250,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingold.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingold.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22138,6 +22293,11 @@
   "/interface/windowconfig/craftingslimecentrifuge.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftingslimecentrifuge.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftingslimecentrifuge.config|/paneLayout/lblProduct/value": {
@@ -22180,6 +22340,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/crystalloom.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/crystalloom.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22208,6 +22373,11 @@
   "/interface/windowconfig/designlab.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/designlab.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/designlab.config|/paneLayout/lblProduct/value": {
@@ -22240,6 +22410,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/distill.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/distill.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22263,6 +22438,11 @@
   "/interface/windowconfig/extractionlab.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
+   "status": "draft"
+  },
+  "/interface/windowconfig/extractionlab.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/extractionlab.config|/paneLayout/lblProduct/value": {
@@ -22315,6 +22495,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/ferment.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/ferment.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22343,6 +22528,11 @@
   "/interface/windowconfig/fissionfurnace.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fissionfurnace.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fissionfurnace.config|/paneLayout/lblProduct/value": {
@@ -22385,6 +22575,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/fruitpress.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fruitpress.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22425,6 +22620,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/fruitpressnew.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fruitpressnew.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22453,6 +22653,11 @@
   "/interface/windowconfig/fu_anvil.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fu_anvil.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fu_anvil.config|/paneLayout/lblProduct/value": {
@@ -22485,6 +22690,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/fu_shipcraftingtable.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fu_shipcraftingtable.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -22513,6 +22723,11 @@
   "/interface/windowconfig/fuburgerfool.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fuburgerfool.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fuburgerfool.config|/paneLayout/lblProduct/value": {
@@ -22545,6 +22760,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/fucorpsewagon.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fucorpsewagon.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22573,6 +22793,11 @@
   "/interface/windowconfig/fuempty.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fuempty.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fuempty.config|/paneLayout/lblProduct/value": {
@@ -22605,6 +22830,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/fufoodshopfloran.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fufoodshopfloran.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22633,6 +22863,11 @@
   "/interface/windowconfig/fufoodstore.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fufoodstore.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fufoodstore.config|/paneLayout/lblProduct/value": {
@@ -22665,6 +22900,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/fugemshop.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fugemshop.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22693,6 +22933,11 @@
   "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fupeglacicraftingsnowpeoplegenerator.config|/paneLayout/lblProduct/value": {
@@ -22725,6 +22970,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/fupetshop.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fupetshop.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22753,6 +23003,11 @@
   "/interface/windowconfig/furniturestation.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/furniturestation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/furniturestation.config|/paneLayout/lblProduct/value": {
@@ -22795,6 +23050,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/fushadowstore.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/fushadowstore.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22823,6 +23083,11 @@
   "/interface/windowconfig/fustarbucks.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
+   "status": "draft"
+  },
+  "/interface/windowconfig/fustarbucks.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/fustarbucks.config|/paneLayout/lblProduct/value": {
@@ -22855,6 +23120,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/gemstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/gemstation.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22885,6 +23155,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/genesequencer.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/genesequencer.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22913,6 +23188,11 @@
   "/interface/windowconfig/hypercompressor.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/hypercompressor.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/hypercompressor.config|/paneLayout/lblProduct/value": {
@@ -22955,6 +23235,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/kirhosshop.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/kirhosshop.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -22978,6 +23263,11 @@
   "/interface/windowconfig/kitchen.config|/paneLayout/btnCraft/caption": {
    "cs": "Připravit",
    "en": "Prepare",
+   "status": "draft"
+  },
+  "/interface/windowconfig/kitchen.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/kitchen.config|/paneLayout/lblProduct/value": {
@@ -23030,6 +23320,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/lavalampstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/lavalampstation.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -23070,6 +23365,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/mash.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/mash.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -23098,6 +23398,11 @@
   "/interface/windowconfig/medievalworkstation.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/medievalworkstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/medievalworkstation.config|/paneLayout/lblProduct/value": {
@@ -23140,6 +23445,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/nanofabricator.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/nanofabricator.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -23168,6 +23478,11 @@
   "/interface/windowconfig/platingfood.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/platingfood.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/platingfood.config|/paneLayout/lblProduct/value": {
@@ -23203,6 +23518,11 @@
   "/interface/windowconfig/powerpress.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
+   "status": "draft"
+  },
+  "/interface/windowconfig/powerpress.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/powerpress.config|/paneLayout/lblProduct/value": {
@@ -23255,6 +23575,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/powerstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/powerstation.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -23278,6 +23603,11 @@
   "/interface/windowconfig/ppshop.config|/paneLayout/btnCraft/caption": {
    "cs": "Koupit",
    "en": "Buy",
+   "status": "draft"
+  },
+  "/interface/windowconfig/ppshop.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/ppshop.config|/paneLayout/lblProduct/value": {
@@ -23325,6 +23655,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/prototyper.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/prototyper.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -23353,6 +23688,11 @@
   "/interface/windowconfig/psionicbench.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/psionicbench.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/psionicbench.config|/paneLayout/lblProduct/value": {
@@ -23385,6 +23725,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/radien.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/radien.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -23413,6 +23758,11 @@
   "/interface/windowconfig/radienshop.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
+   "status": "draft"
+  },
+  "/interface/windowconfig/radienshop.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/radienshop.config|/paneLayout/lblProduct/value": {
@@ -23445,6 +23795,11 @@
    "en": "Cancel",
    "status": "draft"
   },
+  "/interface/windowconfig/radienshopdrug.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/radienshopdrug.config|/paneLayout/lblProduct/value": {
    "cs": "MÁŠ MATERIÁL",
    "en": "HAVE MATERIAL",
@@ -23473,6 +23828,11 @@
   "/interface/windowconfig/samplingarray2.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/samplingarray2.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/samplingarray2.config|/paneLayout/lblProduct/value": {
@@ -23508,6 +23868,11 @@
   "/interface/windowconfig/skathcodex.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/skathcodex.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/skathcodex.config|/paneLayout/lblProduct/value": {
@@ -23550,6 +23915,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/skathforgecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/skathforgecrafting.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -23588,6 +23958,11 @@
   "/interface/windowconfig/skathworktablecrafting.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/skathworktablecrafting.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/skathworktablecrafting.config|/paneLayout/lblProduct/value": {
@@ -23635,6 +24010,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/tomedais.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/tomedais.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -23663,6 +24043,11 @@
   "/interface/windowconfig/xenostation.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/xenostation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/xenostation.config|/paneLayout/lblProduct/value": {
@@ -106775,6 +107160,11 @@
    "en": "Craft",
    "status": "draft"
   },
+  "/objects/crafting/sproutingtable/sproutingtable.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/objects/crafting/sproutingtable/sproutingtable.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -107173,6 +107563,11 @@
   "/objects/crafting/xenostation/xenolab.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
+   "status": "draft"
+  },
+  "/objects/crafting/xenostation/xenolab.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/objects/crafting/xenostation/xenolab.config|/paneLayout/lblProduct/value": {
@@ -163418,6 +163813,11 @@
   "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/objects/power/isn_radiostation/configs/isn_miningvendor.config|/paneLayout/lblProduct/value": {
@@ -226166,7 +226566,7 @@
    "status": "draft"
   },
   "/objects/wired/smallwallswitch/swtjc_wp_brokencompacthwallswitch.object|/shortdescription": {
-   "cs": "Rozbitý kompaktní nástěnný spínač (jen vstup)",
+   "cs": "Rozbitý kompaktní nástěnný spínač (vstup)",
    "en": "Broken (Input Only) Compact Wall Switch",
    "status": "draft"
   },
@@ -226186,7 +226586,7 @@
    "status": "draft"
   },
   "/objects/wired/smallwallswitch/swtjc_wp_brokencompactvwallswitch.object|/shortdescription": {
-   "cs": "Rozbitý kompaktní nástěnný spínač (jen vstup)",
+   "cs": "Rozbitý kompaktní nástěnný spínač (vstup)",
    "en": "Broken (Input Only) Compact Wall Switch",
    "status": "draft"
   },

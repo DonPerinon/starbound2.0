@@ -29895,6 +29895,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/objectcrafting/fossilstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/objectcrafting/fossilstation.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -30013,6 +30018,16 @@
   "/interface/placestation/placestation.config|/gui/configure/children/configureLabel/value": {
    "cs": "Konfigurace",
    "en": "Configuration",
+   "status": "draft"
+  },
+  "/interface/placestation/placestation.config|/gui/configure/children/description/hint": {
+   "cs": "Zadej popis stanice",
+   "en": "Enter station description",
+   "status": "draft"
+  },
+  "/interface/placestation/placestation.config|/gui/configure/children/name/hint": {
+   "cs": "Zadej název stanice",
+   "en": "Enter station name",
    "status": "draft"
   },
   "/interface/placestation/placestation.config|/gui/configure/children/saveButton/caption": {
@@ -30885,6 +30900,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/crafting3dprinter.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/crafting3dprinter.config|/paneLayout/lblProduct/value": {
    "cs": "DOSTUPNÉ PIXELY",
    "en": "PIXELS AVAILABLE",
@@ -30923,6 +30943,11 @@
   "/interface/windowconfig/craftinganvil.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftinganvil.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftinganvil.config|/paneLayout/lblProduct/value": {
@@ -30965,6 +30990,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingcampfire.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingcampfire.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -31003,6 +31033,11 @@
   "/interface/windowconfig/craftingfarming.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftingfarming.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftingfarming.config|/paneLayout/lblProduct/value": {
@@ -31045,6 +31080,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingfood.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingfood.config|/paneLayout/lblProduct/value": {
    "cs": "SUROVINY K DISPOZICI",
    "en": "INGREDIENTS AVAILABLE",
@@ -31085,6 +31125,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingfurnace.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingfurnace.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -31123,6 +31168,11 @@
   "/interface/windowconfig/craftingfurniture.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftingfurniture.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftingfurniture.config|/paneLayout/lblProduct/value": {
@@ -31210,6 +31260,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingmedical.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingmedical.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -31250,6 +31305,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingmerchant.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingmerchant.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -31273,6 +31333,11 @@
   "/interface/windowconfig/craftingnocategories.config|/paneLayout/btnCraft/caption": {
    "cs": "Vyrobit",
    "en": "Craft",
+   "status": "draft"
+  },
+  "/interface/windowconfig/craftingnocategories.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/craftingnocategories.config|/paneLayout/lblProduct/value": {
@@ -31345,6 +31410,11 @@
    "en": "Stop",
    "status": "draft"
   },
+  "/interface/windowconfig/craftingwheel.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
+   "status": "draft"
+  },
   "/interface/windowconfig/craftingwheel.config|/paneLayout/lblProduct/value": {
    "cs": "MATERIÁLY K DISPOZICI",
    "en": "MATERIALS AVAILABLE",
@@ -31398,6 +31468,11 @@
   "/interface/windowconfig/editbookmark.config|/paneLayout/lblTitle/value": {
    "cs": "Nová záložka",
    "en": "New Bookmark",
+   "status": "draft"
+  },
+  "/interface/windowconfig/editbookmark.config|/paneLayout/name/hint": {
+   "cs": "Zadej název záložky",
+   "en": "Enter bookmark name",
    "status": "draft"
   },
   "/interface/windowconfig/editbookmark.config|/paneLayout/ok/caption": {
@@ -31498,6 +31573,11 @@
   "/interface/windowconfig/inventorstable.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/inventorstable.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/inventorstable.config|/paneLayout/lblProduct/value": {
@@ -31875,9 +31955,29 @@
    "en": "  Merchant",
    "status": "draft"
   },
+  "/interface/windowconfig/multiplayer.config|/account/hint": {
+   "cs": "účet na serveru",
+   "en": "server account",
+   "status": "draft"
+  },
+  "/interface/windowconfig/multiplayer.config|/address/hint": {
+   "cs": "adresa serveru",
+   "en": "server address",
+   "status": "draft"
+  },
   "/interface/windowconfig/multiplayer.config|/connect/caption": {
    "cs": "Připojit se",
    "en": "Join server",
+   "status": "draft"
+  },
+  "/interface/windowconfig/multiplayer.config|/password/hint": {
+   "cs": "heslo serveru",
+   "en": "server password",
+   "status": "draft"
+  },
+  "/interface/windowconfig/multiplayer.config|/port/hint": {
+   "cs": "port",
+   "en": "port",
    "status": "draft"
   },
   "/interface/windowconfig/newquest.config|/paneLayout/btnAccept/caption": {
@@ -31938,6 +32038,11 @@
   "/interface/windowconfig/pixelcompressor.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/pixelcompressor.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/pixelcompressor.config|/paneLayout/lblProduct/value": {
@@ -32210,6 +32315,11 @@
    "en": "Play",
    "status": "draft"
   },
+  "/interface/windowconfig/songbook.config|/paneLayout/group/hint": {
+   "cs": "Název kapely",
+   "en": "Band name",
+   "status": "draft"
+  },
   "/interface/windowconfig/songbook.config|/paneLayout/lblBand/value": {
    "cs": "Zadej stejný název kapely jako\n ostatní hráči a hrajte společně",
    "en": "Enter the same band name as other\n players to play music in unison",
@@ -32263,6 +32373,11 @@
   "/interface/windowconfig/teaminvite.config|/paneLayout/close/caption": {
    "cs": "Zrušit",
    "en": "Cancel",
+   "status": "draft"
+  },
+  "/interface/windowconfig/teaminvite.config|/paneLayout/name/hint": {
+   "cs": "Jméno hráče",
+   "en": "Player name",
    "status": "draft"
   },
   "/interface/windowconfig/teaminvite.config|/paneLayout/ok/caption": {
@@ -32373,6 +32488,11 @@
   "/interface/windowconfig/wiringstation.config|/paneLayout/btnStopCraft/caption": {
    "cs": "Stop",
    "en": "Stop",
+   "status": "draft"
+  },
+  "/interface/windowconfig/wiringstation.config|/paneLayout/filter/hint": {
+   "cs": "Hledat",
+   "en": "Search",
    "status": "draft"
   },
   "/interface/windowconfig/wiringstation.config|/paneLayout/lblProduct/value": {
@@ -167566,32 +167686,32 @@
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundtjunchorizontalbottom.object|/description": {
-   "cs": "Pozadí dolního horizontálního dílu T-křižovatky",
+   "cs": "Pozadí T-křižovatky, dolní vodorovný díl",
    "en": "T Junction Horizontal Bottom Piece Background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundtjunchorizontalbottom.object|/shortdescription": {
-   "cs": "Pozadí dolního horizontálního dílu T-křižovatky",
+   "cs": "Pozadí T-křižovatky, dolní vodorovný díl",
    "en": "T Junction Horizontal Bottom Piece Background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundtjunchorizontaltop.object|/description": {
-   "cs": "Pozadí horního horizontálního dílu T-křižovatky",
+   "cs": "Pozadí T-křižovatky, horní vodorovný díl",
    "en": "T Junction Horizontal Top Piece Background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundtjunchorizontaltop.object|/shortdescription": {
-   "cs": "Pozadí horního horizontálního dílu T-křižovatky",
+   "cs": "Pozadí T-křižovatky, horní vodorovný díl",
    "en": "T Junction Horizontal Top Piece Background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundtjuncvertical.object|/description": {
-   "cs": "Pozadí vertikálního dílu T-křižovatky",
+   "cs": "Pozadí T-křižovatky, svislý díl",
    "en": "T Junction Vertical Piece Background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundtjuncvertical.object|/shortdescription": {
-   "cs": "Pozadí vertikálního dílu T-křižovatky",
+   "cs": "Pozadí T-křižovatky, svislý díl",
    "en": "T Junction Vertical Piece Background",
    "status": "draft"
   },

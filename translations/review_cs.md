@@ -99,3 +99,37 @@ Neopravené (na rozhodnutie, presah malý alebo text je dlhý odstavec):
 - „Rank“ → „Hodnost“ na nástenke odmien (o 4 px).
 - „ Elemental Assembler“ → „ Elementální sestavovač“ (o 4 px; je to názov objektu, mení sa s ním).
 - Dlhé odstavce, ktoré pri zalomení pridajú riadok: Arcana relikvie (2×), Seeker lblDescription2, oznámenie Festivalu přistání; questtracker „Gather 8 Mangy Wolf Pelts“ je len vzorový text, skript ho prepisuje.
+
+## Nápovedy vyhľadávacích polí a dlhé názvy v zoznamoch (2026-12-13)
+
+Extraktor teraz berie aj `hint` textboxov (in-game: v okne „Základní výroba“ ostalo „Search“).
+Nové položky, všetky `draft` (spolu 180 kľúčov, rovnaký text vo viacerých súboroch je jeden riadok):
+
+| EN | CS | Kde |
+|---|---|---|
+| Search | Hledat | 157 vyhľadávacích polí (crafting okná vanilla, FU, Arcana, Elithian) |
+| Name | Jméno (zviera, postava) / Název (štítok lode) | pethouse, petnamer, charcreation, shipnameplate |
+| Enter bookmark name | Zadej název záložky | navigácia lode |
+| Enter station name / description | Zadej název / popis stanice | vesmírna stanica |
+| Band name / Player name | Název kapely / Jméno hráče | hudobný nástroj, tvorba postavy |
+| server account / address / password, port | účet na serveru / adresa serveru / heslo serveru, port | multiplayer prihlásenie |
+| filter / Name your Tool / Write something... / amount | filtr / Pojmenuj nástroj / Napiš něco... / částka | kheAA terminál, toolforge, sticky notepad, investícia stanice |
+| `<X>`, `x0` | bez zmeny (zástupné texty) | upgrade table, nákup na stanici |
+
+Názvy, ktoré by aj po oprave rozloženia zoznamu (2 riadky) zabrali 3 riadky
+(`check_overflow.py --lists`), sú skrátené:
+
+| EN | Bolo | Teraz |
+|---|---|---|
+| T Junction Horizontal Top / Bottom Piece Background | Pozadí horního / dolního horizontálního dílu T-křižovatky | Pozadí T-křižovatky, horní / dolní vodorovný díl |
+| T Junction Vertical Piece Background | Pozadí vertikálního dílu T-křižovatky | Pozadí T-křižovatky, svislý díl (jednotný tvar) |
+| Broken (Input Only) Compact Wall Switch | Rozbitý kompaktní nástěnný spínač (jen vstup) | Rozbitý kompaktní nástěnný spínač (vstup) |
+
+Neopravené: zoznam ingrediencií v tooltipe receptu (`craftingtooltip.config`, wrapWidth 66,
+riadok 22 px) zalomí na 3+ riadky 1 843 českých názvov (anglických 506); 3 riadky presahujú
+riadok o 1 px hore aj dole, 4 riadky (napr. „Dvoukřídlé dveře středověké cely (kulisa)“) zreteľne.
+Riešenie by bola širšia šablóna tooltipu alebo kratšie názvy; čaká na in-game pohľad.
+
+Neprekladateľné JSON patchom: názov vzácnosti v popise predmetu („Uncommon“, „Rare“…) skladá
+engine (`source/frontend/StarItemTooltip.cpp:87`, `RarityNames.getRight(item->rarity()).titleCase()`
+z `source/game/StarGameTypes.cpp:52`), nie asset; preklad vyžaduje zmenu v engine forku.

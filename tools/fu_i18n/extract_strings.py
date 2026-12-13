@@ -134,12 +134,17 @@ def walk(node, pointer, out, in_subtree=False):
         for key, value in node.items():
             child = pointer + "/" + escape_pointer(key)
             if key in FIELDS and isinstance(value, str):
-                if value.strip():
+                if has_letter(value):
                     out.append((child, value))
             elif is_text_key(key) and isinstance(value, (str, list)):
                 collect_strings(value, child, out, sentences_only=False)
             elif key == "value" and node.get("type") == "label" and isinstance(value, str):
-                if value.strip():
+                if has_letter(value):   # "0", "...", "19/99" placeholders are not text
+                    out.append((child, value))
+            elif key == "hint" and node.get("type") == "textbox" and isinstance(value, str):
+                # placeholder text of a search / name box ("Search" in crafting windows,
+                # in-game 2026-12-13 it stayed English)
+                if has_letter(value):
                     out.append((child, value))
             elif in_subtree or key in SUBTREE_KEYS:
                 if isinstance(value, str):
