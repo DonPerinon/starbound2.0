@@ -1010,10 +1010,10 @@ SCREENS = [
                           "zdržanie = vyššia."),
         ("Limity", "1 krok za ekonomický deň, max 2 odchody za deň, 40 aktívnych konvojov."),
     ]),
-    ("14_raid_warning", "Varovanie pred nájazdom na kolóniu", "nápad 08 NPC Base Raids  ·  v2.0+, bez návrhu",
+    ("14_raid_warning", "Varovanie pred nájazdom na kolóniu", "docs/raids.md  ·  fáza A+B navrhnutá pre v1.0",
      scene_raid, [
         ("Varovanie", "vanilla rádiová správa od lodnej AI + riadok v chate; hráč má 2 dni na prípravu."),
-        ("Iba nápad", "v2.0+, zatiaľ bez design docu; obrazovka ukazuje smer, nie rozhodnutie."),
+        ("Návrh v1", "docs/raids.md: fáza A (hrozba) a B (boj) navrhnuté pre v1.0, čaká na rozhodnutia autora."),
         ("Prečo", "nájazd je dôsledok činov hráča (zničený konvoj, pomoc nepriateľovi), nie skriptovaná udalosť."),
         ("Obrana kolónie", "turrety, stráže, hradby a co-op hráči ako vanilla pruhy, na prvý pohľad."),
         ("Šanca a dôsledky", "výsledok výhry aj prehry je vopred čitateľný."),
