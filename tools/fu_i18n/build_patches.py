@@ -11,7 +11,14 @@ English source in count are skipped with a warning (a broken tag would garble
 the whole name in game).
 
 Usage:
-  python3 tools/fu_i18n/build_patches.py <table.json> [<table2.json> ...] <out_mod_dir> [--include-draft]
+  python3 tools/fu_i18n/build_patches.py <table.json> [<table2.json> ...] <out_mod_dir> [--include-draft] [--mode patch|table]
+
+--mode patch (default): the .patch files above; works on vanilla Starbound and OpenStarbound.
+--mode table (OpenStarbound only): no patches; instead one compact data file
+<out_mod_dir>/sb2_fu_cs_strings/translations.json (split into translations_<c>.json by the
+first letter of the asset path when over TABLE_MAX_BYTES) that the postLoad script
+scripts/assets/sb2_fu_cs_onload.lua applies. Vanilla ignores the script, so a table build
+shows English there: build the mode for the engine the mod is going to run on.
 
 Several tables (e.g. fu_cs.json and vanilla_cs.json) go into one mod; when two tables
 have the same key, the earlier table wins (list FU first: its text is what the game shows).
@@ -71,28 +78,76 @@ def guarded(ops):
     return sets
 
 
-def build(table, out_dir, include_draft=False):
+def select_entries(table, include_draft=False):
+    """Translated entries to emit: [(asset_path, pointer, en, cs_font_safe)] sorted by key.
+    Skips todo/stale, empty cs and tag mismatches (warning on stderr). Shared by both modes."""
     entries = table.get("entries", {})
     lang = table.get("language", "cs")
     allowed = {"done", "draft"} if include_draft else {"done"}
-    per_file, skipped = {}, []
+    out = []
     for key, entry in sorted(entries.items()):
         asset_path, pointer = key.split("|", 1)
         text = entry.get(lang, "")
         if entry.get("status") not in allowed or not text.strip():
             continue
         if not tags_match(entry.get("en", ""), text):
-            skipped.append(key)
+            print(f"warning: tag mismatch, skipped {key}", file=sys.stderr)
             continue
-        per_file.setdefault(asset_path, []).append({"op": patch_op(pointer), "path": pointer, "value": font_safe(text)})
-    for key in skipped:
-        print(f"warning: tag mismatch, skipped {key}", file=sys.stderr)
+        out.append((asset_path, pointer, entry.get("en", ""), font_safe(text)))
+    return out
+
+
+def build(table, out_dir, include_draft=False):
+    per_file = {}
+    for asset_path, pointer, _en, cs in select_entries(table, include_draft):
+        per_file.setdefault(asset_path, []).append({"op": patch_op(pointer), "path": pointer, "value": cs})
     for asset_path, ops in per_file.items():
         target = os.path.join(out_dir, asset_path.lstrip("/") + ".patch")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8") as fh:
             json.dump(guarded(ops), fh, ensure_ascii=False, indent=1)
     return per_file
+
+
+# One data file stays comfortably small for the engine's JSON parser; bigger builds are
+# split by the first letter of the asset path (the script reads every translations*.json).
+TABLE_MAX_BYTES = 16 * 1024 * 1024
+TABLE_DIR = "sb2_fu_cs_strings"
+
+
+def build_table(table, out_dir, include_draft=False, max_bytes=TABLE_MAX_BYTES):
+    """OpenStarbound onLoad data: {"schema_version":1,"language":..,"assets":{path:[[pointer,en,cs],..]}}.
+    "en" is the guard: the script only replaces a value that still equals it (another mod
+    that changed the text keeps its version). Returns (per_file, written relative paths)."""
+    per_file = {}
+    for asset_path, pointer, en, cs in select_entries(table, include_draft):
+        per_file.setdefault(asset_path, []).append([pointer, en, cs])
+    lang = table.get("language", "cs")
+
+    def dump(assets):
+        return json.dumps({"schema_version": 1, "language": lang, "assets": assets},
+                          ensure_ascii=False, separators=(",", ":"))
+
+    parts = {"translations.json": dump(per_file)}
+    if len(parts["translations.json"].encode("utf-8")) > max_bytes:
+        groups = {}
+        for asset_path, rows in per_file.items():
+            groups.setdefault(asset_path.lstrip("/")[:1].lower() or "_", {})[asset_path] = rows
+        parts = {}
+        for letter, assets in sorted(groups.items()):
+            name = "translations_%s.json" % (letter if letter.isalnum() else "x%02x" % ord(letter))
+            parts[name] = dump(assets)
+        for name, text in parts.items():
+            if len(text.encode("utf-8")) > max_bytes:
+                raise SystemExit(f"{name} is over {max_bytes} bytes; split by a finer key")
+    os.makedirs(os.path.join(out_dir, TABLE_DIR), exist_ok=True)
+    written = []
+    for name, text in parts.items():
+        rel = TABLE_DIR + "/" + name
+        with open(os.path.join(out_dir, rel), "w", encoding="utf-8") as fh:
+            fh.write(text)
+        written.append(rel)
+    return per_file, written
 
 
 def clean_generated(out_dir):
@@ -128,6 +183,14 @@ def load_tables(paths):
 
 
 def main(argv):
+    argv = list(argv)
+    mode = "patch"
+    if "--mode" in argv:
+        i = argv.index("--mode")
+        if i + 1 >= len(argv) or argv[i + 1] not in ("patch", "table"):
+            raise SystemExit("--mode needs patch or table")
+        mode = argv[i + 1]
+        del argv[i:i + 2]
     args = [a for a in argv[1:] if not a.startswith("--")]
     if len(args) < 2:
         print(__doc__)
@@ -136,13 +199,24 @@ def main(argv):
     include_draft = "--include-draft" in argv[1:]
     table = load_tables(table_paths)
     clean_generated(out_dir)
-    per_file = build(table, out_dir, include_draft)
+    os.makedirs(out_dir, exist_ok=True)
+    if mode == "table":
+        per_file, written = build_table(table, out_dir, include_draft)
+        listed = written
+    else:
+        per_file = build(table, out_dir, include_draft)
+        listed = [p.lstrip("/") + ".patch" for p in sorted(per_file)]
     with open(os.path.join(out_dir, GENERATED_MARKER), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(p.lstrip("/") + ".patch" for p in sorted(per_file)))
+        fh.write("\n".join(listed))
     total = sum(len(v) for v in per_file.values())
     all_entries = len(table.get("entries", {}))
-    print(f"patch files: {len(per_file)}  operations: {total}  translated: {total}/{all_entries} ({(100 * total // all_entries) if all_entries else 0}%)"
-          + ("  [draft included]" if include_draft else ""))
+    pct = (100 * total // all_entries) if all_entries else 0
+    tail = "  [draft included]" if include_draft else ""
+    if mode == "table":
+        size = sum(os.path.getsize(os.path.join(out_dir, r)) for r in written)
+        print(f"table files: {len(written)}  assets: {len(per_file)}  entries: {total}  bytes: {size}  translated: {total}/{all_entries} ({pct}%)" + tail)
+    else:
+        print(f"patch files: {len(per_file)}  operations: {total}  translated: {total}/{all_entries} ({pct}%)" + tail)
     return 0
 
 
