@@ -229,7 +229,7 @@ Iné moduly z denníka **nečítajú pre rozhodnutia**. Contract Board (02) a Si
 
 Správy: `sb2.universe.eventLog { filter }` → `{ ok, events, next_before_n, log_uid }` (server), `sb2.host.eventLog` (player host → universe alebo zrkadlo). Odpoveď je obmedzená na 100 záznamov a < 32 KB.
 
-**Implementácia (v0.5):** `sb2.universe.eventLog { since?, before?, limit ≤ 100, prefix? }` → `{ ok = true, disabled, total, records = [ {n,d,t,s,p,c,sub} ... ], log_uid, last }` od najnovšieho, kde `since` je **vrátane** (`n >= since`) a `before` **vylučuje** (`n < before`); jeden záznam: `{ since = n, before = n + 1, limit = 1 }`, strana: `{ before = najstarsie_n, limit }`. Číta hot ring a potom kroniku. `total` = počet čitateľných záznamov. Chyba: `{ ok = false, error = "event.error.bad_request" | "event.error.unavailable" | "event.error.not_admin" }`. Vypnutý denník: `{ ok = true, disabled = true, total = 0, records = {} }`.
+**Implementácia (v0.5):** `sb2.universe.eventLog { since?, before?, limit ≤ 100, prefix? }` → `{ ok = true, disabled, total, records = [ {n,d,t,s,p,c,sub} ... ], log_uid, last, compacted }` (`compacted` = true, ak denník niekedy skompaktoval alebo zahodil záznamy, takže staršia história môže chýbať; číta ho Prehľad bossov v `docs/terminal-ui.md`) od najnovšieho, kde `since` je **vrátane** (`n >= since`) a `before` **vylučuje** (`n < before`); jeden záznam: `{ since = n, before = n + 1, limit = 1 }`, strana: `{ before = najstarsie_n, limit }`. Číta hot ring a potom kroniku. `total` = počet čitateľných záznamov. Chyba: `{ ok = false, error = "event.error.bad_request" | "event.error.unavailable" | "event.error.not_admin" }`. Vypnutý denník: `{ ok = true, disabled = true, total = 0, records = {} }`.
 
 ### 6.2 Zrkadlenie (F4, `sb2_mirror`)
 

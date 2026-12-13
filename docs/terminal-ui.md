@@ -22,6 +22,19 @@ Rozhranie (pevné, implementuje ho `sb2_event_log` / `sb2_universe_host`): `univ
 - Nenainštalovaný denník (správa nie je obsluhovaná, bez `universe` API, vanilla S-B) = stav „Denník nie je dostupný"; `disabled = true` = „Denník je po chybe vypnutý".
 - Mirror `l/<n>` / `lm` panel zatiaľ nečíta (rýchla cesta pre prvú stranu je možné rozšírenie cez `sb2.host.mirrorKeys` s prefixmi `l/`, `lm`).
 
+### Přehled bossů (přepínač v řádku filtrů Deníku)
+
+Tlačítko „bossové“ (vpravo v řádku filtrů) přepne Deník na jeden řádek na bosse; filtry, seznam záznamů a panel příčin se skryjí, objeví se `bossArea` + tlačítko řazení. Mockup: sheet 4, panel 3.
+
+- Data: **jen** záznamy `boss.defeated` z `sb2.universe.eventLog` s `prefix = "boss."` (stránky po 100, nejnovější první, další stránka = `before` = nejstarší `n`; `sb2_boss_overview_view.pageArgs/addPage`, max 10 stránek = 1000 záznamů na otevření) + registr `sb2_boss_registry.config` (jeden boss = jedno `id`, i když má víc typů, např. `ancientguardian`). Nic se neukládá; sestavuje se líně při přepnutí / Refreshi, nikdy v `update()`.
+- Řádek: ikona, jméno (`boss.name.<id>`), původ barevně (`boss.src.<src>`: summon cyan, mission orange, quest yellow, fu green, other gray, commander red; původ z posledního zabití, jinak z registru), počet zabití (`3x`), „první: den N, hráči | poslední: den M, hráči“ (hráči z `sub` `pl:<jméno>`). Nikdy neporažený boss z registru = silueta „? ? ?“ s „zatím neporažen“ (jméno skryté), vždy na konci.
+- Patka (`formulaLabel`): „Poraženo X z Y bossů | zabití: N | nejlepší zabiják: Jan (5)“. Y = počet bossů v registru, X jen z registru (boss, který už v registru není, se zobrazí, ale nepočítá se do X z Y). Zabiják = hráč, který byl v `sub` nejvíc záznamů (shoda = abecedně).
+- Řazení (tlačítko cyklí): počet -> název -> poslední zabití. Bez nového requestu.
+- Ikony: volitelné pole `icon` v položce registru (cesta k `.png`, validované, aditivní; zatím nevyplněné, protože cesty k vanilla/FU assetům nejsou ověřené), jinak `sb2_boss_icon.png`; neporažení `sb2_boss_unknown.png` (generuje `prototypes/sprites/draw_ui.py`). Stav přepínače se ukazuje závorkami v titulku (jako filtry), nové stavy tlačítek nejsou potřeba.
+- Skrytý / nedostupný / vypnutý deník, chyba odpovědi: stejné poznámky jako Deník (`eventlog.hiddenNote`, `unavailable`, `disabled`, `badReply`); chybný registr = `bossov.registryError` + řádek v logu.
+- **Zkrácení deníku:** záznam `boss.defeated` má závažnost 2, takže ho kompakce hot ringu (`hot_segments`) po čase zahodí (zůstávají jen s=3 a jejich příčiny). Server proto v odpovědi `sb2.universe.eventLog` vrací nové pole `compacted` (aditivní; `true`, když deník kdy něco zkompaktoval nebo zahodil). Přehled pak ukáže počty jako `>=N`, patku s poznámkou a první/poslední zabití jsou „nejstarší/nejnovější viděné“. Stejně se označí sběr, který narazil na strop 10 stránek. Limit: `compacted` je hrubý příznak pro celý deník (nezná, zda zahozené záznamy byly bossové), takže po první kompakci jsou počty vždy `>=`; přesná historie bossů by potřebovala povýšení `boss.defeated` na s=3 nebo vlastní trvalý čítač (mimo rozsah, nic nového se neukládá).
+- Test: `mod/tests/sb2_boss_overview_test.lua` (čistá logika), `sb2_terminal_tabs_test.lua` (pane stuby), `sb2_event_log_test.lua` (`compacted`).
+
 ## Test plan (fork build)
 
 1. Terminál: tab row je vidieť, Trh a Frakce fungujú ako predtým, Refresh/Jazyk v riadku záložiek, Seed demo (admin) iba v Trh/Frakce.
@@ -29,3 +42,4 @@ Rozhranie (pevné, implementuje ho `sb2_event_log` / `sb2_universe_host`): `univ
 3. Denník bez nainštalovaného logu: „Deník není dostupný", ostatné záložky nie sú ovplyvnené.
 4. Denník s logom: zoznam, pruhy, filtre, prepínač konvojov, výber riadku = reťaz príčin, Starší, Skrýť denník (prežije reštart, ostatným hráčom nemení nič).
 5. Prepnutie jazyka v každej záložke (en/sk/cs).
+6. Přehled bossů: v Deníku tlačítko „bossové“; bez zabitého bosse jen siluety „? ? ?“; po zabití bosse (`/spawnmonster apeboss`, summon Dreadwing) řádek s počtem, dnem a jménem hráče, patka X z Y; tlačítko řazení cyklí počet/název/poslední; Refresh načte znovu; po „Skrýt deník“ poznámka; zpět přepínačem se vrátí seznam záznamů.

@@ -32,7 +32,8 @@ local function _isStr(v) return type(v) == "string" and v ~= "" end
 
 -- Public API (stable)
 -- Overi tvar configu a vrati index { by_type = {[typ] = entry}, count, by_category = {[cat] = n},
--- categories = {cat = src}, prefixes = {string} }. Entry = { type, kind, id, name_key, category, src }.
+-- categories = {cat = src}, prefixes = {string}, by_id = {[id] = prvy entry boss id}, ids = {id v poradi configu} }.
+-- Entry = { type, kind, id, name_key, category, src, icon? }; `icon` je volitelna cesta k PNG (prehlad bossov).
 function sb2_boss_registry.build(cfg)
   _req(type(cfg) == "table", "root", "must be an object")
   _req(cfg.schema_version == 1, "schema_version", "must be 1")
@@ -50,6 +51,7 @@ function sb2_boss_registry.build(cfg)
   end
   _req(type(cfg.bosses) == "table" and #cfg.bosses > 0, "bosses", "must be a non-empty list")
   local by_type, by_category, count = {}, {}, 0
+  local by_id, ids = {}, {}
   for i = 1, #cfg.bosses do
     local b = cfg.bosses[i]
     local where = "bosses[" .. i .. "]"
@@ -63,12 +65,19 @@ function sb2_boss_registry.build(cfg)
     _req(b.name_key == NAME_PREFIX .. b.id, where .. ".name_key", "must be '" .. NAME_PREFIX .. b.id .. "' (i18n key of the display name)")
     _req(type(b.category) == "string" and cfg.categories[b.category] ~= nil, where .. ".category",
       "must be one of the keys of categories")
+    _req(b.icon == nil or (_isStr(b.icon) and #b.icon <= 128 and b.icon:match("^/.+%.png$") ~= nil), where .. ".icon",
+      "is optional, must be an asset path to a .png starting with '/' (portrait of the boss overview)")
     by_type[b.type] = { type = b.type, kind = b.kind, id = b.id, name_key = b.name_key, category = b.category,
-      src = cfg.categories[b.category] }
+      src = cfg.categories[b.category], icon = b.icon }
+    if by_id[b.id] == nil then  -- jeden boss moze mat viac typov (napr. ancientguardian); prvy zapis urcuje kategoriu
+      by_id[b.id] = by_type[b.type]
+      ids[#ids + 1] = b.id
+    end
     by_category[b.category] = (by_category[b.category] or 0) + 1
     count = count + 1
   end
-  return { by_type = by_type, by_category = by_category, count = count, categories = cfg.categories, prefixes = prefixes }
+  return { by_type = by_type, by_category = by_category, count = count, categories = cfg.categories, prefixes = prefixes,
+    by_id = by_id, ids = ids }
 end
 
 -- Public API (stable)

@@ -314,7 +314,7 @@ function Emit:sync() return self.log:sync() end
 
 -- Public API (stable)
 -- Odpoved na sb2.universe.eventLog: args = { since?, before?, limit?, prefix? }; since inclusive (n >= since),
--- before exclusive (n < before), od najnovsieho. -> { ok, disabled, total, records } | { ok = false, error = i18n key }
+-- before exclusive (n < before), od najnovsieho. -> { ok, disabled, total, records, compacted } | { ok = false, error = i18n key }
 function Emit:reply(args)
   args = args or {}
   if type(args) ~= "table" then return { ok = false, error = sb2_event_emit.ERR_BAD_REQUEST } end
@@ -335,8 +335,12 @@ function Emit:reply(args)
     L:disable("query failed: " .. tostring(recs))
     return { ok = true, disabled = true, total = 0, records = {} }
   end
+  -- compacted: dennik uz niekedy zahodil / skompaktoval zaznamy (hot ring sa otocil), takze starsia historia
+  -- moze chybat (prehlad bossov podla toho ukaze pocty ako ">="); je to hruba, konzervativna informacia
+  local st = L.m.stats
+  local compacted = ((st.compacted or 0) + (st.chronicle_dropped or 0) + (st.damaged_lost or 0)) > 0
   return { ok = true, disabled = false, total = L:count(), records = recs, log_uid = L:logUid(),
-    last = L.m.next_n - 1 }
+    last = L.m.next_n - 1, compacted = compacted }
 end
 
 _G["sb2_event_emit"] = sb2_event_emit

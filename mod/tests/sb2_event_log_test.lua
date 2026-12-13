@@ -362,6 +362,10 @@ local Ey = emit.new({ log = Ly, cfg = base_cfg, factions = fcfg, tfcfg = tfcfg }
 Ey:onDay({ day = 1, actions = { apex = { type = "RAISE_AGGRESSION" } }, faction_state = { factions = {} }, first_event_seq = 1 })
 t.check(not Ly:isEnabled() and count("DISABLED") >= 1, "emitter exception disables the log loudly")
 t.check(Ey:reply({}).disabled == true, "disabled log answers with disabled = true")
+-- reply.compacted: starsia historia mohla byt zahodena (prehlad bossov ukaze pocty ako ">=")
+local Ec = emit.new({ log = L4, cfg = base_cfg, factions = fcfg, tfcfg = tfcfg })
+t.check(Ec:reply({}).compacted == true, "reply reports compacted = true after records were compacted away")
+t.check(Ex:reply({}).compacted == false, "reply reports compacted = false for a log that never compacted")
 
 -- 12) result.notable z kroku stanice
 local mstate = require("sb2_market_state")

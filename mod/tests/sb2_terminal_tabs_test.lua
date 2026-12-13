@@ -130,7 +130,8 @@ fu.assertPresent = function() return true end
 
 -- moduly se registruju ako globaly; require("/scripts/x.lua") v panelu ma byt no-op
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
-  "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view" }) do
+  "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view",
+  "sb2_boss_registry", "sb2_boss_overview_view" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -149,6 +150,12 @@ local log_records = {
   rec(11, 162, "trade.day_summary", 1, { 2 }),
   rec(10, 161, "market.shortage", 2, { "Fenrir", 0.29 }),
 }
+local boss_records = {
+  { n = 30, d = 40, t = "boss.defeated", s = 2, p = { boss = "dreadwing", context = "summon", level = 2, players = 2, system = "1:2:3" }, sub = { "pl:Jan", "pl:Eva" } },
+  { n = 20, d = 30, t = "boss.defeated", s = 2, p = { boss = "bigape", context = "mission", level = 2, players = 1, system = "1:2:3" }, sub = { "pl:Jan" } },
+  { n = 10, d = 20, t = "boss.defeated", s = 2, p = { boss = "bigape", context = "mission", level = 2, players = 1, system = "1:2:3" }, sub = { "pl:Jan" } },
+}
+local boss_compacted = false
 local mirror_ok, log_mode = true, "ok"
 local entity_log, universe_log = {}, {}
 world = { sendEntityMessage = function(target, msg, args)
@@ -164,6 +171,10 @@ universe = { sendServerUniverseMessage = function(msg, args)
   universe_log[#universe_log + 1] = { msg = msg, args = args }
   if log_mode == "unhandled" then return promise(false, "unhandled") end
   if msg ~= "sb2.universe.eventLog" then return promise(false, "unhandled") end
+  if args.prefix == "boss." then
+    if args.before ~= nil then return promise(true, { ok = true, total = 3, records = {}, compacted = boss_compacted }) end
+    return promise(true, { ok = true, disabled = false, total = 3, records = boss_records, compacted = boss_compacted })
+  end
   if args.since ~= nil and args.limit == 1 then
     if args.since == 9 then return promise(true, { ok = true, total = 3, records = { rec(9, 160, "faction.aggression_raised", 2, { "apex", 3 }) } }) end
     return promise(true, { ok = true, total = 3, records = {} })
@@ -220,6 +231,49 @@ pump()
 t.check(#universe_log == n_before, "pane: hidden log makes no requests")
 logToggleHide()
 t.check(prop.sb2_eventlog_hidden == false, "pane: unhide")
+
+-- Prehled bossu: prepinac v zalozke Denik
+local n_logreq = #universe_log
+logToggleBosses()
+pump()
+t.check(visible.bossArea == true and visible.logArea == false and visible.logSort == true and visible.logAll == false,
+  "pane: boss overview toggle swaps the log list for the boss list")
+t.check(universe_log[n_logreq + 1].args.prefix == "boss." and universe_log[n_logreq + 1].args.limit == 100,
+  "pane: boss overview pages the log with prefix boss.")
+local nb = #(lists["bossArea.bossList"] or {})
+t.check(nb == 25, "pane: one row per registry boss (25), got " .. nb)
+t.check(texts["bossArea.bossList.it1.count"] == "2x" and texts["bossArea.bossList.it1.detail"] == "první: den 20, Jan  |  poslední: den 30, Jan",
+  "pane: most defeated boss first with count, first and last kill")
+t.check(texts["bossArea.bossList.it3.name"] == "? ? ?" and texts["bossArea.bossList.it3.detail"] == T("bossov.neverDefeated"),
+  "pane: never defeated boss is a '? ? ?' row")
+t.check(images["bossArea.bossList.it3.icon"] == "/objects/sb2_market/sb2_boss_unknown.png" and images["bossArea.bossList.it1.icon"] == "/objects/sb2_market/sb2_boss_icon.png",
+  "pane: portraits (generic and silhouette)")
+t.check(texts.formulaLabel:find("Poraženo 2 z 25", 1, true) and texts.formulaLabel:find("zabití: 3", 1, true) and texts.formulaLabel:find("Jan (3)", 1, true),
+  "pane: footer defeated of registry, kills and top killer")
+bossSort()
+t.check(texts.logSort == T("bossov.sort.name") and texts["bossArea.bossList.it1.name"] ~= "? ? ?", "pane: sort toggle re-renders without a request")
+local n_req = #universe_log
+refresh()
+pump()
+t.check(#universe_log == n_req + 1, "pane: refresh in boss mode requests the boss pages again")
+boss_compacted = true
+refresh()
+pump()
+t.check(texts.formulaLabel:find(">=3", 1, true) and texts["bossArea.bossList.it1.count"]:find(">=", 1, true), "pane: compacted log marks counts as >=")
+boss_compacted = false
+logToggleHide()
+t.check(texts.statusLabel == T("eventlog.hiddenNote") and #(lists["bossArea.bossList"] or {}) == 1, "pane: hidden log shows the same note in the boss overview")
+logToggleHide()
+log_mode = "unhandled"
+refresh()
+pump()
+t.check(texts.statusLabel == T("eventlog.unavailable"), "pane: unavailable log shows the same note in the boss overview")
+log_mode = "ok"
+logToggleBosses()
+pump()
+t.check(visible.bossArea == false and visible.logArea == true and visible.logAll == true, "pane: toggling back restores the log list")
+refresh()
+pump()
 
 -- bez deniku (sprava nie je obsluzena) a bez universe API: jasny stav "Denik neni dostupny"
 log_mode = "unhandled"

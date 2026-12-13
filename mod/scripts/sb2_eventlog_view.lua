@@ -90,9 +90,11 @@ function sb2_eventlog_view.parseReply(reply)
       and type(r.t) == "string", "eventlog reply: malformed record #" .. i)
     local s = r.s
     if type(s) ~= "number" or s < 1 then s = 1 elseif s > 3 then s = 3 end
-    records[i] = { n = r.n, d = r.d, t = r.t, s = math.floor(s), p = r.p, c = r.c }
+    records[i] = { n = r.n, d = r.d, t = r.t, s = math.floor(s), p = r.p, c = r.c,
+      sub = type(r.sub) == "table" and r.sub or nil }   -- sub: subjekty (hraci "pl:<meno>"), cita prehlad bossov
   end
-  return { disabled = reply.disabled == true, total = tonumber(reply.total) or #records, records = records }
+  return { disabled = reply.disabled == true, total = tonumber(reply.total) or #records, records = records,
+    compacted = reply.compacted == true }
 end
 
 -- Internal: parametre v poradi: pole = ako je, mapa = podla zoradenych klucov (deterministicky)

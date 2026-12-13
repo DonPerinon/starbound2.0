@@ -100,3 +100,53 @@ for level, color in ((1, (120, 124, 136)), (2, (232, 190, 60)), (3, (226, 72, 72
 # Event log row backgrounds (left column, narrower than the 456 px rows)
 write_png(os.path.join(market, "sb2_row_log.png"), 250, 24, row(250, 24, False))
 write_png(os.path.join(market, "sb2_row_log_selected.png"), 250, 24, row(250, 24, True))
+
+
+# Boss overview portraits (16x16): generic boss icon (skull) and the "? ? ?" silhouette of a never defeated boss
+SKULL = (
+    "................",
+    "....xxxxxxxx....",
+    "...xxxxxxxxxx...",
+    "..xxxxxxxxxxxx..",
+    "..xxxxxxxxxxxx..",
+    "..xxooxxxxooxx..",
+    "..xxooxxxxooxx..",
+    "..xxxxxxxxxxxx..",
+    "...xxxxooxxxx...",
+    "....xxxxxxxx....",
+    "....xxxxxxxx....",
+    "....x.x..x.x....",
+    "....x.x..x.x....",
+    "....xxxxxxxx....",
+    "................",
+    "................",
+)
+QUESTION = (
+    "................",
+    "......xxxx......",
+    "....xxxxxxxx....",
+    "....xxx..xxx....",
+    "...........xx...",
+    "..........xxx...",
+    ".........xxx....",
+    "........xxx.....",
+    ".......xxx......",
+    ".......xx.......",
+    ".......xx.......",
+    "................",
+    ".......xx.......",
+    ".......xx.......",
+    "................",
+    "................",
+)
+
+
+def sprite(rows, body, hole):
+    def px(x, y):
+        c = rows[y][x]
+        return body if c == "x" else (hole if c == "o" else (0, 0, 0, 0))
+    return px
+
+
+write_png(os.path.join(market, "sb2_boss_icon.png"), 16, 16, sprite(SKULL, (214, 206, 188, 255), (30, 24, 28, 255)))
+write_png(os.path.join(market, "sb2_boss_unknown.png"), 16, 16, sprite(QUESTION, (84, 90, 110, 255), (0, 0, 0, 0)))

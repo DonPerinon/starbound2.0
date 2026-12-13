@@ -4,7 +4,8 @@
 -- surovy stav, riadky sa stavaju lazy az pri otvoreni/obnoveni pohladu), "convoys" (konvoje
 -- dotykajuce sa stanice z mirror kluca `c/` + dopad na ceny, sb2_convoy_view) a "log" (denik udalosti
 -- z `sb2.universe.eventLog`, sb2_eventlog_view; bez dostupneho serveroveho deniku "Denik nie je
--- dostupny"). Zalozky sa plnia lazy pri otvoreni / obnoveni, nie v update().
+-- dostupny"; prepinac "bossove" v nom ukaze Prehled bossu zo zaznamov `boss.defeated`, sb2_boss_overview_view).
+-- Zalozky sa plnia lazy pri otvoreni / obnoveni, nie v update().
 -- Pyta si riadky od objektu (server) cez entity message, filtruje a formatuje
 -- ich cez sb2_market_view. Read-only, ziadny obchod. Vsetky texty cez sb2_i18n
 -- (jazykove baliky /configs/lang/), tlacidlo langButton prepina jazyk za behu.
@@ -27,6 +28,8 @@ require("/scripts/sb2_faction_panel.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_convoy_view.lua")
 require("/scripts/sb2_eventlog_view.lua")
+require("/scripts/sb2_boss_registry.lua")
+require("/scripts/sb2_boss_overview_view.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -54,6 +57,7 @@ local fac_mirror_seq = nil  -- seq zrkadla, ak je aktualny frakcny pohlad z neho
 local register_args = nil   -- args registracie stanice (odoslu sa po dotaze na zrkadlo)
 local registerWithHost   -- forward declaration (definovana nizsie, volana z onBreakdown)
 local requestLogFirst, safeRenderLog, onLogReply, applyViewVisibility  -- forward declarations (zalozka Denik, tab row)
+local requestBossFirst, onBossReply, applyLogMode  -- forward declarations (Prehled bossu)
 local queued_fn = nil       -- akcia, ktora sa spusti, ked skonci rozpracovany request (prepnutie zalozky pocas loadu)
 local my_station_id, my_info = nil, nil  -- z posledneho breakdownu (stanica tohto terminalu)
 local is_admin = false
@@ -63,6 +67,9 @@ local convoy_lines = {}     -- riadky konvojov (pre convSelected)
 local log_state = { known = {}, filter = "all", show_convoys = false, hidden = false, oldest = nil, total = 0,
   disabled = false, unavailable = false, error_key = nil, more = false, loaded = false, shown = {},
   selected = nil, unresolved = {}, cause_asked = {}, cause_fetches = 0, cause_pending = nil }
+-- Prehled bossu (prepinac v zalozke Denik): zber stran `boss.defeated` (collect), hotovy pohlad (view), zoradenie
+local boss_state = { on = false, sort = "count", collect = nil, view = nil, loaded = false, registry = nil,
+  registry_error = false }
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 
 local function log(msg)
@@ -393,6 +400,7 @@ end
 
 requestLogFirst = function()
   if log_state.hidden then return end
+  if boss_state.on then return requestBossFirst() end   -- Prehled bossu si zbiera vlastne strany
   log_state.known, log_state.oldest, log_state.unresolved, log_state.cause_asked = {}, nil, {}, {}
   log_state.unavailable, log_state.error_key, log_state.disabled, log_state.loaded = false, nil, false, false
   if logSend("logfirst", { limit = math.min(ui.logPageSize, sb2_eventlog_view.MAX_LIMIT) }) then
@@ -484,12 +492,116 @@ local function renderLog()
   renderCause()
 end
 
+-- Internal: Prehled bossu (jeden riadok na bossa); rovnake poznamky ako Denik pri skrytom / nedostupnom / vypnutom logu.
+-- Pohlad sa stavia lazy po dokonceni zberu (onBossReply), tu sa iba zoradi a vykresli.
+local function renderBosses()
+  widget.clearListItems("bossArea.bossList")
+  updateLogTexts()
+  local function note(text)
+    addNoteRow("bossArea.bossList", "name", text)
+    setText("statusLabel", text)
+    setText("formulaLabel", T("eventlog.footer"))
+  end
+  if log_state.hidden then return note(T("eventlog.hiddenNote")) end
+  if log_state.unavailable then return note(T("eventlog.unavailable")) end
+  if log_state.error_key ~= nil then return note(T(log_state.error_key)) end
+  if log_state.disabled then return note(T("eventlog.disabled")) end
+  if boss_state.registry_error then return note(T("bossov.registryError")) end
+  if not boss_state.loaded or boss_state.view == nil then return note(T("market.loading")) end
+  local view = boss_state.view
+  local rows = sb2_boss_overview_view.sorted(view.rows, boss_state.sort, T)
+  for i = 1, #rows do
+    local f = sb2_boss_overview_view.formatRow(rows[i], T, view.truncated)
+    local base = "bossArea.bossList." .. widget.addListItem("bossArea.bossList")
+    widget.setText(base .. ".name", f.name)
+    widget.setText(base .. ".origin", f.origin)
+    widget.setText(base .. ".count", f.count)
+    widget.setText(base .. ".detail", f.detail)
+    pcall(widget.setImage, base .. ".icon", f.icon)
+  end
+  local kills = tostring(view.kills)
+  if view.truncated then kills = T("bossov.atLeast", kills) end
+  setText("statusLabel", T("bossov.status", kills))
+  setText("formulaLabel", sb2_boss_overview_view.footer(view, T))
+end
+
 safeRenderLog = function()
-  local ok, err = pcall(renderLog)
+  local ok, err = pcall(boss_state.on and renderBosses or renderLog)
   if not ok then
     log("event log view failed: " .. tostring(err))
     setText("statusLabel", T("market.error"))
   end
+end
+
+-- Internal: nacita data aktivneho rezimu Deniku (zaznamy / Prehled bossu), ak este nie su
+local function ensureModeData()
+  if log_state.hidden or log_state.unavailable then return end
+  if boss_state.on then
+    if not boss_state.loaded then requestBossFirst() end
+  elseif not log_state.loaded then
+    requestLogFirst()
+  end
+end
+
+requestBossFirst = function()
+  if log_state.hidden then return end
+  boss_state.collect, boss_state.view, boss_state.loaded = sb2_boss_overview_view.newState(), nil, false
+  log_state.unavailable, log_state.error_key, log_state.disabled = false, nil, false
+  if logSend("bossfirst", sb2_boss_overview_view.pageArgs(nil)) then
+    setText("statusLabel", T("market.loading"))
+  else
+    safeRenderLog()
+  end
+end
+
+-- Internal: dokonci zber (registry + agregacia); chyba registra = jasna poznamka, nie pad
+local function finishBosses()
+  if boss_state.registry == nil and not boss_state.registry_error then
+    local ok, reg = pcall(sb2_boss_registry.load)
+    if ok then
+      boss_state.registry = reg
+    else
+      boss_state.registry_error = true
+      log("boss registry failed: " .. tostring(reg))
+      return
+    end
+  end
+  boss_state.view = sb2_boss_overview_view.build(boss_state.registry, boss_state.collect)
+  boss_state.loaded = true
+end
+
+-- Odpoved na stranu zberu: dalsia strana ide hned (bez update polling), po poslednej sa postavi pohlad
+onBossReply = function(kind, reply)
+  local ok, parsed, key = pcall(sb2_eventlog_view.parseReply, reply)
+  local more = false
+  if not ok then
+    log("boss overview reply invalid: " .. tostring(parsed))
+    log_state.error_key = "eventlog.badReply"
+  elseif parsed == nil then
+    log_state.error_key = key
+  elseif parsed.disabled then
+    log_state.disabled = true
+  else
+    local added_ok, added = pcall(sb2_boss_overview_view.addPage, boss_state.collect, parsed)
+    if not added_ok then
+      log("boss overview page failed: " .. tostring(added))
+      log_state.error_key = "eventlog.badReply"
+    else
+      more = added
+    end
+  end
+  if more then
+    if logSend("bossolder", sb2_boss_overview_view.pageArgs(boss_state.collect.oldest)) then return end
+    more = false   -- odoslanie zlyhalo: log_state.unavailable je nastavene, vykresli sa poznamka
+  end
+  if log_state.error_key == nil and not log_state.disabled and not log_state.unavailable then
+    local fok, ferr = pcall(finishBosses)
+    if not fok then
+      log("boss overview failed: " .. tostring(ferr))
+      log_state.error_key = "eventlog.badReply"
+    end
+  end
+  if current_view == "log" then safeRenderLog() end
 end
 
 onLogReply = function(kind, reply)
@@ -528,8 +640,10 @@ updateLogTexts = function()
   setText("logConvoys", log_state.show_convoys and T("eventlog.convoysShown") or T("eventlog.convoysHidden"))
   setText("logHide", log_state.hidden and T("eventlog.hideOn") or T("eventlog.hideOff"))
   setText("logOlder", T("eventlog.older"))
+  setText("logBosses", boss_state.on and T("eventlog.filterActive", T("bossov.toggle")) or T("bossov.toggle"))
+  setText("logSort", T("bossov.sort." .. boss_state.sort))
   pcall(widget.setVisible, "logOlder", current_view == "log" and log_state.more and not log_state.hidden
-    and not log_state.unavailable and log_state.error_key == nil)
+    and not log_state.unavailable and log_state.error_key == nil and not boss_state.on)
 end
 
 function logSelected()
@@ -561,10 +675,24 @@ function logToggleHide()
   log_state.hidden = not log_state.hidden
   local ok, err = pcall(player.setProperty, ui.eventLogHiddenProperty, log_state.hidden)
   if not ok then log("cannot store " .. ui.eventLogHiddenProperty .. ": " .. tostring(err)) end
-  if not log_state.hidden and not log_state.loaded and not log_state.unavailable and pending == nil then
-    requestLogFirst()
-  end
+  if not log_state.hidden and pending == nil then ensureModeData() end
   safeRenderLog()
+end
+
+-- Prepinac Prehled bossu v zalozke Denik; data sa dotiahnu lazy (pocas rozpracovaneho requestu az po nom)
+function logToggleBosses()
+  boss_state.on = not boss_state.on
+  applyLogMode()
+  updateLogTexts()
+  safeRenderLog()
+  if pending ~= nil then queued_fn = ensureModeData else ensureModeData() end
+end
+
+-- Zoradenie Prehledu bossu: pocet -> nazov -> posledne porazenie; bez noveho requestu
+function bossSort()
+  boss_state.sort = sb2_boss_overview_view.nextSort(boss_state.sort)
+  updateLogTexts()
+  if boss_state.on then safeRenderLog() end
 end
 
 function logOlder()
@@ -585,8 +713,21 @@ local VIEW_WIDGETS = {
   convoys = { "convTradeLabel", "convHdrId", "convHdrRoute", "convHdrCargo", "convHdrStatus", "convHdrArrive",
     "convArea", "impactHeader", "impactArea", "formulaLabel" },
   log = { "logAll", "logMarket", "logFactions", "logBounty", "logConvoys", "logHide", "logArea", "causeHeader",
-    "causeLabel", "formulaLabel" },
+    "causeLabel", "formulaLabel", "logBosses", "bossArea", "logSort" },
 }
+
+-- Internal: v rezime Prehled bossu sa filtre, zoznam zaznamov a panel pricin skryju, ukaze sa bossArea + zoradenie
+applyLogMode = function()
+  if current_view ~= "log" then return end
+  local boss = boss_state.on
+  for _, name in ipairs({ "logAll", "logMarket", "logFactions", "logBounty", "logConvoys", "logArea", "causeHeader",
+    "causeLabel" }) do
+    pcall(widget.setVisible, name, not boss)
+  end
+  pcall(widget.setVisible, "bossArea", boss)
+  pcall(widget.setVisible, "logSort", boss)
+  pcall(widget.setVisible, "logOlder", log_state.more and not log_state.hidden and not boss)
+end
 
 -- Internal: tlacidlo aktivnej zalozky ma svetlejsi obrazok; bez widget.setButtonImages sa aktivna
 -- zalozka oznaci zatvorkami v texte (nikdy ticho bez vyznacenia)
@@ -609,10 +750,11 @@ applyViewVisibility = function()
   for i = 1, #shown do widget.setVisible(shown[i], true) end
   widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
   if current_view == "log" then
-    widget.setVisible("logOlder", log_state.more and not log_state.hidden)
+    widget.setVisible("logOlder", log_state.more and not log_state.hidden and not boss_state.on)
   else
     widget.setVisible("logOlder", false)
   end
+  applyLogMode()
 end
 
 -- Internal: naplni zalozku po prepnuti (cache hned, data lazy)
@@ -627,7 +769,7 @@ local function enterView()
     requestBreakdown()   -- stanica + dopad na ceny; po odpovedi (onBreakdown) nasleduje zrkadlo konvojov
   else
     safeRenderLog()
-    if not log_state.loaded and not log_state.hidden and not log_state.unavailable then requestLogFirst() end
+    ensureModeData()
   end
 end
 
@@ -687,7 +829,7 @@ function update(dt)
       log("convoy mirror request failed: " .. tostring(promise:error()))
       if current_view == "convoys" then safeRenderConvoys() end
       return
-    elseif kind == "logfirst" or kind == "logolder" then
+    elseif kind == "logfirst" or kind == "logolder" or kind == "bossfirst" or kind == "bossolder" then
       -- sprava nie je obsluzena (denik nie je nainstalovany / vanilla S-B cesta) -> jasny stav, nie error
       log_state.unavailable = true
       log("event log request failed: " .. tostring(promise:error()))
@@ -733,6 +875,9 @@ function update(dt)
     return
   elseif kind == "logfirst" or kind == "logolder" or kind == "logcause" then
     onLogReply(kind, promise:result())
+    return
+  elseif kind == "bossfirst" or kind == "bossolder" then
+    onBossReply(kind, promise:result())
     return
   end
   if kind == "mirrorfactions" then
