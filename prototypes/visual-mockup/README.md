@@ -54,3 +54,8 @@ default `C:/Users/rasti/fu_unpacked`).
 
 Tretí sheet `sb2_mockup_sheet_3.png` („siete gangov“, `docs/gang-networks.md`) má obrazovky 31–33 (spis gangu
 a mapa území v záložke Gangy, odhalený šéf na nástenke) a infografiku 34 o slabnutí gangu.
+
+Štvrtý sheet `sb2_mockup_sheet_4.png` („bossovia v denníku“, `docs/bosses.md`, `docs/event-log.md`, fork F11/F12) má
+obrazovky 41–43 (porážky bossov v záložke Deník podľa `sb2_market_pane.config`, veliteľ Major Kruul s boss barom pre
+NPC, návrh Prehľadu bossov) a infografiku 44 o toku od hooku `entityDeath` po Deník. Portréty bossov sú vanilla akčné
+figúrky, FU bossovia z ich spritov.

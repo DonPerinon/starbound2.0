@@ -191,6 +191,11 @@ class Shot:
         self.base = base.convert("RGBA")
         self.texts = []
         self.marks = []
+        self.top = []      # (art, x, y, texts): popups drawn over the labels below them
+
+    def overlay(self, im, x, y, texts):
+        """Art plus its own labels above everything else (texts as (x, y, s, col)), e.g. a tooltip over a list."""
+        self.top.append((im, int(x), int(y), texts))
 
     def paste(self, im, x, y):
         x, y = int(x), int(y)
@@ -241,6 +246,12 @@ class Shot:
                     for dy in range(-b, b + 1, max(1, b)):
                         d.text((pos[0] + dx, pos[1] + dy), s, font=font(size * SCALE), fill=(0, 0, 0))
             d.text(pos, s, font=font(size * SCALE), fill=col)
+        for im, x, y, texts in self.top:
+            big.alpha_composite(im.resize((im.size[0] * SCALE, im.size[1] * SCALE), Image.NEAREST), (x * SCALE, y * SCALE))
+            d = ImageDraw.Draw(big)
+            d.fontmode = "1"
+            for tx, ty, s, col in texts:
+                d.text((round(tx * SCALE), round(ty * SCALE)), s, font=font(8 * SCALE), fill=col)
         return big
 
     def render_native(self):
@@ -255,6 +266,12 @@ class Shot:
                     for dy in (-1, 0, 1):
                         d.text((round(x) + dx, round(y) + dy), s, font=font(size), fill=(0, 0, 0))
             d.text((round(x), round(y)), s, font=font(size), fill=col)
+        for im, x, y, texts in self.top:
+            out.alpha_composite(im, (x, y))
+            d = ImageDraw.Draw(out)
+            d.fontmode = "1"
+            for tx, ty, s, col in texts:
+                d.text((round(tx), round(ty)), s, font=font(8), fill=col)
         return out
 
 
@@ -2126,6 +2143,410 @@ def sheet(shots, screens=None, title="Starbound 2.0 – mockupy v0.5+", subtitle
     return im
 
 
+# ------------------------------------------------- sheet 4: boss kills in the log --
+LOG_TABS = ["Trh", "Frakce", "Konvoje", "Deník"]
+CTX = {"velitel": (196, 150, 246), "summon": GOLD, "mise": TEAL, "fu": ORANGE}
+FITS = []   # (label, text, width, limit) collected for the overflow check
+
+
+def fit(label, s, limit, size=8):
+    """Overflow guard for labels with a fixed box (logTextWidth, columns)."""
+    w = tw(s, size)
+    if w > limit:
+        FITS.append((label, s, w, limit))
+    return s
+
+
+def sb2_pane(shot, x, y, station, day, active="Deník"):
+    """sb2_market pane as laid out in sb2_market_pane.config (488x324): sb2_tab row at gui y 288,
+    Refresh / Lang next to it; screen y = pane top + 324 - gui y - height."""
+    shot.paste(img("objects/sb2_market/sb2_market_bg.png"), x, y)
+    shot.paste(img("objects/sb2_market/sb2_market_icon.png"), x + 4, y + 3)
+    w = shot.text(x + 24, y + 7, "SB2 Market", WHITE)
+    shot.text(x + 24 + w + 8, y + 7, "%s  ·  den %d" % (station, day), SUB)
+    close_x(shot, x + 488 - 16, y + 5)
+    for i, t in enumerate(LOG_TABS):
+        on = t == active
+        tx = x + 10 + 78 * i
+        shot.paste(img("objects/sb2_market/sb2_tab%s.png" % ("_active" if on else "")), tx, y + 22)
+        shot.text(tx + 38, y + 26, t, WHITE if on else SUB, anchor="m")
+    sb2_button(shot, x + 330, y + 22, 60, "Obnovit", col=SUB)
+    sb2_button(shot, x + 392, y + 22, 60, "Jazyk: CS", col=SUB)
+
+
+def log_filters(shot, x, y, bosses=False):
+    """Filter row at gui y 254 (logAll .. logConvoys) plus the proposed 'Přehled bossů' toggle."""
+    for cap, bx, bw in (("vše", 10, 60), ("trh", 72, 60), ("frakce", 134, 60), ("bounty", 196, 60),
+                        ("konvoje: skryté", 258, 120)):
+        on = cap == "vše" and not bosses
+        sb2_button(shot, x + bx, y + 56, bw, cap, "_press" if on else "", WHITE if on else SUB)
+    sb2_button(shot, x + 382, y + 56, 92, "Přehled bossů", "_press" if bosses else "", GOLD if bosses else SUB)
+
+
+def top_tooltip(shot, x, y, lines, w=None):
+    """tooltip() drawn as an overlay, so the list labels under it do not show through."""
+    w = w or max(tw(s) for s, _ in lines) + 14
+    h = 10 * len(lines) + 8
+    box = Image.new("RGBA", (w, h), (18, 18, 30, 255))
+    dd = ImageDraw.Draw(box)
+    dd.rectangle([0, 0, w - 1, h - 1], outline=(118, 122, 160, 255))
+    dd.rectangle([1, 1, w - 2, 1], fill=(60, 62, 90, 255))
+    shot.overlay(box, x, y, [(x + 7, y + 5 + 10 * i, s, c) for i, (s, c) in enumerate(lines)])
+
+
+def af_icon(name):
+    """Vanilla action figure object sprite (24x24), the game's own boss thumbnails."""
+    return object_sprite("objects/actionfigure/%s/%saf.object" % (name, name))[0]
+
+
+def thumb(rel, size=24, frame_name=None):
+    """Boss sprite without an action figure (FU bosses): trimmed and boxed down to size."""
+    im = trimmed(frame(rel, frame_name))
+    k = min(size / im.size[0], size / im.size[1])
+    return im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.BOX)
+
+
+def boss_portrait(shot, im, x, y, w=28, h=28, unknown=False):
+    shot.paste(stretch(img(BB + "portrait_bg.png"), w, h, 3, 3, 3, 3), x, y)
+    if unknown:
+        sil = Image.new("RGBA", im.size, (14, 14, 30, 255))
+        sil.putalpha(im.split()[3])
+        im = sil
+    shot.paste(im, x + (w - im.size[0]) // 2, y + (h - im.size[1]) // 2)
+    if unknown:
+        shot.text(x + w / 2, y + h / 2 - 4, "?", (150, 150, 190), size=10, anchor="m")
+
+
+def log_row(shot, x, y, day, sev, cat, ctx, s_, selected=False, head_only=False):
+    """One logList member: sb2_row_log bg 250x24, stripe at [1, 0], head (grey) and label."""
+    bg = img("objects/sb2_market/sb2_row_log%s.png" % ("_selected" if selected else ""))
+    stripe = img("objects/sb2_market/sb2_stripe_%d.png" % sev)
+    if head_only:
+        bg, stripe = bg.crop((0, 0, 250, 21)), stripe.crop((0, 0, 3, 21))
+    shot.paste(bg, x, y)
+    shot.paste(stripe, x + 1, y)
+    parts = [("den %d  " % day, DIM), (cat, SEV[sev] if sev > 1 else SUB)]
+    if ctx:
+        parts.append(("  " + ctx, MUTE))
+    shot.runs(x + 8, y + 3, parts)
+    if not head_only:
+        shot.text(x + 8, y + 13, fit("row", s_, 238), WHITE)
+
+
+def scene_boss_log():
+    shot = ship_scene(cam=40)
+    me = humanoid("human", "male", "male3", 2, 3, chest="human/human-tier3", legs="human/human-tier3")
+    place_figure(shot, me, 370, shot.floor)
+    hud(shot)
+    x, y = 76, 30
+    sb2_pane(shot, x, y, "Fenrir hub", 168)
+    shot.mark(1, x + 244 + 38, y + 46)
+    log_filters(shot, x, y)
+    ev = [(168, 3, "BOSS", "velitel", "Major Kruul poražen (Gamma, Miro, Vela)"),
+          (168, 2, "FRAKCE", "", "Apex: agrese 2/5 (padl velitel)"),
+          (167, 2, "BOSS", "privolaný", "Kostěný drak poražen (Gamma, Vela)"),
+          (166, 2, "TRH", "", "Nedostatek léků na Fenrir hubu"),
+          (165, 3, "BOSS", "mise", "Kluex Avatar poražen (Miro)"),
+          (164, 2, "BOSS", "FU", "Shoggoth poražen (Gamma, Miro, Vela)"),
+          (163, 1, "BOSS", "FU, 5. porážka", "Warbot poražen (Miro)"),
+          (162, 2, "BOSS", "quest", "Dreadwing poražen (Vela)")]
+    lx, ly = x + 8, y + 76                       # logArea rect [8, 52, 272, 248]
+    for i, (day, sev, cat, ctx, s_) in enumerate(ev):
+        log_row(shot, lx, ly + i * 25, day, sev, cat, ctx, s_, selected=i == 2, head_only=i == 7)
+    vscroll(shot, lx + 252, ly, 196, 0.0, 0.3)
+    shot.mark(2, lx - 6, ly + 12)                 # commander, s3
+    shot.mark(3, lx - 6, ly + 2 * 25 + 12)        # summon, s2
+    shot.mark(4, lx - 6, ly + 5 * 25 + 12)        # FU co-op kill
+    # Kluex hover tooltip: mission context
+    cursor(shot, lx + 120, ly + 4 * 25 + 14)
+    top_tooltip(shot, lx + 112, ly + 4 * 25 + 26, [("Kluex Avatar  ·  úroveň 4", TEAL),
+                                                ("poražen - mise Avianů", WHITE),
+                                                ("první porážka v galaxii: kronika", GOLD),
+                                                ("hráč: Miro", SUB)], w=150)
+    shot.mark(5, lx + 112 + 150, ly + 4 * 25 + 30)
+    # detail of the selected record (causeHeader [284, 248], causeLabel [284, 232], wrap 190)
+    rx, rw = x + 284, 190
+    shot.text(rx, y + 76, "PROČ SE TO STALO", TEAL)
+    shot.text(rx + rw, y + 76, "#2211", MUTE, anchor="r")
+    py_ = y + 88
+    boss_portrait(shot, af_icon("bonedragon"), rx, py_)
+    shot.text(rx + 34, py_ + 1, "Kostěný drak poražen", GOLD)
+    shot.text(rx + 34, py_ + 11, fit("ctx", "- privolán (Decoy Princess)", rw - 34), WHITE)
+    shot.text(rx + 34, py_ + 21, "Gamma IV, Fenrir systém", SUB)
+    shot.mark(6, rx + rw + 4, py_ + 6)
+    dy = py_ + 34
+    for parts in ([("úroveň ", SUB), ("6", WHITE), ("   HP ", SUB), ("×1,5", GOLD), (" (2 hráči)", SUB)],
+                  [("hráči: ", SUB), ("Gamma, Vela", WHITE)],
+                  [("příčina: ", SUB), ("žádná, summon hráče", WHITE)],
+                  [("dopad: ", SUB), ("frakce beze změny", WHITE)]):
+        shot.runs(rx, dy, parts)
+        dy += 10
+    dy += 2
+    shot.paste(row_bg(rw, 22, False), rx, dy)
+    shot.rect(rx + 1, dy + 1, 2, 20, fill=GOLD + (255,))
+    shot.runs(rx + 7, dy + 3, [("PŘEHLED BOSSŮ  ", TEAL), ("4. porážka", GOLD)])
+    shot.text(rx + 7, dy + 12, "první: den 121 (Gamma)", WHITE)
+    shot.mark(7, rx + rw + 4, dy + 10)
+    dy += 28
+    shot.text(rx, dy, "KONTEXT ZÁZNAMU", TEAL)
+    dy += 11
+    for tag, col, s_ in (("velitel", CTX["velitel"], "válka Apex × Floran, s 3"),
+                         ("summon", CTX["summon"], "privolán objektem, s 2"),
+                         ("mise", CTX["mise"], "mise Avianů, 1. porážka s 3"),
+                         ("FU", CTX["fu"], "divočina / dungeon, s 1-2")):
+        shot.rect(rx, dy + 2, 3, 3, fill=col + (255,))
+        shot.text(rx + 7, dy, tag, col)
+        shot.text(rx + 50, dy, fit("ctx2", s_, rw - 50), WHITE)
+        dy += 10
+    shot.mark(8, rx + rw + 4, dy - 30)
+    # bottom row: logOlder [10, 32], logHide [352, 32] (wide)
+    sb2_button(shot, x + 10, y + 278, 60, "Starší")
+    sb2_button(shot, x + 352, y + 278, 120, "Skrýt deník: NE")
+    shot.runs(x + 76, y + 282, [("Kronika: ", SUB), ("1 204 událostí", WHITE), ("   bossové: ", SUB),
+                                ("23 porážek", WHITE), ("   0,5 / 4 MB", SUB)])
+    return shot
+
+
+def kruul_fig(facing=1):
+    """Major Kruul: vanilla Apex commander uniform + navy trousers + beret, so he stands out from his escort."""
+    fig = humanoid("apex", "male", "1", 3, 1, chest="apex/apexcommander", legs="apex/apexnavy", emote="annoyed.1")
+    fig = fig.copy()
+    fig.alpha_composite(frame(HATS + "beret/head.png", "normal"))
+    return fig.transpose(Image.FLIP_LEFT_RIGHT) if facing < 0 else fig
+
+
+def scene_commander_bar():
+    shot = planet((96, 120, 170), (206, 178, 150))
+    ground = 40
+    gy = ground * 8
+    fill_tiles(shot, "dirt", 0, ground, 80, 46, top_mod="grassy")
+    place_object(shot, "objects/apex/sandbags/sandbags.object", 52 * 8, gy)
+    place_object(shot, find_object("flagapex"), 69 * 8, gy)
+    place_object(shot, find_object("metalbarrel1"), 73 * 8, gy)
+    coop_party(shot, gy, (13 * 8, 19 * 8, 25 * 8))
+    officer = lambda **k: humanoid("apex", k.get("g", "male"), "1", k.get("b", 1), 1, chest="apex/apexofficer",
+                                   legs="apex/apexofficer", facing=-1, armor_hue=250)
+    place_figure(shot, officer(), 48 * 8, gy)
+    place_figure(shot, officer(g="female", b=2), 58 * 8, gy)
+    kruul = kruul_fig(-1)
+    kx = 62 * 8
+    place_figure(shot, kruul, kx, gy)
+    # beam-out shimmer reserved for the retreat at 15 %: hinted with the vanilla warp frame, faint
+    bullet_im = img("projectiles/guns/bullets/standardbullet/standardbullet.png")
+    for bxx, byy in ((240, gy - 22), (300, gy - 20), (360, gy - 23), (430, gy - 21)):
+        shot.paste(bullet_im, bxx, byy)
+    for bxx, byy in ((330, gy - 24), (280, gy - 22)):
+        shot.paste(bullet_im.transpose(Image.FLIP_LEFT_RIGHT), bxx, byy)
+    hud(shot, hp=0.47, chat=[("[SB2]", "Major Kruul (velitel Apexů) vstoupil do boje", (200, 160, 250)),
+                             ("[SB2]", "3 hráči: HP ×2,0, ústup pod 0,15 HP", WHITE)], chat_bottom=H - 84)
+    # F11: specialDamageBar for an NPC (vanilla art, interface.config offsets, name above with border)
+    boss_bar(shot, "Major Kruul", 0.41)
+    tick = W // 2 - 157 + int(314 * 0.15)
+    shot.rect(tick, H - 32, 1, 11, fill=(255, 214, 92, 255))
+    shot.text(tick, H - 20, "ústup 0,15", GOLD, size=7, anchor="m")
+    tx, ty = quest_tracker(shot, "Velitel války: Major Kruul",
+                           [("- Poraz velitele Apexů", WHITE), ("- Válka Apex × Floran, 6. den", SUB)], 0.0)
+    shot.mark(1, W // 2 + 172, H - 28)
+    shot.mark(2, kx + 12, gy - 54)
+    shot.mark(3, tick - 40, H - 16)
+    shot.mark(4, 31 * 8, gy - 30)
+    shot.mark(5, 8, H - 112)
+    shot.mark(6, W - 25 - 140, 43)
+    return shot
+
+
+FU_BOSS = "monsters/boss/"
+
+
+def scene_boss_trophies():
+    shot = ship_scene(cam=40)
+    hud(shot)
+    x, y = 76, 30
+    sb2_pane(shot, x, y, "Fenrir hub", 168)
+    log_filters(shot, x, y, bosses=True)
+    stamp(shot, x + 382 + 20, y + 72, "NÁVRH", GOLD)
+    shot.mark(1, x + 382 + 92 + 6, y + 60)
+    cols = [("boss", 44), ("poraženo", 196), ("první porážka", 252), ("naposledy", 358)]
+    for c, cx in cols:
+        shot.text(x + 8 + cx, y + 90, c, TEAL)
+    rows = [(af_icon("bonedragon"), "Kostěný drak", "vanilla · mise Glitchů, summon", "summon", 4,
+             ("den 121", "Gamma"), ("den 167", "Gamma, Vela"), False),
+            (af_icon("shockhoppermki"), "Shockhopper MK I", "vanilla · quest, summon", "summon", 3,
+             ("den 98", "Gamma"), ("den 159", "Miro"), False),
+            (af_icon("kluexavatar"), "Kluex Avatar", "vanilla · mise Avianů", "mise", 1,
+             ("den 165", "Miro"), ("den 165", "Miro"), False),
+            (thumb(FU_BOSS + "shoggoth/parts/shoggothchest.png"), "Shoggoth", "FU · divočina, dungeon", "fu", 2,
+             ("den 150", "Vela"), ("den 164", "Gamma, Miro, Vela"), False),
+            (bust(kruul_fig(), 1.0, 22, 22), "Major Kruul", "velitel Apexů · válka", "velitel", 1,
+             ("den 168", "Gamma, Miro, Vela"), ("den 168", "bez ústupu"), False),
+            (thumb(FU_BOSS + "eyeboss/parts/eye.png", 22), "? ? ?", "vanilla · finále", "mise", 0,
+             None, None, True)]
+    ry = y + 101
+    for i, (icon, name, kind, ctx, n, first, last, unknown) in enumerate(rows):
+        shot.paste(row_bg(456, 28, i == 0), x + 8, ry)
+        shot.rect(x + 9, ry + 1, 2, 26, fill=(MUTE if unknown else CTX[ctx]) + (255,))
+        boss_portrait(shot, icon, x + 14, ry, 26, 28, unknown=unknown)
+        shot.text(x + 52, ry + 5, name, MUTE if unknown else WHITE)
+        shot.text(x + 52, ry + 16, fit("kind", kind, 140), SUB)
+        if unknown:
+            shot.text(x + 204, ry + 10, "-", MUTE)
+            shot.text(x + 260, ry + 10, "zatím neporažen", MUTE)
+        else:
+            shot.text(x + 204, ry + 8, "×%d" % n, GOLD, size=10)
+            for (d_, who), cx in ((first, 260), (last, 366)):
+                shot.text(x + cx, ry + 5, d_, WHITE)
+                shot.text(x + cx, ry + 16, fit("who", who, 100), SUB)
+        ry += 29
+    shot.mark(2, x + 6, y + 101 + 14)
+    shot.mark(3, x + 236, y + 101 + 10)
+    shot.mark(4, x + 342, y + 101 + 3 * 29 + 10)
+    shot.mark(5, x + 6, y + 101 + 5 * 29 + 14)
+    sb2_button(shot, x + 10, y + 278, 84, "Řadit: počet", col=SUB)
+    shot.runs(x + 102, y + 282, [("Poraženo ", SUB), ("9 z 24", WHITE), (" bossů   porážek ", SUB), ("18", WHITE),
+                                ("   nejvíc: ", SUB), ("Gamma (11)", GOLD)])
+    shot.text(x + 10, y + 300, "zdroj: boss.defeated v deníku + sb2_boss_state.stats, nic nového se neukládá",
+              MUTE)
+    shot.mark(6, x + 476, y + 302)
+    return shot
+
+
+def draw_boss_flow(fig, d):
+    f, fb, fs, ft = sfont(25), sfont(28, True), sfont(23), sfont(44, True)
+    d.text((70, 40), "Ako sa zabitie bossa dostane do denníka", font=ft, fill=INK)
+    d.text((70, 100), "fork F12 entityDeath + F11 boss bar  ·  docs/bosses.md 3.3, 4.4  ·  docs/event-log.md 2, 6",
+           font=f, fill=INK_DIM)
+
+    def box(x, y, w, h, title, lines, col, n=None):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=14, fill=(22, 25, 35), outline=col, width=3)
+        d.rounded_rectangle([x, y, x + w, y + 50], radius=14, fill=col)
+        d.rectangle([x, y + 36, x + w, y + 50], fill=col)
+        d.text((x + 16, y + 9), title, font=fb, fill=(16, 16, 22))
+        ly = y + 64
+        for line in lines:
+            d.text((x + 16, ly), line, font=fs, fill=(206, 210, 224) if not line.startswith("  ") else INK_DIM)
+            ly += 34
+        if n:
+            fig.mark(n, x + w - 4, y + 4)
+
+    def arrow(x0, y0, x1, y1, col=INK_DIM, lab=None):
+        d.line([x0, y0, x1, y1], fill=col, width=5)
+        if x1 != x0:
+            s = 1 if x1 > x0 else -1
+            d.polygon([(x1, y1), (x1 - 18 * s, y1 - 12), (x1 - 18 * s, y1 + 12)], fill=col)
+        else:
+            s = 1 if y1 > y0 else -1
+            d.polygon([(x1, y1), (x1 - 12, y1 - 18 * s), (x1 + 12, y1 - 18 * s)], fill=col)
+        if lab:
+            d.text(((x0 + x1) / 2 - fs.getlength(lab) / 2, min(y0, y1) - 36), lab, font=fs, fill=col)
+
+    bw, gap = 400, 72
+    xs = [70 + i * (bw + gap) for i in range(4)]
+    y1, h1 = 170, 270
+    y2, h2 = 630, 270
+    box(xs[0], y1, bw, h1, "1  Monštrum / NPC zomrie", [
+        "kdekoľvek: planéta, misia,", "  inštancia, dungeon", "smrť, nie despawn ani útek",
+        "aj misijní bossovia vanilla", "  (Kluex, Ruin, drak, ...)"], (120, 140, 200), 1)
+    box(xs[1], y1, bw, h1, "2  World skript: entityDeath", [
+        "fork F12, 1 callback na svet", "  (nie skript v každom bossovi)",
+        "entityId, typ, úroveň,", "útočníci, pozícia"], (90, 190, 170), 2)
+    # decision
+    cx, cy = xs[2] + bw // 2, y1 + h1 // 2
+    r = 128
+    d.polygon([(cx, cy - r), (cx + r + 70, cy), (cx, cy + r), (cx - r - 70, cy)], fill=(22, 25, 35),
+              outline=GOLD, width=3)
+    for i, (t_, fnt, col) in enumerate((("Je to boss?", fb, GOLD), ("typ v sb2_bosses", fs, INK),
+                                        ("config: tracked", fs, INK), ("vanilla + FU, JSON", fs, INK_DIM))):
+        d.text((cx - fnt.getlength(t_) / 2, cy - 68 + i * 34), t_, font=fnt, fill=col)
+    fig.mark(3, cx + r + 20, cy - 60)
+    box(xs[3], y1, bw, h1, "4  Report zo sveta", [
+        "report_id = boss:<svet>:<id>", "kontext: summon / misia /", "  divočina / veliteľ",
+        "hráči = útočníci + okruh", "outbox hráča (ako bounty)"], (240, 170, 70), 4)
+    arrow(xs[0] + bw + 8, y1 + h1 // 2, xs[1] - 8, y1 + h1 // 2)
+    arrow(xs[1] + bw + 8, y1 + h1 // 2, cx - r - 74, y1 + h1 // 2)
+    arrow(cx + r + 74, y1 + h1 // 2, xs[3] - 8, y1 + h1 // 2, GREEN, "áno")
+    # no branch
+    d.line([cx, cy + r + 6, cx, cy + r + 40], fill=(150, 90, 90), width=5)
+    d.text((cx + 14, cy + r + 4), "nie", font=fs, fill=(230, 120, 110))
+    nb = cy + r + 40
+    d.rounded_rectangle([cx - 190, nb, cx + 190, nb + 80], radius=12, fill=(40, 26, 30),
+                        outline=(150, 90, 90), width=2)
+    d.text((cx - 174, nb + 8), "ignorovať: 1 lookup v tabuľke", font=fs, fill=INK)
+    d.text((cx - 174, nb + 42), "bežné monštrá nič nestoja", font=fs, fill=INK_DIM)
+    # row 2, right to left
+    box(xs[3], y2, bw, h2, "5  Universe host", [
+        "dedupe podľa report_id", "co-op: 3 hráči pošlú,", "  zapíše sa 1 záznam",
+        "denný strop, stats.defeated", "prvé zabitie typu = s 3"], (200, 110, 220), 5)
+    box(xs[2], y2, bw, h2, "6  Denník: boss.defeated", [
+        "s 3: veliteľ, 1. porážka", "s 2: summon, FU boss", "s 1: opakovaný FU boss",
+        "c = vojna / zákazka / nájazd", "sub = pl:<hráč> × max 3"], (230, 96, 86), 6)
+    box(xs[1], y2, bw, h2, "7  Zrkadlo klientom", [
+        "F4 mirror l/<n>, lm", "eventual consistency", "hráči bez hostiteľa", "  vidia rovnaký riadok"],
+        (120, 200, 255), 7)
+    box(xs[0], y2, bw, h2, "8  Deník a Prehľad bossov", [
+        "terminál sb2_market", "riadok, pruh, detail", "Prehľad bossov (návrh)",
+        "  = agregácia záznamov"], (120, 226, 110), 8)
+    arrow(xs[3] + bw // 2, y1 + h1 + 8, xs[3] + bw // 2, y2 - 8)
+    arrow(xs[3] - 8, y2 + h2 // 2, xs[2] + bw + 8, y2 + h2 // 2)
+    arrow(xs[2] - 8, y2 + h2 // 2, xs[1] + bw + 8, y2 + h2 // 2)
+    arrow(xs[1] - 8, y2 + h2 // 2, xs[0] + bw + 8, y2 + h2 // 2)
+    d.text((70, 966), "F11 (boss bar pre NPC) je iba UI v boji: veliteľ vyzerá ako boss, do denníka nič "
+                      "nepridáva.", font=fs, fill=INK_DIM)
+    d.text((70, 1006), "Bez F12 (vanilla / S-B): iba summon cez encounter stagehand (polling HP 1 Hz); "
+                       "misijní a FU bossovia by sa nezapísali.", font=fs, fill=INK_DIM)
+
+
+def scene_boss_flow():
+    return Figure(draw_boss_flow)
+
+
+SCREENS4 = [
+    ("41_boss_log", "Deník: porážky bossov medzi udalosťami", "docs/event-log.md 2–3, docs/bosses.md 4.4  ·  F12",
+     scene_boss_log, [
+        ("Záložka Deník", "Rozloženie podľa sb2_market_pane.config: záložky sb2_tab, filtre, logList 250x24 so "
+                          "šedou hlavičkou, Starší a Skrýt dole."),
+        ("Veliteľ (s 3)", "Major Kruul, červený pruh: porážka veliteľa mení vojnu, preto kronika; co-op zabitie "
+                          "vypíše troch hráčov."),
+        ("Privolaný boss (s 2)", "Kostený drak zo summonu, zlatý pruh; vybraný riadok."),
+        ("FU boss", "Shoggoth z FU v divočine, traja hráči = jeden záznam. Opakovaný Warbot je už iba s 1 (šedý)."),
+        ("Misijný boss", "Tooltip pri Kluexovi: kontext mise Avianov; prvá porážka v galaxii ide do kroniky."),
+        ("Detail záznamu", "Portrét z vanilla akčnej figúrky, kontext „privolán (Decoy Princess)“, svet, úroveň, "
+                           "HP násobok a hráči. Portrét je návrh, dnešný causeLabel je iba text."),
+        ("Väzba na Prehľad", "Koľkatá porážka a kto bol prvý; počíta sa zo záznamov a stats."),
+        ("Kontext záznamu", "Ako sa líši veta a závažnosť: veliteľ, summon, misia, FU boss."),
+    ]),
+    ("42_commander_bar", "Veliteľ vojny v boji s boss barom", "docs/bosses.md 3.2.1  ·  fork F11", scene_commander_bar, [
+        ("Boss bar pre NPC (F11)", "Vanilla specialDamageBar s menom „Major Kruul“; dnes ho majú iba monštrá. "
+                                   "Pozícia podľa interface.config: dole v strede, nie hore."),
+        ("Veliteľ sb2_commander", "Vanilla uniforma Apex commander s baretkou, eskorta dvoch dôstojníkov "
+                                  "vo farbe frakcie, vlajka Apex pri pieskových vreciach."),
+        ("Ústup pri 15 %", "Značka na bare (návrh): pod 15 % HP sa veliteľ odteleportuje, výsledok escaped "
+                           "a polovičný efekt."),
+        ("Co-op", "Traja hráči v boji: HP ×2,0; denník neskôr vypíše všetkých troch."),
+        ("Chat", "Oznámenie vstupu veliteľa a co-op násobku, i18n; náhrada za bar bez F11."),
+        ("Zákazka", "Vanilla quest tracker bounty arcu Veliteľ vojny."),
+    ]),
+    ("43_boss_trophies", "Prehľad bossov (trofeje)", "NÁVRH  ·  odvodené z denníka, bez nového úložiska",
+     scene_boss_trophies, [
+        ("Prepínač", "Nové tlačidlo „Přehled bossů“ v rade filtrov Deníku (návrh, nie je v pane configu)."),
+        ("Riadok bossa", "Portrét (vanilla akčná figúrka, FU sprite, veliteľ ako NPC), pôvod a farba kontextu."),
+        ("Počet porážok", "Z sb2_boss_state.stats.defeated (už navrhnuté v bosses.md 4.3)."),
+        ("Prvá a posledná", "Prvá porážka je s 3, takže prežije kompakciu denníka; posledná z hot ringu."),
+        ("Neporazení", "Silueta s otáznikom, meno skryté, kým ho niekto neporazí (Heart of Ruin)."),
+        ("Zdroj dát", "Iba agregácia boss.defeated a stats; žiadny nový perzistentný kľúč."),
+    ]),
+    ("44_boss_flow", "Tok: od smrti bossa po Deník", "fork F12 entityDeath  ·  infografika", scene_boss_flow, [
+        ("Smrť", "Každá smrť monštra alebo NPC, aj v misiách a dungeonoch; despawn sa nepočíta."),
+        ("Hook F12", "Jeden world callback entityDeath vo forku namiesto skriptu v každom bossovi."),
+        ("Je to boss?", "Typ v sb2_bosses.config (tracked, vanilla + FU, data-driven); ostatné sa zahodia."),
+        ("Report", "report_id = boss:<svet>:<entity>, kontext a hráči; cez outbox ako bounty report."),
+        ("Dedupe", "Universe host zapíše co-op zabitie raz; denný strop a štatistika."),
+        ("Záznam", "boss.defeated so závažnosťou podľa kontextu a príčinami (vojna, zákazka)."),
+        ("Zrkadlo", "F4 mirror, eventual consistency pre všetkých hráčov."),
+        ("Deník", "Riadok, detail a Prehľad bossov v termináli."),
+    ]),
+]
+
+
 if __name__ == "__main__":
     if not os.path.exists(FONT_PATH):
         sys.exit("hobo.ttf not found in %s (pass the unpacked vanilla assets path)" % ASSETS)
@@ -2152,4 +2573,15 @@ if __name__ == "__main__":
     sheet(shots3, SCREENS3, "Starbound 2.0 – siete gangov",
           "Gangy s poručíkmi a šéfom, intel ako fog of war, dôsledky na cenách a konvojoch; reálne vanilla assety "
           "a art terminálu sb2_market, text vo fonte hobo.").save(os.path.join(OUT, "sb2_mockup_sheet_3.png"))
+    shots4 = []
+    for name, _, _, fn, _ in SCREENS4:
+        shot = fn()
+        save(shot, name)
+        shots4.append(shot)
+    sheet(shots4, SCREENS4, "Starbound 2.0 – bossovia v denníku",
+          "Každé zabitie bossa (vanilla misie, summon, FU, velitelia) do denníka galaxie cez fork hook entityDeath "
+          "(F12) a boss bar pre NPC (F11); reálne assety vanilla a FU, text vo fonte hobo.").save(
+        os.path.join(OUT, "sb2_mockup_sheet_4.png"))
+    for label, s_, w_, lim in FITS:
+        print("OVERFLOW %s: %r %d > %d" % (label, s_, w_, lim))
     print("ok")
