@@ -9,6 +9,9 @@
 --    na svete hraca (sb2_agent_relay) a raz ponukne server-u migraciu S-B stavu (iba hostitel,
 --    iba ked mod storage este nema stav). Spravy panelu odpovedaju reason "use_universe":
 --    pane ich posle serveru sama (sb2_market_pane).
+--    Co-op zrkadlo (F4, sb2_mirror): server posiela `sb2.mirror.*` broadcast; host ho drzi v pamati
+--    (klientska cache, nic nezapisuje na server) a panelu ho vydava na `sb2.host.mirror`. Diera v seq
+--    = resync cez universe.sendServerUniverseMessage. Bez F4 / na vanille sa nic nedeje.
 --  * "probing": prvych par sekund po init, kym odpovie server (universe.sendServerUniverseMessage
 --    status); bez odpovede do probe_timeout_seconds nastupi standalone.
 -- Vsetka logika je v sb2_host_core / sb2_agent_relay (testovane standalone); tento subor je
@@ -32,6 +35,7 @@ local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_host_core = sb2_load("sb2_host_core")
 local sb2_agent_relay = sb2_load("sb2_agent_relay")
+local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_fu_check = sb2_load("sb2_fu_check")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
@@ -44,6 +48,8 @@ local cfg, ctx = nil, nil
 local init_error = nil
 local promise, promise_id = nil, nil
 local probe, migrate_promise = nil, nil
+local mirror_client = nil -- sb2_mirror klient (iba keby cfg.mirror_enabled); aktivny az v standby
+local mirror_promise = nil
 
 local function log(msg, level)
   if level == "error" then sb.logError(msg)
@@ -80,6 +86,51 @@ local function guarded(name, fn)
     end
     return reply
   end)
+end
+
+-- Internal: handlery `sb2.mirror.*` (broadcast servera) a `sb2.host.mirror` (pane). Chyba v
+-- handleri sa zaloguje, nikdy nezhodi host.
+local function setupMirror()
+  mirror_client = sb2_mirror.newClient({ log = log, cooldown_seconds = cfg.mirror_resync_cooldown_seconds,
+    initial_wait_seconds = cfg.mirror_initial_wait_seconds })
+  local MIRROR = sb2_host_protocol.MIRROR
+  local function handler(method)
+    return function(_, _, args)
+      local ok, err = pcall(function() mirror_client[method](mirror_client, args) end)
+      if not ok then log("[SB2] host: mirror " .. method .. " failed: " .. tostring(err), "error") end
+    end
+  end
+  message.setHandler(MIRROR.full, handler("onFull"))
+  message.setHandler(MIRROR.delta, handler("onDelta"))
+  message.setHandler(MIRROR.reset, handler("onReset"))
+  message.setHandler(sb2_host_protocol.MSG.mirror, function(_, _, args)
+    if mode ~= "standby" then return { ok = false, reason = "no_mirror" } end
+    local ok, v = pcall(function() return mirror_client:view(type(args) == "table" and args.station_id or nil) end)
+    if ok then return v end
+    log("[SB2] host: mirror view failed: " .. tostring(v), "error")
+    return { ok = false, reason = "error" }
+  end)
+end
+
+-- Internal: resync request mirror klienta (diera v seq, chyba prvy snapshot); odpoved sa spracuje v mirrorStep
+local function mirrorStep(dt)
+  if mirror_promise ~= nil then
+    if mirror_promise:finished() then
+      local p = mirror_promise
+      mirror_promise = nil
+      if p:succeeded() then mirror_client:onResyncReply(true, p:result()) else mirror_client:onResyncReply(false, p:error()) end
+    end
+    return
+  end
+  local req = mirror_client:poll(dt)
+  if req == nil then return end
+  local id = nil
+  if type(universe.connectionId) == "function" then
+    local ok, v = pcall(universe.connectionId)
+    if ok and type(v) == "number" then id = v end
+  end
+  mirror_promise = universe.sendServerUniverseMessage(UMSG.mirrorResync,
+    { client_id = id, reason = req.reason, seq = req.seq, epoch = req.epoch })
 end
 
 -- Internal: S-B host (standalone)
@@ -139,6 +190,11 @@ local function enterStandby(status)
     .. ", backend " .. tostring(status.backend) .. ", state " .. tostring(status.host_state)
     .. "), player host in standby: no clock, no S-B state, agent relay only")
   if status.awaiting_migration then offerMigration() end
+  -- server ma F4 zrkadlo (status.mirror) a klient ho vie prijat -> sledovat snapshot
+  if mirror_client ~= nil and type(status.mirror) == "table" and universeApi() then
+    mirror_client:arm()
+    log("[SB2] host: server mirror available (v" .. tostring(status.mirror.version) .. ", seq " .. tostring(status.mirror.seq) .. ")")
+  end
 end
 
 -- Internal: odpoved servera na probe (status)
@@ -183,6 +239,13 @@ local function standbyStep(dt)
       if pr:succeeded() then relay:onResponse(id, true, pr:result()) else relay:onResponse(id, false, pr:error()) end
     end
   end
+  if mirror_client ~= nil then
+    local mok, merr = pcall(mirrorStep, dt)
+    if not mok then
+      mirror_promise = nil
+      log("[SB2] host: mirror step failed: " .. tostring(merr), "warn")
+    end
+  end
   local req = relay:poll(dt, worldKey())
   if req ~= nil then
     if req.via == "universe" then
@@ -203,6 +266,13 @@ function init()
   guarded(sb2_host_protocol.MSG.register, function(args) return host:registerStation(args) end)
   guarded(sb2_host_protocol.MSG.status, function(args) return host:statusReply(args.station_id) end)
   guarded(sb2_host_protocol.MSG.factions, function() return host:factionsView() end)
+  if ok and cfg.mirror_enabled == true then
+    local mok, merr = pcall(setupMirror)
+    if not mok then
+      mirror_client = nil
+      log("[SB2] host: mirror disabled, setup failed: " .. tostring(merr), "warn")
+    end
+  end
   if not ok then
     mode = "failed"
     init_error = tostring(err)

@@ -6,6 +6,9 @@
 -- ich cez sb2_market_view. Read-only, ziadny obchod. Vsetky texty cez sb2_i18n
 -- (jazykove baliky /configs/lang/), tlacidlo langButton prepina jazyk za behu.
 -- Used by: sb2_market_pane.config
+-- Co-op zrkadlo (sb2_mirror): frakcny pohlad a riadok stavu hosta sa najprv pytaju lokalnej cache
+-- player hosta (`sb2.host.mirror`, okamzite, bez cesty na server); ked zrkadlo nie je ok
+-- (vanilla, ziadny snapshot, diera), pokracuje povodna request cesta.
 -- Performance: update() iba polluje jeden RpcPromise, inak nic
 -- Lua 5.1 striktne.
 
@@ -41,6 +44,8 @@ local auto_refresh_in = nil  -- sekundy do automatickeho obnovenia po registraci
 local auto_refresh_left = 3  -- najviac tolko automatickych obnoveni
 local pending_args = nil  -- args posledneho host requestu (pre presmerovanie na server)
 local rerouted = false    -- host request uz bol presmerovany na universe host (jednorazovo)
+local fac_mirror_seq = nil  -- seq zrkadla, ak je aktualny frakcny pohlad z neho (inak nil)
+local register_args = nil   -- args registracie stanice (odoslu sa po dotaze na zrkadlo)
 local registerWithHost   -- forward declaration (definovana nizsie, volana z onBreakdown)
 
 local function log(msg)
@@ -78,8 +83,10 @@ local function rerouteToUniverse(kind, reply)
 end
 
 local function requestFactions()
-  -- najprv host (realny stav); ak nebezi alebo nema stanice, objekt (demo z Seed demo)
-  sendHost("hostfactions", MSG.factions, nil)
+  -- najprv zrkadlo (lokalna cache, okamzite); potom host (realny stav); ak nebezi alebo nema
+  -- stanice, objekt (demo z Seed demo)
+  pending = world.sendEntityMessage(player.id(), MSG.mirror, {})
+  pending_kind = "mirrorfactions"
   setText("statusLabel", T("market.loading"))
 end
 
@@ -107,7 +114,8 @@ local function renderFactions()
   end
   setText("reasonLabel", T("factionpanel.selectHint"))
   setText("statusLabel", T("factionpanel.status", fac_data.day, #r.systems + r.hidden.systems,
-    #r.blockades + r.hidden.blockades, #r.wars + r.hidden.wars))
+    #r.blockades + r.hidden.blockades, #r.wars + r.hidden.wars)
+    .. (fac_mirror_seq and ("  |  " .. T("factionpanel.mirror", fac_mirror_seq)) or ""))
   if r.skipped_stations > 0 then log("faction view: " .. r.skipped_stations .. " influence records for unknown stations") end
 end
 
@@ -137,6 +145,7 @@ local function onFactions(result)
     return
   end
   fac_data = { state = result.state, stations = result.stations, day = result.day }
+  fac_mirror_seq = result.source == "mirror" and result.seq or nil
   safeRenderFactions()
 end
 
@@ -225,7 +234,10 @@ registerWithHost = function(station_id, info)
   local args = { station_id = station_id, info = {} }
   for k, v in pairs(type(info) == "table" and info or {}) do args.info[k] = v end
   args.info.world_coords = args.info.world_coords or systemCoords()
-  sendHost("register", MSG.register, args)
+  register_args = args
+  -- najprv zrkadlo: ak server stanicu uz pozna, riadok stavu je hned; register ide hned potom
+  pending = world.sendEntityMessage(player.id(), MSG.mirror, { station_id = station_id })
+  pending_kind = "mirrorhost"
 end
 
 -- Internal: nastavi vsetky staticke texty podla aktivneho jazyka
@@ -278,7 +290,13 @@ function update(dt)
   local promise, kind = pending, pending_kind
   pending, pending_kind = nil, nil
   if not promise:succeeded() then
-    if kind == "register" then
+    if kind == "mirrorfactions" then
+      sendHost("hostfactions", MSG.factions, nil)  -- host nema zrkadlo (vanilla / stary engine)
+      return
+    elseif kind == "mirrorhost" then
+      sendHost("register", MSG.register, register_args)
+      return
+    elseif kind == "register" then
       host_line = T("market.hostOff")   -- host skript nebezi (patch player.config nenacitany?)
       log("host register failed: " .. tostring(promise:error()))
       if current_view == "market" then render() end
@@ -291,6 +309,24 @@ function update(dt)
     end
     setText("statusLabel", T("market.error"))
     log("entity message failed: " .. tostring(promise:error()))
+    return
+  end
+  if kind == "mirrorfactions" then
+    local reply = promise:result()
+    if type(reply) == "table" and reply.ok == true and type(reply.stations) == "table" and #reply.stations > 0 then
+      onFactions(reply)
+    else
+      sendHost("hostfactions", MSG.factions, nil)  -- zrkadlo nie je pripravene: request cesta
+    end
+    return
+  elseif kind == "mirrorhost" then
+    local reply = promise:result()
+    local st = type(reply) == "table" and reply.ok == true and reply.station or nil
+    if type(st) == "table" and st.registered then
+      host_line = st.snapshot_day ~= nil and T("market.hostLine", st.day, st.snapshot_day) or T("market.hostLineNone", st.day)
+      if current_view == "market" then render() end
+    end
+    sendHost("register", MSG.register, register_args)
     return
   end
   if (kind == "register" or kind == "hostfactions") and rerouteToUniverse(kind, promise:result()) then return end
