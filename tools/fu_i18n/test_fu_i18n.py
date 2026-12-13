@@ -114,6 +114,129 @@ def check_two_tables(tmp):
     assert keys == {"/items/b.item|/shortdescription"}, keys
 
 
+def check_table_mode(tmp):
+    """--mode table: compact data, no patches, FONT_SAFE applied, split by letter, marker cleanup."""
+    def entry(en, cs, status="draft"):
+        return {"en": en, "cs": cs, "status": status}
+    table = {"schema_version": 1, "language": "cs", "entries": {
+        "/items/a.item|/shortdescription": entry("^orange;Ore^reset;", "^orange;Ruda „x“ – a…^reset;"),
+        "/items/a.item|/a~1b/0": entry("Slash", "Lomítko"),
+        "/zeta/b.object|/description": entry("B", "Be"),
+        "/zeta/c.object|/description": entry("C", "Ce", "todo"),
+        "/zeta/d.object|/description": entry("^red;D", "D"),   # tag mismatch: skipped
+    }}
+    tpath = os.path.join(tmp, "table_mode.json")
+    json.dump(table, open(tpath, "w", encoding="utf-8"), ensure_ascii=False)
+    out_dir = os.path.join(tmp, "mod_table")
+    os.makedirs(os.path.join(out_dir, "items"))
+    old = os.path.join(out_dir, "items", "a.item.patch")      # a previous patch build
+    open(old, "w").write("[]")
+    open(os.path.join(out_dir, ".generated_by_sb2_fu_i18n"), "w").write("items/a.item.patch")
+    # draft is not emitted without --include-draft
+    out = run(os.path.join(HERE, "build_patches.py"), tpath, out_dir, "--mode", "table")
+    assert "entries: 0" in out, out
+    out = run(os.path.join(HERE, "build_patches.py"), tpath, out_dir, "--include-draft", "--mode", "table")
+    assert "table files: 1  assets: 2  entries: 3" in out, out
+    assert not os.path.exists(old), "old patch must be removed in table mode"
+    assert not any(f.endswith(".patch") for _, _, fs in os.walk(out_dir) for f in fs)
+    data = json.load(open(os.path.join(out_dir, "sb2_fu_cs_strings", "translations.json"), encoding="utf-8"))
+    assert data["schema_version"] == 1 and data["language"] == "cs"
+    rows = data["assets"]["/items/a.item"]
+    assert ["/shortdescription", "^orange;Ore^reset;", '^orange;Ruda "x" - a...^reset;'] in rows, rows
+    assert ["/a~1b/0", "Slash", "Lomítko"] in rows
+    # back to patch mode removes the table; patch mode is unchanged
+    out = run(os.path.join(HERE, "build_patches.py"), tpath, out_dir, "--include-draft")
+    assert "patch files: 2" in out, out
+    assert not os.path.exists(os.path.join(out_dir, "sb2_fu_cs_strings", "translations.json"))
+    # split by first letter when over the size limit
+    from build_patches import build_table, load_tables
+    split_dir = os.path.join(tmp, "mod_split")
+    _, written = build_table(load_tables([tpath]), split_dir, True, max_bytes=200)
+    assert sorted(written) == ["sb2_fu_cs_strings/translations_i.json", "sb2_fu_cs_strings/translations_z.json"], written
+
+
+def check_onload_lua(tmp):
+    """Run the postLoad script under Lua 5.1 (lupa) against a mock of `assets` and `sb`."""
+    try:
+        from lupa.lua51 import LuaRuntime
+    except ImportError:
+        print("  lupa lua51 missing: onLoad Lua test skipped")
+        return
+    rt = LuaRuntime(unpack_returned_tuples=True)
+    script = os.path.join(HERE, "..", "..", "mod_fu_cs", "scripts", "assets", "sb2_fu_cs_onload.lua")
+    rt.execute("SB2_FU_CS_TEST = true")
+    run_fn = rt.eval("function(src) return loadstring(src, 'onload')() end")(open(script, encoding="utf-8").read())
+    rt.globals().SB2_RUN = run_fn
+    assert run_fn is not None, "test hook did not return run()"
+    harness = rt.execute(r"""
+      local run = SB2_RUN
+      local H = {logs = {}, store = {}, added = {}, erased = {}}
+      local function t(x) return x end
+      H.store["/items/a.item"] = {shortdescription = "^orange;Ore^reset;", ["a/b"] = {"Slash", "Keep"},
+        nested = {name = "Old"}, tilde = {["x~y"] = "Tilde"}}
+      H.store["/items/changed.item"] = {shortdescription = "Edited by another mod"}
+      H.store["/items/glyph.item"] = {description = "Cost \238\128\128 fuel"}
+      H.store["/bad.item"] = "boom"
+      H.data = {schema_version = 1, language = "cs", assets = {
+        ["/items/a.item"] = {
+          {"/shortdescription", "^orange;Ore^reset;", "^orange;Ruda^reset;"},
+          {"/a~1b/0", "Slash", "Lom\195\173tko"},
+          {"/a~1b/1", "Nope", "never"},
+          {"/nested/name", "Old", "Nov\195\169"},
+          {"/tilde/x~0y", "Tilde", "Vlnka"},
+          {"/gone/value", "x", "y"},
+          {"/nested/missing", "x", "y"},
+          "malformed"},
+        ["/items/changed.item"] = {{"/shortdescription", "Original", "P\197\153eklad"}},
+        ["/items/glyph.item"] = {{"/description", "Cost \238\128\128 fuel", "Cena \238\128\128 palivo"}},
+        ["/items/absent.item"] = {{"/description", "x", "y"}},
+        ["/bad.item"] = {{"/description", "x", "y"}}}}
+      local assets = {
+        scan = function(prefix, suffix) return {"/sb2_fu_cs_strings/translations.json"} end,
+        json = function(path)
+          if path == "/sb2_fu_cs_strings/translations.json" then return H.data end
+          if path == "/bad.item" then error("cannot parse") end
+          return H.store[path]
+        end,
+        exists = function(path) return path == "/sb2_fu_cs_strings/translations.json" or H.store[path] ~= nil end,
+        erase = function(path) H.erased[#H.erased + 1] = path return true end,
+        add = function(path, doc) H.added[path] = doc end,
+      }
+      local sb = {
+        logInfo = function(fmt, ...) H.logs[#H.logs + 1] = string.format(fmt, ...) end,
+        logError = function(fmt, ...) H.logs[#H.logs + 1] = "ERR " .. string.format(fmt, ...) end,
+      }
+      H.stats = run(assets, sb)
+      return H
+    """)
+    H = harness
+    a = H.added["/items/a.item"]
+    assert a.shortdescription == "^orange;Ruda^reset;"          # colour tags survive
+    assert a["a/b"][1] == "Lomítko" and a["a/b"][2] == "Keep"   # ~1 escape, array index 0 -> 1
+    assert a.nested.name == "Nové" and a.tilde["x~y"] == "Vlnka"   # ~0 escape
+    glyph = H.added["/items/glyph.item"].description
+    assert "\ue000" in glyph and "Cena" in glyph, repr(glyph)   # PUA glyph kept
+    assert "/items/changed.item" not in H.added                 # English changed: left alone
+    assert "/items/absent.item" not in H.added and "/bad.item" not in H.added
+    st = H.stats
+    assert (st.assets, st.applied, st.changed, st.noAsset, st.failed) == (2, 5, 2, 1, 1), dict(st)
+    assert st.missing == 3 and len(H.logs) == 1 and H.logs[1].startswith("[SB2_FU_CS] onLoad: 2 assets, 5 strings"), list(H.logs.values())
+    assert sorted(H.erased.values()) == ["/items/a.item", "/items/glyph.item"]   # erase before add: no double patches
+    # a broken data file must not crash the load
+    out = rt.execute(r"""
+      local run = SB2_RUN
+      local logs = {}
+      local assets = {scan = function() return {"/sb2_fu_cs_strings/translations.json"} end,
+        json = function() error("parse error") end, exists = function() return true end}
+      local sb = {logInfo = function(f, ...) logs[#logs + 1] = string.format(f, ...) end,
+                  logError = function(f, ...) logs[#logs + 1] = "ERR " .. string.format(f, ...) end}
+      local st = run(assets, sb)
+      return st.failed, logs[1]
+    """)
+    assert out[0] == 1 and out[1].startswith("ERR"), out
+    print("  onLoad Lua: pointer setter, guards, escapes, tags, glyphs OK")
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="fu_i18n_")
     check_lenient_parser(tmp)
@@ -121,6 +244,8 @@ def main():
     check_placeholders_skipped()
     check_walk_rules()
     check_two_tables(tmp)
+    check_table_mode(tmp)
+    check_onload_lua(tmp)
     table = os.path.join(tmp, "table.json")
     out = run(os.path.join(HERE, "extract_strings.py"), os.path.join(HERE, "fixture"), table, "--source", "fixture@1")
     assert "strings: 5" in out, out

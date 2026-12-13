@@ -91,6 +91,34 @@ FU má rádovo desaťtisíce textov. Preklad ide po vrstvách, každá vrstva je
 2. Licencia FU dovoľuje preklady ako patch mody (bežná prax), ale companion mod nesmie obsahovať FU assety samotné; preto sa commitujú iba `.patch` súbory a tabuľka s textami. Overiť pri prvom release.
 3. Koľko prekladateľov a ako riešiť konflikty v jednej JSON tabuľke: na začiatok jeden súbor, pri viacerých ľuďoch rozdelenie podľa priečinkov FU.
 
+### 9.1 Varianta pre OpenStarbound: postLoad skript namiesto patchov (zadanie 05)
+
+Stav: implementované, čaká na in-game test (2026-12-13).
+
+- **Dva módy buildu**: `build_patches.py ... [--mode patch|table]`. `patch` (predvolený) je dnešných ~25 500 `.patch`
+  súborov a funguje na vanille aj OSB. `table` patche negeneruje (a staré zmaže cez marker) a zapíše dáta
+  `sb2_fu_cs_strings/translations*.json`: `{"schema_version":1,"language":"cs","assets":{"/cesta":[["/pointer","en","cs"],...]}}`.
+  Rovnaký výber (`select_entries`): stav podľa `--include-draft`, kontrola značiek `^color;` a PUA glyfov, `FONT_SAFE` náhrada
+  („ “ – … na ASCII). Súbor sa rozdelí podľa prvého písmena cesty (`translations_<c>.json`), ak presiahne 16 MiB.
+- **Skript** `mod_fu_cs/scripts/assets/sb2_fu_cs_onload.lua` je `scripts.postLoad` v `_metadata`, takže beží po všetkých
+  zdrojoch vrátane FU. Pre každý asset z dát: `assets.json(path)`, pre každý riadok nájde cieľ cez JSON pointer
+  (`~1`, `~0`, index poľa od 0) a zmení ho **iba ak cieľ existuje a jeho hodnota sa stále rovná anglickému zdroju**; inak riadok
+  preskočí a započíta. Chyba v jednom assete (pcall) nezhodí načítanie. Na konci jeden riadok v logu, bez logovania po položkách.
+- **Koexistencia s patchmi (rozhodnuté)**: mód `table` negeneruje patche, preto sa nič nepoužije dvakrát a mod je menší.
+  Skript sa pri `patch` builde sám vypne (nenájde `translations*.json`, zapíše riadok a skončí). Dôvod proti
+  „oboje a idempotentný skript“: patch by hodnotu prepísal skôr, než skript uvidí anglický zdroj, takže guard
+  „hodnota sa rovná en“ by všetko preskočil, a mod by niesol 25 000 súborov zbytočne. Cena: `table` build na vanille
+  nepreloží nič; build sa vyberá podľa enginu, na ktorom hráč hrá.
+- **Zistenie z kódu OSB (`StarAssets.cpp`)**: `assets.json` vracia asset s už aplikovanými patchmi, ale deskriptor assetu si
+  drží zoznam patchov, takže holé `assets.add` by ich po načítaní aplikovalo druhýkrát. Skript preto volá `assets.erase(path)`
+  a až potom `assets.add(path, doc)`. Pole/objekt sa pri `add` zachová (typehint v metatabuľke), `null` tiež.
+- **KI-003 (texty natvrdo v Lua FU), iba zistenie, neimplementované**: `assets.add(path, "<string>")` zapíše bajty
+  presne ako dané, takže `assets.add("/zb/...lua", text)` by (po `erase`) nahradilo skript bez kópie v `mod_fu_cs/zb/`.
+  Z kódu to vyzerá možné; v hre neoverené. Kópie by sa dali generovať z originálu a `ui.config`.
+- **Veľkosť (plná draft zostava, 123 889 záznamov)**: patch mód 25 491 súborov, 19,5 MB (bez straty na klastroch FS);
+  table mód 16 súborov, 17,4 MB (najväčší `translations_o.json` 8,6 MB). Dáta nesú aj anglický zdroj kvôli guardu.
+- **Čas štartu**: OSB loguje `Took N seconds to run postLoad scripts` pre náš mod; autor porovná s patch buildom.
+
 ## Status
 
 - **Verzia**: v1 draft
