@@ -1,0 +1,10 @@
+{
+  "input" : [
+    { "item" : "ironbar", "count" : 10 },
+    { "item" : "copperbar", "count" : 5 },
+    { "item" : "smallbattery", "count" : 1 }
+  ],
+  "duration" : 5,
+  "output" : { "item" : "sb2_ironbeacon", "count" : 1 },
+  "groups" : [ "craftinganvil2", "all" ]
+}

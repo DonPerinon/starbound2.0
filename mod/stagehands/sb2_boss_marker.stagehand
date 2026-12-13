@@ -1,0 +1,7 @@
+{
+  "type" : "sb2_boss_marker",
+  "keepAlive" : true,
+  "scripts" : ["/scripts/sb2_boss_marker.lua"],
+  "scriptDelta" : 0,
+  "broadcastArea" : [-5, -5, 5, 5]
+}

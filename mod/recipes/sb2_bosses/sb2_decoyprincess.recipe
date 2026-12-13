@@ -1,0 +1,10 @@
+{
+  "input" : [
+    { "item" : "durasteelbar", "count" : 8 },
+    { "item" : "silk", "count" : 10 },
+    { "item" : "goldbar", "count" : 6 }
+  ],
+  "duration" : 10,
+  "output" : { "item" : "sb2_decoyprincess", "count" : 1 },
+  "groups" : [ "craftinganvil3", "all" ]
+}

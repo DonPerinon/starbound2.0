@@ -1,0 +1,7 @@
+{
+  "type" : "sb2_boss_encounter",
+  "keepAlive" : true,
+  "scripts" : ["/scripts/sb2_boss_encounter.lua"],
+  "scriptDelta" : 60,
+  "broadcastArea" : [-5, -5, 5, 5]
+}

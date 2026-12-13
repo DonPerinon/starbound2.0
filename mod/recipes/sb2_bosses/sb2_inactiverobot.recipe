@@ -1,0 +1,10 @@
+{
+  "input" : [
+    { "item" : "titaniumbar", "count" : 10 },
+    { "item" : "circuitboard", "count" : 3 },
+    { "item" : "battery", "count" : 2 }
+  ],
+  "duration" : 8,
+  "output" : { "item" : "sb2_inactiverobot", "count" : 1 },
+  "groups" : [ "craftinganvil3", "all" ]
+}

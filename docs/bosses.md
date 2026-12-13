@@ -1,6 +1,6 @@
 # Bossovia – Design Document (návrat beta bossov + bossovia viazaní na systémy)
 
-> **Stav:** design v1 draft (2026-12-13), bez kódu. Vznikol z rozhodnutia autora vo `docs/vision.md` („Systémy aj obsah, vanilla-like“, 2026-12-13): mod robí aj vlastný obsah, v štýle a sile vanilla/FU, prednostne naviazaný na systémy modu. Autor chce späť bossov z beta éry a bossov spätých so systémami (frakcie, bounty, nájazdy, denník udalostí).
+> **Stav:** design v1 draft (2026-12-13); summon bossovia v0.5 implementovaní, viď sekcia 11. Vznikol z rozhodnutia autora vo `docs/vision.md` („Systémy aj obsah, vanilla-like“, 2026-12-13): mod robí aj vlastný obsah, v štýle a sile vanilla/FU, prednostne naviazaný na systémy modu. Autor chce späť bossov z beta éry a bossov spätých so systémami (frakcie, bounty, nájazdy, denník udalostí).
 
 Súvisiace: `docs/bounty-integration.md` (zákazky, report, efekty cez FIS, sekcia 11), `docs/event-log.md` (formát udalostí, register typov), `docs/influence-system.md` (vplyv, vojny, R1–R6), `docs/engine-fork.md` (sekcia 3), `docs/raids.md` (píše sa paralelne, nájazdy; tu iba rozhranie), `prototypes/visual-mockup/09_raid_warning.png` (boss ako veliteľ nájazdu „Major Kruul“).
 
@@ -447,10 +447,86 @@ Pôvodné znenie otázok:
 
 ---
 
+## 11. Implementácia v0.5 (funkcia 26, summon bossovia)
+
+> **Stav:** implementované 2026-12-13, nespustené v hre. Rozsah: tri summon objekty, encounter stagehand, odmeny, recepty, config. NPC velitelia, `war_commander`, `raid_commander` a `sb2_boss_state` na serveri **nie sú** súčasťou (iný balík práce). Rozhodnutia autora z časti 9 sú zapracované.
+
+### 11.1 Súbory
+
+| Súbor | Úloha |
+|---|---|
+| `mod/configs/sb2_bosses.config` | dáta (schema 1): limity, co-op, bossovia, kontexty; validuje `sb2_boss_config` |
+| `mod/scripts/sb2_boss_config.lua` | načítanie a validácia (chyba s názvom poľa, `level.max <= 10.4`, overrides nesmú meniť `level`/`uniqueId`) |
+| `mod/scripts/sb2_boss_logic.lua` | čistá logika: level z threatu, co-op HP, poradie odmietnutí, parametre spawnu, stavový automat súboja, report, odmeny |
+| `mod/scripts/sb2_boss_say.lua` | lokalizované radio správy hráčovi zo servera (jazyk cez existujúci `sb2.merchant.language`) |
+| `mod/scripts/sb2_boss_summon.lua` | skript summon objektov (`init`/`update`/`onInteraction`) |
+| `mod/scripts/sb2_boss_encounter.lua` + `mod/stagehands/sb2_boss_encounter.stagehand` | súboj: spawn, sledovanie 1 Hz, odmeny, report, upratanie |
+| `mod/scripts/sb2_boss_marker.lua` + `mod/stagehands/sb2_boss_marker.stagehand` | nosič `uniqueId` (`bosshoverposition`), odstrániteľný správou |
+| `mod/objects/sb2_bosses/{sb2_ironbeacon,sb2_inactiverobot,sb2_decoyprincess}/` | objekty; Iron Beacon má vlastný placeholder sprite (`prototypes/sprites/draw_sb2_ironbeacon.py`), ostatné odkazujú na FU `objects/legacy/*prop` (nekopírované) |
+| `mod/recipes/sb2_bosses/*.recipe` | Iron Beacon: Forge (`craftinganvil2`), Inactive Robot a Decoy Princess: Replicator (`craftinganvil3`) |
+| `mod/treasure/sb2_bosses.treasurepools` | `sb2_boss_dreadwing`, `sb2_boss_shockhopper`, `sb2_boss_bonedragon` (pásma podľa levelu 0/4/7, 0/5/8, 0/6/8) a prázdny `sb2_boss_nodrop` |
+| `mod/player.config.patch` | pridáva 3 blueprinty do `defaultBlueprints/tier1` (rovnaký vzor ako FU), inak by recepty nebolo vidieť |
+| `mod/configs/lang/*.config` | blok `// bosses` (`boss.*`), cs a sk preložené |
+| `mod/tests/sb2_boss_test.lua` | 167 kontrol |
+
+### 11.2 Odchýlky od návrhu (a prečo)
+
+| Návrh | Implementácia | Dôvod |
+|---|---|---|
+| Hudba cez stagehand `bossmusic` + `musicStagehands` | encounter posiela hráčom v arene `playAltMusic` priamo (a prázdny zoznam na konci) | `musicStagehands` číta iba `bossMonster.lua` (Dreadwing, Shockhopper); Bone Dragon ho nepoužíva, takže by hudba chýbala |
+| `universeFlagOnDeath: null` | reťazec `sb2_dreadwing_summoned` | Lua nevie poslať JSON `null` (kľúč s `nil` zmizne); `dieState.lua` volá `world.setUniverseFlag(config.getParameter("universeFlagOnDeath"))`, takže bezvýznamný flag je bezpečný |
+| Odmeny cez `dropPools` bossa | odmeny vydáva encounter (`world.spawnTreasure`, `world.spawnItem`); `dropPools` sa prepíše na prázdny `sb2_boss_nodrop` | `dropPools` je v monstertype na hornej úrovni, nie v `baseParameters`, prepis cez spawn parametre sa nedá z dát overiť; ak ho engine ignoruje, padne navyše pôvodný vanilla pool (slabý, vo vanilla pásme) |
+| Potvrdenie (popup) | druhá interakcia do `confirm_window_seconds` (20 s): prvá povie boss, level, hráčov, HP ×, ničenie blokov; druhá spawnuje | `ShowPopup` je synchrónny a server nepozná jazyk hráča; radio správa cez `sb2_boss_say` je lokalizovaná |
+| `world.type()` pre loď/outpost/misiu | `world.terrestrial()` musí byť `true` | pravdivé iba pre skutočné planéty |
+| Stav suboja vo world property + `stagehand` zámok | `active` záznam nesie `stagehand_unique_id`; ak stagehand neexistuje, záznam sa pri ďalšej interakcii upratá (log warn) | zabráni trvalému zámku sveta po páde |
+
+### 11.3 Overené v dátach a predpoklady
+
+| Tvrdenie | Stav |
+|---|---|
+| `dieState.lua` Dreadwinga číta `universeFlagOnDeath` cez `config.getParameter` (teda zmergovaný parameter) | overené (`monsters/boss/penguinUfo/dieState.lua`) |
+| Smrť Dreadwinga posiela všetkým hráčom `dreadwingDeath`; quest `penguin1` ju má ako `triggerMessage` | overené; **dôsledok:** privolaný Dreadwing môže splniť cieľ aktívneho questu `penguin1` (aj pri odchode: `monsterdespawn` zabíja cez `health 0`). Univerzálny flag Penguin Bay sa neodomkne. Treba overiť v hre, prípadne vypnúť `bosses.dreadwing.enabled` |
+| Spawn parametre sa mergujú do `baseParameters` (`level`, `uniqueId`, `aggressive`) | `level`/`aggressive` overené vanilla použitím (`glitchmissionmanager.lua`), merge `uniqueId` a `statusSettings` predpoklad |
+| `statusSettings.stats.maxHealth.baseValue` prepis škáluje HP bossa (FU level násobok sa aplikuje navyše) | **predpoklad**, overiť v hre (test 5 nižšie); základ sa číta cez `root.monsterParameters(typ)` |
+| `dropPools` ako spawn parameter | **neoverené**, viď tabuľka vyššie |
+| `playAltMusic` ako entity správa hráčovi | overené (`stagehands/boss/bossmusic.lua`) |
+| `queueRadioMessage` s tabuľkou (messageConfig) | **predpoklad** (vanilla posiela iba názov správy); ak ho hra odmietne, správy sa neukážu a v logu nie je nič, preto je v test plane krok 1 |
+| `world.callScriptedEntity(id, "status.addEphemeralEffect", ...)` | overené vzorom v `glitchmissionmanager.lua` |
+| Dragon behavior hľadá `bosshoverposition` cez `loadUniqueEntity` | overené (`dragonboss.behavior`); marker má rovnaké unique id |
+| Treasure pool: `item: ["name", count]`, `fill`, `poolRounds` `[0.5, 0]` (nula kôl) | overené vzorom vo vanilla poolooch |
+| Recepty: `craftinganvil2` (Forge), `craftinganvil3` (Replicator) | overené vo vanilla `craftinganvil.object` upgradeStages |
+
+### 11.4 Rozhranie pre host (nie je v tomto balíku)
+
+Encounter pošle po `defeated` každému hráčovi, ktorý bol pri bossovi, entity správu `sb2.host.bossReport` (config `messages.report`) s týmto reportom, a zároveň ho uloží do world property `sb2_boss_reports` (kruhový buffer 16):
+
+```json
+{ "v": 1, "report_id": "boss:<world_id>:<seq>", "boss_id": "bonedragon", "context": { "kind": "summon" },
+  "outcome": "defeated", "level": 6, "players": ["Rasto", "Miro"], "reported_clock": 1234.5,
+  "event": { "t": "boss.defeated", "s": 2, "p": { "boss": "bonedragon", "level": 6, "context": "summon", "players": 2 }, "sub": ["pl:Rasto", "pl:Miro"] } }
+```
+
+**TODO (host):** handler `sb2.host.bossReport` v player host skripte (outbox -> `sb2.universe.bossReport`), dedupe podľa `report_id`, a v universe hoste `sb2_event_log.append(event)` s `system_key` doplneným z `celestial.currentSystem()`. Kým handler neexistuje, `world.sendEntityMessage` skončí bez odpovede a report ostane v ringu (log: `report boss.defeated ... sent_to=N`).
+
+### 11.5 Test plan (fork, hra vypnutá pri inštalácii)
+
+1. `/spawnitem sb2_ironbeacon`, `sb2_inactiverobot`, `sb2_decoyprincess`; položiť na povrch planéty a použiť: radio správa s bossom, levelom, počtom hráčov a HP ×; log bez `[Error]` so `SB2_BOSS`. Ak správa nepríde, `queueRadioMessage` s tabuľkou nefunguje (predpoklad 11.3).
+2. Odmietnutia (každé musí dať radio správu a objekt ostane): pod zemou, loď, outpost, misia (`not_planet`), strop z blokov (`no_sky`), do 40 dlaždíc od `colonydeed` (`colony_near`), druhý summon počas súboja (`fight_active`).
+3. Druhá interakcia do 20 s spawne bossa a objekt sa zničí; po 20 s sa vyžaduje nové potvrdenie. Log: `summon boss=... level=... players=... hp_mult=...`, `encounter ... started`.
+4. Dreadwing na planéte s threat 2-3: posily, ničenie blokov, po smrti `rewards`, `report boss.defeated`; **overiť, že Penguin Bay (outpost) sa neodomkol** (`/universeflags` alebo návšteva outpostu) a či sa neposunul quest `penguin1`.
+5. HP škálovanie: 1 hráč vs 2 hráči; porovnať zdravie (`/debug` alebo health bar) so ×1,5; ak sa nezmení, predpoklad `statusSettings` prepisu neplatí.
+6. Bone Dragon: hover nad markerom (`bosshoverposition`), po súboji sa marker odstráni; drop obsahuje 1-3 `dragonbone`.
+7. Utekanie: odísť >90 dlaždíc na 60 s: boss zmizne, log `outcome=fled`, v stave sveta žiadny `active`; odlet zo sveta počas súboja a návrat: `outcome=lost` (warn), nový summon funguje.
+8. `dropPools`: po smrti sleduj, či padá aj pôvodný pool (kódex Dreadwinga navyše = prepis ignorovaný).
+9. Recepty: Forge ukáže Iron Beacon, Replicator Inactive Robot a Decoy Princess (blueprinty z `player.config.patch`).
+10. Co-op (2-3 hráči): radio správa `x1.5/x2.0`, jeden report a každý účastník dostane správu v svojom jazyku.
+
+---
+
 ## Status
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-13
-- **Fáza**: Design, bez kódu
+- **Fáza**: Design; summony v0.5 implementované (sekcia 11), veliteľov a hostiteľský report ešte nie
 - **Cieľová release**: v0.5 (summony, velitelia vojny), v1.0 (pamäť veliteľov, gangy, ekonomickí bossovia)
 - **Závislosti**: Event Log (`docs/event-log.md`), Bounty 25 (`war_commander`), FIS `context.external`, universe host a mirror, `docs/raids.md` (kontext `raid_commander`)

@@ -1,0 +1,36 @@
+{
+  "objectName" : "sb2_decoyprincess",
+  "colonyTags" : ["misc"],
+  "rarity" : "Rare",
+  "category" : "other",
+  "price" : 0,
+  "printable" : false,
+  "race" : "generic",
+  "objectType" : "object",
+  "health" : 3.0,
+  "interactive" : true,
+
+  "description" : "Ideal bait for a Bone Dragon. Needs wide open sky. The dragon smashes blocks.",
+  "shortdescription" : "Decoy Princess",
+  "apexDescription" : "This fake princess will serve as bait for a dragon. A bad idea.",
+  "avianDescription" : "A cunning bait. The beast will not forgive the trick.",
+  "floranDescription" : "Floran ssstab big bone beast when it take princess!",
+  "glitchDescription" : "Proud. A cunning plan, this decoy. The dragon will come.",
+  "humanDescription" : "This decoy will lure out a terrifying beast. I should have a plan.",
+  "hylotlDescription" : "Luring a creature to me is ill-advised, but here goes.",
+  "novakidDescription" : "She ain't no damsel tied to train tracks, but she will draw a varmint.",
+
+  "scripts" : ["/scripts/sb2_boss_summon.lua"],
+  "scriptDelta" : 10,
+  "sb2_boss_id" : "bonedragon",
+
+  "inventoryIcon" : "/objects/legacy/decoyprincessprop/decoyprincesspropicon.png",
+  "orientations" : [
+    {
+      "dualImage" : "/objects/legacy/decoyprincessprop/decoyprincessprop.png:default",
+      "imagePosition" : [0, 0],
+      "spaceScan" : 0.1,
+      "anchors" : ["bottom"]
+    }
+  ]
+}
