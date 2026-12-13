@@ -108,6 +108,15 @@ function sb2_mirror.collect(universe, faction)
     end
     e["s/" .. rec.station_id] = s
   end
+  -- konvoje (M7, kompaktne): c/<id> = { s = zdroj, d = ciel, f = frakcia, c = kategoria, a = odchod,
+  -- r = prichod, m = sila, b = blokada }; stav (na ceste/dorazil) si klient odvodi z m.d. Pocet je
+  -- ohraniceny max_active_convoys + retenciou, zmazane konvoje zmiznu cez del.
+  for i = 1, #(universe.trade_flows or {}) do
+    local c = universe.trade_flows[i]
+    sb2_util.require(type(c.id) == "string", "mirror.collect: convoy without id")
+    e["c/" .. c.id] = { s = c.source_station, d = c.dest_station, f = c.faction, c = c.category,
+      a = c.depart_day, r = c.arrive_day, m = _round3(c.magnitude), b = c.blocked_by }
+  end
   for sid, row in pairs(faction.influence) do e["i/" .. sid] = sb2_util.deepCopy(row) end
   for fid, f in pairs(faction.factions) do e["f/" .. fid] = sb2_util.deepCopy(f) end
   for i = 1, #faction.events do

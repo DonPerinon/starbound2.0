@@ -45,6 +45,7 @@ local CONFIG_FIELDS = {
   distance_per_day = 0.0001, base_magnitude = 0, blockade_delay_days = 0,
   blockade_magnitude_factor = 0, retention_days = 0, max_active_convoys = 1,
   max_inbox_per_station = 1, items_per_convoy = 1, presence_window_days = 1,
+  export_categories_per_station = 1,
 }
 
 -- Internal
@@ -353,6 +354,15 @@ local function _itemWeight(name, category, ctx)
   return w
 end
 
+-- Internal: PRNG so zahriatim. sb2_prng.hash dava pre po sebe iduce dni (a trasy) takmer
+-- po sebe iduce seedy a Park-Miller prvy vystup je pre ne takmer linearny: remizy tras by vyhravala
+-- vzdy rovnaka trasa a vyber itemov by sa menil iba pomaly. 3 zahodene tahy ich rozptylia (M7).
+local function _mixedPrng(seed)
+  local prng = sb2_prng.new(seed)
+  prng:next(); prng:next(); prng:next()
+  return prng
+end
+
 -- Internal: deterministicky vazeny vyber items_per_convoy itemov bez opakovania.
 -- Seed = world_seed + den + trasa (zdroj, ciel, kategoria): rovnaky vstup = rovnaky konvoj
 -- (save/replay, co-op), ine dni/trasy = ine itemy (trade-flow-v01.md 2.3a). Vystup zoradeny podla mena.
@@ -363,7 +373,7 @@ local function _selectItems(universe, names, src_id, dst_id, category, day, ctx)
     for i = 1, #names do all[i] = names[i] end
     return all
   end
-  local prng = sb2_prng.new(sb2_prng.hash(universe.world_seed, "item_pick", src_id, dst_id, day, category))
+  local prng = _mixedPrng(sb2_prng.hash(universe.world_seed, "item_pick", src_id, dst_id, day, category))
   local pool, weights, total = {}, {}, 0
   for i = 1, #names do
     pool[i] = names[i]
@@ -503,7 +513,11 @@ local function _buildRoutes(universe, day, ctx)
           local dst, dist = targets[i].rec, targets[i].dist
           local demand = _demand(dst, category)
           local items = _selectItems(universe, candidates, src.station_id, dst.station_id, category, day, ctx)
-          local tie = sb2_prng.hash(universe.world_seed, src.station_id, dst.station_id, day) % 1000 / 100000
+          -- remiza: sucin dvoch nezavislych (rozne poradie vstupov) zahriatych vystupov je nelinearny,
+          -- inak by rozdiel dvoch tras bol rovnaky kazdy den a vyhravala by stale tá ista
+          local ua = _mixedPrng(sb2_prng.hash(universe.world_seed, "tie", src.station_id, dst.station_id, day)):next()
+          local ub = _mixedPrng(sb2_prng.hash(day, dst.station_id, src.station_id, "tie2", universe.world_seed)):next()
+          local tie = (ua * ub * 1000) % 1 / 100
           routes[#routes + 1] = {
             src = src, dst = dst, category = category, items = items, dist = dist, demand = demand,
             score = demand - 0.5 * dist / math.max(cfg.max_route_distance, 1e-9) + tie,
@@ -553,10 +567,11 @@ local function _createConvoy(universe, route, day, ctx)
   universe.next_convoy_seq = universe.next_convoy_seq + 1
   universe.trade_flows[#universe.trade_flows + 1] = convoy
   for _, name in ipairs(route.items) do
+    -- partner = druha stanica trasy (M7): z nej sa pri doruceni sklada dovod "convoy arrived from <X>"
     _inboxAdd(universe, convoy.source_station, { type = "trade_flow_departure", item = name,
-      magnitude = magnitude, day = day, convoy_id = convoy.id }, ctx)
+      magnitude = magnitude, day = day, convoy_id = convoy.id, partner = convoy.dest_station }, ctx)
     _inboxAdd(universe, convoy.dest_station, { type = "trade_flow_arrival", item = name,
-      magnitude = magnitude, day = arrive_day, convoy_id = convoy.id }, ctx)
+      magnitude = magnitude, day = arrive_day, convoy_id = convoy.id, partner = convoy.source_station }, ctx)
   end
   return convoy
 end
@@ -617,6 +632,60 @@ function sb2_trade_flow.runDays(universe, target_day, ctx)
   end
   universe.trade_flow_last_day = target_day
   return target_day - first + 1
+end
+
+-- Public API (stable)
+-- Deterministicke priradenie exportnych kategorii stanici (M7): bez toho by kazda stanica
+-- exportovala rovnaku kategoriu (default) a scheduler by nenasiel ziadnu trasu (ciel nesmie
+-- exportovat kategoriu konvoja). Vstup: world_seed, station_id, zoznam kategorii, pocet.
+-- Rovnaky vstup = rovnaky vystup (sb2_prng, nie math.random); vystup zoradeny podla mena.
+function sb2_trade_flow.assignExports(world_seed, station_id, categories, count)
+  sb2_util.require(world_seed ~= nil and world_seed ~= "", "assignExports: world_seed required")
+  sb2_util.require(type(station_id) == "string" and #station_id > 0, "assignExports: station_id required")
+  sb2_util.require(type(categories) == "table" and #categories > 0, "assignExports: categories list required")
+  sb2_util.require(type(count) == "number" and count >= 1, "assignExports: count must be >= 1")
+  local pool = {}
+  for i = 1, #categories do
+    sb2_util.require(type(categories[i]) == "string", "assignExports: categories must be strings")
+    pool[i] = categories[i]
+  end
+  table.sort(pool)
+  local prng = sb2_prng.new(sb2_prng.hash(world_seed, "exports", station_id))
+  local n = math.min(math.floor(count), #pool)
+  for i = 1, n do
+    local j = prng:nextInt(i, #pool)
+    pool[i], pool[j] = pool[j], pool[i]
+  end
+  local out = {}
+  for i = 1, n do out[i] = pool[i] end
+  table.sort(out)
+  return out
+end
+
+-- Public API (stable)
+-- Suhrn konvojov pre log/UI jednym prechodom (<= max_active_convoys): { active (este nedorazili),
+-- arriving (arrive_day == day), departing (depart_day == day), total }.
+function sb2_trade_flow.summary(universe, day)
+  _ensure(universe)
+  local out = { active = 0, arriving = 0, departing = 0, total = #universe.trade_flows }
+  for i = 1, #universe.trade_flows do
+    local c = universe.trade_flows[i]
+    if c.arrive_day > day then out.active = out.active + 1 end
+    if c.arrive_day == day then out.arriving = out.arriving + 1 end
+    if c.depart_day == day then out.departing = out.departing + 1 end
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Trade flow eventy z inboxov (aj hook-inboxov) spolu: pocet pre log/UI.
+function sb2_trade_flow.inboxTotal(universe)
+  _ensure(universe)
+  local n = 0
+  for _, kind in ipairs({ "station_inbox", "station_event_inbox" }) do
+    for _, list in pairs(universe[kind]) do n = n + #list end
+  end
+  return n
 end
 
 -- Public API (stable)

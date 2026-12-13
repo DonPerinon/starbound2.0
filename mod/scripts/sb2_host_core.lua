@@ -70,6 +70,38 @@ function sb2_host_core.new(env)
     dirty = {}, faction_dirty = false, universe = nil, faction = nil }, Host)
 end
 
+-- Internal: exportne kategorie pre stanicu (M7): deterministicky podla world_seed + station_id
+local function _assignExports(self, station_id)
+  local cats = sb2_util.sortedKeys(self.ctx.tags.category_defaults)
+  return sb2_trade_flow.assignExports(self.universe.world_seed, station_id, cats,
+    self.ctx.tfcfg.export_categories_per_station)
+end
+
+-- Internal: stanice bez `exports_source` (stary stav pred M7) dostanu zdroj exportov. Stary default
+-- bol kazdej stanici {"ore"}, vtedy ziadny konvoj nemal cielovu stanicu; presne tento default
+-- (alebo chybajuci zoznam) sa prepise priradenim, vsetko ostatne je explicitne (admin/hook).
+local function _reconcileExports(self)
+  local changed, assigned = 0, 0
+  for i = 1, #self.universe.known_stations do
+    local rec = self.universe.known_stations[i]
+    if rec.exports_source == nil then
+      local ex = rec.exports
+      if ex == nil or #ex == 0 or (#ex == 1 and ex[1] == "ore") then
+        rec.exports, rec.exports_source = _assignExports(self, rec.station_id), "assigned"
+        assigned = assigned + 1
+      else
+        rec.exports_source = "explicit"
+      end
+      changed = changed + 1
+    end
+  end
+  if changed > 0 then
+    self.dirty.stations = true
+    _log(self, "exports reconciled for " .. changed .. " station(s), " .. assigned
+      .. " assigned from the seed (legacy default 'ore' replaced)")
+  end
+end
+
 -- Public API (stable)
 -- Nacita stav z backendu alebo zalozi novy vesmir. Vrati true (running) / false (failed).
 function Host:init()
@@ -103,6 +135,7 @@ function Host:init()
       self.dirty.core = true
     end
     self.universe, self.faction = universe, faction
+    _reconcileExports(self)
   end)
   if not ok then
     _fail(self, "cannot load economy state, nothing will be written: " .. tostring(err))
@@ -213,8 +246,9 @@ local function _dayStep(self, dt)
   local ok, res = pcall(sb2_economy_day.playedStep, self.universe, self.faction, dt, self.ctx)
   if not ok then _fail(self, "day step failed: " .. tostring(res)); return end
   if res.ran > 0 then
-    _log(self, string.format("day %d (ran %d, skipped %d, convoys %d, clock %.0f s)",
-      res.clock.day, res.ran, res.skipped, res.convoys, res.clock.seconds))
+    _log(self, string.format("day %d (ran %d, skipped %d, convoys +%d, arriving %d, active %d, inbox %d, dropped %d, clock %.0f s)",
+      res.clock.day, res.ran, res.skipped, res.convoys, res.arrivals or 0, res.active_convoys or 0,
+      res.inbox_total or 0, self.universe.inbox_dropped.total, res.clock.seconds))
     self.dirty.stations, self.dirty.flows, self.dirty.inbox = true, true, true
     self.faction_dirty = true
     if self:flush() then sb2_storage.flush(self.backend) end  -- mod_storage: na disk hned po dni
@@ -473,13 +507,20 @@ function Host:registerStation(args)
   if _findStation(self, sid) == nil then
     local info = sb2_util.deepCopy(self.cfg.default_station_info)
     for k, v in pairs(args.info or {}) do info[k] = sb2_util.deepCopy(v) end
+    -- exports: explicitne (admin parameter / hook / specializacia) ostanu, inak deterministicke priradenie (M7)
+    local exports_source = "explicit"
+    if info.exports == nil then
+      info.exports, exports_source = _assignExports(self, sid), "assigned"
+    end
     local rok, rerr = pcall(sb2_economy_day.registerStation, self.universe, self.faction, sid, info, self.ctx)
     if not rok then _fail(self, "registerStation failed: " .. tostring(rerr)); return self:statusReply(nil) end
     if is_auto then _findStation(self, sid).origin = sb2_auto_station.ORIGIN end
+    _findStation(self, sid).exports_source = exports_source
     isnew = true
     self.dirty.stations, self.faction_dirty = true, true
     self:flush()
-    _log(self, "station " .. sid .. " registered (" .. tostring(info.home_race) .. ")" .. (is_auto and " [auto]" or ""))
+    _log(self, "station " .. sid .. " registered (" .. tostring(info.home_race) .. ", exports "
+      .. table.concat(info.exports, "+") .. " " .. exports_source .. ")" .. (is_auto and " [auto]" or ""))
   end
   self.hello_due, self.retry_until = self.now, 0
   if self.agent and self.agent.station_id == sid then self.agent.known = true end
