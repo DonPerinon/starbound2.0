@@ -66,6 +66,42 @@ t.check(q({ type = "desert", terrestrial = true }), "vanilla planet (no world.id
 ok, why = q({ type = "unknown", terrestrial = false })
 t.check(not ok and why == "ship_world", "vanilla ship / generic world refused")
 
+-- perzistentne svety systemovych objektov (Peacekeeper stanice): allowlist `persistent_instances`
+local PK = "InstanceWorld:spacestation_peacekeeper3:0123456789abcdef0123456789abcdef"
+t.check(q({ id = PK, type = "space" }), "peacekeeper station (persistent system object, uuid in id) qualifies")
+t.check(q({ id = PK .. ":-" }), "peacekeeper station with trailing level field qualifies")
+t.check(q({ id = "InstanceWorld:spacestation_food:0123456789abcdef0123456789abcdef" }), "other vanilla station qualifies")
+t.check(q({ id = "InstanceWorld:playerstation:0123456789abcdef0123456789abcdef" }), "player station qualifies")
+ok, why = q({ id = "InstanceWorld:bountylair1:0123456789abcdef0123456789abcdef:-" })
+t.check(not ok and why == "ephemeral_instance", "bounty lair (mission) stays ephemeral")
+ok, why = q({ id = "InstanceWorld:pirateship:0123456789abcdef0123456789abcdef" })
+t.check(not ok and why == "ephemeral_instance", "encounter ship stays ephemeral")
+ok, why = q({ id = PK }, function(c) c.persistent_instances = {} end)
+t.check(not ok and why == "ephemeral_instance", "empty allowlist restores the old refusal")
+ok, why = q({ id = PK, type = "space" }, function(c) c.exclude_world_types = { "spacestation_peacekeeper3" } end)
+t.check(not ok and why == "excluded_world_type", "opt-out still wins over the allowlist")
+bad(function(c) c.persistent_instances = "x" end, "non-list persistent_instances rejected")
+bad(function(c) c.persistent_instances = nil end, "missing persistent_instances rejected")
+-- station id: sanitizovane world.id(), stabilne medzi navstevami (uuid objektu), unikatne medzi stanicami
+local station = require("sb2_station")
+local sid = station.resolveStationId(nil, PK)
+t.check(sid == "InstanceWorld_spacestation_peacekeeper3_0123456789abcdef0123456789abcdef", "station id derived from world id")
+t.check(station.resolveStationId(nil, PK) == sid, "station id is stable across visits")
+t.check(auto.refusal(cfg, {}, sid) == nil, "station id passes the server cap and format check")
+t.check(station.resolveStationId(nil, "InstanceWorld:spacestation_peacekeeper3:fedcba9876543210fedcba9876543210") ~= sid,
+  "different station object, different id")
+
+-- hook pokryva automat Peacekeeperov a stanicne automaty (vygenerovane patche)
+for _, rel in ipairs({ "mod/objects/peacekeeper/peacekeepervendingmachine/peacekeepervendingmachine.object.patch",
+  "mod/objects/space/stationvendingmachine/stationvendingmachine.object.patch" }) do
+  local fh = io.open(rel, "r")
+  t.check(fh ~= nil, "merchant object patch exists: " .. rel)
+  if fh then
+    t.check(fh:read("*a"):find("/scripts/sb2_merchant_object.lua", 1, true) ~= nil, "patch adds the merchant object script")
+    fh:close()
+  end
+end
+
 -- specializacia (design ju nedefinuje -> default prazdna; config ju vie dat)
 t.check(next(auto.stationInfo(cfg, { type = "forest" })) == nil, "default: no world-type specialization (host default_station_info applies)")
 local spec_cfg = util.deepCopy(cfg)

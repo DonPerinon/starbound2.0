@@ -34,6 +34,8 @@ Univerzum drží iba kategóriové snapshoty (trade flow), per-item ceny sú v *
 | Obchodné objekty (16 vanilla + 8 FU, napr. Ursa Miner, Terramart, automaty, FU vending, `shipyardwelding`) | `<objekt>.object.patch` pridá `sb2_merchant_object.lua` do `scripts`; `onInteraction` vráti dekorovaný `interactData` | `mod/objects/**/*.object.patch` (generuje `tools/gen_merchant_patches.py`, `--check` v CI), `sb2_merchant_object.lua` |
 | Testovací stánok | `sb2_trade_stall` (predáva `liquidwater`, `titaniumbar`, `corefragment`, `torch`) | `mod/objects/sb2_trade_stall/` |
 
+Peacekeeper stanice: `peacekeepervendingmachine` (vanilla `OpenMerchantInterface` s `interactData`) je medzi hooknutými objektmi a svet stanice sa kvalifikuje ako auto stanica (`docs/auto-stations.md` 2.1). Objekt s inou ako merchant akciou (napr. `peacekeeperstore1..4` = `OpenCraftingInterface`) sa nehookuje a ostáva čisto FU/vanilla.
+
 Nehooknuté: FU `goodstrader` (ScriptPane, nie merchant okno), obchodníci s vlastným `interact` ktorý nevracia `OpenMerchantInterface`, monštrá. Wrapper beží pri **otvorení**, nie pri `buildTradingConfig`, preto ceny sledujú aktuálny deň aj pri NPC, ktoré si config cachujú.
 
 Žiadny FU/vanilla súbor sa neprepisuje; patche iba pridávajú skript do zoznamu `scripts`.

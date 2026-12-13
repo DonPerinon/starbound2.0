@@ -35,11 +35,24 @@ Konfigurácia `mod/configs/sb2_auto_station.config` (validuje `sb2_auto_station.
 | Druh sveta (`world.id()` prefix) | `CelestialWorld`, `InstanceWorld`, `CustomWorld` (`allowed_world_kinds`) | planéty, outposty, FU/vanilla stanice |
 | Lode hráča (`ClientShipWorld`) | **nie** (`allow_ship_worlds: false`) | vytváralo by stanicu na každú loď s obchodným nájomníkom; ostáva voliteľné |
 | Dočasné inštancie (misie, UUID v id) | **nie** (`allow_ephemeral_instances: false`) | id sa líši pri každom spustení = neobmedzený rast |
+| Perzistentné svety systémových objektov (stanice) | **áno**, iba názvy v allowlist `persistent_instances` | rozhodnutie autora (`bounty-integration.md` 11/4); viď 2.1 |
 | Opt-out | `exclude_world_types` (`world.type()`: biom alebo názov inštancie), default prázdny | admin / modder vypne konkrétny typ |
 | Vanilla bez `world.id()` | planéta (`world.terrestrial()`) alebo `world.type() ~= "unknown"`; loď / generic = nie | rovnaké pravidlá, bez id; id sa vygeneruje do `sb2_world_id` ako pri termináli |
 | Svet s terminálom | funguje ako doteraz; terminál ostáva autoritou agenta (unique id) | stagehand sa nezakladá, ak `loadUniqueEntity` agenta nájde |
 
 Vypnutie celej funkcie: `enabled: false` (obchodníci ostanú na FU cenách, log `no market state`).
+
+### 2.1 Perzistentné stanice systémových objektov
+
+`InstanceWorld:<názov>:<uuid>[:<level>]` má uuid aj pri dočasných misiách, aj pri staniciach, ktoré hra spawnuje ako **systémový objekt** (`celestial.systemSpawnObject`, `system_objects.config`; napr. Peacekeeper stanica z bounty assignmentu). Rozdiel je v tom, či je svet perzistentný a či sa uuid pri ďalšej návšteve zmení. Nehádame: config `persistent_instances` je explicitný zoznam názvov inštancií (`instance_worlds.config` s `"persistent": true` a záznamom v `system_objects.config`):
+
+`spacestation_peacekeeper1..5`, `spacestation_electronics`, `spacestation_food`, `spacestation_medical`, `spacestation_weapons`, `playerstation`.
+
+- Svet s uuid, ktorého názov je v zozname, sa kvalifikuje aj pri `allow_ephemeral_instances: false`. Všetko ostatné s uuid (misie `*mission1`, `bountylair*`, `pirateship`, `spaceencounter`, `bountyspaceencounter`, arény, výzvy) ostáva `ephemeral_instance`.
+- FU pridáva ďalšie systémové objekty (`ninjapagoda`, `flyingpyramid`, ...), ale sú to dobrodružné lokality alebo pohyblivé lode s `lifeTime`, nie obchodné stanice; nie sú v zozname. Modder / autor ich pridá do configu bez zmeny Lua. Prázdny zoznam vráti pôvodné správanie (všetko s uuid odmietnuté).
+- `exclude_world_types` (názov inštancie) má stále prednosť; stropy `max_auto_stations` / `max_stations_total` platia rovnako (hráčske stanice a Peacekeeper stanice rastú s hrou, preto sú v rámci auto stropu).
+- **Station id** = `sanitize(world.id())`, napr. `InstanceWorld_spacestation_peacekeeper3_<uuid>` (alebo s `_-`/`_<level>` na konci, ak ho id nesie). uuid je uuid systémového objektu, ktorý sa nemení medzi návštevami, takže id je stabilné; iná stanica (iný objekt) má iné id. Ak engine objekt zruší (koniec `lifeTime`), id sa už neobjaví; záznam stanice ostáva v known_stations do času, kým ho nezmaže správa staníc (rastie len po strop).
+- Automat `peacekeepervendingmachine` má `interactAction: OpenMerchantInterface`, patch je v `mod/objects/peacekeeper/peacekeepervendingmachine/` (generuje ho `tools/gen_merchant_patches.py`), rovnako stanicový `stationvendingmachine` a `peacekeeperfurnishings`. `peacekeeperstore1..4` sú crafting (`OpenCraftingInterface`), nie obchod, a nehookujú sa.
 
 **Špecializácia podľa typu sveta**: design (`economy-system.md`, `trade-flow-v01.md` 2.5) ju pre world type nedefinuje (`station_specialization_bonus` je lokálny modifikátor ceny, `exports` sa v0.1 berú z inventára obchodníka až po Q3). Preto default = **žiadna**: info je prázdne a host doplní `default_station_info` (rovnako ako pri termináli); `world_coords` doplní klient z `celestial.currentSystem()`. Config má dátový háčik `specialization` (`world.type()` -> `{ home_race, exports }`, default `{}`), aby sa dala doplniť bez zmeny Lua, keď design rozhodne.
 

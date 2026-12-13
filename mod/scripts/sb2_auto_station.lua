@@ -58,7 +58,7 @@ function sb2_auto_station.validateConfig(cfg)
   for _, name in ipairs({ "enabled", "allow_ship_worlds", "allow_ephemeral_instances", "spawn_agent" }) do
     sb2_util.require(type(cfg[name]) == "boolean", "auto station config: '" .. name .. "' must be a boolean")
   end
-  for _, name in ipairs({ "allowed_world_kinds", "exclude_world_types" }) do
+  for _, name in ipairs({ "allowed_world_kinds", "exclude_world_types", "persistent_instances" }) do
     sb2_util.require(_isStringList(cfg[name]), "auto station config: '" .. name .. "' must be a list of non-empty strings")
   end
   sb2_util.require(type(cfg.retry_seconds) == "number" and cfg.retry_seconds >= 1,
@@ -120,7 +120,13 @@ function sb2_auto_station.qualify(cfg, w)
     elseif not _contains(cfg.allowed_world_kinds, parsed.kind) then
       return false, "world_kind_" .. tostring(parsed.kind)
     end
-    if parsed.ephemeral and not cfg.allow_ephemeral_instances then return false, "ephemeral_instance" end
+    -- InstanceWorld s uuid: bud docasna misia (odmietnute), alebo perzistentny svet systemoveho objektu
+    -- (stanica, uuid = uuid objektu v systeme, stabilne medzi navstevami). Rozlisuje explicitny
+    -- allowlist nazvov instancii `persistent_instances`, nie odhad.
+    if parsed.ephemeral and not cfg.allow_ephemeral_instances
+      and not _contains(cfg.persistent_instances, parsed.instance) then
+      return false, "ephemeral_instance"
+    end
     if parsed.instance ~= nil and _contains(cfg.exclude_world_types, parsed.instance) then
       return false, "excluded_world_type"
     end
