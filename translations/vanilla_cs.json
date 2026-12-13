@@ -31446,17 +31446,17 @@
    "status": "draft"
   },
   "/interface/windowconfig/graphicsmenu.config|/paneLayout/monochromeLabel/value": {
-   "cs": "MONOCHROMATICKÁ SVĚTLA",
+   "cs": "BEZBARVÁ SVĚTLA",
    "en": "MONOCHROME LIGHTS",
    "status": "draft"
   },
   "/interface/windowconfig/graphicsmenu.config|/paneLayout/multiTextureLabel/value": {
-   "cs": "VÍCENÁSOBNÉ TEXTUROVÁNÍ",
+   "cs": "MULTITEXTURY",
    "en": "MULTI TEXTURING",
    "status": "draft"
   },
   "/interface/windowconfig/graphicsmenu.config|/paneLayout/resLabel/value": {
-   "cs": "ROZLIŠENÍ CELÉ OBRAZOVKY",
+   "cs": "ROZLIŠENÍ OBRAZOVKY",
    "en": "FULLSCREEN RESOLUTION",
    "status": "draft"
   },
