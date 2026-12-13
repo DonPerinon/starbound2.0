@@ -1,0 +1,5 @@
+{
+  "type" : "sb2_station_agent",
+  "scripts" : ["/scripts/sb2_agent_stagehand.lua"],
+  "scriptDelta" : 0
+}
