@@ -461,6 +461,66 @@ Pôvodné znenie otázok:
 8. **Číslovanie**: vyriešené, Bounty Integration má číslo 25 (24 ostáva Trading Company).
 9. **Balans**: −0.5 sily blokády na úlovok (2 úlovky = koniec), −5 % cena na 5 dní, `war_days` +2 sú odhady; kalibrovať playtestom spolu s cieľom „1 vojna za 10 dní“ z FIS.
 
+## 12. Implementácia v0.5 (stav 2026-12-13)
+
+Vetva `claude/bounty-v05`. Čisté moduly a host sú pokryté testami (`sb2_bounty_test`, `sb2_bounty_host_test`, Lua 5.1/5.3/5.4); klientske Lua a UI časti **neboli spustené v hre** (viď "Overené vs. predpokladané").
+
+### 12.1 Súbory
+
+| Súbor | Úloha |
+|---|---|
+| `mod/configs/sb2_bounty.config` | všetky čísla a zoznamy (watch, exclude, vanilla_effects, price, contracts) |
+| `mod/scripts/sb2_bounty_config.lua` | validácia a načítanie configu, chyba pomenuje pole |
+| `mod/scripts/sb2_bounty_report.lua` | čisté: vanilla události → reporty, kontrola reportu na serveri, outbox hráča, retry, `report_id` |
+| `mod/scripts/sb2_bounty_state.lua` | stav `sb2_bounty_state` (schema 1): offers, pending, resolved ring, price_active, wars, recent; dedupe; fail-closed validácia |
+| `mod/scripts/sb2_bounty_contracts.lua` | kedy sa zakázky ponúkajú a expirujú (blockade_captain, war_raider) |
+| `mod/scripts/sb2_bounty_effects.lua` | denný krok: pending → cenové udalosti + `external` pre FIS |
+| `mod/scripts/sb2_bounty_host.lua` | stavový wrapper na universe hoste (init, handleReport, offersReply, beforeFaction/afterFaction, save) |
+| `mod/scripts/sb2_bounty_client.lua` | klientska knižnica: scan `newBountyEvents` (iba čítanie), outbox, odoslanie |
+| `mod/scripts/sb2_bounty_watch.lua` | generic script hráča (poll, odoslanie, vypnutie po opakovaných chybách) |
+| `mod/interface/scripted/bountyboard/bountyboardgui.config.patch` + `sb2_bounty_board/sb2_bounty_board_ext.lua` | tlačidlo "Frakčné zákazky (N)" na vanilla nástenke, skorý scan pred vanilla init |
+| `mod/interface/scripted/sb2_bounty_contracts/*` | pane so zoznamom ponúk, prijatie = stavba arcu `BountyGeneratorom` |
+| `mod/quests/sb2/sb2_bounty_report.*` | posledný quest arcu: výplata a report |
+| `mod/player.config.patch` | `genericScriptContexts/sb2_bounty` |
+| `sb2_event_types.config`, `lang/*.config` | 8 typov `bounty.*`, bloková značka `// bounty`, texty en/sk/cs |
+| Upravené: `sb2_faction_rules.lua` (`applyExternal`, cooldown blokády), `sb2_economy_day.lua` (`ctx.bounty` before/after FIS), `sb2_host_protocol.lua` (2 správy), `sb2_universe_host.lua` (zapojenie, malé aditívne zmeny) |
+
+### 12.2 Odchýlky od návrhu
+
+1. Watcher posiela reporty **priamo** na `sb2.universe.bountyReport` (nie cez `sb2.host.bountyReport` proxy v `sb2_economy_host.lua`), aby sa nezasahovalo do bossových súborov. Retry a outbox sú na klientovi.
+2. Žiadne mirror kľúče `b/<offer_id>`; ponuky idú správou `sb2.universe.bountyOffers`.
+3. `stale_report_days` sa nekontroluje (klient nepozná ekonomický deň); ochrana je dedupe `report_id:status` a ring `resolved`.
+4. `effect_radius: 0` = použi `neighbour_distance` z FIS (namiesto null); `end_steps: []` = ľubovoľný koniec.
+5. Dodatočné stropy: `pending_max`, `price_active_max`, `recent_max`, `hook_events_max`, `max_per_event`.
+6. `heat_delta` sa ignoruje (Regional Heat 07 ešte neexistuje).
+7. Bounty beží iba na universe hoste (S-B hráčsky host ho nemá; reporty ostávajú v outboxe hráča).
+8. Záložka "Frakcie" v termináli nezobrazuje zoznam zákaziek (terminál rieši iný agent); zoznam je na nástenke.
+9. Správa pre "už vyriešené" ide ako radio správa hráča po odpovedi `already_resolved`.
+10. FIS dostal malé rozšírenie `applyExternal` (idempotentné cez `external_applied`); FIS zostáva jediný, kto mení `faction_state`.
+
+### 12.3 Overené vs. predpokladané
+
+Overené testami: validácia configu, zostavenie reportov z fixtúr vanilla dát, dedupe (co-op: prvý capture rozhodne, ostatní dostanú `already_resolved` a plnú odmenu bez 2. efektu), ponuky po 2 dňoch blokády, dve zajatia ukončia blokádu + 5 dní pokoj (R2 nezačne novú), skrátenie vojny, cenová udalosť -5 %/5 dní (maximálna zľava, najneskôr expirujúca), idempotencia efektov, fail-closed pri poškodenom stave, reštart a perzistencia, zhoda i18n placeholderov, 0 chýb `check_engine_compat`, `test_no_global_G`, `gen_merchant_patches --check`.
+
+Predpokladané (nie overené v hre):
+- arc s ďalším questom po capture neprodukuje `newBountyEvents` (vanilla zapisuje iba z posledného questu arcu); od toho závisí, že výplatu robí náš quest
+- `player.interact("ScriptPane", ...)` z pane nástenky (FU ho používa z questu), `widget.setText` na tlačidle, `root.npcPortrait`, `generateGang`, `BountyGenerator` polia (`stepCount`, `systemCount`, `preBountyQuest`, `rewards`, `targetPortrait`) podľa čítania vanilla kódu
+- `player.radioMessage` v generic skripte
+- skorý scan v `init` nástenky predbehne spotrebovanie `newBountyEvents` vanilla coroutine
+- engine callback `questCompleted/questFailed` nie je v engine; až bude (engine-fork), nahradí polling
+
+### 12.4 Test plan v hre (iba fork build)
+
+1. Spusti hru bez zmeny save; v logu `[SB2_BOUNTY] running` (host) a `watcher running` (hráč). Chýbajúci vanilla asset = jasná chyba, nástenka funguje.
+2. Zober a dokonči vanilla bounty (menší aj major). Do ~10 s log `report van:... (Captured) queued`, po ďalšom ekonomickom dni `bounty.captured` v logu udalostí (F12) a dôvod "bounty Peacekeeperov" -5 % na stanici v okolí; po 5 dňoch zmizne.
+3. Zlyhaná/opustená bounty: report `Failed`, žiadny efekt.
+4. Vyvolaj blokádu (admin Seed demo / FU frakcie), počkaj 2 dni: na nástenke tlačidlo "Frakčné zákazky (1)", v logu `bounty.offer_posted`.
+5. Prijmi zákazku, dokonči arc: výplata peňazí a peace creditov raz, `bounty.contract_resolved`; po 2. zajatí `bounty.blockade_broken` a 5 dní bez novej blokády na tej stanici. `bountyPoints` sa nezmenia.
+6. Co-op: druhý hráč prijme tú istú zákazku a dokončí ju po prvom: plná odmena, radio správa "už vyriešené", žiadny druhý efekt.
+7. Vojnový nájazdník: vojna sa skráti o `war_days`.
+8. Reštart hry: ponuky a stav pretrvajú; poškodený `sb2_bounty_state` = hlásenie P0 a bounty vypnuté, hra beží.
+9. Obe `newBountyEvents` prítomné pri otvorení nástenky pred vypršaním poll intervalu: nič sa nestratí (skorý scan).
+
 ## Status
 
 - **Verzia**: v1 draft

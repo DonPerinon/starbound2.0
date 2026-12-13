@@ -61,6 +61,10 @@ sb2_host_protocol.UMSG = {
   eventLogReset = "sb2.universe.eventLogReset",
   -- bossReport { report, system = {x,y,z}|nil } -> { ok = true, accepted, duplicate?, n? } | { ok = false, error }
   bossReport = "sb2.universe.bossReport",
+  -- Bounty Integration (docs/bounty-integration.md 3.4): bountyReport { report } -> { ok, result = accepted|duplicate|rejected,
+  -- effect?, reason? } | { ok = false, error }; bountyOffers {} -> { ok, day, offers, recent, stats } | { ok = false, error }
+  bountyReport = "sb2.universe.bountyReport",
+  bountyOffers = "sb2.universe.bountyOffers",
 }
 -- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
 -- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.

@@ -43,6 +43,8 @@ local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_event_log = sb2_load("sb2_event_log")
 local sb2_event_emit = sb2_load("sb2_event_emit")
+local sb2_bounty_host = sb2_load("sb2_bounty_host")
+local sb2_bounty_config = sb2_load("sb2_bounty_config")
 
 local sb2_universe_host = {}
 
@@ -239,6 +241,19 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: event log disabled, setup failed: " .. tostring(events), "error")
     end
   end
+  -- Bounty Integration (docs/bounty-integration.md): chyba pri nacitani stavu ju iba vypne (ekonomika ide dalej)
+  core.ctx.bounty = nil
+  if type(self.env.make_bounty) == "function" then
+    local bok, bounty = pcall(self.env.make_bounty, function() return self.events and self.events.log or nil end)
+    if bok and bounty ~= nil then
+      if bounty:init() then
+        self.bounty = bounty
+        core.ctx.bounty = bounty
+      end
+    elseif not bok then
+      _log(self, "[SB2_UNIVERSE] error: bounty integration disabled, setup failed: " .. tostring(bounty), "error")
+    end
+  end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
@@ -322,7 +337,8 @@ function UniverseHost:update(dt)
     _log(self, "[SB2_UNIVERSE] P0 economy stopped: " .. tostring(core.error), "error")
     return
   end
-  if core.last_save ~= saved_before then sb2_storage.flush(self.env.inner) end
+  local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
+  if core.last_save ~= saved_before or bounty_saved then sb2_storage.flush(self.env.inner) end
   if self.mirror ~= nil then
     -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
     if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
@@ -340,6 +356,7 @@ end
 function UniverseHost:uninit()
   if self.state == "running" then
     self.core:flush()
+    if self.bounty ~= nil then self.bounty:save(self.core:day()) end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -478,6 +495,26 @@ function UniverseHost:bossReport(args)
 end
 
 -- Public API (stable)
+-- Report o vysledku bounty od hraca (docs/bounty-integration.md 3.4): stav a dennik zapisuje iba host; efekt sa aplikuje v
+-- dalsom ekonomickom dni. args = { report }. Bez bounty (vypnute, poskodeny stav) = { ok = false, error = i18n key }.
+function UniverseHost:bountyReport(args)
+  if self.state ~= "running" or self.bounty == nil then return { ok = false, error = sb2_bounty_host.ERR_UNAVAILABLE } end
+  local r = self.bounty:handleReport(args, self.core:day())
+  if r.ok and r.result == "accepted" then
+    if self.bounty:save(self.core:day()) then sb2_storage.flush(self.env.inner) end
+    self.core:flush()  -- vola aj flush dennika
+  end
+  return r
+end
+
+-- Public API (stable)
+-- Otvorene frakcne zakazky (pane nastenky): { ok, day, offers, recent, stats } | { ok = false, error }.
+function UniverseHost:bountyOffers()
+  if self.state ~= "running" or self.bounty == nil then return { ok = false, error = sb2_bounty_host.ERR_UNAVAILABLE } end
+  return self.bounty:offersReply(self.core.universe, self.core:day())
+end
+
+-- Public API (stable)
 -- Admin reset dennika (so zalohou). args = { uuids } ako pri migracii; ostatni dostanu `not_admin`.
 function UniverseHost:eventLogReset(args)
   if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
@@ -510,6 +547,8 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.eventLog then return self:eventLogReply(args) end
     if name == M.eventLogReset then return self:eventLogReset(args) end
     if name == M.bossReport then return self:bossReport(args) end
+    if name == M.bountyReport then return self:bountyReport(args) end
+    if name == M.bountyOffers then return self:bountyOffers() end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
@@ -644,6 +683,10 @@ local function engineInit()
         elog:open(uid)  -- zlyhanie = disabled (hlasny error); emitter ostava, panel dostane disabled = true
         return sb2_event_emit.new({ log = elog, cfg = ecfg, factions = ctx.factions, tfcfg = ctx.tfcfg,
           food_category = ctx.day_cfg.food_category, pressure = pressure })
+      end,
+      make_bounty = function(get_log)
+        local bcfg = sb2_bounty_config.load()
+        return sb2_bounty_host.new({ inner = inner, cfg = bcfg, fcfg = ctx.factions, log = engineLog, get_log = get_log })
       end,
       make_seed = function() return sb.makeUuid() end,
       make_uid = function() return string.sub(sb.makeUuid(), 1, cfg.universe_id_length) end,

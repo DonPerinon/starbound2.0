@@ -1,6 +1,7 @@
 [
   { "op": "add", "path": "/genericScriptContexts/sb2_host", "value": "/scripts/sb2_economy_host.lua" },
   { "op": "add", "path": "/genericScriptContexts/sb2_merchant_client", "value": "/scripts/sb2_merchant_client.lua" },
+  { "op": "add", "path": "/genericScriptContexts/sb2_bounty", "value": "/scripts/sb2_bounty_watch.lua" },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_ironbeacon" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_inactiverobot" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_decoyprincess" } }

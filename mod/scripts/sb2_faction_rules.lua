@@ -71,6 +71,13 @@ local function _neighbourhood(state, faction_id, context, cfg)
   return systems
 end
 
+-- Internal: stanica po prelomenej blokade (bounty, docs/bounty-integration.md 3.3) je `blockade_until` dni v pokoji:
+-- R4 ju nevyberie a R2 na nej nezalozi novu blokadu.
+local function _cooled(state, station_id, day)
+  local c = state.cooldowns and state.cooldowns[station_id]
+  return c ~= nil and type(c.blockade_until) == "number" and c.blockade_until > day
+end
+
 -- Public API (stable)
 -- Ciel blokady (3.3): stanica inej frakcie v susedstve s najvyssim turnover; nil ak ziadna.
 function sb2_faction_rules.blockadeTarget(state, faction_id, context, cfg, day)
@@ -78,6 +85,9 @@ function sb2_faction_rules.blockadeTarget(state, faction_id, context, cfg, day)
   local blocked = {}
   for _, ev in ipairs(fstate.activeEvents(state, day, "blockade")) do
     blocked[ev.target_station] = true
+  end
+  for station_id in pairs(state.cooldowns or {}) do
+    if _cooled(state, station_id, day) then blocked[station_id] = true end
   end
   local best = nil
   for _, station_id in ipairs(sb2_util.sortedKeys(context.stations)) do
@@ -204,8 +214,10 @@ function sb2_faction_rules.evaluate(state, faction_id, context, cfg, day)
     end
     if existing then
       existing.expires_day = math.max(existing.expires_day, day + th.blockade_days)
-    elseif enemy_hub then
+    elseif enemy_hub and not _cooled(state, enemy_hub.station_id, day) then
       _blockade(state, faction_id, enemy_hub, cfg, day, "R2")
+    else
+      enemy_hub = nil  -- hub je v pokoji po prelomenej blokade: vojna pokracuje bez novej blokady
     end
     action = { rule = "R2", type = "CONTINUE_WAR", target = enemy_hub and enemy_hub.station_id or nil,
       expires_day = enemy_hub and (day + th.blockade_days) or nil }
@@ -248,15 +260,87 @@ function sb2_faction_rules.evaluate(state, faction_id, context, cfg, day)
   return action
 end
 
+local EXTERNAL_RING = 128
+
+-- Public API (stable)
+-- Externe upravy od Bounty Integration (docs/bounty-integration.md 3.4): FIS je jediny zapisovatel faction_state, bounty modul
+-- iba pocita CO sa ma stat. external = { reports = { { id, event_adjustments = { {event_id, strength_delta, cooldown_days,
+-- cause} }, influence_deltas = { {station_id, faction, delta} }, aggression_deltas = { {faction, delta} },
+-- war_day_bonus = { {faction, enemy, days} } } } }. Kazdy report sa aplikuje najviac raz (kruhovy zoznam
+-- state.external_applied: prezije aj opakovany krok po padu medzi ulozenim stavov). Vrati
+-- { broken = { {event_id, faction, station, cause} }, war = { {faction, enemy, days} }, skipped = {id} }.
+function sb2_faction_rules.applyExternal(state, external, cfg, day)
+  local applied = { broken = {}, war = {}, skipped = {} }
+  if type(external) ~= "table" or type(external.reports) ~= "table" then return applied end
+  state.external_applied = state.external_applied or {}
+  local done = {}
+  for i = 1, #state.external_applied do done[state.external_applied[i]] = true end
+  for _, item in ipairs(external.reports) do
+    if item.id ~= nil and done[item.id] then
+      applied.skipped[#applied.skipped + 1] = item.id
+    else
+      for _, adj in ipairs(item.event_adjustments or {}) do
+        for i = 1, #state.events do
+          local ev = state.events[i]
+          if ev.id == adj.event_id and ev.type == "blockade" and ev.expires_day > day then
+            ev.strength = (ev.strength or 1.0) + adj.strength_delta
+            if ev.strength <= 0.0001 then
+              ev.strength = 0
+              ev.expires_day, ev.ended_by, ev.cause_end = day, "bounty", adj.cause
+              state.cooldowns = state.cooldowns or {}
+              state.cooldowns[ev.target_station] = { blockade_until = day + (adj.cooldown_days or 0) }
+              applied.broken[#applied.broken + 1] = { event_id = ev.id, faction = ev.faction, station = ev.target_station,
+                cause = adj.cause }
+            end
+          end
+        end
+      end
+      for _, d in ipairs(item.influence_deltas or {}) do
+        local row = state.influence[d.station_id]
+        if row ~= nil and fstate.isActive(state, d.faction, cfg) then
+          row[d.faction] = sb2_util.clamp((row[d.faction] or 0) + d.delta, 0, 1)
+          if row[d.faction] == 0 then row[d.faction] = nil end
+          fstate.normalize(row)
+        end
+      end
+      for _, a in ipairs(item.aggression_deltas or {}) do
+        local f = state.factions[a.faction]
+        if f ~= nil and fstate.isActive(state, a.faction, cfg) then
+          f.aggression = sb2_util.clamp(f.aggression + a.delta, 0, cfg.thresholds.aggression_cap)
+        end
+      end
+      for _, w in ipairs(item.war_day_bonus or {}) do
+        local fa, fb = state.factions[w.faction], state.factions[w.enemy]
+        if fa ~= nil and fb ~= nil and fa.at_war_with == w.enemy and fb.at_war_with == w.faction then
+          fa.war_days, fb.war_days = fa.war_days + w.days, fb.war_days + w.days
+          applied.war[#applied.war + 1] = { faction = w.faction, enemy = w.enemy, days = w.days }
+        end
+      end
+      if item.id ~= nil then
+        state.external_applied[#state.external_applied + 1] = item.id
+        done[item.id] = true
+      end
+    end
+  end
+  while #state.external_applied > EXTERNAL_RING do table.remove(state.external_applied, 1) end
+  return applied
+end
+
 -- Public API (stable)
 -- Cely day tick FIS: vplyv, potom strom pre kazdu frakciu v poradi faction_id,
--- war_days++, prune. Vracia { [faction_id] = action }.
-function sb2_faction_rules.dayTick(state, context, cfg, day)
+-- war_days++, prune. Vracia { [faction_id] = action } a druhou hodnotou vysledok applyExternal (alebo nil).
+-- `external` (volitelne) = upravy od Bounty Integration, aplikuju sa pred zmenou vplyvu a rozhodovacim stromom.
+function sb2_faction_rules.dayTick(state, context, cfg, day, external)
   sb2_util.require(type(context) == "table" and type(context.stations) == "table", "dayTick: context.stations required")
   state.day = day
   -- zosuladenie s configom (KI-008): nove frakcie dostanu zaznam, odstranene sa retirnu
   -- a ich vojny/blokady sa ukoncia; dovod ide do state.reconcile_history
   fstate.reconcile(state, cfg, day, sb2_faction_rules.log)
+  local applied = nil
+  if external ~= nil then applied = sb2_faction_rules.applyExternal(state, external, cfg, day) end
+  for station_id, c in pairs(state.cooldowns or {}) do
+    if type(c.blockade_until) ~= "number" or c.blockade_until <= day then state.cooldowns[station_id] = nil end
+  end
   sb2_faction_rules.updateInfluence(state, context, cfg, day)
   local actions = {}
   local ids = fstate.activeIds(state, cfg)
@@ -268,7 +352,7 @@ function sb2_faction_rules.dayTick(state, context, cfg, day)
     actions[ids[i]] = sb2_faction_rules.evaluate(state, ids[i], context, cfg, day)
   end
   fstate.prune(state, day)
-  return actions
+  return actions, applied
 end
 
 _G["sb2_faction_rules"] = sb2_faction_rules
