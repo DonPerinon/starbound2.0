@@ -479,6 +479,17 @@ Engine: v0.5 nič nové (vanilla API + F2/F4 + mod storage). Žiadny nový riado
 | 13 | funkcia 27 |
 | 14 | čísla sú odhady, cieľ ~10 ekonomických dní na rozbitie gangu, kalibrácia v playteste |
 
+**Doplnok autora (2026-12-13): výpalné.** Gang v svojom území môže od hráčov vymáhať podiel (jedlo, korisť, pixely). Návrh tvaru, spresní sa pri implementácii (cieľ v1.0, v0.5 iba ak zvyšok jadra stihne):
+
+| Forma | Ako to hráč zažije | Pravidlá |
+|---|---|---|
+| Mýto na trhu | stanice v území gangu majú pri predaji dôvod ceny „−8 % výpalné Steel Snakes“ | percento = archetyp × sila gangu; zmizne s gangom |
+| Požiadavka gangu | rádiová správa / popup pri vstupe do územia: „odovzdaj 20 konzerv alebo 600 px“ s voľbou Zaplatiť / Odmietnuť | nikdy nič nezoberie bez voľby hráča (žiadne tiché mazanie inventára); zaplatenie = bezpečný prechod N dní |
+| Odmietnutie | vendeta: zdržané konvoje, prepad pri ďalšej návšteve, neskôr nájazd (`docs/raids.md`) | čitateľné v denníku s príčinou |
+| Výkupné ako stopa | zaplatenie dá gangu silu (+), ale aj stopu (kontakt, miesto odovzdania) | hráč volí: pokoj teraz vs. intel |
+
+Co-op: požiadavka platí pre skupinu, zaplatí ktokoľvek; denník zapíše kto. Platby a sumy v pásme vanilla/FU cien.
+
 Pôvodné znenie otázok:
 
 
