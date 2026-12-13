@@ -29,3 +29,20 @@ v `listTemplate` (obrazovka 02 už kreslí stĺpce na pevných x pozíciách).
 | `08_bounty_board.png` | nástenka odmien s frakčnou zákazkou Kapitán blokády | `docs/bounty-integration.md` |
 | `09_raid_warning.png` | varovanie a obrana kolónie pred nájazdom (iba nápad, v2.0+) | 08 NPC Base Raids, bez návrhu |
 | `10_convoys.png` | terminál, záložka Konvoje: trasy, stav, dopad na ceny | `docs/trade-flow-v01.md` 2.8 |
+
+## Mockupy z reálnych assetov (render_real.py)
+
+`render_real.py` skladá obrazovky 11–14 (nástenka odmien s frakčnou zákazkou, Deník, Konvoje, varovanie
+pred nájazdom) z rozbalených vanilla assetov: GUI nástenky, popup, rádiová správa, action bar, party bar,
+tlačidlá a scroll bary, loď humanT4 s objektmi, parallax, materiály, sprity postáv a itemov, plus art
+terminálu `mod/objects/sb2_market/`. Text je vanilla font `hobo.ttf` (24 px na 1080p = veľkosť 8 × interface
+scale 3). Okrem štyroch obrazoviek vznikne aj prezentačný `sb2_mockup_sheet.png` s legendou ku callout číslam.
+
+```
+python3 prototypes/visual-mockup/render_real.py [cesta/k/rozbaleným/vanilla/assetom]
+```
+
+Default cesta je `C:/Users/rasti/sb_vanilla_unpacked` (rozbalenie `python3 tools/local_dev.py unpack-vanilla`). Výstupy idú do
+`out_real/` (1920×1080, `*_native.png` 640×360 a sheet). Obsahujú originálny art hry, preto sú v `.gitignore`
+a necommitujú sa. `*_native.png` kreslí text fontom v 8 px (interface scale 1), kde je hobo stiesnený
+(háčky na veľkých písmenách), referencia je verzia 1920×1080.
