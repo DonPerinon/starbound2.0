@@ -256,8 +256,8 @@ t.check(texts["bossArea.bossList.it1.count"] == "2x" and texts["bossArea.bossLis
   "pane: most defeated boss first with count, first and last kill")
 t.check(texts["bossArea.bossList.it3.name"] == "? ? ?" and texts["bossArea.bossList.it3.detail"] == T("bossov.neverDefeated"),
   "pane: never defeated boss is a '? ? ?' row")
-t.check(images["bossArea.bossList.it3.icon"] == "/objects/sb2_market/sb2_boss_unknown.png" and images["bossArea.bossList.it1.icon"] == "/objects/sb2_market/sb2_boss_icon.png",
-  "pane: portraits (generic and silhouette)")
+t.check(images["bossArea.bossList.it3.icon"] == "/objects/sb2_market/sb2_boss_unknown.png" and images["bossArea.bossList.it1.icon"] == require("sb2_boss_registry").load().by_id.bigape.icon,
+  "pane: portraits (registry icon and silhouette)")
 t.check(texts.formulaLabel:find("Poraženo 2 z 25", 1, true) and texts.formulaLabel:find("zabití: 3", 1, true) and texts.formulaLabel:find("Jan (3)", 1, true),
   "pane: footer defeated of registry, kills and top killer")
 bossSort()

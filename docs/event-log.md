@@ -338,7 +338,7 @@ Základné pravidlo: denník je **nepodstatný pre správnosť hry**, preto jeho
 Pôvodné znenie otázok:
 
 1. **Rozpočet 256 KiB**: stačí, alebo chceš dlhšiu pamäť (512 KiB = ~100 h hrania) na úkor rezervy pre stanice? Odporúčanie: 256 KiB, zmerať po 10 h hry.
-2. **Meno hráča v `market.player_pressure`**: agent stanice dnes nevie, ktorý hráč obchodoval. Stačí v0.5 „hráč“ bez mena (v SP vždy ty), alebo chceš meno v co-ope (vyžaduje, aby merchant hook poslal meno do agenta)?
+2. **Meno hráča v `market.player_pressure`** (rozhodnuté, KI-018): meno sa posiela. Obchod volá `sb2_market_state.applyTransaction(state, item, volume, is_sell, cfg, player_name)`; do `item.pressure_player` sa zapíše hráč s najväčším hrubým objemom (kúpa + predaj) za herný deň, pri rovnosti ostáva doterajší vodca, v UI iba meno (nie uuid), max 8 mien na položku. Denný krok atribúciu nuluje a meno prenesie `result.notable`. Merchant okno nákupy samo nehlási, preto je živým zdrojom až transakčný protokol terminálu (`docs/m4-decision-options.md`); bez mena ostáva `?`.
 3. **Prahy udalostí** (`price_shock_pct` 25 %, `player_pressure_pct` 10 %, shortage < 0,35 / koniec > 0,5): sú to rozumné štartovacie čísla, alebo chceš denník hustejší/redší?
 4. **Kronika bez hot ringu**: majú `s = 3` záznamy a ich povýšené príčiny žiť až 400 záznamov dozadu, alebo chceš kroniku „navždy“ s exportom do súboru (export do textu je v 23, ale `io` v engine nie je; muselo by to ísť cez fork alebo clipboard)?
 5. **`trade.day_summary`**: logovať denný súhrn konvojov, alebo konvoje do denníka vôbec nedávať a nechať ich v záložke Konvoje?

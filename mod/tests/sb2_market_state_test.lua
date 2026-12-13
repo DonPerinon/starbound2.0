@@ -56,6 +56,26 @@ tx = ms.applyTransaction(s, "corefragment", 500, false, cfg)
 t.check(tx.extreme.type == "extreme_scarcity" and tx.extreme.magnitude > 0, "extreme buy creates scarcity event")
 t.expectError(function() ms.applyTransaction(s, "ghost", 1, true, cfg) end, "unknown item", "transaction on unknown item errors")
 
+-- KI-018: player attribution (biggest gross volume wins, tie keeps leader, name only, daily reset)
+s = fresh()
+ms.applyTransaction(s, "liquidwater", 100, true, cfg, "Ann")
+t.check(s.items.liquidwater.pressure_player == "Ann", "first named transaction sets pressure_player")
+ms.applyTransaction(s, "liquidwater", 100, true, cfg, "Bob")
+t.check(s.items.liquidwater.pressure_player == "Ann", "tie keeps the current leader")
+ms.applyTransaction(s, "liquidwater", 50, false, cfg, "Bob")
+t.check(s.items.liquidwater.pressure_player == "Bob" and s.items.liquidwater.pressure_by_player.Bob == 150, "biggest gross volume (buy + sell) leads")
+ms.applyTransaction(s, "liquidwater", 10, true, cfg)
+t.check(s.items.liquidwater.pressure_player == "Bob", "anonymous transaction does not change attribution")
+t.expectError(function() ms.applyTransaction(s, "liquidwater", 1, true, cfg, 42) end, "player must be", "non-string player is an error")
+t.expectError(function() ms.applyTransaction(s, "liquidwater", 1, true, cfg, "") end, "player must be", "empty player is an error")
+for i = 1, 12 do ms.applyTransaction(s, "liquidwater", 1, true, cfg, "P" .. i) end
+local nn = 0
+for _ in pairs(s.items.liquidwater.pressure_by_player) do nn = nn + 1 end
+t.check(nn == ms.PLAYER_TRACK_CAP, "attribution tracks at most PLAYER_TRACK_CAP names")
+t.check(ms.validate(s) == true, "state with attribution validates")
+ms.dayTick(s, cfg, "w")
+t.check(s.items.liquidwater.pressure_player == nil and s.items.liquidwater.pressure_by_player == nil, "day tick clears attribution")
+
 -- day tick: resets, decays, jitters deterministically, applies events
 s = fresh()
 s.items.corefragment.local_modifiers.supply_demand = 1.5

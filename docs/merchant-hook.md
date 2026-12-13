@@ -60,3 +60,4 @@ Pozri popis PR; skrátene: terminál → Seed demo → `sb2_trade_stall` → cen
 2. Stanica už nepotrebuje terminál (viď `docs/auto-stations.md`); prvé otvorenie na svete bez stavu ostáva na FU cenách.
 3. S-B (bez universe hostu) funguje rovnako, ak je `sb2_agent_uid` nastavený; vanilla engine bez F1 ukáže iba nákupnú cenu.
 4. Prvé otvorenie v default jazyku (viď 4).
+5. Hook iba číta a dekoruje ceny; nákupy z merchant okna neposiela (engine na ne nemá callback), takže hráčsky tlak a jeho meno (`pressure_player`, KI-018) vznikajú zatiaľ iba cez `sb2_market_state.applyTransaction(..., player)` (Seed demo, neskôr terminálový `commit`).

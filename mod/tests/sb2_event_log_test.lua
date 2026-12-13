@@ -384,6 +384,17 @@ t.check(res.notable ~= nil and res.notable[1].kind == "player_pressure" and res.
 local res2 = ed.stationStepWorld(ms, delivery, 1, ctxn)
 t.check(res2.notable == nil, "no notable without a day advance")
 
+-- 12b) KI-018: realna cesta applyTransaction(.., player) -> day tick -> notable ma meno (pressure_player sa pri kroku nuluje)
+local ms2 = mstate.new("s_n2", { 1, 1, 1 }, 0)
+mstate.ensureItem(ms2, "ironore", 10, { category = "ore", daily_turnover_baseline = 100, decay_factor = 0.85, jitter_amplitude = 0.0 })
+mstate.recomputeAll(ms2, ctxn.ecfg)
+mstate.applyTransaction(ms2, "ironore", 100, false, ctxn.ecfg, "Zed")
+local d2 = { station_id = "s_n2", delivery_id = nil, world_seed = "w", trade_events = {}, hook_events = {}, faction_mods = {}, ack_outbound = 0 }
+local res3 = ed.stationStepWorld(ms2, d2, 1, ctxn)
+t.check(res3.notable ~= nil and res3.notable[1].kind == "player_pressure" and res3.notable[1].player == "Zed",
+  "notable carries the player recorded by applyTransaction even though the step resets it")
+t.check(ms2.items.ironore.pressure_player == nil, "attribution is cleared after the day step")
+
 -- 13) mirror: tail 40, lm, disabled
 local Lm = newLog(newBackend())
 Lm:setDay(1)

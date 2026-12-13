@@ -70,7 +70,9 @@ local f = ov.formatRow(ape, T, false)
 t.check(f.name == T("boss.name.bigape") and f.name ~= "bigape", "formatRow: localized name")
 t.check(f.count == "2x" and f.detail == "first: day 10, Eva  |  last: day 20, Jan", "formatRow: count and first/last")
 t.check(f.origin:find("Mission", 1, true) and f.origin:sub(1, 1) == "^", "formatRow: origin label with colour")
-t.check(f.icon == ov.GENERIC_ICON, "formatRow: generic icon fallback")
+t.check(f.icon == idx.by_id.bigape.icon and f.icon ~= nil, "formatRow: registry icon is used")
+local noicon = { id = "x", name_key = "boss.name.bigape", src = "mission", count = 1, defeated = true, first = ape.first, last = ape.last }
+t.check(ov.formatRow(noicon, T, false).icon == ov.GENERIC_ICON, "formatRow: generic icon fallback when the registry has no icon")
 local never
 for _, r in ipairs(view.rows) do if not r.defeated then never = r break end end
 local fn = ov.formatRow(never, T, false)
