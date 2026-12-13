@@ -1,0 +1,150 @@
+{
+  "sb2_boss_nodrop" : [
+    [0, {
+      "pool" : [
+        {"weight" : 1.0, "item" : "money"}
+      ],
+      "poolRounds" : [
+        [1.0, 0]
+      ]
+    }]
+  ],
+
+  "sb2_boss_dreadwing" : [
+    [0, {
+      "fill" : [
+        {"item" : "bossdreadwing-codex"}
+      ],
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["copperbar", 6]},
+        {"weight" : 0.26, "item" : ["ironbar", 4]},
+        {"weight" : 0.04, "item" : "dreadwingaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }],
+    [4, {
+      "fill" : [
+        {"item" : "bossdreadwing-codex"}
+      ],
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["titaniumbar", 5]},
+        {"weight" : 0.26, "item" : ["tungstenbar", 5]},
+        {"weight" : 0.04, "item" : "dreadwingaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }],
+    [7, {
+      "fill" : [
+        {"item" : "bossdreadwing-codex"}
+      ],
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["durasteelbar", 5]},
+        {"weight" : 0.26, "item" : ["goldbar", 6]},
+        {"weight" : 0.04, "item" : "dreadwingaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }]
+  ],
+
+  "sb2_boss_shockhopper" : [
+    [0, {
+      "fill" : [
+        {"item" : "bossshockhopper-codex"}
+      ],
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["titaniumbar", 4]},
+        {"weight" : 0.26, "item" : ["battery", 1]},
+        {"weight" : 0.04, "item" : "shockhoppermkiaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }],
+    [5, {
+      "fill" : [
+        {"item" : "bossshockhopper-codex"}
+      ],
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["durasteelbar", 4]},
+        {"weight" : 0.26, "item" : ["battery", 2]},
+        {"weight" : 0.04, "item" : "shockhoppermkiaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }],
+    [8, {
+      "fill" : [
+        {"item" : "bossshockhopper-codex"}
+      ],
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["refinedaegisalt", 3]},
+        {"weight" : 0.26, "item" : ["battery", 3]},
+        {"weight" : 0.04, "item" : "shockhoppermkiaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }]
+  ],
+
+  "sb2_boss_bonedragon" : [
+    [0, {
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["titaniumbar", 6]},
+        {"weight" : 0.19, "item" : ["goldbar", 6]},
+        {"weight" : 0.06, "item" : "dragonhead"},
+        {"weight" : 0.05, "item" : "bonedragonaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }],
+    [6, {
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["durasteelbar", 6]},
+        {"weight" : 0.19, "item" : ["refinedaegisalt", 3]},
+        {"weight" : 0.06, "item" : "dragonhead"},
+        {"weight" : 0.05, "item" : "bonedragonaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }],
+    [8, {
+      "pool" : [
+        {"weight" : 0.45, "pool" : "chestMoney"},
+        {"weight" : 0.25, "item" : ["refinedaegisalt", 5]},
+        {"weight" : 0.19, "item" : ["solariumstar", 3]},
+        {"weight" : 0.06, "item" : "dragonhead"},
+        {"weight" : 0.05, "item" : "bonedragonaf"}
+      ],
+      "poolRounds" : [
+        [0.6, 2],
+        [0.4, 3]
+      ]
+    }]
+  ]
+}
