@@ -65,6 +65,12 @@ Pre každý deň `D`:
 
 Catch-up po neaktivite: scheduler beží za každý zameškaný deň v tej istej dávke ako DPS `advanceTo`, ale najviac za `inactivity_threshold_days` (5) posledných dní; staršie dni sa preskočia bez konvojov (rovnaká politika ako DPS catch-up, zapísať do logu raz).
 
+### 2.3a Výber itemov konvoja
+
+Konvoj nesie `items_per_convoy` (default 3) itemov kategórie. Kandidáti sú `export_items[category]` zdroja, inak `item_overrides` z tags configu s danou kategóriou. Ak je kandidátov najviac `items_per_convoy`, nesie ich všetky; prázdna kategória trasu preskočí (log `info`).
+
+Inak sa vyberie `items_per_convoy` itemov **váženým výberom bez opakovania**: váha = `daily_turnover_baseline` itemu (override, potom `category_defaults`, inak 1), generátor `sb2_prng` so seedom `hash(world_seed, "item_pick", source, dest, D, category)`. Rovnaký vstup dá rovnaký konvoj (save/replay, co-op), iné dni a trasy nesú iné itemy; frekventované itemy sa vyberajú častejšie. Cena je O(kandidáti × items_per_convoy) na trasu, rádovo mikrosekundy. Výber je per trasa, nie per zdroj.
+
 ### 2.4 Doručenie efektu na nenačítané svety: inbox
 
 Skripty bežia iba na načítaných svetoch (analýza 4.3), takže scheduler nemôže siahnuť do `sb2_market_state` cieľovej stanice. Preto universe stav drží `station_inbox`:

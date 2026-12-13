@@ -324,8 +324,9 @@ local function _demand(rec, category)
   return 0.5
 end
 
--- Internal: itemy konvoja pre kategoriu: export_items zdroja, inak item_overrides z tags configu
-local function _itemsFor(rec, category, ctx)
+-- Internal: kandidati itemov kategorie (zoradene podla mena): export_items zdroja,
+-- inak item_overrides z tags configu. Vrati zoznam mien (bez vyberu).
+local function _candidateItems(rec, category, ctx)
   local list = rec.export_items and rec.export_items[category]
   local names = {}
   if type(list) == "table" and #list > 0 then
@@ -336,8 +337,54 @@ local function _itemsFor(rec, category, ctx)
     end
   end
   table.sort(names)
+  return names
+end
+
+-- Internal: vaha itemu = daily_turnover_baseline (override > category default > 1)
+local function _itemWeight(name, category, ctx)
+  local tags = ctx.tags
+  local w
+  if tags then
+    local ov = tags.item_overrides and tags.item_overrides[name]
+    local def = tags.category_defaults and tags.category_defaults[category]
+    w = (ov and ov.daily_turnover_baseline) or (def and def.daily_turnover_baseline)
+  end
+  if type(w) ~= "number" or w <= 0 then w = 1 end
+  return w
+end
+
+-- Internal: deterministicky vazeny vyber items_per_convoy itemov bez opakovania.
+-- Seed = world_seed + den + trasa (zdroj, ciel, kategoria): rovnaky vstup = rovnaky konvoj
+-- (save/replay, co-op), ine dni/trasy = ine itemy (trade-flow-v01.md 2.3a). Vystup zoradeny podla mena.
+local function _selectItems(universe, names, src_id, dst_id, category, day, ctx)
+  local count = ctx.cfg.items_per_convoy
+  if #names <= count then
+    local all = {}
+    for i = 1, #names do all[i] = names[i] end
+    return all
+  end
+  local prng = sb2_prng.new(sb2_prng.hash(universe.world_seed, "item_pick", src_id, dst_id, day, category))
+  local pool, weights, total = {}, {}, 0
+  for i = 1, #names do
+    pool[i] = names[i]
+    weights[i] = _itemWeight(names[i], category, ctx)
+    total = total + weights[i]
+  end
   local out = {}
-  for i = 1, math.min(#names, ctx.cfg.items_per_convoy) do out[i] = names[i] end
+  for _ = 1, count do
+    local r = prng:next() * total
+    local pick = #pool
+    local acc = 0
+    for i = 1, #pool do
+      acc = acc + weights[i]
+      if r < acc then pick = i; break end
+    end
+    out[#out + 1] = pool[pick]
+    total = total - weights[pick]
+    table.remove(pool, pick)
+    table.remove(weights, pick)
+  end
+  table.sort(out)
   return out
 end
 
@@ -435,8 +482,8 @@ local function _buildRoutes(universe, day, ctx)
     end
     table.sort(exports)
     for _, category in ipairs(exports) do
-      local items = _itemsFor(src, category, ctx)
-      if #items == 0 then
+      local candidates = _candidateItems(src, category, ctx)
+      if #candidates == 0 then
         _log(ctx, "info: " .. src.station_id .. " exports " .. category .. " but no items known, skipped")
       else
         local targets = {}
@@ -455,6 +502,7 @@ local function _buildRoutes(universe, day, ctx)
         for i = 1, math.min(#targets, cfg.max_targets_per_source) do
           local dst, dist = targets[i].rec, targets[i].dist
           local demand = _demand(dst, category)
+          local items = _selectItems(universe, candidates, src.station_id, dst.station_id, category, day, ctx)
           local tie = sb2_prng.hash(universe.world_seed, src.station_id, dst.station_id, day) % 1000 / 100000
           routes[#routes + 1] = {
             src = src, dst = dst, category = category, items = items, dist = dist, demand = demand,
