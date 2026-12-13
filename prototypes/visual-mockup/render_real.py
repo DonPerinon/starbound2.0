@@ -623,7 +623,7 @@ def draw_board(shot, special, gang="Lebka"):
     avian = humanoid("avian", "female", "1", 3, 3)
     glitch = humanoid("glitch", "male", "1", 1, 1)
     novakid = humanoid("human", "female", "fem9", 5, 2, chest="human/human-tier1", legs="human/human-tier1")
-    poster(shot, *slot(1, 2, True), "FBBC64", True, "Durn " + gang, thug, "CENNÝ CÍL", title_img=3)
+    poster(shot, *slot(1, 2, True), "FBBC64", True, "Durn " + gang.split()[-1], thug, "CENNÝ CÍL", title_img=3)
     poster(shot, *slot(2, 2, False), "7CBAF4", False, "Kruk", thief, title_img=5)
     fx, fy = slot(3, 2, True)
     shot.rect(fx - 2, fy - 2, 71, 97, outline=(255, 214, 92, 255))
@@ -1292,6 +1292,499 @@ def scene_raid_live():
     return shot
 
 
+# ------------------------------------------------------ sheet 3: gang networks --
+HATS = "items/armors/decorative/hats/"
+HAT_KEYS = ("ffca8a", "e0975c", "a85636", "6f2919")
+GANGS = {
+    # id: (name, hat, palette, archetype, colour)
+    "snakes": ("Steel Snakes", "bandithat1", ("f4988c", "d93a3a", "932625", "601119"), "piráti", (232, 84, 74)),
+    "runners": ("Intelligent Runners", "fedora", ("9be3d6", "3fae9c", "236e66", "0f3b38"), "pašeráci",
+                (80, 196, 176)),
+    "pharaohs": ("Ancient Pharaohs", "pharaoh", ("ffffa7", "e2c344", "a46e06", "642f00"), "žoldnéři",
+                 (232, 196, 70)),
+    "skulls": ("Grim Skulls", "skullmask", ("e6e6e6", "b6b6b6", "7b7b7b", "373737"), "piráti", (176, 170, 196)),
+}
+BAND = [(0.7, "Silný", (240, 96, 80)), (0.4, "Oslabený", GOLD), (0.0, "Rozpadá se", GREEN)]
+LEVELS = ["Fáma", "Stopa", "Spis", "Úplný spis"]
+
+
+def band(strength):
+    return next((w, c) for t, w, c in BAND if strength >= t)
+
+
+def hat_map(pal):
+    return dict(zip(HAT_KEYS, pal))
+
+
+def hat_icon(gang):
+    _, hat, pal, _, _ = GANGS[gang]
+    return recolor(frame(HATS + "%s/icons.png" % hat, "head"), hat_map(pal))
+
+
+def gang_member(gang, race="human", gender="male", hair="male3", body=2, hair_col=3, chest="human/human-tier2"):
+    """Vanilla-looking bounty NPC: species parts, armour, gang hat (mask clips the hair like the engine)."""
+    _, hat, pal, _, _ = GANGS[gang]
+    fig = humanoid(race, gender, hair, body, hair_col, chest=chest, legs=chest)
+    head = recolor(frame(HATS + "%s/head.png" % hat, "normal"), hat_map(pal))
+    out = fig.copy()
+    out.alpha_composite(head)
+    return out
+
+
+def portrait(shot, fig, x, y, w=38, h=36, state="ok"):
+    shot.paste(stretch(img(BB + "portrait_bg.png"), w + 2, h + 2, 3, 3, 3, 3), x, y)
+    p = scaled(fig, 2).crop((43 - w // 2, 12, 43 - w // 2 + w, 12 + h))
+    if state == "caught":
+        g = p.convert("LA").convert("RGBA")
+        g.putalpha(p.split()[3])
+        p = g
+    elif state == "unknown":
+        sil = Image.new("RGBA", p.size, (14, 14, 30, 255))
+        sil.putalpha(p.split()[3])
+        p = sil
+    shot.paste(p, x + 1, y + 1)
+    if state == "unknown":
+        shot.text(x + 1 + w / 2, y + h / 2 - 3, "?", (150, 150, 190), size=12, anchor="m")
+
+
+def stamp(shot, x, y, s, col=RED):
+    w = tw(s) + 8
+    shot.rect(x, y, w, 12, outline=col + (255,))
+    shot.rect(x + 1, y + 1, w - 2, 10, fill=(40, 8, 12, 200))
+    shot.text(x + 4, y + 2, s, col)
+
+
+def dots(shot, x, y, n, of, col=GOLD):
+    for i in range(of):
+        c = col if i < n else (70, 74, 100)
+        shot.rect(x + i * 7, y, 5, 5, fill=c + (255,))
+        shot.rect(x + i * 7 + 1, y + 1, 3, 3, fill=(c[0] // 2, c[1] // 2, c[2] // 2, 255) if i >= n else c + (255,))
+
+
+def tooltip(shot, x, y, lines, w=None):
+    """Vanilla tooltip frame (interface/tooltips header/body/footer) stretched around a few lines."""
+    w = w or max(tw(s) for s, _ in lines) + 14
+    h = 10 * len(lines) + 8
+    shot.rect(x, y, w, h, fill=(18, 18, 30, 255), outline=(118, 122, 160, 255))
+    shot.rect(x + 1, y + 1, w - 2, 1, fill=(60, 62, 90, 255))
+    for i, (s, c) in enumerate(lines):
+        shot.text(x + 7, y + 5 + 10 * i, s, c)
+
+
+def gang_list(shot, x, y, sel, rows):
+    """Left column of the GANGY tab: one row per gang with hat icon, band and intel level."""
+    for i, (gid, strength, level, extra) in enumerate(rows):
+        ry = y + i * 33
+        shot.paste(row_bg(124, 31, gid == sel), x, ry)
+        name, _, _, arch, col = GANGS[gid]
+        shot.rect(x + 1, ry + 1, 2, 29, fill=col + (255,))
+        shot.paste(hat_icon(gid), x + 6, ry + 3)
+        shot.text(x + 26, ry + 3, name, WHITE)
+        word, bc = band(strength)
+        shot.runs(x + 26, ry + 12, [(arch + "  ", SUB), (word, bc)])
+        shot.runs(x + 6, ry + 21, [(LEVELS[level], TEAL), ("  " + extra, MUTE)])
+
+
+def gang_tab(shot, x, y, station, day, sub="SPIS"):
+    TABS_G = ["TRH", "FRAKCE", "KONVOJE", "DENÍK", "GANGY"]
+    global TABS
+    keep = TABS
+    TABS = TABS_G
+    terminal(shot, x, y, station, day, "GANGY")
+    TABS = keep
+    rows = [("snakes", 0.81, 2, "3 z 5 por."), ("pharaohs", 0.49, 3, "šéf odhalen"),
+            ("runners", 0.55, 1, "2 systémy"), ("skulls", 0.75, 0, "fáma 2/3")]
+    gang_list(shot, x + 8, y + 62, "snakes" if sub == "SPIS" else None, rows)
+    sb2_button(shot, x + 8, y + 45, 60, "Spis", "_press" if sub == "SPIS" else "", WHITE if sub == "SPIS" else SUB)
+    sb2_button(shot, x + 71, y + 45, 60, "Mapa", "_press" if sub == "MAPA" else "", WHITE if sub == "MAPA" else SUB)
+    if sub == "SPIS":
+        shot.text(x + 8, y + 256, "ARCHIV", TEAL)
+        shot.text(x + 8, y + 266, "Rowdy Bunnies, den 140", SUB)
+        shot.text(x + 8, y + 276, "šéfa chytil Gamma, rozpad", MUTE)
+    return rows
+
+
+def scene_gang_dossier():
+    shot = ship_scene(cam=40)
+    hud(shot)
+    x, y = 76, 36
+    gang_tab(shot, x, y, "Fenrir hub", 162)
+    shot.mark(1, x + 8 + 4 * 58 + 50, y + 28)
+    shot.mark(2, x + 136, y + 70)
+    dx, dw = x + 142, 338
+    name, _, _, arch, col = GANGS["snakes"]
+    # header
+    shot.paste(scaled(hat_icon("snakes"), 1), dx, y + 46)
+    shot.text(dx + 20, y + 46, name.upper(), col)
+    shot.text(dx + 20, y + 56, "piráti  ·  od dne 141  ·  aktivní ve 3 systémech  ·  radoví 6/10, nábor za 2 dny", SUB)
+    lv = "SPIS 2/3"
+    shot.rect(dx + dw - tw(lv) - 12, y + 45, tw(lv) + 10, 11, fill=(28, 70, 66, 255), outline=TEAL + (255,))
+    shot.text(dx + dw - tw(lv) - 7, y + 47, lv, TEAL)
+    # strength: exact % and breakdown (boss 30 / lieutenants 36 / ranks 15)
+    sy = y + 70
+    shot.runs(dx, sy, [("SÍLA ", TEAL), ("81 %  Silný", (240, 96, 80))])
+    ax = dx + tw("SÍLA 81 %  Silný") + 6
+    for i in range(4):
+        shot.rect(ax + i, sy + 2 + i, 7 - 2 * i, 1, fill=RED + (255,))
+    shot.text(ax + 10, sy, "-9 za 3 dny", SUB)
+    bx, bw_ = dx + 128, dw - 128
+    shot.rect(bx, sy, bw_, 8, fill=(20, 22, 40, 255), outline=(70, 74, 100, 255))
+    segs = [(0.30, (200, 70, 60), "šéf 30"), (0.36, (232, 120, 80), "poručíci 36"), (0.15, (240, 170, 110), "radoví 15")]
+    sx = bx + 1
+    for frac, c, _ in segs:
+        wpx = int((bw_ - 2) * frac)
+        shot.rect(sx, sy + 1, wpx - 1, 6, fill=c + (255,))
+        sx += wpx
+    shot.runs(bx, sy + 11, [(segs[0][2], (200, 70, 60)), ("  /  ", MUTE), (segs[1][2], (232, 120, 80)),
+                            ("  /  ", MUTE), (segs[2][2], (240, 170, 110))])
+    shot.mark(3, dx + dw - 4, sy + 2)
+    # lieutenant cards
+    ly = y + 96
+    shot.runs(dx, ly, [("PORUČÍCI  ", TEAL), ("3 z 5 identifikováno", WHITE)])
+    cy = ly + 11
+    cw, gap = 64, 4
+    lts = [("Vrask Tul", "apex", gang_member("snakes", "apex", "male", "1", 1, 1, "apex/apex-tier2"), "ok",
+            "Fenrir hub", "před 1 dnem", GREEN),
+           ("Mira Kell", "člověk", gang_member("snakes", "human", "female", "fem5", 3, 5, "human/human-tier2"),
+            "stale", "Gamma IV", "před 6 dny", ORANGE),
+           ("Sutt Ka", "avian", gang_member("snakes", "avian", "male", "1", 3, 3, "avian/avian-tier2"), "caught",
+            "dopaden", "den 160, Miro", RED),
+           (None, None, gang_member("snakes", "floran", "male", "1", 2, 2, "floran/floran-tier2"), "unknown",
+            "neznámý", "", MUTE),
+           (None, None, gang_member("snakes", "glitch", "male", "1", 1, 1, "glitch/glitch-tier2"), "unknown",
+            "neznámý", "", MUTE)]
+    for i, (nm, race, fig, st, l1, l2, c) in enumerate(lts):
+        cx = dx + i * (cw + gap)
+        shot.paste(row_bg(cw, 84, st == "ok"), cx, cy)
+        portrait(shot, fig, cx + 12, cy + 3, state="unknown" if st == "unknown" else ("caught" if st == "caught" else "ok"))
+        ty = cy + 43
+        if nm:
+            shot.text(cx + cw / 2, ty, nm, WHITE, anchor="m")
+            shot.text(cx + cw / 2, ty + 9, race, SUB, anchor="m")
+        else:
+            shot.text(cx + cw / 2, ty, "? ? ?", MUTE, anchor="m")
+            shot.text(cx + cw / 2, ty + 9, "rasa ?", MUTE, anchor="m")
+        shot.text(cx + cw / 2, ty + 20, l1, c if st != "ok" else WHITE, anchor="m")
+        if l2:
+            shot.text(cx + cw / 2, ty + 29, l2, c if st != "caught" else SUB, anchor="m")
+        if st == "caught":
+            stamp(shot, cx + 7, cy + 15, "DOPADEN")
+    # vacant slot note under the caught card
+    shot.mark(4, dx + 2 * (cw + gap) + cw - 6, cy + 4)
+    shot.mark(5, dx + 4 * (cw + gap) + cw - 6, cy + 4)
+    # boss + successor
+    by = cy + 90
+    portrait(shot, gang_member("snakes", "human", "male", "male12", 1, 6, "human/human-tier4"), dx, by, 24, 22,
+             state="unknown")
+    shot.runs(dx + 32, by + 1, [("ŠÉF  ", TEAL), ("skrytý, dokud mají aspoň 2 poručíky", WHITE)])
+    shot.runs(dx + 32, by + 11, [("volné místo po Sutt Ka: ", SUB), ("povýšení za 6 dní", GOLD),
+                                 ("  (nový poručík = neznámý)", MUTE)])
+    shot.mark(6, dx + 26, by + 4)
+    # progress + price consequences
+    py_ = by + 30
+    shot.runs(dx, py_, [("POKROK  ", TEAL), ("úkryty 1 z 3   ·   fáma ", WHITE)])
+    dots(shot, dx + 4 + tw("POKROK  úkryty 1 z 3   ·   fáma "), py_ + 1, 2, 3)
+    shot.runs(dx + 196, py_, [("šance nástupce: ", SUB), ("až se šéfem", MUTE)])
+    shot.runs(dx, py_ + 11, [("DOPAD  ", TEAL), ("+12 % riziko pirátů", RED), (" Fenrir hub, Gamma IV · vše", SUB)])
+    shot.mark(7, dx + dw - 4, py_ + 12)
+    # contracts + informant
+    ky = py_ + 25
+    shot.paste(row_bg(dw - 102, 22), dx, ky)
+    shot.paste(img("items/augments/back/peacekeeperaugment.png"), dx + 4, ky + 3)
+    shot.runs(dx + 22, ky + 2, [("Nástěnka: ", SUB), ("radový člen  600", WHITE)])
+    shot.runs(dx + 22, ky + 11, [("poručík Vrask Tul  ", WHITE), ("2 400", GOLD), (" (lokalizován)", SUB)])
+    sb2_button(shot, dx + dw - 98, ky + 4, 98, "Informátor 900 px")
+    shot.mark(8, dx + dw - 4, ky + 2)
+    # attribution tooltip on the first card
+    tooltip(shot, x + 8, y + 204, [("Vrask Tul", TEAL), ("identifikoval Miro, den 158", WHITE),
+                                   ("lokalizace: Gamma, den 161", WHITE), ("zdroj: datapad gangu", SUB)], w=128)
+    cursor(shot, dx + 6, cy + 60)
+    shot.mark(9, x + 128, y + 204)
+    return shot
+
+
+def hatched(layer, cx, cy, r, col, step=4):
+    d = ImageDraw.Draw(layer)
+    for yy in range(-r, r + 1):
+        for xx in range(-r, r + 1):
+            if xx * xx + yy * yy <= r * r and (xx + yy) % step == 0:
+                d.point((cx + xx, cy + yy), fill=col + (170,))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (255,))
+
+
+def star(shot, x, y, col=(255, 236, 180), big=False):
+    shot.rect(x, y, 1, 1, fill=col + (255,))
+    for dx_, dy_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        shot.rect(x + dx_, y + dy_, 1, 1, fill=col + (150,))
+    if big:
+        for dx_, dy_ in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+            shot.rect(x + dx_, y + dy_, 1, 1, fill=col + (70,))
+
+
+def scene_gang_map():
+    shot = ship_scene(cam=40)
+    hud(shot)
+    x, y = 76, 36
+    gang_tab(shot, x, y, "Fenrir hub", 162, sub="MAPA")
+    # canvas
+    mx, my, mw, mh = x + 140, y + 45, 340, 248
+    bg = img("interface/cockpit/bgstars.png").crop((200, 300, 200 + mw, 300 + mh)).copy()
+    canvas = Image.new("RGBA", (mw, mh), (6, 8, 22, 255))
+    neb = img("interface/cockpit/nebula1.png").crop((300, 200, 300 + mw, 200 + mh)).copy()
+    neb.putalpha(neb.split()[3].point(lambda v: v // 3))
+    canvas.alpha_composite(neb)
+    bg.putalpha(bg.split()[3].point(lambda v: v // 2))
+    canvas.alpha_composite(bg)
+    # rumour: blurred circle (level 0)
+    from PIL import ImageFilter
+    rum = Image.new("RGBA", (mw, mh))
+    ImageDraw.Draw(rum).ellipse([30, 150, 120, 236], fill=(176, 170, 196, 110))
+    canvas.alpha_composite(rum.filter(ImageFilter.GaussianBlur(9)))
+    stations = {"Fenrir hub": (60, 58, "r"), "Gamma IV": (104, 108, "r"), "Lumen": (30, 104, "r"),
+                "Apex refinery 02": (196, 26, "r"), "Terramart 01": (300, 46, "l"),
+                "Port Lyra": (310, 98, "l"), "Kessel 7": (76, 192, "r"), "Osiris": (214, 186, "l"),
+                "Novus": (270, 212, "r")}
+    lay = Image.new("RGBA", (mw, mh))
+    for st in ("Fenrir hub", "Gamma IV", "Lumen"):          # Steel Snakes, level 2
+        hatched(lay, *stations[st][:2], 15, GANGS["snakes"][4])
+    for st in ("Terramart 01", "Port Lyra"):                # Intelligent Runners, level 1
+        hatched(lay, *stations[st][:2], 15, GANGS["runners"][4])
+    for st in ("Osiris", "Novus"):                          # Ancient Pharaohs, level 3
+        hatched(lay, *stations[st][:2], 15, GANGS["pharaohs"][4])
+    canvas.alpha_composite(lay)
+    shot.paste(canvas, mx, my)
+    shot.rect(mx, my, mw, mh, outline=(88, 96, 128, 255))
+    # convoy route Apex refinery 02 -> Lumen, delayed inside Snakes territory
+    a, b = stations["Apex refinery 02"], stations["Lumen"]
+    for t in range(0, 100, 4):
+        shot.rect(mx + a[0] + (b[0] - a[0]) * t / 100, my + a[1] + (b[1] - a[1]) * t / 100, 2, 1,
+                  fill=ORANGE + (255,))
+    crate = img("objects/outpost/outpostcargocrate/icon.png")
+    cxr, cyr = a[0] + (b[0] - a[0]) * 0.72, a[1] + (b[1] - a[1]) * 0.72
+    shot.paste(crate, mx + cxr - 8, my + cyr - 8)
+    shot.text(mx + cxr - 2, my + cyr + 10, "+1 den", ORANGE, size=7, anchor="m")
+    shot.mark(5, mx + cxr - 20, my + cyr - 6)
+    for nm, (sx_, sy_, side) in stations.items():
+        star(shot, mx + sx_, my + sy_, big=True)
+        if side == "r":
+            shot.text(mx + sx_ + 5, my + sy_ + 2, nm, (200, 204, 228), size=7)
+        else:
+            shot.text(mx + sx_ - 5, my + sy_ + 2, nm, (200, 204, 228), size=7, anchor="r")
+    # level 0: rumour
+    shot.text(mx + 8, my + 236, "? Grim Skulls · sektor kolem Kessel 7", (176, 170, 196), size=7)
+    shot.mark(1, mx + 40, my + 160)
+    # level 1: hatched known systems
+    shot.text(mx + 332, my + 4, "Intelligent Runners", GANGS["runners"][4], size=7, anchor="r")
+    shot.text(mx + 332, my + 13, "2 z ? systémů", GANGS["runners"][4], size=7, anchor="r")
+    shot.mark(2, mx + 326, my + 72)
+    # level 2: hideouts and lieutenant pins with location age
+    shot.text(mx + 8, my + 4, "Steel Snakes · 3 z ? systémů", GANGS["snakes"][4], size=7)
+    skull = img("interface/statuses/doomed.png")
+    shot.paste(skull, mx + 22, my + 96)
+    shot.mark(3, mx + 14, my + 128)
+    pin = img("interface/cockpit/trackedquestmarker.png")
+    shot.paste(pin, mx + 60 - 5, my + 58 - 26)
+    shot.text(mx + 68, my + 38, "1 d", GREEN, size=7)
+    shot.paste(pin, mx + 104 - 5, my + 108 - 26)
+    shot.text(mx + 112, my + 89, "6 d", ORANGE, size=7)
+    # level 3: boss hideout with crown, patron flag
+    shot.paste(skull, mx + 262, my + 186)
+    crown = frame("items/armors/biome/Bioluminescence/frostcrown/icons.png", "head")
+    shot.paste(crown, mx + 262, my + 170)
+    shot.paste(img("objects/generic/flagapex/flagapexicon.png"), mx + 192, my + 200)
+    shot.text(mx + 332, my + 236, "Ancient Pharaohs · patron Apex", GANGS["pharaohs"][4], size=7, anchor="r")
+    shot.mark(4, mx + 290, my + 172)
+    shot.mark(6, mx + 184, my + 206)
+    # price tooltip at Fenrir hub
+    tooltip(shot, mx + 118, my + 120, [("Fenrir hub", WHITE), ("+12 % riziko pirátů", RED),
+                                       ("(Steel Snakes, síla 81 %)", SUB), ("všechno zboží, obnova denně", MUTE)])
+    shot.mark(7, mx + 118 + 138, my + 120)
+    cursor(shot, mx + 62, my + 58)
+    # map legend in the left column
+    lx, ly = x + 8, y + 198
+    shot.text(lx, ly, "LEGENDA", TEAL)
+    items = [("kruh = fáma (sektor)", (176, 170, 196)), ("šrafy = známé systémy", GANGS["snakes"][4]),
+             ("lebka = úkryt", WHITE), ("pin = poručík, stáří", (120, 200, 255)), ("koruna = úkryt šéfa", GOLD),
+             ("vlajka = patron", WHITE), ("oranžová = zdržený konvoj", ORANGE)]
+    for k, (t_, c_) in enumerate(items):
+        shot.text(lx, ly + 11 + k * 10, t_, c_, size=7)
+    return shot
+
+
+def scene_boss_exposed():
+    shot = ship_scene(cam=150, with_terminal=False)
+    hud(shot)
+    boss = gang_member("pharaohs", "apex", "male", "1", 1, 1, "apex/apexofficer")
+    _, _, _, _, gcol = GANGS["pharaohs"]
+
+    def special(shot, fx, fy):
+        art = recolor(img(BB + "poster_large_F77EC8.png"), {"f77ec8": "e2c344", "7cbaf4": "f6e08a"})
+        poster(shot, fx, fy, "F77EC8", True, "Kapitán Sethu", boss, "GANG", title_text="ŠÉF", art=art,
+               name_col=(140, 90, 10))
+
+    (fx, fy), _ = draw_board(shot, special, gang="Ancient Pharaohs")
+    shot.mark(1, fx + 78, fy + 30)
+    qx, qy, qw, qh = 356, 33, 258, 262
+    popup_pane(shot, qx, qy, qw, qh, hat_icon("pharaohs"), "Ancient Pharaohs", "žoldnéři  ·  Úplný spis 3/3")
+    ix, y = qx + 12, qy + 32
+    # banner
+    shot.rect(ix - 2, y, qw - 22, 14, fill=(120, 24, 24, 255), outline=(255, 120, 100, 255))
+    shot.text(ix + (qw - 26) / 2, y + 3, "ŠÉF ODHALEN  ·  okno 3 dny", WHITE, anchor="m")
+    shot.mark(2, qx + qw - 14, y + 6)
+    y += 20
+    portrait(shot, boss, ix, y)
+    tx = ix + 48
+    shot.text(tx, y + 1, "KAPITÁN SETHU", gcol)
+    shot.text(tx, y + 11, "Apex  ·  šéf gangu", SUB)
+    shot.runs(tx, y + 21, [("úkryt: ", SUB), ("Osiris III, safehouse", WHITE)])
+    shot.runs(tx, y + 31, [("skryje se: ", SUB), ("den 165", GOLD), (" (zbývá 3)", SUB)])
+    shot.mark(3, qx + qw - 14, y + 22)
+    y += 44
+    shot.runs(ix, y, [("SÍLA ", TEAL), ("49 %  Oslabený", GOLD), ("   poručíci 1/4, radoví 3/10", SUB)])
+    shot.runs(ix, y + 10, [("PATRON ", TEAL), ("Apex", WHITE), ("  zdrží jen konvoje Floranů", SUB)])
+    shot.paste(img("objects/generic/flagapex/flagapexicon.png"), qx + qw - 34, y + 1)
+    y += 24
+    hline(shot, ix, y, qw - 32)
+    y += 6
+    shot.text(ix, y, "PO DOPADENÍ ŠÉFA", TEAL)
+    y += 11
+    shot.runs(ix, y, [("šance nástupce ", WHITE), ("35 %", GOLD), (": 3 radoví zbývají", SUB)])
+    shot.text(ix, y + 10, "+20 % za patrona, jinak rozpad gangu", SUB)
+    shot.text(ix, y + 20, "rozpad: konec rizika na cenách", GREEN)
+    shot.mark(4, qx + qw - 14, y + 2)
+    y += 34
+    shot.text(ix, y, "ZAKÁZKA NA ŠÉFA", TEAL)
+    y += 11
+    shot.paste(img("interface/merchant/pixels.png"), ix, y + 1)
+    shot.runs(ix + 12, y, [("2 500", WHITE), ("  +25 bodů hodnosti  ·  capstone", SUB)])
+    shot.text(ix, y + 10, "cíl v úkrytu, vanilla capture_bounty", MUTE)
+    shot.mark(5, qx + qw - 14, y + 2)
+    by = qy + qh - 21
+    button(shot, qx + qw // 2 - 60, by, 54, "Odmítnout", "interface/popup/declineup.png")
+    button(shot, qx + qw // 2 + 6, by, 54, "Přijmout", "interface/popup/acceptup.png")
+    cursor(shot, fx + 44, fy + 52)
+    return shot
+
+
+class Figure:
+    """Infographic panel drawn at 1920x1080 with the sheet fonts; quacks like Shot for save() and sheet()."""
+
+    def __init__(self, draw):
+        self.marks = []
+        self.im = Image.new("RGBA", (W * SCALE, H * SCALE), CARD + (255,))
+        draw(self, ImageDraw.Draw(self.im))
+
+    def mark(self, n, x, y):
+        self.marks.append((n, x / SCALE, y / SCALE))
+
+    def render(self):
+        return self.im
+
+    def render_native(self):
+        return self.im.resize((W, H), Image.LANCZOS)
+
+
+GANG_DAYS = [  # day, strength, risk %, event kind, label
+    (150, 0.86, 13, None, "štart: šéf, 4/5 poručíkov, 8 radových"),
+    (151, 0.90, 14, "up", "povýšenie"),
+    (152, 0.81, 12, "lt", "poručík"),
+    (153, 0.785, 12, "rank", "radový"),
+    (154, 0.81, 12, "up", "nábor"),
+    (155, 0.72, 11, "lt", "poručík"),
+    (156, 0.63, 9, "lt", "poručík"),
+    (157, 0.54, 8, "lt", "poručík"),
+    (158, 0.45, 10, "lt", "posledný poručík"),
+    (159, 0.425, 10, "rank", "radový"),
+    (160, 0.125, 0, "boss", "šéf"),
+]
+
+
+def draw_gang_weakening(fig, d):
+    f, fb, fs, ft = sfont(30), sfont(32, True), sfont(26), sfont(44, True)
+    d.text((70, 44), "Oslabovanie gangu Steel Snakes za 10 ekonomických dní", font=ft, fill=INK)
+    d.text((70, 104), "sila = 0,30 šéf + 0,45 poručíci + 0,25 radoví  ·  riziko na cene = 15 % × sila", font=f,
+           fill=INK_DIM)
+    x0, x1 = 170, 1560
+    # strength chart
+    t0, t1 = 190, 600
+    def X(day):
+        return x0 + (day - 150) * (x1 - x0) / 10
+
+    def Y(s):
+        return t1 - s * (t1 - t0)
+    for lo, hi, col, word in ((0.7, 1.0, (240, 96, 80), "Silný"), (0.4, 0.7, GOLD, "Oslabený"),
+                              (0.0, 0.4, GREEN, "Rozpadá sa")):
+        d.rectangle([x0, Y(hi), x1, Y(lo)], fill=tuple(int(c * 0.16 + 28 * 0.84) for c in col))
+        d.text((x0 + 12, Y(lo) - 34), word, font=sfont(24, True), fill=col)
+    for s_ in (0.0, 0.25, 0.5, 0.75, 1.0):
+        d.line([x0, Y(s_), x1, Y(s_)], fill=(52, 58, 78), width=1)
+        d.text((x0 - 80, Y(s_) - 15), "%d %%" % (s_ * 100), font=fs, fill=INK_DIM)
+    d.line([x0, Y(0.5), x1, Y(0.5)], fill=(200, 110, 220), width=2)
+    d.text((x0 + 8, Y(0.5) - 34), "prah odvety 50 %", font=sfont(22), fill=(200, 110, 220))
+    pts = [(X(day), Y(s)) for day, s, _, _, _ in GANG_DAYS]
+    d.line(pts, fill=INK, width=5, joint="curve")
+    icons = {"lt": ((232, 84, 74),), "rank": ((240, 170, 110),), "up": ((120, 200, 140),),
+             "boss": ((255, 214, 92),)}
+    for (day, s, risk, kind, lab), (px_, py_) in zip(GANG_DAYS, pts):
+        col = icons[kind][0] if kind else INK
+        r = 13 if kind in ("lt", "boss") else 9
+        d.ellipse([px_ - r - 3, py_ - r - 3, px_ + r + 3, py_ + r + 3], fill=CARD)
+        d.ellipse([px_ - r, py_ - r, px_ + r, py_ + r], fill=col)
+        if kind:
+            ly = py_ - 52 if kind == "up" or day == 159 else py_ + 22
+            d.text((px_ - fs.getlength(lab) / 2, ly), lab, font=fs, fill=col)
+    # exposure + vendetta spans
+    d.rectangle([X(157), t0 - 34, X(160), t0 - 8], fill=(120, 24, 24))
+    d.text((X(157) + 10, t0 - 33), "šéf odhalený (≤ 1 poručík)", font=sfont(22, True), fill=WHITE)
+    fig.mark(1, X(157) - 30, t0 - 21)
+    fig.mark(2, X(152), Y(0.81) - 42)
+    fig.mark(3, X(151), Y(0.90) + 44)
+    # price chart (own axis, same days)
+    p0, p1 = 690, 900
+    d.text((70, p0 - 52), "Riziko na cene v území (Fenrir hub, Gamma IV)", font=fb, fill=INK)
+    for day, s, risk, kind, lab in GANG_DAYS:
+        bx = X(day)
+        h = risk / 16 * (p1 - p0)
+        vend = 158 <= day <= 159
+        col = (200, 110, 220) if vend else (232, 120, 80)
+        d.rounded_rectangle([bx - 30, p1 - h, bx + 30, p1], radius=4, fill=col)
+        d.text((bx - fs.getlength("+%d %%" % risk) / 2, p1 - h - 34), "+%d %%" % risk if risk else "0", font=fs,
+               fill=INK)
+        d.text((bx - fs.getlength(str(day)) / 2, p1 + 10), str(day), font=fs, fill=INK_DIM)
+    d.line([x0 - 40, p1, x1 + 40, p1], fill=(90, 96, 120), width=2)
+    d.text((X(158) - 40, p0 - 18), "vendeta ×1,5", font=sfont(22, True), fill=(200, 110, 220))
+    fig.mark(4, X(158) - 70, p0 - 6)
+    d.text((x0 - 120, p1 + 10), "deň", font=fs, fill=INK_DIM)
+    # outcome fork
+    ox = 1600
+    d.text((ox, 240), "Po páde šéfa", font=fb, fill=INK)
+    d.rounded_rectangle([ox, 300, ox + 290, 440], radius=12, outline=GREEN, width=3, fill=(24, 40, 32))
+    d.text((ox + 18, 312), "rozpad  75 %", font=sfont(30, True), fill=GREEN)
+    d.text((ox + 18, 356), "koniec rizika,", font=fs, fill=INK)
+    d.text((ox + 18, 392), "gang do archívu", font=fs, fill=INK)
+    d.rounded_rectangle([ox, 470, ox + 290, 640], radius=12, outline=GOLD, width=3, fill=(44, 38, 22))
+    d.text((ox + 18, 482), "nástupca  25 %", font=sfont(30, True), fill=GOLD)
+    d.text((ox + 18, 526), "0,5 × 5/10 radových", font=fs, fill=INK)
+    d.text((ox + 18, 562), "Snakes Remnants,", font=fs, fill=INK)
+    d.text((ox + 18, 598), "sila 0,4, intel Stopa", font=fs, fill=INK)
+    d.line([X(160) + 16, Y(0.125), ox - 10, 370], fill=GREEN, width=3)
+    d.line([X(160) + 16, Y(0.125), ox - 10, 555], fill=GOLD, width=3)
+    fig.mark(5, ox + 290, 300)
+    # legend of markers
+    lx, ly = 70, 980
+    for kind, txt in (("lt", "poručík chytený (−9)"), ("rank", "radový chytený (−2,5)"),
+                      ("up", "nábor / povýšenie (+)"), ("boss", "šéf chytený (−30)")):
+        col = icons[kind][0]
+        d.ellipse([lx, ly + 4, lx + 24, ly + 28], fill=col)
+        d.text((lx + 34, ly), txt, font=fs, fill=INK)
+        lx += 400
+
+
+def scene_gang_weakening():
+    return Figure(draw_gang_weakening)
+
+
+
 # ------------------------------------------------------------ mockup sheet --
 SHEET_BG = (18, 20, 28)
 CARD = (28, 31, 43)
@@ -1475,6 +1968,54 @@ def raid_flow_and_bosses(im, d, x, y, w):
         gy_ = ly + 20
 
 
+SCREENS3 = [
+    ("31_gang_dossier", "Spis gangu (úroveň 2)", "docs/gang-networks.md 8.2  ·  záložka Gangy, v0.5", scene_gang_dossier, [
+        ("Záložka Gangy", "Nová záložka terminálu sb2_market; prepínač Spis / Mapa."),
+        ("Zoznam gangov", "Klobúk vo farbe gangu, archetyp, pásmo sily slovom a farbou, úroveň intel (Fáma až "
+                          "Úplný spis)."),
+        ("Presná sila", "Od úrovne Spis presné % a rozpad šéf / poručíci / radoví, trend za 3 dni."),
+        ("Chytený poručík", "Sivý portrét s pečiatkou DOPADEN, kto a kedy; jeho slot sa po 8 dňoch obsadí "
+                            "povýšením a nový poručík je opäť neznámy."),
+        ("Neznámi poručíci", "Siluety s otáznikom; „3 z 5 identifikovaných“ ukazuje, koľko spisu chýba."),
+        ("Šéf", "Silueta, kým majú aspoň 2 poručíkov; šanca nástupcu sa ukáže až pri odhalenom šéfovi."),
+        ("Pokrok a dopad", "Úkryty 1 z 3, body fámy (3 = fakt) a dôvod ceny na staniciach v území."),
+        ("Zákazky a informátor", "Zákazky idú cez nástenku Peacekeeperov; informátor za pixely dá stopu, raz "
+                                 "denne pre celú skupinku."),
+        ("Kto to zistil", "Tooltip pri každom fakte: kto ho odhalil, kedy a z akého zdroja (zdieľaný intel "
+                          "v co-op)."),
+    ]),
+    ("32_gang_map", "Mapa území gangov", "docs/gang-networks.md 3.3, 8.2  ·  canvas v termináli", scene_gang_map, [
+        ("Fáma", "Iba rozmazaný kruh okolo sektora, bez presných systémov."),
+        ("Stopa", "Známe systémy šrafované vo farbe gangu, „2 z ? systémov“."),
+        ("Spis", "Ikona úkrytu (lebka) a piny poručíkov s vekom polohy (zelená čerstvá, oranžová zastaraná)."),
+        ("Úplný spis", "Úkryt šéfa s korunkou, keď je šéf odhalený."),
+        ("Zdržané konvoje", "Trasy cez územie sú oranžové, konvoj stojí +1 deň; príčina je v denníku."),
+        ("Patrón", "Vlajka frakcie, ktorá gang platí (Apex pri žoldnieroch); odhalenie stojí patróna vplyv."),
+        ("Dôvod ceny", "Tooltip stanice: „+12 % riziko pirátov (Steel Snakes)“, rovnaký text ako na trhu."),
+    ]),
+    ("33_boss_exposed", "Šéf odhalený: zákazka na šéfa", "docs/gang-networks.md 3.4–3.5, 4.3  ·  bounty systém",
+     scene_boss_exposed, [
+        ("Plagát ŠÉF", "Zákazka gang_boss na vanilla nástenke vo farbe gangu; cieľ v úkryte cez vanilla "
+                       "capture_bounty."),
+        ("Banner", "ŠÉF ODHALENÝ, keď gangu ostane najviac 1 poručík; okno 3 dni, potom sa skryje."),
+        ("Portrét a úkryt", "Identita šéfa a svet úkrytu (Osiris III, safehouse) a deň, keď sa skryje."),
+        ("Nástupca", "35 % = 0,5 × radoví / max + 0,2 za patróna; vyčistiť radových pred šéfom je vedomá "
+                     "voľba."),
+        ("Odmena", "Vanilla capstone základ (2 500 px, 25 bodov hodnosti) × FU násobok ranku."),
+    ]),
+    ("34_gang_weakening", "Ako gang slabne", "docs/gang-networks.md 3.1, 3.4, 5  ·  infografika, čísla podľa "
+     "vzorca", scene_gang_weakening, [
+        ("Odhalenie šéfa", "Po páde predposledného poručíka sa otvorí okno na šéfa."),
+        ("Úlovky", "Poručík −9 bodov sily, radový −2,5; každý úlovok znižuje aj riziko na cenách."),
+        ("Gang sa bráni", "Nábor radových každé 3 dni a povýšenie na voľný slot vracajú silu: tlak času."),
+        ("Vendeta", "Pod 50 % sily a so živým šéfom gang ohlási odvetu: 3 dni riziko ×1,5 a dvojnásobné "
+                    "zdržanie konvojov."),
+        ("Koniec", "Po šéfovi rozpad alebo nástupca podľa radových, ktorí ostali; nástupca začína na sile "
+                   "0,4 a intel Stopa."),
+    ]),
+]
+
+
 @lru_cache(None)
 def sfont(size, bold=False):
     for name in (("segoeuib.ttf" if bold else "segoeui.ttf"), ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")):
@@ -1603,4 +2144,12 @@ if __name__ == "__main__":
           "Privolateľní bossovia, bossovia viazaní na vojny a nájazdy na kolónie hráča; reálne assety vanilla a FU, "
           "text vo vanilla fonte hobo, čeština ako jazyk hry.",
           extra=(770, raid_flow_and_bosses)).save(os.path.join(OUT, "sb2_mockup_sheet_2.png"))
+    shots3 = []
+    for name, _, _, fn, _ in SCREENS3:
+        shot = fn()
+        save(shot, name)
+        shots3.append(shot)
+    sheet(shots3, SCREENS3, "Starbound 2.0 – siete gangov",
+          "Gangy s poručíkmi a šéfom, intel ako fog of war, dôsledky na cenách a konvojoch; reálne vanilla assety "
+          "a art terminálu sb2_market, text vo fonte hobo.").save(os.path.join(OUT, "sb2_mockup_sheet_3.png"))
     print("ok")

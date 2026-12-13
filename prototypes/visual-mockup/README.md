@@ -51,3 +51,6 @@ Druhý sheet `sb2_mockup_sheet_2.png` („bossovia a nájazdy“, `docs/bosses.m
 21–24 (privolanie bossa, súboj s Kosteným drakom, zákazka veliteľa vojny, živý nájazd na kolóniu), diagram
 životného cyklu nájazdu a inventár bossov. Summon rekvizitu berie z rozbalenej FU (voliteľný druhý argument,
 default `C:/Users/rasti/fu_unpacked`).
+
+Tretí sheet `sb2_mockup_sheet_3.png` („siete gangov“, `docs/gang-networks.md`) má obrazovky 31–33 (spis gangu
+a mapa území v záložke Gangy, odhalený šéf na nástenke) a infografiku 34 o slabnutí gangu.
