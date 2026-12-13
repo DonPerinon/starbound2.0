@@ -434,6 +434,23 @@ Predpoklady: utility AI (v0.5 jadro), personality (v1.0), Faction Standing (05),
 
 ## 11. Otvorené otázky pre autora
 
+**Rozhodnutia autora (2026-12-13): prijaté navrhnuté odpovede.**
+
+| # | Otázka | Rozhodnutie |
+|---|---|---|
+| 1 | Galaxy Event Log | samostatný krátky design `sb2_event_log` pred implementáciou bounty (slúži aj 02, 18, 23) |
+| 2 | Peacekeepers vo vplyve | v0.5 neutrálna inštitúcia mimo tabuľky vplyvu; frakcia sa zváži vo v1.0 |
+| 3 | Vanilla rank | frakčné zákazky `bountyPoints` nemenia |
+| 4 | Peacekeeper stanica ako stanica ekonomiky | áno (bez návrhu agenta, zvolené pri prijatí): `sb2_auto_station` povolí perzistentné svety systémových objektov a automat Peacekeeperov pribudne do merchant hooku; autor to môže zmeniť |
+| 5 | `species_affiliation` pre vanilla plagáty | vypnuté (default) |
+| 6 | Engine callback `questCompleted/questFailed` | áno, nový riadok vo `docs/engine-fork.md` sekcii 3 pred v2.0 pamäťou cieľov |
+| 7 | Viac hráčov na zákazke | prvý rieši, ostatní plná odmena bez efektu |
+| 8 | Číslovanie | 25 |
+| 9 | Balans | odhady ostávajú, kalibrácia v playteste |
+
+Pôvodné znenie otázok:
+
+
 1. **Galaxy Event Log**: má vzniknúť samostatný design (modul `sb2_event_log`) pred bounty, alebo začneme bounty záznamami v logu a Event Log ich neskôr prevezme? Odporúčanie: najprv krátky design Event Logu (je to v0.5 jadro aj pre 02, 18, 23).
 2. **Peacekeepers vo vplyve**: ostávajú neutrálna inštitúcia mimo tabuľky vplyvu (návrh pre v0.5), alebo majú byť frakcia so sférami okolo svojich staníc (v1.0)?
 3. **Vanilla rank**: majú frakčné zákazky pridávať `bountyPoints` (zápis do vanilla property, rýchlejší postup k capstone), alebo ostať čisto mimo vanilla progresu (návrh)?
