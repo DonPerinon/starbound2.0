@@ -33,6 +33,9 @@ Primárny dizajn pre singleplayer. Co-op (2-8 hráčov, trust-based) funguje s e
 ### Performance over features
 Cieľ <1ms per entity tick je tvrdý strop. Feature ktorá ho prekročí sa redesignuje alebo zahodí. Lazy evaluation – výpočty pri zmenách, nie každý frame.
 
+### Systémy aj obsah (vanilla-like)
+Mod robí aj vlastný obsah (bossovia, predmety, questy, lokácie), pokojne veľa, ale v štýle a sile vanilla/FU; obsah sa viaže na systémy modu. Viď `docs/vision.md` (rozhodnutie 2026-12-13).
+
 ### Data-driven content
 Nový content (komodity, frakcie, lode) cez JSON, nie Lua. Schema versioning od dňa 1. Modderi môžu rozširovať bez forku.
 

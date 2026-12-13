@@ -20,3 +20,12 @@ vanilla font, takže texty v mockupe sú bez diakritiky rovnako ako v pane confi
 Poznámka z mockupu pre implementáciu: vanilla font je proporcionálny, takže `rowFormat` s `%-14s`
 v `sb2_market_pane.config` stĺpce nezarovná. Terminál treba prepnúť na samostatné labely per stĺpec
 v `listTemplate` (obrazovka 02 už kreslí stĺpce na pevných x pozíciách).
+
+## Mockupy v0.5+ (2026-12-13)
+
+| Súbor | Obrazovka | Návrh |
+|---|---|---|
+| `07_event_log.png` | terminál, záložka Deník: udalosti, reťaz príčin, filtre, skrytie | `docs/event-log.md` |
+| `08_bounty_board.png` | nástenka odmien s frakčnou zákazkou Kapitán blokády | `docs/bounty-integration.md` |
+| `09_raid_warning.png` | varovanie a obrana kolónie pred nájazdom (iba nápad, v2.0+) | 08 NPC Base Raids, bez návrhu |
+| `10_convoys.png` | terminál, záložka Konvoje: trasy, stav, dopad na ceny | `docs/trade-flow-v01.md` 2.8 |

@@ -66,11 +66,17 @@ def rect(d, x, y, w, h, fill=None, outline=None):
 
 
 def txt(d, x, y, s, c=TXT, f=F):
-    d.text((x, y), s, font=f, fill=c, features=["-liga"])
+    try:
+        d.text((x, y), s, font=f, fill=c, features=["-liga"])
+    except KeyError:  # Pillow without libraqm
+        d.text((x, y), s, font=f, fill=c)
 
 
 def tw(s, f=F):
-    return int(f.getlength(s, features=["-liga"]))
+    try:
+        return int(f.getlength(s, features=["-liga"]))
+    except KeyError:  # Pillow without libraqm
+        return int(f.getlength(s))
 
 
 def txt_r(d, x_right, y, s, c=TXT, f=F):
@@ -711,6 +717,179 @@ def scene_inventory():
     finish(img, "06_inventory_items")
 
 
+# ------------------------------------------------------------ v0.5 scenes --
+SEV = {1: MUTE, 2: GOLD, 3: RED}
+
+
+def scene_event_log():
+    img = world()
+    d = ImageDraw.Draw(img); d.fontmode = "1"
+    hud(d)
+    x, y = 76, 30
+    window(d, x, y, 488, 300, "SB2 Market", "apex_refinery_02   den 157", ic=TEAL)
+    for i, (c, a) in enumerate([("TRH", False), ("FRAKCE", False), ("KONVOJE", False), ("DENÍK", True)]):
+        tab(d, x + 8 + i * 58, y + 20, 56, c, a)
+    filters = [("vše", True), ("trh", False), ("frakce", False), ("bounty", False), ("konvoje: skryté", False)]
+    fx = x + 10
+    for cap, act in filters:
+        w = tw(cap) + 12
+        button(d, fx, y + 36, w, cap, active=act); fx += w + 4
+    button(d, x + 382, y + 36, 96, "Skrýt deník: NE")
+    well(d, x + 8, y + 52, 270, 238)
+    ev = [(157, 3, "Blokáda: Apex uzavřel Fenrir hub"),
+          (157, 2, "Konvoj Floran zdržen (blokáda)"),
+          (156, 2, "Cenový šok: Konzervy +34 %"),
+          (155, 2, "Apex: agrese 3/5"),
+          (154, 2, "Nedostatek jídla na Fenrir hub"),
+          (153, 1, "Tlak hráče: Gamma vykoupil 40x Konzervy"),
+          (152, 1, "Nová stanice: Terramart 01"),
+          (151, 3, "Bounty: Kapitán blokády dopaden (Gamma)"),
+          (150, 1, "Souhrn obchodu: 3 konvoje, 2 doručeny"),
+          (149, 2, "Floran: uklidnění, agrese 1/5")]
+    ry = y + 55
+    for i, (day, sev, s) in enumerate(ev):
+        sel = i == 0
+        rect(d, x + 10, ry, 266, 21, fill=(70, 50, 30) if sel else (24, 24, 34) if i % 2 else (18, 18, 26), outline=ORANGE if sel else None)
+        rect(d, x + 12, ry + 3, 3, 15, fill=SEV[sev])
+        txt(d, x + 18, ry + 1, "den " + str(day), DIM)
+        txt(d, x + 18, ry + 10, s, TXT)
+        ry += 23
+    rx = x + 286
+    txt(d, rx, y + 54, "PROČ SE TO STALO", DIM, FB)
+    well(d, rx, y + 66, 194, 150)
+    chain = [("den 157", "Blokáda Fenrir hub", RED),
+             ("  <- den 155", "Apex agrese 3/5", GOLD),
+             ("  <- den 154", "Nedostatek jídla (0.29)", GOLD),
+             ("  <- den 153", "Gamma vykoupil 40x Konzervy", MUTE)]
+    cy = y + 70
+    for a, b, col in chain:
+        txt(d, rx + 4, cy, a, DIM); txt(d, rx + 4, cy + 10, b, col); cy += 24
+    txt(d, rx + 4, cy + 4, "Dopad: +30 % food, medicine", RED)
+    txt(d, rx + 4, cy + 14, "ve Fenrir systému (12 dní)", TXT)
+    txt(d, rx + 4, cy + 28, "Konec: 2 úlovky kapitána", TEAL)
+    txt(d, rx + 4, cy + 38, "nebo den 171 (R1 mír)", DIM)
+    button(d, rx, y + 222, 94, "Ukázat na mapě")
+    button(d, rx + 98, y + 222, 96, "Export kroniky")
+    txt(d, rx, y + 246, "Kronika: 1 042 událostí", MUTE)
+    txt(d, rx, y + 256, "trvale: 63   úložiště 0.4/4 MB", MUTE)
+    cursor(d, x + 150, y + 64)
+    finish(img, "07_event_log")
+
+
+def scene_bounty_board():
+    img = world()
+    d = ImageDraw.Draw(img); d.fontmode = "1"
+    hud(d, chat=["Nová frakční zakázka na nástěnce: Kapitán blokády"])
+    x, y, w, h = 90, 30, 460, 262
+    window(d, x, y, w, h, "Nástěnka odměn", "Peacekeeper Station 3   hodnost: Detektiv", ic=GOLD)
+    # posters
+    posters = [("VANILLA", "Kruk", "zloděj", False), ("VANILLA", "Gang Skull", "3 cíle", False), ("FRAKCE", "Kapitán", "blokáda Apex", True)]
+    for i, (kind, nm, sub, fac) in enumerate(posters):
+        px = x + 10 + i * 82
+        rect(d, px, y + 22, 76, 104, fill=(214, 196, 150), outline=ORANGE if fac else (120, 100, 70))
+        if fac:
+            rect(d, px - 1, y + 21, 78, 106, outline=GOLD)
+        txt(d, px + 4, y + 24, kind, (120, 40, 30) if fac else (90, 70, 40))
+        rect(d, px + 18, y + 36, 40, 44, fill=(170, 150, 110))
+        humanoid(d, px + 30, y + 42, (198, 120, 221) if fac else (230, 190, 150), (60, 40, 30), (70, 70, 90) if fac else (110, 60, 40), (40, 40, 50))
+        txt(d, px + 4, y + 84, nm[:13], (40, 30, 20))
+        txt(d, px + 4, y + 94, sub, (90, 70, 40))
+        txt(d, px + 4, y + 110, "*" * (3 if fac else i + 1), (150, 40, 30))
+    # detail
+    dx = x + 262
+    txt(d, dx, y + 22, "KAPITÁN BLOKÁDY", GOLD, FB)
+    txt(d, dx, y + 34, "Frakční zakázka  (Peacekeepers)", DIM)
+    kv = [("cíl", "kapitán Apex blokády", TXT), ("kde", "Fenrir hub, orbita", TXT), ("od", "den 157 (blokáda 2. den)", TXT),
+          ("odměna", "1 200 px + 40 bodů", GOLD), ("", "", TXT)]
+    for i, (k, v, col) in enumerate(kv):
+        txt(d, dx, y + 50 + i * 11, k, DIM); txt(d, dx + 44, y + 50 + i * 11, v, col)
+    txt(d, dx, y + 106, "DOPAD NA GALAXII", DIM, FB)
+    well(d, dx, y + 118, 186, 74)
+    eff = [("-50 % síla blokády za úlovek", TEAL), ("2 úlovky = konec blokády", TEAL), ("food -30 % ve Fenrir systému", GREEN),
+           ("Apex vliv v systému -0.03", RED), ("stanice 5 dní v klidu", TXT)]
+    for i, (s, col) in enumerate(eff):
+        txt(d, dx + 4, y + 121 + i * 13, s, col)
+    button(d, dx, y + 198, 90, "PŘIJMOUT", active=True)
+    button(d, dx + 96, y + 198, 90, "Zavřít")
+    txt(d, x + 10, y + 136, "Vanilla odměny: beze změn.", MUTE)
+    txt(d, x + 10, y + 146, "Frakční zakázky vznikají", MUTE)
+    txt(d, x + 10, y + 156, "z událostí v galaxii.", MUTE)
+    bar(d, x + 10, y + 176, 230, 7, 0.46, GOLD)
+    txt(d, x + 10, y + 186, "Hodnost Detektiv  330 / 760 bodů", DIM)
+    cursor(d, x + 200, y + 70)
+    finish(img, "08_bounty_board")
+
+
+def scene_raid():
+    img = world()
+    d = ImageDraw.Draw(img); d.fontmode = "1"
+    hud(d, chat=["Varování: Apex chystá nájezd na kolonii Gamma Base", "Důvod: zničený konvoj Apex (den 160)"])
+    # banner
+    rect(d, 150, 30, 340, 22, fill=(60, 16, 18), outline=RED)
+    txt(d, 158, 31, "NÁJEZD APEX ZA 2 DNY", RED, FB)
+    txt(d, 158, 41, "Gamma Base  •  síla 3/5  •  příčina v deníku", (230, 200, 200))
+    x, y = 150, 60
+    window(d, x, y, 340, 214, "Obrana kolonie", "Gamma Base   (v2.0+ návrh)", ic=RED)
+    txt(d, x + 10, y + 22, "PROČ", DIM, FB)
+    for i, (s, col) in enumerate([("den 160  Gamma zničil konvoj Apex", TXT), ("den 158  Apex válka s Floran (Gamma pomohl)", TXT), ("Apex vztah k tobě: nepřátelský (-0.62)", RED)]):
+        txt(d, x + 10, y + 34 + i * 11, s, col)
+    txt(d, x + 10, y + 74, "ÚTOČNÍCI (odhad)", DIM, FB)
+    for i, (s, v) in enumerate([("vojáci Apex", "8-10"), ("těžký mech", "1"), ("velitel (boss)", "Major Kruul")]):
+        txt(d, x + 10, y + 86 + i * 11, s, TXT); txt_r(d, x + 160, y + 86 + i * 11, v, GOLD)
+    txt(d, x + 176, y + 74, "TVOJE OBRANA", DIM, FB)
+    defs = [("turrety", 3, 0.6, GREEN), ("stráže", 2, 0.4, GREEN), ("hradby", 1, 0.3, GOLD), ("co-op", 3, 1.0, TEAL)]
+    for i, (s, n, fr, col) in enumerate(defs):
+        yy = y + 86 + i * 12
+        txt(d, x + 176, yy, s, TXT); bar(d, x + 236, yy + 2, 70, 7, fr, col); txt(d, x + 310, yy, str(n), col)
+    rect(d, x + 10, y + 140, 320, 1, fill=(50, 50, 66))
+    txt(d, x + 10, y + 146, "Šance na obranu: 64 %", GOLD, FB)
+    txt(d, x + 10, y + 158, "Výhra: Apex vliv -0.05, kořist velitele, klid 10 dní", GREEN)
+    txt(d, x + 10, y + 168, "Prohra: ztráta zásob, ceny v kolonii +20 % (5 dní)", RED)
+    button(d, x + 10, y + 186, 100, "Připravit", active=True)
+    button(d, x + 116, y + 186, 110, "Výkupné 2 000 px")
+    button(d, x + 232, y + 186, 98, "Spojenci")
+    cursor(d, x + 60, y + 196)
+    finish(img, "09_raid_warning")
+
+
+def scene_convoys():
+    img = world()
+    d = ImageDraw.Draw(img); d.fontmode = "1"
+    hud(d)
+    x, y = 76, 30
+    window(d, x, y, 488, 300, "SB2 Market", "terramart_01   den 162", ic=TEAL)
+    for i, (c, a) in enumerate([("TRH", False), ("FRAKCE", False), ("KONVOJE", True), ("DENÍK", False)]):
+        tab(d, x + 8 + i * 58, y + 20, 56, c, a)
+    txt(d, x + 10, y + 38, "Vyváží: food, metal  (přiřazeno ze seedu)   Dováží: ore, medicine", DIM)
+    cols = [("konvoj", 0), ("odkud -> kam", 70), ("náklad", 230), ("stav", 330), ("dorazí", 410)]
+    for c, cx in cols:
+        txt(d, x + 12 + cx, y + 54, c, DIM)
+    well(d, x + 8, y + 66, 472, 120)
+    rows = [("#a31f", "Apex refinery 02 -> zde", "ore 40, bar 12", "na cestě", "den 163", TXT),
+            ("#7c02", "zde -> Floran grove 04", "food 60", "na cestě", "den 164", TXT),
+            ("#51e9", "Floran grove 04 -> zde", "medicine 8", "zdržen", "blokáda", RED),
+            ("#0d44", "Apex refinery 02 -> zde", "ore 35", "doručen", "den 160", GREEN),
+            ("#33b1", "zde -> Apex refinery 02", "food 45", "doručen", "den 159", GREEN)]
+    ry = y + 69
+    for i, (cid, route, cargo, st, eta, col) in enumerate(rows):
+        rect(d, x + 10, ry, 468, 21, fill=(24, 24, 34) if i % 2 else (18, 18, 26))
+        txt(d, x + 12, ry + 5, cid, MUTE); txt(d, x + 82, ry + 5, route, TXT)
+        txt(d, x + 242, ry + 5, cargo, TXT); txt(d, x + 342, ry + 5, st, col); txt(d, x + 422, ry + 5, eta, col)
+        ry += 23
+    txt(d, x + 10, y + 194, "DOPAD NA CENY ZDE", DIM, FB)
+    well(d, x + 8, y + 206, 472, 60)
+    imp = [("-12 %", "Titanová ruda", "Konvoj dorazil z Apex refinery 02 (den 160)", GREEN),
+           ("+5 %", "Konzervy", "Konvoj odjel do Floran grove 04 (den 161)", RED),
+           ("+8 %", "Medkit", "Konvoj zdržen blokádou Apex", RED)]
+    for i, (p, it, why, col) in enumerate(imp):
+        yy = y + 210 + i * 17
+        delta_tag(d, x + 12, yy + 1, p); txt(d, x + 52, yy, it, TXT); txt(d, x + 140, yy, why, DIM)
+    txt(d, x + 10, y + 274, "Konvoje jezdí 1x za ekonomický den (30 min hraní). Max 2 odjezdy/den, 40 aktivních.", MUTE)
+    cursor(d, x + 200, y + 110)
+    finish(img, "10_convoys")
+
+
 if __name__ == "__main__":
     scene_merchant(); scene_terminal(); scene_faction(); scene_map(); scene_shipyard(); scene_inventory()
+    scene_event_log(); scene_bounty_board(); scene_raid(); scene_convoys()
     print("ok")
