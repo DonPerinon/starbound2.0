@@ -23,13 +23,29 @@ t.approx(params.decay_factor, 0.80, 1e-9, "category default decay applied")
 t.approx(params.jitter_amplitude, 0.08, 1e-9, "category default jitter applied")
 t.expectError(function() tags.getItemParams("x", "nope", tc, cfg) end, "unknown category", "unknown category errors")
 
--- drift scan: 2 z 3 override itemov stratili tag -> drift
-local lost = { liquidwater = { "misc" }, corefragment = { "misc" }, titaniumbar = { "refined_metal" } }
-local scan = tags.scanTaxonomyDrift(tc, function(name) return lost[name] end)
-t.check(scan.checked == 3, "scan checks all override items")
-t.check(#scan.mismatched == 2 and scan.drift == true, "drift detected when >20% mismatch")
-local fine = { liquidwater = { "food" }, corefragment = { "ore" }, titaniumbar = { "refined_metal" } }
-scan = tags.scanTaxonomyDrift(tc, function(name) return fine[name] end)
-t.check(#scan.mismatched == 0 and scan.drift == false, "no drift when tags match")
+-- drift scan: vzorka 20 itemov (zoradene podla nazvu); vsetky stratili tag -> drift
+local total = 0
+for _ in pairs(tc.item_overrides) do total = total + 1 end
+local scan = tags.scanTaxonomyDrift(tc, function(name) return { "misc" } end)
+t.check(scan.checked == math.min(20, total), "scan checks the sample of override items (max 20)")
+t.check(#scan.mismatched == scan.checked and scan.drift == true, "drift detected when >20% mismatch")
+scan = tags.scanTaxonomyDrift(tc, function(name) return { tc.item_overrides[name].category } end, 1000)
+t.check(scan.checked == total and #scan.mismatched == 0 and scan.drift == false, "no drift when tags match (full scan)")
+
+-- shipped commodity list (docs/commodities.md): kazdy item ma platnu kategoriu a baseline
+t.check(total >= 80 and total <= 200, "shipped commodity list has 80..200 items (got " .. total .. ")")
+local per_cat = {}
+for name, ov in pairs(tc.item_overrides) do
+  t.check(tc.category_defaults[ov.category] ~= nil, "item '" .. name .. "' has a known category")
+  local base = ov.daily_turnover_baseline
+  t.check(base == nil or (type(base) == "number" and base >= 1 and base == math.floor(base)),
+    "item '" .. name .. "' baseline is a positive integer")
+  per_cat[ov.category] = (per_cat[ov.category] or 0) + 1
+end
+for _, cat in ipairs(tc.tracked_fu_tags) do
+  t.check((per_cat[cat] or 0) >= 10, "category '" .. cat .. "' has at least 10 commodities")
+end
+t.check(tags.resolveCategory("ironbar", {}, tc) == "refined_metal", "listed item resolves without FU tags")
+t.check(tags.getItemParams("ironbar", "refined_metal", tc, cfg).daily_turnover_baseline > 0, "listed item params resolve")
 
 t.finish()

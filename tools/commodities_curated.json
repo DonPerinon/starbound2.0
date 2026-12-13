@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "scaling": {
+    "reference_price": {
+      "ore": 20,
+      "food": 60,
+      "fuel": 10,
+      "refined_metal": 40,
+      "medicine": 60,
+      "advanced_component": 100
+    },
+    "price_exponent": 0.5,
+    "min_multiplier": 0.05,
+    "max_multiplier": 2.5,
+    "rarity_factor": {
+      "common": 1.0,
+      "uncommon": 0.6,
+      "rare": 0.35,
+      "legendary": 0.15,
+      "essential": 0.1
+    }
+  },
+  "categories": {
+    "ore": ["coalore", "copperore", "ironore", "silverore", "goldore", "tungstenore", "titaniumore", "durasteelore", "aegisaltore", "feroziumore", "violiumore", "solariumore", "uraniumore", "plutoniumore", "prisiliteore", "siviteore", "corefragmentore", "nocxiumore", "diamond", "fu_salt", "fu_carbon", "thanatite", "rekite", "kespar"],
+    "refined_metal": ["copperbar", "ironbar", "silverbar", "goldbar", "tungstenbar", "titaniumbar", "durasteelbar", "refinedaegisalt", "refinedferozium", "refinedviolium", "solariumstar", "uraniumrod", "morphitebar", "graphene", "ff_silicon", "ff_plastic", "glass"],
+    "fuel": ["liquidfuel", "liquidoil", "solidfuel", "liquidmechfuel", "unrefinedliquidmechfuel", "biofuelcannister", "biofuelcannisteradv", "fuelcatalyst", "fu_hydrogen", "helium3gasliquid", "pureerchius", "uraniumradien", "plutoniumradien", "thoriumradien", "neptuniumradien"],
+    "food": ["liquidwater", "liquidmilk", "bottledwater", "milk", "egg", "cheese", "chocolate", "sugar", "bread", "cannedfood", "soda", "wheat", "rice", "corn", "potato", "tomato", "carrot", "banana", "pineapple", "cocoa", "coffeebeans", "chili", "rawfish", "rawpoultry", "rawribmeat", "rawham", "alienmeat", "tofu"],
+    "medicine": ["bandage", "medkit", "medkit2", "medkit3", "salve", "antidote", "bluestim", "greenstim", "redstim", "burnspray", "nanowrap", "bottledhealingwater", "fuhoneysilkbandage"],
+    "advanced_component": ["battery", "smallbattery", "processor", "advcircuit", "cpu", "aichip", "circuitboard", "microchip", "electromagnet", "coil", "cog", "siliconboard", "syntheticmaterial", "phasematter", "teleportercore", "powercore", "nuclearcore", "particlecore", "fuplasmacore", "hydrogencore", "fuprocessor", "funanofibre", "reactormagnet", "magneticshielding", "precursorbattery", "precursorcore"]
+  },
+  "overrides": {
+    "liquidwater": {
+      "baseline": 600
+    },
+    "titaniumbar": {
+      "baseline": null
+    },
+    "coalore": {
+      "baseline": 300
+    },
+    "liquidoil": {
+      "baseline": 200
+    },
+    "liquidfuel": {
+      "baseline": 150
+    },
+    "liquidmilk": {
+      "baseline": 300
+    },
+    "bottledwater": {
+      "baseline": 350
+    },
+    "corefragmentore": {
+      "baseline": 80
+    },
+    "diamond": {
+      "baseline": 8
+    },
+    "fu_hydrogen": {
+      "baseline": 200
+    }
+  },
+  "legacy_unverified": {
+    "corefragment": {
+      "category": "ore",
+      "baseline": 80
+    }
+  }
+}

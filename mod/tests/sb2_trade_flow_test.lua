@@ -10,7 +10,13 @@ local tags = require("sb2_economy_tags")
 local util = require("sb2_util")
 
 local ecfg = sb2_config.load("/configs/sb2_economy.config")
-local tc = sb2_config.load("/configs/sb2_economy_tags.config")
+-- Fixture: scheduler tests pin the three original items; the shipped list (commodities) is much larger and
+-- convoys take the alphabetically first items_per_convoy names of a category.
+local tc_shipped = sb2_config.load("/configs/sb2_economy_tags.config")
+local tc = {}
+for k, v in pairs(tc_shipped) do tc[k] = v end
+tc.item_overrides = {}
+for _, n in ipairs({ "liquidwater", "corefragment", "titaniumbar" }) do tc.item_overrides[n] = tc_shipped.item_overrides[n] end
 local fcfg = sb2_config.load("/configs/sb2_factions.config")
 local tfcfg = tf.loadConfig()
 t.check(tf.validateConfig(tfcfg) == true, "shipped config validates")
