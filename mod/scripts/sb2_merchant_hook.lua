@@ -1,0 +1,223 @@
+-- mod/scripts/sb2_merchant_hook.lua
+-- Ciste jadro merchant hooku (M6, docs/merchant-hook.md): z market stavu stanice zlozi
+-- snapshot cien (pomer ku zakladnej cene + text dovodov) a dekoruje merchant config
+-- (OpenMerchantInterface) per-item `price`, `priceReason` a `sellPrices` (OpenStarbound F1).
+-- Ziadne engine API: texty, ceny polozky a config dostane cez parametre, preto je testovatelne.
+-- Pravidlo: FU cena je zaklad, ekonomika ju iba skaluje pomerom final/base; polozky, ktore
+-- ekonomika nesleduje, ostanu bajt po bajte nedotknute (FU compatibility first).
+-- Used by: sb2_merchant_glue (engine strana), tests
+-- Performance: buildSnapshot raz za cache_ttl_seconds; decorate per otvorenie obchodnika
+--   (O(pocet poloziek), ziadny JSON parse)
+-- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
+
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+local sb2_market_view = sb2_load("sb2_market_view")
+
+local sb2_merchant_hook = {}
+
+sb2_merchant_hook.CONFIG_PATH = "/configs/sb2_merchants.config"
+sb2_merchant_hook.OPEN_ACTION = "OpenMerchantInterface"
+
+local STRING_FIELDS = { "reason_line_format", "color_price_up", "color_price_down", "color_header", "color_reset" }
+
+-- Internal
+local function _isNonNegNumber(v) return type(v) == "number" and v >= 0 and v == v end
+
+-- Public API (stable)
+function sb2_merchant_hook.validateConfig(cfg)
+  sb2_util.require(type(cfg) == "table", "merchant config must be a table")
+  sb2_util.require(cfg.schema_version == 1, "merchant config schema_version must be 1")
+  sb2_util.require(type(cfg.enabled) == "boolean", "merchant config: 'enabled' must be a boolean")
+  sb2_util.require(type(cfg.show_header) == "boolean", "merchant config: 'show_header' must be a boolean")
+  sb2_util.require(type(cfg.sell_prices) == "boolean", "merchant config: 'sell_prices' must be a boolean")
+  sb2_util.require(type(cfg.cache_ttl_seconds) == "number" and cfg.cache_ttl_seconds >= 0, "merchant config: 'cache_ttl_seconds' must be >= 0")
+  sb2_util.require(_isNonNegNumber(cfg.language_cache_seconds), "merchant config: 'language_cache_seconds' must be >= 0")
+  sb2_util.require(type(cfg.default_sell_factor) == "number" and cfg.default_sell_factor >= 0, "merchant config: 'default_sell_factor' must be >= 0")
+  sb2_util.require(type(cfg.max_reason_lines) == "number" and cfg.max_reason_lines >= 0 and cfg.max_reason_lines == math.floor(cfg.max_reason_lines),
+    "merchant config: 'max_reason_lines' must be an integer >= 0")
+  for _, name in ipairs(STRING_FIELDS) do
+    sb2_util.require(type(cfg[name]) == "string", "merchant config: '" .. name .. "' must be a string")
+  end
+  for _, section in ipairs({ { "npc", "exclude_types" }, { "objects", "exclude_names" } }) do
+    local s = cfg[section[1]]
+    sb2_util.require(type(s) == "table" and type(s.enabled) == "boolean", "merchant config: '" .. section[1] .. ".enabled' must be a boolean")
+    sb2_util.require(type(s[section[2]]) == "table", "merchant config: '" .. section[1] .. "." .. section[2] .. "' must be a list")
+    for i = 1, #s[section[2]] do
+      sb2_util.require(type(s[section[2]][i]) == "string", "merchant config: '" .. section[1] .. "." .. section[2] .. "' must contain strings")
+    end
+  end
+  return true
+end
+
+-- Public API (stable)
+-- true, ak je `name` v zozname vynimiek (config.npc.exclude_types / objects.exclude_names).
+function sb2_merchant_hook.isExcluded(list, name)
+  for i = 1, #list do
+    if list[i] == name then return true end
+  end
+  return false
+end
+
+-- Internal: top_reasons polozky + text z eventu (`event_reasons`), rovnako ako breakdownRows
+local function _reasonsFor(item)
+  local out = {}
+  local src = item.top_reasons_cache or {}
+  for i = 1, #src do
+    local r = sb2_util.deepCopy(src[i])
+    local ev = item.event_reasons and item.event_reasons[r.label]
+    if ev ~= nil then r.reason = ev end
+    out[i] = r
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Snapshot cien stanice pre jeden jazyk.
+-- state: validovany market state (schema 2); opts = { cfg = merchant config, labels = i18n "reason",
+--   suffix_labels = i18n "faction", translate = sb2_i18n.t }
+-- Vrati { day, items = { [name] = { ratio, base, final, reason = string|nil } } }.
+-- Polozky s pomerom 1 (final == base) sa vynechaju: nic sa na nich nemeni.
+function sb2_merchant_hook.buildSnapshot(state, opts)
+  sb2_util.require(type(state) == "table" and type(state.items) == "table", "buildSnapshot: market state required")
+  sb2_util.require(type(opts) == "table" and type(opts.cfg) == "table" and type(opts.translate) == "function"
+    and type(opts.labels) == "table", "buildSnapshot: opts.cfg, opts.labels and opts.translate required")
+  local cfg = opts.cfg
+  local snapshot = { day = state.day_index, items = {} }
+  local names = sb2_util.sortedKeys(state.items)
+  for i = 1, #names do
+    local item = state.items[names[i]]
+    local base = item.base_price
+    local final = item.last_final_price or base
+    if type(base) == "number" and base > 0 and type(final) == "number" and final > 0 then
+      local ratio = final / base
+      local lines = {}
+      local reasons = _reasonsFor(item)
+      if cfg.max_reason_lines > 0 and #reasons > 0 then
+        local texts = sb2_market_view.reasonLines(reasons, opts.labels, cfg.reason_line_format, opts.suffix_labels, opts.translate)
+        for j = 1, math.min(#texts, cfg.max_reason_lines) do
+          local color = reasons[j].delta_pct >= 0 and cfg.color_price_up or cfg.color_price_down
+          lines[#lines + 1] = color .. texts[j] .. cfg.color_reset
+        end
+      end
+      -- cena sa nezmenila (final == base): FU cena ostane, nie je co vysvetlovat
+      if ratio ~= 1 then
+        local reason = nil
+        if #lines > 0 then
+          if cfg.show_header then
+            local pct = sb2_util.round((ratio - 1) * 100)
+            table.insert(lines, 1, cfg.color_header .. opts.translate("merchant.header", pct) .. cfg.color_reset)
+          end
+          reason = table.concat(lines, "\n")
+        end
+        snapshot.items[names[i]] = { ratio = ratio, base = base, final = final, reason = reason }
+      end
+    end
+  end
+  return snapshot
+end
+
+-- Internal: nazov polozky a pocet z `items[i].item` (string alebo descriptor)
+local function _entryItem(entry)
+  local it = entry.item
+  if type(it) == "string" then return it, 1 end
+  if type(it) == "table" and type(it.name) == "string" then
+    local count = it.count
+    if type(count) ~= "number" or count < 1 then count = 1 end
+    return it.name, count
+  end
+  return nil, 1
+end
+
+-- Public API (stable)
+-- Vrati { config, stats } - NOVY config (vstup sa nemeni); stats = { priced, reasons, sell }.
+-- trading = config pre OpenMerchantInterface; snapshot z buildSnapshot;
+-- opts = { cfg = merchant config, unit_price = fn(name) -> number|nil (FU/vanilla cena kusu) }.
+-- Ak sa nic nezmenilo, vrati sa ten isty `trading` (stats samé nuly).
+function sb2_merchant_hook.decorate(trading, snapshot, opts)
+  sb2_util.require(type(trading) == "table", "decorate: trading config must be a table")
+  sb2_util.require(type(snapshot) == "table" and type(snapshot.items) == "table", "decorate: snapshot required")
+  sb2_util.require(type(opts) == "table" and type(opts.cfg) == "table" and type(opts.unit_price) == "function",
+    "decorate: opts.cfg and opts.unit_price required")
+  local stats = { priced = 0, reasons = 0, sell = 0 }
+  local out = nil
+  local function ensure()
+    if out == nil then
+      out = {}
+      for k, v in pairs(trading) do out[k] = v end
+    end
+    return out
+  end
+
+  if type(trading.items) == "table" then
+    local new_items = nil
+    for i = 1, #trading.items do
+      local entry = trading.items[i]
+      local name, count = nil, 1
+      if type(entry) == "table" then name, count = _entryItem(entry) end
+      local snap = name and snapshot.items[name] or nil
+      if snap ~= nil then
+        local unit = opts.unit_price(name)
+        local base_price = entry.price
+        if type(base_price) ~= "number" and type(unit) == "number" and unit > 0 then base_price = unit * count end
+        if type(base_price) == "number" and base_price > 0 then
+          if new_items == nil then
+            new_items = {}
+            for j = 1, #trading.items do new_items[j] = trading.items[j] end
+          end
+          local copy = {}
+          for k, v in pairs(entry) do copy[k] = v end
+          copy.price = math.max(1, sb2_util.round(base_price * snap.ratio))
+          if snap.reason ~= nil then
+            copy.priceReason = snap.reason
+            stats.reasons = stats.reasons + 1
+          end
+          new_items[i] = copy
+          stats.priced = stats.priced + 1
+        end
+      end
+    end
+    if new_items ~= nil then ensure().items = new_items end
+  end
+
+  if opts.cfg.sell_prices then
+    local factor = trading.sellFactor
+    if type(factor) ~= "number" or factor < 0 then factor = opts.cfg.default_sell_factor end
+    local sell = nil
+    local existing = type(trading.sellPrices) == "table" and trading.sellPrices or nil
+    for name, snap in pairs(snapshot.items) do
+      -- vlastny zaznam obchodnika ma prednost (obchodnik, ktory vykupuje inak, sa neprepisuje)
+      if existing == nil or existing[name] == nil then
+        local unit = opts.unit_price(name)
+        if type(unit) ~= "number" or unit <= 0 then unit = snap.base end
+        if sell == nil then
+          sell = {}
+          if existing ~= nil then for k, v in pairs(existing) do sell[k] = v end end
+        end
+        sell[name] = math.max(0, sb2_util.round(unit * snap.ratio * factor))
+        stats.sell = stats.sell + 1
+      end
+    end
+    if sell ~= nil then ensure().sellPrices = sell end
+  end
+
+  if out == nil then return trading, stats end
+  return out, stats
+end
+
+-- Public API (stable)
+-- Pomocne: je to merchant akcia? (action = { "OpenMerchantInterface", config })
+function sb2_merchant_hook.isMerchantAction(action)
+  return type(action) == "table" and action[1] == sb2_merchant_hook.OPEN_ACTION and type(action[2]) == "table"
+end
+
+_G["sb2_merchant_hook"] = sb2_merchant_hook
+return sb2_merchant_hook

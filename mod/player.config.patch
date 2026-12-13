@@ -1,3 +1,4 @@
 [
-  { "op": "add", "path": "/genericScriptContexts/sb2_host", "value": "/scripts/sb2_economy_host.lua" }
+  { "op": "add", "path": "/genericScriptContexts/sb2_host", "value": "/scripts/sb2_economy_host.lua" },
+  { "op": "add", "path": "/genericScriptContexts/sb2_merchant_client", "value": "/scripts/sb2_merchant_client.lua" }
 ]
