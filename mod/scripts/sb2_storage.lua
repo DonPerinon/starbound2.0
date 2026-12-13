@@ -209,7 +209,8 @@ function sb2_storage.newSectionedBackend(inner, layout)
     fields_of[list[i].key] = _validateLayout(list[i])
     layouts[list[i].key] = list[i]
   end
-  local backend = { name = "sectioned(" .. tostring(inner.name) .. ")" }
+  -- kind = druh podkladoveho ulozista ("mod_storage" / "playerProperty" / ...), zapisuje sa do stavu
+  local backend = { name = "sectioned(" .. tostring(inner.name) .. ")", kind = inner.kind or inner.name }
 
   -- Internal: manifest z inner (nil | manifest | legacy tabulka)
   local function readRaw(key)
@@ -319,6 +320,8 @@ function sb2_storage.newSectionedBackend(inner, layout)
   end
 
   function backend.keys() return inner.keys and inner.keys() or {} end
+  -- zapis na disk hned, ak to podklad vie (mod_storage); inak no-op
+  function backend.flush() if type(inner.flush) == "function" then inner.flush() end end
   return backend
 end
 

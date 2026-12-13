@@ -194,4 +194,136 @@ h9:poll(cfg.autosave_seconds, "w1")
 local m9 = inner9.load("sb2_economy_global")
 t.check(m9.gen == gen_before + 1, "autosave writes the manifest")
 t.check(m9.sections.stations.gen == gen_before, "autosave leaves clean sections alone (no section rewrite)")
+-- 12. config: mod_storage_soft_limit_bytes sa validuje
+for _, badv in ipairs({ 100, 5000000, 2000.5, "x" }) do
+  local c = util.deepCopy(cfg); c.mod_storage_soft_limit_bytes = badv
+  t.expectError(function() proto.validateConfig(c) end, "mod_storage_soft_limit_bytes", "soft limit " .. tostring(badv) .. " rejected")
+end
+local c_missing = util.deepCopy(cfg); c_missing.mod_storage_soft_limit_bytes = nil
+t.expectError(function() proto.validateConfig(c_missing) end, "mod_storage_soft_limit_bytes", "missing soft limit rejected")
+for _, name in ipairs({ "probe_timeout_seconds", "migration_grace_seconds" }) do
+  local c = util.deepCopy(cfg); c[name] = -1
+  t.expectError(function() proto.validateConfig(c) end, name, name .. " must be >= 0")
+end
+
+-- 13. backend = druh ulozista v stave; flush ulozista po dennom kroku
+local inner13 = storage.newMemoryBackend()
+local flushes13 = 0
+inner13.flush = function() flushes13 = flushes13 + 1 end
+local h13 = newHost(inner13); h13:init()
+t.check(h13.universe.backend == "memory" and inner13.load("sb2_economy_global").core.backend == "memory",
+  "universe state records the backend kind")
+local f_after_init = flushes13
+h13:poll(1, "w1")  -- prvy den
+t.check(flushes13 > f_after_init, "storage flush after the daily step")
+local gen13 = inner13.load("sb2_economy_global").gen
+local h13b = newHost(inner13); h13b:init()
+t.check(inner13.load("sb2_economy_global").gen == gen13, "reload with the same backend kind writes nothing")
+inner13.save("sb2_economy_global", (function() local m = inner13.load("sb2_economy_global"); m.core.backend = "playerProperty"; return m end)())
+local h13c = newHost(inner13); h13c:init()
+t.check(h13c.universe.backend == "memory" and inner13.load("sb2_economy_global").core.backend == "memory",
+  "backend change (migration) becomes visible in the state")
+
+-- 14. awaiting: bez stavu a bez povolenia vytvorenia sa nic nezapise
+local function newAwaitingHost(inner)
+  local backend = storage.newUniverseBackend(inner)
+  return core.new({ backend = backend, ctx = ctx, cfg = cfg, log = log, allow_create = false,
+    make_seed = function() seq = seq + 1; return "seed" .. seq end, make_uid = function() return "uid00002" end }), backend
+end
+local inner14 = storage.newMemoryBackend()
+local h14 = newAwaitingHost(inner14)
+t.check(h14:init() == false and h14.state == "awaiting" and h14.error == nil, "no state + allow_create=false -> awaiting, not failed")
+t.check(#inner14.keys() == 0, "awaiting host writes nothing")
+t.check(h14:poll(5, "w1") == nil and h14:statusReply().reason == "host_awaiting", "awaiting host does nothing and says so")
+t.check(h14:createNew() == true and h14.state == "running" and h14.universe.universe_id == "uid00002", "createNew leaves awaiting")
+-- existujuci stav sa nikdy neprepise: host s allow_create=false stav nacita a bezi
+local h14b = newAwaitingHost(inner14)
+t.check(h14b:init() == true and h14b.state == "running" and h14b.universe.universe_id == "uid00002", "existing state loads normally")
+t.expectError(function() h14b:adoptMigrated({}, {}) end, "not awaiting", "adoptMigrated refused when state exists")
+
+-- 15. migracia S-B -> storage hosta
+local src_inner = storage.newMemoryBackend()
+local src_host = newHost(src_inner); src_host:init()
+src_host:registerStation({ station_id = "world_mig1", info = { world_coords = { 1, 2, 3 } } })
+step(src_host, newWorld("world_mig1"), day_seconds * 2 + 5)
+local src_day, src_uid = src_host:day(), src_host.universe.universe_id
+t.check(src_day >= 1, "migration source has advanced")
+local inner15 = storage.newMemoryBackend()
+local h15 = newAwaitingHost(inner15)
+h15:init()
+logs = {}
+t.check(h15:adoptMigrated(util.deepCopy(src_host.universe), util.deepCopy(src_host.faction)) == true and h15.state == "running", "adoptMigrated runs")
+t.check(h15:day() == src_day and h15.universe.universe_id == src_uid and #h15.universe.known_stations == 1, "migrated state keeps uid, day, stations")
+t.check(inner15.load("sb2_economy_global_bak_from_player") ~= nil and inner15.load("sb2_faction_state_bak_from_player") ~= nil,
+  "_bak_from_player backups written")
+t.check(h15.universe.backend == "memory" and logged("migrated S-B state"), "backend kind updated and migration logged")
+local h15b = newHost(inner15)
+t.check(h15b:init() and h15b:day() == src_day, "migrated state reloads")
+-- nezhoda po nacitani = P0
+local inner16 = storage.newMemoryBackend()
+local tamper = false
+local wrapped = { name = "memory", load = function(k)
+  local v = inner16.load(k)
+  if tamper and k == "sb2_economy_global" and v and v.core then v.core.clock_seconds = (v.core.clock_seconds or 0) + 5 end
+  return v
+end, save = inner16.save, delete = inner16.delete, keys = inner16.keys }
+local h16 = newAwaitingHost(wrapped)
+h16:init()
+tamper = true
+logs = {}
+t.check(h16:adoptMigrated(util.deepCopy(src_host.universe), util.deepCopy(src_host.faction)) == false and h16.state == "failed", "migration mismatch fails the host")
+t.check(logged("P0 migration mismatch", "error"), "mismatch logged as P0")
+-- neplatny vstup (poskodeny S-B stav): host zlyha, nic dalsie sa nezapise
+local inner17 = storage.newMemoryBackend()
+local h17 = newAwaitingHost(inner17); h17:init()
+t.check(h17:adoptMigrated({ schema_version = 99 }, {}) == false and h17.state == "failed" and #inner17.keys() == 0,
+  "invalid migration payload fails closed, nothing written")
+
+-- 16. relay: hello/deliver/commit zo sveta hraca, stav drzi host
+local inner18 = storage.newMemoryBackend()
+local h18 = newHost(inner18); h18:init()
+h18:registerStation({ station_id = "world_rel1" })
+local w18 = newWorld("world_rel1")
+local function relayRound(h, w)
+  local hello = agent.handleHello(w.env, { protocol = 1, uid = h.universe.universe_id, day = h:day() })
+  local r = h:relayHello(hello)
+  if not (r.ok and r.deliver) then return r, nil end
+  local rep = agent.handleDeliver(w.env, r.args)
+  return r, h:relayCommit({ station_id = r.args.delivery.station_id, delivery_id = r.args.delivery.delivery_id, reply = rep })
+end
+local r1, c1 = relayRound(h18, w18)
+t.check(r1.ok and r1.deliver and c1 and c1.ok and c1.committed, "relay delivers to a station without state")
+t.check(w18.props.load(storage.marketKey("world_rel1", "uid00001")) ~= nil, "market state created through the relay")
+local r2 = relayRound(h18, w18)
+t.check(r2.ok and r2.deliver == false, "nothing more to deliver the same day")
+local hello_unknown = agent.handleHello(newWorld("world_unk").env, { protocol = 1, uid = "uid00001", day = 0 })
+t.check(h18:relayHello(hello_unknown).reason == "unknown_station", "relay: unregistered station is not delivered to")
+t.check(h18:relayHello({ ok = false }).reason == "agent_refused", "relay: refused hello is reported")
+t.check(h18:relayHello("x").reason == "bad_hello", "relay: malformed hello is reported")
+t.check(h18:relayCommit({ delivery_id = 1 }).reason == "bad_request", "relay: commit without station id refused")
+local before_commit = h18.universe.pending_deliveries.world_rel1
+local rr = h18:relayHello(agent.handleHello(w18.env, { protocol = 1, uid = "uid00001", day = 0 }))
+t.check(rr.ok and rr.deliver == false, "no delivery wanted before a new day")
+step(h18, newWorld("none"), day_seconds + 3)  -- novy den na hoste
+local r3 = h18:relayHello(agent.handleHello(w18.env, { protocol = 1, uid = "uid00001", day = h18:day() }))
+t.check(r3.ok and r3.deliver == true, "new day makes the station want a delivery")
+local bad_commit = h18:relayCommit({ station_id = "world_rel1", delivery_id = r3.args.delivery.delivery_id, reply = { ok = true } })
+t.check(bad_commit.ok == false and bad_commit.reason == "retry", "relay: malformed deliver reply is retryable")
+local again = h18:relayHello(agent.handleHello(w18.env, { protocol = 1, uid = "uid00001", day = h18:day() }))
+t.check(again.deliver == true and again.args.delivery.delivery_id == r3.args.delivery.delivery_id, "retry resumes the same frozen delivery")
+local rep3 = agent.handleDeliver(w18.env, again.args)
+local c3 = h18:relayCommit({ station_id = "world_rel1", delivery_id = again.args.delivery.delivery_id, reply = rep3 })
+t.check(c3.ok and c3.committed, "resumed delivery commits")
+local c3dup = h18:relayCommit({ station_id = "world_rel1", delivery_id = again.args.delivery.delivery_id, reply = rep3 })
+t.check(c3dup.ok == false or c3dup.committed ~= nil, "second commit of the same delivery does not crash")
+-- poskodeny market stav sveta
+local w19 = newWorld("world_rel2")
+h18:registerStation({ station_id = "world_rel2" })
+w19.props.save(storage.marketKey("world_rel2", "uid00001"), { schema_version = 2, station_id = "world_rel2", day_index = "x", items = {} })
+logs = {}
+local rb = h18:relayHello(agent.handleHello(w19.env, { protocol = 1, uid = "uid00001", day = h18:day() }))
+t.check(rb.ok and rb.deliver == false and rb.reason == "blocked" and logged("P0", "error"), "relay: damaged market state blocks deliveries")
+-- host mimo behu
+local h20 = newAwaitingHost(storage.newMemoryBackend()); h20:init()
+t.check(h20:relayHello({}).reason == "host_awaiting" and h20:relayCommit({}).reason == "host_awaiting", "relay on a non-running host says why")
 t.finish()

@@ -9,6 +9,11 @@
 -- storage/modstorage/*.json (rozhodnutie v PR "e2-universe-tick").
 -- Na vanille sa skript nenacita (patch je guardovany na /scriptContexts); ak by sa predsa
 -- nacital bez mod storage API, raz zaloguje a nerobi nic.
+-- Spravy (message.setHandler v universe kontexte, volane z player hosta a panelu cez
+-- universe.sendServerUniverseMessage): status, register, factions, relayHello, relayCommit,
+-- migrate (sb2_host_protocol.UMSG). Migracia S-B -> mod storage: ak storage nema ziadny
+-- stav, host chvilu caka (migration_grace_seconds) na rozhodnutie admin klienta; potom vytvori
+-- novy vesmir. Existujuci stav v mod storage sa nikdy neprepise.
 -- Used by: OpenStarbound UniverseServer (init/update/uninit/acceptConnection/doDisconnection)
 -- Performance: update() bez prace = jedno os.time() a porovnanie; ziadny prechod stanic per tick
 -- Lua 5.1 striktne.
@@ -84,7 +89,9 @@ local function _log(self, msg, level) self.env.log(msg, level) end
 -- Public API (stable)
 -- env = { inner = mod storage backend (load/save/flush), backend = sectioned universe backend
 --         nad inner, ctx = sb2_economy_day context, cfg = sb2_host_protocol config,
---         log(msg, level), make_seed(), make_uid(), clock() -> sekundy (os.time), set_update_delta(n)|nil }
+--         log(msg, level), make_seed(), make_uid(), clock() -> sekundy (os.time), set_update_delta(n)|nil,
+--         await_migration = bool (bez stavu cakaj cfg.migration_grace_seconds na migraciu),
+--         is_admin_uuid(uuids) -> bool (kto smie migrovat; bez neho sa migracia odmietne) }
 function sb2_universe_host.new(env)
   sb2_util.require(type(env) == "table", "universe host: env required")
   for _, name in ipairs({ "inner", "backend", "ctx", "cfg" }) do
@@ -94,8 +101,8 @@ function sb2_universe_host.new(env)
     sb2_util.require(type(env[name]) == "function", "universe host: env." .. name .. " must be a function")
   end
   local core = sb2_host_core.new({ backend = env.backend, ctx = env.ctx, cfg = env.cfg, log = env.log,
-    make_seed = env.make_seed, make_uid = env.make_uid })
-  return setmetatable({ env = env, core = core, state = "new", last_clock = nil,
+    make_seed = env.make_seed, make_uid = env.make_uid, allow_create = not env.await_migration })
+  return setmetatable({ env = env, core = core, state = "new", last_clock = nil, await_left = 0,
     clients = {}, client_count = 0, warned_negative = false }, UniverseHost)
 end
 
@@ -106,32 +113,51 @@ local function _saveInfo(self, key, value)
   return ok
 end
 
--- Public API (stable)
--- Nacita/vytvori universe stav, nastavi clock_source = "universe" a zapise host_active.
--- Vrati true (running) / false (zlyhalo, nic sa nezapisuje).
-function UniverseHost:init()
+-- Internal: spolocny start po tom, co core bezi (init, migracia, koniec cakania)
+local function _start(self)
   local core = self.core
-  if not core:init() then
-    _log(self, "[SB2_UNIVERSE] P0 init failed, economy disabled this session: " .. tostring(core.error)
-      .. " (if the storage file was deleted on purpose, remove key '" .. sb2_universe_host.MARKER_CONFIG_KEY
-      .. "' from storage/starbound.config)", "error")
-    self.state = "failed"
-    return false
-  end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
     core:flush()
   end
   self.last_clock = self.env.clock()
+  self.host_since = self.last_clock
   self.state = "running"
   _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
-    since = self.last_clock, context = sb2_universe_host.CONTEXT, day = core:day() })
+    since = self.host_since, context = sb2_universe_host.CONTEXT, day = core:day() })
   sb2_storage.flush(self.env.inner)
   if self.env.set_update_delta and core.ctx.day_cfg.host_update_delta > 1 then
     self.env.set_update_delta(core.ctx.day_cfg.host_update_delta)
   end
-  _log(self, "[SB2_UNIVERSE] running, day " .. core:day(), "info")
+  _log(self, "[SB2_UNIVERSE] running, day " .. core:day() .. ", backend " .. tostring(core.universe.backend), "info")
+end
+
+-- Internal
+local function _failed(self)
+  _log(self, "[SB2_UNIVERSE] P0 init failed, economy disabled this session: " .. tostring(self.core.error)
+    .. " (if the storage file was deleted on purpose, remove key '" .. sb2_universe_host.MARKER_CONFIG_KEY
+    .. "' from storage/starbound.config)", "error")
+  self.state = "failed"
+end
+
+-- Public API (stable)
+-- Nacita/vytvori universe stav, nastavi clock_source = "universe" a zapise host_active.
+-- Vrati true (running alebo awaiting migration) / false (zlyhalo, nic sa nezapisuje).
+-- Bez stavu a s await_migration ostane v "awaiting" (host_active sa nezapisuje, tick nebezi).
+function UniverseHost:init()
+  local core = self.core
+  local ok = core:init()
+  if core.state == "awaiting" then
+    self.state = "awaiting"
+    self.await_left = self.env.cfg.migration_grace_seconds
+    self.last_clock = self.env.clock()
+    _log(self, "[SB2_UNIVERSE] no economy state in mod storage, waiting up to " .. self.await_left
+      .. " s for a migration decision from the host player", "info")
+    return true
+  end
+  if not ok then _failed(self); return false end
+  _start(self)
   return true
 end
 
@@ -139,10 +165,20 @@ end
 -- Volane enginom (bez argumentu): dt = delta os.time(). Krok ekonomiky aj flush mod storage
 -- iba ked sa v hoste nieco zapisalo (den alebo autosave).
 function UniverseHost:update(dt)
-  if self.state ~= "running" then return end
+  if self.state ~= "running" and self.state ~= "awaiting" then return end
   local now = self.env.clock()
   if type(dt) ~= "number" then dt = now - self.last_clock end
   self.last_clock = now
+  if self.state == "awaiting" then
+    -- bez rozhodnutia o migracii do konca lehoty: novy vesmir (S-B stav hraca ostane nedotknuty)
+    self.await_left = self.await_left - math.max(dt, 0)
+    if self.await_left <= 0 then
+      _log(self, "[SB2_UNIVERSE] warning: no migration decision in time, creating a new universe "
+        .. "(an existing S-B state in the player property is left untouched and ignored)", "warn")
+      if self.core:createNew() then _start(self) else _failed(self) end
+    end
+    return
+  end
   if dt < 0 then
     if not self.warned_negative then
       self.warned_negative = true
@@ -162,7 +198,7 @@ function UniverseHost:update(dt)
   if core:day() ~= day_before then
     _log(self, "[SB2_UNIVERSE] day " .. core:day(), "info")
     _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
-      since = self.host_since or now, context = sb2_universe_host.CONTEXT, day = core:day() })
+      since = self.host_since, context = sb2_universe_host.CONTEXT, day = core:day() })
   end
 end
 
@@ -207,6 +243,73 @@ function UniverseHost:doDisconnection(client_id)
   _saveClients(self)
 end
 
+-- Public API (stable)
+-- Odpoved na sb2.universe.status. Player host podla nej vie, ze universe host bezi (aj ked
+-- zlyhal: vtedy S-B NEMA nastupit, vznikla by druha ekonomika).
+function UniverseHost:statusReply()
+  local u = self.core.universe
+  return { ok = true, context = sb2_universe_host.CONTEXT, host_state = self.state, since = self.host_since,
+    day = u and self.core:day() or nil, backend = u and u.backend or "mod_storage",
+    uid = u and u.universe_id or nil, protocol = self.env.cfg.protocol_version,
+    awaiting_migration = self.state == "awaiting" }
+end
+
+-- Public API (stable)
+-- Migracia S-B stavu z player hosta (iba z "awaiting", iba od admin klienta, iba raz).
+-- args = { uuids, decision = "state"|"none", universe, faction }
+function UniverseHost:migrate(args)
+  if type(args) ~= "table" or (args.decision ~= "state" and args.decision ~= "none") then
+    return { ok = false, reason = "bad_request", detail = "decision must be 'state' or 'none'" }
+  end
+  if self.state ~= "awaiting" then
+    return { ok = true, migrated = false, reason = "has_state", host_state = self.state }
+  end
+  if type(self.env.is_admin_uuid) ~= "function" or not self.env.is_admin_uuid(args.uuids) then
+    _log(self, "[SB2_UNIVERSE] warning: migration offer refused, sender is not a connected admin client", "warn")
+    return { ok = false, reason = "not_admin" }
+  end
+  if args.decision == "none" then
+    if self.core:createNew() then _start(self) else _failed(self); return { ok = false, reason = "host_failed" } end
+    return { ok = true, migrated = false, reason = "no_state" }
+  end
+  if not self.core:adoptMigrated(args.universe, args.faction) then
+    self.state = "failed"
+    _log(self, "[SB2_UNIVERSE] P0 migration failed: " .. tostring(self.core.error), "error")
+    return { ok = false, reason = "migration_failed", detail = self.core.error }
+  end
+  _start(self)
+  return { ok = true, migrated = true, day = self.core:day() }
+end
+
+-- Public API (stable)
+-- Dispatcher sprav (UMSG). Chyba v handleri sa vrati ako { ok = false } (server nespadne).
+function UniverseHost:handleMessage(name, args)
+  local M = sb2_host_protocol.UMSG
+  args = args or {}
+  local ok, reply = pcall(function()
+    if name == M.status then return self:statusReply() end
+    if name == M.migrate then return self:migrate(args) end
+    if name == M.register then
+      local r = self.core:registerStation(args)
+      if r.new then sb2_storage.flush(self.env.inner) end
+      return r
+    end
+    if name == M.factions then return self.core:factionsView() end
+    if name == M.relayHello then return self.core:relayHello(args.reply) end
+    if name == M.relayCommit then
+      local r = self.core:relayCommit(args)
+      if r.committed then sb2_storage.flush(self.env.inner) end
+      return r
+    end
+    return { ok = false, reason = "unknown_message", detail = tostring(name) }
+  end)
+  if not ok then
+    _log(self, "[SB2_UNIVERSE] message " .. tostring(name) .. " failed: " .. tostring(reply), "error")
+    return { ok = false, reason = "error", detail = tostring(reply) }
+  end
+  return reply
+end
+
 -- Internal: engine glue --------------------------------------------------------------
 local instance = nil
 local warned_unavailable = false
@@ -221,6 +324,38 @@ local function engineAvailable()
     and sb2_storage.detectUniverseBackend() == "mod_storage"
 end
 
+-- Internal: je medzi pripojenymi admin klientmi niekto s jednou z tychto uuid? (migracia S-B)
+local function engineIsAdminUuid(uuids)
+  if type(uuids) ~= "table" then return false end
+  for _, id in ipairs(universe.clientIds()) do
+    if universe.isAdmin(id) then
+      local uuid = universe.uuidForClient(id)
+      for _, candidate in pairs(uuids) do
+        if candidate == uuid then return true end
+      end
+    end
+  end
+  return false
+end
+
+-- Internal: handlery sprav z player hosta / panelu; bez instancie (setup zlyhal) odpovie status "failed",
+-- aby player host nespustil druhu (S-B) ekonomiku.
+local function engineSetHandlers()
+  if type(message) ~= "table" or type(message.setHandler) ~= "function" then
+    engineLog("[SB2_UNIVERSE] warning: message.setHandler not available, player hosts cannot reach the universe host", "warn")
+    return
+  end
+  for _, name in pairs(sb2_host_protocol.UMSG) do
+    message.setHandler(name, function(_, _, args)
+      if instance ~= nil then return instance:handleMessage(name, args) end
+      if name == sb2_host_protocol.UMSG.status then
+        return { ok = true, context = sb2_universe_host.CONTEXT, host_state = "failed", awaiting_migration = false }
+      end
+      return { ok = false, reason = "host_failed" }
+    end)
+  end
+end
+
 local function engineInit()
   if not engineAvailable() then
     if not warned_unavailable then
@@ -229,12 +364,16 @@ local function engineInit()
     end
     return
   end
+  engineSetHandlers()
   local ok, err = pcall(function()
     local cfg = sb2_host_protocol.loadConfig()
     local ctx = sb2_economy_day.buildContext({ log = engineLog })
     local inner = sb2_storage.newModStorageBackend({ marker = sb2_universe_host.newConfigMarker(), log = engineLog,
       soft_limit_bytes = cfg.mod_storage_soft_limit_bytes })
-    instance = sb2_universe_host.new({ inner = inner, backend = sb2_storage.newUniverseBackend(inner),
+    local admin_api = type(universe.isAdmin) == "function" and type(universe.uuidForClient) == "function"
+    instance = sb2_universe_host.new({ inner = inner,
+      await_migration = admin_api and cfg.migration_grace_seconds > 0,
+      is_admin_uuid = admin_api and engineIsAdminUuid or nil, backend = sb2_storage.newUniverseBackend(inner),
       ctx = ctx, cfg = cfg, log = engineLog,
       make_seed = function() return sb.makeUuid() end,
       make_uid = function() return string.sub(sb.makeUuid(), 1, cfg.universe_id_length) end,

@@ -316,5 +316,23 @@ local dst5 = storage.newModStorageBackend({ marker = mk5 })
 t.expectError(function() storage.migrateBackendState(src, dst5, { "sb2_economy_global" }) end, "empty but state existed", "migration refuses when marker says state existed")
 root = nil
 
+-- sekciovany backend: kind podkladu a forward flush
+do
+  local flushes = 0
+  local inner_f = storage.newMemoryBackend()
+  inner_f.flush = function() flushes = flushes + 1 end
+  local sec = storage.newUniverseBackend(inner_f)
+  t.check(sec.kind == "memory", "sectioned backend exposes the kind of its inner backend")
+  storage.flush(sec)
+  t.check(flushes == 1, "sb2_storage.flush on a sectioned backend reaches the inner flush")
+  local plain = storage.newUniverseBackend(storage.newMemoryBackend())
+  storage.flush(plain)  -- inner bez flush: no-op, bez chyby
+  t.check(true, "flush without inner flush is a no-op")
+  root = newRootStub()
+  local mod_inner = storage.newModStorageBackend({ marker = false })
+  t.check(storage.newUniverseBackend(mod_inner).kind == "mod_storage", "kind of a mod_storage backend is mod_storage")
+  root = nil
+end
+
 m.reset()
 t.finish()

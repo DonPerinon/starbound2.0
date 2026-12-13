@@ -1,10 +1,18 @@
 -- mod/scripts/sb2_economy_host.lua
 -- Host ekonomiky: player generic script context (mod/player.config.patch, kluc
--- genericScriptContexts.sb2_host). Variant S-B (docs/m4-decision-options.md 2.2): drzi
--- universe + faction stav v player property (sekciovany backend), posuva odohrany cas,
--- doruca denne udalosti agentovi stanice na aktualnom svete (terminal sb2_market) a
--- obsluhuje spravy z panelu terminalu. Vsetka logika je v sb2_host_core (testovana
--- standalone); tento subor je tenky engine glue.
+-- genericScriptContexts.sb2_host). Tri rezimy:
+--  * "standalone" (vanilla, alebo OpenStarbound bez universe hosta): variant S-B
+--    (docs/m4-decision-options.md 2.2): universe + faction stav v player property (sekciovany
+--    backend), odohrany cas, denny krok, doruceni agentovi stanice, obsluha panelu terminalu.
+--  * "standby" (OpenStarbound, universe host bezi na serveri, sb2_universe_host): stav aj hodiny
+--    su na serveri; hracov skript nema stav ani hodiny, iba preposiela udalosti agentovi stanice
+--    na svete hraca (sb2_agent_relay) a raz ponukne server-u migraciu S-B stavu (iba hostitel,
+--    iba ked mod storage este nema stav). Spravy panelu odpovedaju reason "use_universe":
+--    pane ich posle serveru sama (sb2_market_pane).
+--  * "probing": prvych par sekund po init, kym odpovie server (universe.sendServerUniverseMessage
+--    status); bez odpovede do probe_timeout_seconds nastupi standalone.
+-- Vsetka logika je v sb2_host_core / sb2_agent_relay (testovane standalone); tento subor je
+-- tenky engine glue.
 -- Used by: engine (player init/update/uninit)
 -- Performance: update() je akumulacia casu + jedno porovnanie; skutocna praca raz za herny den
 -- Lua 5.1 striktne.
@@ -23,13 +31,19 @@ local sb2_storage = sb2_load("sb2_storage")
 local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_host_core = sb2_load("sb2_host_core")
+local sb2_agent_relay = sb2_load("sb2_agent_relay")
 local sb2_fu_check = sb2_load("sb2_fu_check")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
-local host = nil          -- sb2_host_core instance (nil = init zlyhal)
+local UMSG = sb2_host_protocol.UMSG
+local mode = "probing"    -- probing | standalone | standby | failed
+local host = nil          -- sb2_host_core instance (standalone; nil = init zlyhal)
+local relay = nil         -- sb2_agent_relay instance (standby)
+local cfg, ctx = nil, nil
 local init_error = nil
 local promise, promise_id = nil, nil
+local probe, migrate_promise = nil, nil
 
 local function log(msg, level)
   if level == "error" then sb.logError(msg)
@@ -44,9 +58,18 @@ local function worldKey()
   return "unknown"
 end
 
--- Internal: handler spravy; chyba sa vrati ako { ok = false } namiesto zhodenia hosta
+-- Internal: je k dispozicii OpenStarbound universe API na klientovi?
+local function universeApi()
+  return type(universe) == "table" and type(universe.sendServerUniverseMessage) == "function"
+end
+
+-- Internal: handler spravy; chyba sa vrati ako { ok = false } namiesto zhodenia hosta.
+-- V probing/standby odpoveda "use_universe" (stav je na serveri, pane sa pyta servera sama).
 local function guarded(name, fn)
   message.setHandler(name, function(_, _, args)
+    if mode == "probing" or mode == "standby" then
+      return { ok = false, reason = sb2_host_protocol.REASON_USE_UNIVERSE }
+    end
     if host == nil then
       return { ok = false, reason = "host_unavailable", detail = init_error }
     end
@@ -59,11 +82,10 @@ local function guarded(name, fn)
   end)
 end
 
-function init()
-  sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
+-- Internal: S-B host (standalone)
+local function startStandalone()
+  mode = "standalone"
   local ok, err = pcall(function()
-    local cfg = sb2_host_protocol.loadConfig()
-    local ctx = sb2_economy_day.buildContext({ log = log })
     local backend = sb2_storage.newUniverseBackend(sb2_storage.newPlayerPropertyBackend())
     host = sb2_host_core.new({ backend = backend, ctx = ctx, cfg = cfg, log = log,
       make_seed = function() return sb.makeUuid() end,
@@ -77,34 +99,164 @@ function init()
     init_error = tostring(err)
     log("[SB2] P0 host init failed, economy disabled this session: " .. init_error, "error")
   end
+end
+
+-- Internal: uuid hraca pre overenie, ze ide o admin klienta (server porovna s uuidForClient)
+local function collectUuids()
+  local out = {}
+  if type(player) == "table" and type(player.uniqueId) == "function" then out[#out + 1] = player.uniqueId() end
+  if type(universe.clientUuid) == "function" then out[#out + 1] = universe.clientUuid() end
+  if type(universe.originalPlayerUuid) == "function" then out[#out + 1] = universe.originalPlayerUuid() end
+  return out
+end
+
+-- Internal: ponukne serveru S-B stav hraca (iba raz, iba ked server stav nema). Poskodeny
+-- alebo polovicny S-B stav sa neposiela (zostane nedotknuty, P0 v logu).
+local function offerMigration()
+  local ok, err = pcall(function()
+    local backend = sb2_storage.newUniverseBackend(sb2_storage.newPlayerPropertyBackend())
+    local u, f = sb2_economy_day.load(backend, ctx, { log = function(m) log(m) end })
+    local args = { uuids = collectUuids() }
+    if u == nil and f == nil then
+      args.decision = "none"
+    else
+      sb2_util.require(u ~= nil and f ~= nil, "S-B universe and faction state out of sync")
+      args.decision, args.universe, args.faction = "state", u, f
+    end
+    migrate_promise = universe.sendServerUniverseMessage(UMSG.migrate, args)
+  end)
+  if not ok then
+    log("[SB2] host: P0 cannot read S-B state for migration, it is left untouched and the server will start "
+      .. "a new universe after the grace period: " .. tostring(err), "error")
+  end
+end
+
+-- Internal
+local function enterStandby(status)
+  mode = "standby"
+  relay = sb2_agent_relay.new({ cfg = cfg, log = log })
+  log("[SB2] host: universe host active (since " .. tostring(status.since) .. ", day " .. tostring(status.day)
+    .. ", backend " .. tostring(status.backend) .. ", state " .. tostring(status.host_state)
+    .. "), player host in standby: no clock, no S-B state, agent relay only")
+  if status.awaiting_migration then offerMigration() end
+end
+
+-- Internal: odpoved servera na probe (status)
+local function probeStep(dt)
+  probe.t = probe.t + dt
+  if probe.promise:finished() then
+    local p = probe.promise
+    probe = nil
+    if p:succeeded() then
+      local r = p:result()
+      if type(r) == "table" and r.ok == true and r.context == "universe" then enterStandby(r); return end
+      log("[SB2] host: unexpected universe status reply, using player host (S-B)", "warn")
+    else
+      log("[SB2] host: universe host not reachable (" .. tostring(p:error()) .. "), using player host (S-B)")
+    end
+    startStandalone()
+  elseif probe.t > cfg.probe_timeout_seconds then
+    probe = nil
+    log("[SB2] host: universe host did not answer in " .. cfg.probe_timeout_seconds .. " s, using player host (S-B)", "warn")
+    startStandalone()
+  end
+end
+
+-- Internal
+local function standbyStep(dt)
+  if migrate_promise ~= nil and migrate_promise:finished() then
+    local p = migrate_promise
+    migrate_promise = nil
+    local r = p:succeeded() and p:result() or nil
+    if type(r) == "table" and r.ok == true then
+      log("[SB2] host: migration offer answered: migrated=" .. tostring(r.migrated) .. " " .. tostring(r.reason or ""))
+    else
+      log("[SB2] host: migration offer failed: " .. tostring(p:succeeded() and (type(r) == "table" and r.reason) or p:error()), "warn")
+    end
+  end
+  if promise ~= nil then
+    if relay:inflightId() ~= promise_id then
+      promise = nil
+    elseif promise:finished() then
+      local pr, id = promise, promise_id
+      promise, promise_id = nil, nil
+      if pr:succeeded() then relay:onResponse(id, true, pr:result()) else relay:onResponse(id, false, pr:error()) end
+    end
+  end
+  local req = relay:poll(dt, worldKey())
+  if req ~= nil then
+    if req.via == "universe" then
+      promise = universe.sendServerUniverseMessage(req.message, req.args)
+    else
+      promise = world.sendEntityMessage(req.target, req.message, req.args)
+    end
+    promise_id = req.id
+  end
+end
+
+function init()
+  sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
+  local ok, err = pcall(function()
+    cfg = sb2_host_protocol.loadConfig()
+    ctx = sb2_economy_day.buildContext({ log = log })
+  end)
   guarded(sb2_host_protocol.MSG.register, function(args) return host:registerStation(args) end)
   guarded(sb2_host_protocol.MSG.status, function(args) return host:statusReply(args.station_id) end)
   guarded(sb2_host_protocol.MSG.factions, function() return host:factionsView() end)
+  if not ok then
+    mode = "failed"
+    init_error = tostring(err)
+    log("[SB2] P0 host init failed, economy disabled this session: " .. init_error, "error")
+    return
+  end
+  if universeApi() then
+    local sok, p = pcall(function() return universe.sendServerUniverseMessage(UMSG.status) end)
+    if sok and p ~= nil then
+      probe = { promise = p, t = 0 }
+      return
+    end
+    log("[SB2] host: cannot query the universe host (" .. tostring(p) .. "), using player host (S-B)", "warn")
+  end
+  startStandalone()
 end
 
 function update(dt)
-  if host == nil or host.state ~= "running" then return end
-  local ok, err = pcall(function()
-    if promise ~= nil then
-      if host:inflightId() ~= promise_id then
-        promise = nil  -- host request vyprsal, neskora odpoved by sa aj tak ignorovala
-      elseif promise:finished() then
-        local p, id = promise, promise_id
-        promise, promise_id = nil, nil
-        if p:succeeded() then host:onResponse(id, true, p:result()) else host:onResponse(id, false, p:error()) end
+  if mode == "probing" then
+    local ok, err = pcall(probeStep, dt)
+    if not ok then
+      probe = nil
+      log("[SB2] host: universe probe failed (" .. tostring(err) .. "), using player host (S-B)", "warn")
+      startStandalone()
+    end
+  elseif mode == "standby" then
+    local ok, err = pcall(standbyStep, dt)
+    if not ok then
+      mode = "failed"
+      log("[SB2] host: P0 agent relay stopped: " .. tostring(err), "error")
+    end
+  elseif mode == "standalone" and host ~= nil and host.state == "running" then
+    local ok, err = pcall(function()
+      if promise ~= nil then
+        if host:inflightId() ~= promise_id then
+          promise = nil  -- host request vyprsal, neskora odpoved by sa aj tak ignorovala
+        elseif promise:finished() then
+          local p, id = promise, promise_id
+          promise, promise_id = nil, nil
+          if p:succeeded() then host:onResponse(id, true, p:result()) else host:onResponse(id, false, p:error()) end
+        end
       end
-    end
-    local req = host:poll(dt, worldKey())
-    if req ~= nil then
-      promise = world.sendEntityMessage(req.target, req.message, req.args)
-      promise_id = req.id
-    end
-  end)
-  if not ok then host:fail("update failed: " .. tostring(err)) end
+      local req = host:poll(dt, worldKey())
+      if req ~= nil then
+        promise = world.sendEntityMessage(req.target, req.message, req.args)
+        promise_id = req.id
+      end
+    end)
+    if not ok then host:fail("update failed: " .. tostring(err)) end
+  end
 end
 
 function uninit()
-  if host ~= nil and host.state == "running" then host:flush() end
+  if mode == "standalone" and host ~= nil and host.state == "running" then host:flush() end
 end
 
 _G["sb2_economy_host"] = sb2_economy_host

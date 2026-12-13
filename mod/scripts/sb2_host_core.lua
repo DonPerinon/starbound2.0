@@ -7,7 +7,11 @@
 -- vesmir vznika iba ked neexistuje universe AJ faction stav. Strata odpovede = timeout +
 -- retry; opakovane doruceni je to iste zmrazene (prepareDelivery) a agent ho dedupuje.
 -- env = { backend (sectioned universe backend), ctx (sb2_economy_day ctx), cfg (host config),
---         log = fn(msg, level), make_seed = fn()->string, make_uid = fn()->string }
+--         log = fn(msg, level), make_seed = fn()->string, make_uid = fn()->string,
+--         allow_create = bool (default true; false = bez stavu cakaj v stave "awaiting", viz
+--         createNew / adoptMigrated: universe host tak da hracovi sancu migrovat S-B stav) }
+-- Relay API (relayHello/relayCommit) obsluhuje agentov na svetoch hracov z universe kontextu:
+-- bezstavove, host drzi stav; hrac iba preposiela spravy agentovi (sb2_agent_relay).
 -- Used by: sb2_economy_host (player generic script), testy
 -- Performance: poll() je v jednom dni par aritmetickych operacii; vsetko ostatne cold path
 -- Lua 5.1 striktne.
@@ -58,7 +62,7 @@ function sb2_host_core.new(env)
   sb2_host_protocol.validateConfig(env.cfg)
   sb2_economy_day.validateContext(env.ctx)
   return setmetatable({ env = env, cfg = env.cfg, ctx = env.ctx, backend = env.backend,
-    state = "new", error = nil, now = 0, acc = 0, last_save = 0, request_seq = 0, inflight = nil,
+    state = "new", error = nil, allow_create = env.allow_create ~= false, now = 0, acc = 0, last_save = 0, request_seq = 0, inflight = nil,
     hello_due = 0, retry_until = 0, world_key = nil, agent = nil, blocked = {}, warned = {},
     dirty = {}, faction_dirty = false, universe = nil, faction = nil }, Host)
 end
@@ -69,6 +73,11 @@ function Host:init()
   local ok, err = pcall(function()
     local hooks = { log = function(m) _log(self, m) end }
     local universe, faction = sb2_economy_day.load(self.backend, self.ctx, hooks)
+    if universe == nil and faction == nil and not self.allow_create then
+      self.awaiting = true  -- ziadny stav a vytvorenie je zakazane (migracia?), nic sa nezapise
+      return
+    end
+    self.awaiting = nil
     if universe == nil and faction == nil then
       universe = sb2_trade_flow.newUniverse(self.env.make_seed(), 0)
       universe.universe_id = self.env.make_uid()
@@ -85,10 +94,20 @@ function Host:init()
       _log(self, "universe_id assigned " .. universe.universe_id)
     end
     sb2_host_protocol.validateUid(universe.universe_id)
+    -- druh ulozista je vidiet v stave (migracia medzi backendmi nesmie byt neviditelna)
+    if self.backend.kind ~= nil and universe.backend ~= self.backend.kind then
+      universe.backend = self.backend.kind
+      self.dirty.core = true
+    end
     self.universe, self.faction = universe, faction
   end)
   if not ok then
     _fail(self, "cannot load economy state, nothing will be written: " .. tostring(err))
+    return false
+  end
+  if self.awaiting then
+    self.state = "awaiting"
+    _log(self, "no economy state in storage, waiting for migration decision before creating a new universe")
     return false
   end
   self.state = "running"
@@ -100,6 +119,55 @@ function Host:init()
   _log(self, "running, uid " .. self.universe.universe_id .. ", day " .. self:day() .. ", "
     .. #self.universe.known_stations .. " stations")
   return self.state == "running"
+end
+
+-- Public API (stable)
+-- Z stavu "awaiting" (alebo po init bez stavu) vytvori novy vesmir. Vrati true (running).
+function Host:createNew()
+  sb2_util.require(self.state == "awaiting" or self.state == "new", "createNew: host is " .. tostring(self.state))
+  self.allow_create = true
+  return self:init()
+end
+
+-- Public API (stable)
+-- Jednorazova migracia S-B (player property hraca) -> storage tohto hosta. Iba zo stavu "awaiting"
+-- (v storage nic nie je, nikdy neprepisuje existujuci stav). Kopia ide cez
+-- sb2_storage.migrateBackendState (backup `<kluc>_bak_from_player` + spatne citanie); po nacitani
+-- sa porovnaju kluce identity (uid, den, hodiny, pocet stanic, den frakcii); nezhoda = P0 a stop.
+function Host:adoptMigrated(universe, faction)
+  sb2_util.require(self.state == "awaiting", "adoptMigrated: host is " .. tostring(self.state) .. ", not awaiting")
+  local ok, err = pcall(function()
+    sb2_trade_flow.validateUniverse(universe)
+    sb2_faction_state.validate(faction)
+    local fkey = self.ctx.day_cfg.faction_state_key
+    local mem = sb2_storage.newMemoryBackend()
+    mem.save(sb2_trade_flow.UNIVERSE_KEY, universe)
+    mem.save(fkey, faction)
+    local done = sb2_storage.migrateBackendState(mem, self.backend, { sb2_trade_flow.UNIVERSE_KEY, fkey },
+      function(m, level) self.env.log(m, level) end)
+    sb2_util.require(#done == 2, "P0: migration copied " .. #done .. " of 2 state keys, refusing to continue")
+  end)
+  if not ok then
+    _fail(self, "migration from player state failed, nothing more will be written: " .. tostring(err))
+    return false
+  end
+  self.allow_create = true
+  if not self:init() then return false end
+  local u, f = self.universe, self.faction
+  local bad = nil
+  if universe.universe_id ~= nil and u.universe_id ~= universe.universe_id then bad = "universe_id" end
+  if u.economy_last_day ~= universe.economy_last_day then bad = "economy_last_day" end
+  if (u.clock_seconds or 0) ~= (universe.clock_seconds or 0) then bad = "clock_seconds" end
+  if #u.known_stations ~= #(universe.known_stations or {}) then bad = "known_stations" end
+  if f.day ~= faction.day then bad = "faction day" end
+  if bad ~= nil then
+    _fail(self, "P0 migration mismatch after reload (" .. bad .. "), original is kept in player property and in "
+      .. sb2_trade_flow.UNIVERSE_KEY .. "_bak_from_player")
+    return false
+  end
+  _log(self, "migrated S-B state: uid " .. u.universe_id .. ", day " .. self:day() .. ", "
+    .. #u.known_stations .. " stations")
+  return true
 end
 
 -- Public API (stable)
@@ -146,18 +214,31 @@ local function _dayStep(self, dt)
       res.clock.day, res.ran, res.skipped, res.convoys, res.clock.seconds))
     self.dirty.stations, self.dirty.flows, self.dirty.inbox = true, true, true
     self.faction_dirty = true
-    self:flush()
+    if self:flush() then sb2_storage.flush(self.backend) end  -- mod_storage: na disk hned po dni
   end
 end
 
--- Internal: potrebuje stanica doruceni?
-local function _wantsDelivery(self)
-  local a = self.agent
+-- Internal: potrebuje stanica (agent `a`) doruceni?
+local function _wantsDeliveryFor(self, a)
   if a == nil or not a.known or not a.state_ok or self.blocked[a.station_id] then return false end
   local sid, u = a.station_id, self.universe
   if not a.has_state or a.market_day == nil or a.market_day < self:day() then return true end
   if u.pending_deliveries[sid] ~= nil then return true end
   return #(u.station_inbox[sid] or {}) > 0 or #(u.station_event_inbox[sid] or {}) > 0
+end
+
+-- Internal
+local function _wantsDelivery(self) return _wantsDeliveryFor(self, self.agent) end
+
+-- Internal: zmrazene doruceni pre stanicu sid (persistuje sa PRED odoslanim). nil + fail pri chybe.
+local function _prepare(self, sid)
+  local ok, delivery = pcall(sb2_economy_day.prepareDelivery, self.universe, self.faction, sid, self:day(), self.ctx)
+  if not ok then _fail(self, "prepareDelivery failed: " .. tostring(delivery)); return nil end
+  if delivery.delivery_id ~= nil and not delivery.resumed then
+    self.dirty.inbox = true
+    if not self:flush() then return nil end
+  end
+  return delivery
 end
 
 -- Internal
@@ -196,15 +277,8 @@ function Host:poll(dt, world_key)
   end
   if self.now < self.retry_until then return nil end
   if _wantsDelivery(self) then
-    local a = self.agent
-    local ok, delivery = pcall(sb2_economy_day.prepareDelivery, self.universe, self.faction,
-      a.station_id, self:day(), self.ctx)
-    if not ok then _fail(self, "prepareDelivery failed: " .. tostring(delivery)); return nil end
-    if delivery.delivery_id ~= nil and not delivery.resumed then
-      -- zmrazene doruceni sa persistuje PRED odoslanim (inak by po reloade id kolidovalo)
-      self.dirty.inbox = true
-      if not self:flush() then return nil end
-    end
+    local delivery = _prepare(self, self.agent.station_id)  -- persistuje sa PRED odoslanim
+    if delivery == nil then return nil end
     return _newRequest(self, "deliver", MSG.deliver, { protocol = self.cfg.protocol_version,
       uid = self.universe.universe_id, day = self:day(), delivery = delivery }, delivery)
   end
@@ -237,36 +311,45 @@ local function _onHello(self, payload)
   end
 end
 
--- Internal: odpoved na deliver
-local function _onDeliver(self, payload, inflight)
-  local delivery = inflight.delivery
-  local sid = delivery.station_id
-  local ok, valid = pcall(sb2_host_protocol.validateDeliverReply, payload, sid, delivery.delivery_id)
+-- Internal: spolocne vyhodnotenie odpovede agenta na deliver (player host S-B aj relay).
+-- Vrati "ok" | "retry" | "blocked" | "failed".
+local function _applyDeliverReply(self, payload, sid, delivery_id)
+  local ok, valid = pcall(sb2_host_protocol.validateDeliverReply, payload, sid, delivery_id)
   if not ok then
     _log(self, "warning: bad deliver reply, will retry: " .. tostring(valid), "warn")
-    self.retry_until = self.now + self.cfg.retry_seconds
-    return
+    return "retry"
   end
   if not valid then
     if payload.reason == "invalid_state" then
       self.blocked[sid] = "invalid_state"
       _log(self, "P0 station " .. sid .. " refused delivery, market state damaged: " .. tostring(payload.detail), "error")
-    else
-      _log(self, "warning: delivery to " .. sid .. " failed (" .. tostring(payload.reason) .. "): "
-        .. tostring(payload.detail), "warn")
-      self.retry_until = self.now + self.cfg.retry_seconds
+      return "blocked"
     end
-    return
+    _log(self, "warning: delivery to " .. sid .. " failed (" .. tostring(payload.reason) .. "): "
+      .. tostring(payload.detail), "warn")
+    return "retry"
   end
-  local cok, cerr = pcall(sb2_economy_day.commitDelivery, self.universe, sid, delivery.delivery_id, payload.result, self.ctx)
-  if not cok then _fail(self, "commitDelivery failed: " .. tostring(cerr)); return end
+  local cok, cerr = pcall(sb2_economy_day.commitDelivery, self.universe, sid, delivery_id, payload.result, self.ctx)
+  if not cok then _fail(self, "commitDelivery failed: " .. tostring(cerr)); return "failed" end
   self.dirty.stations, self.dirty.inbox = true, true
-  if self.agent then self.agent.has_state, self.agent.market_day = true, payload.result.day end
-  self.hello_due = self.now + self.cfg.hello_interval_seconds
   _log(self, string.format("station %s delivered, day %d (trade %d, events %d, advanced %d%s)", sid,
     payload.result.day, payload.result.delivered_trade or 0, payload.result.delivered_events or 0,
     payload.result.days_advanced or 0, payload.result.duplicate and ", duplicate" or ""))
   self:flush()
+  return "ok"
+end
+
+-- Internal: odpoved na deliver
+local function _onDeliver(self, payload, inflight)
+  local delivery = inflight.delivery
+  local sid = delivery.station_id
+  local res = _applyDeliverReply(self, payload, sid, delivery.delivery_id)
+  if res == "retry" then
+    self.retry_until = self.now + self.cfg.retry_seconds
+  elseif res == "ok" then
+    if self.agent then self.agent.has_state, self.agent.market_day = true, payload.result.day end
+    self.hello_due = self.now + self.cfg.hello_interval_seconds
+  end
 end
 
 -- Public API (stable)
@@ -301,6 +384,52 @@ end
 -- Vonkajsia porucha (glue): host sa zastavi, nic sa nezapise.
 function Host:fail(msg)
   _fail(self, msg)
+end
+
+-- Public API (stable)
+-- Relay: odpoved agenta na hello (z sveta hraca) -> { ok, deliver = bool, args }. args je
+-- payload pre sb2.agent.deliver (zmrazene doruceni je persistovane a flushnute pred odpoved).
+function Host:relayHello(reply)
+  if self.state ~= "running" then return { ok = false, reason = "host_" .. self.state, detail = self.error } end
+  local ok, valid = pcall(sb2_host_protocol.validateHelloReply, reply)
+  if not ok then return { ok = false, reason = "bad_hello", detail = tostring(valid) } end
+  if not valid then return { ok = false, reason = "agent_refused", detail = type(reply) == "table" and reply.reason or nil } end
+  local sid = reply.station_id
+  local a = { station_id = sid, has_state = reply.has_state, state_ok = reply.state_ok ~= false,
+    market_day = reply.market_day, known = _findStation(self, sid) ~= nil }
+  if not a.state_ok then
+    if not self.blocked[sid] then
+      self.blocked[sid] = "invalid_state"
+      _log(self, "P0 market state of " .. sid .. " is damaged (" .. tostring(reply.detail)
+        .. "), deliveries paused, state left untouched", "error")
+    end
+    return { ok = true, deliver = false, reason = "blocked" }
+  end
+  if not a.known then
+    if not self.warned[sid] then
+      self.warned[sid] = true
+      _log(self, "station " .. sid .. " is not registered in the economy, open its terminal")
+    end
+    return { ok = true, deliver = false, reason = "unknown_station" }
+  end
+  if not _wantsDeliveryFor(self, a) then return { ok = true, deliver = false } end
+  local delivery = _prepare(self, sid)
+  if delivery == nil then return { ok = false, reason = "host_" .. self.state, detail = self.error } end
+  return { ok = true, deliver = true, args = { protocol = self.cfg.protocol_version,
+    uid = self.universe.universe_id, day = self:day(), delivery = delivery } }
+end
+
+-- Public API (stable)
+-- Relay: odpoved agenta na deliver { station_id, delivery_id, reply } -> { ok, committed, day }.
+function Host:relayCommit(args)
+  if self.state ~= "running" then return { ok = false, reason = "host_" .. self.state, detail = self.error } end
+  -- delivery_id moze byt nil (prve doruceni stanice bez stavu nema co zmrazit)
+  if type(args) ~= "table" or type(args.station_id) ~= "string" then
+    return { ok = false, reason = "bad_request", detail = "station_id required" }
+  end
+  local res = _applyDeliverReply(self, args.reply, args.station_id, args.delivery_id)
+  if res == "ok" then return { ok = true, committed = true, day = self:day() } end
+  return { ok = false, reason = res == "failed" and ("host_" .. self.state) or res, detail = self.error }
 end
 
 -- Public API (stable)

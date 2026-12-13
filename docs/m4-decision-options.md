@@ -318,6 +318,27 @@ Zdroj: `doc/lua/openstarbound/root.md` v repozitári OpenStarbound (prečítané
 
 Dôsledky: limit 4 MiB je za celý mod, stanice a universe sekcie sa o neho delia (stanica 5–20 KB, rádovo 200–800 staníc); `world.id()` existuje iba na OSB, preto kľúče staníc idú podľa `station_id`, nie `world.id()`; klientsky zápis v co-ope by pristál na stroji klienta, preto backend v klientskom kontexte nevznikne. Neoverené v hre: co-op a poškodený súbor (iba test v stub prostredí).
 
+
+**Zapojenie ekonomiky na storage a serverový tik (vetva `claude/e2-wiring`, 2026-12-13)**
+
+| Vec | Rozhodnutie |
+|---|---|
+| Kto drží stav | Na OSB s universe hostom je jediný zdroj pravdy **server** (`sb2_universe_host`, mod storage). Player host (`sb2_economy_host`) nemá stav, hodiny ani denný krok; beží ako *standby* a robí iba relay doručení agentovi stanice na svete hráča (`sb2_agent_relay`). Na vanille a na OSB bez universe hosta sa nič nemení (S-B, rezim *standalone*). |
+| Ako sa player host dozvie, že universe host beží | Pri `init()` pošle `universe.sendServerUniverseMessage("sb2.universe.status")` (dostupné na klientskom main threade, teda aj u co-op hosťa). Odpoveď `{ ok, context = "universe", host_state, ... }` = standby; chyba alebo „not handled“ = S-B; bez odpovede do `probe_timeout_seconds` (5 s) = S-B. Čítanie mod storage z klienta sa **nepoužíva**: u co-op hosťa by čítalo jeho vlastný súbor. Zlyhaný universe host (`host_state = "failed"`) tiež znamená standby, nie S-B, aby nevznikla druhá ekonomika. |
+| Spravy | `sb2.universe.status/register/getFactions/relayHello/relayCommit/migrate` (handlery v universe kontexte cez `message.setHandler`). Handler player skriptu nemôže vrátiť promise, preto na `sb2.host.register/status/getFactions` odpovie v standby `reason = "use_universe"` a **pane** (`sb2_market_pane`) pošle ten istý request priamo serveru (`universe.sendServerUniverseMessage`). |
+| Doručenie staníc | Server nevie poslať správu entite agenta: `universe.sendWorldMessage` ide iba na world skripty (handlery `message.setHandler` vo world kontexte), nie na entity message handler objektu. Preto zostáva **cesta cez agenta na svete hráča**: cyklus `status -> hello (agent) -> relayHello (server) -> deliver (agent) -> relayCommit (server)` každých `hello_interval_seconds`. Server drží zmrazené doručenie, agent dedupuje, strata odpovede je bezpečná. Stanice v nenačítaných svetoch idú do inboxu ako doteraz. Alternatíva (world script kontext + `universe.sendWorldMessage` + `world.sendEntityMessage` z neho) vyžaduje patch `worldserver.config`, nerobí sa teraz. |
+| Migrácia S-B -> mod storage | Bez player property universe kontext nevidí S-B stav, preto ho **pošle player host**. Ak mod storage nemá žiadny stav, universe host zostane v stave *awaiting* (nič nezapisuje, tik nebeží) najviac `migration_grace_seconds` (120 s) a čaká na `sb2.universe.migrate`: `decision = "state"` (S-B stav) alebo `"none"` (S-B stav neexistuje). Prijme sa iba od **admin klienta** (uuid hráča sa porovná s `universe.uuidForClient` pripojených adminov; v SP a u hostiteľa je lokálny hráč admin). Kopíruje `sb2_storage.migrateBackendState` (`<kľúč>_bak_from_player`, spätné čítanie), potom normálny `init` a porovnanie uid, dňa, hodín, počtu staníc a dňa frakcií; nezhoda alebo neplatný stav = **P0**, host sa zastaví. Existujúci stav v mod storage sa **nikdy neprepíše** (ponuka sa vtedy odpovie `has_state`). Po lehote bez rozhodnutia vznikne nový vesmír a S-B stav hráča ostane nedotknutý a ignorovaný (varovanie v logu). S-B stav ostáva v player property aj po migrácii (rollback), nemaže sa. Poškodený S-B stav sa neposiela (P0 v logu hráča). |
+| `sb2_host_core` | `Host:init()` s `allow_create = false` a bez stavu vráti `awaiting` (nie chyba); `createNew()`, `adoptMigrated()`, `relayHello()`, `relayCommit()`. Po dennom kroku `sb2_storage.flush(backend)` (sekciovaný backend preposiela `flush` na `inner`). Do universe stavu sa píše `backend = "<kind>"` (`mod_storage` / `playerProperty`) a pri zmene sa prepíše. `sb2_host_protocol.validateConfig` kontroluje `mod_storage_soft_limit_bytes` (celé číslo 1024..4 194 304), `probe_timeout_seconds` a `migration_grace_seconds`. |
+
+Limity v co-ope (trust-based, eventual consistency):
+
+- Hostiteľ (OSB server) musí mať mod aj fork; vanilla klient na OSB serveri nemá `universe.sendServerUniverseMessage`, takže jeho player host skončí v S-B a **vytvorí vlastnú, oddelenú ekonomiku** (varovanie v logu je „universe host not reachable“). Takéto spojenie nie je podporované pre ekonomiku.
+- Hosť s OSB klientom: standby funguje, relay a pane idú cez server; **migráciu ponúkne iba admin**, S-B stav hosťa sa nikdy nemigruje.
+- Doručenie nastane iba keď je na svete niektorého pripojeného hráča terminál (agent) a hráč má standby host; nenačítané svety čakajú v inboxe.
+- Pane s `use_universe` vyžaduje `universe.sendServerUniverseMessage` v ScriptPane kontexte (v hre **neoverené**); ak chýba, terminál ukáže „host off“ a trhový breakdown z objektu funguje ďalej.
+- Dokým hosť nezíska odpoveď na status, jeho terminál dostáva `use_universe`; ak server nikdy neodpovie, po `probe_timeout_seconds` nastúpi S-B.
+- Neoverené v hre: že handler `message.setHandler` v universe kontexte dostane správy z klienta (zdroj: `StarUniverseServer.cpp` `receiveMessage` → `handleMessage` všetkých `scriptContexts`), uuid porovnanie admina a veľkosť migračnej správy.
+
 ---
 
 ## 3. Ceny (Q3)
