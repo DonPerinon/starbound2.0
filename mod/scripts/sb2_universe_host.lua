@@ -563,14 +563,21 @@ local function engineInit()
   instance:init()
 end
 
--- Globalne hooky enginu sa instaluju iba v serverovom universe kontexte (inak by require
--- z player skriptu prepisal jeho init/update).
+-- Internal: hooky enginu pre serverovy universe kontext. Instaluje ich vstupny skript
+-- /scripts/sb2_universe_main.lua: na OpenStarbound nie su `sb` ani `universe` dostupne pocas
+-- nacitania chunku (pribudnu az pred init), preto podmienka nizsie v hre neplati.
+sb2_universe_host.engineHooks = {
+  init = engineInit,
+  update = function(dt) if instance ~= nil then instance:update(dt) end end,
+  uninit = function() if instance ~= nil then instance:uninit() end end,
+  acceptConnection = function(id) if instance ~= nil then instance:acceptConnection(id) end end,
+  doDisconnection = function(id) if instance ~= nil then instance:doDisconnection(id) end end,
+}
+
+-- Ak je universe API dostupne uz pri nacitani (testy, buduce enginy), hooky sa nainstaluju hned;
+-- v player kontexte sa neinstaluju (require z player skriptu nesmie prepisat jeho init/update).
 if type(universe) == "table" and type(universe.clientIds) == "function" then
-  _G["init"] = engineInit
-  _G["update"] = function(dt) if instance ~= nil then instance:update(dt) end end
-  _G["uninit"] = function() if instance ~= nil then instance:uninit() end end
-  _G["acceptConnection"] = function(id) if instance ~= nil then instance:acceptConnection(id) end end
-  _G["doDisconnection"] = function(id) if instance ~= nil then instance:doDisconnection(id) end end
+  for name, fn in pairs(sb2_universe_host.engineHooks) do _G[name] = fn end
 end
 
 _G["sb2_universe_host"] = sb2_universe_host

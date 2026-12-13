@@ -366,4 +366,24 @@ t.check(fs.ok and fs.context == "universe" and fs.host_state == "failed", "engin
 t.check(handlers[UMSG.register](UMSG.register, false, {}).reason == "host_failed", "engine: other messages answer host_failed")
 t.check(sblogHas("ERR [SB2_UNIVERSE] P0 setup failed"), "engine: setup failure logged as P0")
 
+-- Vstupny skript: na OpenStarbound `universe` a `sb` chybaju pocas nacitania chunku,
+-- sb2_universe_main.lua musi aj tak nainstalovat hooky (in-game bug 2026-12-13).
+t.check(type(sb2_universe_host.engineHooks) == "table" and type(sb2_universe_host.engineHooks.init) == "function",
+  "engine hooks are exposed for the entry script")
+do
+  local saved_universe = universe
+  universe = nil
+  _G["init"], _G["update"], _G["uninit"], _G["acceptConnection"], _G["doDisconnection"] = nil, nil, nil, nil, nil
+  local main = io.open("mod/scripts/sb2_universe_main.lua") and "mod/scripts/sb2_universe_main.lua" or "../mod/scripts/sb2_universe_main.lua"
+  local chunk = assert(loadfile(main))
+  local real_require = require
+  require = function(name) if name == "/scripts/sb2_universe_host.lua" then return sb2_universe_host end return real_require(name) end
+  chunk()
+  require = real_require
+  t.check(type(rawget(_G, "init")) == "function" and type(rawget(_G, "update")) == "function"
+    and type(rawget(_G, "acceptConnection")) == "function", "entry script installs hooks without universe at load time")
+  _G["init"], _G["update"], _G["uninit"], _G["acceptConnection"], _G["doDisconnection"] = nil, nil, nil, nil, nil
+  universe = saved_universe
+end
+
 t.finish()

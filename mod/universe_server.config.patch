@@ -1,6 +1,6 @@
 [
   [
     { "op": "test", "path": "/scriptContexts" },
-    { "op": "add", "path": "/scriptContexts/sb2_universe", "value": ["/scripts/sb2_universe_host.lua"] }
+    { "op": "add", "path": "/scriptContexts/sb2_universe", "value": ["/scripts/sb2_universe_main.lua"] }
   ]
 ]
