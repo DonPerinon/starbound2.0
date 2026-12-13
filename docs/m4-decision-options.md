@@ -302,6 +302,22 @@ Zdroj: `doc/lua/openstarbound/root.md` v repozitári OpenStarbound (prečítané
 
 **Rozhodnutie (aktualizované 2026-12-12 po rozhodnutí o engine forku, `docs/vision.md` Engine)**: S-D je **preferovaný** universe backend, lebo cieľový engine je fork OpenStarboundu. S-B (už rozpracované ako M5 host glue) sa dokončí ako fallback pre vanilla a ako záchrana, ak test Q1d (E0) ukáže, že mod storage nefunguje podľa dokumentácie. Poradie: E0 test → ak PASS, `mod_storage` backend v `sb2_storage` a day tick v serverovom skripte (E2) → S-B ostáva za detekciou API. Overiť v hre: (1) `root.setModStorage` z serverového skriptu objektu na svete A je čitateľný na svete B, (2) prežije reštart, (3) 1 MB zápis prejde, (4) klient na vanilla engine sa pripojí na OSB server a terminál funguje. Zadanie: `docs/tasks/local-agent-openstarbound.md`.
 
+
+**Implementované (zadanie 02, 2026-12-13)**: `sb2_storage.newModStorageBackend(opts)` v `mod/scripts/sb2_storage.lua`, testy v `mod/tests/sb2_storage_test.lua`. Fakty z hry na forku (`prototypes/results/q1d_osb_api.md`, všetkých 6 krokov PASS): zdieľané medzi svetmi, prežije reštart, 4 MiB na mod (kľúč: `len(json) + len(key) + 4`), `set` nad limit vyhodí a nič nezmení, poškodený súbor sa načíta ticho ako prázdny.
+
+| Vec | Implementácia |
+|---|---|
+| Detekcia | `sb2_storage.detectUniverseBackend()` vráti `"mod_storage"` iba ak existujú `root.setModStorage`, `getModStorage` aj `modStorageKeys`, inak `"playerProperty"` (S-B ostáva fallback a záchrana) |
+| Kľúče | `sb2/universe/<kľúč>` (manifest `sb2_economy_global`, diely `..__<sekcia>__g<gen>`, `sb2_faction_state`) a `sb2/station/<station_id>` (market stav; mapuje sa z `sb2_market_state_<id>` a `sb2_market_state_<uid>_<id>`) |
+| Volanie bindingu | iba z lokálnych funkcií v našom súbore, bez tail callu (`pcall(root.setModStorage, ...)` aj `return root.x()` by engine priradil cudziemu volajúcemu a zlyhalo by to) |
+| Limit | odhad veľkosti pred zápisom (`estimateJsonSize`), varovanie raz nad `mod_storage_soft_limit_bytes` (default 3 MiB v `sb2_host.config`), nad 4 MiB P0 chyba a nič sa nezapíše; chyba z enginu sa tiež mení na P0 |
+| Poškodený súbor | povinný nezávislý marker v S-B úložisku (`opts.marker`, helpery `newPlayerMarker`/`newWorldMarker`); marker hovorí „stav existoval“, mod storage je prázdny: P0, backend odmietne čítať aj zapisovať, kým sa neprevolá `resetMarker()`. Existujúci stav bez markera marker doplní |
+| Zápis len na serveri | konštruktor odmietne kontext `client` a `unknown` (`world.isServer()`), povolené sú `server` a `universe` (bez `world`) |
+| Flush | `backend.flush()` / `sb2_storage.flush(backend)` volá `root.flushModStorage()`; volať po dennom kroku |
+| Migrácia | `sb2_storage.migrateBackendState(src, dst, keys, log)`: kľúč, ktorý má S-B a nemá S-D, skopíruje s backupom `<kľúč>_bak_from_player`, overí čítaním, zaloguje; nikdy neprepíše existujúci stav |
+
+Dôsledky: limit 4 MiB je za celý mod, stanice a universe sekcie sa o neho delia (stanica 5–20 KB, rádovo 200–800 staníc); `world.id()` existuje iba na OSB, preto kľúče staníc idú podľa `station_id`, nie `world.id()`; klientsky zápis v co-ope by pristál na stroji klienta, preto backend v klientskom kontexte nevznikne. Neoverené v hre: co-op a poškodený súbor (iba test v stub prostredí).
+
 ---
 
 ## 3. Ceny (Q3)

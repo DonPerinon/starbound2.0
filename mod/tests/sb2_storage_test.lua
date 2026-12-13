@@ -156,5 +156,165 @@ ub.save("sb2_economy_global", { schema_version = 2, world_seed = "s", known_stat
 local lu = ub.load("sb2_economy_global")
 t.check(lu.known_stations[1].station_id == "A" and lu.station_inbox.A[1].eid == 1 and lu.clock_seconds == 12, "universe layout round trip")
 
+-- ---------------------------------------------------------------------------
+-- Backend mod_storage (S-D): stub root.*ModStorage, ktory emuluje pravidlo enginu
+-- "mod = priamy volajuci" (volanie cez C funkciu ako pcall zlyha)
+local function js(v) -- hruba serializacia pre stub (iba na porovnanie hodnot)
+  if type(v) ~= "table" then return tostring(v) end
+  local out = {}
+  for _, k in ipairs(require("sb2_util").sortedKeys(v)) do out[#out + 1] = tostring(k) .. "=" .. js(v[k]) end
+  return "{" .. table.concat(out, ",") .. "}"
+end
+local function newRootStub()
+  local files, calls = {}, { flush = 0 }
+  local function guard()
+    local info = debug.getinfo(3, "S")
+    if info == nil or info.what == "C" or not string.find(info.source, "sb2_storage", 1, true) then
+      error("Mod storage is only available to scripts loaded from assets")
+    end
+  end
+  local r = { files = files, calls = calls }
+  r.setModStorage = function(k, v) guard(); files[k] = v end
+  r.getModStorage = function(k) guard(); return files[k] end
+  r.modStorageKeys = function() guard(); local o = {}; for k in pairs(files) do o[#o + 1] = k end; return o end
+  r.flushModStorage = function() guard(); calls.flush = calls.flush + 1 end
+  return r
+end
+local function newMarker()
+  local box = { value = nil }
+  return { get = function() return box.value end, set = function(v) box.value = v end, box = box }
+end
+
+-- detekcia: bez OSB sa mod_storage nikdy nevybere
+root = nil
+t.check(storage.detectUniverseBackend() == "playerProperty", "no root -> playerProperty")
+root = { assetJson = function() end }
+t.check(storage.detectUniverseBackend() == "playerProperty", "vanilla root without setModStorage -> playerProperty")
+t.expectError(function() storage.newModStorageBackend({ marker = false }) end, "OpenStarbound", "mod_storage backend refuses to build without OSB API")
+root = { setModStorage = function() end }
+t.check(storage.detectUniverseBackend() == "playerProperty", "partial OSB API (no get/keys) -> playerProperty")
+root = newRootStub()
+t.check(storage.detectUniverseBackend() == "mod_storage", "full OSB API -> mod_storage")
+t.expectError(function() storage.newModStorageBackend({}) end, "marker", "marker option is mandatory")
+
+-- get/set/keys/delete + prefixy; volanie cez nasu funkciu (nie pcall(root.setModStorage))
+local mk = newMarker()
+local logs = {}
+local ms = storage.newModStorageBackend({ marker = mk, log = function(msg, lvl) logs[#logs + 1] = msg end })
+t.check(ms.name == "mod_storage", "backend name")
+t.check(ms.load("sb2_economy_global") == nil, "missing key loads nil")
+ms.save("sb2_economy_global", { schema_version = 1, x = { 1, 2 } })
+ms.save(storage.marketKey("st1"), { schema_version = 1, day_index = 3 })
+t.check(root.files["sb2/universe/sb2_economy_global"] ~= nil, "universe key prefixed sb2/universe/")
+t.check(root.files["sb2/station/st1"] ~= nil, "market key mapped to sb2/station/<id>")
+t.check(ms.load("sb2_economy_global").x[2] == 2 and ms.load(storage.marketKey("st1")).day_index == 3, "roundtrip through stub")
+local ks = ms.keys()
+t.check(#ks == 2 and ks[1] == "sb2_economy_global" and ks[2] == "sb2_market_state_st1", "keys() returns unprefixed keys")
+ms.delete("sb2_economy_global")
+t.check(ms.load("sb2_economy_global") == nil and #ms.keys() == 1, "delete removes key")
+t.expectError(function() ms.save("k", "str") end, "must be table", "non-table save errors")
+ms.flush()
+t.check(root.calls.flush == 1, "flush calls root.flushModStorage")
+storage.flush(storage.newMemoryBackend())  -- backend bez flush: no-op, bez chyby
+storage.flush(ms)
+t.check(root.calls.flush == 2, "storage.flush forwards to backend")
+t.check(mk.box.value ~= nil and mk.box.value.had_state == true, "marker set after first write")
+
+-- sekciovany obal nad mod_storage (ako v hoste)
+root = newRootStub()
+local ub2 = storage.newUniverseBackend(storage.newModStorageBackend({ marker = newMarker() }))
+ub2.save("sb2_economy_global", { schema_version = 2, world_seed = "s", known_stations = { { station_id = "A" } },
+  trade_flows = {}, station_inbox = {}, station_event_inbox = {}, clock_seconds = 7 })
+t.check(ub2.load("sb2_economy_global").known_stations[1].station_id == "A", "sectioned universe backend over mod_storage")
+
+-- velkost a limity
+t.check(storage.estimateJsonSize("ab") == 4 and storage.estimateJsonSize({}) == 2 and storage.estimateJsonSize({ 1, 2 }) == 5,
+  "json size estimate (string, empty table, array)")
+t.check(storage.estimateJsonSize({ a = true }) == 10, "json size estimate (object)")
+root = newRootStub()
+local wlog = {}
+local lim = storage.newModStorageBackend({ marker = false, soft_limit_bytes = 100, hard_limit_bytes = 200,
+  log = function(msg) wlog[#wlog + 1] = msg end })
+lim.save("a", { s = string.rep("x", 40) })
+t.check(#wlog == 0, "no warning below soft limit")
+lim.save("b", { s = string.rep("x", 60) })
+t.check(#wlog == 1 and wlog[1]:find("soft limit", 1, true), "warning once above soft limit")
+local before = js(root.files)
+t.expectError(function() lim.save("c", { s = string.rep("x", 100) }) end, "P0", "write over hard limit raises P0")
+t.check(js(root.files) == before, "over-limit write changes nothing")
+lim.save("a", { s = "y" })  -- prepis mensou hodnotou uvolni miesto
+t.check(lim.usage().bytes < 200, "overwrite with smaller value frees budget")
+t.check(lim.usage().hard == 200 and lim.usage().soft == 100, "usage reports limits")
+t.expectError(function() storage.newModStorageBackend({ marker = false, soft_limit_bytes = 300, hard_limit_bytes = 200 }) end, "soft limit", "soft > hard rejected")
+
+-- chyba enginu pri zapise (napr. nad limit v enginu) = P0, nie ticho
+root = newRootStub()
+local failing = storage.newModStorageBackend({ marker = false, api = {
+  get = function() return nil end, keys = function() return {} end,
+  set = function() error("Mod storage limit exceeded") end } })
+t.expectError(function() failing.save("k", { a = 1 }) end, "P0: mod storage set failed", "engine set error becomes P0")
+
+-- volanie iba cez nase closure: pcall(root.setModStorage, ...) by zlyhalo
+local direct_ok = pcall(root.setModStorage, "k", {})
+t.check(direct_ok == false, "stub rejects direct pcall(root.setModStorage) like the engine")
+
+-- poskodeny subor = prazdne uloziste + marker -> P0, odmietne citat aj zapisovat
+root = newRootStub()
+local mk2 = newMarker()
+local s1 = storage.newModStorageBackend({ marker = mk2 })
+s1.save("sb2_economy_global", { schema_version = 1 })
+root.files = nil
+root = newRootStub()  -- subor sa "poskodil": engine ho nacital ako prazdny
+local s2 = storage.newModStorageBackend({ marker = mk2 })
+t.expectError(function() s2.load("sb2_economy_global") end, "empty but state existed", "empty storage with marker -> P0 on load")
+t.expectError(function() s2.save("sb2_economy_global", { schema_version = 1 }) end, "empty but state existed", "refuses to write over suspected corruption")
+t.check(next(root.files) == nil, "nothing was written")
+s2.resetMarker()
+s2.save("sb2_economy_global", { schema_version = 1 })
+t.check(root.files["sb2/universe/sb2_economy_global"] ~= nil, "after resetMarker a new universe may be written")
+-- prazdne uloziste bez markera je novy vesmir; neprazdne uloziste bez markera marker doplni (upgrade)
+root = newRootStub()
+local mk3 = newMarker()
+local s3 = storage.newModStorageBackend({ marker = mk3 })
+t.check(s3.load("sb2_economy_global") == nil and mk3.box.value == nil, "empty storage + no marker = new universe, marker untouched until write")
+root = newRootStub()
+root.files["sb2/universe/sb2_economy_global"] = { schema_version = 1 }
+local s4 = storage.newModStorageBackend({ marker = mk3 })
+s4.load("sb2_economy_global")
+t.check(mk3.box.value ~= nil and mk3.box.value.had_state, "existing state without marker back-fills marker")
+
+-- kontext: klient nesmie zapisovat
+world = { isServer = function() return false end }
+t.check(storage.contextKind() == "client", "contextKind client")
+t.expectError(function() storage.newModStorageBackend({ marker = false }) end, "server/universe", "client context refused")
+world = { isServer = function() return true end }
+t.check(storage.contextKind() == "server", "contextKind server")
+t.check(storage.newModStorageBackend({ marker = false }) ~= nil, "server context accepted")
+world = {}
+t.check(storage.contextKind() == "unknown", "vanilla world without isServer = unknown")
+t.expectError(function() storage.newModStorageBackend({ marker = false }) end, "server/universe", "unknown context refused")
+world = nil
+t.check(storage.contextKind() == "universe", "no world API = universe context")
+
+-- migracia S-B -> S-D
+root = newRootStub()
+local src = storage.newMemoryBackend()
+src.save("sb2_economy_global", { schema_version = 1, a = 1 })
+local dst = storage.newModStorageBackend({ marker = newMarker() })
+local mlog = {}
+local done = storage.migrateBackendState(src, dst, { "sb2_economy_global", "sb2_faction_state" }, function(msg) mlog[#mlog + 1] = msg end)
+t.check(#done == 1 and done[1] == "sb2_economy_global" and #mlog == 1, "migration copies only keys present in source, logs")
+t.check(dst.load("sb2_economy_global").a == 1 and dst.load("sb2_economy_global_bak_from_player").a == 1, "migrated state and _bak_from_player backup present")
+src.save("sb2_economy_global", { schema_version = 1, a = 99 })
+t.check(#storage.migrateBackendState(src, dst, { "sb2_economy_global" }) == 0 and dst.load("sb2_economy_global").a == 1,
+  "migration never overwrites existing mod storage state")
+-- migracia nesmie prepisat podozrivo prazdne uloziste
+root = newRootStub()
+local mk5 = newMarker()
+mk5.set({ schema_version = 1, had_state = true })
+local dst5 = storage.newModStorageBackend({ marker = mk5 })
+t.expectError(function() storage.migrateBackendState(src, dst5, { "sb2_economy_global" }) end, "empty but state existed", "migration refuses when marker says state existed")
+root = nil
+
 m.reset()
 t.finish()
