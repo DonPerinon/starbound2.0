@@ -203,7 +203,7 @@ end
 
 -- Public API (stable)
 -- Zaradi event do pending_events. Typy:
---   trade_flow_departure / trade_flow_arrival: { item, magnitude, day }
+--   trade_flow_departure / trade_flow_arrival: { item, magnitude, day, [reason] }
 --   regional_event: { label, magnitude, day, expires_day, categories }  (napr. blokada)
 --   global_event:   { label, magnitude, day, expires_day, categories }  (multiplikativne, base 1.0)
 -- categories (povinne pre regional/global, chyba = error): zoznam ekonomickych kategorii
@@ -228,6 +228,11 @@ local function _applyEvent(state, event)
       -- prichod tovaru = vacsia ponuka = nizsia cena; odchod = vyssia
       item.regional_modifiers_cached.trade_flow =
         (item.regional_modifiers_cached.trade_flow or 0) - sign * event.magnitude
+      if event.reason ~= nil then
+        -- dovod konvoja {key, params} (M7): posledny event drzi text, zije s modifikatorom
+        item.event_reasons = item.event_reasons or {}
+        item.event_reasons.trade_flow = event.reason
+      end
     end
   elseif event.type == "regional_event" or event.type == "global_event" then
     _requireCategories(event, "applyEvent")

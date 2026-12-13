@@ -1,5 +1,7 @@
 # Trade Flow v0.1 – NPC konvoje ako abstraktný modifikátor
 
+> **Zmeny 2026-12-13 (M7 napojenie):** nová sekcia 2.8 (konvoje bežia v dennom kroku hosta, exporty stanice sa prideľujú deterministicky, dôvod konvoja v breakdowne, zrkadlo `c/<id>`); remíza trás používa zahriate PRNG (2.3 bod 3).
+
 > **Zmeny 2026-12-12:** 2.4 zosúladená s M5 groundwork (commit `6d1a35c`): `eid` na inbox eventoch, doručenie cez `prepareDelivery` / `stationStepWorld` / `commitDelivery` s dedupe, hook inbox a globálny strop `max_inbox_total` v `sb2_economy_day.config`; 4.2 universe je schema 2.
 
 Sub-design k `docs/economy-system.md` (sekcia 2.3) a `docs/influence-system.md` (2.2, `trade_presence`). Rieši, **kto, kedy a kam** posiela konvoje a ako sa ich efekt dostane do cien staníc, ktorých svet nie je načítaný. Rozsah v0.1: žiadne entity, žiadny combat, žiadne hráčske konvoje (tie sú v0.5, feature 01 Trade Route Planner).
@@ -118,6 +120,17 @@ Ak je v deň odchodu systém cieľa alebo zdroja pod aktívnou blokádou frakcie
 
 Konvoje so `status = arrived` a `arrive_day < D - retention_days` (default 7) sa mažú. FIS číta posledných 5 dní, Almanac (v0.5) 3 dni dopredu, takže 7 stačí. Max `max_active_convoys` (default 40) v stave; pri prekročení scheduler v daný deň nevytvorí nové (log info).
 
+### 2.8 Napojenie na host (M7)
+
+Scheduler nie je samostatný proces: beží v `sb2_economy_day.universeDay` (jeden krok za herný deň z hodín odohraného času) v serverovom universe kontexte (`sb2_universe_main.lua` -> `sb2_universe_host` -> `sb2_host_core`), pri vanilla/S-B ceste v player hoste; kód je ten istý. Žiadny zápis do world property nenačítaného sveta: konvoj iba pridá eventy do `station_inbox`, doručenie ide cez `prepareDelivery` / agent / `commitDelivery` (dedupe podľa `delivery_id`), takže nenačítaný svet dobehne pri ďalšej návšteve.
+
+- **Exporty stanice.** Bez nich scheduler nenájde trasu (cieľ nesmie exportovať kategóriu konvoja) a pôvodný default `["ore"]` v `sb2_host.config` dával každej stanici rovnaký export. Teraz `default_station_info` exporty nemá: ak registrácia (terminál, auto stanica, admin) `exports` nepošle, host ich pridelí deterministicky `sb2_trade_flow.assignExports(world_seed, station_id, kategórie z category_defaults, export_categories_per_station)` (default 2 z 6) a zapíše `exports_source = "assigned"`; explicitné ostávajú (`"explicit"`). Stav z doby pred M7 (stanice bez `exports_source` s exportom presne `{"ore"}`) sa pri `init` jedenkrát prepíše pridelením a zaloguje.
+- **Dôvod ceny.** Inbox event nesie iba `partner` (id druhej stanice, pár bajtov). `prepareDelivery` z neho skladá `reason = { key = "econ_convoy.arrival"|"econ_convoy.departure", params = { { value = <display_name|id> } } }`; `sb2_market_state` ho uloží do `event_reasons.trade_flow` a breakdown terminál aj tooltip obchodníka ho zobrazia cez `sb2_faction_economy.formatReason` ("Konvoj dorazil zo stanice X"). Texty sú kľúče `econ_convoy.*` v `en|sk|cs.config`.
+- **Remíza trás a výber itemov.** `sb2_prng.hash` dáva po sebe idúcim dňom takmer lineárne seedy; remízu rozhoduje súčin dvoch zahriatych výstupov (nelineárny), výber itemov používa zahriate PRNG. Stále deterministické (seed + vstup).
+- **Stropy a rozpočet.** `max_departures_per_day` (2), `max_active_convoys` (40), `max_inbox_per_station` (60), `max_inbox_total` (3000). Konvoj ~250 B, stav konvojov pri 56 staniciach po 40 dňoch ~4,7 KB; inboxy sú ohraničené globálnym stropom (63 KB v teste, najhorší prípad ~0,4 MB z 4 MiB mod storage). Zahodené eventy sa počítajú v `universe.inbox_dropped`.
+- **Log.** Jeden riadok za deň v hoste: `day N (ran R, skipped S, convoys +X, arriving Y, active Z, inbox I, dropped D, clock T s)`.
+- **Co-op zrkadlo.** `sb2_mirror.collect` pridáva kľúče `c/<convoy_id>` = `{ s, d, f, c, a, r, m, b }` (zdroj, cieľ, frakcia, kategória, odchod, príchod, sila, blokáda), bez `items`; stav na ceste/dorazil si klient odvodí z `m.d`. Počet ohraničuje `max_active_convoys` + retencia; zmenené kľúče idú v dennej delte.
+
 ## 3. Konkrétne formuly
 
 ```
@@ -214,4 +227,5 @@ Polia trade flow nepotrebujú vlastnú migráciu, sú voliteľné (bump na schem
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-11, revízia 2.4 a 4.2 2026-12-12
+- **Implementácia M7 (2026-12-13)**: scheduler beží v dennom kroku hosta, test `mod/tests/sb2_convoy_wiring_test.lua`; in-game overenie čaká.
 - **Implementácia**: `sb2_trade_flow.lua` (čistý modul nad universe stavom) je balík M7 roadmapy, po universe backende (M5). Inbox, `eid`, `enforceInboxCap` a migrácia universe 1 → 2 sú v kóde od M5 groundwork (`6d1a35c`).

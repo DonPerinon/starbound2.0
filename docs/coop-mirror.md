@@ -20,6 +20,7 @@ Plochá mapa `kľúč -> hodnota`, zostavená z universe + faction stavu (`sb2_m
 | `e/<id>` | iba aktívne eventy (blokády), expirované zmiznú cez `del` |
 | `i/<stanica>` | riadok vplyvu stanice |
 | `s/<stanica>` | `{ c = world_coords, d = snapshot_day, p = { kategória = priemer supply/demand (3 des.) } }` |
+| `c/<konvoj>` | `{ s = zdroj, d = cieľ, f = frakcia, c = kategória, a = deň odchodu, r = deň príchodu, m = sila, b = blokáda? }` (M7, bez `items`; stav odvodí klient z `m.d`) |
 
 Server drží podpis (kanonická serializácia) každého kľúča; `publish` pošle iba zmenené kľúče (`set`) a zmazané (`del`).
 

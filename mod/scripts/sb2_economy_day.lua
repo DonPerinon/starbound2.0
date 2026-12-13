@@ -228,7 +228,8 @@ end
 -- target_day <= economy_last_day = no-op. Prvy beh = iba target_day.
 -- Vrati { ran = pocet odsimulovanych dni, skipped = pocet preskocenych, reason = nil|"already_done"|"clock_backwards",
 --         convoys = nove konvoje, actions = FIS akcie posledneho dna,
---         inbox_dropped = eventy zahodene globalnym stropom inboxov (aj v universe.inbox_dropped) }.
+--         inbox_dropped = eventy zahodene globalnym stropom inboxov (aj v universe.inbox_dropped),
+--         arrivals / departures / active_convoys / inbox_total = suhrn konvojov k cielovemu dnu (M7) }.
 function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
   sb2_economy_day.validateContext(ctx)
   sb2_util.require(type(target_day) == "number" and target_day == math.floor(target_day),
@@ -270,6 +271,10 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
   universe.economy_last_day = target_day
   universe.current_day = target_day
   universe.trade_flow_last_day = target_day
+  -- suhrn konvojov pre jednoriadkovy log dna (M7): arriving = prave dnes, active = este na ceste
+  local sum = sb2_trade_flow.summary(universe, target_day)
+  result.arrivals, result.departures, result.active_convoys = sum.arriving, sum.departing, sum.active
+  result.inbox_total = sb2_trade_flow.inboxTotal(universe)
   return result
 end
 
@@ -296,6 +301,26 @@ local function _eventsByEid(box, eids)
     if box[i].eid ~= nil and want[box[i].eid] then out[#out + 1] = sb2_util.deepCopy(box[i]) end
   end
   return out
+end
+
+-- Internal: dovod konvoja pre UI (M7): trade event s `partner` dostane `reason` {key, params}
+-- ("convoy arrived from <X>" / "convoy left for <X>"). Text sa sklada az pri doruceni (nie v
+-- inboxe, aby sa nenafukoval ulozny stav); meno = display_name partnera, inak jeho id.
+local function _convoyReasons(universe, events)
+  for i = 1, #events do
+    local ev = events[i]
+    if type(ev.partner) == "string" and ev.reason == nil
+      and (ev.type == "trade_flow_arrival" or ev.type == "trade_flow_departure") then
+      local name = ev.partner
+      for s = 1, #universe.known_stations do
+        local rec = universe.known_stations[s]
+        if rec.station_id == ev.partner then name = rec.display_name or rec.station_id; break end
+      end
+      ev.reason = { key = ev.type == "trade_flow_arrival" and "econ_convoy.arrival" or "econ_convoy.departure",
+        params = { { value = name } } }
+    end
+  end
+  return events
 end
 
 -- Internal: eid zoznam inboxu (prideli eid starym eventom bez neho)
@@ -344,7 +369,7 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
   end
   return {
     delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
-    trade_events = _eventsByEid(universe.station_inbox[station_id], trade_eids),
+    trade_events = _convoyReasons(universe, _eventsByEid(universe.station_inbox[station_id], trade_eids)),
     hook_events = _eventsByEid(universe.station_event_inbox[station_id], hook_eids),
     faction_mods = mods, ack_outbound = universe.outbound_acked[station_id] or 0, resumed = pend ~= nil,
   }
