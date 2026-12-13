@@ -119,6 +119,29 @@ Stav: implementované, čaká na in-game test (2026-12-13).
   table mód 16 súborov, 17,4 MB (najväčší `translations_o.json` 8,6 MB). Dáta nesú aj anglický zdroj kvôli guardu.
 - **Čas štartu**: OSB loguje `Took N seconds to run postLoad scripts` pre náš mod; autor porovná s patch buildom.
 
+### 9.2 Voľba jazyka na našom forku (sb2Language)
+
+Stav: implementované, čaká na in-game test (2026-12-13).
+
+- **Kľúč** `sb2Language` v `storage/starbound.config` (číta ho postLoad skript cez `assets.getConfiguration`):
+  nenastavený = `"cs"` (doterajšie správanie), `"cs"` = preklad sa použije, `"en"` = nepoužije sa nič,
+  iná hodnota = jedno varovanie v logu (`[SB2_FU_CS] onLoad: unknown sb2Language value ...`) a správanie ako `"en"`.
+  Súhrnný riadok v logu uvádza jazyk a či pribudlo tlačidlo (`language cs (sb2Language) ... options button yes`).
+- **Iba `table` build.** Patch build (vanilla) nastavenie ignoruje, preklad je vždy zapnutý (patche sa nedajú vypnúť skriptom).
+- **Texty v kópiách FU Lua** (`sb2_fu_cs_strings/ui.config`, `zb/researchTree/sb2_fu_cs_strings.config`): pri `"en"` ich skript
+  nahradí `{}`, takže `sb2_fu_cs_t` vráti anglický fallback. Kópie skriptov ostávajú (správajú sa ako originál FU; oprava
+  UTF-8 typeru v `zb_textTyper.lua` je neškodná aj pre angličtinu).
+- **Zmena až po reštarte**: assety sa načítajú raz pri štarte, pane to hovorí.
+- **UI**: fork pridáva do Options menu všeobecný mechanizmus `scriptPaneButtons` (F8 v `docs/engine-fork.md`). Skript
+  pridá tlačidlo „Jazyk“/„Language“ (pozícia `[140, 48]`, vpravo od HEAD ROTATION) **iba ak** `optionsmenu.config` kľúč
+  `scriptPaneButtons` má (assety forku ho pridávajú prázdny); na upstream OSB by tlačidlo s neznámym callbackom zhodilo menu.
+  Pane `mod_fu_cs/interface/sb2_fu_cs_language/` (texty dvojjazyčne priamo v configu, mod nesmie závisieť od hlavného modu)
+  má tlačidlá Čeština / English a zapisuje `root.setConfiguration("sb2Language", ...)`.
+- **Bez UI** (upstream OSB): do `storage/starbound.config` dopísať `"sb2Language" : "en"` pri vypnutej hre.
+- **Poradie zápisu**: skript zbiera zmenené assety a zapisuje ich (`erase` + `add`) až na konci, lebo po `assets.erase` asset
+  pre skript zmizne a `assets.add` sa prejaví až po skončení skriptu; preklad aj tlačidlo v `optionsmenu.config` tak skončia
+  v jednom dokumente.
+
 ## Status
 
 - **Verzia**: v1 draft
