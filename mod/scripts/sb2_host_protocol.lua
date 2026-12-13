@@ -61,6 +61,10 @@ sb2_host_protocol.UMSG = {
   eventLogReset = "sb2.universe.eventLogReset",
   -- bossReport { report, system = {x,y,z}|nil } -> { ok = true, accepted, duplicate?, n? } | { ok = false, error }
   bossReport = "sb2.universe.bossReport",
+  -- bossDeath { v = 1, type_name, world_id, entity_id?, unique_id?, killer_uuid?, killer_type?, position?, at, system?, level,
+  --   players = {meno}, player_count } (world skript sb2_world_deaths, hook entityDeath F12; sb2_boss_death.check)
+  --   -> { ok = true, accepted, duplicate?, n? } | { ok = false, error }
+  bossDeath = "sb2.universe.bossDeath",
 }
 -- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
 -- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.
