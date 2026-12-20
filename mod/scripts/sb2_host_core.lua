@@ -32,6 +32,7 @@ local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
+local sb2_economy_clock = sb2_load("sb2_economy_clock")
 
 local sb2_host_core = {}
 local Host = {}
@@ -264,6 +265,26 @@ local function _dayStep(self, dt)
     if self:flush() then sb2_storage.flush(self.backend) end  -- mod_storage: na disk hned po dni
     if self.events ~= nil then self.events:sync() end
   end
+end
+
+-- Public API (stable)
+-- Admin "Dalsi den" (docs/player-trade-loop.md 4.4): posunie hodiny na zaciatok dalsieho ekonomickeho dna
+-- a spusti TEN ISTY krok ako planovany den (_dayStep -> sb2_economy_day.playedStep s dt = 0). Stanice
+-- dobehnu den pri dalsom doruceni (relay / player host), rovnako ako po beznom dni.
+-- Vrati day_before, day_after alebo nil + dovod.
+function Host:advanceDay()
+  if self.state ~= "running" then return nil, "host_" .. tostring(self.state) end
+  local ccfg = { tick_realtime_seconds = self.ctx.ecfg.tick_realtime_seconds,
+    max_clock_step_seconds = self.ctx.day_cfg.max_clock_step_seconds }
+  local u = self.universe
+  local seconds = sb2_economy_clock.ensure(u, ccfg)
+  local before = u.economy_last_day or sb2_economy_clock.dayFromSeconds(seconds, ccfg)
+  local start = sb2_economy_clock.secondsAtDay(before + 1, ccfg)
+  if u.clock_seconds < start then u.clock_seconds = start end
+  self.dirty.core = true
+  _dayStep(self, 0)
+  if self.state ~= "running" then return nil, "host_" .. tostring(self.state) end
+  return before, self:day()
 end
 
 -- Internal: potrebuje stanica (agent `a`) doruceni?

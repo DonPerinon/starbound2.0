@@ -71,6 +71,10 @@ function sb2_market_state.validate(state)
     sb2_util.require(item.pressure_player == nil or type(item.pressure_player) == "string", "validate: item " .. name .. " pressure_player must be a string")
     sb2_util.require(item.pressure_by_player == nil or type(item.pressure_by_player) == "table", "validate: item " .. name .. " pressure_by_player must be a table")
   end
+  -- hracove obchody u obchodnikov (docs/player-trade-loop.md, sb2_trade_report): dedupe kruh + denne stropy, bez bumpu schemy
+  local pt = state.player_trades
+  sb2_util.require(pt == nil or (type(pt) == "table" and type(pt.day) == "number" and type(pt.ids) == "table"
+    and type(pt.units) == "table"), "validate: player_trades must be { day, ids, units }")
   return true
 end
 
@@ -427,6 +431,7 @@ function sb2_market_state.breakdownRows(state, cfg)
       a_regional = result.a_regional,
       m_global = result.m_global,
       p_pressure = result.p_pressure,
+      pressure_player = item.pressure_player,  -- KI-018: kto dnes najviac tlacil (terminal detail)
       final = result.final_price,
       delta_pct = previous > 0 and sb2_util.round((result.final_price - previous) / previous * 100) or 0,
       top_reasons = _reasonsWithText(item)

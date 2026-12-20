@@ -36,7 +36,7 @@ require("/scripts/sb2_boss_overview_view.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
-local pending_kind = nil  -- "breakdown" | "factions" | "seed"
+local pending_kind = nil  -- "breakdown" | "factions" | "seed" | "advanceday" | ...
 local all_rows = {}
 local shown_rows = {}
 local filter_category = "all"
@@ -383,6 +383,7 @@ local function applyLanguage()
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("refreshButton", T("market.refresh"))
   setText("seedButton", T("market.seedDemo"))
+  setText("advanceDayButton", T("market.advanceDay"))
   setText("convHdrId", T("convoy.col.id"))
   setText("convHdrRoute", T("convoy.col.route"))
   setText("convHdrCargo", T("convoy.col.cargo"))
@@ -839,6 +840,7 @@ applyViewVisibility = function()
     end
   end
   widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
+  widget.setVisible("advanceDayButton", is_admin and current_view == "market")
   widget.setVisible("logOlder", current_view == "log" and log_state.more and not log_state.hidden and not boss_state.on)
 end
 
@@ -881,6 +883,7 @@ function init()
 
   pcall(function() is_admin = player.isAdmin() end)
   pcall(widget.setVisible, "seedButton", is_admin)
+  pcall(widget.setVisible, "advanceDayButton", is_admin)
   local pok, hidden = pcall(player.getProperty, ui.eventLogHiddenProperty, false)
   log_state.hidden = pok and hidden == true
   setEmpty("scrollArea", T("market.loading"))   -- trh este nema riadky: poznamka namiesto prazdneho listu
@@ -920,6 +923,11 @@ function update(dt)
       log_state.unavailable = true
       log("event log request failed: " .. tostring(promise:error()))
       if current_view == "log" then safeRenderLog() end
+      return
+    elseif kind == "advanceday" then
+      -- universe host nebezi / sprava nie je obsluzena (vanilla, S-B): jasny stav
+      setText("statusLabel", T("market.advanceDayUnavailable"))
+      log("advance day request failed: " .. tostring(promise:error()))
       return
     elseif kind == "logcause" then
       log_state.unresolved[log_state.cause_pending or 0] = true
@@ -1001,6 +1009,17 @@ function update(dt)
     onBreakdown(promise:result())
   elseif kind == "factions" then
     onFactions(promise:result())
+  elseif kind == "advanceday" then
+    local r = promise:result()
+    if type(r) == "table" and r.ok == true and type(r.day) == "number" then
+      local wait = 30
+      pcall(function() wait = sb2_host_protocol.loadConfig().hello_interval_seconds end)
+      setText("statusLabel", T("market.advancedDay", r.day_before or (r.day - 1), r.day, wait))
+      -- stanica dobehne den pri dalsom doruceni (relay hraca): obnov trh raz po intervale
+      auto_refresh_in, auto_refresh_left = wait + 2, math.max(auto_refresh_left, 1)
+    else
+      setText("statusLabel", T("market.advanceDayFailed", tostring(type(r) == "table" and (r.reason or r.error) or r)))
+    end
   elseif kind == "seed" then
     local result = promise:result()
     if type(result) == "table" and result.ok then
@@ -1054,6 +1073,26 @@ function seedDemo()
   setText("statusLabel", T("market.loading"))
 end
 
+-- Admin "Dalsi den" (docs/player-trade-loop.md 4.4): jeden ekonomicky den hned na universe hostovi.
+-- Admin sa overuje na serveri (uuid hraca medzi pripojenymi admin klientmi), tlacidlo je iba pre adminov.
+function advanceDay()
+  if pending ~= nil then return end
+  if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then
+    setText("statusLabel", T("market.advanceDayUnavailable"))
+    return
+  end
+  local uuids = {}
+  pcall(function() uuids[1] = player.uniqueId() end)
+  local ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.advanceDay, { uuids = uuids })
+  if not ok or promise == nil then
+    log("advance day send failed: " .. tostring(promise))
+    setText("statusLabel", T("market.advanceDayUnavailable"))
+    return
+  end
+  pending, pending_kind = promise, "advanceday"
+  setText("statusLabel", T("market.loading"))
+end
+
 -- Vyber riadku vo Factions: cely text + dovod do reasonLabel
 function facSelected()
   local selected = widget.getListSelected("facArea.facList")
@@ -1078,6 +1117,8 @@ function rowSelected()
   local row = index and shown_rows[index] or nil
   if row == nil then return end
   local lines = sb2_market_view.reasonLines(row.top_reasons, reason_labels, ui.reasonFormat, faction_labels, T)
+  local pressure = sb2_market_view.pressureLine(row, T)   -- "Hracsky tlak: +N % (meno)" (docs/player-trade-loop.md 4.3)
+  if pressure ~= nil then table.insert(lines, 1, pressure) end
   if #lines == 0 then
     setText("reasonLabel", row.item .. ": " .. T("market.noReasons"))
   else

@@ -159,7 +159,8 @@ do -- stastlivy priebeh, cache, jazyk
   local props = { [hcfg.agent_uid_property] = "U1D2E3F4", [key] = state }
   local reads = 0
   local env, logs, clock = makeEnv(props, {
-    get_property = function(k) reads = reads + 1; return props[k] end,
+    -- revizia sb2_market_rev (male cislo) sa cita pri kazdom otvoreni; stav (~13 KB) iba po TTL / zmene revizie
+    get_property = function(k) if k ~= "sb2_market_rev" then reads = reads + 1 end; return props[k] end,
   })
   local promise = { finished = function() return true end, succeeded = function() return true end, result = function() return "sk" end }
   local requested = 0
@@ -172,6 +173,9 @@ do -- stastlivy priebeh, cache, jazyk
   local r2 = p:decorate(trading, "npc", "merchant", 77)
   t.check(r2.items[2].priceReason:find("Trhová cena", 1, true) ~= nil, "second open: cached player language (sk)")
   t.check(reads == reads_after_first, "no world property read within cache_ttl_seconds")
+  props.sb2_market_rev = 1   -- agent zapisal hracov obchod: cache sa zahodi hned, nie az po TTL
+  p:decorate(trading, "npc", "merchant", 77)
+  t.check(reads > reads_after_first, "changed sb2_market_rev drops the snapshot cache before the TTL")
   t.check(requested == 1, "language not re-requested while cached")
   t.check(countLogs(logs, "info", "price snapshot") == 1, "snapshot log once per station and day")
   -- stav sa zmeni, ale cache este plati

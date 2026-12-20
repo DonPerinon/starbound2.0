@@ -5,6 +5,7 @@
 -- vrati {"OpenMerchantInterface", zdekorovany config z interactData}. Ak objekt uz mal vlastny
 -- onInteraction, zavola sa najprv (jeho vysledok sa dekoruje, ak je to merchant akcia).
 -- Pri akejkolvek chybe vrati nil -> engine otvori povodnu interactAction s FU cenami.
+-- Zaregistruje aj handlery onBuy/onSell (hracov obchod -> agent stanice, sb2_merchant_glue.engineInstallTrade).
 -- Used by: patchy objektov (mod/objects/**/*.object.patch)
 -- Performance: per otvorenie obchodu, cache v sb2_merchant_glue
 -- Lua 5.1 striktne.
@@ -25,6 +26,19 @@ local sb2_merchant_object = {}
 
 -- Internal: povodny onInteraction objektu (ak ho nejaky skript pred nami definoval)
 local previous = onInteraction
+
+-- Internal: povodny init objektu. Engine nacita skripty PRED pridanim callbackov (`message`, `world`
+-- este neexistuju, StarLuaComponents.cpp LuaBaseComponent::init), preto sa handlery onBuy/onSell
+-- registruju az v init. Nase handlery idu PRED povodnym init, aby sa jeho pripadny onBuy/onSell zretazil.
+local previous_init = init
+
+-- Engine callback
+function init(...)
+  -- hracov obchod -> trh stanice (docs/player-trade-loop.md 4.1); chyba iba zaloguje, objekt ide dalej
+  local tok, terr = pcall(sb2_merchant_glue.engineInstallTrade)
+  if not tok then sb.logError("[SB2_TRADE] object: trade handlers failed to install: " .. tostring(terr)) end
+  if type(previous_init) == "function" then return previous_init(...) end
+end
 
 -- Internal: config z interactData (string = cesta k JSON assetu); kopia, original sa nemeni
 local function baseAction()

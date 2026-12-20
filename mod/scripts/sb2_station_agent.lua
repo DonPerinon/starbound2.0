@@ -25,6 +25,7 @@ local sb2_economy_tags = sb2_load("sb2_economy_tags")
 local sb2_market_state = sb2_load("sb2_market_state")
 local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
+local sb2_trade_report = sb2_load("sb2_trade_report")
 
 local sb2_station_agent = {}
 
@@ -116,6 +117,64 @@ function sb2_station_agent.handleDeliver(env, args)
     return { ok = false, reason = "save_failed", detail = tostring(werr) }
   end
   return { ok = true, result = result, bootstrapped = bootstrapped }
+end
+
+-- Public API (stable)
+-- Sprava sb2.agent.trade od obchodnika na tomto svete (docs/player-trade-loop.md 4): hracov nakup/predaj
+-- -> hracsky tlak v market stave (dedupe podla report_id, denny strop na hraca a polozku), cena dotknutych
+-- poloziek sa prepocita hned a stav sa ulozi; env.bump_rev() (volitelne) zneplatni cache snapshotu obchodnikov.
+-- env navyse: trade_cfg (sb2_trade_report config). args = { protocol, uid, report }.
+-- Odpoved { ok = true, result = applied|duplicate|ignored, lines } alebo
+-- { ok = false, reason = bad_request|disabled|wrong_station|no_state|invalid_state|apply_failed|save_failed, detail }.
+-- Bez market stavu sa nic nezaklada (stav vznikne az pri doruceni od hosta, obchod sa nezapocita).
+function sb2_station_agent.handleTrade(env, args)
+  local pv = env.hcfg.protocol_version
+  if type(args) ~= "table" or args.protocol ~= pv then
+    return { ok = false, reason = "bad_request", detail = "protocol " .. tostring(type(args) == "table" and args.protocol) .. " != " .. tostring(pv) }
+  end
+  local uok, uerr = pcall(sb2_host_protocol.validateUid, args.uid)
+  if not uok then return { ok = false, reason = "bad_request", detail = tostring(uerr) } end
+  local cfg = env.trade_cfg
+  if type(cfg) ~= "table" or cfg.enabled ~= true then return { ok = false, reason = "disabled" } end
+  local valid, why = sb2_trade_report.check(args.report)
+  if not valid then
+    _log(env, "trade report refused: " .. tostring(why), "error")
+    return { ok = false, reason = "bad_request", detail = why }
+  end
+  local report = args.report
+  if report.station_id ~= env.station_id then
+    return { ok = false, reason = "wrong_station", detail = "report for " .. report.station_id .. ", this is " .. tostring(env.station_id) }
+  end
+  local state, lerr = _load(env, args.uid)
+  if lerr ~= nil then
+    _log(env, "P0 market state cannot be loaded, trade " .. report.report_id .. " NOT applied: " .. lerr, "error")
+    return { ok = false, reason = "invalid_state", detail = lerr }
+  end
+  if state == nil then return { ok = false, reason = "no_state" } end
+  local aok, res = pcall(sb2_trade_report.apply, state, report, cfg, env.ctx.ecfg)
+  if not aok then
+    _log(env, "trade " .. report.report_id .. " failed, market state not saved: " .. tostring(res), "error")
+    return { ok = false, reason = "apply_failed", detail = tostring(res) }
+  end
+  for i = 1, #res.warnings do
+    if env.log then env.log("[SB2_TRADE] warning: trade " .. report.report_id .. ": " .. res.warnings[i], "warn") end
+  end
+  if res.result ~= "duplicate" then
+    local wok, werr = pcall(sb2_storage.saveState, env.backend, sb2_storage.marketKey(env.station_id, args.uid), state)
+    if not wok then
+      _log(env, "P0 save failed after trade " .. report.report_id .. ": " .. tostring(werr), "error")
+      return { ok = false, reason = "save_failed", detail = tostring(werr) }
+    end
+    if res.result == "applied" and type(env.bump_rev) == "function" then
+      local bok, berr = pcall(env.bump_rev)
+      if not bok then _log(env, "warning: merchant cache revision not bumped: " .. tostring(berr), "warn") end
+    end
+  end
+  local lines = sb2_trade_report.applyLog(report, res)
+  for i = 1, #lines do
+    if env.log then env.log(lines[i], "info") end
+  end
+  return { ok = true, result = res.result, lines = res.lines }
 end
 
 _G["sb2_station_agent"] = sb2_station_agent

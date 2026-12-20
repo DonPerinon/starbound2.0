@@ -550,6 +550,31 @@ function UniverseHost:eventLogReset(args)
 end
 
 -- Public API (stable)
+-- Admin "Dalsi den" z terminalu (docs/player-trade-loop.md 4.4): jeden ekonomicky den hned, rovnakou cestou ako
+-- planovany krok (sb2_host_core:advanceDay). args = { uuids } ako pri migracii; ostatni dostanu `not_admin`.
+-- Vrati { ok = true, day_before, day } | { ok = false, reason }.
+function UniverseHost:advanceDay(args)
+  if self.state ~= "running" then return { ok = false, reason = "host_" .. tostring(self.state) } end
+  if type(self.env.is_admin_uuid) ~= "function" or type(args) ~= "table" or not self.env.is_admin_uuid(args.uuids) then
+    _log(self, "[SB2_UNIVERSE] warning: advance day refused, sender is not a connected admin client", "warn")
+    return { ok = false, reason = "not_admin" }
+  end
+  local before, after = self.core:advanceDay()
+  if before == nil then
+    _log(self, "[SB2_UNIVERSE] error: admin advance day failed: " .. tostring(after), "error")
+    if self.core.state ~= "running" then self.state = "failed" end
+    return { ok = false, reason = tostring(after) }
+  end
+  _log(self, "[SB2_UNIVERSE] admin advance day " .. before .. " -> " .. after, "info")
+  sb2_storage.flush(self.env.inner)
+  if self.bounty ~= nil and self.bounty:save(after) then sb2_storage.flush(self.env.inner) end
+  _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
+    since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
+  self.mirror_dirty, self.mirror_wait = true, 0
+  return { ok = true, day_before = before, day = after }
+end
+
+-- Public API (stable)
 -- Dispatcher sprav (UMSG). Chyba v handleri sa vrati ako { ok = false } (server nespadne).
 function UniverseHost:handleMessage(name, args, caller_id)
   local M = sb2_host_protocol.UMSG
@@ -569,6 +594,7 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.bossDeath then return self:bossDeath(args) end
     if name == M.bountyReport then return self:bountyReport(args) end
     if name == M.bountyOffers then return self:bountyOffers() end
+    if name == M.advanceDay then return self:advanceDay(args) end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then

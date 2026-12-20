@@ -182,5 +182,19 @@ function sb2_market_view.reasonLines(top_reasons, labels, line_fmt, suffix_label
   return lines
 end
 
+-- Public API (stable)
+-- Riadok detailu "Hracsky tlak: +N % (meno)" pre vybrany riadok trhu (docs/player-trade-loop.md 4.3) alebo nil,
+-- ak tlak po zaokruhleni nie je (|N| < 1). Meno = row.pressure_player (KI-018), bez neho "?" (vanilla engine).
+-- translate = sb2_i18n.t (kluc market.playerPressure, argumenty "+N", meno).
+function sb2_market_view.pressureLine(row, translate)
+  sb2_util.require(type(translate) == "function", "pressureLine: translate function required")
+  local p = type(row) == "table" and row.p_pressure or nil
+  if type(p) ~= "number" or p ~= p then return nil end
+  local pct = sb2_util.round(p * 100)
+  if pct == 0 then return nil end
+  local who = (type(row.pressure_player) == "string" and #row.pressure_player > 0) and row.pressure_player or "?"
+  return translate("market.playerPressure", string.format("%+d", pct), who)
+end
+
 _G["sb2_market_view"] = sb2_market_view
 return sb2_market_view

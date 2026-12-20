@@ -27,11 +27,12 @@ local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_station_agent = sb2_load("sb2_station_agent")
 local sb2_fu_check = sb2_load("sb2_fu_check")
+local sb2_trade_report = sb2_load("sb2_trade_report")
 
 local sb2_agent_stagehand = {}
 
 local WORLD_ID_KEY = "sb2_world_id"  -- rovnaky kluc ako objects/sb2_market (vanilla bez world.id())
-local host_cfg, day_ctx = nil, nil
+local host_cfg, day_ctx, trade_cfg = nil, nil, nil
 
 -- Internal
 local function _log(msg, level)
@@ -56,9 +57,19 @@ end
 local function _agentEnv()
   if host_cfg == nil then host_cfg = sb2_host_protocol.loadConfig() end
   if day_ctx == nil then day_ctx = sb2_economy_day.buildContext({ log = _log }) end
+  if trade_cfg == nil then
+    -- chybny trade config vypne iba obchodny report (hlasne), hello/deliver idu dalej
+    local tok, tres = pcall(sb2_trade_report.loadConfig)
+    trade_cfg = tok and tres or false
+    if not tok then _log("P0 trade config invalid, player trades are not counted: " .. tostring(tres), "error") end
+  end
   return {
     station_id = sb2_station.resolveStationId(nil, _worldId()), backend = sb2_storage.newWorldPropertyBackend(),
-    ctx = day_ctx, hcfg = host_cfg, log = _log,
+    ctx = day_ctx, hcfg = host_cfg, log = _log, trade_cfg = trade_cfg or nil,
+    bump_rev = function()
+      local rev = world.getProperty(sb2_trade_report.REV_PROPERTY)
+      world.setProperty(sb2_trade_report.REV_PROPERTY, (type(rev) == "number" and rev or 0) + 1)
+    end,
     base_price = function(name)
       local ok, cfg = pcall(root.itemConfig, name)
       if ok and type(cfg) == "table" and type(cfg.config) == "table" then return cfg.config.price end
@@ -67,7 +78,7 @@ local function _agentEnv()
   }
 end
 
--- Internal: sprava hello / deliver (rovnaka logika ako handleAgent v sb2_market.lua)
+-- Internal: sprava hello / deliver / trade (rovnaka logika ako handleAgent v sb2_market.lua)
 local function _handle(kind, args)
   local ok, reply = pcall(function()
     local env = _agentEnv()
@@ -79,6 +90,7 @@ local function _handle(kind, args)
       end
       return r
     end
+    if kind == "trade" then return sb2_station_agent.handleTrade(env, args) end
     return sb2_station_agent.handleDeliver(env, args)
   end)
   if not ok then
@@ -95,6 +107,7 @@ function init()
   if not ok then _log("P0 host config invalid, agent disabled: " .. tostring(err), "error"); return end
   message.setHandler(sb2_host_protocol.MSG.hello, function(_, _, args) return _handle("hello", args) end)
   message.setHandler(sb2_host_protocol.MSG.deliver, function(_, _, args) return _handle("deliver", args) end)
+  message.setHandler(sb2_host_protocol.MSG.trade, function(_, _, args) return _handle("trade", args) end)
   _log("automatic station agent ready on this world")
 end
 

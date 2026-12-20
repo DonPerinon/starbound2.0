@@ -6,6 +6,7 @@
 -- Sprava = request/reply cez world.sendEntityMessage, odpoved je tabulka { ok, ... }.
 --   sb2.agent.hello    host -> agent (unique id)  { protocol, uid, day } -> { ok, station_id, has_state, state_ok, market_day }
 --   sb2.agent.deliver  host -> agent              { protocol, uid, day, delivery } -> { ok, result } | { ok=false, reason }
+--   sb2.agent.trade    obchodnik -> agent (svet)  { protocol, uid, report } -> { ok, result, lines } | { ok=false, reason }
 --   sb2.host.register  pane -> host (player id)   { station_id, info } -> status reply
 --   sb2.host.status    pane -> host               { station_id } -> status reply
 --   sb2.host.getFactions pane -> host             {} -> { ok, day, state, stations }
@@ -40,6 +41,10 @@ sb2_host_protocol.MSG = {
   mirrorKeys = "sb2.host.mirrorKeys",
   -- encounter bossa -> player host: report o zabitom bossovi (docs/bosses.md 11.4), host ho preposle serveru
   bossReport = "sb2.host.bossReport",
+  -- obchodnik (NPC / objekt na svete stanice) -> agent stanice (ten isty svet, unique id agent_unique_id):
+  -- { protocol, uid, report = TradeReport v1 } -> { ok, result = applied|duplicate|ignored, lines } | { ok=false, reason, detail }
+  -- (docs/player-trade-loop.md 4, sb2_trade_report)
+  trade = "sb2.agent.trade",
 }
 -- Spravy hosta hraca <-> serverovy universe kontext (OpenStarbound, sb2_universe_host):
 --   status    {} -> { ok, context="universe", since, day, backend, uid, protocol, awaiting_migration }
@@ -69,6 +74,9 @@ sb2_host_protocol.UMSG = {
   -- effect?, reason? } | { ok = false, error }; bountyOffers {} -> { ok, day, offers, recent, stats } | { ok = false, error }
   bountyReport = "sb2.universe.bountyReport",
   bountyOffers = "sb2.universe.bountyOffers",
+  -- admin tlacidlo "Dalsi den" v terminali (docs/player-trade-loop.md 4.4): advanceDay { uuids } -> { ok, day_before, day }
+  -- | { ok = false, reason = not_admin|host_<state> }; jeden ekonomicky den hned, rovnaka cesta ako planovany krok
+  advanceDay = "sb2.universe.advanceDay",
 }
 -- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
 -- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.

@@ -5,7 +5,7 @@
   "commonTexts": {
     "tabMarket": "@tabs.market", "tabFactions": "@tabs.factions", "tabConvoys": "@tabs.convoys", "tabLog": "@tabs.log",
     "refreshButton": "@market.refresh", "langButton": { "key": "market.language", "args": ["CS"] },
-    "seedButton": "@market.seedDemo",
+    "seedButton": "@market.seedDemo", "advanceDayButton": "@market.advanceDay",
     "title": "@market.title",
     "catAll": "@market.cat.all", "catOre": "@market.cat.ore", "catFood": "@market.cat.food", "catFuel": "@market.cat.fuel",
     "catMetal": "@market.cat.refined_metal", "catMed": "@market.cat.medicine", "catAdv": "@market.cat.advanced_component",
@@ -28,11 +28,11 @@
     {
       "name": "01_market", "caption": "Trh: 14 polozek, vybrany radek, admin",
       "subtitle": { "key": "market.subtitle", "args": ["Terramart 01", 162] },
-      "visibleFrom": [["sb2", "viewWidgets", "market"]], "visible": ["seedButton"],
+      "visibleFrom": [["sb2", "viewWidgets", "market"]], "visible": ["seedButton", "advanceDayButton"],
       "images": { "tabMarket": "/interface/tabs/tabselected.png" },
       "texts": {
         "statusLabel": { "key": "market.stationDay", "args": ["Terramart 01", 162, 162, 14] },
-        "reasonLabel": "Titanová ruda: +30% Blokáda Apex  |  -12% Konvoj dorazil ze stanice Apex 02  |  +4% Hráčský tlak (24h)  |  +1% Tržní šum",
+        "reasonLabel": "Titanová ruda: Hráčský tlak: +4 % (Gamma)  |  +30% Blokáda Apex  |  -12% Konvoj dorazil ze stanice Apex 02  |  +4% Hráčský tlak (24h)  |  +1% Tržní šum",
         "formulaLabel": "final = base x M_loc x (1 + A_reg) x M_glob x (1 + tlak)   clamp [0.1x .. 10x]"
       },
       "lists": { "scrollArea.rowList": [

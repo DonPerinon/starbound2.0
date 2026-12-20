@@ -4,6 +4,7 @@
 -- NPC, ktory ma obchodnicke spravanie (vanilla aj FU obchodnici). Obali globalnu
 -- `interact(args)` z /npcs/bmain.lua: ked vrati {"OpenMerchantInterface", config}, config sa
 -- zdekoruje cenami ekonomiky; vsetko ostatne (recruit, quest, FU handleInteract) ide nedotknute.
+-- Zaregistruje aj handlery onBuy/onSell (hracov obchod -> agent stanice, sb2_merchant_glue.engineInstallTrade).
 -- FU subory sa nepatchuju: nic neprepisujeme, iba obalujeme runtime funkciu.
 -- Used by: behaviors/npc/merchant.behavior (patch)
 -- Performance: per otvorenie obchodnika, cache v sb2_merchant_glue
@@ -42,6 +43,9 @@ function sb2_merchant_npc.install()
   end
   if sb2_merchant_npc.installed then return true end
   sb2_merchant_npc.installed = true
+  -- hracov obchod -> trh stanice (docs/player-trade-loop.md 4.1); chyba iba zaloguje, obchodnik ide dalej
+  local tok, terr = pcall(sb2_merchant_glue.engineInstallTrade)
+  if not tok then sb.logError("[SB2_TRADE] npc: trade handlers failed to install: " .. tostring(terr)) end
   local original = interact
   function interact(args)
     local action = original(args)

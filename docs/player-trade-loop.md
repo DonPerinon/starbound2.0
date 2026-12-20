@@ -94,3 +94,47 @@ Akceptačný test (sekcia 1) + logy:
 - obchod s nesledovaným predmetom: žiadny report,
 - dvojité doručenie toho istého `report_id`: `duplicate`,
 - vanilla engine (bez F13): obchod sa započíta, meno "?".
+
+## 8. Implementácia v0.1 – odchýlky od návrhu (2026-12-20)
+
+Kód: `sb2_trade_report` (report, overenie, zápis), `sb2_merchant_glue` (`onTrade`, `installTradeHandlers`),
+`sb2_station_agent.handleTrade`, `sb2_host_core:advanceDay`, `sb2_universe_host:advanceDay`, config
+`mod/configs/sb2_trade.config`, testy `mod/tests/sb2_trade_report_test.lua`.
+
+1. **Report ide agentovi stanice, nie universe hostovi.** Market stav stanice (tlak, ceny, `pressure_player`)
+   nežije v universe hoste, ale vo world property sveta stanice a jediný zapisovateľ je agent stanice
+   (terminál `sb2_market` alebo stagehand automatickej stanice, unique id `agent_unique_id`). Universe host
+   drží iba inboxy a snapshoty. Obchodník je na tom istom svete, preto report ide správou
+   `sb2.agent.trade { protocol, uid, report }` cez `world.sendEntityMessage(agent_unique_id, ...)`. Na serveri
+   je to synchrónne (engine entitu s unique id načíta a hneď zavolá handler), takže cena sa zmení ešte pred
+   ďalším otvorením obchodu. Funguje aj bez universe hosta (vanilla / S-B). Správa `sb2.universe.tradeReport`
+   preto nevznikla.
+2. **Dedupe a stropy sú v market stave**, aditívne pole `player_trades = { day, ids, units }` (bez bumpu
+   schémy, validuje `sb2_market_state.validate`): kruh posledných `dedupe_ring` report_id prežije reštart
+   so svetom; strop `max_units_per_player_item_day` platí na deň trhu (`day_index`) a kľúč uuid hráča (F13),
+   inak meno, inak `"?"` (vanilla: všetci hráči zdieľajú jeden strop). Nad strop sa kusy orežú a ide warn.
+   Ďalej `max_units_per_line` (orezanie jedného riadku) a `max_cap_keys_per_day` (pamäť počítadiel).
+3. **Okamžitý prepočet ceny**: `applyTransaction` prepočíta dotknutú položku, agent uloží stav a zvýši world
+   property `sb2_market_rev`. Merchant glue ju číta pri každom otvorení obchodu (malé číslo) a pri zmene
+   zahodí cache snapshotu hneď (nie až po `cache_ttl_seconds`); obchodník, u ktorého sa obchodovalo, zahodí
+   cache už po odpovedi agenta. Terminál číta stav priamo, ukáže novú cenu po Obnoviť.
+4. **report_id** = `<world_id>:<entity_id>:<seq>`, `seq` je počítadlo v `storage` entity (prežije reload),
+   prvý štart z `os.time()`, aby sa po respawne s rovnakým entity id nezrazilo s kruhom dedupe.
+5. **Odosielanie bez update ticku**: neúspešné doručenie (agent nedosiahnuteľný) ostáva vo fronte entity
+   (`max_pending`) a skúsi sa znova pri ďalšom obchode alebo otvorení obchodníka (max 3 pokusy), potom error.
+6. **Handlery onBuy/onSell**: `message.setHandler` handler nahradí a engine nemá getter. Glue preto obalí
+   `message.setHandler` entity: neskoršia registrácia `onBuy`/`onSell` iným skriptom sa zreťazí (zavolá sa
+   pred naším, jeho výsledok sa vráti, rešpektuje `passName`/`localOnly`). Handler zaregistrovaný pred nami sa
+   zistiť nedá (vanilla ani FU tieto správy nespracúvajú, grep 2026-12-20). Objekty registrujú v `init`
+   (engine načíta skripty pred pridaním callbackov), NPC pri inštalácii behavior skriptu.
+7. **Predaj**: `total` sa delí podľa podielu `cena kusu × počet` všetkých predmetov v taške (vrátane
+   nesledovaných, ich podiel sa nereportuje); bez cien podľa počtu. Nad 16 riadkov ostanú najväčšie objemy.
+8. **Další den** (`sb2.universe.advanceDay { uuids }`): posunie hodiny na začiatok ďalšieho dňa a spustí ten
+   istý krok ako plánovaný deň (`playedStep` s dt = 0). Stanica dobehne deň (a denník zapíše
+   `market.player_pressure`) až pri ďalšom doručení cez relay hráča, t.j. do `hello_interval_seconds` (30 s);
+   terminál sa po tom čase raz obnoví sám. Bez universe hosta (vanilla / S-B) tlačidlo ukáže, že nie je
+   dostupné.
+9. **Logy**: entita `[SB2_TRADE] report <id> <kind> <count>x<item>[, ...] station <sid> player <name|?>`,
+   agent `[SB2_TRADE] trade <id> applied: <item> <kind> <n>, pressure <+a%> -> <+b%>, price <a> -> <b>, player
+   <name|?>` (`duplicate, ignored` / `skipped: <item> (unknown_item|cap)`), warn `[SB2_TRADE] warning: trade <id>:
+   ... daily cap ...`, universe `[SB2_UNIVERSE] admin advance day N -> N+1`.
