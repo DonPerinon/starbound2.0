@@ -43,3 +43,26 @@ Tlačítko „bossové“ (vpravo v řádku filtrů) přepne Deník na jeden ř�
 4. Denník s logom: zoznam, pruhy, filtre, prepínač konvojov, výber riadku = reťaz príčin, Starší, Skrýť denník (prežije reštart, ostatným hráčom nemení nič).
 5. Prepnutie jazyka v každej záložke (en/sk/cs).
 6. Přehled bossů: v Deníku tlačítko „bossové“; bez zabitého bosse jen siluety „? ? ?“; po zabití bosse (`/spawnmonster apeboss`, summon Dreadwing) řádek s počtem, dnem a jménem hráče, patka X z Y; tlačítko řazení cyklí počet/název/poslední; Refresh načte znovu; po „Skrýt deník“ poznámka; zpět přepínačem se vrátí seznam záznamů.
+
+## Trh, Frakce, Konvoje, Deník: čitateľnosť (2026-12-30)
+
+Čistý UI polish, bez nových mechaník. Náhľad: `prototypes/pane_preview/sb2_market_scenarios.json` (scény `01_market`, `01b_market_breakdown`, `03_factions`, `05_convoys`, `06_log`).
+
+- **Trh, predvolené stĺpce:** Predmet | Základ | Cena (biela) | Zmena (cena proti základu) | Za deň (proti včerajšku) | Hlavný dôvod (orezaný, celý v detaile). Farby všade rovnaké (`sb2.colors`): červená = cena hore / horšie pre hráča, zelená = cena dole / lepšie, sivá = bez zmeny.
+- **Rozpis (prepínač v riadku filtrov, stav len pre otvorený panel):** Základ | Miestny × | Región | Galaxia × | Tlak | Cena | Za deň; v poznámke lokalizovaný vzorec a jednoriadková legenda násobiteľov. Stĺpce sú dáta v pane configu (`marketColumns`, `breakdownColumns`), nepoužité hlavičky a bunky majú prázdny text.
+- **Detail riadku:** hlavička (názov, cena, základ, zmena) + jeden riadok na dôvod, percento v pravo zarovnanom stĺpci; hráčsky tlak je zlúčený do dôvodov s menom hráča (`sb2_market_view.detailReasons`), viac než 4 riadky = 3 + „+N ďalších“.
+- **Patka Trhu:** iba posledný prepočet a počet položiek (stanica a deň sú v titulku).
+- **Frakcie:** list v Starbounde má pevnú výšku riadku (`memberSize`), preto hlavičky sekcií nie sú riadky: sekcia je farebný štítok vľavo (`sb2_faction_panel.toRows`), počty sú v patke; dlhý text sa oreže, celý je v detaile (text a dôvod na dvoch riadkoch); poznámka vysvetľuje kontrolu systému a dopad blokád/vojen.
+- **Konvoje:** kratšia poznámka (jeden riadok), farby zo `sb2.colors`.
+- **Denník:** názov záznamu využije celú šírku riadku; reťaz príčin sa zalamuje v Lua s visiacim odsadením (zalomené riadky držia odsadenie úrovne, farba na každom riadku).
+- **Šírka textu:** engine nemá API na meranie textu, preto `sb2.textMetrics` (šírky glyfov hobo.ttf pri fontSize 8 + slack 1.08 ako náhľad) a `sb2_market_view.fitText/wrapText`; náhľad používa rovnakú tabuľku (`{"fit"}`, `{"wrap"}` v scénach, test parity Lua/Python v `tools/test_render_pane_preview.py`).
+- **Čísla:** oddeľovač tisícov `num.thousands` a percento `num.pct` podľa jazyka (cs/sk s nezlomiteľnou medzerou U+00A0, glyf v hobo.ttf existuje).
+
+### Test plan (fork build)
+
+1. Trh: stĺpce Predmet..Hlavný dôvod, farby Zmena / Za deň, ceny s oddeľovačom tisícov (cs/sk medzera, en čiarka).
+2. Rozpis: prepnúť tam a späť; hlavičky a bunky sa vymenia, poznámka ukáže vzorec + legendu na dvoch riadkoch, nič nepretečie do detailu.
+3. Výber riadku: detail s až 4 dôvodmi, hráčsky tlak raz (s menom), percentá zarovnané.
+4. Frakcie: štítky SYSTÉMY / BLOKÁDY / VÁLKY, dvojriadkové riadky nie sú orezané, výber ukáže celý text na dvoch riadkoch.
+5. Denník: dlhý názov sa oreže až na konci riadku; reťaz príčin zalomená s odsadením, žiadny riadok nie je zalomený enginom bez odsadenia.
+6. Overiť v hre: nezlomiteľná medzera sa vykreslí ako medzera (nie štvorček), `\n` v labeli zalomí riadok.

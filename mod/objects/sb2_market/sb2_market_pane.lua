@@ -41,6 +41,9 @@ local all_rows = {}
 local shown_rows = {}
 local filter_category = "all"
 local changed_only = false
+local breakdown_on = false   -- Trh: prepinac Rozpis (nasobitele ceny), stav iba pre toto otvorenie panelu
+local shown_reasons = {}     -- dovody zobrazenych riadkov trhu (sb2_market_view.detailReasons), pre detail
+local metrics = nil          -- metrika fontu (sb2_market_view.newMetrics z ui.textMetrics): orezanie / zalomenie podla px
 local reason_labels = {}
 local faction_labels = {}
 local show_font_check = false
@@ -181,17 +184,23 @@ local function renderFactions()
   end
   local r = sb2_faction_view.build(fac_data.state, fac_data.stations, fac_data.day,
     fac_configs.fcfg, fac_configs.vcfg, T)
-  fac_lines = sb2_faction_panel.toLines(r, T)
+  -- bez riadkov hlavicky: sekcia je farebny stitok vlavo (list ma pevnu vysku riadku), pocty su v patke
+  fac_lines = sb2_faction_panel.toRows(r, T)
   for i = 1, #fac_lines do
+    local l = fac_lines[i]
     local item = widget.addListItem("facArea.facList")
-    widget.setData("facArea.facList." .. item, i)
-    -- hlavicka sekcie (Systemy / Blokady / Valky) farebne ako nadpisy vo vanilla dialogoch
-    local text = fac_lines[i].kind == "header" and (ui.sectionColor .. fac_lines[i].text .. "^reset;") or fac_lines[i].text
-    -- riadok bez dovodu (hlavicka, "ziadne") je zvisle v strede riadku, s dovodom dva riadky
-    local reason = fac_lines[i].reason
-    widget.setText("facArea.facList." .. item .. ".label", reason and text or "")
-    widget.setText("facArea.facList." .. item .. ".reason", reason or "")
-    widget.setText("facArea.facList." .. item .. ".single", reason and "" or text)
+    local base = "facArea.facList." .. item
+    widget.setData(base, i)
+    local tag = (ui.facTagColors[l.section] or "") .. l.tag .. "^reset;"
+    local text = sb2_market_view.fitText(l.text, ui.facTextPx, metrics)
+    if l.kind == "empty" or l.kind == "more" then text = ui.colors.flat .. text .. "^reset;" end
+    -- riadok bez dovodu je zvisle v strede riadku, s dovodom dva riadky; dlhy text sa oreze, cely je v detaile
+    local two = l.reason ~= nil
+    widget.setText(base .. ".tag", two and tag or "")
+    widget.setText(base .. ".tagSingle", two and "" or tag)
+    widget.setText(base .. ".label", two and text or "")
+    widget.setText(base .. ".reason", two and sb2_market_view.fitText(l.reason, ui.facReasonPx, metrics) or "")
+    widget.setText(base .. ".single", two and "" or text)
   end
   setEmpty("facArea", nil)
   setText("reasonLabel", T("factionpanel.selectHint"))
@@ -267,19 +276,66 @@ local function itemIcon(item_id)
   return info.icon, info.scale
 end
 
+-- Internal: stlpce trhu (aktivne, ostatne) podla prepinaca Rozpis (pane config marketColumns / breakdownColumns)
+local function marketColumnSets()
+  if breakdown_on then return ui.breakdownColumns, ui.marketColumns end
+  return ui.marketColumns, ui.breakdownColumns
+end
+
+-- Internal: hlavicky stlpcov aktivneho rezimu; hlavicky druheho rezimu dostanu prazdny text
+local function applyColumnHeaders()
+  local active, other = marketColumnSets()
+  local used = {}
+  for i = 1, #active do
+    used[active[i].header] = true
+    setText(active[i].header, T(active[i].key))
+  end
+  for i = 1, #other do
+    if not used[other[i].header] then setText(other[i].header, "") end
+  end
+end
+
+-- Internal: poznamka pod detailom trhu: predvolene vysvetlenie stlpcov, v Rozpise vzorec + legenda nasobitelov
+local function marketNote()
+  if breakdown_on then return T("market.formula") .. "\n" .. T("market.legend") end
+  return T("market.note")
+end
+
+-- Internal: detail vybraneho riadku trhu (hlavicka + riadky dovodov); title nil = prazdny detail
+local function setDetail(title, lines)
+  setText("detailTitle", title or "")
+  for k = 1, ui.detailRows do
+    local l = lines and lines[k] or nil
+    setText("detailPct" .. k, l and l.pct or "")
+    setText("detailText" .. k, l and l.text or "")
+  end
+end
+
 local function render()
   shown_rows = sb2_market_view.filterRows(all_rows, filter_category, changed_only)
+  shown_reasons = {}
   widget.clearListItems("scrollArea.rowList")
-  local cols = ui.marketColumns
-  local formats = {}
-  for c = 1, #cols do formats[c] = cols[c].format end
+  local active, other = marketColumnSets()
+  local thousands = T("num.thousands")
   for i = 1, #shown_rows do
+    local row = shown_rows[i]
     local item = widget.addListItem("scrollArea.rowList")
     local base = "scrollArea.rowList." .. item
     widget.setData(base, i)
-    local cells = sb2_market_view.formatCells(shown_rows[i], formats, ui.itemWidth, itemName(shown_rows[i].item))
-    for c = 1, #cols do widget.setText(base .. "." .. cols[c].cell, cells[c]) end
-    local icon, scale = itemIcon(shown_rows[i].item)
+    local reasons = sb2_market_view.detailReasons(row, reason_labels, faction_labels, T)
+    shown_reasons[i] = reasons
+    local cells = sb2_market_view.marketCells(row, { translate = T, metrics = metrics, colors = ui.colors,
+      thousands = thousands, name = itemName(row.item), name_px = ui.itemPx,
+      reason_text = reasons[1] and reasons[1].text or nil, reason_px = ui.reasonPx })
+    local used = {}
+    for c = 1, #active do
+      used[active[c].cell] = true
+      widget.setText(base .. "." .. active[c].cell, cells[active[c].value])
+    end
+    for c = 1, #other do
+      if not used[other[c].cell] then widget.setText(base .. "." .. other[c].cell, "") end
+    end
+    local icon, scale = itemIcon(row.item)
     widget.setImage(base .. ".icon", icon)
     if scale then widget.setImageScale(base .. ".icon", scale) end
   end
@@ -289,9 +345,11 @@ local function render()
     setEmpty("scrollArea", #all_rows > 0 and T("market.emptyFilter") or T(market_empty_key))
   end
   for widget_name, category in pairs(ui.categoryButtons) do
-    setButtonState(widget_name, category == filter_category, ui.filterImages, ui.filterActiveImages)
+    setButtonState(widget_name, category == filter_category, ui.catImages, ui.catActiveImages)
   end
   setButtonState("changedToggle", changed_only, ui.toggleImages, ui.toggleActiveImages)
+  setButtonState("breakdownToggle", breakdown_on, ui.toggleImages, ui.toggleActiveImages)
+  setDetail(nil)
   setText("reasonLabel", T("market.selectHint") .. (host_line and ("  |  " .. host_line) or ""))
 end
 
@@ -337,10 +395,8 @@ local function onBreakdown(result)
   auto_refresh_in = nil
   render()
   if not register_sent then registerWithHost(result.station_id, result.info) end
-  -- generovane id sveta (world_<uuid>) je dlhe a zalomilo riadok cez tlacidla; staci zaciatok
-  local shown_id = tostring(result.station_id)
-  if #shown_id > 16 then shown_id = shown_id:sub(1, 14) .. ".." end
-  local status = T("market.stationDay", shown_id, result.day_index, result.last_recompute_day, #all_rows)
+  -- stanica a den su v titulku okna; patka nesie iba to, co inde nie je
+  local status = T("market.statusLine", result.last_recompute_day, #all_rows)
   if show_font_check then
     -- po Seed demo: diakritika aktivneho jazyka, overi ci ju vanilla font vykresli
     show_font_check = false
@@ -376,11 +432,14 @@ local updateTabs, updateLogTexts  -- forward declarations (definovane nizsie)
 local function applyLanguage()
   reason_labels = sb2_i18n.section("reason")
   faction_labels = sb2_i18n.section("faction")
-  for i = 1, #ui.marketColumns do setText(ui.marketColumns[i].header, T(ui.marketColumns[i].key)) end
+  applyColumnHeaders()
   updateTitle()
-  setText("formulaLabel", current_view == "convoys" and T("convoy.note")
-    or (current_view == "log" and T("eventlog.footer") or ui.formulaText))
+  setText("formulaLabel", (current_view == "convoys" and T("convoy.note"))
+    or (current_view == "log" and T("eventlog.footer"))
+    or (current_view == "factions" and T("factionpanel.note"))
+    or marketNote())
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
+  setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
   setText("refreshButton", T("market.refresh"))
   setText("seedButton", T("market.seedDemo"))
   setText("advanceDayButton", T("market.advanceDay"))
@@ -429,7 +488,8 @@ local function renderConvoys()
     local item = widget.addListItem("convArea.convList")
     local base = "convArea.convList." .. item
     widget.setData(base, i)
-    local color = r.status == "delayed" and "^red;" or (r.status == "delivered" and "^green;" or "")
+    -- rovnaky vyznam farieb ako na trhu: cervena = horsie pre hraca (zdrzanie), zelena = lepsie (dorucene)
+    local color = r.status == "delayed" and ui.colors.up or (r.status == "delivered" and ui.colors.down or "")
     widget.setText(base .. ".id", r.short_id)
     widget.setText(base .. ".route", r.route_text)
     widget.setText(base .. ".cargo", r.category_text)
@@ -443,7 +503,7 @@ local function renderConvoys()
     local l = impact[i]
     local item = widget.addListItem("impactArea.impactList")
     local base = "impactArea.impactList." .. item
-    widget.setText(base .. ".pct", (l.delta_pct < 0 and "^green;" or "^red;") .. l.pct_text .. "^reset;")
+    widget.setText(base .. ".pct", sb2_market_view.colorize(sb2_market_view.formatPct(l.delta_pct, T, true), l.delta_pct, ui.colors))
     widget.setText(base .. ".item", l.name)
     widget.setText(base .. ".reason", l.text)
   end
@@ -547,7 +607,9 @@ local function renderCause()
   if log_state.cause_fetches >= MAX_CAUSE_FETCHES then
     for i = 1, #chain.missing do log_state.unresolved[chain.missing[i]] = true end
   end
-  setText("causeLabel", sb2_eventlog_view.chainText(chain, T, log_state.unresolved, logFormatArgs))
+  -- visiace odsadenie: zalomene riadky priciny drzia odsadenie svojej urovne (zalamuje sa tu podla metriky fontu)
+  local function wrap(text, first, cont) return sb2_market_view.wrapText(text, ui.causeWrapPx, metrics, first, cont) end
+  setText("causeLabel", sb2_eventlog_view.chainText(chain, T, log_state.unresolved, logFormatArgs, wrap))
   fetchNextCause(chain)
 end
 
@@ -572,7 +634,7 @@ local function renderLog()
     local base = "logArea.logList." .. item
     widget.setData(base, i)
     widget.setText(base .. ".head", f.head)
-    widget.setText(base .. ".label", sb2_eventlog_view.truncate(f.text, ui.logTextWidth))
+    widget.setText(base .. ".label", sb2_market_view.fitText(f.text, ui.logTextPx, metrics))
     pcall(widget.setImage, base .. ".stripe", string.format(ui.logStripeImage, f.severity))
     log_state.shown[i] = list[i].n
   end
@@ -878,6 +940,7 @@ function init()
   sb2_util.require(type(ui) == "table", "sb2_market_pane: missing 'sb2' section in pane config")
   T = sb2_i18n.t
   MSG = sb2_host_protocol.MSG
+  metrics = sb2_market_view.newMetrics(ui.textMetrics)
   sb2_i18n.load(nil)   -- player property sb2_language -> default z sb2_i18n.config
   applyLanguage()
 
@@ -1053,6 +1116,15 @@ function toggleChanged()
   render()
 end
 
+-- Prepinac Rozpis (Trh): nasobitele ceny namiesto hlavneho dovodu, vzorec a legenda v poznamke; bez requestu
+function toggleBreakdown()
+  breakdown_on = not breakdown_on
+  setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
+  applyColumnHeaders()
+  if current_view == "market" then setText("formulaLabel", marketNote()) end
+  render()
+end
+
 function cycleLanguage()
   sb2_i18n.setLanguage(sb2_i18n.nextLanguage())
   applyLanguage()
@@ -1100,7 +1172,7 @@ function facSelected()
   local index = tonumber(widget.getData("facArea.facList." .. selected))
   local line = index and fac_lines[index] or nil
   if line == nil then return end
-  setText("reasonLabel", line.reason and (line.text .. "  |  " .. line.reason) or line.text)
+  setText("reasonLabel", line.reason and (line.text .. "\n" .. line.reason) or line.text)
 end
 
 function rowSelected()
@@ -1116,12 +1188,24 @@ function rowSelected()
   end
   local row = index and shown_rows[index] or nil
   if row == nil then return end
-  local lines = sb2_market_view.reasonLines(row.top_reasons, reason_labels, ui.reasonFormat, faction_labels, T)
-  local pressure = sb2_market_view.pressureLine(row, T)   -- "Hracsky tlak: +N % (meno)" (docs/player-trade-loop.md 4.3)
-  if pressure ~= nil then table.insert(lines, 1, pressure) end
-  if #lines == 0 then
-    setText("reasonLabel", row.item .. ": " .. T("market.noReasons"))
-  else
-    setText("reasonLabel", row.item .. ": " .. table.concat(lines, "  |  "))
+  -- detail: hlavicka (nazov, cena, zaklad, zmena) + jeden riadok na dovod, percento v stlpci vpravo zarovnane;
+  -- hracsky tlak je zluceny do dovodov s menom hraca (docs/player-trade-loop.md 4.3, KI-018)
+  local reasons = shown_reasons[index] or sb2_market_view.detailReasons(row, reason_labels, faction_labels, T)
+  local th = T("num.thousands")
+  local change = (row.base and row.base > 0) and ((row.final - row.base) / row.base * 100) or 0
+  local title = T("market.detailHeader", sb2_market_view.fitText(itemName(row.item), ui.itemPx, metrics),
+    sb2_market_view.formatInt(row.final, th), sb2_market_view.formatInt(row.base, th),
+    sb2_market_view.colorize(sb2_market_view.formatPct(change, T, true), sb2_util.round(change), ui.colors))
+  local n = ui.detailRows
+  local shown = #reasons > n and (n - 1) or #reasons
+  local lines = {}
+  for k = 1, shown do
+    local r = reasons[k]
+    lines[k] = { pct = sb2_market_view.colorize(sb2_market_view.formatPct(r.delta_pct, T, true), r.delta_pct, ui.colors),
+      text = sb2_market_view.fitText(r.text, ui.detailTextPx, metrics) }
   end
+  if #reasons > n then lines[n] = { pct = "", text = ui.colors.flat .. T("market.moreReasons", #reasons - shown) .. "^reset;" } end
+  if #reasons == 0 then lines[1] = { pct = "", text = T("market.noReasons") } end
+  setText("reasonLabel", "")
+  setDetail(sb2_market_view.fitText(title, ui.detailTitlePx, metrics), lines)
 end

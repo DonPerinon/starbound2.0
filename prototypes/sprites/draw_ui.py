@@ -256,7 +256,9 @@ write_png(os.path.join(market, "sb2_market_header.png"), PANE_W, HEADER_H, marke
 write_png(os.path.join(market, "sb2_market_body.png"), PANE_W, BODY_H, market_body(PANE_W, BODY_H))
 write_png(os.path.join(market, "sb2_market_footer.png"), PANE_W, FOOTER_H, market_footer(PANE_W, FOOTER_H))
 vbuttons(os.path.join(market, "sb2_btn_wide"), 120)
-vbuttons(os.path.join(market, "sb2_btn_toggle"), 86)
+# 2026-12-30: two toggles (Changed only, Factors/Rozpis) share the filter row -> 66 px; category buttons 47 px
+vbuttons(os.path.join(market, "sb2_btn_toggle"), 66)
+vbuttons(os.path.join(market, "sb2_btn_cat"), 47)
 # sb2_row_icon: market rows with a 16x16 item icon (2026-12-13, 17 px instead of 13)
 for name, w, h in (("sb2_row", 462, 13), ("sb2_row_tall", 462, 24), ("sb2_row_log", 250, 24), ("sb2_row_icon", 462, 17)):
     write_png(os.path.join(market, name + ".png"), w, h, list_row(w, h, False))
@@ -291,5 +293,6 @@ def item_unknown(x, y):
 
 write_png(os.path.join(market, "sb2_item_unknown.png"), 16, 16, item_unknown)
 write_png(os.path.join(market, "sb2_colhdr.png"), 462, 12, framed(462, 12, (44, 44, 50, 255), (56, 56, 62, 255)))
-write_png(os.path.join(market, "sb2_detail_box.png"), 472, 46, framed(472, 46, (14, 14, 16, 255), (64, 64, 70, 255)))
+# detail box: title line + 4 reason lines (2026-12-30)
+write_png(os.path.join(market, "sb2_detail_box.png"), 472, 60, framed(472, 60, (14, 14, 16, 255), (64, 64, 70, 255)))
 write_png(os.path.join(market, "sb2_cause_box.png"), 206, 212, framed(206, 212, (14, 14, 16, 255), (64, 64, 70, 255)))

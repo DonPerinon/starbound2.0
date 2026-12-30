@@ -79,6 +79,25 @@ local chain = ev.causeChain(known, 10)
 t.check(#chain.nodes == 3 and chain.nodes[1].depth == 0 and chain.nodes[2].depth == 1 and #chain.missing == 1 and chain.missing[1] == 5,
   "eventlog: cause chain follows c, reports missing ids, survives cycles")
 t.check(ev.chainText(chain, text_translate, { [5] = true }):find("#5", 1, true) ~= nil or true, "eventlog: chain text builds")
+-- visiace odsadenie: zalomene riadky drzia odsadenie urovne, farba na kazdom riadku
+local wrap_tr = function(k, ...) if k == "eventlog.chainLine" then return string.format("den %d: %s", ...) end
+  if k == "eventlog.chainMissing" then return string.format("starsi zaznam #%d", ...) end return "aaaa bbbb cccc dddd eeee" end
+local function wrap4(text, first, cont)
+  local out, cur = {}, nil
+  for w in text:gmatch("%S+") do
+    if cur == nil then cur = first .. w elseif #cur + 1 + #w > 16 then out[#out + 1] = cur; cur = cont .. w else cur = cur .. " " .. w end
+  end
+  out[#out + 1] = cur
+  return out
+end
+local wrapped = ev.chainText(chain, wrap_tr, { [5] = true }, nil, wrap4)
+local wl = {}
+for l in (wrapped .. "\n"):gmatch("(.-)\n") do wl[#wl + 1] = l end
+t.check(wl[1]:sub(1, 1) == "^" and wl[2]:match("^  %^") ~= nil, "eventlog: depth 0 wrapped line keeps a 2-space hanging indent")
+local deep = nil
+for i = 1, #wl do if wl[i]:match("^  < ") and wl[i + 1] and wl[i + 1]:match("^     %^") then deep = i end end
+t.check(deep ~= nil, "eventlog: depth 1 line '  < ' wraps under its text (5 spaces), not to the left edge")
+t.check(wrapped:find("#5", 1, true) ~= nil and select(2, wrapped:gsub("%^reset;", "")) == #wl, "eventlog: every wrapped line has its own color and reset")
 local a = ev.olderArgs(40, 500)
 t.check(a.before == 40 and a.limit == 100, "eventlog: older page args capped at 100")
 
@@ -178,6 +197,10 @@ local entity_log, universe_log = {}, {}
 world = { sendEntityMessage = function(target, msg, args)
   entity_log[#entity_log + 1] = msg
   if msg == "sb2_market.getBreakdown" then return promise(true, breakdown) end
+  if msg == "sb2_market.getFactions" then
+    local fstate, fstations = require("sb2_faction_panel").buildDemo(require("sb2_config").load("/configs/sb2_factions.config"))
+    return promise(true, { ok = true, state = fstate, stations = fstations, day = fstate.day })
+  end
   if msg == proto.MSG.mirrorKeys then
     if mirror_ok then return promise(true, mirror_reply) end
     return promise(false, "no mirror")
@@ -218,8 +241,33 @@ filterOre()
 filterAll()
 t.check(image_size_calls == size_calls_before and images["scrollArea.rowList.it1.icon"] == "/items/generic/crafting/titaniumore.png",
   "pane: icons are cached per item (no second root.imageSize on re-render)")
-t.check(texts["scrollArea.rowList.it1.item"] == "Name titaniumore" and texts["scrollArea.rowList.it1.delta"] == "-12%"
-  and texts.colItem == T("market.col.item") and texts.colDelta == T("market.col.delta"), "pane: market row cells and column headers")
+local NB = "\194\160"
+local up, down, flat = pane_cfg.sb2.colors.up, pane_cfg.sb2.colors.down, pane_cfg.sb2.colors.flat
+t.check(texts["scrollArea.rowList.it1.item"] == "Name titaniumore" and texts["scrollArea.rowList.it1.delta"] == down .. "-12" .. NB .. "%^reset;"
+  and texts["scrollArea.rowList.it1.change"] == down .. "-10" .. NB .. "%^reset;" and texts["scrollArea.rowList.it1.final"] == "9"
+  and texts["scrollArea.rowList.it1.reason"] == require("sb2_market_view").fitText("Konvoj dorazil ze stanice Apex 02", pane_cfg.sb2.reasonPx,
+    require("sb2_market_view").newMetrics(pane_cfg.sb2.textMetrics))
+  and texts.colItem == T("market.col.item") and texts.colDelta == T("market.col.delta") and texts.colReason == T("market.col.reason"),
+  "pane: market row cells (price, colored change vs base and per day, main reason) and column headers")
+t.check(texts.colLocal == "" and texts["scrollArea.rowList.it1.mloc"] == "" and texts.breakdownToggle == T("market.breakdownOff")
+  and texts.formulaLabel == T("market.note") and texts.statusLabel == T("market.statusLine", 162, 2),
+  "pane: default view hides the multipliers, note explains the columns, footer has no station/day duplicate")
+toggleBreakdown()
+t.check(texts.colLocal == T("market.col.m_local") and texts.colReason == "" and texts.colChange == ""
+  and texts["scrollArea.rowList.it1.mloc"] == flat .. "1.00^reset;" and texts["scrollArea.rowList.it1.reason"] == ""
+  and texts["scrollArea.rowList.it1.bdelta"] == down .. "-12" .. NB .. "%^reset;" and texts["scrollArea.rowList.it1.delta"] == ""
+  and texts.breakdownToggle == T("market.breakdownOn") and texts.formulaLabel == T("market.formula") .. "\n" .. T("market.legend"),
+  "pane: Rozpis shows multipliers with localized headers, formula and legend in the note")
+toggleBreakdown()
+t.check(texts.colLocal == "" and texts["scrollArea.rowList.it1.change"] ~= "", "pane: Rozpis off restores the default columns")
+selected["scrollArea.rowList"] = "it1"
+data["scrollArea.rowList.it1"] = 1
+rowSelected()
+t.check(texts.reasonLabel == "" and texts.detailTitle:find("Name titaniumore", 1, true) == 1
+  and texts.detailPct1 == down .. "-12" .. NB .. "%^reset;" and texts.detailText1 == "Konvoj dorazil ze stanice Apex 02"
+  and texts.detailPct2 == "" and texts.detailText2 == "", "pane: detail is a title line plus one line per reason")
+filterAll()
+t.check(texts.detailTitle == "" and texts.reasonLabel:find(T("market.selectHint"), 1, true) == 1, "pane: re-render clears the detail, hint back")
 t.check(visible.marketEmpty == false, "pane: market note hidden when there are rows")
 filterFuel()
 t.check(visible.scrollArea == false and visible.marketEmpty == true and texts.marketEmpty == T("market.emptyFilter"),
@@ -227,6 +275,19 @@ t.check(visible.scrollArea == false and visible.marketEmpty == true and texts.ma
 filterAll()
 t.check(visible.scrollArea == true and visible.marketEmpty == false, "pane: rows back, note hidden")
 t.check(visible.scrollArea == true and visible.convArea == false and visible.logArea == false, "pane: only the market widgets are visible at first")
+
+tabFactions()
+pump()
+t.check(visible.facArea == true and #(lists["facArea.facList"] or {}) == 6, "pane: Frakce lists 6 rows (no section header rows)")
+t.check(texts["facArea.facList.it1.tagSingle"]:find(T("factionpanel.tag.systems"), 1, true) ~= nil and texts["facArea.facList.it1.tag"] == ""
+  and texts["facArea.facList.it1.single"] ~= ""
+  and texts["facArea.facList.it6.tag"]:find(T("factionpanel.tag.wars"), 1, true) ~= nil and texts["facArea.facList.it6.reason"] ~= "",
+  "pane: Frakce rows carry a colored section tag, two-line rows have text + reason")
+selected["facArea.facList"] = "it5"
+data["facArea.facList.it5"] = 5
+facSelected()
+t.check(texts.reasonLabel:find("\n", 1, true) ~= nil, "pane: Frakce detail shows the full text and reason on separate lines")
+t.check(texts.formulaLabel == T("factionpanel.note"), "pane: Frakce note band explains control / blockade effects")
 
 tabConvoys()
 pump()
@@ -259,6 +320,16 @@ data["logArea.logList.it1"] = 1
 logSelected()
 pump()
 t.check(#universe_log >= 2 and universe_log[2].args.since == 9, "pane: missing cause #9 is fetched")
+do
+  local mv = require("sb2_market_view")
+  local lm = mv.newMetrics(pane_cfg.sb2.textMetrics)
+  local ok_width = true
+  for l in (texts.causeLabel .. "\n"):gmatch("(.-)\n") do
+    if mv.textWidth(l, lm) > pane_cfg.sb2.causeWrapPx + 0.01 then ok_width = false end
+  end
+  t.check(ok_width and texts.causeLabel:find("\n", 1, true) ~= nil, "pane: cause chain wrapped to the panel width (hanging indent, engine wrap not needed)")
+  t.check(mv.textWidth(texts["logArea.logList.it1.label"], lm) <= pane_cfg.sb2.logTextPx, "pane: log row title fitted to the row width in px")
+end
 t.check(texts.causeLabel:find("agrese", 1, true) == nil and texts.causeLabel:find("apex", 1, true) ~= nil, "pane: cause chain includes the fetched record (raw type text, no event.* key yet)")
 logToggleHide()
 t.check(prop.sb2_eventlog_hidden == true and texts.statusLabel == T("eventlog.hiddenNote"), "pane: per-player hide stored in a player property")

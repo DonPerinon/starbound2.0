@@ -1,5 +1,6 @@
 """Tests for tools/render_pane_preview.py using a tiny pane in a temp dir (no game assets needed).
 Run: python tools/test_render_pane_preview.py"""
+import importlib.util
 import json
 import os
 import sys
@@ -142,6 +143,49 @@ class PanePreviewTest(unittest.TestCase):
     def test_color_codes(self):
         runs = rpp.parse_runs("a^red;b^reset;c^#00ff00;d", (1, 2, 3))
         self.assertEqual(runs, [("a", (1, 2, 3)), ("b", rpp.NAMED_COLORS["red"]), ("c", (1, 2, 3)), ("d", (0, 255, 0))])
+
+    def test_composite_texts(self):
+        t = rpp.Texts({"num.pct": "%s\u00a0%%", "a.b": "x %s y", "c": "C"})
+        self.assertEqual(t.resolve(["^red;", {"key": "num.pct", "args": ["+30"]}, "^reset; ", "@c"]), "^red;+30\u00a0%^reset; C")
+        self.assertEqual(t.resolve({"key": "a.b", "args": [["<", "@c", ">"]]}), "x <C> y")
+        self.assertEqual(t.resolve({"key": "a.b", "args": ["@c"]}), "x C y")
+        self.assertEqual(t.missing, [])
+
+    def test_fit_wrap_texts(self):
+        m = rpp.Metrics({"default": 5, "slack": 1.0, "ellipsis": "..", "widths": [[2, "il.,"], [2.5, " \u00a0"]]})
+        t = rpp.Texts({"k": "hello %s"}, m)
+        self.assertEqual(t.resolve({"fit": "short", "px": 50}), "short")
+        cut = t.resolve({"fit": {"key": "k", "args": ["world and more"]}, "px": 40})
+        self.assertTrue(cut.endswith("..") and m.width(cut) <= 40)
+        wrapped = t.resolve({"wrap": "aaaa bbbb cccc dddd", "px": 50, "first": "  < ", "cont": "     ", "color": "^gray;"})
+        lines = wrapped.split("\n")
+        self.assertTrue(lines[0].startswith("  < ^gray;") and lines[1].startswith("     ^gray;"))
+        self.assertTrue(all(line.endswith("^reset;") for line in lines))
+        self.assertEqual(t.resolve({"join": ["a", "@k"], "sep": "|"}), "a|hello %s")
+        self.assertEqual(len(m.wrap("x\u00a0%", 100)), 1)                      # U+00A0 does not break (like Lua %S+)
+        with self.assertRaises(ValueError):
+            rpp.Texts({}).resolve({"fit": "x", "px": 1})
+
+    @unittest.skipUnless(importlib.util.find_spec("lupa"), "lupa not installed")
+    def test_metrics_match_lua(self):
+        """Preview fit/wrap = pane Lua (sb2_market_view) with the real glyph table, so previews show the game cut."""
+        import lupa.lua51 as lupa51
+        repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cfg = rpp.load_json(os.path.join(repo, "mod/objects/sb2_market/sb2_market_pane.config"))["sb2"]["textMetrics"]
+        rt = lupa51.LuaRuntime(unpack_returned_tuples=True)
+        rt.execute('package.path = "%s/mod/scripts/?.lua;" .. package.path' % repo.replace("\\", "/"))
+        view = rt.eval('require("sb2_market_view")')
+        lm = view.newMetrics(rt.table_from(cfg, recursive=True))
+        pm = rpp.Metrics(cfg)
+        samples = ["Nedostatek: Lékárnička na stanici Fenrir hub (index nabídky 0.29)",
+                   "Boss Major Kruul poražen (velitel, úroveň 4, 3 hráči)", "^#ff6056;+30\u00a0%^reset; Blokáda Apex",
+                   "Žluťoučký kůň úpěl ďábelské ódy", "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"]
+        for s in samples:
+            for px in (60, 124, 186, 234):
+                self.assertEqual(pm.fit(s, px), view.fitText(s, px, lm), "fit %r %d" % (s, px))
+                lua_lines = view.wrapText(s, px, lm, "    < ", "      ")
+                self.assertEqual(pm.wrap(s, px, "    < ", "      "), [lua_lines[i + 1] for i in range(len(lua_lines))],
+                                 "wrap %r %d" % (s, px))
 
     def test_comments_in_json(self):
         self.assertEqual(rpp.strip_comments('{"a": "//x", /* c */ "b": 1} // tail'), '{"a": "//x",  "b": 1} ')

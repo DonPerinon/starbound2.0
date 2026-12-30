@@ -31,7 +31,13 @@ Scenario file (JSON):
                      "images": { "widget": "/path.png" },      image / button base override
                      "lists": { "scrollArea.rowList": [ {"label": "text", "icon": {"image": "/p.png", "scale": 0.5}} ] },
                      "selected": { "scrollArea.rowList": 0 } } ] }
-  A text is a literal string, "@lang.key" or {"key": ..., "args": [...]} (printf like Lua).
+  A text is a literal string, "@lang.key", {"key": ..., "args": [...]} (printf like Lua) or a list of
+  texts joined together (["^#ff6056;", {"key": "num.pct", "args": ["+30"]}, "^reset;"]); args may be texts too.
+  With "textMetrics": ["sb2", "textMetrics"] in the scenario file (path in the pane config) two more forms
+  mirror the pane Lua (sb2_market_view.fitText / wrapText, same glyph table):
+    {"fit": text, "px": 140}                                   cut to px, ends with the ellipsis
+    {"wrap": text, "px": 186, "first": "  < ", "cont": "     ", "color": "^gray;"}   hanging indent, colour per line
+    {"join": [text, ...], "sep": "\n"}                         parts joined with sep (sep is a text too)
 
 Usage (Pillow needed; run without -I so the user site-packages load):
   python tools/render_pane_preview.py prototypes/pane_preview/sb2_market_scenarios.json
@@ -124,14 +130,97 @@ def lua_format(fmt, args):
         return fmt + " " + " ".join(str(a) for a in args)
 
 
+class Metrics:
+    """Glyph width table of the pane (sb2.textMetrics); same algorithm as sb2_market_view.fitText/wrapText."""
+    CODE = re.compile(r"\^[^;^]*;")
+
+    def __init__(self, cfg):
+        if not isinstance(cfg, dict) or not isinstance(cfg.get("default"), (int, float)):
+            raise ValueError("textMetrics: default width required")
+        self.default = cfg["default"]
+        self.slack = cfg.get("slack", 1)
+        self.ellipsis = cfg.get("ellipsis", "..")
+        self.map = {}
+        for px, chars in cfg.get("widths", []):
+            for ch in chars:
+                self.map[ch] = px
+
+    def width(self, s):
+        return sum(self.map.get(ch, self.default) for ch in self.CODE.sub("", s)) * self.slack
+
+    def tokens(self, s):
+        out, i = [], 0
+        while i < len(s):
+            m = self.CODE.match(s, i)
+            if m:
+                out.append((m.group(0), 0))
+                i = m.end()
+            else:
+                out.append((s[i], self.map.get(s[i], self.default) * self.slack))
+                i += 1
+        return out
+
+    def fit(self, s, px):
+        if self.width(s) <= px:
+            return s
+        budget, w, parts = px - self.width(self.ellipsis), 0, []
+        for tok, tw in self.tokens(s):
+            if w + tw > budget:
+                break
+            w += tw
+            parts.append(tok)
+        return "".join(parts).rstrip(" \t\n\r\f\v") + self.ellipsis
+
+    def wrap(self, s, px, first="", cont=""):
+        lines, cur, cur_w, has = [], first, self.width(first), False
+        cont_w, space_w = self.width(cont), self.map.get(" ", self.default) * self.slack
+        for word in re.findall(r"[^ \t\n\r\f\v]+", s):   # Lua %S+ (ASCII whitespace, not U+00A0)
+            ww = self.width(word)
+            if has and cur_w + space_w + ww > px:
+                lines.append(cur)
+                cur, cur_w, has = cont, cont_w, False
+            if ww > px - cur_w:
+                for tok, tw in self.tokens(word):
+                    if has and cur_w + tw > px:
+                        lines.append(cur)
+                        cur, cur_w, has = cont, cont_w, False
+                    cur, cur_w, has = cur + tok, cur_w + tw, True
+            else:
+                if has:
+                    cur, cur_w = cur + " ", cur_w + space_w
+                cur, cur_w, has = cur + word, cur_w + ww, True
+        if has or not lines:
+            lines.append(cur)
+        return lines
+
+
 class Texts:
-    def __init__(self, strings):
+    def __init__(self, strings, metrics=None):
         self.strings = strings or {}
+        self.metrics = metrics
         self.missing = []
 
     def resolve(self, value):
+        if isinstance(value, list):     # composite text: parts joined (colour codes + lang keys)
+            return "".join(self.resolve(v) for v in value)
+        if isinstance(value, dict) and ("fit" in value or "wrap" in value):
+            if self.metrics is None:
+                raise ValueError("fit/wrap text needs \"textMetrics\" in the scenario file")
+            if "fit" in value:
+                return self.metrics.fit(self.resolve(value["fit"]), value["px"])
+            out = []
+            color = value.get("color", "")
+            for line in self.metrics.wrap(self.resolve(value["wrap"]), value["px"], value.get("first", ""),
+                                          value.get("cont", "")):
+                m = re.match(r"^( *<? ?)(.*)$", line)
+                out.append(m.group(1) + color + m.group(2) + ("^reset;" if color else ""))
+            return "\n".join(out)
+        if isinstance(value, dict) and "join" in value:
+            return self.resolve(value.get("sep", "")).join(self.resolve(v) for v in value["join"])
         if isinstance(value, dict) and "key" in value:
-            return self.lookup(value["key"], value.get("args", []))
+            args = [self.resolve(a) if isinstance(a, (list, dict)) or (isinstance(a, str) and a.startswith("@"))
+                    else a for a in value.get("args", [])]
+            return self.lookup(value["key"], args)
         if isinstance(value, str) and value.startswith("@"):
             return self.lookup(value[1:], [])
         return "" if value is None else str(value)
@@ -698,6 +787,12 @@ def run(scenario_path, lang="cs", out_dir=None, sheet_path=None, vanilla=DEFAULT
     if spec.get("lang"):
         lang_file = os.path.join(repo, spec["lang"].replace("{lang}", lang))
         strings = load_json(lang_file).get("strings", {})
+    metrics = None
+    if spec.get("textMetrics"):
+        node = pane_cfg
+        for key in spec["textMetrics"]:
+            node = node[key]
+        metrics = Metrics(node)
     mod_root = os.path.join(repo, spec.get("modRoot", "mod"))
     assets = Assets([mod_root, vanilla, fu], os.path.dirname(pane_path))
     fonts = Fonts(os.path.join(vanilla, "hobo.ttf"), text_slack)
@@ -705,7 +800,7 @@ def run(scenario_path, lang="cs", out_dir=None, sheet_path=None, vanilla=DEFAULT
     os.makedirs(out_dir, exist_ok=True)
     results, shots = {}, []
     for sc in spec.get("scenarios", []):
-        texts = Texts(strings)
+        texts = Texts(strings, metrics)
         r = PaneRenderer(pane_cfg, assets, fonts, texts)
         im = r.render(sc, spec.get("common", []), spec.get("commonTexts"), spec.get("commonImages"))
         for key in sorted(set(texts.missing)):

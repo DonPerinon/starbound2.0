@@ -194,19 +194,32 @@ end
 -- Public API (stable)
 -- Text panelu "Proc se to stalo": riadok na uzol, odsadenie podla hlbky, farba pruhu podla zavaznosti
 -- (^colour; tagy Starbound labelu). missing_unknown = mnozina id, ktore sa nepodarilo dotiahnut.
+-- wrap (volitelne): function(text, first_prefix, cont_prefix) -> zoznam riadkov (napr. sb2_market_view.wrapText
+-- s metrikou fontu); zalomene riadky drzia odsadenie urovne (visiace odsadenie), farba sa da na kazdy riadok.
+-- Bez wrap jeden riadok na uzol (zalomi engine podla wrapWidth, bez odsadenia).
 local SEV_COLOR = { "^gray;", "^yellow;", "^red;" }
-function sb2_eventlog_view.chainText(chain, translate, unresolved, format_args)
+function sb2_eventlog_view.chainText(chain, translate, unresolved, format_args, wrap)
   local lines = {}
+  local function add(depth, color, text)
+    local indent = string.rep("  ", depth)
+    local first = indent .. (depth > 0 and "< " or "")
+    local cont = indent .. (depth > 0 and "   " or "  ")
+    local parts = wrap and wrap(text, first, cont) or { first .. text }
+    for k = 1, #parts do
+      -- odsadenie pred farbou (medzery farbu nepotrebuju), farba na kazdom riadku zvlast
+      local lead, rest = string.match(parts[k], "^( *<? ?)(.*)$")
+      lines[#lines + 1] = lead .. color .. rest .. "^reset;"
+    end
+  end
   for i = 1, #chain.nodes do
     local node = chain.nodes[i]
     local f = sb2_eventlog_view.formatRecord(node.rec, translate, format_args)
-    lines[#lines + 1] = string.rep("  ", node.depth) .. (node.depth > 0 and "< " or "")
-      .. SEV_COLOR[node.rec.s] .. translate("eventlog.chainLine", f.day, f.text) .. "^reset;"
+    add(node.depth, SEV_COLOR[node.rec.s], translate("eventlog.chainLine", f.day, f.text))
   end
   for i = 1, #chain.missing do
     local id = chain.missing[i]
     if unresolved ~= nil and unresolved[id] then
-      lines[#lines + 1] = "  < ^gray;" .. translate("eventlog.chainMissing", id) .. "^reset;"
+      add(1, "^gray;", translate("eventlog.chainMissing", id))
     end
   end
   return table.concat(lines, "\n")

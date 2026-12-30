@@ -101,5 +101,29 @@ function sb2_faction_panel.toLines(view, translate)
   return lines
 end
 
+-- Public API (stable)
+-- Riadky listu terminalu bez riadkov hlavicky (2026-12-30): sekcia je stitok na zaciatku riadku
+-- ("BLOKADY  Apex blokuje ..."), pocty su v patke. List v Starbounde ma pevnu vysku riadku
+-- (memberSize), takze hlavicka sekcie by zabrala cely dvojriadkovy riadok.
+-- Vrati { { kind, section = "systems"|"blockades"|"wars", tag, text, reason|nil } }; kind ako toLines
+-- (bez "header"). tag = translate("factionpanel.tag.<sekcia>").
+function sb2_faction_panel.toRows(view, translate)
+  local lines = sb2_faction_panel.toLines(view, translate)
+  local names = { "systems", "blockades", "wars" }
+  local rows, section = {}, 0
+  for i = 1, #lines do
+    local l = lines[i]
+    if l.kind == "header" then
+      section = section + 1
+    else
+      local name = names[section]
+      sb2_util.require(name ~= nil, "faction panel: row before the first section header")
+      rows[#rows + 1] = { kind = l.kind, section = name, tag = translate("factionpanel.tag." .. name),
+        text = l.text, reason = l.reason }
+    end
+  end
+  return rows
+end
+
 _G["sb2_faction_panel"] = sb2_faction_panel
 return sb2_faction_panel

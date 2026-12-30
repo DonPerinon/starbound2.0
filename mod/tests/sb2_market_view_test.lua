@@ -112,4 +112,55 @@ t.check(station.resolveStationId("", "InstanceWorld:outpost:-:-") == "InstanceWo
 t.expectError(function() station.resolveStationId(nil, nil) end, "neither", "no id at all errors")
 t.check(station.systemKey({ 12, 34, 5 }) == "system_12_34_5" and station.systemKey(nil) == "system_unknown", "system key from coords")
 
+-- ---- citatelnost terminalu: metrika fontu, orezanie, zalomenie, cisla, farby, detail (2026-12-30) ----
+local pane_ui = SB2_TEST_CONFIGS["/objects/sb2_market/sb2_market_pane.config"].sb2
+local m = view.newMetrics(pane_ui.textMetrics)
+t.check(math.abs(view.textWidth("il", m) - 4 * m.slack) < 1e-9 and math.abs(view.textWidth("^red;mW^reset;", m) - 12 * m.slack) < 1e-9,
+  "textWidth: per-glyph widths, color codes have no width")
+t.check(math.abs(view.textWidth("ěď", m) - (5.33 + 6.67) * m.slack) < 1e-9, "textWidth: UTF-8 glyphs from the table")
+t.check(view.fitText("short", 100, m) == "short", "fitText: text that fits is unchanged")
+local cut = view.fitText("Nedostatek: Lékárnička na stanici Fenrir hub", 80, m)
+t.check(cut:sub(-2) == ".." and view.textWidth(cut, m) <= 80 and #cut < 40, "fitText: cut to the pixel budget, ends with ..")
+t.check(view.fitText("^red;abcdefghijklmnopqrstuvwxyz^reset;", 40, m):sub(1, 5) == "^red;", "fitText: color code kept")
+t.expectError(function() view.newMetrics({ widths = {} }) end, "default", "newMetrics: missing default is an error")
+t.expectError(function() view.newMetrics({ default = 5, widths = { { "x", 2 } } }) end, "entry", "newMetrics: bad entry is an error")
+local wl = view.wrapText("den 165: Nedostatek: Lékárnička na stanici Fenrir hub (index nabídky 0.29)", 120, m, "    < ", "      ")
+t.check(#wl >= 2 and wl[1]:sub(1, 6) == "    < " and wl[2]:sub(1, 6) == "      " and wl[2]:sub(7, 7) ~= " ", "wrapText: hanging indent on wrapped lines")
+for i = 1, #wl do t.check(view.textWidth(wl[i], m) <= 120, "wrapText: line " .. i .. " fits") end
+t.check(table.concat(view.wrapText("a b", 100, m), "|") == "a b" and #view.wrapText("", 100, m) == 1, "wrapText: short text and empty text")
+local long = view.wrapText("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", 50, m)
+t.check(#long > 1 and view.textWidth(long[1], m) <= 50, "wrapText: a word longer than the line is split")
+t.check(view.formatInt(125000, " ") == "125 000" and view.formatInt(999, ",") == "999" and view.formatInt(1200, ",") == "1,200"
+  and view.formatInt(-1234567, ".") == "-1.234.567" and view.formatInt(12.6, " ") == "13", "formatInt: thousands separator")
+local function tr(key, ...) return string.format(({ ["num.pct"] = "%s %%", ["market.pressureReason"] = "Tlak (%s)", ["market.noReasons"] = "-" })[key] or key, ...) end
+t.check(view.formatPct(30, tr, true) == "+30 %" and view.formatPct(-4, tr, true) == "-4 %" and view.formatPct(0, tr, true) == "0 %",
+  "formatPct: sign, zero unsigned")
+local colors = { up = "^U;", down = "^D;", flat = "^F;" }
+t.check(view.colorize("x", 1, colors) == "^U;x^reset;" and view.colorize("x", -1, colors) == "^D;x^reset;"
+  and view.colorize("x", 0, colors) == "^F;x^reset;" and view.colorize("x", 0, { up = "", down = "" }) == "x",
+  "colorize: red = up, green = down, flat neutral")
+-- detail: hracsky tlak zluceny (bez duplicitneho riadku), meno v zatvorke
+local prow = { item = "titaniumore", base = 120, final = 189, p_pressure = 0.04, pressure_player = "Gamma", top_reasons = {
+  { label = "blockade_apex", delta_pct = 30 }, { label = "player_pressure", delta_pct = 4 }, { label = "jitter", delta_pct = 1 } } }
+local dr = view.detailReasons(prow, reasons_cfg.labels, sb2_i18n.section("faction"), tr)
+t.check(#dr == 3 and dr[2].text == "Tlak (Gamma)" and dr[2].delta_pct == 4, "detailReasons: player pressure merged with the player name")
+prow.top_reasons = { { label = "blockade_apex", delta_pct = 30 }, { label = "trade_flow", delta_pct = -12 }, { label = "war", delta_pct = 8 } }
+dr = view.detailReasons(prow, reasons_cfg.labels, sb2_i18n.section("faction"), tr)
+t.check(#dr == 4 and dr[1].delta_pct == 30 and dr[2].delta_pct == -12 and dr[4].text == "Tlak (Gamma)",
+  "detailReasons: pressure outside the top reasons is added, sorted by |delta|")
+prow.pressure_player = nil
+dr = view.detailReasons(prow, reasons_cfg.labels, {}, tr)
+t.check(dr[4].text == reasons_cfg.labels.player_pressure, "detailReasons: unknown player -> generic label")
+t.check(#view.detailReasons({ top_reasons = {} }, reasons_cfg.labels, {}, tr) == 0, "detailReasons: no reasons")
+t.expectError(function() view.detailReasons(prow, reasons_cfg.labels, {}) end, "translate", "detailReasons: translate required")
+local cells = view.marketCells({ item = "x", base = 12500, final = 125000, delta_pct = -3, m_local = 1.18, a_regional = 0.3,
+  m_global = 1, p_pressure = -0.05 }, { translate = tr, metrics = m, colors = colors, thousands = " ",
+  name = "Žluťoučký kůň úpěl ďábelské ódy", name_px = 80, reason_text = "Blokáda Apex" })
+t.check(cells.final == "125 000" and cells.base == "12 500" and cells.change == "^U;+900 %^reset;" and cells.delta == "^D;-3 %^reset;"
+  and cells.mloc == "^U;1.18^reset;" and cells.areg == "^U;+30 %^reset;" and cells.mglob == "^F;1.00^reset;"
+  and cells.press == "^D;-5 %^reset;" and cells.reason == "Blokáda Apex" and cells.name:sub(-2) == "..",
+  "marketCells: thousands, colored change vs base / per day / factors, truncated name")
+t.check(view.marketCells({ item = "y", base = 10, final = 10, delta_pct = 0, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0 },
+  { translate = tr, metrics = m, colors = colors }).reason == "-", "marketCells: no reason -> '-'")
+
 t.finish()

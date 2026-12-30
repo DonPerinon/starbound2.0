@@ -32,11 +32,17 @@ for _, lang in ipairs({ "en", "sk", "cs" }) do
     t.check(not string.find(lines[i].text, "factionpanel.", 1, true) and not string.find(lines[i].text, "factionview.", 1, true),
       lang .. ": line " .. i .. " translated")
   end
+  local rows = panel.toRows(r, i18n.t)
+  t.check(#rows == 6 and rows[1].section == "systems" and rows[5].section == "blockades" and rows[6].section == "wars"
+    and rows[5].reason ~= nil and rows[6].tag == i18n.t("factionpanel.tag.wars") and not rows[1].tag:find("factionpanel.", 1, true),
+    lang .. ": toRows drops the header rows, section is a tag on each row")
 end
 
 i18n.reset(); i18n.load("en")
 local empty = view.build(fs.new(1, fcfg), {}, 1, fcfg, vcfg, i18n.t)
 local el = panel.toLines(empty, i18n.t)
 t.check(#el == 6 and el[2].kind == "empty" and el[2].text == "none", "empty state shows 'none' per section (got " .. tostring(el[2].text) .. ")")
+local er = panel.toRows(empty, i18n.t)
+t.check(#er == 3 and er[1].kind == "empty" and er[3].tag == "WARS", "toRows: empty sections keep one 'none' row with the tag")
 t.expectError(function() panel.toLines({}, i18n.t) end, "bad view", "bad view rejected")
 t.finish()
