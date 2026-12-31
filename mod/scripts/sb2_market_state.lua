@@ -61,6 +61,12 @@ function sb2_market_state.validate(state)
     sb2_util.require(type(item.local_modifiers) == "table", "validate: item " .. name .. " has no local_modifiers")
   end
   -- aditivne polia (M5 groundwork, bez bumpu schemy): chybaju = OK, zly typ = chyba
+  sb2_util.require(state.contract_watch == nil or type(state.contract_watch) == "table", "validate: contract_watch must be a list")
+  for i = 1, #(state.contract_watch or {}) do
+    local w = state.contract_watch[i]
+    sb2_util.require(type(w) == "table" and type(w.id) == "string" and type(w.item) == "string"
+      and type(w.expires_day) == "number", "validate: contract_watch #" .. i .. " is malformed")
+  end
   sb2_util.require(state.delivered_ids == nil or type(state.delivered_ids) == "table", "validate: delivered_ids must be a list")
   for i = 1, #(state.delivered_ids or {}) do
     sb2_util.require(type(state.delivered_ids[i]) == "string", "validate: delivered_ids must contain strings")
@@ -310,6 +316,37 @@ local function _applyEvent(state, event)
   else
     error("[SB2] unknown pending event type: " .. tostring(event.type))
   end
+end
+
+-- Public API (stable)
+-- Otvorene zmluvy stanice (aditivne pole, max 4; merchant hook z neho skryva item). Vrati true ak sa zmenili.
+function sb2_market_state.setContractWatch(state, list)
+  sb2_util.require(type(list) == "table", "setContractWatch: list required")
+  local function sig(l)
+    local out = {}
+    for i = 1, #(l or {}) do
+      out[i] = tostring(l[i].id) .. ":" .. tostring(l[i].item) .. ":" .. tostring(l[i].expires_day) .. ":" .. tostring(l[i].hide)
+    end
+    return table.concat(out, ",")
+  end
+  local changed = sig(list) ~= sig(state.contract_watch)
+  local copy = {}
+  for i = 1, #list do
+    local w = list[i]
+    copy[i] = { id = w.id, item = w.item, posted_day = w.posted_day, expires_day = w.expires_day, hide = w.hide == true }
+  end
+  state.contract_watch = copy
+  return changed
+end
+
+-- Public API (stable): mnozina itemov skrytych u obchodnikov (otvorene zmluvy s hide), prazdna = {}
+function sb2_market_state.hiddenItems(state, day)
+  local out = {}
+  for i = 1, #(state.contract_watch or {}) do
+    local w = state.contract_watch[i]
+    if w.hide and day < w.expires_day then out[w.item] = true end
+  end
+  return out
 end
 
 -- Public API (stable)

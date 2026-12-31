@@ -92,7 +92,7 @@ local function _isInt(v) return type(v) == "number" and v == math.floor(v) and v
 -- ponechat). Ceny stanic: `s/<id>.p` = availability per kategoria (1.0 = normal, < 1 = nedostatok; denny krok a dorucenia).
 -- Volitelny treti argument `event_log` (sb2_event_log instancia): pridava `l/<n>` (poslednych mirror_tail
 -- zaznamov s mirror = true) a `lm` = { last, disabled } (docs/event-log.md 6.2).
-function sb2_mirror.collect(universe, faction, event_log)
+function sb2_mirror.collect(universe, faction, event_log, extra)
   sb2_util.require(type(universe) == "table" and type(universe.known_stations) == "table",
     "mirror.collect: universe state required")
   sb2_util.require(type(faction) == "table" and type(faction.influence) == "table"
@@ -135,6 +135,7 @@ function sb2_mirror.collect(universe, faction, event_log)
     for i = 1, #tail do e["l/" .. tail[i].n] = sb2_util.deepCopy(tail[i]) end
     e["lm"] = event_log:mirrorMeta()
   end
+  for k, v in pairs(extra or {}) do e[k] = v end  -- zmluvy `k/<id>` (sb2_contract_view.mirrorEntries)
   return e
 end
 

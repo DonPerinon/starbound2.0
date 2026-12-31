@@ -107,6 +107,10 @@ function sb2_economy_day.validateContext(ctx)
   -- (pred FIS), afterFaction(day, universe, faction_state, applied) -> hook eventy|nil (po FIS); volane ako metody (self = ctx.bounty)
   sb2_util.require(ctx.bounty == nil or (type(ctx.bounty) == "table" and type(ctx.bounty.beforeFaction) == "function"
     and type(ctx.bounty.afterFaction) == "function"), "ctx.bounty needs beforeFaction and afterFaction functions")
+  -- Zmluvy na dodavky (docs/delivery-contracts.md): rovnaky tvar ako ctx.bounty + watchFor(station_id)
+  sb2_util.require(ctx.contracts == nil or (type(ctx.contracts) == "table" and type(ctx.contracts.beforeFaction) == "function"
+    and type(ctx.contracts.afterFaction) == "function" and type(ctx.contracts.watchFor) == "function"),
+    "ctx.contracts needs beforeFaction, afterFaction and watchFor functions")
   sb2_util.require(ctx.notable_cfg == nil or (type(ctx.notable_cfg) == "table"
     and type(ctx.notable_cfg.price_shock_pct) == "number" and type(ctx.notable_cfg.player_pressure_pct) == "number"
     and type(ctx.notable_cfg.max_notable) == "number"), "ctx.notable_cfg needs price_shock_pct, player_pressure_pct, max_notable")
@@ -233,6 +237,26 @@ local function _factionContext(universe, faction_state, day, ctx)
   return { stations = stations, trade_presence = presence }
 end
 
+-- Internal: external reporty bounty a zmluv v pevnom poradi (bounty prve)
+local function _mergeExternal(a, b)
+  if a == nil then return b end
+  if b == nil then return a end
+  local reports = {}
+  for _, list in ipairs({ a.reports or {}, b.reports or {} }) do
+    for i = 1, #list do reports[#reports + 1] = list[i] end
+  end
+  return { reports = reports }
+end
+
+-- Public API (stable)
+-- Cenovy event do hook-inboxu jednej stanice (dodavka zmluvy); dorucenie ide beznou cestou prepare/commit.
+function sb2_economy_day.addHookEvent(universe, station_id, ev, ctx)
+  _ensureUniverse(universe)
+  sb2_util.require(type(ev) == "table" and type(ev.type) == "string" and type(ev.day) == "number",
+    "addHookEvent: event needs type and day")
+  _hookInboxAdd(universe, station_id, sb2_util.deepCopy(ev), ctx)
+end
+
 -- Public API (stable)
 -- Universe krok pre cielovy den `target_day` (cele cislo, z dayFromClock). Poradie
 -- za kazdy den d v okne: (1) trade flow: refresh konvojov + scheduleDay (inbox eventy),
@@ -282,6 +306,11 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       local bok, bres = pcall(ctx.bounty.beforeFaction, ctx.bounty, d, universe, faction_state)
       if bok then external = bres else _log(ctx, "error: bounty effects step failed on day " .. d .. ": " .. tostring(bres)) end
     end
+    if ctx.contracts ~= nil then
+      local cok, cres = pcall(ctx.contracts.beforeFaction, ctx.contracts, d, universe, faction_state)
+      if cok then external = _mergeExternal(external, cres)
+      else _log(ctx, "error: contract effects step failed on day " .. d .. ": " .. tostring(cres)) end
+    end
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
@@ -294,6 +323,12 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       else
         _log(ctx, "error: bounty contracts step failed on day " .. d .. ": " .. tostring(ares))
       end
+    end
+    -- (5) zmluvy na dodavky: za FIS a bounty; nove zmluvy iba v poslednom dni okna
+    if ctx.contracts ~= nil then
+      local cok, cres = pcall(ctx.contracts.afterFaction, ctx.contracts, d, universe, faction_state, applied,
+        { last = d == target_day })
+      if not cok then _log(ctx, "error: contract step failed on day " .. d .. ": " .. tostring(cres)) end
     end
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
@@ -410,7 +445,13 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     if system_key == nil then system_key = sb2_station.systemKey(rec.world_coords) end
     mods = sb2_faction_state.toModifiers(faction_state, system_key, day, ctx.factions)
   end
+  local contracts_open = nil
+  if ctx.contracts ~= nil then
+    local wok, watch = pcall(ctx.contracts.watchFor, ctx.contracts, station_id)
+    if wok then contracts_open = watch else _log(ctx, "error: contract watch failed for " .. station_id .. ": " .. tostring(watch)) end
+  end
   return {
+    contracts_open = contracts_open, contract_rev = contracts_open ~= nil and rec.contract_rev or nil,
     delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
     trade_events = _convoyReasons(universe, _eventsByEid(universe.station_inbox[station_id], trade_eids)),
     hook_events = _eventsByEid(universe.station_event_inbox[station_id], hook_eids),
@@ -496,6 +537,11 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
     if #trade > 0 then sb2_market_state.applyPendingEvents(market_state, day) end
     for i = 1, #hook do sb2_market_state.queueEvent(market_state, hook[i]) end
     out.delivered_trade, out.delivered_events = #trade, #hook
+  end
+  if delivery.contracts_open ~= nil then
+    -- hodnota, nie prirastok: opakovane dorucenie je neskodne
+    out.watch_changed = sb2_market_state.setContractWatch(market_state, delivery.contracts_open) or nil
+    out.contract_rev = delivery.contract_rev
   end
   local mods = delivery.faction_mods or {}
   for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
@@ -629,6 +675,7 @@ function sb2_economy_day.commitDelivery(universe, station_id, delivery_id, resul
   end
   sb2_trade_flow.applySnapshot(universe, station_id, _mergeSnapshot(rec, result.snapshot, ctx), result.day)
   if result.turnover ~= nil then rec.turnover = result.turnover end  -- obrat posledneho aktivneho dna pre FIS
+  if type(result.contract_rev) == "number" then rec.contract_ack = result.contract_rev end
   local routed = 0
   if #(result.outbound_events or {}) > 0 then
     routed = _routeOutbound(universe, rec, sb2_util.deepCopy(result.outbound_events), ctx)

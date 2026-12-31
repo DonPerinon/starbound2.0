@@ -92,6 +92,7 @@ local function handleGetBreakdown()
       station_id = station_id,
       info = config.getParameter("sb2_station_info"),
       day_index = state.day_index,
+      sold_out = sb2_market_state.hiddenItems(state, state.day_index),
       last_recompute_day = state.last_recompute_day,
       rows = sb2_market_state.breakdownRows(state, cfg)
     }

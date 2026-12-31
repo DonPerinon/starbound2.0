@@ -165,7 +165,7 @@ fu.assertPresent = function() return true end
 -- moduly se registruju ako globaly; require("/scripts/x.lua") v panelu ma byt no-op
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
   "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view",
-  "sb2_boss_registry", "sb2_boss_overview_view" }) do
+  "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -410,6 +410,31 @@ t.check(#bad_widgets == 0, "pane: every widget the glue touches exists in the pa
 -- callbacky z configu su globalne funkcie
 for _, name in ipairs(pane_cfg.scriptWidgetCallbacks) do
   t.check(type(_G[name]) == "function", "pane: callback " .. name .. " is a global function")
+end
+
+
+-- ---- zalozka Zakazky ----
+do
+  local reply = { ok = true, day = 12, contracts = { { id = "ct_0001", station_id = "here", item = "titaniumore", category = "ore",
+    quantity = 100, remaining = 80, reserved = 0, unit_reward = 14, ref_price = 10, issuer = "apex", expires_day = 15,
+    seconds_left = 5400, status = "open", why = { key = "contract.why.shortage", params = { category = "ore", pct = 60 } },
+    effects = { price_per_baseline = 0.1, price_max = 0.25, price_days = 3, influence_issuer = 0.02 }, baseline = 100,
+    delivered = 20, contributions = { Gamma = 20 }, convoys = {} } } }
+  universe = { sendServerUniverseMessage = function(msg) universe_log[#universe_log + 1] = msg; return promise(true, reply) end }
+  player.hasCountOfItem = function() return 30 end
+  player.getProperty = function() return nil end
+  package.loaded["/objects/sb2_market/sb2_market_pane.lua"] = nil
+  dofile("./mod/objects/sb2_market/sb2_market_pane.lua")
+  init()
+  update(0.1)
+  tabContracts()
+  for _ = 1, 4 do update(0.1) end
+  t.check(texts["conArea.conList.it1.title"] and texts["conArea.conList.it1.title"]:find("100", 1, true) ~= nil, "contracts tab lists the contract")
+  selected["conArea.conList"] = "it1"
+  conSelected()
+  t.check(texts.conDetail and texts.conDetail:find("Gamma 20", 1, true) ~= nil and visible.conHandIn == true
+    and texts.conHandIn:find("30", 1, true) ~= nil, "contract detail with hand-in button")
+  t.check(#bad_widgets == 0, "contracts tab uses only widgets from the pane config (" .. table.concat(bad_widgets, ",") .. ")")
 end
 
 t.finish()

@@ -1,12 +1,12 @@
 {
   "pane": "mod/objects/sb2_market/sb2_market_pane.config",
   "lang": "mod/configs/lang/{lang}.config",
-  "common": ["close", "tabMarket", "tabFactions", "tabConvoys", "tabLog", "refreshButton", "langButton", "statusLabel"],
+  "common": ["close", "tabMarket", "tabFactions", "tabConvoys", "tabLog", "tabContracts", "refreshButton", "langButton", "statusLabel"],
   "commonTexts": {
     "tabMarket": "@tabs.market",
     "tabFactions": "@tabs.factions",
     "tabConvoys": "@tabs.convoys",
-    "tabLog": "@tabs.log",
+    "tabLog": "@tabs.log", "tabContracts": "@tabs.contracts",
     "refreshButton": "@market.refresh",
     "langButton": {
       "key": "market.language",
@@ -178,7 +178,9 @@
       "images": {"tabLog": "/interface/tabs/tabselected.png", "logBosses": "/interface/buttonactive.png"},
       "texts": {"statusLabel": {"key": "bossov.status", "args": ["25"]}, "logBosses": {"key": "eventlog.filterActive", "args": ["bossové"]}, "formulaLabel": "Poraženo 25 z 25 bossů  |  zabití: 25"},
       "lists": {"bossArea.bossList": [{"name": "Starobylý kanón", "origin": "^green;Frackin' Universe^reset;", "count": "1x", "detail": "poražen: den 121, Gamma", "icon": {"image": "/interface/sb2_bosses/ancientcannon.png"}}, {"name": "Smrtelný obvod", "origin": "^green;Frackin' Universe^reset;", "count": "1x", "detail": "poražen: den 122, Gamma", "icon": {"image": "/interface/sb2_bosses/fatalcircuit.png"}}, {"name": "Matka poptop", "origin": "^green;Frackin' Universe^reset;", "count": "1x", "detail": "poražen: den 123, Gamma", "icon": {"image": "/objects/actionfigure/adultpoptop/adultpoptopAF.png"}}, {"name": "Boss z Letheie", "origin": "^green;Frackin' Universe^reset;", "count": "1x", "detail": "poražen: den 124, Gamma", "icon": {"image": "/interface/sb2_bosses/letheiaboss.png"}}]}
-    }
+    },
+    {"name": "10_contracts", "caption": "Zakazky: seznam, detail s duvodem a predpovedi, tlacitko odevzdat", "subtitle": {"key": "market.subtitle", "args": ["Terramart 01", 162]}, "visibleFrom": [["sb2", "viewWidgets", "contracts"]], "images": {"tabContracts": "/interface/tabs/tabselected.png"}, "texts": {"statusLabel": {"key": "contract.statusLine", "args": [162, 2, 1]}, "formulaLabel": "@contract.note", "conHandIn": {"key": "contract.handIn", "args": [60]}, "conPostTest": "@contract.postTest", "conDetail": {"join": [{"fit": {"key": "contract.why.shortage_blockade", "args": ["@faction.apex", "@event.category.medicine", 72]}, "px": 344}, {"fit": {"key": "contract.card.issuer", "args": ["@faction.floran"]}, "px": 344}, {"fit": {"join": [{"key": "contract.card.effect", "args": [60, -12, 3]}, {"key": "contract.card.influence", "args": ["@faction.floran", "0.6"]}]}, "px": 344}, {"fit": {"key": "contract.card.convoy", "args": [80, 164]}, "px": 344}, {"fit": {"key": "contract.card.delivered", "args": ["Gamma 60"]}, "px": 344}], "sep": "\n"}}, "lists": {"conArea.conList": [{"title": {"fit": {"key": "contract.card.title", "args": ["Fenrir hub", "Obvaz", 200, 140]}, "px": 428}, "sub": {"fit": {"key": "contract.card.sub", "args": [56, 40, 40, {"key": "contract.card.time", "args": [1, 10]}]}, "px": 428}}, {"title": {"fit": {"key": "contract.card.title", "args": ["Terramart 01", "Konzervovane jidlo", 400, 400]}, "px": 428}, "sub": {"fit": {"key": "contract.card.sub", "args": [23, 40, 16, {"key": "contract.card.time", "args": [0, 42]}]}, "px": 428}}, {"title": {"fit": {"key": "contract.card.title", "args": ["Floran 04", "Solidni palivo", 150, 0]}, "px": 428}, "sub": {"fit": {"key": "contract.card.sub", "args": [14, 40, 10, "@contract.status.completed"]}, "px": 428}}]}, "selected": {"conArea.conList": 1}}
   ],
-  "textMetrics": ["sb2", "textMetrics"]
+  "textMetrics": ["sb2", "textMetrics"
+  ]
 }

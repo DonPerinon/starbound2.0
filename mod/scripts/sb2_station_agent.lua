@@ -116,6 +116,10 @@ function sb2_station_agent.handleDeliver(env, args)
     _log(env, "P0 save failed: " .. tostring(werr), "error")
     return { ok = false, reason = "save_failed", detail = tostring(werr) }
   end
+  if result.watch_changed and type(env.bump_rev) == "function" then
+    local bok, berr = pcall(env.bump_rev)  -- obchodnici: zoznam skrytych itemov sa zmenil
+    if not bok then _log(env, "warning: merchant cache revision not bumped: " .. tostring(berr), "warn") end
+  end
   return { ok = true, result = result, bootstrapped = bootstrapped }
 end
 
