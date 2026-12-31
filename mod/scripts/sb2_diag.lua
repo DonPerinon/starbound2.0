@@ -128,6 +128,14 @@ function sb2_diag.status(info, T)
     local kb = type(e.bytes) == "number" and math.ceil(e.bytes / 1024) or "?"
     lines[#lines + 1] = "  " .. T("diag.status.events", tostring(e.count or 0), tostring(e.mode or "?"), tostring(kb))
   end
+  local a = info.almanac
+  if type(a) == "table" then
+    if a.disabled then lines[#lines + 1] = "  " .. T("diag.status.almanacOff")
+    elseif a.pending then lines[#lines + 1] = "  " .. T("diag.status.almanacPending")
+    else
+      lines[#lines + 1] = "  " .. T("diag.status.almanac", a.copy, a.days, a.index, tostring(a.kb), tostring(a.day), tostring(a.rev))
+    end
+  end
   return table.concat(lines, "\n")
 end
 

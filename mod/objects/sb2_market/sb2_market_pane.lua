@@ -44,6 +44,14 @@ require("/scripts/sb2_contract_client.lua")
 require("/scripts/sb2_contract_panel.lua")
 require("/scripts/sb2_price_graph_panel.lua")
 require("/scripts/sb2_power_panel.lua")
+require("/scripts/sb2_storage.lua")
+require("/scripts/sb2_migrations.lua")
+require("/scripts/sb2_station.lua")
+require("/scripts/sb2_pricing.lua")
+require("/scripts/sb2_market_state.lua")
+require("/scripts/sb2_trade_flow.lua")
+require("/scripts/sb2_economy_day.lua")
+require("/scripts/sb2_almanac_panel.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -104,6 +112,7 @@ local contracts = { panel = nil, sold_out = {} }
 local item_catalog = nil      -- sb2_contract_panel.newItemCatalog (nazvy a ikony itemov)
 local requestContracts, safeRenderContracts  -- forward declarations
 local territory = nil         -- pohlad Uzemie v zalozke Frakcie (sb2_power_panel, docs/player-power.md)
+local almanac = nil           -- zalozka Vyhlad (sb2_almanac_panel, docs/galactic-almanac.md)
 local graph = nil             -- graf historie ceny (sb2_price_graph_panel, docs/price-history.md)
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 local STATUS_WIDTH = 80      -- znakov v riadku stavu (patka okna ma jeden riadok, dlhsie id stanic sa skratia)
@@ -232,6 +241,7 @@ local function requestCurrent()
   if current_view == "factions" then requestFactions()
   elseif current_view == "log" then requestLogFirst()
   elseif current_view == "contracts" then requestContracts()
+  elseif current_view == "almanac" then if almanac ~= nil then almanac:request() end
   else requestBreakdown() end   -- market; convoys (zrkadlo nasleduje po breakdowne)
 end
 
@@ -544,6 +554,7 @@ local function applyLanguage()
     or (current_view == "log" and logFooter())
     or (current_view == "factions" and ((territory ~= nil and territory.on) and T("power.note", "") or T("factionpanel.note")))
     or (current_view == "contracts" and T("contract.note"))
+    or (current_view == "almanac" and T("almanac.footer"))
     or marketNote())
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
@@ -555,6 +566,9 @@ local function applyLanguage()
   setText("terrToggle", T((territory ~= nil and territory.on) and "power.button.off" or "power.button.on"))
   setText("advanceDayButton", T("market.advanceDay"))
   setText("companyButton", T("company.button.open"))
+  for widget_name, filter in pairs(ui.almanacButtons) do
+    setText(widget_name, T("almanac.filter." .. filter))
+  end
   setText("repPlus", T("rep.panel.adminPlus"))
   setText("repMinus", T("rep.panel.adminMinus"))
   setText("convHdrId", T("convoy.col.id"))
@@ -1098,6 +1112,12 @@ local function enterView()
   elseif current_view == "contracts" then
     safeRenderContracts()
     requestContracts()
+  elseif current_view == "almanac" then
+    if almanac ~= nil then
+      -- stanica terminalu je z breakdownu; bez neho (zalozka otvorena hned) ho najprv nacitaj
+      if my_station_id == nil then requestBreakdown() end
+      almanac:request()
+    end
   elseif current_view == "convoys" then
     safeRenderConvoys()
     requestBreakdown()   -- stanica + dopad na ceny; po odpovedi (onBreakdown) nasleduje zrkadlo konvojov
@@ -1137,6 +1157,22 @@ function tabFactions() switchTab("factions") end
 function tabConvoys() switchTab("convoys") end
 function tabLog() switchTab("log") end
 function tabContracts() switchTab("contracts") end
+function tabAlmanac() switchTab("almanac") end
+
+-- Vyhlad: vyber riadku a filtre
+function almSelected() if almanac ~= nil then almanac:select() end end
+local function almFilter(filter)
+  if almanac == nil then return end
+  almanac:setFilter(filter)
+  for widget_name, f in pairs(ui.almanacButtons) do
+    setButtonState(widget_name, f == filter, ui.catImages, ui.catActiveImages)
+  end
+end
+function almAll() almFilter("all") end
+function almPrices() almFilter("prices") end
+function almConvoys() almFilter("convoys") end
+function almSupply() almFilter("supply") end
+function almPolitics() almFilter("politics") end
 
 -- Firma (docs/trading-company.md 11): samostatny panel, zalozky terminalu sa nemenia
 function openCompany()
@@ -1262,6 +1298,19 @@ function init()
     faction_name = function(id) return faction_labels[id] or tostring(id) end,
     is_active = function() return current_view == "factions" end })
 
+  almanac = sb2_almanac_panel.new({ T = T, ui = ui, metrics = metrics, widget = widget, log = log,
+    set_text = setText, set_empty = function(text) setEmpty("almArea", text) end,
+    send_universe = function(args)
+      if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then return nil end
+      local ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.almanac, args)
+      return ok and promise or nil
+    end,
+    send_object = function() return world.sendEntityMessage(pane.sourceEntity(), "sb2_market.getForecastInputs") end,
+    station_id = function() return my_station_id end,
+    item_name = itemName, station_name = stationName,
+    faction_name = function(id) return faction_labels[id] or T("almanac.faction.neutral") end,
+    is_active = function() return current_view == "almanac" end })
+
   requestBreakdown()
 end
 
@@ -1299,6 +1348,7 @@ function update(dt)
   graph:step()
   stepReputation()
   if territory ~= nil then territory:step() end
+  if almanac ~= nil then almanac:step(dt) end
   if pending == nil then
     if queued_fn ~= nil then
       local fn = queued_fn
@@ -1500,6 +1550,7 @@ function cycleLanguage()
   if current_view == "convoys" then safeRenderConvoys() end
   if current_view == "log" then safeRenderLog() end
   if current_view == "contracts" then safeRenderContracts() end
+  if current_view == "almanac" and almanac ~= nil then almanac:render() end
 end
 
 function refresh()

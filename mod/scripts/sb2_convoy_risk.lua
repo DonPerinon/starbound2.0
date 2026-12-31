@@ -205,13 +205,22 @@ function sb2_convoy_risk.roll(world_seed, convoy_id)
 end
 
 -- Public API (stable)
+-- Pravdepodobnost straty v den prichodu BEZ hodu: p = min(zmrazene, prepocitane) a hlavny zdroj
+-- (pri p = 0 nil). Pouziva ju aj predpoved (docs/galactic-almanac.md 3.2): vysledok hodu sa nesmie uniknut.
+function sb2_convoy_risk.odds(universe, convoy, day, ctx)
+  local now = sb2_convoy_risk.assess(universe, convoy, day, ctx, false)
+  local p = math.min(convoy.risk.p, now and now.p or 0)
+  if p <= 0 then return 0, nil end
+  return p, sb2_convoy_risk.mainSource(now)
+end
+
+-- Public API (stable)
 -- Vyhodnotenie konvoja s rizikom v den prichodu: p = min(zmrazene, prepocitane). Vrati
 -- lost (bool), p, pricina (zdroj aktualneho rizika; pri p = 0 nil).
 function sb2_convoy_risk.evaluate(universe, convoy, day, ctx)
-  local now = sb2_convoy_risk.assess(universe, convoy, day, ctx, false)
-  local p = math.min(convoy.risk.p, now and now.p or 0)
+  local p, by = sb2_convoy_risk.odds(universe, convoy, day, ctx)
   if p <= 0 then return false, 0, nil end
-  return sb2_convoy_risk.roll(universe.world_seed, convoy.id) < p, p, sb2_convoy_risk.mainSource(now)
+  return sb2_convoy_risk.roll(universe.world_seed, convoy.id) < p, p, by
 end
 
 -- Public API (stable)

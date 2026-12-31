@@ -173,7 +173,9 @@ for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "s
   "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_prng", "sb2_convoy_risk", "sb2_eventlog_view", "sb2_gossip_visits",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
   "sb2_contract_panel",
-  "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel" }) do
+  "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel",
+  "sb2_storage", "sb2_migrations", "sb2_station", "sb2_pricing", "sb2_market_state", "sb2_trade_flow", "sb2_economy_day",
+  "sb2_almanac_panel" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -537,6 +539,91 @@ do
   t.check(#bad_widgets == 0, "merchant pane uses only widgets from its config (" .. table.concat(bad_widgets, ",") .. ")")
   for _, name in ipairs(cfg.scriptWidgetCallbacks) do
     t.check(type(_G[name]) == "function", "merchant pane: callback " .. name .. " is a global function")
+  end
+end
+
+-- ---- zalozka Vyhlad (docs/galactic-almanac.md): skutocny vysek predpovede cez universe stub ----
+do
+  local ed, tf, ms, tags = require("sb2_economy_day"), require("sb2_trade_flow"), require("sb2_market_state"), require("sb2_economy_tags")
+  local alm, svcmod = require("sb2_almanac"), require("sb2_almanac_service")
+  local ctx = ed.buildContext({})
+  local u = tf.newUniverse("pane-seed", 0)
+  local f = ed.newFactionState(0, ctx)
+  ed.registerStation(u, f, "here", { world_coords = { 0, 0, 0 }, display_name = "Home Dock", exports = { "ore" }, home_race = "apex" }, ctx)
+  ed.registerStation(u, f, "there", { world_coords = { 1, 0, 0 }, display_name = "Far Dock", exports = { "food" }, home_race = "floran" }, ctx)
+  for d = 1, 8 do ed.universeDay(u, f, d, ctx) end
+  local state = ms.new("here", { 0, 0, 0 }, 8)
+  for _, row in ipairs({ { "bread", "food" }, { "ironore", "ore" } }) do
+    ms.ensureItem(state, row[1], 100, tags.getItemParams(row[1], row[2], ctx.tags, ctx.ecfg))
+  end
+  ms.recomputeAll(state, ctx.ecfg)
+  local svc = svcmod.new({ now = os.time })
+  local core = { universe = u, faction = f, ctx = ctx, day = function() return u.economy_last_day end }
+  config = { getParameter = function(k) if k == "sb2" then return pane_cfg.sb2 end end }
+  local asked = 0
+  universe = { sendServerUniverseMessage = function(msg, args)
+    if msg == proto.UMSG.almanac then
+      asked = asked + 1
+      svc:tick(core)
+      return promise(true, svc:request(core, args))
+    end
+    return promise(false, "unhandled")
+  end }
+  world = { sendEntityMessage = function(target, msg)
+    if msg == "sb2_market.getBreakdown" then
+      return promise(true, breakdown)
+    end
+    if msg == "sb2_market.getForecastInputs" then return promise(true, { ok = true, station_id = "here", state = state }) end
+    return promise(false, "unhandled")
+  end }
+  for k in pairs(gui_names) do gui_names[k] = nil end
+  for name, w in pairs(pane_cfg.gui) do
+    gui_names[name] = w
+    if w.children then for cn, c in pairs(w.children) do gui_names[name .. "." .. cn] = c end end
+  end
+  for i = #bad_widgets, 1, -1 do bad_widgets[i] = nil end
+  package.loaded["/objects/sb2_market/sb2_market_pane.lua"] = nil
+  dofile("./mod/objects/sb2_market/sb2_market_pane.lua")
+  i18n.reset()
+  init()
+  pump()
+  for _ = 1, 8 do svc:tick(core) end
+  tabAlmanac()
+  for _ = 1, 40 do update(1) end
+  local n = #(lists["almArea.almList"] or {})
+  t.check(asked >= 1 and visible.almArea == true and visible.scrollArea == false and n > 0, "pane: Outlook tab lists the forecast (" .. n .. " rows)")
+  local tags_seen, all_text = {}, {}
+  for i = 1, n do
+    local base = "almArea.almList.it" .. i
+    local tag = (texts[base .. ".tag"] or "") .. (texts[base .. ".tagSingle"] or "")
+    for _, s2 in ipairs({ "convoys", "supply", "politics", "prices" }) do
+      if tag:find(T("almanac.tag." .. s2), 1, true) then tags_seen[s2] = true end
+    end
+    all_text[#all_text + 1] = (texts[base .. ".label"] or "") .. (texts[base .. ".reason"] or "") .. (texts[base .. ".single"] or "")
+  end
+  local joined = table.concat(all_text, "\n")
+  t.check(tags_seen.convoys and tags_seen.supply and tags_seen.politics and tags_seen.prices, "pane: all four sections present")
+  t.check(joined:find(T("almanac.price.loading"), 1, true) == nil and joined:find(T("almanac.price.failed"), 1, true) == nil,
+    "pane: prices were computed on the client")
+  t.check(texts.formulaLabel == T("almanac.footer") and texts.statusLabel == T("almanac.title", 8, 11), "pane: footer warning and day range")
+  selected["almArea.almList"] = "it1"
+  data["almArea.almList.it1"] = 1
+  almSelected()
+  t.check(#texts.reasonLabel > 0 and texts.reasonLabel ~= T("almanac.selectHint"), "pane: selecting a row shows its reasons")
+  almPrices()
+  local only = true
+  for i = 1, #(lists["almArea.almList"] or {}) do
+    local base = "almArea.almList.it" .. i
+    if ((texts[base .. ".tag"] or "") .. (texts[base .. ".tagSingle"] or "")):find(T("almanac.tag.prices"), 1, true) == nil then only = false end
+  end
+  t.check(only, "pane: price filter")
+  almAll()
+  tabMarket()
+  pump()
+  t.check(visible.almArea == false and visible.scrollArea == true, "pane: back on the market tab")
+  t.check(#bad_widgets == 0, "pane: Outlook uses only widgets from the config (" .. table.concat(bad_widgets, ",") .. ")")
+  for _, name in ipairs(pane_cfg.scriptWidgetCallbacks) do
+    t.check(name == "close" or type(_G[name]) == "function", "pane: callback " .. name .. " is a global function")
   end
 end
 

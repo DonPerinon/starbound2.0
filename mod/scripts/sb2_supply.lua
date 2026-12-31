@@ -233,7 +233,7 @@ end
 -- Public API (stable)
 -- One economic day of one station. `flows` = universe.trade_flows; convoys count once
 -- (arrive_day / depart_day in (rec.supply_day, day]). Idempotent per day.
-function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_magnitude, cfg, chain_rules, dormant)
+function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_magnitude, cfg, chain_rules, dormant, explain)
   if rec.supply_day ~= nil and rec.supply_day >= day then return false end
   local since = rec.supply_day or (day - 1)
   local exports = {}
@@ -258,14 +258,28 @@ function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_mag
   for i = 1, #categories do
     local category = categories[i]
     local row = cfg.categories[category]
-    local a = 1 + ((rec.availability[category] or 1.0) - 1) * cfg.recovery_factor
+    local was = rec.availability[category] or 1.0
+    local a = 1 + (was - 1) * cfg.recovery_factor
+    local why = explain and { recovery = a - was, prod = 0, cons = 0, blockade = 0, convoy = 0 } or nil
     if exports[category] then
-      a = a + (row and row.production or cfg.default_production) * (ratio[category] or 1)
+      local made = (row and row.production or cfg.default_production) * (ratio[category] or 1)
+      a = a + made
+      if why then why.prod = made end
     elseif not (dormant and dormant[category]) then
-      a = a - (row and row.consumption or cfg.default_consumption)
-      if blockaded then a = a - cfg.blockade_drain end
+      local used = row and row.consumption or cfg.default_consumption
+      a = a - used
+      if why then why.cons = -used end
+      if blockaded then
+        a = a - cfg.blockade_drain
+        if why then why.blockade = -cfg.blockade_drain end
+      end
     end
-    a = sb2_util.clamp(a + (convoy[category] or 0) - (dormant and dormant[category] and 0 or draws[category] or 0), cfg.min_availability, cfg.max_availability)
+    local draw = dormant and dormant[category] and 0 or draws[category] or 0
+    a = sb2_util.clamp(a + (convoy[category] or 0) - draw, cfg.min_availability, cfg.max_availability)
+    if why then
+      why.convoy, why.chain = convoy[category] or 0, -draw
+      explain[category] = why
+    end
     rec.availability[category] = a
     local offset = rec.player_stock and rec.player_stock[category]
     if offset ~= nil then
@@ -292,8 +306,14 @@ function sb2_supply.universeDay(universe, faction_state, day, ctx)
   end
   for i = 1, #universe.known_stations do
     local rec = universe.known_stations[i]
+    local explain = nil  -- predpoved (docs/galactic-almanac.md): prispevky dna po kategoriach
+    if ctx.forecast ~= nil and ctx.forecast.explain ~= nil then
+      explain = {}
+      ctx.forecast.explain[rec.station_id] = explain
+    end
     sb2_supply.stepStation(rec, categories, day, universe.trade_flows,
-      _blockaded(rec, faction_state, day, ctx.factions), ctx.tfcfg.base_magnitude, ctx.supply_cfg, ctx.chain_rules, dormant)
+      _blockaded(rec, faction_state, day, ctx.factions), ctx.tfcfg.base_magnitude, ctx.supply_cfg, ctx.chain_rules, dormant,
+      explain)
   end
 end
 

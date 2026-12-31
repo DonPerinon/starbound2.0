@@ -659,7 +659,15 @@ function sb2_trade_flow.resolveArrivals(universe, day, ctx)
     local c = due[i]
     local names = sb2_util.sortedKeys(c.items)
     local done = false
-    if not active then
+    if active and ctx.forecast ~= nil then
+      -- predpoved (docs/galactic-almanac.md 3.2): ziadny hod; konvoj "dorazi" a riziko sa iba zaznamena
+      local ok, p, by = pcall(sb2_convoy_risk.odds, universe, c, c.arrive_day, ctx)
+      if ok and p > 0 then
+        local u = ctx.forecast.uncertain
+        u[#u + 1] = { convoy_id = c.id, day = c.arrive_day, p = p, src = by and by.k or nil,
+          loss_magnitude = sb2_convoy_risk.lossMagnitude(ctx.risk_cfg, c.magnitude) }
+      end
+    elseif not active then
       if not logged_off then
         _log(ctx, "info: convoy losses are off, deferred convoys arrive without a roll")
         logged_off = true

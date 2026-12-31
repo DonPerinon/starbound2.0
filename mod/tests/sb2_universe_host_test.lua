@@ -422,4 +422,22 @@ do
   ordered("uninit saves reputation before contracts")
 end
 
+-- almanach (docs/galactic-almanac.md): sprava, job v update, rev po zmene, diag riadok
+do
+  local api_a, marker_a = newApi(), { v = nil }
+  local ha = newHost(api_a, marker_a)
+  t.check(ha:init() == true and ha.almanac ~= nil, "almanac service created")
+  ha:handleMessage(proto.UMSG.register, { station_id = "alm_a", info = { home_race = "apex", world_coords = { 0, 0, 0 } } })
+  local args = { v = 1, station_id = "alm_a" }
+  tick(ha, 10)
+  local r = ha:handleMessage(proto.UMSG.almanac, args)
+  t.check(r.ok == true and r.station_id == "alm_a", "almanac reply for a registered station (" .. tostring(r.reason) .. ")")
+  local rev = ha.almanac.rev
+  ha:handleMessage(proto.UMSG.register, { station_id = "alm_b", info = { home_race = "floran", world_coords = { 1, 0, 0 } } })
+  t.check(ha.almanac.rev == rev + 1, "a new station marks the forecast stale")
+  t.check(ha:handleMessage(proto.UMSG.almanac, args).stale == true, "stale reply until recomputed")
+  local status = ha:diag({ sub = "status", lang = "en" })
+  t.check(status:find("forecast: copy", 1, true) ~= nil, "/sb2 status has the almanac line")
+end
+
 t.finish()

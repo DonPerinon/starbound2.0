@@ -114,6 +114,28 @@ local function handleGetBreakdown()
   return result
 end
 
+-- Message: sb2_market.getForecastInputs() -> { ok, station_id, state } | { ok=false, reason }
+-- Vstupy cenovej predpovede (docs/galactic-almanac.md 3.3): market state BEZ historie, hracov a fronty
+-- smerom von (panel ho iba cita na vlastnej kopii). Nic nezapisuje.
+local function handleForecastInputs()
+  local ok, result = pcall(function()
+    local station_id = _stationId()
+    local state = _loadState(sb2_storage.newWorldPropertyBackend(), station_id)
+    if state == nil then return { ok = false, reason = "no_state", station_id = station_id } end
+    sb2_market_state.validate(state)
+    local copy = sb2_util.deepCopy(state)
+    copy.history, copy.outbound_events, copy.player_trades, copy.contract_watch, copy.rep_tiers = nil, {}, nil, nil, nil
+    copy.migration_history = {}
+    for _, item in pairs(copy.items) do item.pressure_player, item.pressure_by_player = nil, nil end
+    return { ok = true, station_id = station_id, state = copy }
+  end)
+  if not ok then
+    log("getForecastInputs failed: " .. tostring(result))
+    return { ok = false, reason = "error", detail = tostring(result) }
+  end
+  return result
+end
+
 -- Message: sb2_market.getFactions() -> { ok, day, state, stations } | { ok=false, reason }
 -- Vracia SUROVE data (frakcny stav + zoznam stanic); riadky a texty stavia pane
 -- podla jazyka hraca (server nepozna jazyk). Cita iba world property, nic nezapisuje.
@@ -295,6 +317,7 @@ function init()
   local rok, rerr = pcall(function() _repOutbox():resume() end)
   if not rok then log("reputation outbox not resumed: " .. tostring(rerr), "warn") end
   message.setHandler("sb2_market.getBreakdown", function(_, _, args) return handleGetBreakdown(args) end)
+  message.setHandler("sb2_market.getForecastInputs", function() return handleForecastInputs() end)
   message.setHandler("sb2_market.getFactions", function() return handleGetFactions() end)
   message.setHandler("sb2_market.seedDemo", function() return handleSeedDemo() end)
 end

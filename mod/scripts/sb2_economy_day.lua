@@ -156,7 +156,8 @@ end
 -- Internal: ctx pre sb2_trade_flow
 local function _tfCtx(ctx, faction_state)
   return { cfg = ctx.tfcfg, tags = ctx.tags, factions = ctx.factions,
-    faction_state = faction_state, log = ctx.log, risk_cfg = ctx.escort_cfg, gang_sources = ctx.gang_sources }
+    faction_state = faction_state, log = ctx.log, risk_cfg = ctx.escort_cfg, gang_sources = ctx.gang_sources,
+    forecast = ctx.forecast }
 end
 
 -- Public API (stable)
@@ -582,7 +583,8 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   -- industrial chains: yesterday's input factors, read BEFORE the day advances (one day of lag per step)
   local chains = ctx.chains or sb2_chains.runtime()
   local chain_prev = market_state.day_index < day and sb2_chains.snapshot(market_state, chains, ctx.ecfg) or nil
-  out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed)
+  out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed,
+    ctx.jitter == false and { jitter = false } or nil)
   if delivery.chain ~= nil then
     -- value, not increment: a repeated delivery is harmless
     market_state.chain_station = sb2_util.deepCopy(delivery.chain)
