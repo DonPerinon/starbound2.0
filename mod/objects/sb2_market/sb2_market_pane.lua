@@ -43,6 +43,7 @@ require("/scripts/sb2_contract_view.lua")
 require("/scripts/sb2_contract_client.lua")
 require("/scripts/sb2_contract_panel.lua")
 require("/scripts/sb2_price_graph_panel.lua")
+require("/scripts/sb2_power_panel.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -102,6 +103,7 @@ local boss_state = { on = false, sort = "count", collect = nil, view = nil, load
 local contracts = { panel = nil, sold_out = {} }
 local item_catalog = nil      -- sb2_contract_panel.newItemCatalog (nazvy a ikony itemov)
 local requestContracts, safeRenderContracts  -- forward declarations
+local territory = nil         -- pohlad Uzemie v zalozke Frakcie (sb2_power_panel, docs/player-power.md)
 local graph = nil             -- graf historie ceny (sb2_price_graph_panel, docs/price-history.md)
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 local STATUS_WIDTH = 80      -- znakov v riadku stavu (patka okna ma jeden riadok, dlhsie id stanic sa skratia)
@@ -212,6 +214,7 @@ end
 -- Internal: admin tlacidla +-100 iba na zalozke frakcii s vybranym riadkom reputacie
 local function updateRepButtons()
   local show = is_admin and current_view == "factions" and rep.faction ~= nil
+    and not (territory ~= nil and territory.on)
   pcall(widget.setVisible, "repPlus", show)
   pcall(widget.setVisible, "repMinus", show)
 end
@@ -235,6 +238,7 @@ end
 -- Internal: postavi riadky frakcneho pohladu z fac_data (lazy, iba ked je pohlad otvoreny).
 -- Chyba v datach = error (zachytena volajucim, zobrazi market.error + log).
 local function renderFactions()
+  if territory ~= nil and territory.on then territory:render() return end
   widget.clearListItems("facArea.facList")
   fac_lines = {}
   if fac_data == nil then
@@ -293,6 +297,14 @@ local function safeRenderFactions()
 end
 
 local function onFactions(result)
+  -- odpoved frakcii, ktora dorazila pocas pohladu Uzemie, nesmie prepisat jeho prazdny stav ani patku
+  if territory ~= nil and territory.on then
+    if type(result) == "table" and result.ok == true then
+      fac_data = { state = result.state, stations = result.stations, day = result.day }
+      fac_mirror_seq = result.source == "mirror" and result.seq or nil
+    end
+    return
+  end
   if type(result) ~= "table" then
     setText("statusLabel", T("market.error"))
     return
@@ -530,7 +542,7 @@ local function applyLanguage()
   updateTitle()
   setText("formulaLabel", (current_view == "convoys" and T("convoy.note"))
     or (current_view == "log" and logFooter())
-    or (current_view == "factions" and T("factionpanel.note"))
+    or (current_view == "factions" and ((territory ~= nil and territory.on) and T("power.note", "") or T("factionpanel.note")))
     or (current_view == "contracts" and T("contract.note"))
     or marketNote())
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
@@ -540,6 +552,7 @@ local function applyLanguage()
   setText("seedButton", T("market.seedDemo"))
   setText("graphToggle", T("graph.button"))
   setText("conPostTest", T("contract.postTest"))
+  setText("terrToggle", T((territory ~= nil and territory.on) and "power.button.off" or "power.button.on"))
   setText("advanceDayButton", T("market.advanceDay"))
   setText("companyButton", T("company.button.open"))
   setText("repPlus", T("rep.panel.adminPlus"))
@@ -1062,6 +1075,10 @@ applyViewVisibility = function()
   widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
   widget.setVisible("advanceDayButton", is_admin and current_view == "market")
   widget.setVisible("conPostTest", is_admin and current_view == "contracts")
+  if territory ~= nil then
+    territory:hideButtons()
+    if territory.on and current_view == "factions" then widget.setVisible("seedButton", false) end
+  end
   if current_view == "market" and (chain.row == nil or graph.on) then widget.setVisible("chainToggle", false) end
   rep.faction = nil
   updateRepButtons()
@@ -1077,6 +1094,7 @@ local function enterView()
     requestBreakdown()
   elseif current_view == "factions" then
     requestFactions()
+    if territory ~= nil and territory.on then territory:render(); territory:request() end
   elseif current_view == "contracts" then
     safeRenderContracts()
     requestContracts()
@@ -1096,6 +1114,24 @@ local function switchTab(view)
   applyLanguage()
   if pending ~= nil then queued_fn = enterView else enterView() end   -- pocas loadu sa prepnutie odlozi
 end
+-- Uzemie: prepinac v zalozke Frakcie
+function toggleTerritory()
+  if current_view ~= "factions" or territory == nil then return end
+  territory.on = not territory.on
+  applyViewVisibility()
+  applyLanguage()
+  if territory.on then
+    territory:render()
+    territory:request()
+  else
+    safeRenderFactions()
+    if fac_data == nil and pending == nil then requestCurrent() end
+  end
+  updateRepButtons()
+end
+function terrInvestA() if territory ~= nil then territory:invest(1) end end
+function terrInvestB() if territory ~= nil then territory:invest(2) end end
+
 function tabMarket() switchTab("market") end
 function tabFactions() switchTab("factions") end
 function tabConvoys() switchTab("convoys") end
@@ -1210,6 +1246,22 @@ function init()
     station_id = function() return my_station_id end,
     faction_name = function(id) return faction_labels[id] or tostring(id) end })
 
+  territory = sb2_power_panel.new({ T = T, ui = ui, metrics = metrics, widget = widget, log = log,
+    set_text = setText, set_empty = function(text) setEmpty("facArea", text) end,
+    set_visible = function(name, on) pcall(widget.setVisible, name, on) end,
+    send = function(kind, args)
+      if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then return nil end
+      local msg = kind == "invest" and sb2_host_protocol.UMSG.powerInvest or sb2_host_protocol.UMSG.powerStatus
+      return universe.sendServerUniverseMessage(msg, args)
+    end,
+    station_id = function() return my_station_id end,
+    uuid = ownUuid,
+    player_name = function() local ok, n = pcall(world.entityName, player.id()); return ok and n or nil end,
+    tier = function() local ok, v = pcall(world.threatLevel); return ok and v or nil end,
+    new_id = function() return sb.makeUuid() end,
+    faction_name = function(id) return faction_labels[id] or tostring(id) end,
+    is_active = function() return current_view == "factions" end })
+
   requestBreakdown()
 end
 
@@ -1246,6 +1298,7 @@ function update(dt)
   stepContracts(dt)
   graph:step()
   stepReputation()
+  if territory ~= nil then territory:step() end
   if pending == nil then
     if queued_fn ~= nil then
       local fn = queued_fn
@@ -1443,12 +1496,14 @@ function cycleLanguage()
   applyLanguage()
   render()
   if current_view == "factions" then safeRenderFactions() end
+  if current_view == "factions" and territory ~= nil and territory.on then territory:request() end  -- texty vznikaju pri odpovedi
   if current_view == "convoys" then safeRenderConvoys() end
   if current_view == "log" then safeRenderLog() end
   if current_view == "contracts" then safeRenderContracts() end
 end
 
 function refresh()
+  if current_view == "factions" and territory ~= nil and territory.on then territory:request() return end
   if pending == nil then requestCurrent() end
 end
 
@@ -1481,6 +1536,7 @@ end
 
 -- Vyber riadku vo Factions: cely text + dovod do reasonLabel
 function facSelected()
+  if territory ~= nil and territory.on then territory:select() return end
   local selected = widget.getListSelected("facArea.facList")
   if selected == nil then return end
   local index = tonumber(widget.getData("facArea.facList." .. selected))

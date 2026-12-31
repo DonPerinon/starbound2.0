@@ -2,6 +2,8 @@
 -- Klientska strana odovzdania zmluvy (docs/delivery-contracts.md 4.3, 9.4): rezervacia -> outbox v player property
 -- -> konzumacia itemu -> dorucenie (retry) -> vyplata pixelov presne raz. Pouziva ju ScriptPane terminalu (claim)
 -- aj player skript (dorucenie zvysku po zatvoreni panelu / restarte). Engine API iba cez env.
+-- F42 (player.saveToDisk, ak je): po konzumacii itemu sa subor hraca zapise a dorucenie (save_wait) odide az po
+-- SAVE_SETTLE_SECONDS; po vyplate sa subor zapise znova (docs/trading-company.md 4.6).
 -- env = { player = { getProperty, setProperty, consumeItem, giveItem }, send = fn(msg, args) -> promise|nil,
 --         cfg = sb2_contract_config, make_id = fn() -> string, log = fn(msg, level) }
 -- Used by: sb2_market_pane, sb2_contract_player, testy
@@ -26,6 +28,7 @@ Client.__index = Client
 
 sb2_contract_client.PROPERTY = "sb2_contract_player"
 local IDLE_SECONDS = 5
+sb2_contract_client.SAVE_SETTLE_SECONDS = 2.5  -- throttle enginu pre saveToDisk je max 2 s
 local STUCK_TRIES = 300  -- ~24 h hrania pri poslednom intervale: hlasny error, zaznam ostava
 
 function sb2_contract_client.new(env)
@@ -61,6 +64,22 @@ local function _index(st, claim_id)
 end
 
 function Client:busy() return self.pending ~= nil end
+
+-- Internal: F42 vynutene ulozenie suboru hraca. true = engine zapis naplanoval (do ~2 s).
+local function _flushPlayer(self)
+  if type(self.env.player.saveToDisk) ~= "function" then return false end
+  local ok, res = pcall(self.env.player.saveToDisk)
+  if not ok then
+    _log(self, "forced player save failed: " .. tostring(res), "warn")
+    return false
+  end
+  return res == true
+end
+
+local function _settle(self, claim_id)
+  self.due[claim_id] = self.now + sb2_contract_client.SAVE_SETTLE_SECONDS
+  self.next_check = math.min(self.next_check, self.due[claim_id])
+end
 
 -- Public API (stable)
 -- Zacne odovzdanie: rezervacia u hosta. contract = zaznam zo zoznamu. Vrati true | false + dovod.
@@ -100,6 +119,12 @@ local function _onClaim(self, p)
     return { type = "refused", reason = "no_items" }
   end
   self.next_check = self.now
+  if type(self.env.player.saveToDisk) == "function" then
+    local i = _index(st, p.claim_id)
+    st.outbox[i].save_wait = true
+    _save(self, st)
+    if _flushPlayer(self) then _settle(self, p.claim_id) end
+  end
   return { type = "consumed", count = r.granted }
 end
 
@@ -115,6 +140,7 @@ local function _onDeliver(self, item)
     table.remove(st.outbox, i)
     _save(self, st)  -- najprv zaznam prec, potom peniaze (rovnaky update)
     if reply.payout >= 1 then self.env.player.giveItem({ name = "money", count = math.floor(reply.payout) }) end
+    _flushPlayer(self)
     _log(self, "delivery " .. item.claim_id .. " paid " .. reply.payout .. " px (" .. tostring(reply.result) .. ")")
     return { type = "paid", payout = reply.payout, remaining = reply.remaining, company_part = reply.company_part }
   end
@@ -151,13 +177,17 @@ function Client:step(dt)
   if st == nil then return nil end
   for i = 1, #st.outbox do
     local e = st.outbox[i]
-    if (self.due[e.claim_id] or 0) <= self.now then
+    if e.save_wait and self.due[e.claim_id] == nil then
+      _settle(self, e.claim_id)  -- iny kontext zaznam vytvoril: pockaj, kym engine zapise subor hraca
+    elseif (self.due[e.claim_id] or 0) <= self.now then
       local who = e.who or { name = "?", uuid = "?" }
       local promise = self.env.send(sb2_host_protocol.UMSG.contractDeliver, { v = 1, claim_id = e.claim_id,
         report_id = tostring(who.uuid) .. ":" .. e.claim_id, contract_id = e.contract_id, count = e.granted,
         unit_reward = e.unit_reward, player = who })
       if promise ~= nil then self.inflight = { promise = promise, claim_id = e.claim_id } end
       return nil
+    else
+      self.next_check = math.min(self.next_check, self.due[e.claim_id])  -- cakajuci zaznam (F42 / retry) sa nezmeska
     end
   end
   return nil

@@ -113,6 +113,7 @@ function sb2_economy_day.validateContext(ctx)
     "ctx.ecfg (economy config) required")
   sb2_util.require(type(ctx.factions) == "table" and type(ctx.factions.factions) == "table",
     "ctx.factions (factions config) required")
+  sb2_faction_state.validateFactionIds(ctx.factions)
   sb2_util.require(ctx.faction_events == nil or type(ctx.faction_events) == "function",
     "ctx.faction_events must be a function")
   sb2_util.require(ctx.event_sink == nil or type(ctx.event_sink) == "function",
@@ -125,6 +126,9 @@ function sb2_economy_day.validateContext(ctx)
   sb2_util.require(ctx.contracts == nil or (type(ctx.contracts) == "table" and type(ctx.contracts.beforeFaction) == "function"
     and type(ctx.contracts.afterFaction) == "function" and type(ctx.contracts.watchFor) == "function"),
     "ctx.contracts needs beforeFaction, afterFaction and watchFor functions")
+  -- Mocnost hracov (docs/player-power.md): beforeFaction -> external (vplyv @co), afterFaction po FIS
+  sb2_util.require(ctx.power == nil or (type(ctx.power) == "table" and type(ctx.power.beforeFaction) == "function"
+    and type(ctx.power.afterFaction) == "function"), "ctx.power needs beforeFaction and afterFaction functions")
   -- Reputacia (docs/faction-reputation.md 8): denny krok a urovne pre dorucenia stanic
   sb2_util.require(ctx.reputation == nil or (type(ctx.reputation) == "table" and type(ctx.reputation.afterFaction) == "function"
     and type(ctx.reputation.tiersFor) == "function"), "ctx.reputation needs afterFaction and tiersFor functions")
@@ -331,9 +335,19 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       if cok then external = _mergeExternal(external, cres)
       else _log(ctx, "error: contract effects step failed on day " .. d .. ": " .. tostring(cres)) end
     end
+    if ctx.power ~= nil then
+      local pok, pres = pcall(ctx.power.beforeFaction, ctx.power, d, universe, faction_state)
+      if pok then external = _mergeExternal(external, pres)
+      else _log(ctx, "error: player power step (before factions) failed on day " .. d .. ": " .. tostring(pres)) end
+    end
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
+    -- (3b) mocnost: prevzatie/strata, uroven, prijem; pred zmluvami (tie uz vidia nove vlastnictvo)
+    if ctx.power ~= nil then
+      local pok, perr = pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state)
+      if not pok then _log(ctx, "error: player power step failed on day " .. d .. ": " .. tostring(perr)) end
+    end
     -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)
     if ctx.bounty ~= nil then
       local aok, ares = pcall(ctx.bounty.afterFaction, ctx.bounty, d, universe, faction_state, applied)

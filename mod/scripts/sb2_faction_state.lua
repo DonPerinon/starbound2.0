@@ -23,6 +23,37 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_faction_state = {}
 
 sb2_faction_state.SCHEMA_VERSION = 1
+-- Mocnost hracov (docs/player-power.md 4.1): firma je strana v tabulke vplyvu pod rezervovanym klucom.
+-- Nie je to frakcia (ziadne pravidla R1-R6); id frakcii preto nesmu zacinat '@'.
+sb2_faction_state.POWER_ID = "@co"
+
+-- Public API (stable)
+function sb2_faction_state.isPowerKey(id)
+  return type(id) == "string" and id:sub(1, 1) == "@"
+end
+
+-- Public API (stable)
+function sb2_faction_state.validateFactionIds(cfg)
+  for faction_id in pairs(cfg.factions) do
+    sb2_util.require(not sb2_faction_state.isPowerKey(faction_id),
+      "factions config: faction id '" .. tostring(faction_id) .. "' must not start with '@' (reserved for player power)")
+  end
+  return true
+end
+
+-- Public API (stable)
+-- Stanica drzana firmou (additivne pole state.power_owned, bez bumpu schemy). Zapisovatel stavu je FIS,
+-- mocnost meni znacku iba cez tuto funkciu.
+function sb2_faction_state.setPowerOwned(state, station_id, owned)
+  sb2_util.require(type(station_id) == "string", "setPowerOwned: station_id required")
+  if owned then
+    state.power_owned = state.power_owned or {}
+    state.power_owned[station_id] = true
+  elseif state.power_owned ~= nil then
+    state.power_owned[station_id] = nil
+    if next(state.power_owned) == nil then state.power_owned = nil end
+  end
+end
 
 -- Public API (stable)
 -- Novy prazdny stav (4.2). Vsetky frakcie z configu dostanu zaznam.
@@ -166,6 +197,7 @@ function sb2_faction_state.validate(state)
   sb2_util.require(type(state.factions) == "table", "faction state has no factions")
   sb2_util.require(type(state.influence) == "table", "faction state has no influence")
   sb2_util.require(type(state.events) == "table", "faction state has no events")
+  sb2_util.require(state.power_owned == nil or type(state.power_owned) == "table", "faction state: power_owned must be a table")
   for faction_id, f in pairs(state.factions) do
     sb2_util.require(type(f.aggression) == "number", "faction " .. faction_id .. " has no aggression")
     sb2_util.require(f.at_war_with == nil or type(f.at_war_with) == "string", "faction " .. faction_id .. " bad at_war_with")
@@ -215,13 +247,15 @@ end
 
 -- Public API (stable)
 -- Vlastnik sfery stanice: najvyssi vplyv >= sphere_threshold, remiza podla faction_id.
+-- Iba NPC frakcie; na stanici drzanej firmou nema sferu nikto.
 function sb2_faction_state.sphereOwner(state, station_id, cfg)
+  if state.power_owned ~= nil and state.power_owned[station_id] then return nil end
   local row = state.influence[station_id]
   if row == nil then return nil end
   local best, best_value = nil, cfg.thresholds.sphere_threshold
   for _, faction_id in ipairs(sb2_util.sortedKeys(row)) do
     -- neaktivna (odstranena/retired) frakcia sfera nevlastni (KI-008)
-    if not sb2_faction_state.isActive(state, faction_id, cfg) then
+    if sb2_faction_state.isPowerKey(faction_id) or not sb2_faction_state.isActive(state, faction_id, cfg) then
       -- preskocit
     elseif row[faction_id] > best_value or (row[faction_id] == best_value and best ~= nil and faction_id < best) then
       best, best_value = faction_id, row[faction_id]
@@ -230,6 +264,19 @@ function sb2_faction_state.sphereOwner(state, station_id, cfg)
     end
   end
   return best
+end
+
+-- Public API (stable)
+-- Ako sphereOwner, ale vrati aj firmu (POWER_ID): pre UI mocnosti a buducu mapu.
+function sb2_faction_state.sphereOwnerAny(state, station_id, cfg)
+  if state.power_owned ~= nil and state.power_owned[station_id] then return sb2_faction_state.POWER_ID end
+  local owner = sb2_faction_state.sphereOwner(state, station_id, cfg)
+  local row = state.influence[station_id]
+  local co = row and row[sb2_faction_state.POWER_ID]
+  if co ~= nil and co >= cfg.thresholds.sphere_threshold and (owner == nil or co > row[owner]) then
+    return sb2_faction_state.POWER_ID
+  end
+  return owner
 end
 
 -- Public API (stable)

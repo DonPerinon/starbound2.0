@@ -173,7 +173,7 @@ for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "s
   "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_prng", "sb2_convoy_risk", "sb2_eventlog_view", "sb2_gossip_visits",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
   "sb2_contract_panel",
-  "sb2_price_graph_panel", "sb2_chains" }) do
+  "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -323,6 +323,23 @@ data["facArea.facList.it5"] = 5
 facSelected()
 t.check(texts.reasonLabel:find("\n", 1, true) ~= nil, "pane: Frakce detail shows the full text and reason on separate lines")
 t.check(texts.formulaLabel == T("factionpanel.note"), "pane: Frakce note band explains control / blockade effects")
+
+-- Uzemie: prepinac v zalozke Frakcie (sb2_power_panel)
+do
+  local saved = universe
+  universe = { sendServerUniverseMessage = function(msg)
+    return promise(true, msg == proto.UMSG.powerStatus and { ok = true, dormant = "no_company" } or { ok = false })
+  end }
+  toggleTerritory()
+  pump()
+  t.check(texts.facEmpty == T("power.dormant.no_company", "") and visible.facArea == false,
+    "pane: Uzemie shows a readable dormant message")
+  t.check(texts.terrToggle == T("power.button.off") and visible.terrInvestA == false, "pane: toggle offers the way back")
+  toggleTerritory()
+  pump()
+  t.check(visible.facArea == true and #(lists["facArea.facList"] or {}) == 6, "pane: back to the faction rows")
+  universe = saved
+end
 
 tabConvoys()
 pump()

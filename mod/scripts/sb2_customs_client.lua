@@ -5,7 +5,8 @@
 -- Player skript sa pri kazdom warpe zalozi nanovo, preto otvorena kontrola zije v property `sb2_customs_open`
 -- (svet, riadky); na inom svete z nej vznikne utek.
 -- Inventar aj property `sb2_customs_player` su v tom istom player subore, preto vykonanie vysledku a jeho
--- zaznam sa ulozia spolu (alebo vobec); opakuje sa iba odoslanie potvrdenia hostovi.
+-- zaznam sa ulozia spolu (alebo vobec); opakuje sa iba odoslanie potvrdenia hostovi. F42 (player.saveToDisk, ak je):
+-- po vykonani sa subor hraca zapise a potvrdenie odide az po SAVE_SETTLE_SECONDS (docs/trading-company.md 4.6).
 -- Bez odpovede hosta nikdy ziadna konfiskacia.
 -- Used by: sb2_economy_host, testy
 -- Performance: step() = porovnania casu; sken raz za prichod / vstup do systemu
@@ -36,6 +37,7 @@ sb2_customs_client.OPEN_PROPERTY = "sb2_customs_open"
 sb2_customs_client.RADIO_PROPERTY = "sb2_customs_radio"  -- false = vypnute radio pri vstupe do systemu
 sb2_customs_client.SYSTEM_PROPERTY = "sb2_customs_system"  -- posledny system, pre ktory zaznelo radio
 local RETRY_SECONDS = 5
+sb2_customs_client.SAVE_SETTLE_SECONDS = 2.5  -- throttle enginu pre saveToDisk je max 2 s
 local UMSG = sb2_host_protocol.UMSG
 
 -- Public API (stable)
@@ -155,15 +157,28 @@ local function _resultText(self, outcome, rep)
   return text
 end
 
+-- Internal: F42 vynutene ulozenie suboru hraca. true = engine zapis naplanoval (do ~2 s).
+local function _flushPlayer(self)
+  if type(self.env.player.saveToDisk) ~= "function" then return false end
+  local ok, res = pcall(self.env.player.saveToDisk)
+  if not ok then
+    _log(self, "forced player save failed: " .. tostring(res), "warn")
+    return false
+  end
+  return res == true
+end
+
 -- Internal: vysledok rozhodnutia (raz za arrival_id), potom nasledky vo svete
 local function _apply(self, outcome)
   local ins = self.inspection
   local rec = _record(self)
+  local settle = 0
   if rec == nil or rec.arrival_id ~= ins.arrival_id then
     local rep = sb2_customs_client.execute(self.env.player, outcome, ins.rows)
     rec = { schema_version = 1, arrival_id = ins.arrival_id, unpaid_px = rep.unpaid_px, sent = false,
       text = _resultText(self, outcome, rep) }
     self.env.player.setProperty(sb2_customs_client.PROPERTY, rec)
+    if _flushPlayer(self) then settle = sb2_customs_client.SAVE_SETTLE_SECONDS end
     _sendBan(self, ins.faction, outcome.ban_until)
     if outcome.officers ~= nil and outcome.officers > 0 then
       self.env.agent(sb2_customs_world.MSG.officers, { v = 1, arrival_id = ins.arrival_id, player_id = self.env.entity_id(),
@@ -173,7 +188,7 @@ local function _apply(self, outcome)
   end
   _clearOpen(self)
   ins.result = rec.text
-  self.done_due = self.now
+  self.done_due = self.now + settle  -- potvrdenie hostovi az po zapise suboru hraca
 end
 
 local function _open(self)
@@ -343,6 +358,8 @@ function sb2_customs_client.engineEnv(ccfg, scfg, tags_cfg, T, log)
   for _, name in ipairs({ "hasCountOfItem", "itemsWithTag", "currency", "consumeItem", "consumeCurrency" }) do
     api[name] = function(...) return player[name](...) end
   end
+  -- F42: NIE player.save (ten iba vracia JSON hraca, nic nezapise)
+  if type(player.saveToDisk) == "function" then api.saveToDisk = function() return player.saveToDisk() end end
   if type(player.inventoryItems) == "function" then api.inventoryItems = function() return player.inventoryItems() end end
   local function itemConfig(name)
     local ok, c = pcall(root.itemConfig, name)
