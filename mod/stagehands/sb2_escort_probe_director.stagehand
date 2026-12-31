@@ -1,0 +1,6 @@
+{
+  "type" : "sb2_escort_probe_director",
+  "scripts" : ["/scripts/sb2_escort_probe_director.lua"],
+  "scriptDelta" : 60,
+  "broadcastArea" : [-5, -5, 5, 5]
+}
