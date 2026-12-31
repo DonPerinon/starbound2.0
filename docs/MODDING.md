@@ -2,11 +2,17 @@
 
 A first guide for third-party modders who want to extend Starbound 2.0 (SB2) without forking it.
 
-> **Status: v0.1, pre-release.** Everything here describes the code as it is today. The JSON schemas below
-> work and are validated, but **none of them is frozen before v0.5** (see the roadmap: v0.5 = stable schemas,
-> this document in final form, reference example mod; v1.0 = public Lua hooks). Expect field additions and
-> possibly renames before v0.5. Several systems (merchant hook, universe day tick host) are not wired into the
-> game yet, so some config values have no in-game effect until those land; this is called out per section.
+> **Status: v0.1 to v0.5, pre-release (updated 2026-12-31).** Everything here describes the code on
+> `claude/release-main` today. The JSON schemas below work and are validated, but **none of them is frozen before
+> v0.5** (see the roadmap: v0.5 = stable schemas, this document in final form, reference example mod; v1.0 = public
+> Lua hooks). Expect field additions and possibly renames before v0.5. The merchant hook (M6) and the universe day
+> host (on the engine fork, F2) are wired; most systems added in December 2026 (company, player power,
+> terraforming, forecast, grid/fluid/field objects) have not been tested in game yet. Open limitations are in
+> `KNOWN_ISSUES.md`.
+>
+> **Engine.** SB2's target engine is its own OpenStarbound fork (`docs/engine-fork.md`). Several features below
+> only work on the fork and feature-detect the engine Lua API (section 10); on another engine they stay off and say
+> why.
 
 Stability legend used below:
 
@@ -124,7 +130,8 @@ Notes:
 - `scanTaxonomyDrift` checks (on a sorted sample of 20 overrides) whether an override item still carries its
   category as a tag; an override into a category the item has no tag for counts as drift. It is advisory and not
   wired to anything yet.
-- **Wired since M6 (PR #8)**, see `docs/merchant-hook.md`; the note below is historical. Before M6 only
+- **Wired since M6 (PR #8)**, see `docs/merchant-hook.md`; tracked items get economy prices at FU/vanilla
+  merchants on registered stations (terminal or automatic station). The note below is historical. Before M6 only
   the terminal's admin "Seed demo" (which builds a demo market from `item_overrides`) and the convoy fallback above
   read this config in-game. Which item config field supplies the item's tag list is decided with M6.
 
@@ -196,14 +203,16 @@ Faction entry:
 |---|---|---|---|
 | `name_key` | str | yes | i18n key of the display name. Convention `faction.<id>`; add it to **every** language pack. |
 | `home_races` | list of str | yes in practice | Species ids whose stations seed this faction's influence. If two factions claim the same race, the alphabetically first faction id wins. A faction with no matching race never gains a foothold in v0.1. |
-| `color` | `[r, g, b]` | no | Present in SB2's data, not read by any code yet. |
+| `color` | `[r, g, b]` | yes for the galaxy map | Territory colour in the navigation console map (`sb2_map_layers.factionColors`); a faction without it makes the map layer fail with `map: faction has no color`. Optional `map_fill` / `map_edge` override the derived fill and border colours. |
 
 Faction id rules: lowercase letters and digits, **no underscores** (labels are built as `blockade_<id>` and
 `war_<a>_<b>`, and the UI's label fallback splits on the last `_`). Ids are also the deterministic tie-break order
 everywhere (rule evaluation, race lookup, sphere ties).
 
-Important: the faction list is copied into the persistent faction state when a universe is created
-(`sb2_faction_state.new`). See section 8 for what that means for adding/removing factions on existing saves.
+The faction list is reconciled with the saved faction state on load and at the start of every day
+(`sb2_faction_state.reconcile`, KI-008): a faction added by a patch gets a default record, a faction whose entry
+disappears becomes `retired` (its wars and blockades end, history stays), and a retired faction that comes back is
+reactivated. Faction ids may not start with `@` (reserved for the player company, section 3.15).
 
 ### 3.5 Faction rules (code, not data)
 
@@ -281,7 +290,8 @@ Validated by `sb2_trade_flow.validateConfig`: `schema_version` must be `1`, and 
 | `items_per_convoy` | 1 | Items a convoy carries (also the cap for the `item_overrides` fallback). |
 | `presence_window_days` | 1 | Window for a faction's trade presence (feeds influence). |
 
-**Not wired:** the scheduler runs in the pure core and tests; the day tick host that runs it in-game is M5.
+**Wired** (M7, PR #14) on the universe host (engine fork). Without the universe host (vanilla / S-B player host)
+convoys do not run.
 
 ### 3.9 Day step: `sb2_economy_day.config` (Internal)
 
@@ -317,9 +327,9 @@ missing in English too -> the raw key is shown and a `[SB2_I18N] missing transla
 **Add a language:** ship `configs/lang/<code>.config` (a new file, not a patch) containing every key from
 `en.config`, and patch `sb2_i18n.config` with `{ "op": "add", "path": "/languages/-", "value": "<code>" }`.
 
-How parity is enforced: SB2's own test `mod/tests/sb2_i18n_test.lua` checks that every pack has every `market.*`
-key of `en` and the `faction.rule.*` texts; it runs only in the SB2 repo (`python3 tools/run_lua_tests.py`) against
-SB2's own configs. It does **not** see your extension, and it does not check every prefix. Checking that your keys
+How parity is enforced: SB2's own test `mod/tests/sb2_i18n_test.lua` discovers every pack in `mod/configs/lang/`
+and checks identical keys, non-empty values and identical format placeholders (KI-009); it runs only in the SB2 repo
+(`python3 tools/run_lua_tests.py`) against SB2's own configs. It does **not** see your extension. Checking that your keys
 exist in all packs is your job (see the test plan in 7.2).
 
 Key prefixes in use: `market.*`, `reason.*` (price reason labels; a modifier label `foo_bar` falls back to
@@ -381,6 +391,79 @@ With the sb2 engine (fork F15) a merchant of a station with open contracts gets 
 
 State lives in the universe mod storage key `sb2_reputation_state`; a damaged or unknown state disables reputation and is never overwritten.
 
+### 3.13 Contraband and customs: `sb2_contraband.config` and `sb2_smuggling.config` (Provisional)
+
+Smuggling phase A (`docs/smuggling.md`). Both are validated when the universe host starts
+(`sb2_contraband.validate`, `validateSmuggling`); a mistake names the field and turns customs off.
+
+- `sb2_contraband.config` (schema 1, data): `lists.<id> = { reason, items[] | currencies[] }` (reason is an i18n key),
+  `default_rules` (list references `@<list>` that apply at every faction), `factions.<faction id> = { customs = { base },
+  rules = [...] }`, `currency_prices`, and `dynamic.war_regime` (`categories`, item `tags`, `exempt_rarities`,
+  `exempt_min_tier`, `reason`). **Add contraband:** `add` a list under `/lists/<id>` plus its `reason` key in every
+  language pack, then reference it from `/default_rules/-` or `/factions/<id>/rules/-`.
+- `sb2_smuggling.config` (schema 1, balance): `customs` (inspection odds, modifiers, fines), `notoriety` (tiers,
+  hysteresis, decay, gains), `limits`. Tune with `replace`.
+
+### 3.14 Trading company: `sb2_company.config` (Provisional)
+
+Company phase C1 (`docs/trading-company.md`). Schema 1, validated by `sb2_company.validateConfig` (numbers in ranges,
+`op_ring` 64..4096). Blocks: `company` (name length, founding fee, members, invites), `treasury` (operation and
+balance caps, withdraw limits, tithe range, `op_ring`, retries), `ledger` (segment sizes), `emblems`, `colors`,
+`max_company_events_per_day`. Emblem and colour ids need `company.emblem.<id>` / `company.color.<id>` texts. Lower
+`op_ring` only with care: it is the dedupe horizon for retried money operations (`KNOWN_ISSUES.md` KI-042).
+
+### 3.15 Player power: `sb2_power.config` (Provisional)
+
+Player Power P0 (`docs/player-power.md`): company influence `@co`, station takeover, territory income/upkeep.
+Schema 1, validated by `sb2_power_config.validate`. Blocks: `influence` (sources and daily caps), `takeover`
+(`threshold`, `margin`, `days`, `loss_threshold`, `loss_days`, `consolidation_days`, `untakeable`), `station`
+(income, upkeep and its growth, facility roles), `tiers[] { id, p, quadrants }`, `tier_hysteresis`, `milestones`,
+`ui`. The validator refuses `loss_threshold >= threshold`. Faction ids in other configs may not start with `@`
+(reserved for power keys).
+
+### 3.16 Terraforming: `sb2_terraform.config` (Provisional) and `sb2_terraform_effects.config` (generated)
+
+`docs/terraforming.md` T0 (scanner) and T1 (stabilisation). `sb2_terraform.config` (schema 1, hand-written):
+`axes`, `ladders` (FU hazard ladders), `goals`, `gates`, `processors`, `project`, `effect_rules`,
+`untouchable_prefixes`, `excluded_planet_types`, `biome_defaults`, `size_mult`, `planet_type_names`; validated by
+`sb2_terraform.validate`. `sb2_terraform_effects.config` is **generated** by `tools/gen_terraform.py` from FU status
+effects and `untouchable_prefixes` (`--check` fails when stale); do not edit it. At runtime only its `effects` map
+counts: an `untouchable` effect is never removed by stabilisation and blocks it, and an effect missing from the map
+blocks stabilisation with an "unknown effect (FU update?)" notice. An extension that adds a hazard effect patches
+`/effects/<name>` (`{ "axis", "family", "value", "path" }` or `{ "untouchable": true }`). The project state lives in
+world property `sb2_tf` (`v = 1`).
+
+### 3.17 Grid, fluid and field objects (fork only, Provisional)
+
+| Config | What | Notes |
+|---|---|---|
+| `sb2_grid.config` | Full copy of the fork's F17 defaults with `enabled: true` and `fu_fupower_sha256` | The FU shim is installed only when FU `fupower.lua` matches the hash; after an FU update the grid stays off until the hash is updated. |
+| `sb2_grid_monitor.config` | Journal thresholds of the grid monitor (`events`) | Per-world limits. |
+| `sb2_fluid.config` | Full copy of the fork's F19 defaults with `enabled: true` | Pipe tier rates, limits per network/world. |
+| `sb2_fluid_objects.config` | `items` (liquid item -> fluid name), `no_release`, `port.units_per_second`, `outlet.units_per_second`, `outlet.max_level` | **Add a liquid:** `add /items/<item>` with the liquid name. One item = 1 unit. |
+| `sb2_fields.config` | Full copy of the fork's F20 defaults with `enabled: true` | Capacitor, power and size limits. |
+| `sb2_field_objects.config` | Field generator radius (`radius_min/max/default/step`), `initial_fraction`, `capacity` | The SB2 generator makes circles only. |
+| `sb2_environment.config.patch` | Turns the fork's F47 gate on (`/enabled` = true) | A patch, because the fork owns `/configs/sb2_environment.config`. |
+
+The fork's F48 gate (`/configs/sb2_world_conversion.config`) is not patched: SB2 does not use world conversion yet.
+
+### 3.18 Other configs (Provisional unless noted)
+
+| Config | Feature | Notes |
+|---|---|---|
+| `sb2_escort.config` | Convoy raid risk and losses (`docs/convoy-escort.md` phase A) | `enabled`, `losses.enabled`, `risk` (war, blockade, cap). |
+| `sb2_almanac.config` | 3-day forecast, Outlook tab (`docs/galactic-almanac.md`) | `slice_ms` (budget per slice), `horizon_days`, thresholds, `limits`. Raising `slice_ms` raises the per-tick cost. |
+| `sb2_map.config` | Galaxy map layers (`docs/galaxy-map.md`) | `available_phase`, cell size, contested thresholds, tooltip rows. |
+| `sb2_gossip.config` | Station gossip summary (`docs/station-gossip.md`) | Event `types` and selection limits. |
+| `sb2_event_types.config` | Event log types | A new type needs its text keys in every language pack; changing existing types is Internal. |
+| `sb2_supply.config` | Availability signal per category | Consumption/production per category, recovery. Balance-sensitive (`KNOWN_ISSUES.md` KI-056). |
+| `sb2_auto_station.config` | Which worlds register as stations without a terminal | `allowed_world_kinds`, `persistent_instances`, caps. |
+| `sb2_bosses.config`, `sb2_boss_registry.config`, `sb2_bounty.config` | Summonable bosses, boss registry, bounty integration | See `docs/bosses.md`, `docs/bounty-integration.md`. |
+| `sb2_merchants.config`, `sb2_trade.config` | Merchant hook display, trade report caps | Mostly Internal; colours and `max_reason_lines` are safe to tune. |
+| `sb2_host.config`, `sb2_event_log.config`, `sb2_economy_day.config` | Host protocol, log storage, day step | **Internal**: storage keys, protocol versions and size budgets. |
+
+Sector names (`docs/named-sectors.md`) are a design only; there is no sector config yet.
+
 ## 4. Quick map: what to patch for common goals
 
 | Goal | Patch |
@@ -394,6 +477,10 @@ State lives in the universe mod storage key `sb2_reputation_state`; a damaged or
 | Weaker or no price chains | `sb2_chains_rules.config` `pass_through`, `chain_bounds`, `enabled` |
 | Blockade only affects some goods | `sb2_faction_economy.config` `effects.blockade.categories` |
 | More convoys | `sb2_trade_flow.config` `stations_per_departure`, `max_departures_cap`, `max_active_convoys` |
+| New contraband list | `sb2_contraband.config` `/lists/<id>` + rule reference, lang reason key |
+| Slower/faster station takeover | `sb2_power.config` `influence.*`, `takeover.*` |
+| Pipe a new FU liquid | `sb2_fluid_objects.config` `/items/<item>` |
+| Keep a status effect out of terraforming | `sb2_terraform_effects.config` `/effects/<name>` = `{ "untouchable": true }` |
 
 ## 5. schema_version and migrations
 
@@ -407,11 +494,22 @@ validator rejects with an `[SB2] ...` error. That is intended: **no silent failu
 
 **Persistent state** (saved in world/player properties; you should not write into it):
 
-| State type | Current version | Key |
+| State type | Current version | Key / where |
 |---|---|---|
-| `market_state` | 2 | `sb2_market_state_<station_id>` |
-| `economy_global` (universe) | 1 | `sb2_economy_global` |
+| `market_state` | 3 (v3 added price history) | `sb2_market_state_<station_id>` |
+| `economy_global` (universe, trade flow) | 2 | mod storage `sb2_economy_global` |
 | `faction_state` | 1 | `sb2_faction_state` |
+| event log | 1 | mod storage `sb2_event_log` + segments (own mod `sb2_history` without F34) |
+| reputation | 1 | mod storage `sb2_reputation_state` |
+| contracts | 1 | mod storage `sb2_contract_state` |
+| bounty | 1 | mod storage `sb2_bounty_state` |
+| smuggling | 1 | mod storage `sb2_smuggling_state` |
+| company | 1 | mod storage `sb2_company_state` + ledger segments; player outbox in a player property |
+| player power | 1 | mod storage `sb2_power_state` |
+| terraform project | `v = 1` | world property `sb2_tf` |
+| engine-side (fork) | versioned in C++ | world metadata `sb2Environment` (F47), `sb2Conversion` (F48); object `sb2_grid`, `sb2_fluid_state` |
+
+Every one of them refuses an unknown or newer version (fail closed, P0 message) instead of overwriting it.
 
 On load, `sb2_migrations.migrate` runs:
 - same version: load as is;
@@ -524,9 +622,9 @@ the category's `0.04`)
 ### 7.1 What you will see in v0.1
 
 - `goldbar` appears in the `sb2_market` terminal after an admin uses **Seed demo** (demo base price 10), filtered
-  under "metal". Real merchant prices need the merchant hook (M6).
-- The Penguin faction is part of every **new** faction state. In the terminal's Factions tab the demo seeds only
-  Apex/Floran/Human/Hylotl stations, so the new faction shows up once real stations exist (M5).
+  under "metal", and gets economy prices at merchants of registered stations (merchant hook, M6).
+- The Penguin faction is added to new and existing faction states (reconcile). It gains influence only on stations
+  whose race is in its `home_races`; faction rules run on the universe host (engine fork).
 
 ### 7.2 Test plan for an extension
 
@@ -547,14 +645,71 @@ Plainly, what a modder cannot change through data in v0.1:
 |---|---|
 | Faction AI | Decision tree R1..R6 is Lua code; only thresholds/weights are data. No personalities or new actions (v0.5/v1.0). |
 | Faction effects | Only `blockade` and `war` effects exist; new effect ids are rejected. Blockade/war magnitudes are duplicated in `sb2_factions.config` and `sb2_faction_economy.config`. |
-| Factions on existing saves | Factions are copied into the faction state when the universe is created; there is no reconciliation. A faction added later never acts, and if it gains influence through `home_races` the rules can hit a Lua error on a nil faction entry. Removing a faction an existing save references makes faction economy and the faction view fail with `unknown faction '<id>'`. Add/remove factions only for new universes. |
 | Faction config validation | `sb2_factions.config` has no validator of its own; malformed entries surface later as errors in the faction view or economy hook. |
 | Terminal category filters | The seven filter buttons (all, ore, food, fuel, metal, medicine, advanced) and their callbacks are hardcoded in `sb2_market_pane.config` / `sb2_market_pane.lua`. A new category is visible only under "all". |
 | Terminal layout | Column formats and widgets are in the pane config and are not a supported extension point. |
 | Station data | Exports, export items, home race and specialization have no JSON source; `station_specialization` is always 1.0. |
-| Merchant prices | No merchant hook yet (M6), so item tracking does not affect real merchants. |
-| Day tick | No in-game universe day tick host yet (M5): convoys and faction rules do not run in normal play. |
+| Day tick | The universe day host runs only on the engine fork (F2). On vanilla / with the S-B player host convoys, faction rules, contracts, reputation, customs, company and power do not run. |
+| Company and power | Company actions are not simulated in the 3-day forecast. No warehouses (C2), no fleet, quadrants or NPC reactions (power P1+). |
+| Terraforming | Stabilisation only (T1); no biome conversion (T2/T3, would use F48), no colony charter. |
 | Event types | Market events are limited to `trade_flow_departure`, `trade_flow_arrival`, `regional_event`, `global_event`; anything else raises `unknown pending event type`. |
 | Lua API | No public Lua hooks for third parties before v1.0. Module functions marked "stable" in source comments are stable for SB2's own code, not yet a promise to extensions. |
-| Faction colors | `color` is not used by any UI yet. |
-| SB2's own tests | `sb2_i18n_test.lua` hard-codes three languages and nine `reason.*` labels; if SB2 itself ever gains a language or reason label these counts change. Irrelevant to extension mods, but don't copy those assertions. |
+| Sector names | Design only (`docs/named-sectors.md`); no config or runtime yet. |
+
+## 9. Lua surfaces marked "Public API (stable)"
+
+SB2 modules mark functions with `-- Public API (stable)` (or "stable API") and helpers with `-- Internal`. In v0.1
+to v0.5 "stable" means: other SB2 modules may depend on it and it changes only with its callers and tests in the same
+PR. It is **not yet a promise to third parties** (public Lua hooks are v1.0); `require` them at your own risk and pin
+an SB2 version. Every module loads both as `require("/scripts/sb2_x.lua")` (registers a global) and standalone
+`require("sb2_x")`. About 120 files in `mod/scripts/` carry such marks (`grep -rn "Public API (stable)" mod/scripts`);
+the ones most useful to an extension:
+
+| Area | Module: stable functions |
+|---|---|
+| Config and texts | `sb2_config`: `load(path)`, `clearCache`; `sb2_i18n`: `t(key, ...)`, `plural`, `getLanguage`, `setLanguage`, `languages`, `section` |
+| Utilities | `sb2_util`: `clamp`, `round`, `deepCopy`, `require`, `sortedKeys`, `isSequence`, `truncateUtf8`; `sb2_prng`: `hash`, `new` (`next`, `nextInt`, `nextRange`, `jitter`, `getState`/`setState`); `sb2_budget`: `new`, `cut`, `copy`, `tick` (coroutine slices) |
+| Economy (pure) | `sb2_economy_tags`: `validate`, `resolveCategory`, `getItemParams`; `sb2_pricing`: `computePrice`, `applyPlayerPressure`, `decay`, `topReasons`; `sb2_supply`: `level`, `priceFactor`, ...; `sb2_chains`: `roleOf`, `passThrough`, ... |
+| Persistence | `sb2_storage`: memory / world property / player property / sectioned backends, `normalizeLoaded`, `checkSaveable`; `sb2_migrations`: `migrate` (`register` stays SB2-only before v1.0) |
+| Factions | `sb2_faction_state`: `isActive`, `activeIds`, `sphereOwner`, `reconcile`, ...; `sb2_faction_rules`: `evaluate`, `applyExternal`, `dayTick` |
+| Company (for Player Power) | `sb2_company`: `exists(state)`, `id`, `name`, `members`, `isMember`; host (`universeHost.company`): `credit(amount_px, kind, ref, note [, actor])`, `debit(...)` -> `ok, err, info`, idempotent by `(kind, ref)` |
+| Contraband | `sb2_contraband`: `load`, `listFor`, `match`, `candidates`, `hasCustoms` |
+| Terraforming (pure) | `sb2_terraform`: `assess`, `estimate`, `habitability`, `vector`; `sb2_tf_engine`: `check`, `environment`, `apply`, `revert` (F47 wrapper) |
+| Event log | `sb2_event_log`: `textKey`, `formatArgs`, log object (`get`, `count`, ...); writing events is host-only |
+
+Never write SB2's mod storage keys or `sb2_*` properties directly; go through the universe host messages
+(`sb2_host_protocol`) or the functions above.
+
+## 10. Engine Lua APIs added by the SB2 fork
+
+These exist only on the OpenStarbound fork (`docs/engine-fork.md` section 3). Always feature-detect
+(`if root.modStorageLimit then`, `if world.setAirless then`, `if forceField and forceField.available() then`); SB2's
+own objects explain in their panes why they do nothing on another engine. Several rows ship **off** in the fork and
+are switched on by an SB2 config (section 3.17). Reference docs live in the fork repo under `doc/lua/openstarbound/`
+(locally `C:/Users/rasti/openstarbound/doc/lua/openstarbound/`).
+
+| Row | API | Contexts | Gate | Doc |
+|---|---|---|---|---|
+| F14 | `canvas:setLayer`, `setLayerTransform`, `setLayerVisible`, `removeLayer`, `layerNames`, `layerStats`, `drawLayer` (retained canvas layers, spec `v = 1`, hard limits raise errors) | client panes | always on | [canvaslayers.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/canvaslayers.md) |
+| F17 | `powerGrid.*`: `available`, `classes`, `networkInfo`, `networks`, `stats`, `setClass`, node API (`register`, ...), `fuelConsumed`; `sb.sha256` for the FU shim hash guard | object scripts (server), world server scripts | `/configs/sb2_grid.config` `enabled` (SB2 turns it on) | [powergrid.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/powergrid.md) |
+| F19 | `fluidGrid.*`: `available`, `networkInfo`, `networks`, `nodeAt`, `stats`, `tierRates`, node API (`register`, `push`, `pull`, `canPush`, `lastRefusal`, `content`, `setConductive`, ...); scriptless nodes from object parameter `sb2_fluid` | object and world server scripts | `/configs/sb2_fluid.config` | [fluidgrid.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/fluidgrid.md) |
+| F20 | `forceField.*`: `create`, `configure`, `setEnabled`, `remove`, `charge`, `setCharge`, `owned`; queries `available`, `status`, `list`, `fieldsAt`, `stats`; owner callback `sb2_fieldEvent(event)` | object scripts (server); queries also world scripts | `/configs/sb2_fields.config` | [forcefield.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/forcefield.md) |
+| F34 | `root.modStorageLimit(mod?)`, `root.modStorageUsage(mod?)`; limit 32 MiB per mod by default (`starbound.config` `sb2ModStorageLimitMiB`), atomic writes | any | always on | [root.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/root.md) |
+| F42 | `player.saveToDisk()` -> bool: throttled forced player save (max one per 2 s, calls coalesce); `player.save()` only returns JSON | player scripts, script panes | always on | [player.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/player.md) |
+| F47 | `world.environmentParameters()`, `setEnvironmentStatusEffects(list)`, `setAirless(bool)`, `setWeatherFromBiome(biome?)`, `resetEnvironment()`, `setCelestialFlag(name, value)` (name must start with `sb2_`); returns `true` or `false, reason` | world server scripts, build permission | `/configs/sb2_environment.config` (SB2 patches it on) | [worldenvironment.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/worldenvironment.md) |
+| F48 | `world.queueConversion(spec)`, `world.conversionStatus(id?)`, `world.cancelConversion(id)`: lazy, budgeted conversion of liquids, materials and mods; player-built tiles untouched; irreversible | world server scripts, build permission | `/configs/sb2_world_conversion.config` (off; SB2 does not use it yet) | [worldconversion.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/worldconversion.md) |
+
+Other fork rows SB2 uses (F1 merchant sell prices, F2 universe scripts, F4 `universe.broadcast`, F9 exports, F12
+`entityDeath` hook, F13, F15 merchant script pane button, F16, F18 `/sb2perf`) are listed with their docs in
+`docs/engine-fork.md` and the fork's `README-sb2.md`. Known limits of these APIs are in `KNOWN_ISSUES.md`
+(KI-048 to KI-053).
+
+## 11. Rule: new content is JSON with a schema version
+
+- New content (commodities, contraband lists, factions, contract templates, effects, liquids, tiers) goes into JSON
+  configs, added by RFC 6902 patches; logic stays in Lua. Do not ship Lua to add data.
+- Every config and every persistent state has a version (`schema_version` in configs, `schema_version` / `v` /
+  `version` in states). Your own extension data needs its own version field from day one and must refuse a version
+  it does not know (crash with a clear message rather than silently corrupt a save).
+- Use `includes` (not `requires`) in `_metadata`, prefix your identifiers and text keys, and add every new text key
+  to every language pack.
