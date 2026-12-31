@@ -337,6 +337,9 @@ function Host:poll(dt, world_key)
     if self.state ~= "running" then return nil end
     if self.now - self.last_save >= self.cfg.autosave_seconds then self:flush() end
   end
+  -- world_key nil = universe host (server, bez sveta): iba denny krok, ziadny hello/deliver na agenta.
+  -- Inak by sa vytvoril request, ktory nikto neposle, a kazdych 10 s by sa logoval timeout (2026-12-31).
+  if world_key == nil then return nil end
   if self.inflight ~= nil then
     if self.now - self.inflight.t0 <= self.cfg.request_timeout_seconds then return nil end
     _log(self, "warning: " .. self.inflight.kind .. " request timed out, retrying later", "warn")

@@ -326,4 +326,10 @@ t.check(rb.ok and rb.deliver == false and rb.reason == "blocked" and logged("P0"
 -- host mimo behu
 local h20 = newAwaitingHost(storage.newMemoryBackend()); h20:init()
 t.check(h20:relayHello({}).reason == "host_awaiting" and h20:relayCommit({}).reason == "host_awaiting", "relay on a non-running host says why")
+-- universe host (world_key nil): ziadny request na agenta, ziadny timeout warning (in-game 2026-12-31)
+local inner21 = storage.newMemoryBackend()
+local h21 = newHost(inner21); h21:init(); h21:registerStation({ station_id = "world_cccc" })
+local sent21 = 0
+for _ = 1, 40 do if h21:poll(1, nil) ~= nil then sent21 = sent21 + 1 end end
+t.check(sent21 == 0 and h21.inflight == nil, "universe host (no world) makes no agent request and logs no timeout")
 t.finish()
