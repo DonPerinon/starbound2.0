@@ -47,6 +47,12 @@ function sb2_contract_state.validate(state)
       and type(c.category) == "string" and type(c.quantity) == "number" and type(c.remaining) == "number"
       and type(c.unit_reward) == "number" and type(c.expires_day) == "number" and type(c.effects) == "table",
       "contract state: contract '" .. tostring(id) .. "' is malformed")
+    -- volitelne (starsie ulozene zmluvy ho nemaju): claim_id -> vyplata
+    R(c.delivered == nil or type(c.delivered) == "table", "contract state: contract '" .. tostring(id) .. "' delivered is not a table")
+    for claim_id, payout in pairs(c.delivered or {}) do
+      R(type(claim_id) == "string" and type(payout) == "number",
+        "contract state: contract '" .. tostring(id) .. "' has a malformed delivered entry")
+    end
   end
   for id, cl in pairs(state.claims) do
     R(type(cl) == "table" and type(cl.contract_id) == "string" and type(cl.granted) == "number"
@@ -59,9 +65,18 @@ function sb2_contract_state.validate(state)
   return true
 end
 
+-- Public API (stable): poradie vzniku dvoch id "ct_<n>"; cislo sa porovnava ako cislo (ct_10000 > ct_9999)
+function sb2_contract_state.idLess(a, b)
+  local na, nb = tonumber(string.match(a, "(%d+)$")), tonumber(string.match(b, "(%d+)$"))
+  if na ~= nil and nb ~= nil and na ~= nb then return na < nb end
+  return a < b
+end
+
 -- Public API (stable): zoradene id zmluv (poradie vzniku)
 function sb2_contract_state.ids(state)
-  return sb2_util.sortedKeys(state.contracts)
+  local ids = sb2_util.sortedKeys(state.contracts)
+  table.sort(ids, sb2_contract_state.idLess)
+  return ids
 end
 
 -- Public API (stable): pocet otvorenych zmluv, (volitelne) na stanici

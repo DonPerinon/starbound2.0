@@ -240,7 +240,10 @@ function Host:deliver(universe, args, day)
     _log(self, "delivery refused: " .. tostring(r.reason), "warn")
     return r
   end
-  if r.result == "duplicate" then return r end
+  if r.result == "duplicate" then
+    _log(self, "delivery " .. _short(args.claim_id) .. " already accepted, not booked again")
+    return r
+  end
   self.dirty, self.changed = true, true
   local c = info.contract
   _log(self, "deliver " .. _short(args.claim_id) .. " accepted: " .. info.count .. " units, payout " .. info.payout .. " px")

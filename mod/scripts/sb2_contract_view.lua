@@ -61,7 +61,7 @@ function sb2_contract_view.list(state, universe, day, clock)
     local ao, bo = a.status == "open", b.status == "open"
     if ao ~= bo then return ao end
     if ao and a.expires_day ~= b.expires_day then return a.expires_day < b.expires_day end
-    return a.id > b.id
+    return sb2_contract_state.idLess(b.id, a.id)
   end)
   return out
 end

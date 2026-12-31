@@ -86,7 +86,8 @@ end
 -- Public API (stable): kolko kusov moze hrac odovzdat (0 = nic / ina stanica / uzavreta)
 function Panel:handInCount(c)
   if c == nil or c.status ~= "open" or c.station_id ~= self.env.station_id() or self.client == nil then return 0 end
-  local ok, have = pcall(player.hasCountOfItem, { name = c.item, count = 1 }, true)
+  -- exactMatch=false: jedlo z buildfood.lua ma vzdy parameters.timeToRot; musi sediet s consumeItem v kliente
+  local ok, have = pcall(player.hasCountOfItem, { name = c.item, count = 1 }, false)
   if not ok or type(have) ~= "number" then return 0 end
   return math.max(0, math.min(have, c.remaining - (c.reserved or 0), self.client.env.cfg.claims.max_units_per_claim))
 end
