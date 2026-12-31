@@ -169,7 +169,8 @@ end
 -- Sprava sb2.agent.trade od obchodnika na tomto svete (docs/player-trade-loop.md 4): hracov nakup/predaj
 -- -> hracsky tlak v market stave (dedupe podla report_id, denny strop na hraca a polozku), cena dotknutych
 -- poloziek sa prepocita hned a stav sa ulozi; env.bump_rev() (volitelne) zneplatni cache snapshotu obchodnikov.
--- env navyse: trade_cfg (sb2_trade_report config), send_rep(msg) (volitelne: sb2.universe.repTrade universe hostu).
+-- env navyse: trade_cfg (sb2_trade_report config), send_rep(msg) (volitelne: zaradi
+-- sb2.universe.repTrade do sb2_rep_outbox, ktory ho dorucuje s retry).
 -- args = { protocol, uid, report }.
 -- Odpoved { ok = true, result = applied|duplicate|ignored, lines } alebo
 -- { ok = false, reason = bad_request|disabled|wrong_station|no_state|invalid_state|apply_failed|save_failed, detail }.

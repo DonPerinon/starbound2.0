@@ -246,6 +246,19 @@ do
   t.check(h:admin(u, fs, 20, { v = 1, uuid = "a", name = "Gamma", faction = "floran", delta = 400 }).ok, "admin change")
   t.check(h:effectsFor("a", "floran").tier == "honored" and h:tiersFor("st", fs).by_uuid.a == "honored", "tier delivered")
   t.check((u.known_stations[1].rep_rev or 0) > 0 and u.known_stations[2].rep_rev == nil, "owner's station marked for delivery")
+  -- sphere moves to another faction without any tier change -> new delivery with the new owner's tiers
+  local function step(day) h:afterFaction(day, u, fs, {}, {}) end
+  local rev = u.known_stations[1].rep_rev
+  h:hello(u, fs, 20, { v = 1, uuid = "a", name = "Gamma" })
+  t.check(u.known_stations[1].rep_rev == rev, "same owner, no tier change: no new delivery")
+  fs.influence.st = { apex = 0.9 }
+  step(20)
+  t.check(u.known_stations[1].rep_rev > rev and h:tiersFor("st", fs).owner == "apex", "owner change marks the station")
+  rev = u.known_stations[1].rep_rev
+  fs.influence.st = {}
+  step(20)
+  t.check(u.known_stations[1].rep_rev > rev and h:tiersFor("st", fs).owner == nil, "losing the owner marks it too")
+  t.check(u.known_stations[2].rep_rev == nil, "never owned station stays unmarked")
 end
 
 -- 17) event log
