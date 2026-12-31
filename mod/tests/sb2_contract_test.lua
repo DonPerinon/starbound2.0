@@ -280,7 +280,12 @@ local function promise(v) return { finished = function() return true end, succee
 local player = {
   getProperty = function(k) return util.deepCopy(props[k]) end,
   setProperty = function(k, v) props[k] = util.deepCopy(v) end,
-  consumeItem = function(d) if (items[d.name] or 0) < d.count then return nil end items[d.name] = items[d.name] - d.count; return d end,
+  -- stacky maju parameters (ako jedlo s timeToRot): exactMatch s holym descriptorom nenajde nic
+  consumeItem = function(d, _, exact)
+    if exact or (items[d.name] or 0) < d.count then return nil end
+    items[d.name] = items[d.name] - d.count
+    return { name = d.name, count = d.count, parameters = { timeToRot = 100 } }
+  end,
   giveItem = function(d) money = money + d.count end,
 }
 local function send(name, args)
@@ -309,6 +314,40 @@ items.bandage = 0
 cl:handIn({ id = "ct_1", item = "bandage" }, "a", 10, { name = "G", uuid = "u" })
 t.check(cl:step(1).reason == "no_items" and #props[client_mod.PROPERTY].outbox == 0 and sent[#sent]:find("contractRelease") ~= nil,
   "failed consume releases the claim")
+
+-- dedupe prezije pretocenie globalneho kruhu; zoznam zmluvy je ohraniceny
+do
+  local small = util.deepCopy(cfg)
+  small.limits.delivered_ring, small.limits.delivered_per_contract = 2, 6
+  local ur, fsr = world({ a = { medicine = 0.2 } })
+  local sr = cstate.new()
+  board.day(sr, env(), ur, fsr, 10, { post = true })
+  local cr = sr.contracts.ct_0001
+  local function args(id)
+    return { v = 1, claim_id = id, contract_id = cr.id, station_id = "a", count = 1, unit_reward = cr.unit_reward,
+      player = { name = "G", uuid = "u" } }
+  end
+  for i = 1, 5 do
+    claims.claim(sr, small, args("w" .. i), 0)
+    claims.deliver(sr, small, args("w" .. i), 10)
+  end
+  local remaining, paid = cr.remaining, sr.stats.paid_total
+  local late = claims.deliver(sr, small, args("w1"), 10)
+  t.check(late.result == "duplicate" and late.payout == cr.unit_reward and cr.remaining == remaining
+    and sr.stats.paid_total == paid, "retry after the ring wrapped is not booked again")
+  t.check(claims.claim(sr, small, args("w1"), 0).reason == "closed", "delivered claim id cannot be reused")
+  t.check(claims.claim(sr, small, args("w6"), 0).ok, "last delivered slot")
+  t.check(claims.claim(sr, small, args("w7"), 0).reason == "nothing_left", "no claim without a delivered slot")
+  t.check(cstate.validate(sr), "state with delivered map is valid")
+end
+
+-- ciselne poradie id (stare 4-miestne aj dlhsie)
+do
+  local so = cstate.new()
+  so.contracts = { ct_10000 = {}, ct_9999 = {}, ct_0002 = {} }
+  local o = cstate.ids(so)
+  t.check(o[1] == "ct_0002" and o[2] == "ct_9999" and o[3] == "ct_10000", "contract ids sort numerically")
+end
 
 -- 14) i18n
 for _, lang in ipairs({ "en", "sk", "cs" }) do
@@ -370,6 +409,31 @@ do
   t.check(d1.ok and d1.payout == 10 * cl1.unit_reward, "deliver through message")
   local dreply = relay()
   t.check(dreply and dreply.result.delivered_events == 1, "price event reaches the station market")
+  -- rev > ack a zmluvy nedostupne: prave jedno dorucenie, potom ticho (relay aj poll cesta)
+  local function rec() return host.core.universe.known_stations[1] end
+  local function pollDeliveries()
+    local n = 0
+    for _ = 1, hcfg.hello_interval_seconds * 2 + 2 do
+      local req = host.core:poll(1, "w1")
+      if req ~= nil then
+        if req.kind == "deliver" then n = n + 1 end
+        local answer = req.kind == "deliver" and agent.handleDeliver(aenv, req.args) or agent.handleHello(aenv, req.args)
+        host.core:onResponse(req.id, true, answer)
+      end
+    end
+    return n
+  end
+  local contracts = host.core.ctx.contracts
+  for _, mode in ipairs({ "disabled", "off" }) do
+    if mode == "disabled" then contracts.disabled = "test" else host.core.ctx.contracts = nil end
+    rec().contract_rev = rec().contract_rev + 1
+    t.check(relay() ~= false and rec().contract_ack == rec().contract_rev, mode .. ": relay delivery acknowledges the revision")
+    t.check(relay() == false and relay() == false, mode .. ": no repeated relay delivery")
+    rec().contract_rev = rec().contract_rev + 1
+    t.check(pollDeliveries() == 1, mode .. ": poll path delivers once")
+    contracts.disabled, host.core.ctx.contracts = nil, contracts
+  end
+
   local key = storage.marketKey("st1", "uid00001")
   local mstate = world_backend.load(key)
   t.check(mstate.items[c1.item].regional_modifiers_cached.contract_supply < 0, "contract_supply modifier applied")

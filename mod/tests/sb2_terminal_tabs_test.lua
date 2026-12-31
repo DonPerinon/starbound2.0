@@ -422,7 +422,7 @@ do
     effects = { price_per_baseline = 0.1, price_max = 0.25, price_days = 3, influence_issuer = 0.02 }, baseline = 100,
     delivered = 20, contributions = { Gamma = 20 }, convoys = {} } } }
   universe = { sendServerUniverseMessage = function(msg) universe_log[#universe_log + 1] = msg; return promise(true, reply) end }
-  player.hasCountOfItem = function() return 30 end
+  player.hasCountOfItem = function(_, exact) return exact and 0 or 30 end  -- itemy s parameters
   player.getProperty = function() return nil end
   package.loaded["/objects/sb2_market/sb2_market_pane.lua"] = nil
   dofile("./mod/objects/sb2_market/sb2_market_pane.lua")
@@ -461,7 +461,7 @@ do
   end }
   universe = { sendServerUniverseMessage = function() return promise(true, { ok = true, day = 12,
     contracts = { contract("ct_1", "elsewhere", "titaniumore"), contract("ct_2", "here", "titaniumore") } }) end }
-  player.hasCountOfItem = function() return 30 end
+  player.hasCountOfItem = function(_, exact) return exact and 0 or 30 end
   package.loaded["/scripts/sb2_contract_panel.lua"] = true
   dofile("./mod/interface/scripted/sb2_contracts/sb2_contracts.lua")
   init()
