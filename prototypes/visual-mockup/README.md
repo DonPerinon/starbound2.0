@@ -59,3 +59,8 @@ a mapa území v záložke Gangy, odhalený šéf na nástenke) a infografiku 34
 obrazovky 41–43 (porážky bossov v záložke Deník podľa `sb2_market_pane.config`, veliteľ Major Kruul s boss barom pre
 NPC, návrh Prehľadu bossov) a infografiku 44 o toku od hooku `entityDeath` po Deník. Portréty bossov sú vanilla akčné
 figúrky, FU bossovia z ich spritov.
+
+Piaty sheet `sb2_mockup_sheet_5.png` („vrstvy mapy galaxie“, `docs/galaxy-map.md`, feature 28, fork F14) skladá generátor
+`render_galaxy_map.py` (rovnaké argumenty ako `render_real.py`, voliteľný tretí argument = kópia sheetu): navigačná
+konzola 404x393 (vanilla header + FU body) s vrstvami Frakce, Konflikty, Obchod a Ceny, detail tooltipu a prepínačov
+(6x) a porovnanie s vanilla výrezom. Všetko v natívnych interface px, zväčšené 3x nearest neighbour.
