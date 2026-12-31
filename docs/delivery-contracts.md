@@ -491,6 +491,8 @@ FU a vanilla questy, `merchant.lua`, ceny a recepty FU, nástenka bounty, `sb2_b
 
 ## 14. Otvorené otázky pre autora (s navrhnutou odpoveďou)
 
+**Rozhodnuté 2026-12-31:** autor prijal všetkých 11 navrhnutých odpovedí nižšie. KI-021 (signál nedostatku) sa opravuje hneď ako samostatná úloha (otázka 1). Implementácia zmlúv až po zrušení brzdy (`CLAUDE.md`).
+
 | # | Otázka | Návrh |
 |---|---|---|
 | 1 | `supply_demand` sa v hre nehýbe a jeho polarita je v cenách opačná než v denníku, trade flow a FIS (2.3). Riešiť teraz? | áno, ako samostatnú úlohu pred playtestom v0.1: zapísať do `KNOWN_ISSUES.md` (P2, ovplyvňuje `market.shortage`, FIS hunger a skóre trás); zmluvy na tom nezávisia, používajú `category_price` |
@@ -541,7 +543,7 @@ FU a vanilla questy, `merchant.lua`, ceny a recepty FU, nástenka bounty, `sb2_b
 
 ## Status
 
-- **Verzia**: v1 draft
+- **Verzia**: v1, otázky rozhodnuté (2026-12-31)
 - **Dátum**: 2026-12-31
 - **Fáza**: Design (v0.5 rez, náčrt v0.5+ až v2.0+), bez kódu
 - **Cieľová release**: v0.5, po overení hlavnej slučky v hre (brzda z `CLAUDE.md`)
