@@ -57,7 +57,7 @@ end
 
 -- Public API (stable)
 -- Odpoved na sb2.world.diag. args = { sub = station|price|trades, item?, n?, lang }. env ako loadState
--- + ecfg, trade_cfg (false = vypnute). Vrati vzdy string; chyba sa zaloguje cez env.log a vrati sa kratky text.
+-- + ecfg, trade_cfg (false = vypnute), item_name(id) (volitelne, ako v terminale). Vrati vzdy string; chyba sa zaloguje cez env.log a vrati sa kratky text.
 function sb2_world_diag.handle(env, args)
   local sb2_i18n = sb2_load("sb2_i18n")
   local sb2_diag = sb2_load("sb2_diag")
@@ -81,9 +81,9 @@ function sb2_world_diag.handle(env, args)
     local sb2_market_state = sb2_load("sb2_market_state")
     local rows = sb2_market_state.breakdownRows(state, env.ecfg)
     local labels, factions = sb2_i18n.section("reason"), sb2_i18n.section("faction")
-    if sub == "station" then return sb2_diag.station(state, rows, T, labels, factions) end
+    if sub == "station" then return sb2_diag.station(state, rows, T, labels, factions, env.item_name) end
     if sub == "price" and type(args.item) == "string" then
-      return sb2_diag.price(state, rows, args.item, T, labels, factions)
+      return sb2_diag.price(state, rows, args.item, T, labels, factions, env.item_name)
     end
     return T("diag.error.unknownSub", tostring(sub))
   end)
@@ -109,6 +109,12 @@ local function engineEnv()
       log = function(msg) sb.logInfo("%s", msg) end,
     },
     hcfg = c.hcfg, ecfg = c.ecfg, trade_cfg = c.trade_cfg,
+    item_name = function(id)
+      -- rovnaky nazov ako terminal (sb2_contract_panel.newItemCatalog)
+      local ok, cfg = pcall(root.itemConfig, id)
+      local raw = ok and type(cfg) == "table" and type(cfg.config) == "table" and cfg.config.shortdescription or nil
+      return sb2_load("sb2_market_view").cleanName(raw, id)
+    end,
     get_property = function(key) local v = world.getProperty(key); return v end,
     world_id = function()
       if type(world.id) == "function" then local id = world.id(); return id end -- sb2-compat-ignore (OpenStarbound)

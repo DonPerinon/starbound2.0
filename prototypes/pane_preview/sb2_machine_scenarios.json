@@ -1,0 +1,45 @@
+{
+  "pane": "mod/objects/sb2_fluid/sb2_machine_pane.config",
+  "lang": "mod/configs/lang/{lang}.config",
+  "common": ["background", "windowtitle", "close", "linesLabel"],
+  "commonTexts": {"subtitle": "@machine.subtitle"},
+  "scenarios": [
+    {
+      "name": "outlet_full",
+      "visible": ["btn1"],
+      "title": "@fluid.title.outlet",
+      "texts": {
+        "btn1": "@machine.button.close",
+        "linesLabel": {"sep": "\n", "join": [
+          {"key": "fluid.line.state", "args": ["@fluid.state.partial"]},
+          {"key": "fluid.line.fluid", "args": ["Liquid Metallic Hydrogen"]},
+          {"key": "fluid.line.content", "args": [2450, 3040, 81]},
+          {"key": "fluid.line.flow", "args": [300, 300, 300]},
+          {"key": "fluid.line.parts", "args": [512, 12, 8]},
+          ["^red;", {"key": "fluid.line.conflict", "args": ["Liquid Metallic Hydrogen", "Liquid Sulphuric Acid"]}, "^reset;"],
+          "@machine.line.open",
+          {"key": "fluid.line.outletRate", "args": [2]},
+          "@fluid.outlet.occupied"
+        ]}
+      }
+    },
+    {
+      "name": "field_collapsed",
+      "visible": ["btn1", "btn2", "btn3"],
+      "title": "@field.title",
+      "texts": {
+        "btn1": "@field.button.smaller", "btn2": "@field.button.larger", "btn3": "@machine.button.off",
+        "linesLabel": {"sep": "\n", "join": [
+          {"key": "field.line.state", "args": ["@field.state.collapsed"]},
+          {"key": "field.reason.overload", "args": [30]},
+          {"key": "field.line.charge", "args": [20000, 20000, 100]},
+          {"key": "field.line.drain", "args": [120, 1400]},
+          {"key": "field.line.timeToCollapse", "args": [14]},
+          {"key": "field.line.radius", "args": [32, 120]},
+          "@field.line.powered",
+          "@machine.line.wired"
+        ]}
+      }
+    }
+  ]
+}

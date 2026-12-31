@@ -8,7 +8,7 @@
 -- Ak na svete uz je terminal s rovnakym unique id, stagehand sa vobec nezalozi (merchant hook
 -- najprv skontroluje world.loadUniqueEntity), takze agent je vzdy jeden.
 -- Used by: stagehands/sb2_station_agent.stagehand
--- Performance: event-driven (hello/deliver raz za hello_interval_seconds), ziadny update tick
+-- Performance: event-driven (hello/deliver raz za hello_interval_seconds); update iba kym caka outbox reputacie
 -- Lua 5.1 striktne.
 local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
@@ -29,11 +29,13 @@ local sb2_station_agent = sb2_load("sb2_station_agent")
 local sb2_fu_check = sb2_load("sb2_fu_check")
 local sb2_trade_report = sb2_load("sb2_trade_report")
 local sb2_customs_world = sb2_load("sb2_customs_world")
+local sb2_rep_outbox = sb2_load("sb2_rep_outbox")
 
 local sb2_agent_stagehand = {}
 
 local WORLD_ID_KEY = "sb2_world_id"  -- rovnaky kluc ako objects/sb2_market (vanilla bez world.id())
 local host_cfg, day_ctx, trade_cfg = nil, nil, nil
+local rep_outbox = nil
 
 -- Internal
 local function _log(msg, level)
@@ -54,6 +56,18 @@ local function _worldId()
   return id
 end
 
+-- Internal: outbox reputacnych hlaseni (sb2_rep_outbox), lazy
+local function _repOutbox()
+  if rep_outbox == nil then rep_outbox = sb2_rep_outbox.engine(_log) end
+  return rep_outbox
+end
+
+-- Engine callback: bezi iba ked outbox nieco caka (inak scriptDelta 0)
+function update(dt)
+  local ok, err = pcall(function() _repOutbox():update(dt) end)
+  if not ok then _log("reputation outbox failed: " .. tostring(err), "error") end
+end
+
 -- Internal: env agenta (ctx sa buduje lazy raz)
 local function _agentEnv()
   if host_cfg == nil then host_cfg = sb2_host_protocol.loadConfig() end
@@ -71,12 +85,7 @@ local function _agentEnv()
       local rev = world.getProperty(sb2_trade_report.REV_PROPERTY)
       world.setProperty(sb2_trade_report.REV_PROPERTY, (type(rev) == "number" and rev or 0) + 1)
     end,
-    send_rep = function(msg)
-      -- fork: svet smie posielat spravy universe hostu; bez bindingu sa reputacia z obchodu nepocita
-      if type(universe) == "table" and type(universe.sendOwnUniverseMessage) == "function" then
-        universe.sendOwnUniverseMessage(sb2_host_protocol.UMSG.repTrade, msg)
-      end
-    end,
+    send_rep = function(msg) _repOutbox():add(msg) end,
     base_price = function(name)
       local ok, cfg = pcall(root.itemConfig, name)
       if ok and type(cfg) == "table" and type(cfg.config) == "table" then return cfg.config.price end
@@ -116,6 +125,8 @@ function init()
   message.setHandler(sb2_host_protocol.MSG.deliver, function(_, _, args) return _handle("deliver", args) end)
   message.setHandler(sb2_host_protocol.MSG.trade, function(_, _, args) return _handle("trade", args) end)
   sb2_customs_world.install()  -- colnica: zakaz obchodu a colnici (docs/smuggling.md 4.6)
+  local rok, rerr = pcall(function() _repOutbox():resume() end)
+  if not rok then _log("reputation outbox not resumed: " .. tostring(rerr), "warn") end
   _log("automatic station agent ready on this world")
 end
 

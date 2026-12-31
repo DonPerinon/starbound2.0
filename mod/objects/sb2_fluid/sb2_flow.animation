@@ -1,0 +1,37 @@
+{
+  "animatedParts": {
+    "stateTypes": {
+      "flow": {
+        "default": "closed",
+        "states": {
+          "closed": {
+            "frames": 1
+          },
+          "open": {
+            "frames": 1
+          }
+        }
+      }
+    },
+    "parts": {
+      "body": {
+        "partStates": {
+          "flow": {
+            "closed": {
+              "properties": {
+                "image": "<partImage>:closed",
+                "centered": false
+              }
+            },
+            "open": {
+              "properties": {
+                "image": "<partImage>:open",
+                "centered": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

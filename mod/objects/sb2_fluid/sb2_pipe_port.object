@@ -1,0 +1,82 @@
+{
+  "objectName": "sb2_pipe_port",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Common",
+  "category": "wire",
+  "price": 120,
+  "printable": false,
+  "description": "Put liquid items in its slots to pump them into the pipe network. One item is one unit.",
+  "shortdescription": "SB2 Pipe Port",
+  "race": "generic",
+  "objectType": "container",
+  "health": 2.0,
+  "inventoryIcon": "sb2_pipe_port_icon.png",
+  "sb2_fluid": {
+    "type": "port"
+  },
+  "slotCount": 4,
+  "uiConfig": "/objects/sb2_fluid/sb2_pipe_port_pane.config",
+  "orientations": [
+    {
+      "image": "sb2_pipe_port.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "background"
+      ]
+    },
+    {
+      "image": "sb2_pipe_port.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    },
+    {
+      "image": "sb2_pipe_port.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "top"
+      ]
+    },
+    {
+      "image": "sb2_pipe_port.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "left"
+      ]
+    },
+    {
+      "image": "sb2_pipe_port.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "right"
+      ]
+    }
+  ],
+  "scripts": [
+    "/objects/sb2_fluid/sb2_pipe_port.lua"
+  ],
+  "scriptDelta": 10
+}

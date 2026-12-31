@@ -1,0 +1,64 @@
+{
+  "objectName": "sb2_field_generator_enemy",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Rare",
+  "category": "wire",
+  "price": 0,
+  "printable": false,
+  "description": "Admin test object: a self powered field of the enemy team, it blocks your shots.",
+  "shortdescription": "SB2 Enemy Field Generator (test)",
+  "race": "generic",
+  "objectType": "object",
+  "health": 2.0,
+  "inventoryIcon": "/objects/sb2_field/sb2_field_generator_icon.png",
+  "orientations": [
+    {
+      "image": "sb2_field_generator.png:closed",
+      "imagePosition": [
+        -8,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "inputNodes": [
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "outputNodes": [
+    [
+      0,
+      1
+    ]
+  ],
+  "animation": "/objects/sb2_fluid/sb2_flow.animation",
+  "animationParts": {
+    "body": "sb2_field_generator.png"
+  },
+  "animationPosition": [
+    -8,
+    0
+  ],
+  "scripts": [
+    "/objects/sb2_field/sb2_field_generator.lua"
+  ],
+  "scriptDelta": 30,
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": "/objects/sb2_fluid/sb2_machine_pane.config",
+  "sb2_fieldSettings": {
+    "team": "enemy",
+    "power": "free"
+  }
+}

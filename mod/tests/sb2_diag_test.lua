@@ -105,6 +105,17 @@ t.check(has(s_station, "Player pressure (Gamma)"), "station: reasons name the pr
 local first_c, first_k = s_station:find("cannedfood:", 1, true), s_station:find("carrot:", 1, true)
 t.check(first_c ~= nil and first_k ~= nil, "station: both lines present for ordering check")
 
+-- chain reasons show display names (the same resolver as the terminal)
+local crow = { item = "titaniumbar", final = 70, base = 60, delta_pct = 2,
+  top_reasons = { { label = "chain", delta_pct = 12, chain = { input = "titaniumore", pct = 20 } } } }
+local function iname(id) return id == "titaniumore" and "Titanium Ore" or id end
+local T = require("sb2_i18n").t
+local cstate = { station_id = SID, day_index = 3, last_recompute_day = 3 }
+local c_price = diag.price(cstate, { crow }, "titaniumbar", T, {}, {}, iname)
+t.check(has(c_price, "Titanium Ore") and not has(c_price, "titaniumore"), "price: chain reason uses the display name")
+local c_station = diag.station(cstate, { crow }, T, {}, {}, iname)
+t.check(has(c_station, "Titanium Ore") and not has(c_station, "titaniumore"), "station: chain reason uses the display name")
+
 local rows = ms.breakdownRows(props.load(storage.marketKey(SID, UID)), ctx.ecfg)
 local top = diag.topChanges(rows, 5)
 t.check(#top >= 2 and #top <= 5, "topChanges returns at most 5 changed rows")

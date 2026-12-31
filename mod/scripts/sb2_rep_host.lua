@@ -92,7 +92,8 @@ local function _owner(self, fs, station_id)
   return sb2_faction_state.sphereOwner(fs, station_id, self.env.factions)
 end
 
--- Internal: dennik + oznacenie stanic, ktorych vlastnik zmenil uroven niekomu (nove dorucenie s rep_tiers)
+-- Internal: dennik + oznacenie stanic (nove dorucenie s rep_tiers): vlastnik zmenil uroven niekomu, alebo
+-- stanica zmenila vlastnika (rec.rep_owner = vlastnik pri poslednej kontrole)
 local function _finish(self, out, universe, fs, day)
   for i = 1, #out.tiers do
     local t = out.tiers[i]
@@ -109,11 +110,12 @@ local function _finish(self, out, universe, fs, day)
       if not ok then L:disable("reputation emitter failed: " .. tostring(err)) end
     end
   end
-  if next(out.dirty) ~= nil and universe ~= nil and fs ~= nil then
+  if universe ~= nil and fs ~= nil then
     for i = 1, #universe.known_stations do
       local st = universe.known_stations[i]
       local owner = _owner(self, fs, st.station_id)
-      if owner ~= nil and out.dirty[owner] then st.rep_rev = (st.rep_rev or 0) + 1 end
+      if owner ~= st.rep_owner or (owner ~= nil and out.dirty[owner]) then st.rep_rev = (st.rep_rev or 0) + 1 end
+      st.rep_owner = owner
     end
   end
   self.dirty, self.changed = true, true
