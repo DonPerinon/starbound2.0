@@ -96,34 +96,93 @@ local function _blockadeStart(self, fs, fid, ev, a, d)
   return n
 end
 
--- Internal: kategorie snapshotu -> shortage/surplus udalosti s hysterezou
-local function _supply(self, sid, snapshot, d)
+-- Internal: hysteresis transition of one station category; nil = no change
+local function _transition(flag, v, th)
+  if flag == nil then
+    if v < th.shortage_low then return "market.shortage", "low" end
+    if v > th.surplus_high then return "market.surplus", "high" end
+  elseif flag == "low" and v > th.shortage_end then return "market.shortage_end", nil
+  elseif flag == "high" and v < th.surplus_end then return "market.surplus_end", nil end
+  return nil
+end
+
+local SUPPLY_KINDS = { "market.shortage", "market.shortage_end", "market.surplus", "market.surplus_end" }
+local SUPPLY_START = { ["market.shortage"] = true, ["market.surplus"] = true }
+
+-- Internal: up to 3 distinct causes of the grouped changes
+local function _supplyCauses(L, list, start, d)
+  local out, seen = {}, {}
+  local function add(c)
+    if c ~= nil and not seen[c] and #out < 3 then seen[c] = true; out[#out + 1] = c end
+  end
+  for i = 1, #list do
+    local sid = list[i].sid
+    if start then
+      for _, suffix in ipairs({ "press", "blk", "delay" }) do add(L:cause("st:" .. sid .. ":" .. suffix, d)) end
+    else
+      add(L:cause("st:" .. sid .. ":" .. list[i].cat, d))
+    end
+  end
+  return out
+end
+
+-- Internal: flags and cause keys move ONLY when the record was written (daily cap: retried next day)
+local function _supplyWritten(L, list, n, d)
+  if n == nil then return end
+  for i = 1, #list do
+    local e = list[i]
+    local key = "st:" .. e.sid .. ":" .. e.cat
+    if e.newflag ~= nil then L:note(key, n, d) else L:clearCause(key) end
+    L:setFlag(e.sid, e.cat, e.newflag)
+  end
+end
+
+-- Internal: snapshoty stanic -> shortage/surplus udalosti s hysterezou. rows = { { sid, snapshot } }.
+-- Per category and kind: up to thresholds.supply_individual_max stations get their own record, more
+-- are summarised in one `<kind>_wide` record so supply news cannot push other events out of the day.
+local function _supply(self, rows, d)
   local L, th = self.log, self.cfg.thresholds
-  for _, cat in ipairs(sb2_util.sortedKeys(snapshot)) do
-    local v = snapshot[cat]
-    if type(v) == "number" and v == v then
-      local flag = L:flag(sid, cat)
-      local key = "st:" .. sid .. ":" .. cat
-      local kind, newflag = nil, flag
-      if flag == nil then
-        if v < th.shortage_low then kind, newflag = "market.shortage", "low"
-        elseif v > th.surplus_high then kind, newflag = "market.surplus", "high" end
-      elseif flag == "low" and v > th.shortage_end then kind, newflag = "market.shortage_end", nil
-      elseif flag == "high" and v < th.surplus_end then kind, newflag = "market.surplus_end", nil end
-      if kind ~= nil then
-        local causes = {}
-        if kind == "market.shortage" or kind == "market.surplus" then
-          for _, suffix in ipairs({ "press", "blk", "delay" }) do
-            local c = L:cause("st:" .. sid .. ":" .. suffix, d)
-            if c then causes[#causes + 1] = c end
-          end
-        else
-          causes = _causes(L:cause(key, d))
+  local groups = {}  -- [kind][category] = { { sid, cat, value, newflag } }
+  for i = 1, #rows do
+    local sid, snapshot = rows[i].sid, rows[i].snapshot
+    for _, cat in ipairs(sb2_util.sortedKeys(snapshot)) do
+      local v = snapshot[cat]
+      if type(v) == "number" and v == v then
+        local kind, newflag = _transition(L:flag(sid, cat), v, th)
+        if kind ~= nil then
+          groups[kind] = groups[kind] or {}
+          local list = groups[kind][cat]
+          if list == nil then list = {}; groups[kind][cat] = list end
+          list[#list + 1] = { sid = sid, cat = cat, value = v, newflag = newflag }
         end
-        local n = L:append({ t = kind, d = d, c = causes,
-          p = { category = _short(cat), station = _short(sid), value = _round2(v) } })
-        if newflag ~= nil then L:note(key, n, d) else L:clearCause(key) end
-        L:setFlag(sid, cat, newflag)
+      end
+    end
+  end
+  for _, kind in ipairs(SUPPLY_KINDS) do
+    for _, cat in ipairs(sb2_util.sortedKeys(groups[kind] or {})) do
+      local list = groups[kind][cat]
+      local start = SUPPLY_START[kind]
+      if #list <= th.supply_individual_max then
+        for i = 1, #list do
+          local one = { list[i] }
+          local n = L:append({ t = kind, d = d, c = _supplyCauses(L, one, start, d),
+            p = { category = _short(cat), station = _short(list[i].sid), value = _round2(list[i].value) } })
+          _supplyWritten(L, one, n, d)
+        end
+      else
+        local best = list[1]  -- most extreme station names the record
+        for i = 2, #list do
+          local v = list[i].value
+          if (kind == "market.shortage" and v < best.value) or (kind ~= "market.shortage" and v > best.value) then best = list[i] end
+        end
+        local subjects = { "st:" .. _short(best.sid) }
+        for i = 1, #list do
+          if #subjects >= 4 then break end
+          if list[i] ~= best then subjects[#subjects + 1] = "st:" .. _short(list[i].sid) end
+        end
+        local n = L:append({ t = kind .. "_wide", d = d, c = _supplyCauses(L, list, start, d), sub = subjects,
+          p = { category = _short(cat), count = #list, station = _short(best.sid) } })
+        _supplyWritten(L, list, n, d)
       end
     end
   end
@@ -156,9 +215,11 @@ local function _day(self, info)
       top_route = _short(string.sub(first.source_station, 1, 30) .. ">" .. string.sub(first.dest_station, 1, 30)) } })
   end
   -- 1b) nedostatok / prebytok vsetkych stanic s dennym signalom (aj nenacitanych), pred FIS kvoli pricinam
+  local rows = {}
   for _, rec in ipairs(info.universe and info.universe.known_stations or {}) do
-    if rec.availability ~= nil then _supply(self, rec.station_id, rec.category_snapshot, d) end
+    if rec.availability ~= nil then rows[#rows + 1] = { sid = rec.station_id, snapshot = rec.category_snapshot } end
   end
+  _supply(self, rows, d)
   -- 2) FIS akcie v poradi frakcii
   local fs = info.faction_state
   local first_seq = info.first_event_seq or 1
@@ -273,7 +334,7 @@ function Emit:onDelivery(sid, result, day)
     if type(result) ~= "table" or result.duplicate then return end
     s.log:setDay(day)
     if type(result.notable) == "table" then _notable(s, sid, result.notable, day) end
-    if type(result.snapshot) == "table" then _supply(s, sid, result.snapshot, day) end
+    if type(result.snapshot) == "table" then _supply(s, { { sid = sid, snapshot = result.snapshot } }, day) end
   end)
 end
 

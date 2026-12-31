@@ -36,6 +36,7 @@ Typ je reťazec `<doména>.<udalosť>`. Každý typ je deklarovaný v registri `
 |---|---|---|---|---|
 | `station.registered` | universe host (`registerStation`) | prvé spoznanie stanice | `station`, `system` | – |
 | `market.shortage` / `market.shortage_end` | universe host (`commitDelivery`) | `category_snapshot[kat]` klesne pod prah / vráti sa nad prah s hysterézou | `station`, `category`, `value` | posledný `market.player_pressure`, `faction.blockade_start` na stanici, `convoy.delayed` do stanice |
+| `market.shortage_wide` a `_end_wide`, `surplus_wide` | universe host | rovnaká zmena v ten deň na viac ako `supply_individual_max` (2) staniciach | `category`, `count`, `station` (najvýraznejšia) | ako jednotlivé záznamy (max 3) |
 | `market.surplus` / `market.surplus_end` | universe host (`commitDelivery`) | snapshot nad horným prahom / späť | `station`, `category`, `value` | `market.player_pressure`, prílev konvojov |
 | `market.price_shock` | agent stanice, v `result.notable` pri commite | cena položky sa za deň pohne o ≥ `price_shock_pct` (default 25 %) | `station`, `item`, `pct`, `reason` (kľúč dôvodu DPS) | podľa `reason` (blokáda, konvoj, hráč) |
 | `market.player_pressure` | agent stanice, v `result.notable` | player pressure položky prekročí `player_pressure_pct` (default 10 %) | `station`, `item`, `pct`, `player` (meno, ak je známe), `dir` (buy/sell) | – (koreň reťaze) |

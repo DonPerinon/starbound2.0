@@ -147,6 +147,14 @@ function sb2_faction_rules.updateInfluence(state, context, cfg, day)
   return changed
 end
 
+-- Internal: truce after a peace (thresholds.peace_cooldown_days, optional): no new aggression, no new war
+local function _truce(state, faction_id, cfg, day)
+  local f = state.factions[faction_id]
+  local days = cfg.thresholds.peace_cooldown_days or 0
+  sb2_util.require(type(days) == "number" and days >= 0, "factions config: thresholds.peace_cooldown_days must be >= 0")
+  return f ~= nil and type(f.peace_day) == "number" and day - f.peace_day < days
+end
+
 -- Internal: vytvori blokadu a pripadne vojnu
 local function _blockade(state, faction_id, target, cfg, day, cause)
   local ev = fstate.addEvent(state, {
@@ -158,7 +166,8 @@ local function _blockade(state, faction_id, target, cfg, day, cause)
   local victim_influence = (state.influence[target.station_id] or {})[victim] or 0
   local war = false
   -- obet musi byt aktivna frakcia so zaznamom v stave (KI-008), inak blokada bez vojny
-  if victim and victim_influence >= cfg.thresholds.sphere_threshold and fstate.isActive(state, victim, cfg) then
+  if victim and victim_influence >= cfg.thresholds.sphere_threshold and fstate.isActive(state, victim, cfg)
+    and not _truce(state, victim, cfg, day) then
     state.factions[faction_id].at_war_with = victim
     state.factions[victim].at_war_with = faction_id
     war = true
@@ -179,7 +188,7 @@ local function _peace(state, faction_id, cfg, day)
   end
   for _, id in ipairs({ faction_id, enemy_id }) do
     local x = state.factions[id]
-    if x then x.at_war_with = nil; x.aggression = 0; x.war_days = 0 end
+    if x then x.at_war_with = nil; x.aggression = 0; x.war_days = 0; x.peace_day = day end
   end
 end
 
@@ -234,7 +243,8 @@ function sb2_faction_rules.evaluate(state, faction_id, context, cfg, day)
       action = { rule = "R4", type = "BLOCKADE", target = target.station_id, expires_day = ev.expires_day, war = war }
       preview = war and { rule = "R2", var = "at_war_with", op = "~=", value = "nil" }
         or { rule = "R5", var = "hunger", op = "<=", value = th.hunger_threshold }
-    elseif f.hunger > th.hunger_threshold and f.aggression < th.aggression_cap then
+    elseif f.hunger > th.hunger_threshold and f.aggression < th.aggression_cap
+      and not _truce(state, faction_id, cfg, day) then
       f.aggression = f.aggression + 1
       action = { rule = "R3", type = "RAISE_AGGRESSION" }
       if f.aggression >= th.blockade_threshold then
@@ -249,7 +259,12 @@ function sb2_faction_rules.evaluate(state, faction_id, context, cfg, day)
       preview = { rule = "R6", var = "aggression", op = "==", value = 0, day = day + f.aggression }
     else
       action = { rule = "R6", type = "HOLD" }
-      preview = { rule = "R3", var = "hunger", op = ">", value = th.hunger_threshold }
+      if f.hunger > th.hunger_threshold and _truce(state, faction_id, cfg, day) then
+        local ends = f.peace_day + th.peace_cooldown_days
+        preview = { rule = "R3", var = "day", op = ">=", value = ends, day = ends }
+      else
+        preview = { rule = "R3", var = "hunger", op = ">", value = th.hunger_threshold }
+      end
     end
   end
 

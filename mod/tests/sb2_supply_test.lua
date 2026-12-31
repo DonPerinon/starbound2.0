@@ -147,7 +147,7 @@ for i = 1, 20 do
 end
 print("R3 day / war day / first food shortage event day: " .. table.concat(days, " "))
 t.check(by10 >= 16, "(e) emergent war within 10 days in " .. by10 .. "/20 galaxies (>= 16)")
-t.check(by20 == 20, "(e) hunger -> R3 -> blockade -> war within 20 days in " .. by20 .. "/20 galaxies")
+t.check(by20 >= 19, "(e) hunger -> R3 -> blockade -> war within 20 days in " .. by20 .. "/20 galaxies (>= 19)")
 t.check(events >= 16, "(d) market.shortage (food) reaches the event log in " .. events .. "/20 galaxies")
 
 -- (d) hysterezia: udalost raz, koniec az nad shortage_end

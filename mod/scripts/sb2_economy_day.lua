@@ -569,6 +569,33 @@ local function _routeOutbound(universe, rec, events, ctx)
   return routed
 end
 
+-- Internal: { [category] = number } from the world side; a bad entry is logged and skipped
+local function _categoryNumbers(value, what, station_id, ctx)
+  local out = {}
+  for category, v in pairs(value) do
+    if type(category) == "string" and #category > 0 and type(v) == "number" and v == v
+      and v > -math.huge and v < math.huge then
+      out[category] = v
+    else
+      _log(ctx, "error: commitDelivery: bad " .. what .. "." .. tostring(category) .. " = " .. tostring(v)
+        .. " from " .. station_id .. ", entry skipped")
+    end
+  end
+  return out
+end
+
+-- Internal: the world snapshot only has categories its market sells; keep the universe view complete
+local function _mergeSnapshot(rec, snapshot, ctx)
+  if type(snapshot) ~= "table" then return snapshot end
+  local out = {}
+  for category, v in pairs(rec.category_snapshot or {}) do out[category] = v end
+  for category, a in pairs(rec.availability or {}) do
+    out[category] = sb2_supply.level(a, rec.player_stock and rec.player_stock[category], ctx.supply_cfg)
+  end
+  for category, v in pairs(_categoryNumbers(snapshot, "snapshot", rec.station_id, ctx)) do out[category] = v end
+  return out
+end
+
 -- Public API (stable)
 -- Universe strana po kroku sveta: vymaze z inboxov PRESNE eventy zmrazeneho doruceni
 -- (novsie ostavaju), zapise snapshot a obrat, presmeruje outbound eventy susedom a
@@ -595,8 +622,12 @@ function sb2_economy_day.commitDelivery(universe, station_id, delivery_id, resul
     end
     universe.pending_deliveries[station_id] = nil
   end
-  sb2_trade_flow.applySnapshot(universe, station_id, result.snapshot, result.day)
-  if type(result.player_stock) == "table" then rec.player_stock = sb2_util.deepCopy(result.player_stock) end
+  if type(result.player_stock) == "table" then
+    rec.player_stock = _categoryNumbers(result.player_stock, "player_stock", station_id, ctx)
+  elseif result.player_stock ~= nil then
+    _log(ctx, "error: commitDelivery: player_stock from " .. station_id .. " is not a table, ignored")
+  end
+  sb2_trade_flow.applySnapshot(universe, station_id, _mergeSnapshot(rec, result.snapshot, ctx), result.day)
   if result.turnover ~= nil then rec.turnover = result.turnover end  -- obrat posledneho aktivneho dna pre FIS
   local routed = 0
   if #(result.outbound_events or {}) > 0 then

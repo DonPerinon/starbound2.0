@@ -71,6 +71,12 @@ function sb2_trade_flow.validateConfig(cfg)
     sb2_util.require(type(cfg[name]) == "number" and cfg[name] >= minimum,
       "trade flow config: '" .. name .. "' must be a number >= " .. minimum)
   end
+  if cfg.stations_per_departure ~= nil or cfg.max_departures_cap ~= nil then
+    sb2_util.require(type(cfg.stations_per_departure) == "number" and cfg.stations_per_departure >= 1,
+      "trade flow config: 'stations_per_departure' must be a number >= 1")
+    sb2_util.require(type(cfg.max_departures_cap) == "number" and cfg.max_departures_cap >= cfg.max_departures_per_day,
+      "trade flow config: 'max_departures_cap' must be >= max_departures_per_day")
+  end
   return true
 end
 
@@ -577,6 +583,18 @@ local function _createConvoy(universe, route, day, ctx)
 end
 
 -- Public API (stable)
+-- Kapacita odchodov za den: aspon max_departures_per_day, inak 1 na kazdych `stations_per_departure`
+-- znamych stanic (zaokruhlene hore), najviac max_departures_cap. Bez volitelnych poli ostava fixna.
+function sb2_trade_flow.departureLimit(station_count, cfg)
+  local limit = cfg.max_departures_per_day
+  if cfg.stations_per_departure ~= nil then
+    local scaled = math.ceil(station_count / cfg.stations_per_departure)
+    limit = math.max(limit, math.min(scaled, cfg.max_departures_cap))
+  end
+  return limit
+end
+
+-- Public API (stable)
 -- Jeden den scheduleru (2.3). ctx = { cfg = trade flow config (povinne),
 --   tags = tags config (volitelne, fallback itemov), factions + faction_state (volitelne, FIS),
 --   log = fn(msg) (volitelne) }. Vrati zoznam novych konvojov a (druha hodnota) podzoznam tych,
@@ -593,12 +611,17 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
     _log(ctx, "info: fewer than 2 known stations, nothing to schedule")
     return created, delayed
   end
-  local room = ctx.cfg.max_active_convoys - #universe.trade_flows
+  -- strop plati pre konvoje na ceste; dorazene (historia retention_days) kapacitu neblokuju
+  local en_route = 0
+  for i = 1, #universe.trade_flows do
+    if universe.trade_flows[i].arrive_day > day then en_route = en_route + 1 end
+  end
+  local room = ctx.cfg.max_active_convoys - en_route
   if room <= 0 then
     _log(ctx, "info: max_active_convoys reached, no new convoys on day " .. day)
     return created, delayed
   end
-  local limit = math.min(ctx.cfg.max_departures_per_day, room)
+  local limit = math.min(sb2_trade_flow.departureLimit(#universe.known_stations, ctx.cfg), room)
   local routes = _buildRoutes(universe, day, ctx)
   local used_src, used_dst = {}, {}
   for i = 1, #routes do
