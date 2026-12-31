@@ -439,6 +439,10 @@ Nič z jadra G1–G2 nevyžaduje zmenu forku. Voliteľné riadky:
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–12) prijaté. Riadky F28–F30 zapísané do `docs/engine-fork.md` ako plánované/podmienené.
+
+---
+
 ## 14. Test plan
 
 ### 14.1 Unit testy (`mod/tests/sb2_gossip_test.lua`, `sb2_gossip_visits_test.lua`, Lua 5.1/5.3/5.4)

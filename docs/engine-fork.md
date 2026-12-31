@@ -52,6 +52,12 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F22 | Typ terraformovanej planéty do celestial dát (navigácia, mapa) | `docs/power-grid-pipes.md` 7 | S–M | plánované v2.0+ |
 | F23 | `entityDeath` doplní tím obete a typ NPC | `docs/faction-reputation.md` 10 | S | voliteľné, s ďalšou zmenou F12 |
 | F24 | Ceny obchodníka podľa hráča (iba ak `world.entityUniqueId` hráča na serveri nefunguje) | `docs/faction-reputation.md` 10 | S | iba ak P1 v hre neplatí |
+| F25 | Dočasné objekty systému z Lua (konvoj ako loď na mape systému) | `docs/convoy-escort.md` 10 | M | plánované v0.5+ (fáza C), aj pre 33 |
+| F26 | Parametre instance sveta pri warpe | `docs/convoy-escort.md` 10 | S | voliteľné |
+| F27 | Odpoveď universe → world (iba ak promise `sendOwnUniverseMessage` nevracia výsledok) | `docs/convoy-escort.md` 10 | S | iba ak overenie zlyhá |
+| F28 | Lokalizovaná bublina `{ key, args }`, text dosadí každý klient | `docs/station-gossip.md` 11 | S–M | neskôr (co-op so zmiešanými jazykmi) |
+| F29 | `world.entitySay` zo servera bez skriptu entity | `docs/station-gossip.md` 11 | S | iba ak sonda G0 zlyhá |
+| F30 | Meno planéty/systému na serveri | `docs/station-gossip.md` 11 | S | voliteľné |
 | E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
 
 Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.

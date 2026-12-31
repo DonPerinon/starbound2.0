@@ -524,6 +524,10 @@ Fáza A je užitočná aj bez B: galaxia dostane čitateľné straty a ceny, kto
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–14) prijaté, vrátane otázky 1 (abstraktné straty konvojov už vo v0.5 ako fáza A, základné riziko 0, najviac 2 straty denne, vypínač). Riadky F25–F27 zapísané do `docs/engine-fork.md`.
+
+---
+
 ## 17. Test plan
 
 ### 17.1 Unit testy (`mod/tests/sb2_escort_test.lua`, `python3 tools/run_lua_tests.py`, Lua 5.1/5.3/5.4)
@@ -563,7 +567,7 @@ Fáza A je užitočná aj bez B: galaxia dostane čitateľné straty a ceny, kto
 
 ## Status
 
-- **Verzia**: v1 draft (otvorené otázky 1–14 čakajú na autora)
+- **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
 - **Fáza**: Design, bez kódu
 - **Cieľová release**: v0.5 (fáza A a B), v0.5+ (C, F25), v1.0 (D s combatom)
