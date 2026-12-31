@@ -336,7 +336,8 @@ local function _start(self)
   core.ctx.company, self.company = nil, nil
   if type(self.env.make_company) == "function" then
     local ok, company = pcall(self.env.make_company, function() return self.events and self.events.log or nil end,
-      function() return core:day() end, function() return core.universe.clock_seconds or 0 end)
+      function() return core:day() end, function() return core.universe.clock_seconds or 0 end,
+      function() return core.universe.universe_id end)
     if ok and company ~= nil then
       if company:init() then
         self.company = company
@@ -732,7 +733,7 @@ function UniverseHost:reputationMessage(name, args)
   local M = sb2_host_protocol.UMSG
   -- obchod clena firmy je aj zdroj vplyvu mocnosti (aj ked je reputacia vypnuta)
   if name == M.repTrade and self.state == "running" and self.power ~= nil then
-    local pok, perr = pcall(self.power.trade, self.power, self.core.universe, self.core:day(), args)
+    local pok, perr = pcall(self.power.trade, self.power, self.core.universe, self.core:day(), args, self.core.faction)
     if not pok then _log(self, "[SB2_UNIVERSE] error: player power trade failed: " .. tostring(perr), "error") end
     if self.power:save() then sb2_storage.flush(self.env.inner) end
   end
@@ -1228,8 +1229,9 @@ local function engineInit()
         return sb2_rep_host.new({ inner = inner, cfg = sb2_rep_config.load(), factions = ctx.factions, tags = ctx.tags,
           log = engineLog, get_log = get_log, contracts = get_contracts })
       end,
-      make_company = function(get_log, get_day, get_clock)
+      make_company = function(get_log, get_day, get_clock, get_universe)
         return sb2_company_host.new({ inner = inner, cfg = sb2_company.loadConfig(), log = engineLog, get_log = get_log,
+          universe = get_universe,
           day = get_day, clock = get_clock, connected = admin_api and engineConnected or nil,
           is_admin_uuid = admin_api and engineIsAdminUuid or nil })
       end,

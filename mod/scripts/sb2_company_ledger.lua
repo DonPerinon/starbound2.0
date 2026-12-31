@@ -170,5 +170,30 @@ function sb2_company_ledger.query(ledger, load, opts)
   return { entries = out, more = not room, damaged = damaged }
 end
 
+-- Public API (stable)
+-- Riadky s `ref` (detekcia duplikatu po orezani ringu operacii). `since` = ledger.next_n v case, ked operacia
+-- vznikla (nil = neznamy): starsie riadky ju obsahovat nemozu. Vrati riadky, conclusive; conclusive = false,
+-- ked cast relevantnych riadkov uz je zlozena do uzavierok alebo sa neda precitat (nepritomnost nic nedokazuje).
+function sb2_company_ledger.findRef(ledger, load, ref, since)
+  local out, conclusive = {}, true
+  local function take(rows)
+    for i = 1, #rows do
+      if rows[i].ref == ref then out[#out + 1] = rows[i] end
+    end
+  end
+  take(ledger.open)
+  for i = 1, #ledger.sealed do
+    local meta = ledger.sealed[i]
+    if since == nil or meta.to_n >= since then
+      local rows = load ~= nil and sb2_company_ledger.readSegment(meta, load) or nil
+      if rows == nil then conclusive = false else take(rows) end
+    end
+  end
+  for i = 1, #ledger.closings do
+    if since == nil or ledger.closings[i].to_n >= since then conclusive = false end
+  end
+  return out, conclusive
+end
+
 _G["sb2_company_ledger"] = sb2_company_ledger
 return sb2_company_ledger

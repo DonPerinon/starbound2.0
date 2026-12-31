@@ -56,16 +56,19 @@ function sb2_tf_admin.run(env, action, T)
     if reply == true then return T("diag.tf.reverted") end
     return T(type(reply) == "string" and reply or "tf.core.error.internal")
   end
-  local _, reason = sb2_tf_engine.check(world)
+  local params, reason = sb2_tf_engine.check(world)
   if reason then return T(reason) end
-  local ok, errors = sb2_tf_engine.revert(world, state.env_original)
+  local world_type = type(world.type) == "function" and world.type() or nil
+  -- another planet type: never apply the old original, only drop the engine snapshot and our record
+  local stale = sb2_tf_project.originalStale(state, world_type, params.original ~= nil)
+  local ok, errors = sb2_tf_engine.revert(world, not stale and state.env_original or nil)
   if not ok then
     sb.logError("%s", "[SB2_TF] revert: " .. table.concat(errors, "; "))
-    return T("tf.core.error.revert")
+    if not stale then return T("tf.core.error.revert") end
   end
   world.setProperty(sb2_tf_project.PROPERTY, { v = sb2_tf_project.VERSION })
   world.setProperty(sb2_tf_project.ACTIVE_PROPERTY, { v = 1, run = false })
-  return T("diag.tf.reverted")
+  return T(stale and "tf.core.error.typeChanged" or "diag.tf.reverted")
 end
 
 _G["sb2_tf_admin"] = sb2_tf_admin

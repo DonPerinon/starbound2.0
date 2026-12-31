@@ -154,6 +154,7 @@ elog:open("uid00001")
 local connected = { { id = 1, uuid = "gamma", name = "Gamma" }, { id = 2, uuid = "beta", name = "Beta" } }
 local function newHost(backend, c)
   local h = host_mod.new({ inner = backend or inner, cfg = c or cfg, log = log, day = function() return day end,
+    universe = function() return "uid00001" end,
     clock = function() return 1000 end, get_log = function() return elog end, connected = function() return connected end,
     is_admin_uuid = function(u) return type(u) == "table" and u[1] == "gamma" end })
   h:init()
@@ -263,8 +264,13 @@ local function send(name, args)
 end
 local seq = 0
 local function newClient()
-  return client_mod.new({ player = player, send = send, cfg = cfg, log = log,
+  local c = client_mod.new({ player = player, send = send, cfg = cfg, log = log,
     make_id = function() seq = seq + 1; return "cl-" .. seq end })
+  local dep, wdr = c.deposit, c.withdraw
+  local info = { universe = "uid00001", ledger_n = 1 }
+  c.deposit = function(self, a, n, who, i) return dep(self, a, n, who, i or info) end
+  c.withdraw = function(self, a, n, who, i) return wdr(self, a, n, who, i or info) end
+  return c
 end
 local function run(cl, n)
   local last
@@ -343,6 +349,104 @@ do
   player.saveToDisk = nil
 end
 
+-- ---- review: outbox v inom vesmire ----
+do
+  local function hostFor(uid)
+    local x = host_mod.new({ inner = storage.newMemoryBackend(), cfg = cfg, log = log, day = function() return day end,
+      clock = function() return 1000 end, connected = function() return connected end, universe = function() return uid end })
+    x:init()
+    return x
+  end
+  local A, C = hostFor("uidaaaaa"), hostFor("uidccccc")
+  local function call(x, name, args) args.v, args.player = 1, G; return x:message(name, args, name) end
+  call(A, "companyCreate", util.deepCopy(create))
+  local current, lost_reply = A, true
+  props, money = {}, 1000
+  local function route(name, args)
+    local reply = current:message(name:match("(company%a+)$"), util.deepCopy(args), name)
+    local lost = lost_reply
+    return { finished = function() return true end, succeeded = function() return not lost end, result = function() return reply end }
+  end
+  local n = 0
+  local function cli()
+    return client_mod.new({ player = player, send = route, cfg = cfg, log = log,
+      make_id = function() n = n + 1; return "uv-" .. n end })
+  end
+  local status = call(A, "companyStatus", {})
+  t.check(status.universe == "uidaaaaa" and status.ledger_n == 1, "status names the universe and the ledger position")
+  t.check(select(2, cli():deposit("pool", 1, G)) == "unavailable", "no operation without a known universe")
+  cli():deposit("pool", 300, G, status)
+  run(cli())
+  t.check(A.state.balances.pool == 300 and money == 700, "booked on host A, reply lost")
+  current, lost_reply = C, false
+  run(cli(), 6)
+  t.check(money == 700 and #props[client_mod.PROPERTY].outbox == 1, "another universe without a company: held, not refunded")
+  call(C, "companyCreate", util.deepCopy(create))
+  local r = run(cli(), 6)
+  t.check(r.reason == "wrong_universe" and money == 700 and (C.state.balances.pool or 0) == 0, "not booked in the other universe")
+  current = A
+  t.check(run(cli(), 6).type == "deposited" and money == 700 and A.state.balances.pool == 300, "back home: confirmed once")
+  -- stary zaznam bez vesmiru (schema 1)
+  props[client_mod.PROPERTY] = { schema_version = 1, outbox = {
+    { op_id = "old-dep", kind = "deposit", account = "pool", amount = 50, who = G, state = "sending" },
+    { op_id = "old-wd", kind = "withdraw", account = "pool", amount = 40, who = G, state = "requested" } } }
+  C = hostFor("uidddddd")
+  current = C
+  run(cli(), 8)
+  t.check(props[client_mod.PROPERTY].schema_version == 2 and #props[client_mod.PROPERTY].outbox == 2 and money == 700,
+    "legacy records: migrated, never refunded on no_company")
+  call(C, "companyCreate", util.deepCopy(create))
+  C.state.company.members.gamma = nil
+  run(cli(), 8)
+  t.check(#props[client_mod.PROPERTY].outbox == 2 and money == 700 and #C.state.ops == 0,
+    "legacy records: a stranger's refusal is neither trusted nor remembered")
+  current = A
+  run(cli(), 8); run(cli(), 8)
+  t.check(#props[client_mod.PROPERTY].outbox == 0 and A.state.balances.pool == 310 and money == 740,
+    "legacy records finish on the host that has the company")
+end
+
+-- ---- review: duplikat po orezani ringu operacii ----
+do
+  local small = util.deepCopy(cfg)
+  small.treasury.op_ring = 64
+  small.ledger = { segment = 10, hot_segments = 3, closings_max = 4 }
+  local s = company.newState()
+  local mem = storage.newMemoryBackend()
+  local e = { day = 1, clock = 1, load = mem.load }
+  company.create(s, small, G, create, e)
+  local function op(id, since)
+    local r = company.deposit(s, small, G, { op_id = id, account = "pool", amount = 1, since = since }, e)
+    local seg = ledger.seal(s.ledger, small.ledger)
+    if seg then
+      mem.save(seg.key, seg.value)
+      for _, k in ipairs((ledger.fold(s.ledger, small.ledger, mem.load))) do mem.delete(k) end
+    end
+    return r
+  end
+  local first = s.ledger.next_n
+  op("first", first)
+  for i = 1, 70 do op("fill" .. i, s.ledger.next_n) end  -- prvy zaznam uz nie je v ringu ani v hot segmentoch
+  t.check(#s.ops == 64 and #s.ledger.closings > 0, "ring trimmed, old rows folded")
+  local pool = s.balances.pool
+  local r = op("first", first)
+  t.check(r.reason == "stale" and s.balances.pool == pool and not company.FINAL_REASONS.stale,
+    "op older than what can be checked: stale, not booked")
+  t.check(op("first", nil).reason == "stale", "same without a ledger position")
+  t.check(op("never-seen", s.ledger.next_n).result == "accepted", "a fresh op is accepted")
+  local n = s.ledger.next_n
+  op("mid", n)
+  for i = 1, 64 do
+    company.kick(s, small, G, {}, e)
+    company.deposit(s, small, D, { op_id = "guest" .. i, account = "pool", amount = 1 }, e)  -- odmietnutia plnia ring
+  end
+  pool = s.balances.pool
+  local again = op("mid", n)
+  t.check(again.result == "duplicate" and s.balances.pool == pool, "evicted from the ring, found in the ledger")
+  t.check(company.deposit(s, small, G, { op_id = "mid", account = "pool", amount = 2, since = n }, e).reason == "op_conflict",
+    "found in the ledger with another amount")
+end
+
 -- ---- pohlad a texty ----
 for _, lang in ipairs({ "en", "sk", "cs" }) do
   i18n.reset(); i18n.load(lang)
@@ -386,8 +490,9 @@ do
         supply_cfg = ctx.supply_cfg, base_price = function() return 10 end, clock = function() return 1000 end,
         day_seconds = 1800, log = log, get_log = get_log })
     end,
-    make_company = function(get_log, get_day, get_clock)
-      return host_mod.new({ inner = inner, cfg = cfg, log = log, get_log = get_log, day = get_day, clock = get_clock })
+    make_company = function(get_log, get_day, get_clock, get_universe)
+      return host_mod.new({ inner = inner, cfg = cfg, log = log, get_log = get_log, day = get_day, clock = get_clock,
+        universe = get_universe })
     end })
   t.check(host:init() and host.company ~= nil and host.core.ctx.company == host.company, "universe host with company")
   local function send_(name, actor, args)
@@ -408,6 +513,7 @@ do
   guest.claim_id, guest.player = "claim-2", D
   t.check(host:handleMessage(U.contractDeliver, guest).payout == 4480, "guests pay no tithe")
   t.check(send_("companyStatus", G).company.pool == 448, "status reports the fund")
+  t.check(send_("companyStatus", G).universe == "uid00001", "the universe host passes its universe id on")
   host:update(1)
   host:uninit()
   t.check(cstate ~= nil and inner.load(company.KEY).balances.pool == 448, "persisted")

@@ -35,9 +35,14 @@ local function log(level, msg)
   fn("%s", "[SB2_MAP] " .. msg)
 end
 
-local function f14Available()
-  local ok, fn = pcall(function() return View.canvas.setLayer end)
+-- Internal: metoda userdata canvasu bez rizika chyby pri neznamom kluci
+local function canvasHas(name)
+  local ok, fn = pcall(function() return View.canvas[name] end)
   return ok and type(fn) == "function"
+end
+
+local function f14Available()
+  return canvasHas("setLayer")
 end
 
 local function removeLayers()
@@ -262,8 +267,10 @@ local function rebuild(position)
   local half = { ui.size[1] / 2 / ui.nominal_scale, ui.size[2] / 2 / ui.nominal_scale }
   local window = { position[1] - 2 * half[1], position[2] - 2 * half[2],
     position[1] + 2 * half[1], position[2] + 2 * half[2] }
+  -- kotva pri kamere: engine F14 drzi polohy vo float32/int32, suradnice galaxie su az 2^31
   local built = sb2_map_layers.build(ui.data, nil, ui.cfg, { active = ui.active, fcfg = ui.fcfg,
-    translate = sb2_i18n.t, window = window, scale = ui.nominal_scale })
+    translate = sb2_i18n.t, window = window, scale = ui.nominal_scale,
+    anchor = sb2_map_layers.layerAnchor(position, ui.cfg.cell_units) })
   if built.stats.stations_without_coords > 0 and not ui.logged_no_coords then
     ui.logged_no_coords = true
     log("warn", built.stats.stations_without_coords .. " station(s) without world_coords are not on the map")
@@ -300,7 +307,8 @@ local function sync(dt)
     local x, y = cam.position[1], cam.position[2]
     if visible and next(ui.layers) ~= nil and (ui.camera == nil or ui.camera[1] ~= x or ui.camera[2] ~= y) then
       ui.camera = { x, y }
-      local t = { origin = { x, y }, scale = cam.scale, offset = { ui.size[1] / 2, ui.size[2] / 2 } }
+      local t = sb2_map_layers.layerTransform(cam.position, ui.built.anchor, cam.scale, ui.size)
+      ui.transform = t
       for name in pairs(ui.layers) do View.canvas:setLayerTransform(name, t) end
     end
   end
@@ -321,6 +329,35 @@ local function drawFallback()
   end
   local canvas, rects = View.canvas, ui.rects
   for i = 1, #rects do canvas:drawRect(rects[i].rect, rects[i].color) end
+end
+
+local function fmtVec(v)
+  if type(v) ~= "table" then return tostring(v) end
+  return string.format("(%.2f, %.2f)", tonumber(v[1]) or 0 / 0, tonumber(v[2]) or 0 / 0)
+end
+
+-- Internal: jeden diagnosticky riadok za otvorenie konzoly (prvy frame s vrstvou uzemia v pohlade
+-- na galaxiu): kamera, kotva, transform, bunky na obrazovke, ci prebehol drawLayer a stav rastra v engine
+local function logLayerCheck(drew)
+  if ui.logged_check or not ui.f14 or not ui.layers[sb2_map_layers.TERRITORY_LAYER] or ui.built == nil then return end
+  ui.logged_check = true
+  local cam = View.universeCamera
+  local t = ui.transform or {}
+  local stats_text = "n/a"
+  local ok, st = pcall(function() return View.canvas:layerStats(sb2_map_layers.TERRITORY_LAYER) end)
+  if ok and type(st) == "table" then
+    stats_text = string.format("raster %s at %s scale %s, visible %s, z %s", fmtVec(st.rasterSize), fmtVec(st.rasterOrigin),
+      tostring(st.rasterScale), tostring(st.visible), tostring(st.z))
+  elseif not ok then
+    stats_text = "layerStats failed: " .. tostring(st)
+  end
+  log("info", string.format("layer check: camera %s scale %s, anchor %s, transform origin %s scale %s offset %s, "
+    .. "cells %d, on screen %d, drawLayer %s, engine %s",
+    fmtVec(cam.position), tostring(cam.scale), fmtVec(ui.built.anchor), fmtVec(t.origin), tostring(t.scale),
+    fmtVec(t.offset), ui.built.stats.cells,
+    sb2_map_layers.visibleCells(ui.built, cam.position, cam.scale, ui.size),
+    drew and "yes" or (ui.has_draw_layer and "no (not reached)" or "no (engine has no drawLayer, z = under)"),
+    stats_text))
 end
 
 local function setup()
@@ -358,6 +395,7 @@ local function setup()
   ui.size = widget.getSize("consoleScreenCanvas")
   ui.nominal_scale = View:scale("universe", "universe")
   ui.f14 = f14Available()
+  ui.has_draw_layer = ui.f14 and canvasHas("drawLayer")
   ui.layers, ui.since_build, ui.since_poll = {}, 0, 0
 
   local orig_render, orig_stars = View.render, View.renderStars
@@ -370,10 +408,12 @@ local function setup()
     -- F14 drawLayer (fork 699d3a52): uzemie medzi hmlovinu a hviezdy; bez neho ostava z = "under"
     guard("map layer", function()
       local c = View.canvas
-      if ui.f14 and ui.layers ~= nil and ui.layers[sb2_map_layers.TERRITORY_LAYER] and c ~= nil and c.drawLayer ~= nil
-          and visibleNow() then
+      local drew = false
+      if ui.f14 and ui.has_draw_layer and ui.layers[sb2_map_layers.TERRITORY_LAYER] and visibleNow() then
         c:drawLayer(sb2_map_layers.TERRITORY_LAYER)
+        drew = true
       end
+      if ui.f14 and visibleNow() then logLayerCheck(drew) end
     end)
     return orig_stars(self, args, dt)
   end

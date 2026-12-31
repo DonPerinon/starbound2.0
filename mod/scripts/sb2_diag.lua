@@ -27,8 +27,8 @@ sb2_diag.SCHEMA_VERSION = 1
 sb2_diag.COMMAND = "sb2"
 -- kde sa podprikaz vybavuje: local = command processor, universe = universe host, world = svet hraca
 sb2_diag.ROUTE = { help = "local", lang = "local", status = "universe", day = "universe", export = "universe",
-  station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world" }
-sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true }
+  station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world", escortprobe = "world" }
+sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true, escortprobe = true }
 sb2_diag.TOP_CHANGES = 5        -- /sb2 station: kolko najvacsich zmien cien
 sb2_diag.MAX_REASONS = 3        -- dovody na riadok
 sb2_diag.DEFAULT_TRADES = 10    -- /sb2 trades bez N
@@ -77,6 +77,14 @@ function sb2_diag.parse(args)
   elseif sub == "tf" then
     out.action = type(args[2]) == "string" and string.lower(args[2]) or "status"
     if out.action ~= "status" and out.action ~= "day" and out.action ~= "revert" then return nil, "diag.tf.usage", nil end
+  elseif sub == "escortprobe" then
+    -- sondy eskorty B (docs/convoy-escort-b.md 11.1): all | warp [deploy|beam] | home
+    out.action = type(args[2]) == "string" and string.lower(args[2]) or "all"
+    if out.action ~= "all" and out.action ~= "warp" and out.action ~= "home" then return nil, "diag.escortprobe.usage", nil end
+    if args[3] ~= nil then
+      out.mode = type(args[3]) == "string" and string.lower(args[3]) or ""
+      if out.action ~= "warp" or (out.mode ~= "deploy" and out.mode ~= "beam") then return nil, "diag.escortprobe.usage", nil end
+    end
   elseif sub == "lang" then
     if type(args[2]) == "string" then out.lang = string.lower(args[2]) end
   end
@@ -95,6 +103,7 @@ function sb2_diag.help(T, is_admin)
     lines[#lines + 1] = "  " .. T("diag.help.export")
     lines[#lines + 1] = "  " .. T("diag.help.gossipprobe")
     lines[#lines + 1] = "  " .. T("diag.help.tf")
+    lines[#lines + 1] = "  " .. T("diag.help.escortprobe")
   end
   return table.concat(lines, "\n")
 end

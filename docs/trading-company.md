@@ -186,7 +186,9 @@ Pravidlá:
 - `op_id = "<uuid krátko>_<sb.makeUuid()>"`, ring `op_ring` (512) v stave hosta, prežije reštart.
 - Zmena záznamu outboxu a `giveItem` / `consumeCurrency` v tom istom update znamená, že sa do súboru hráča uložia spolu (property aj peňaženka sú v tom istom player save). Zostávajúce okno je pád klienta **medzi** krokom 2 a najbližším uložením hráča (sekcia 4.6).
 - Odmietnutie hostom nikdy nič nevezme: vklad už zaplatený a odmietnutý (napr. firma medzitým zrušená) sa vráti ako výber (`refund`, rovnaký `op_id` + `:r`).
-- Outbox strop 8 záznamov; necitateľná property = error v logu, property sa neprepíše, operácie s pixelmi sa pre session vypnú (vzor `sb2_contract_client`).
+- Vesmír (outbox schema 2): záznam nesie `u` (id vesmíru z `companyStatus`) a `n` (`ledger.next_n`). Host iného vesmíru odpovie nekonečným `wrong_universe`; konečné odmietnutie klient vykoná iba od hosta s rovnakým `u`. Staré záznamy bez `u` dostanú konečné odmietnutie iba od hosta, ktorý `op_id` pozná (`known`), nikdy pri `no_company`.
+- Po orezaní ringu host hľadá `op_id` v knihe (`ref`); keď relevantné riadky už sú v uzávierke, vklad / výber dostane `stale` (nič sa nezaúčtuje, opraví zakladateľ cez `adjust`).
+- Outbox strop 8 záznamov na vesmír; necitateľná property = error v logu, property sa neprepíše, operácie s pixelmi sa pre session vypnú (vzor `sb2_contract_client`).
 
 ### 4.4 Desiatok (automatický podiel firmy)
 

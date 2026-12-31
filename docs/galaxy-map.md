@@ -363,3 +363,12 @@ Odchýlky od návrhu:
 ### Požiadavka na engine (F14): poradie vrstvy
 
 `z = "under"` kreslí vrstvu pod všetkými okamžitými kresbami framu, teda aj pod pozadím konzoly (`View:renderBackground`, nebula s priemernou alfou ~20 %), ktoré ju prefarbí. Poradie z 2.9 (pozadie → územie → hviezdy) treba v engine: **`canvas:drawLayer(name)`**, ktoré vloží retained vrstvu do zoznamu okamžitých kresieb na mieste volania (vrstva sa potom nekreslí v `under`/`over` prechode). Overlay by ho volal v obale `View.renderStars`; bez funkcie ostáva dnešné správanie. Mod to neobchádza druhým canvasom.
+
+### Oprava: súradnice galaxie vo vrstve F14 (2026-12-31)
+
+V hre sa územie nezobrazilo, hoci log hlásil `engine canvas layers (F14): 249 cells`. Príčina: súradnice galaxie majú |x| až 2^31 (stanica autora `x = -892964345`). Engine F14 drží polohy vrstvy (`cells.origin`, `rings.at`, `transform.origin`) vo `Vec2F` (float32, pri 9·10^8 krok 64 jednotiek) a pixely počíta ako `int` (`roundPx`: `(int)floor(u * scale + 0.5)`); pri mierke 3 je `u * scale` ≈ −2,68·10^9, mimo rozsahu int32 (nedefinované správanie, na x86 `INT_MIN`). Všetky hrany buniek padnú na ten istý pixel, raster nemá šírku a nič sa nenakreslí.
+
+Oprava v mode: `build` dostáva `opts.anchor` (`sb2_map_layers.layerAnchor`, stred okna zarovnaný na `cell_units`) a do vrstiev posiela polohy **relatívne ku kotve**; `layerTransform` posiela kameru tiež relatívne (`origin = kamera − kotva`). Výpočet v Lua je v double, takže rozdiel je presný; vzorec enginu potom dáva rovnaký pixel ako `View:uToScreen` (test). Poloha vrstvy nad 2^23 px je chyba (`too far from the layer anchor`), nie tichý zlý obraz. Fallback segmenty, `summary` a `grid` ostávajú absolútne. Jednorazový riadok `[SB2_MAP] layer check: ...` pri každom otvorení konzoly vypíše kameru, kotvu, transform, počet buniek na obrazovke, či prebehol `drawLayer` a raster z `layerStats`.
+
+Odporúčanie pre engine (fork, voliteľné, mod ho už nepotrebuje): v `CanvasLayerTransform`, `CellsSpec`, `RingSpec`, `LabelSpec` a ďalších držať polohy ako `Vec2D` a v `roundPx` / `shift()` kontrolovať rozsah int32 (chyba s menom vrstvy namiesto pretečenia), napr. `if (std::abs(v) > 1 << 30) layerFail(...)`; alebo dokumentovať v `canvaslayers.md`, že polohy musia byť blízko nuly (kotva v skripte).
+

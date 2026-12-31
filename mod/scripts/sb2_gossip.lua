@@ -18,6 +18,7 @@ end
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_eventlog_view = sb2_load("sb2_eventlog_view")
+local sb2_faction_state = sb2_load("sb2_faction_state")
 
 local sb2_gossip = {}
 
@@ -87,7 +88,8 @@ function sb2_gossip.dominantFaction(row)
   local keys = sb2_util.sortedKeys(row)
   for i = 1, #keys do
     local v = row[keys[i]]
-    if type(v) == "number" and v > share then best, share = keys[i], v end
+    -- mocnost hraca ("@co") nie je frakcia
+    if type(v) == "number" and v > share and not sb2_faction_state.isPowerKey(keys[i]) then best, share = keys[i], v end
   end
   return best
 end

@@ -51,7 +51,7 @@ local function _log(self, msg, level) self.env.log("[SB2_COMPANY] " .. msg, leve
 -- Public API (stable)
 -- env = { inner = mod storage backend, cfg = sb2_company config, log(msg, level),
 --         day = fn() -> ekonomicky den, clock = fn() -> sekundy hrania,
---         get_log = fn() -> sb2_event_log|nil, connected = fn() -> {{id, uuid, name}}|nil,
+--         universe = fn() -> id vesmiru (volitelne; klient bez zhody nic nevrati), get_log = fn() -> sb2_event_log|nil, connected = fn() -> {{id, uuid, name}}|nil,
 --         is_admin_uuid = fn(uuids) -> bool }
 function sb2_company_host.new(env)
   sb2_util.require(type(env) == "table" and type(env.inner) == "table" and type(env.inner.load) == "function"
@@ -140,7 +140,7 @@ end
 -- Zmena stavu ako transakcia: fn(env) -> vysledok, changed. Pri chybe zapisu sa stav v pamati vrati.
 local function _transaction(self, force, fn)
   local backup = sb2_util.deepCopy(self.state)
-  local env = { day = self.env.day(), clock = self.env.clock() }
+  local env = { day = self.env.day(), clock = self.env.clock(), load = self.env.inner.load }
   local ok, res, changed = pcall(fn, env)
   if ok and changed then ok, res = pcall(function() _persist(self, force); return res end) end
   if not ok then
@@ -256,6 +256,7 @@ local function _status(self, actor, connected)
   local env = { day = self.env.day(), clock = self.env.clock() }
   local out = sb2_company.view(self.state, self.cfg, actor, env)
   out.readonly = self.readonly ~= nil
+  out.ledger_n = self.state.ledger.next_n  -- klient si ho zapise do outboxu (dedupe po orezani ringu)
   local role = out.me.role
   if (role == "founder" or role == "member") and connected ~= nil then
     out.players = {}
@@ -269,13 +270,23 @@ end
 
 -- Public API (stable): name = posledna cast nazvu spravy ("companyDeposit"), args = payload, caller_id podla enginu
 function Host:message(name, args, caller_id)
-  local function fail(reason) return { ok = false, reason = reason, error = "company.error." .. reason } end
+  local uid = nil
+  local function fail(reason) return { ok = false, reason = reason, error = "company.error." .. reason, universe = uid } end
   if not self:isEnabled() then return fail("disabled") end
   if type(args) ~= "table" then return fail("bad_request") end
+  if self.env.universe ~= nil then uid = self.env.universe() end
+  -- penazna operacia vytvorena v inom vesmire: nic sa neuctuje, klient ju drzi (odmietnutie nie je konecne)
+  if (name == "companyDeposit" or name == "companyWithdraw") and args.universe ~= nil and args.universe ~= uid then
+    return fail(uid ~= nil and "wrong_universe" or "disabled")
+  end
   local connected = _connected(self)
   local actor, why = _actor(self, args, caller_id, connected)
   if actor == nil then return fail(why) end
-  if name == "companyStatus" then return _status(self, actor, connected) end
+  if name == "companyStatus" then
+    local out = _status(self, actor, connected)
+    out.universe = uid
+    return out
+  end
   if name == "companyLedger" then
     if not sb2_company.isMember(self.state, actor.uuid) then return fail("not_member") end
     local r = sb2_company_ledger.query(self.state.ledger, self.env.inner.load,
@@ -317,6 +328,7 @@ function Host:message(name, args, caller_id)
   end)
   if r == nil then return { ok = false, reason = "save_failed", error = "company.error.save_failed", detail = err } end
   if r.ok ~= true then r.error = "company.error." .. tostring(r.reason) end
+  r.universe = uid
   return r
 end
 

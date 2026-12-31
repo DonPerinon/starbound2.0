@@ -1,5 +1,5 @@
 -- mod/scripts/sb2_power_state.lua
--- Universe stav `sb2_power_state` (docs/player-power.md 16.3, rozsah P0, schema 1): vlastnene stanice,
+-- Universe stav `sb2_power_state` (docs/player-power.md 16.3, rozsah P0, schema 2): vlastnene stanice,
 -- dnesne akumulatory zdrojov, log vplyvu, prijem a dedupe ringy. Zapisuje ho iba universe host.
 -- Fail-closed: neznama schema alebo zly tvar = chyba pri validate, volajuci stav neprepise.
 -- Used by: sb2_power_host
@@ -20,7 +20,7 @@ local sb2_storage = sb2_load("sb2_storage")
 
 local sb2_power_state = {}
 
-sb2_power_state.SCHEMA_VERSION = 1
+sb2_power_state.SCHEMA_VERSION = 2  -- 2: company_id = skutocne id firmy (co_<n>), nie konstanta "@co"
 sb2_power_state.KEY = "sb2_power_state"
 
 local TABLES = { "stations", "influence_log", "today", "trade_ring", "counted_contracts", "tiers_known", "visits",
@@ -36,6 +36,18 @@ function sb2_power_state.new(company_id)
   return { schema_version = sb2_power_state.SCHEMA_VERSION, company_id = company_id, tier = "guild", power_p = 0,
     tier_below_days = 0, stations = {}, influence_log = {}, today = sb2_power_state.newToday(), trade_ring = {},
     counted_contracts = {}, tiers_known = {}, visits = {}, income_days = {}, op_ring = {}, migration_history = {} }
+end
+
+-- Public API (stable)
+-- v1 -> v2: "@co" neidentifikovalo firmu; nil = prevezme sa id aktualnej firmy (raz). Ine verzie nemeni.
+function sb2_power_state.migrate(state)
+  if type(state) ~= "table" or state.schema_version ~= 1 then return state end
+  state.company_id = nil
+  state.schema_version = 2
+  if type(state.migration_history) == "table" then
+    state.migration_history[#state.migration_history + 1] = { from = 1, to = 2 }
+  end
+  return state
 end
 
 -- Public API (stable)

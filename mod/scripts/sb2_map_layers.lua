@@ -29,6 +29,11 @@ sb2_map_layers.TERRITORY_LAYER = "sb2_territory"
 sb2_map_layers.LABEL_LAYER = "sb2_labels"
 -- limity F14 (docs/galaxy-map.md 5.4); porusenie = chyba, nic sa ticho neoreze
 sb2_map_layers.LIMITS = { palette = 64, cells = 262144, borders = 1024, rings = 256, labels = 64 }
+-- Engine F14 drzi polohy vrstvy vo float32 a pixely v int32 (px = round(u * scale)). Suradnice galaxie
+-- maju |x| az 2^31, pri mierke 3 by pixely pretiekli int32 a float32 by ich zaokruhlil na 64 jednotiek
+-- (KI: uzemie nebolo vidiet). Vrstva preto dostava polohy relativne ku kotve blizko kamery a kazda
+-- poloha vrstvy v px musi ostat pod 2^23, kde je float32 este presny na pixel.
+sb2_map_layers.MAX_LAYER_PX = 8388608
 
 local RING_RADIUS = 13          -- interface px (ako vyberovy kruh konzoly)
 local RING_DASH = { 3, 2 }
@@ -349,6 +354,54 @@ function sb2_map_layers.screenRects(segments, colors, camera, scale, canvas_size
   return out, dropped
 end
 
+-- Public API (stable)
+-- Kotva vrstvy F14 pre stred `position` (jednotky vesmiru): zarovnana na cell_units, aby relativne
+-- polohy buniek ostali cele nasobky velkosti bunky. Vsetky polohy vrstvy su od nej odratane.
+function sb2_map_layers.layerAnchor(position, cell_units)
+  sb2_util.require(type(position) == "table" and _isNumber(position[1]) and _isNumber(position[2])
+    and _isNumber(cell_units) and cell_units > 0, "map.layerAnchor: position and cell_units required")
+  return { floor(position[1] / cell_units) * cell_units, floor(position[2] / cell_units) * cell_units }
+end
+
+local function _checkLayerPx(what, ux, uy, scale)
+  sb2_util.require(abs(ux * scale) < sb2_map_layers.MAX_LAYER_PX and abs(uy * scale) < sb2_map_layers.MAX_LAYER_PX,
+    "map layer '" .. sb2_map_layers.TERRITORY_LAYER .. "': " .. what .. " (" .. ux .. ", " .. uy
+    .. ") is too far from the layer anchor for the engine (float32/int32 px), pass opts.anchor near the camera")
+end
+
+-- Public API (stable)
+-- Transform F14 vrstvy postavenej s kotvou `anchor` pre kameru konzoly (View.universeCamera):
+-- bod kamery pride do stredu canvasu, presne ako View:uToScreen. Chyba, ak je kamera od kotvy tak
+-- daleko, ze by engine stratil presnost (prestavba vrstvy ma prist skor).
+function sb2_map_layers.layerTransform(camera, anchor, scale, canvas_size)
+  local ox, oy = camera[1] - anchor[1], camera[2] - anchor[2]
+  _checkLayerPx("camera", ox, oy, scale)
+  return { origin = { ox, oy }, scale = scale, offset = { canvas_size[1] / 2, canvas_size[2] / 2 } }
+end
+
+-- Public API (stable)
+-- Kolko neprazdnych buniek uzemia lezi aspon ciastocne na canvase pre danu kameru (diagnostika).
+-- built = vysledok build(); 0, ak vrstva uzemia nema bunky.
+function sb2_map_layers.visibleCells(built, camera, scale, canvas_size)
+  local g = built and built.grid
+  if g == nil then return 0 end
+  local x0 = camera[1] - canvas_size[1] / 2 / scale
+  local x1 = camera[1] + canvas_size[1] / 2 / scale
+  local y0 = camera[2] - canvas_size[2] / 2 / scale
+  local y1 = camera[2] + canvas_size[2] / 2 / scale
+  local n = 0
+  for j = 0, g.h - 1 do
+    local cy = (g.j0 + j) * g.size
+    if cy + g.size > y0 and cy < y1 then
+      for i = 0, g.w - 1 do
+        local cx = (g.i0 + i) * g.size
+        if g.values[j * g.w + i + 1] ~= 0 and cx + g.size > x0 and cx < x1 then n = n + 1 end
+      end
+    end
+  end
+  return n
+end
+
 -- Internal: aktivne dvojice frakcii vo vojne { a, b, days } (a < b), zoradene
 local function _wars(state, fcfg)
   local seen, out = {}, {}
@@ -420,8 +473,10 @@ end
 -- view: { state = sb2_faction_state, stations = { {station_id, world_coords} }, day }.
 -- player_state: rezervovane pre vrstvu Moje stopy (P3), zatial nepouzite.
 -- config: sb2_map.config. opts = { active = {factions=true, conflicts=true}, fcfg = sb2_factions.config,
---   translate(key) -> text, window = {x0,y0,x1,y1} v jednotkach vesmiru (volitelne), scale = px/jednotku }.
--- Vrati { layers = { {name, spec}, ... }, fallback = { segments, colors }, summary, stats }.
+--   translate(key) -> text, window = {x0,y0,x1,y1} v jednotkach vesmiru (volitelne), scale = px/jednotku,
+--   anchor = {ax, ay} (volitelne, default {0, 0}; polohy vo vrstvach F14 su od nej odratane, vid layerAnchor) }.
+-- Fallback segmenty, summary a grid ostavaju v absolutnych jednotkach vesmiru.
+-- Vrati { layers = { {name, spec}, ... }, fallback = { segments, colors }, summary, stats, anchor, grid|nil }.
 function sb2_map_layers.build(view, player_state, config, opts)
   sb2_util.require(type(view) == "table" and type(view.state) == "table" and type(view.stations) == "table",
     "map.build: factions view { state, stations, day } required")
@@ -431,6 +486,10 @@ function sb2_map_layers.build(view, player_state, config, opts)
   local clock = type(os) == "table" and type(os.clock) == "function" and os.clock or nil
   local t0 = clock and clock() or 0
   local state, fcfg, window = view.state, opts.fcfg, opts.window
+  local anchor = opts.anchor or { 0, 0 }
+  sb2_util.require(type(anchor) == "table" and _isNumber(anchor[1]) and _isNumber(anchor[2]),
+    "map.build: opts.anchor must be {x, y}")
+  local ax, ay = anchor[1], anchor[2]
   local today = view.day or state.day
   local show_factions = opts.active.factions == true
   local show_conflicts = opts.active.conflicts == true
@@ -477,6 +536,7 @@ function sb2_map_layers.build(view, player_state, config, opts)
   if show_factions or #wars > 0 then grid = _grid(claims, window, config) end
 
   local territory = nil
+  local grid_out = nil
   local segments, war_points = {}, {}
   if grid then
     -- hodnota bunky: index vyplne frakcie, sporny par = vzor od 255 nadol
@@ -531,9 +591,13 @@ function sb2_map_layers.build(view, player_state, config, opts)
       segments = war_first
     end
     if stats.cells > 0 and (show_factions or #segments > 0) then
+      local cx, cy = grid.i0 * grid.size - ax, grid.j0 * grid.size - ay
+      _checkLayerPx("cells.origin", cx, cy, opts.scale)
+      _checkLayerPx("cells end", cx + grid.w * grid.size, cy + grid.h * grid.size, opts.scale)
       territory = { v = 1, z = "under", palette = palette, transform = { scale = opts.scale },
-        cells = { origin = { grid.i0 * grid.size, grid.j0 * grid.size }, size = grid.size, w = grid.w, h = grid.h,
+        cells = { origin = { cx, cy }, size = grid.size, w = grid.w, h = grid.h,
           data = _base64(values, n), borders = rules } }
+      grid_out = { i0 = grid.i0, j0 = grid.j0, w = grid.w, h = grid.h, size = grid.size, values = values }
       if next(patterns) ~= nil then territory.cells.patterns = patterns end
     end
     -- tazisko spolocnej hranice kazdej vojny (pre stitok)
@@ -580,10 +644,11 @@ function sb2_map_layers.build(view, player_state, config, opts)
         table.insert(summary[ev.regional_key].blockades, { faction = ev.faction, days = days })
         local at = positions[ev.regional_key] or _keyPosition(ev.regional_key)
         if at and _inWindow(at, window, margin) then
-          rings[#rings + 1] = { at = { at[1], at[2] }, r = RING_RADIUS, color = war_color, outline = outline,
+          _checkLayerPx("ring", at[1] - ax, at[2] - ay, opts.scale)
+          rings[#rings + 1] = { at = { at[1] - ax, at[2] - ay }, r = RING_RADIUS, color = war_color, outline = outline,
             dash = { RING_DASH[1], RING_DASH[2] } }
           local name = opts.translate(fcfg.factions[ev.faction].name_key)
-          labels[#labels + 1] = { at = { at[1], at[2] }, offset = { LABEL_OFFSET[1], LABEL_OFFSET[2] },
+          labels[#labels + 1] = { at = { at[1] - ax, at[2] - ay }, offset = { LABEL_OFFSET[1], LABEL_OFFSET[2] },
             box = box, lines = { { _fill(opts.translate("map.tooltip.blockade"), { faction = name, days = days }), text_i } } }
         end
       end
@@ -591,7 +656,7 @@ function sb2_map_layers.build(view, player_state, config, opts)
     for _, p in ipairs(war_points) do
       local a = opts.translate(fcfg.factions[p.war.a].name_key)
       local b = opts.translate(fcfg.factions[p.war.b].name_key)
-      labels[#labels + 1] = { at = p.at, offset = { 0, 6 }, box = box,
+      labels[#labels + 1] = { at = { p.at[1] - ax, p.at[2] - ay }, offset = { 0, 6 }, box = box,
         lines = { { _fill(opts.translate("map.war_label"),
           { a = a, b = b, day = p.war.days, max = fcfg.thresholds.max_war_days }), text_i } } }
     end
@@ -618,7 +683,8 @@ function sb2_map_layers.build(view, player_state, config, opts)
       spec = { v = 1, z = "over", palette = palette, transform = { scale = opts.scale }, labels = labels } }
   end
   stats.ms = clock and (clock() - t0) * 1000 or nil
-  return { layers = layers, fallback = { segments = segments, colors = palette }, summary = summary, wars = all_wars, stats = stats }
+  return { layers = layers, fallback = { segments = segments, colors = palette }, summary = summary, wars = all_wars, stats = stats,
+    anchor = { ax, ay }, grid = grid_out }
 end
 
 _G["sb2_map_layers"] = sb2_map_layers

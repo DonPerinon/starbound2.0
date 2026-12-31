@@ -186,6 +186,80 @@ t.check(admin.run({ world = w2 }, "day", T) == T("diag.tf.noCore"), "day needs t
 t.check(admin.run({ world = w2 }, "revert", T) == T("diag.tf.reverted"), "revert works without the core")
 t.check(w2.props.sb2_tf.project == nil and w2.props.sb2_tf_active.run == false, "project removed")
 
+-- review: the planet type changed (FU terraformer) before the revert: the old original is never applied
+do
+  local function changedWorld(state)
+    local x = fakeWorld({}, false)
+    x.objectAt = function() return nil end
+    x.type = function() return "forest_new" end
+    x.props.sb2_tf = state
+    x.resetEnvironment = function() return true end  -- setPlanetType cleared the engine snapshot
+    return x
+  end
+  local state = start({ "ffbiomeheat2" }, true)
+  t.check(state.env_type ~= nil and not P.typeChanged(state, state.env_type) and P.typeChanged(state, "forest_new"),
+    "original remembers its planet type")
+  local x = changedWorld(state)
+  t.check(admin.run({ world = x }, "revert", T) == T("tf.core.error.typeChanged"), "revert reports the type change")
+  t.check(#x.env.effects == 0 and x.env.airless == false and x.props.sb2_tf.env_original == nil,
+    "no stale hazards, record cleared")
+  -- cancelled project: env_type stays; unknown type without an engine snapshot counts as stale
+  local cancelled = { v = 1, env_original = state.env_original, env_type = state.env_type }
+  x = changedWorld(cancelled)
+  admin.run({ world = x }, "revert", T)
+  t.check(#x.env.effects == 0, "cancelled project: old hazards not applied")
+  cancelled = { v = 1, env_original = state.env_original }
+  x = changedWorld(cancelled)
+  admin.run({ world = x }, "revert", T)
+  t.check(#x.env.effects == 0, "older cancelled state of unknown type: not applied")
+  t.check(not P.originalStale(cancelled, "forest_new", true), "with an engine snapshot it is still usable")
+end
+
+-- the core object itself: completed project, then an FU terraformer changes the planet type
+do
+  local real_require, real_dofile = require, dofile
+  require = function(name)
+    if name == "/scripts/fupower.lua" then return end
+    local mod = name:match("^/scripts/(.+)%.lua$")
+    return real_require(mod or name)
+  end
+  power = { init = function() end, update = function() end, consume = function() return true end }
+  local fu = real_require("sb2_fu_check")
+  local assertPresent = fu.assertPresent
+  fu.assertPresent = function() end
+  for _, m in ipairs({ "sb2_config", "sb2_i18n", "sb2_util", "sb2_host_protocol", "sb2_terraform",
+      "sb2_terraform_world", "sb2_terraform_names" }) do real_require(m) end
+  local function run(action)
+    local state = start({ "ffbiomeheat2" }, false)
+    state.project.status = "completed"
+    local x = fakeWorld({}, false)
+    x.props.sb2_tf = state
+    x.type = function() return "forest_new" end
+    x.id = function() return "CelestialWorld:1:2:3:4" end
+    x.objectAt = function() return nil end
+    x.objectQuery = function() return {} end
+    x.resetEnvironment = function() return true end
+    world, storage = x, {}
+    entity = { position = function() return { 0, 0 } end, id = function() return 1 end }
+    object = { setInteractive = function() end }
+    message = { setHandler = function() end }
+    real_dofile("mod/objects/sb2_terraform/sb2_terraform_core.lua")
+    init()
+    local result
+    if action == "update" then update(1) else result = sb2_tfAdmin(action) end
+    return x, result
+  end
+  local x = run("update")
+  t.check(#x.calls == 0 and x.props.sb2_tf.env_type == "forest_new" and #x.props.sb2_tf.env_original.effects == 0,
+    "core: completed project is recomputed before anything is applied")
+  local result
+  x, result = run("revert")
+  t.check(result == "tf.core.error.typeChanged" and #x.env.effects == 0 and x.props.sb2_tf.env_original == nil,
+    "core: revert after a type change applies no stale hazards")
+  fu.assertPresent = assertPresent
+  require = real_require
+end
+
 -- journal report
 local report = { v = 1, kind = "hazard_eased", world_id = "CelestialWorld:1:2:3:4", planet = "Test", from = "A", to = "B" }
 t.check(events.check(report), "valid report")

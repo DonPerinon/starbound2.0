@@ -36,13 +36,19 @@ end
 local function open(opts)
   logs = {}
   local env = { visible = {}, images = {}, sent = {}, rects = {}, layers = {}, layer_visible = {}, transforms = 0,
-    props = {}, orig = { init = 0, update = 0, tooltip = 0, render = 0, stars = 0 }, child = nil }
+    props = {}, drawn = {}, orig = { init = 0, update = 0, tooltip = 0, render = 0, stars = 0 }, child = nil }
   local canvas = { drawRect = function(_, rect, color) env.rects[#env.rects + 1] = { rect, color } end }
   if opts.f14 then
     canvas.setLayer = function(_, name, spec) env.layers[name] = spec end
     canvas.setLayerTransform = function(_, _, tr) env.transforms = env.transforms + 1; env.transform = tr end
     canvas.setLayerVisible = function(_, name, v) env.layer_visible[name] = v end
     canvas.removeLayer = function(_, name) env.layers[name] = nil end
+    if opts.draw_layer ~= false then
+      canvas.drawLayer = function(_, name) env.drawn[#env.drawn + 1] = name end
+    end
+    canvas.layerStats = function(_, name)
+      return { rasterSize = { 108, 108 }, rasterOrigin = { -54, -54 }, rasterScale = 3, visible = env.layer_visible[name], z = "under" }
+    end
   end
   View = nil
   if not opts.no_view then
@@ -168,7 +174,10 @@ t.check(createTooltip({ 0, 0 }) == e.tip and logged("system tooltip failed") == 
 e = open({ f14 = true, replies = replies })
 e.frame(2)
 t.check(e.layers.sb2_territory ~= nil and e.layers.sb2_labels ~= nil and #e.rects == 0, "F14: layers set, no drawRect")
-t.check(e.transform.scale == 3 and e.transform.offset[1] == 197 and e.transform.origin[1] == 2, "F14: transform matches View:uToScreen")
+t.check(e.transform.scale == 3 and e.transform.offset[1] == 197 and e.transform.origin[1] == 0, "F14: transform matches View:uToScreen")
+t.check(#e.drawn >= 1 and e.drawn[1] == "sb2_territory", "F14: territory drawn via drawLayer every universe frame")
+t.check(logged("layer check: camera (2.00, 2.00) scale 3, anchor (2.00, 2.00), transform origin (0.00, 0.00)") == 1
+  and logged("drawLayer yes") == 1 and logged("raster (108.00, 108.00)") == 1, "F14: one diagnostic line per open")
 local moves = e.transforms
 e.frame(10)
 t.check(e.transforms == moves, "F14: no calls while the camera rests")
@@ -184,6 +193,38 @@ t.check(e.layer_visible.sb2_territory == true, "F14: shown again")
 sb2MapToggleConflicts()
 e.frame(1)
 t.check(e.layers.sb2_labels == nil and e.layers.sb2_territory.rings == nil, "F14: conflicts off removes labels and rings")
+
+-- F14 na skutocnych suradniciach galaxie (|x| ~ 9e8): engine float32/int32 nesmie dostat absolutne polohy
+local FAR_X, FAR_Y = -892964345, -59075223
+local far_replies = {
+  [proto.MSG.mirror] = function()
+    local r = demoReply(); r.source = "mirror"; r.seq = seq
+    for _, st in ipairs(r.stations) do
+      st.world_coords = { st.world_coords[1] + FAR_X, st.world_coords[2] + FAR_Y, st.world_coords[3] }
+    end
+    return r
+  end,
+  [proto.MSG.mirrorKeys] = replies[proto.MSG.mirrorKeys],
+}
+e = open({ f14 = true, replies = far_replies })
+View.universeCamera.position = { FAR_X + 2, FAR_Y + 2 }
+e.frame(2)
+local fs = e.layers.sb2_territory
+local max_px = 0
+for _, v in ipairs({ fs.cells.origin[1], fs.cells.origin[2], e.transform.origin[1], e.transform.origin[2] }) do
+  max_px = math.max(max_px, math.abs(v * 3))
+end
+t.check(fs ~= nil and max_px < 2 ^ 23, "far galaxy: layer and transform positions stay small (" .. max_px .. " px)")
+-- obrazovkova poloha bunky podla vzorca enginu = View:uToScreen absolutnej polohy
+local function round(v) return math.floor(v + 0.5) end
+local px = round(fs.cells.origin[1] * 3) + round(e.transform.offset[1] - e.transform.origin[1] * 3)
+local abs_origin = (fs.cells.origin[1] + FAR_X + 2 - e.transform.origin[1])
+t.check(px == round((abs_origin - View.universeCamera.position[1]) * 3 + 197), "far galaxy: engine px equals View:uToScreen")
+t.check(logged("on screen 0") == 0 and logged("layer check") == 1, "far galaxy: territory cells are on screen")
+-- bez drawLayer: diagnostika to povie
+e = open({ f14 = true, replies = replies, draw_layer = false })
+e.frame(2)
+t.check(#e.drawn == 0 and logged("no (engine has no drawLayer, z = under)") == 1, "no drawLayer: logged in the layer check")
 
 -- F14 chyba -> fallback
 e = open({ f14 = true, replies = replies })

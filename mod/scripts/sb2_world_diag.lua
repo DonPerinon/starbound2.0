@@ -73,6 +73,12 @@ function sb2_world_diag.handle(env, args)
     if env.log then env.log("[SB2_GOSSIP] probe: FAILED " .. tostring(text), "error") end
     return T("diag.gossipprobe.failed", tostring(text))
   end
+  if args.sub == "escortprobe" then
+    local eok, text = pcall(sb2_world_diag.escortProbe, env.escort or {}, args, T)
+    if eok then return text end
+    if env.log then env.log("[SB2_ESCORT_PROBE] /sb2 escortprobe failed: " .. tostring(text), "error") end
+    return T("diag.escortprobe.failed", tostring(text))
+  end
   if args.sub == "tf" then
     local tok, text = pcall(function() return sb2_load("sb2_tf_admin").run(env.tf or {}, args.action, T) end)
     if tok then return text end
@@ -100,11 +106,32 @@ function sb2_world_diag.handle(env, args)
   return reply
 end
 
+-- Public API (stable)
+-- /sb2 escortprobe: sondy bezia u klienta (celestial, player.warp), preto svet iba najde hraca, ktory prikaz
+-- zadal (uniqueId hraca = jeho uuid), a posle mu spravu sb2_escort_probe.RUN_MESSAGE. env = { players() -> {id},
+-- unique_id(id), send(id, name, payload) }. Vrati text odpovede.
+function sb2_world_diag.escortProbe(env, args, T)
+  local sb2_escort_probe = sb2_load("sb2_escort_probe")
+  local target = nil
+  local list = env.players and env.players() or {}
+  for i = 1, #list do
+    if args.player ~= nil and env.unique_id(list[i]) == args.player then target = list[i] break end
+  end
+  if target == nil then return T("diag.escortprobe.noPlayer") end
+  env.send(target, sb2_escort_probe.RUN_MESSAGE, { action = args.action, mode = args.mode, lang = args.lang })
+  return T("diag.escortprobe.sent", tostring(args.action or "all"))
+end
+
 -- Internal: engine env (world API sa overuje pri pouziti)
 local function engineEnv()
   local c = _configs()
   return {
     tf = { world = world },
+    escort = {
+      players = function() local list = world.players(); return list end,
+      unique_id = function(id) local u = world.entityUniqueId(id); return u end,
+      send = function(id, name, payload) world.sendEntityMessage(id, name, payload) end,
+    },
     probe = {
       players = function() local list = world.players(); return list end,
       position = function(id) local p = world.entityPosition(id); return p end,

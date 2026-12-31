@@ -1,6 +1,7 @@
 -- mod/scripts/sb2_tf_project.lua
 -- Pure rules of a running stabilisation project (docs/terraforming.md T1: 6.2-6.5, 9, 13).
--- State (world property sb2_tf) = { v = 1, project = {...}|nil, env_original = {...}|nil }.
+-- State (world property sb2_tf) = { v = 1, project = {...}|nil, env_original = {...}|nil, env_type = string|nil }.
+-- env_type = world type on which env_original was captured (older states: the project's planet_type_seen).
 -- No engine API: the core object passes processor reports and applies what comes back.
 -- Used by: objects/sb2_terraform/sb2_terraform_core.lua, sb2_tf_engine, sb2_tf_project_view, tests
 -- Performance: cold path (day close / panel)
@@ -86,9 +87,11 @@ function sb2_tf_project.start(state, reading, original, rules, effects, opts)
   if not a.terraformable then return nil, a.refusal end
   local project = a.projects[1]
   if not project.available then return nil, project.reason, project.reason_arg end
-  local env = copy(state.env_original or original)
+  local kept = state.env_original
+  if sb2_tf_project.typeChanged(state, reading.world_type) then kept = nil end
+  local env = copy(kept or original)
   env.effects = env.effects or {}
-  local out = { v = sb2_tf_project.VERSION, env_original = env }
+  local out = { v = sb2_tf_project.VERSION, env_original = env, env_type = reading.world_type }
   out.project = {
     id = opts.id, kind = "stabilize", status = "active",
     owner_uuid = opts.uuid, owner_name = opts.name,
@@ -364,10 +367,32 @@ function sb2_tf_project.externalChange(state, reading, live_env, rules, effects)
   p.vector, p.start = v.vector, copy(v.vector)
   p.planet_type_seen, p.biome = reading.world_type, reading.biome
   out.env_original = copy(live_env)
+  out.env_type = reading.world_type
+  p.flagged = nil
   p.applied = { effects = copy(live_env.effects or {}), airless = live_env.airless == true }
   p.stabilized_days, p.habitable_reported, p.last_day = 0, false, nil
   p.status = sb2_tf_project.goalsMet(p, rules) and "stabilizing" or "active"
   return out
+end
+
+-- Public API (stable)
+-- World type on which env_original was captured, nil when unknown.
+function sb2_tf_project.originalType(state)
+  return state.env_type or (state.project and state.project.planet_type_seen)
+end
+
+-- Public API (stable): true when the world is known to be of another type than env_original was captured on
+function sb2_tf_project.typeChanged(state, world_type)
+  local seen = sb2_tf_project.originalType(state)
+  return seen ~= nil and world_type ~= nil and seen ~= world_type
+end
+
+-- Public API (stable)
+-- env_original must never be applied: captured on another planet type, or of unknown type (cancelled project
+-- from an older version) while the engine has no snapshot of its own either.
+function sb2_tf_project.originalStale(state, world_type, has_snapshot)
+  if sb2_tf_project.typeChanged(state, world_type) then return true end
+  return state.env_original ~= nil and sb2_tf_project.originalType(state) == nil and not has_snapshot
 end
 
 _G["sb2_tf_project"] = sb2_tf_project

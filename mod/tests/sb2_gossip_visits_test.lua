@@ -38,6 +38,8 @@ t.expectError(function() gossip.validateConfig({ schema_version = 1, enabled = t
 t.check(gossip.sanitize("^red;Fenrir<x>^reset;", 24) == "Fenrirx", "color codes and angle brackets stripped")
 t.check(gossip.sanitize("^red;", 24) == nil and gossip.sanitize(nil) == nil, "empty name is nil")
 t.check(gossip.dominantFaction({ apex = 20, avian = 60 }) == "avian" and gossip.dominantFaction({}) == nil, "dominant faction")
+t.check(gossip.dominantFaction({ ["@co"] = 90, avian = 10 }) == "avian" and gossip.dominantFaction({ ["@co"] = 90 }) == nil,
+  "player power is not a faction")
 
 -- dosah, platnost, poradie
 local list = gossip.select({ short(1, 19, HERE), short(2, 19, NEAR), short(3, 19, REGION), short(4, 19, FAR),
