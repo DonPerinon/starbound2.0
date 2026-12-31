@@ -3,7 +3,7 @@
 -- Pane (klient) si pyta data cez entity message; tento skript cita market state
 -- z world property backendu a vracia riadky breakdownu. Ziadny obchod, iba citanie.
 -- Used by: sb2_market.object; volany z sb2_market_pane.lua cez world.sendEntityMessage
--- Performance: event-driven (per otvorenie panelu), ziadny update tick
+-- Performance: event-driven (per otvorenie panelu); update iba kym caka outbox reputacie
 -- Lua 5.1 striktne.
 
 require("/scripts/sb2_util.lua")
@@ -23,6 +23,7 @@ require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_station_agent.lua")
 require("/scripts/sb2_trade_report.lua")
 require("/scripts/sb2_customs_world.lua")
+require("/scripts/sb2_rep_outbox.lua")
 
 local ECONOMY_CONFIG = "/configs/sb2_economy.config"
 local TAGS_CONFIG = "/configs/sb2_economy_tags.config"
@@ -37,6 +38,7 @@ end
 local host_cfg = nil      -- sb2_host.config (lazy, cache)
 local day_ctx = nil       -- sb2_economy_day ctx pre agenta (lazy, cache)
 local trade_cfg = nil     -- sb2_trade.config (lazy, cache)
+local rep_outbox = nil    -- sb2_rep_outbox (lazy)
 
 -- Internal: stabilne id sveta. world.id() ma iba OpenStarbound; vanilla ho nema
 -- (in-game 2026-12-12: "attempt to call a nil value (field 'id')", KI-013). Bez neho
@@ -192,6 +194,18 @@ local function handleSeedDemo()
   return result
 end
 
+-- Internal: outbox reputacnych hlaseni (sb2_rep_outbox), lazy
+local function _repOutbox()
+  if rep_outbox == nil then rep_outbox = sb2_rep_outbox.engine(log) end
+  return rep_outbox
+end
+
+-- Engine callback: bezi iba ked outbox nieco caka (inak scriptDelta 0)
+function update(dt)
+  local ok, err = pcall(function() _repOutbox():update(dt) end)
+  if not ok then log("reputation outbox failed: " .. tostring(err), "error") end
+end
+
 -- Internal: env agenta stanice (S-B world strana), ctx sa buduje lazy raz
 local function _agentEnv()
   if day_ctx == nil then day_ctx = sb2_economy_day.buildContext({ log = log }) end
@@ -209,12 +223,7 @@ local function _agentEnv()
       local rev = world.getProperty(sb2_trade_report.REV_PROPERTY)
       world.setProperty(sb2_trade_report.REV_PROPERTY, (type(rev) == "number" and rev or 0) + 1)
     end,
-    send_rep = function(msg)
-      -- fork: svet smie posielat spravy universe hostu; bez bindingu sa reputacia z obchodu nepocita
-      if type(universe) == "table" and type(universe.sendOwnUniverseMessage) == "function" then
-        universe.sendOwnUniverseMessage(sb2_host_protocol.UMSG.repTrade, msg)
-      end
-    end,
+    send_rep = function(msg) _repOutbox():add(msg) end,
     base_price = function(name)
       local ok, cfg = pcall(root.itemConfig, name)
       if ok and type(cfg) == "table" and type(cfg.config) == "table" then return cfg.config.price end
@@ -283,6 +292,8 @@ function init()
   message.setHandler(sb2_host_protocol.MSG.deliver, function(_, _, args) return handleAgent("deliver", args) end)
   message.setHandler(sb2_host_protocol.MSG.trade, function(_, _, args) return handleAgent("trade", args) end)
   sb2_customs_world.install()  -- colnica: zakaz obchodu a colnici (docs/smuggling.md 4.6)
+  local rok, rerr = pcall(function() _repOutbox():resume() end)
+  if not rok then log("reputation outbox not resumed: " .. tostring(rerr), "warn") end
   message.setHandler("sb2_market.getBreakdown", function(_, _, args) return handleGetBreakdown(args) end)
   message.setHandler("sb2_market.getFactions", function() return handleGetFactions() end)
   message.setHandler("sb2_market.seedDemo", function() return handleSeedDemo() end)

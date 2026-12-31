@@ -609,7 +609,7 @@ Test riadkov: F23 gtest na zostavenie eventu + in-game zabitie mierumilovného N
 1. Výkup strategického tovaru pri Nepriateľovi sa **neodmieta**: okno obchodníka nevie odmietnuť predaj (bez `sellPrices` by platila predvolená FU cena). Skryje sa iba ponuka, výkup sledovaného tovaru má horší kurz.
 2. Výkupný násobok platí iba pre položky s vlastnou výkupnou cenou (DPS / obchodník / sledovaný ponúkaný tovar). Ostatné (napr. generované zbrane) ostávajú na cene enginu.
 3. Nová správa `sb2.universe.repHello { v, uuid, name, race }` (hráčsky skript po zistení universe hostu): odtiaľ je rasa pre štart domovskej frakcie (+100).
-4. `repTrade` je fire-and-forget (`universe.sendOwnUniverseMessage` zo sveta stanice), bez fronty a opakovania; nesie aj `kind`. Obchod na svete bez market stavu sa nepočíta.
+4. `repTrade` ide zo sveta stanice cez `sb2_rep_outbox` (world property `sb2_rep_outbox`, najviac 32 hlásení, 5 pokusov po 15 s; host dedupuje `report_id`); nesie aj `kind`. Obchod na svete bez market stavu sa nepočíta. Zmena vlastníka sféry stanice tiež zvýši `rep_rev` (`rec.rep_owner`).
 5. `bounty_contract` sa zaradí do fronty pri prijatí reportu (uuid z `report.player`), nie z `bounty_effects`; aplikuje sa v najbližšom dennom kroku, aj keby sa efekt zákazky potom zrušil.
 6. Parametre `rep.tier_changed` sa volajú `actor, bloc, level, now, prev, reason` (denník dosadzuje parametre v abecednom poradí).
 7. Obchodník odmieta popupom (`ShowPopup`) aj pri NPC; rádio správa nie je.

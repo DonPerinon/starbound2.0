@@ -128,8 +128,8 @@ function sb2_diag.status(info, T)
 end
 
 -- Internal: dovody riadku ("+30% Blokada Apex; -5% Konvoje"), najviac MAX_REASONS
-local function _reasonText(row, T, labels, suffix_labels)
-  local reasons = sb2_market_view.detailReasons(row, labels or {}, suffix_labels or {}, T)
+local function _reasonText(row, T, labels, suffix_labels, item_name)
+  local reasons = sb2_market_view.detailReasons(row, labels or {}, suffix_labels or {}, T, item_name)
   local parts = {}
   for i = 1, math.min(#reasons, sb2_diag.MAX_REASONS) do
     parts[#parts + 1] = string.format("%+d%% %s", reasons[i].delta_pct, reasons[i].text)
@@ -139,10 +139,10 @@ local function _reasonText(row, T, labels, suffix_labels)
 end
 
 -- Internal: jeden riadok ceny polozky
-local function _priceLine(row, T, labels, suffix_labels)
+local function _priceLine(row, T, labels, suffix_labels, item_name)
   local vs = _vsBase(row)
   return T("diag.priceLine", row.item, _num(row.final), _num(row.base), vs and string.format("%+d", vs) or "?",
-    string.format("%+d", row.delta_pct or 0), _reasonText(row, T, labels, suffix_labels))
+    string.format("%+d", row.delta_pct or 0), _reasonText(row, T, labels, suffix_labels, item_name))
 end
 
 -- Public API (stable)
@@ -164,8 +164,9 @@ end
 
 -- Public API (stable)
 -- /sb2 station. state = market stav, rows = sb2_market_state.breakdownRows(state, ecfg),
--- labels = sb2_i18n.section("reason"), suffix_labels = sb2_i18n.section("faction").
-function sb2_diag.station(state, rows, T, labels, suffix_labels)
+-- labels = sb2_i18n.section("reason"), suffix_labels = sb2_i18n.section("faction"),
+-- item_name(id) -> zobrazovane meno (vstupy v dovodoch retazcov; nil = surove id).
+function sb2_diag.station(state, rows, T, labels, suffix_labels, item_name)
   sb2_util.require(type(state) == "table" and type(rows) == "table", "diag station: state and rows required")
   local lines = { T("diag.station.title", tostring(state.station_id)) }
   lines[#lines + 1] = "  " .. T("diag.station.days", tostring(state.day_index), tostring(state.last_recompute_day), #rows)
@@ -174,21 +175,21 @@ function sb2_diag.station(state, rows, T, labels, suffix_labels)
     lines[#lines + 1] = "  " .. T("diag.station.noChanges")
   else
     lines[#lines + 1] = "  " .. T("diag.station.top", #top)
-    for i = 1, #top do lines[#lines + 1] = "   " .. _priceLine(top[i], T, labels, suffix_labels) end
+    for i = 1, #top do lines[#lines + 1] = "   " .. _priceLine(top[i], T, labels, suffix_labels, item_name) end
   end
   return table.concat(lines, "\n")
 end
 
 -- Public API (stable)
 -- /sb2 price <item>. Bez riadku pre polozku vrati text "polozka nie je na trhu stanice".
-function sb2_diag.price(state, rows, item, T, labels, suffix_labels)
+function sb2_diag.price(state, rows, item, T, labels, suffix_labels, item_name)
   sb2_util.require(type(state) == "table" and type(rows) == "table", "diag price: state and rows required")
   for i = 1, #rows do
     if rows[i].item == item then
       local row = rows[i]
       local lines = { T("diag.price.title", item, tostring(state.station_id)) }
-      lines[#lines + 1] = "  " .. _priceLine(row, T, labels, suffix_labels)
-      local reasons = sb2_market_view.detailReasons(row, labels or {}, suffix_labels or {}, T)
+      lines[#lines + 1] = "  " .. _priceLine(row, T, labels, suffix_labels, item_name)
+      local reasons = sb2_market_view.detailReasons(row, labels or {}, suffix_labels or {}, T, item_name)
       -- riadok ceny ukaze prvych MAX_REASONS dovodov; ak ich je viac, nasleduje cely zoznam
       if #reasons > sb2_diag.MAX_REASONS then
         for j = 1, #reasons do
