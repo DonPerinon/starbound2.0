@@ -39,6 +39,8 @@ local sb2_trade_report = sb2_load("sb2_trade_report")
 local sb2_merchant_glue = {}
 
 sb2_merchant_glue.LANGUAGE_MESSAGE = "sb2.merchant.language"
+-- pane zmluv (klient) -> obchodnik: id stanice tohto sveta
+sb2_merchant_glue.STATION_MESSAGE = "sb2.merchant.station"
 sb2_merchant_glue.WORLD_ID_PROPERTY = "sb2_world_id"  -- rovnaky kluc ako objects/sb2_market (read-only tu)
 sb2_merchant_glue.TAGS_CONFIG_PATH = "/configs/sb2_economy_tags.config"  -- sledovane predmety = item_overrides
 -- engine spravy MerchantPane (source/frontend/StarMerchantInterface.cpp) -> druh obchodu z pohladu hraca
@@ -130,6 +132,7 @@ local function _snapshot(self, lang)
     i18n.load(lang)
     snap = sb2_merchant_hook.buildSnapshot(c.state, { cfg = self.env.cfg, labels = i18n.section("reason"),
       suffix_labels = i18n.section("faction"), translate = i18n.t })
+    snap.contracts_caption = i18n.t("merchant.contracts_button")
     c.snaps[lang] = snap
     if self.last_day ~= c.state.day_index or self.last_station ~= c.station_id then
       self.last_day, self.last_station = c.state.day_index, c.station_id
@@ -195,8 +198,10 @@ function Provider:decorate(trading, kind, name, source_id)
     end
     local state = self.cache and self.cache.state
     local hidden = state and sb2_market_state.hiddenItems(state, state.day_index) or nil
-    return sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price,
+    local out, st = sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price,
       hidden = hidden })
+    local open = state and sb2_market_state.openContracts(state, state.day_index) or 0
+    return sb2_merchant_hook.withContractButton(out, open, snap.contracts_caption), st
   end)
   if not ok then
     _logOnce(self, "decorate_error", "decorate failed, opening the merchant with unmodified FU config: " .. tostring(result), "error")
@@ -211,6 +216,13 @@ function Provider:decorate(trading, kind, name, source_id)
       .. stats.reasons .. " with reason), " .. stats.sell .. " sell prices", "info")
   end
   return result
+end
+
+-- Public API (stable): odpoved na STATION_MESSAGE; { ok, station_id } | { ok = false }
+function Provider:stationReply()
+  local ok, wid = pcall(self.env.world_id)
+  if not ok or type(wid) ~= "string" or wid == "" then return { ok = false } end
+  return { ok = true, station_id = sb2_station.resolveStationId(nil, wid) }
 end
 
 -- Internal: vyhodnoti odpoved agenta na trade report; vrati true ak je report vybaveny
@@ -489,6 +501,13 @@ function sb2_merchant_glue.engineInstallTrade()
     if provider ~= nil then provider:onTrade(kind, summary) end
   end, engineLog)
   if not ok then engineLog("[SB2_TRADE] warning: trade handlers not installed: " .. tostring(why), "warn") end
+  if type(message) == "table" and type(message.setHandler) == "function" then
+    message.setHandler(sb2_merchant_glue.STATION_MESSAGE, function()
+      local provider = sb2_merchant_glue.engineProvider()
+      if provider == nil then return { ok = false } end
+      return provider:stationReply()
+    end)
+  end
   return ok
 end
 

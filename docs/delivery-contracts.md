@@ -176,7 +176,9 @@ Zmluva sa nevypíše na stanicu, ktorá nikdy nedostala doručenie (`no_state`):
 1. **Okno obchodníka** (každá ekonomická stanica): fork F15 pridá do `MerchantPane` tlačidlo definované v `interactData` (`scriptPaneButton = { caption, pane, count }`), ktoré otvorí ScriptPane so `sourceEntityId` obchodníka. Merchant hook ho do `interactData` vloží iba vtedy, keď má stanica otvorenú zmluvu (`Zmluvy (2)`). Pane z tohto miesta vie **odovzdávať**.
 2. **Záložka „Zmluvy“ terminálu** `sb2_market` (vedľa Trh / Frakce / Konvoje / Deník): zoznam všetkých otvorených zmlúv v galaxii zo zrkadla `k/`, zoradený podľa vzdialenosti od aktuálneho systému, filter „iba táto stanica“. Odovzdávať z nej ide iba na stanici, kde terminál stojí.
 
-Bez F15 (iný build) fungujú zmluvy ako prehľad v termináli a odovzdanie na staniciach s terminálom; merchant hook tlačidlo nevloží a nič sa nerozbije.
+Bez F15 (iný build) fungujú zmluvy ako prehľad v termináli a odovzdanie na staniciach s terminálom; engine neznámy kľúč `scriptPaneButton` ignoruje a nič sa nerozbije.
+
+**Implementácia tlačidla (F15, fork PR #9):** merchant hook (`sb2_merchant_hook.withContractButton`) pridá kľúč do kópie configu pri otvorení obchodníka; `count` je počet neexpirovaných záznamov `contract_watch` v market stave stanice (žiadna práca navyše za frame, nič v `init`), `caption` je `merchant.contracts_button` v jazyku hráča. Bez otvorených zmlúv sa kľúč nepridá; tlačidlo iného modu sa neprepíše. Počet sa mení až doručením na stanicu, takže po uzavretí zmluvy môže krátko zaostávať. Pane `interface/scripted/sb2_contracts/` si vypýta id stanice od obchodníka (`sb2.merchant.station` na `pane.sourceEntity()`), zmluvy od universe hosta (`sb2.universe.contracts`) a ukáže iba zmluvy tejto stanice. Zoznam, detail a odovzdanie zdieľa so záložkou terminálu (`sb2_contract_panel`, `sb2_contract_client`).
 
 ### 4.2 Karta zmluvy (čitateľnosť)
 
@@ -432,6 +434,7 @@ Chýbajúce pole = default, zlý typ = chyba validácie (rovnaké pravidlo ako `
 | `sb2_contract_view.lua` | čistý | karta, predpoveď efektu, čas v hodinách hrania, zoradenie podľa vzdialenosti | nový |
 | `sb2_contract_host.lua` | universe host | stavový wrapper (init, správy, before/afterFaction, save) | nový |
 | `interface/scripted/sb2_contracts/` | ScriptPane | zoznam, odovzdanie, outbox | nový |
+| `sb2_contract_panel.lua` | ScriptPane | spoločný zoznam, detail a odovzdanie pre terminál a pane obchodníka | nový |
 | `sb2_trade_flow.computeSnapshot` | čistý | `category_price`, `category_reason` | rozšírenie |
 | `sb2_economy_day` | čistý | `ctx.contracts`, spojenie external, `contracts_open` v delivery | rozšírenie |
 | `sb2_station_agent`, `sb2_merchant_glue` | world | `contract_watch`, skrytie itemu, tlačidlo F15 v `interactData`, `contractQuote` | rozšírenie |
@@ -474,7 +477,7 @@ FU a vanilla questy, `merchant.lua`, ceny a recepty FU, nástenka bounty, `sb2_b
 | Odmena by bola 0 (FU cena 0) | item sa nevypíše (validácia `base_price ≥ 1`) | – |
 | Prekročený `state_max_bytes` | mažú sa najstaršie uzavreté, warn s počtom | – |
 | Catch-up po neaktivite | expirácie a konvoje sa vyhodnotia pre každý simulovaný deň; nové zmluvy iba v poslednom dni okna (žiadna lavína ponúk po návrate) | – |
-| Merchant bez F15 | žiadne tlačidlo, terminál funguje, log info raz | – |
+| Merchant bez F15 | engine kľúč ignoruje: žiadne tlačidlo, terminál funguje | – |
 | Hráč odovzdá z pane mimo stanice zmluvy | pane tlačidlo neponúkne; host odmietne `wrong_station` | – |
 | Dve zmluvy na ten istý item na jednej stanici | nevznikne (jedna na kategóriu a stanicu) | – |
 

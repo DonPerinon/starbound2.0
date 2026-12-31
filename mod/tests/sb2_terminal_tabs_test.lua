@@ -165,7 +165,8 @@ fu.assertPresent = function() return true end
 -- moduly se registruju ako globaly; require("/scripts/x.lua") v panelu ma byt no-op
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
   "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view",
-  "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client" }) do
+  "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
+  "sb2_contract_panel" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -435,6 +436,44 @@ do
   t.check(texts.conDetail and texts.conDetail:find("Gamma 20", 1, true) ~= nil and visible.conHandIn == true
     and texts.conHandIn:find("30", 1, true) ~= nil, "contract detail with hand-in button")
   t.check(#bad_widgets == 0, "contracts tab uses only widgets from the pane config (" .. table.concat(bad_widgets, ",") .. ")")
+end
+
+-- ---- pane zmluv od obchodnika (F15) ----
+do
+  local cfg = SB2_TEST_CONFIGS["/interface/scripted/sb2_contracts/sb2_contracts.config"]
+  gui_names = {}
+  for name, w in pairs(cfg.gui) do
+    gui_names[name] = w
+    if w.children then for cn, child in pairs(w.children) do gui_names[name .. "." .. cn] = child end end
+  end
+  bad_widgets, texts, visible, lists, selected, data = {}, {}, {}, {}, {}, {}
+  local function contract(id, station, item)
+    return { id = id, station_id = station, item = item, category = "ore", quantity = 100, remaining = 80, reserved = 0,
+      unit_reward = 14, ref_price = 10, expires_day = 15, seconds_left = 5400, status = "open",
+      why = { key = "contract.why.test", params = {} },
+      effects = { price_per_baseline = 0.1, price_max = 0.25, price_days = 3, influence_issuer = 0.02 }, baseline = 100,
+      delivered = 0, contributions = {}, convoys = {} }
+  end
+  config = { getParameter = function(k) if k == "sb2" then return cfg.sb2 end end }
+  world = { sendEntityMessage = function(target, msg)
+    if target == 77 and msg == "sb2.merchant.station" then return promise(true, { ok = true, station_id = "here" }) end
+    return promise(false, "unhandled")
+  end }
+  universe = { sendServerUniverseMessage = function() return promise(true, { ok = true, day = 12,
+    contracts = { contract("ct_1", "elsewhere", "titaniumore"), contract("ct_2", "here", "titaniumore") } }) end }
+  player.hasCountOfItem = function() return 30 end
+  package.loaded["/scripts/sb2_contract_panel.lua"] = true
+  dofile("./mod/interface/scripted/sb2_contracts/sb2_contracts.lua")
+  init()
+  for _ = 1, 4 do update(0.1) end
+  t.check(#lists["conArea.conList"] == 1, "merchant pane lists only this station's contracts")
+  selected["conArea.conList"] = "it1"
+  conSelected()
+  t.check(visible.conHandIn == true and texts.conHandIn:find("30", 1, true) ~= nil, "merchant pane hand-in button")
+  t.check(#bad_widgets == 0, "merchant pane uses only widgets from its config (" .. table.concat(bad_widgets, ",") .. ")")
+  for _, name in ipairs(cfg.scriptWidgetCallbacks) do
+    t.check(type(_G[name]) == "function", "merchant pane: callback " .. name .. " is a global function")
+  end
 end
 
 t.finish()
