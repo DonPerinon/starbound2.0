@@ -225,10 +225,22 @@ end
 function init()
   sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
   object.setInteractive(true)
-  -- agent stanice: host posiela spravy na unique id (jeden terminal = jeden agent na svete);
-  -- druhy terminal na tom istom svete by id nezískal, v0.1 je stanica = svet
-  local uok, uerr = pcall(object.setUniqueId, _hostCfg().agent_unique_id)
-  if not uok then log("setUniqueId failed: " .. tostring(uerr), "warn") end
+  -- agent stanice: host posiela spravy na unique id (jeden agent na svete). Engine duplicitne unique id
+  -- NEODMIETNE pri setUniqueId, ale zhodi world thread pri dalsom ticku (EntityMap::setEntityInfo), preto
+  -- id berieme iba ak ho nema iny entity (stagehand z sb2_auto_station alebo iny terminal). Inak ostane
+  -- terminal iba UI nad tym istym trhom (world property), agentom je ten druhy entity.
+  local uid = _hostCfg().agent_unique_id
+  local holder = 0
+  if type(world.loadUniqueEntity) == "function" then
+    local lok, eid = pcall(world.loadUniqueEntity, uid)
+    if lok and type(eid) == "number" then holder = eid end
+  end
+  if holder ~= 0 and holder ~= entity.id() then
+    log("station agent id already held by entity " .. tostring(holder) .. ", terminal stays UI-only", "info")
+  else
+    local uok, uerr = pcall(object.setUniqueId, uid)
+    if not uok then log("setUniqueId failed: " .. tostring(uerr), "warn") end
+  end
   message.setHandler(sb2_host_protocol.MSG.hello, function(_, _, args) return handleAgent("hello", args) end)
   message.setHandler(sb2_host_protocol.MSG.deliver, function(_, _, args) return handleAgent("deliver", args) end)
   message.setHandler(sb2_host_protocol.MSG.trade, function(_, _, args) return handleAgent("trade", args) end)

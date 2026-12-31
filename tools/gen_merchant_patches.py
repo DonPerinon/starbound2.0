@@ -3,9 +3,12 @@
 
 Scans unpacked vanilla and FU `objects/` for `.object` / `.object.patch` files that mention
 OpenMerchantInterface and writes a patch that appends /scripts/sb2_merchant_object.lua to the
-object's "scripts" (or creates the list). Alternatives: [[test /scripts, add /scripts/-],
-[add /scripts [..]]] - the first one that applies is used, so objects with and without
-"scripts" are both covered without parsing their (comment-tolerant) JSON.
+object's "scripts" (or creates the list). Two guarded sets: [[test /scripts, add /scripts/-],
+[test /scripts inverse, add /scripts [..]]]. The engine applies EVERY set whose tests pass
+(Assets::checkPatchArray), not just the first one, so the second set must be guarded with an
+inverse test - otherwise it would replace an existing list and drop the object's own scripts
+(penguinweaponshop.lua, npcToyObject.lua, ...). Objects with and without "scripts" are both
+covered without parsing their (comment-tolerant) JSON.
 
 Usage:
   python tools/gen_merchant_patches.py            write/refresh patches
@@ -31,6 +34,7 @@ PATCH = [
         {"op": "add", "path": "/scripts/-", "value": SCRIPT},
     ],
     [
+        {"op": "test", "path": "/scripts", "inverse": True},
         {"op": "add", "path": "/scripts", "value": [SCRIPT]},
     ],
 ]

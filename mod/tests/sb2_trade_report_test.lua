@@ -79,6 +79,10 @@ t.check(byitem.cannedfood.total == 60 and byitem.carrot.total == 20, "sell: tota
 t.check(tr.check(sell) == true, "built sell report passes check")
 local holes = tr.build("sell", { total = 10, items = { nil, { name = "carrot", count = 2 } } }, bctx())
 t.check(holes ~= nil and holes.lines[1].count == 2 and holes.lines[1].total == 10, "sell bag with empty slots")
+-- engine ItemBag: JSON null v slotoch 1..3, predmety az v slote 4 a 6 (#items v Lua moze byt 0)
+local sparse = {}; sparse[4] = { name = "carrot", count = 3 }; sparse[6] = { name = "cannedfood", count = 1 }
+local sp = tr.build("sell", { total = 40, items = sparse }, bctx())
+t.check(sp ~= nil and #sp.lines == 2, "sell bag with leading empty slots still counts both items")
 local noprice = tr.build("sell", { total = 30, items = { { name = "cannedfood", count = 1 }, { name = "titaniumbar2", count = 2 } } },
   bctx({ unit_price = function() return nil end }))
 t.check(noprice.lines[1].total == 10, "no unit prices: total split by count")

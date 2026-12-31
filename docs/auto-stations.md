@@ -75,7 +75,7 @@ Odmietnutie nikdy nie je tiché: host loguje `[SB2] host: automatic station <id>
 - World property `sb2_auto_station` = `{ station_id, at }` (zdieľaná medzi všetkými NPC/objektmi sveta, každý má vlastný Lua kontext). Druhý obchodník na tom istom svete v okne `retry_seconds` (300 s) nič neposiela.
 - Značka sa píše **pred** prácou; ak odoslanie hráčovi zlyhá, značka sa zruší (ďalšie otvorenie skúsi znova). Po okne sa žiadosť zopakuje (stav stále chýba = host reštart, strata správy, strop).
 - Host: registrácia je idempotentná (známa stanica sa neprepisuje, strop sa neaplikuje).
-- Agent: jeden. `world.loadUniqueEntity` nájde terminál alebo skorší stagehand (aj z nenačítaného sektora); duplicitné unique id by engine aj tak odmietol.
+- Agent: jeden. `world.loadUniqueEntity` nájde terminál alebo skorší stagehand (aj z nenačítaného sektora). Duplicitné unique id engine **neodmietne**: `setUniqueId` ho prijme a world thread potom spadne pri ďalšom ticku (`EntityMap::setEntityInfo`, aj pri načítaní uloženého sveta). Preto terminál pri `init` id berie iba vtedy, keď ho nemá iný entity (`sb2_market.lua`), inak ostane iba UI nad tým istým trhom.
 
 ## 5. Agent bez terminálu (stagehand)
 

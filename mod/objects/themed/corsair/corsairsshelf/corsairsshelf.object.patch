@@ -12,6 +12,11 @@
   ],
   [
     {
+      "op": "test",
+      "path": "/scripts",
+      "inverse": true
+    },
+    {
       "op": "add",
       "path": "/scripts",
       "value": [

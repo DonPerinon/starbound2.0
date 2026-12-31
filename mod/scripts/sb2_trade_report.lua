@@ -91,7 +91,15 @@ end
 -- Internal: riadky predaja (sucet kusov po predmetoch, total podla podielu ceny kusu)
 local function _sellLines(items, total, ctx)
   local per, order, weight_all, count_all = {}, {}, 0, 0
-  for i = 1, (type(items) == "table" and #items or 0) do  -- ItemBag: pole descriptorov alebo nil (JSON null)
+  -- ItemBag::toJson je pole s JSON null na prazdnych slotoch; v Lua su to diery, takze #items nie je spolahlive
+  -- (prazdny slot 1 -> #items moze byt 0). Prechadzame vsetky kladne celociselne kluce po najvacsi.
+  local n = 0
+  if type(items) == "table" then
+    for k in pairs(items) do
+      if type(k) == "number" and k >= 1 and k == math.floor(k) and k > n then n = k end
+    end
+  end
+  for i = 1, n do
     local name, count = sb2_trade_report.descriptorOf(items[i])
     if name ~= nil then
       local unit = ctx.unit_price and ctx.unit_price(name) or nil

@@ -144,6 +144,7 @@ local function _serialize(v, out)
     end
     out[#out + 1] = "}"
   elseif t == "number" then
+    if v == 0 then v = 0 end  -- -0.0 sa v JSON ulozi ako "-0" a nacita ako 0: checksum musi byt rovnaky
     out[#out + 1] = string.format("%.17g", v)
   elseif t == "string" then
     out[#out + 1] = #v .. ":" .. v

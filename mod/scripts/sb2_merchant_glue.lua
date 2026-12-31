@@ -244,9 +244,17 @@ local function _sendTrade(self, it)
   it.attempts = it.attempts + 1
   local ok, promise = pcall(self.env.send_agent, sb2_host_protocol.MSG.trade, it.args)
   if ok and promise ~= nil then it.promise = promise; return true end
-  self.env.log("[SB2_TRADE] error: trade " .. it.report.report_id .. " cannot be sent to the station agent: "
-    .. tostring(promise), "error")
+  self.env.log("[SB2_TRADE] warning: trade " .. it.report.report_id .. " cannot be sent to the station agent ("
+    .. tostring(promise) .. "), attempt " .. it.attempts, "warn")
   return false
+end
+
+-- Internal: odoslanie zlyhalo hned (bez promise): po 3 pokusoch report zahodit s chybou, inak ponechat
+local function _sendFailedDone(self, it)
+  if it.attempts < 3 then return false end
+  self.env.log("[SB2_TRADE] error: trade " .. it.report.report_id .. " dropped after " .. it.attempts
+    .. " attempts (cannot be sent to the station agent)", "error")
+  return true
 end
 
 -- Internal: dorucenie cakajucich reportov (bez update ticku: vola sa pri obchode a otvoreni obchodnika).
@@ -257,8 +265,7 @@ local function _pumpTrades(self)
     local it = self.trade_pending[i]
     local done
     if it.promise == nil then
-      done = not _sendTrade(self, it)
-      if not done then done = _settleTrade(self, it) end
+      if _sendTrade(self, it) then done = _settleTrade(self, it) else done = _sendFailedDone(self, it) end
     else
       done = _settleTrade(self, it)
     end
@@ -298,7 +305,9 @@ function Provider:onTrade(kind, summary)
     end
     env.log(sb2_trade_report.reportLog(r), "info")
     local it = { report = r, attempts = 0, args = { protocol = env.hcfg.protocol_version, uid = uid, report = r } }
-    if _sendTrade(self, it) and not _settleTrade(self, it) then
+    local settled
+    if _sendTrade(self, it) then settled = _settleTrade(self, it) else settled = _sendFailedDone(self, it) end
+    if not settled then
       if #self.trade_pending >= tcfg.max_pending then
         local dropped = table.remove(self.trade_pending, 1)
         env.log("[SB2_TRADE] error: pending trade queue full, report " .. dropped.report.report_id .. " dropped", "error")
