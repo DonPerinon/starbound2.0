@@ -15,6 +15,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_pricing = sb2_load("sb2_pricing")
 local sb2_market_state = sb2_load("sb2_market_state")
@@ -123,74 +124,84 @@ end
 
 -- Public API (stable)
 -- Job: state = market stav zo sb2_market.getForecastInputs, reply = vysek universe predpovede.
--- job.step() = jeden den; po poslednom job.result = { rows (zmenene, zoradene), unchanged, behind }.
-function sb2_almanac_price.newJob(state, reply, ctx)
+-- opts = { clock?, ms?, units? } (sb2_budget). job.step() = jeden rez prace; po poslednom
+-- job.result = { rows (zmenene, zoradene), unchanged, behind }.
+function sb2_almanac_price.newJob(state, reply, ctx, opts)
   sb2_util.require(type(state) == "table" and type(state.items) == "table", "almanac price: market state required")
   sb2_util.require(type(reply) == "table" and type(reply.days) == "table" and #reply.days == reply.horizon + 1,
     "almanac price: forecast days missing")
-  local s = sb2_util.deepCopy(state)
-  s.history = sb2_price_history.new()
-  s.outbound_events = s.outbound_events or {}
-  local job = { k = 0, done = false }
-  local p0, parts0, series, behind = {}, {}, {}, s.day_index < reply.day
+  local job = { done = false, slices = 0 }
 
-  local function delivery(k, trade, hook)
-    local d = reply.days[k + 1]
-    return { station_id = s.station_id, trade_events = trade, hook_events = hook, faction_mods = d.mods,
-      supply = d.supply, chain = d.chain, world_seed = "" }
-  end
+  local function work()
+    local s = sb2_budget.copy(state)
+    s.history = sb2_price_history.new()
+    s.outbound_events = s.outbound_events or {}
+    local p0, parts0, series, behind = {}, {}, {}, s.day_index < reply.day
 
-  local function snapshot()
-    for name, item in pairs(s.items) do
-      p0[name], parts0[name], series[name] = item.last_final_price, _parts(item), { item.last_final_price }
-    end
-  end
-
-  function job.step()
-    if job.done then return true end
-    local k = job.k
-    if k == 0 then
-      local q = reply.queued or { trade = {}, hook = {} }
-      -- doruceni, ktore svet uz aplikoval (stratena odpoved), sa nezapocita druhy raz
-      local skip = {}
-      if q.delivery_id ~= nil and sb2_market_state.hasDelivered(s, q.delivery_id) then
-        for i = 1, #(q.eids or {}) do skip[q.eids[i]] = true end
-      end
-      local function fresh(list)
-        local out = {}
-        for i = 1, #(list or {}) do
-          if list[i].eid == nil or not skip[list[i].eid] then out[#out + 1] = list[i] end
-        end
-        return out
-      end
-      if not behind then snapshot() end
-      sb2_economy_day.stationStepWorld(s, delivery(0, fresh(q.trade), fresh(q.hook)),
-        math.max(s.day_index, reply.day), ctx)
-      if behind then snapshot() end
-    elseif k <= reply.horizon then
+    local function delivery(k, trade, hook)
       local d = reply.days[k + 1]
-      sb2_economy_day.stationStepWorld(s, delivery(k, d.trade or {}, {}),
-        math.max(s.day_index, reply.day + k), ctx)
+      return { station_id = s.station_id, trade_events = trade, hook_events = hook, faction_mods = d.mods,
+        supply = d.supply, chain = d.chain, world_seed = "" }
+    end
+
+    local function snapshot()
+      for name, item in pairs(s.items) do
+        sb2_budget.tick()
+        p0[name], parts0[name], series[name] = item.last_final_price, _parts(item), { item.last_final_price }
+      end
+    end
+
+    local q = reply.queued or { trade = {}, hook = {} }
+    -- doruceni, ktore svet uz aplikoval (stratena odpoved), sa nezapocita druhy raz
+    local skip = {}
+    if q.delivery_id ~= nil and sb2_market_state.hasDelivered(s, q.delivery_id) then
+      for i = 1, #(q.eids or {}) do skip[q.eids[i]] = true end
+    end
+    local function fresh(list)
+      local out = {}
+      for i = 1, #(list or {}) do
+        if list[i].eid == nil or not skip[list[i].eid] then out[#out + 1] = list[i] end
+      end
+      return out
+    end
+    if not behind then snapshot() end
+    sb2_economy_day.stationStepWorld(s, delivery(0, fresh(q.trade), fresh(q.hook)),
+      math.max(s.day_index, reply.day), ctx)
+    if behind then snapshot() end
+
+    for k = 1, reply.horizon do
+      sb2_budget.tick()
+      local d = reply.days[k + 1]
+      sb2_economy_day.stationStepWorld(s, delivery(k, d.trade or {}, {}), math.max(s.day_index, reply.day + k), ctx)
       for name, item in pairs(s.items) do
         if series[name] then series[name][k + 1] = item.last_final_price end
       end
     end
-    if k >= reply.horizon then
-      local rows, unchanged = {}, 0
-      for _, name in ipairs(sb2_util.sortedKeys(s.items)) do
-        if series[name] then
-          local row = _row(name, s.items[name], p0[name], parts0[name], series[name], reply, ctx.ecfg)
-          if row.dir == "flat" then unchanged = unchanged + 1 else rows[#rows + 1] = row end
-        end
+
+    local rows, unchanged = {}, 0
+    local names = sb2_util.sortedKeys(s.items)
+    for i = 1, #names do
+      sb2_budget.tick()
+      local name = names[i]
+      if series[name] then
+        local row = _row(name, s.items[name], p0[name], parts0[name], series[name], reply, ctx.ecfg)
+        if row.dir == "flat" then unchanged = unchanged + 1 else rows[#rows + 1] = row end
       end
-      table.sort(rows, function(a, b)
-        if math.abs(a.pct) ~= math.abs(b.pct) then return math.abs(a.pct) > math.abs(b.pct) end
-        return a.item < b.item
-      end)
-      job.result = { rows = rows, unchanged = unchanged, behind = behind or nil }
-      job.done = true
     end
-    job.k = k + 1
+    sb2_budget.cut()
+    table.sort(rows, function(a, b)
+      if math.abs(a.pct) ~= math.abs(b.pct) then return math.abs(a.pct) > math.abs(b.pct) end
+      return a.item < b.item
+    end)
+    job.result = { rows = rows, unchanged = unchanged, behind = behind or nil }
+  end
+
+  local slicer = sb2_budget.new(work, opts)
+
+  function job.step()
+    if job.done then return true end
+    job.done = slicer.step()
+    job.slices = slicer.slices
     return job.done
   end
 

@@ -17,6 +17,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_pricing = sb2_load("sb2_pricing")
 local sb2_prng = sb2_load("sb2_prng")
@@ -172,6 +173,7 @@ end
 function sb2_market_state.recomputeAll(state, cfg, context)
   local names = sb2_util.sortedKeys(state.items)
   for i = 1, #names do
+    sb2_budget.tick()
     sb2_market_state.recomputeItem(state, names[i], cfg, context)
   end
 end
@@ -179,6 +181,7 @@ end
 -- Public API (stable)
 -- Zapise aktualne ceny ako cenu dna state.day_index do historie (upsert, docs/price-history.md 1).
 function sb2_market_state.recordHistory(state)
+  sb2_budget.tick()
   local prices = {}
   for name, item in pairs(state.items) do prices[name] = item.last_final_price end
   sb2_price_history.record(state.history, state.day_index, prices)
@@ -416,6 +419,7 @@ end
 function sb2_market_state.applyPendingEvents(state, day)
   local remaining = {}
   for i = 1, #state.pending_events do
+    sb2_budget.tick()
     local event = state.pending_events[i]
     if event.day <= day then
       _applyEvent(state, event)
@@ -489,6 +493,7 @@ function sb2_market_state.dayTick(state, cfg, world_seed, opts)
     item.player_pressure = 0.0
     _resetPlayer(item)
     _decayItem(item, state.day_index, 1, cfg)
+    sb2_budget.tick()
   end
   if state.supply ~= nil then sb2_supply.rollDay(state, 1, sb2_supply.config()) end
   _jitterStep(state, world_seed, cfg, opts)
@@ -519,6 +524,7 @@ function sb2_market_state.advanceTo(state, target_day, cfg, world_seed, opts)
     item.player_pressure = 0.0
     _resetPlayer(item)
     _decayItem(item, state.day_index, elapsed, cfg)
+    sb2_budget.tick()
   end
   if state.supply ~= nil then sb2_supply.rollDay(state, elapsed, sb2_supply.config()) end
   _jitterStep(state, world_seed, cfg, opts)

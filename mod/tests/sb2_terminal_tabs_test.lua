@@ -175,7 +175,7 @@ for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "s
   "sb2_contract_panel",
   "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel",
   "sb2_storage", "sb2_migrations", "sb2_station", "sb2_pricing", "sb2_market_state", "sb2_trade_flow", "sb2_economy_day",
-  "sb2_almanac_panel" }) do
+  "sb2_almanac_panel", "sb2_budget" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -611,6 +611,7 @@ do
   almSelected()
   t.check(#texts.reasonLabel > 0 and texts.reasonLabel ~= T("almanac.selectHint"), "pane: selecting a row shows its reasons")
   almPrices()
+  for _ = 1, 10 do update(1) end
   local only = true
   for i = 1, #(lists["almArea.almList"] or {}) do
     local base = "almArea.almList.it" .. i
@@ -618,6 +619,8 @@ do
   end
   t.check(only, "pane: price filter")
   almAll()
+  for _ = 1, 10 do update(1) end
+  t.check(#(lists["almArea.almList"] or {}) == n, "pane: the list is filled in batches and ends complete")
   tabMarket()
   pump()
   t.check(visible.almArea == false and visible.scrollArea == true, "pane: back on the market tab")

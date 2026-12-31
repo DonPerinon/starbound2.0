@@ -33,7 +33,8 @@ end
 --         contracts() -> contract host | nil }. Chybny config = almanach vypnuty s jasnou chybou.
 function sb2_almanac_service.new(env)
   sb2_util.require(type(env) == "table" and type(env.now) == "function", "almanac service: env.now required")
-  local self = setmetatable({ env = env, rev = 0, job = nil, forecast = nil, last_start = nil, failed_day = nil },
+  local self = setmetatable({ env = env, rev = 0, job = nil, forecast = nil, last_start = nil, failed_day = nil,
+    restarts = 0 },
     Service)
   local ok, err = pcall(function()
     self.cfg = sb2_almanac.loadConfig()
@@ -71,7 +72,15 @@ function Service:tick(core)
   if not self:isEnabled() then return end
   local day = core:day()
   local job = self.job
-  if job ~= nil and job.day ~= day then job, self.job = nil, nil end  -- den sa zmenil pocas jobu
+  -- den alebo cely universe sa zmenil pocas jobu: tien sa zahodi (zije iba v coroutine jobu)
+  if job ~= nil and (job.day ~= day or job.universe ~= core.universe) then job, self.job = nil, nil end
+  -- zmena stavu pocas kopirovania: odznova, nech kopia nemieša stary a novy stav (najviac 3x)
+  if job ~= nil and job.copying and job.rev ~= self.rev and self.restarts < 3 then
+    self.restarts = self.restarts + 1
+    self.job = nil
+    _start(self, core)
+    return
+  end
   if job == nil then
     if self.cfg.eager_after_day and self.failed_day ~= day and (self.forecast == nil or self.forecast.day ~= day)
         and core.universe.economy_last_day ~= nil then
@@ -82,9 +91,9 @@ function Service:tick(core)
   local ok, done = pcall(job.step)
   if not ok then
     self.job, self.failed_day = nil, day
-    _log(self, "[SB2_ALMANAC] error: forecast failed on day " .. day .. " step " .. job.k .. ": " .. tostring(done), "error")
+    _log(self, "[SB2_ALMANAC] error: forecast failed on day " .. day .. " in phase " .. tostring(job.phase) .. ": " .. tostring(done), "error")
   elseif done then
-    self.job, self.forecast = nil, job.forecast
+    self.job, self.forecast, self.restarts = nil, job.forecast, 0
   end
 end
 
@@ -126,11 +135,11 @@ function Service:diagInfo()
   if f == nil then return { pending = true } end
   local days = {}
   for i = 1, #f.computed.days_ms do days[i] = string.format("%.1f", f.computed.days_ms[i]) end
-  local bytes = sb2_almanac.approxSize(f)
   return { copy = f.computed.copy_ms and string.format("%.1f", f.computed.copy_ms) or "?",
     days = #days > 0 and table.concat(days, " ") or "?",
     index = f.computed.index_ms and string.format("%.1f", f.computed.index_ms) or "?",
-    kb = math.ceil(bytes / 1024), day = f.day, rev = f.rev }
+    kb = math.ceil(f.bytes / 1024), day = f.day, rev = f.rev, slices = f.computed.slices,
+    max = string.format("%.1f", f.computed.max_slice_ms) }
 end
 
 _G["sb2_almanac_service"] = sb2_almanac_service

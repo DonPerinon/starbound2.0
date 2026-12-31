@@ -1309,7 +1309,12 @@ function init()
     station_id = function() return my_station_id end,
     item_name = itemName, station_name = stationName,
     faction_name = function(id) return faction_labels[id] or T("almanac.faction.neutral") end,
-    is_active = function() return current_view == "almanac" end })
+    is_active = function() return current_view == "almanac" end,
+    set_fast = function(on)
+      if type(script) == "table" and script.setUpdateDelta then
+        script.setUpdateDelta(on and 1 or config.getParameter("scriptDelta", 5))
+      end
+    end })
 
   requestBreakdown()
 end

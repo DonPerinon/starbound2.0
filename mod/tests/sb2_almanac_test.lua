@@ -291,8 +291,9 @@ local svc = service.new({ now = function() return now end, clock = os.clock, log
 local core = { universe = u11, faction = f11, ctx = ctx, day = function() return u11.economy_last_day end }
 t.check(svc:request(core, { v = 1, station_id = "st_01" }).reason == "computing", "first request: computing")
 local ticks = 0
-while svc.forecast == nil and ticks < 20 do svc:tick(core); ticks = ticks + 1 end
-t.check(ticks == cfg.horizon_days + 2, "one job step per tick (copy, days, index): " .. ticks)
+while svc.forecast == nil and ticks < 2000 do svc:tick(core); ticks = ticks + 1 end
+t.check(svc.forecast ~= nil and ticks >= cfg.horizon_days + 2 and ticks == svc.forecast.computed.slices,
+  "one slice per tick, phases start on their own slice: " .. ticks)
 local r11 = svc:request(core, { v = 1, station_id = "st_01" })
 t.check(r11.ok == true and r11.stale == nil, "cached reply")
 svc:bump()
@@ -305,31 +306,87 @@ t.check(svc.job ~= nil, "recompute after the cooldown")
 ed.universeDay(u11, f11, 13, ctx)
 svc:tick(core)
 t.check(svc.job == nil or svc.job.day == 13, "a day change drops the running job")
-for _ = 1, 8 do svc:tick(core) end
+for _ = 1, 2000 do if svc.job == nil then break end svc:tick(core) end
 t.check(svc.forecast.day == 13, "eager recompute after the new day")
 t.check(svc:request(core, { v = 2 }).reason == "bad_request", "bad request refused")
 local info = svc:diagInfo()
 t.check(info.copy ~= nil and info.kb > 0, "diag info has timings and size")
 local broken = { universe = u11, faction = { bogus = true }, ctx = ctx, day = function() return 14 end }
 u11.economy_last_day = 14
-svc:tick(broken); svc:tick(broken); svc:tick(broken)
+for _ = 1, 20 do svc:tick(broken) end
 t.check(svc:request(broken, { v = 1, station_id = "st_01" }).reason == "failed", "a failing job reports failed")
 u11.economy_last_day = 13
+
+-- 12) krajanie: rez po KAZDEJ jednotke (Lua 5.1 nesmie yieldovat cez pcall) da rovnaky vysledok
+local function strip(f) local c = util.deepCopy(f); c.computed, c.bytes = nil, nil; return dump(c) end
+local every = util.deepCopy(cfg)
+every.slice_units = 1
+local ua, fa = galaxy(8, 12)
+fa.factions.apex.at_war_with, fa.factions.floran.at_war_with = "floran", "apex"
+local whole = util.deepCopy(cfg)
+whole.slice_units = 1e9
+local ref = alm.run(ua, fa, ctx, whole)
+local job1 = alm.newJob(ua, fa, ctx, every)
+local n1 = 0
+while not job1.step() do n1 = n1 + 1 end
+t.check(n1 > 100 and strip(job1.forecast) == strip(ref), "slicing at every unit gives the same forecast (" .. n1 .. " slices)")
+
+-- 13) skutocny den uprostred rozrobenej predpovede: rovnaky ako bez predpovede, na kazdej hranici rezu
+local ub, fb = galaxy(8, 12)
+ed.universeDay(ub, fb, 13, ctx)
+local want_u, want_f = dump(ub), dump(fb)
+local clean = true
+for _, stop in ipairs({ 1, 5, 20, 60, 120, 200, 300 }) do
+  local u, f = galaxy(8, 12)
+  local j = alm.newJob(u, f, ctx, every)
+  for _ = 1, stop do j.step() end
+  ed.universeDay(u, f, 13, ctx)
+  if dump(u) ~= want_u or dump(f) ~= want_f then clean = false; print("differs after slice", stop) end
+end
+t.check(clean, "a real day in the middle of a forecast is unaffected, whatever the slice")
+
+-- sluzba: den uprostred jobu ho zahodi a vysledok je z noveho dna; zmena stavu pocas kopie restartuje
+local uc, fc13 = galaxy(8, 12)
+local ctx_day = { universe = uc, faction = fc13, ctx = ctx, day = function() return uc.economy_last_day end }
+local svc2 = service.new({ now = function() return 5000 end })
+svc2.cfg = every
+svc2:tick(ctx_day); svc2:tick(ctx_day)
+svc2:bump()
+svc2:tick(ctx_day)
+t.check(svc2.restarts == 1 and svc2.job ~= nil and svc2.job.rev == svc2.rev, "a change during the copy restarts the job")
+for _ = 1, 60 do svc2:tick(ctx_day) end
+t.check(svc2.job ~= nil and svc2.forecast == nil, "job is still in progress")
+ed.universeDay(uc, fc13, 13, ctx)
+for _ = 1, 5000 do svc2:tick(ctx_day); if svc2.forecast then break end end
+t.check(svc2.forecast ~= nil and svc2.forecast.day == 13 and strip(svc2.forecast) == strip((function()
+  local c = util.deepCopy(whole)
+  local j = alm.newJob(uc, fc13, ctx, c, { rev = svc2.forecast.rev })
+  while not j.step() do end
+  return j.forecast
+end)()), "after the real day the forecast is rebuilt from the new day only")
+
+-- cena: rez po kazdej jednotke = rovnaky vysledok
+do
+  local u, f = galaxy(8, 12)
+  local fx = alm.run(u, f, ctx, cfg)
+  local rep13 = alm.slice(fx, "st_02", cfg, envs)
+  local m = market(u, "st_02", fx.day)
+  local a = price.newJob(m, rep13, price.context(), { units = 1e9 })
+  local b = price.newJob(m, rep13, price.context(), { units = 1 })
+  while not a.step() do end
+  while not b.step() do end
+  t.check(b.slices > 50 and dump(a.result) == dump(b.result), "sliced price projection equals the whole one (" .. b.slices .. " slices)")
+end
 
 -- 11) meranie (design A0)
 for _, n in ipairs({ 8, 30 }) do
   local u, f = galaxy(n, 25)
-  local rounds, copy, days, index, slice_ms, price_ms, bytes = 20, 0, 0, 0, 0, 0, 0
-  local worst_day = 0
+  local rounds, ticks, worst_tick, slice_ms, bytes = 20, 0, 0, 0, 0
   local fx
   for _ = 1, rounds do
     fx = alm.run(u, f, ctx, cfg, { clock = os.clock })
-    copy = copy + fx.computed.copy_ms
-    index = index + fx.computed.index_ms
-    for i = 1, #fx.computed.days_ms do
-      days = days + fx.computed.days_ms[i]
-      worst_day = math.max(worst_day, fx.computed.days_ms[i])
-    end
+    ticks = ticks + fx.computed.slices
+    worst_tick = math.max(worst_tick, fx.computed.max_slice_ms)
   end
   local t0 = os.clock()
   local reply
@@ -345,14 +402,22 @@ for _, n in ipairs({ 8, 30 }) do
     ms.ensureItem(m, name, 100, tags.getItemParams(name, EXPORTS[i % 5 + 1], ctx.tags, ctx.ecfg))
   end
   ms.recomputeAll(m, ctx.ecfg)
-  t0 = os.clock()
-  local j = price.newJob(m, reply, price.context())
-  while not j.step() do end
-  price_ms = (os.clock() - t0) * 1000
-  bytes = alm.approxSize(fx)
-  print(string.format("MEASURE %2d stations: copy %.2f ms, one shadow day avg %.2f ms (max %.2f), index %.2f ms, slice %.2f ms, "
-    .. "slice %d B, forecast %d KB, client prices 200 items %.1f ms total", n, copy / rounds,
-    days / rounds / cfg.horizon_days, worst_day, index / rounds, slice_ms, alm.approxSize(reply), math.ceil(bytes / 1024), price_ms))
+  local pctx = price.context()
+  local frames, worst_frame = 0, 0
+  for _ = 1, 5 do
+    local j = price.newJob(m, reply, pctx, { clock = os.clock, ms = cfg.slice_ms })
+    local done = false
+    while not done do
+      local a = os.clock()
+      done = j.step()
+      worst_frame = math.max(worst_frame, (os.clock() - a) * 1000)
+    end
+    frames = frames + j.slices
+  end
+  bytes = fx.bytes
+  print(string.format("MEASURE %2d stations: forecast ticks %d, worst tick %.0f ms, slice %.2f ms, reply %d B, forecast %d KB, "
+    .. "client 200 items %d frames, worst frame %.0f ms", n, math.floor(ticks / rounds), worst_tick, slice_ms,
+    alm.approxSize(reply), math.ceil(bytes / 1024), math.floor(frames / 5), worst_frame))
   t.check(alm.approxSize(reply) <= cfg.limits.reply_max_bytes, n .. " stations: reply within the limit")
 end
 

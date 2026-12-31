@@ -22,6 +22,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_storage = sb2_load("sb2_storage")
@@ -248,6 +249,7 @@ local function _factionContext(universe, faction_state, day, ctx)
     stations[rec.station_id] = st
     local row = nil
     for f = 1, #fids do
+      sb2_budget.tick()
       local p = sb2_trade_flow.tradePresence(universe, fids[f], rec.station_id, day, ctx.tfcfg)
       if p > 0 then
         row = row or {}
@@ -323,6 +325,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     result.lost = result.lost + #lost
     -- dostupnost kazdej znamej stanice (aj nenacitanej): spotreba, vyroba, konvoje, blokady (KI-021)
     sb2_supply.universeDay(universe, faction_state, d, ctx)
+    sb2_budget.tick()
     local first_event_seq = faction_state.next_event_seq or 1
     local fctx = _factionContext(universe, faction_state, d, ctx)
     -- (2) bounty efekty pred FIS (iba pocita CO sa ma stat, faction_state meni vyhradne FIS); chyba bounty ekonomiku nezastavi
@@ -341,6 +344,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       if pok then external = _mergeExternal(external, pres)
       else _log(ctx, "error: player power step (before factions) failed on day " .. d .. ": " .. tostring(pres)) end
     end
+    sb2_budget.tick()
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
@@ -382,6 +386,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       if not sok then _log(ctx, "error: event sink failed on day " .. d .. ": " .. tostring(serr)) end
     end
     -- globalny strop inboxov (m4 doc 2.2): jednou za den, zahodene sa pocitaju a loguju
+    sb2_budget.tick()
     result.inbox_dropped = result.inbox_dropped
       + sb2_trade_flow.enforceInboxCap(universe, ctx.day_cfg.max_inbox_total, { log = ctx.log, day = d })
     result.ran = result.ran + 1

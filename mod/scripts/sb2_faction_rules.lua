@@ -18,6 +18,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local fstate = sb2_load("sb2_faction_state")
 
@@ -110,6 +111,7 @@ function sb2_faction_rules.updateInfluence(state, context, cfg, day)
   local blockades = fstate.activeEvents(state, day, "blockade")
   local changed = 0
   for _, station_id in ipairs(sb2_util.sortedKeys(context.stations)) do
+    sb2_budget.tick()
     local st = context.stations[station_id]
     local row = state.influence[station_id]
     if row == nil then row = {}; state.influence[station_id] = row end
@@ -375,6 +377,7 @@ function sb2_faction_rules.dayTick(state, context, cfg, day, external)
     if f.at_war_with ~= nil then f.war_days = f.war_days + 1 end
   end
   for i = 1, #ids do
+    sb2_budget.tick()
     actions[ids[i]] = sb2_faction_rules.evaluate(state, ids[i], context, cfg, day)
   end
   fstate.prune(state, day)

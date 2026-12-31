@@ -25,6 +25,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_station = sb2_load("sb2_station")
@@ -305,6 +306,7 @@ function sb2_supply.universeDay(universe, faction_state, day, ctx)
     for k = 1, #exports do dormant[exports[k]] = nil end
   end
   for i = 1, #universe.known_stations do
+    sb2_budget.tick()
     local rec = universe.known_stations[i]
     local explain = nil  -- predpoved (docs/galactic-almanac.md): prispevky dna po kategoriach
     if ctx.forecast ~= nil and ctx.forecast.explain ~= nil then

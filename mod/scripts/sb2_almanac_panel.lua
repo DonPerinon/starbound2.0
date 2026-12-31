@@ -16,6 +16,7 @@ local function sb2_load(name)
 end
 
 local sb2_util = sb2_load("sb2_util")
+local sb2_config = sb2_load("sb2_config")
 local sb2_market_view = sb2_load("sb2_market_view")
 local sb2_almanac_view = sb2_load("sb2_almanac_view")
 local sb2_almanac_price = sb2_load("sb2_almanac_price")
@@ -27,6 +28,18 @@ Panel.__index = Panel
 local LIST = "almArea.almList"
 local RETRY_SECONDS = 2
 local MAX_RETRIES = 15
+local ROWS_PER_UPDATE = 20  -- zoznam sa plni po castiach, nech jeden frame nenesie stovky widget volani
+
+-- Internal: rozpocet rezu projekcie z configu almanachu
+local function _budget()
+  local cfg = sb2_config.load("/configs/sb2_almanac.config")
+  return { clock = (type(os) == "table" and os.clock) or nil, ms = cfg.slice_ms, units = cfg.slice_units }
+end
+
+-- Internal: pocas projekcie bezi panel kazdy tik (inak by 30 rezov trvalo sekundy)
+local function _fast(self, on)
+  if self.env.set_fast then self.env.set_fast(on) end
+end
 
 -- Public API (stable)
 -- env = { T, ui, metrics, widget, log, set_text, set_empty(text|nil), send_universe(args) -> promise|nil,
@@ -51,6 +64,7 @@ local function _viewCtx(self)
 end
 
 local function _note(self, key)
+  self.fill = nil
   self.env.widget.clearListItems(LIST)
   self.rows = {}
   self.env.set_empty(self.env.T(key))
@@ -71,8 +85,20 @@ function Panel:render()
     return
   end
   env.widget.clearListItems(LIST)
-  self.rows = rows
-  for i = 1, #rows do
+  self.rows, self.fill = rows, 1
+  _fast(self, true)
+  env.set_empty(nil)
+  env.set_text("reasonLabel", T("almanac.selectHint"))
+  local status = T("almanac.title", reply.day, reply.day + reply.horizon)
+  if reply.stale then status = T("almanac.state.stale") end
+  env.set_text("statusLabel", status)
+end
+
+-- Internal: dalsia davka riadkov zoznamu
+local function _fill(self)
+  local env, T, rows = self.env, self.env.T, self.rows
+  local last = math.min(#rows, self.fill + ROWS_PER_UPDATE - 1)
+  for i = self.fill, last do
     local r = rows[i]
     local base = LIST .. "." .. env.widget.addListItem(LIST)
     env.widget.setData(base, i)
@@ -86,16 +112,14 @@ function Panel:render()
     env.widget.setText(base .. ".reason", two and sb2_market_view.fitText(r.reason, env.ui.facReasonPx, env.metrics) or "")
     env.widget.setText(base .. ".single", two and "" or text)
   end
-  env.set_empty(nil)
-  env.set_text("reasonLabel", T("almanac.selectHint"))
-  local status = T("almanac.title", reply.day, reply.day + reply.horizon)
-  if reply.stale then status = T("almanac.state.stale") end
-  env.set_text("statusLabel", status)
+  self.fill = last < #rows and last + 1 or nil
+  if self.fill == nil and self.job == nil then _fast(self, false) end
 end
 
 -- Internal: odosle obe ziadosti; bez id stanice (breakdown este nedosiel) sa pocka v step()
 local function _send(self)
   self.note_key, self.price, self.job, self.state, self.waiting = nil, nil, nil, nil, nil
+  _fast(self, false)
   self.universe_promise, self.object_promise = nil, nil
   local station_id = self.env.station_id()
   if station_id == nil then
@@ -148,9 +172,11 @@ local function _startJob(self)
   end
   local ok, job = pcall(function()
     self.ctx = self.ctx or sb2_almanac_price.context(self.env.log)
-    return sb2_almanac_price.newJob(self.state.state, self.reply, self.ctx)
+    return sb2_almanac_price.newJob(self.state.state, self.reply, self.ctx, _budget())
   end)
-  if ok then self.job = job
+  if ok then
+    self.job = job
+    _fast(self, true)
   else
     self.env.log("almanac price projection failed: " .. tostring(job))
     self.price = { error = "almanac.price.failed" }
@@ -180,15 +206,20 @@ function Panel:step(dt)
     self.object_promise = nil
     self.state = type(value) == "table" and value or { ok = false }
   end
-  if changed then self:render() end
+  if changed then self:render()
+  elseif self.fill ~= nil then
+    if self.env.is_active() then _fill(self) else self.fill = nil end
+  end
   if self.job ~= nil then
     local ok, finished = pcall(self.job.step)
     if not ok then
       self.env.log("almanac price projection failed: " .. tostring(finished))
       self.job, self.price = nil, { error = "almanac.price.failed" }
+      _fast(self, false)
       self:render()
     elseif finished then
       self.price, self.job = self.job.result, nil
+      _fast(self, false)
       self:render()
     end
   else

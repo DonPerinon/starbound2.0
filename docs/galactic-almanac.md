@@ -549,6 +549,7 @@ Fáza A je užitočná aj bez B: hráč vidí konvoje, nedostatky a politiku tri
 - 3.3 / 6.5: namiesto novej `projectItem` klient púšťa skutočný `sb2_economy_day.stationStepWorld` na kópii market stavu, jeden deň za frame, s `ctx.jitter = false` a bez udalostí denníka. Parita s reálnym krokom je tým daná; test ju overuje.
 - Validácia configu je v `sb2_almanac` (bez samostatného modulu). Prahy nedostatku a prebytku sa čítajú z event log a contracts configu.
 - Záložka má id `tabAlmanac`, popisky `tabs.almanac`. Prepínače Graf / Územie / + Test sa presunuli do hlavičky okna, aby sa zmestila šiesta záložka.
+- Výkon (7): tieňový job beží ako coroutine krájaná cez `sb2_budget` (`slice_ms`, predvolene 1 ms; bez `os.clock` strop `slice_units`), jeden rez na tik hosta; `sb2_budget.tick()` je v živom kroku no-op. Cenová projekcia na klientovi sa krája rovnako, zoznam sa plní po 20 riadkov. Zmena stavu počas kopírovania job reštartuje (najviac 3x), skutočný deň ho zahodí. F38 netreba.
 - Istota je slovom v zátvorke na konci riadku, bez vlastnej farby.
 
 ### Odložené

@@ -17,6 +17,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_station = sb2_load("sb2_station")
@@ -30,7 +31,7 @@ sb2_almanac.PROTOCOL_VERSION = 1
 
 local KNOWN = { schema_version = true, enabled = true, horizon_days = true, eager_after_day = true,
   min_recompute_seconds = true, price_threshold_pct = true, jitter_band = true, near_threshold = true,
-  limits = true, _comment = true }
+  limits = true, slice_ms = true, slice_units = true, _comment = true }
 
 -- Public API (stable)
 -- Validacia configu; chyba pomenuje pole.
@@ -43,6 +44,9 @@ function sb2_almanac.validateConfig(cfg)
   end
   local h = cfg.horizon_days
   R(type(h) == "number" and h == math.floor(h) and h >= 1 and h <= 5, "almanac config: 'horizon_days' must be an integer 1..5")
+  for _, name in ipairs({ "slice_ms", "slice_units" }) do
+    R(type(cfg[name]) == "number" and cfg[name] > 0, "almanac config: '" .. name .. "' must be a number > 0")
+  end
   for _, name in ipairs({ "min_recompute_seconds", "price_threshold_pct" }) do
     R(type(cfg[name]) == "number" and cfg[name] >= 0, "almanac config: '" .. name .. "' must be a number >= 0")
   end
@@ -78,13 +82,17 @@ local function _systemKey(rec)
   return nil
 end
 
--- Internal: kopia universe s maskou (6.2): inboxy a doruceni prazdne, nove eventy tiena sa do nich zachytia
+-- Internal: kopia universe s maskou (6.2): inboxy a doruceni prazdne, nove eventy tiena sa do nich zachytia.
+-- Zoznamy stanic a konvojov sa zachytia naraz (referencie), prvky sa kopiruju po jednom medzi rezmi.
 local function _maskedUniverse(u)
+  local stations, flows = {}, {}
+  for i = 1, #u.known_stations do stations[i] = u.known_stations[i] end
+  for i = 1, #(u.trade_flows or {}) do flows[i] = u.trade_flows[i] end
   return {
     schema_version = u.schema_version, world_seed = u.world_seed, economy_last_day = u.economy_last_day,
     current_day = u.current_day, trade_flow_last_day = u.trade_flow_last_day,
     next_convoy_seq = u.next_convoy_seq, next_event_seq = u.next_event_seq,
-    known_stations = _copy(u.known_stations), trade_flows = _copy(u.trade_flows),
+    known_stations = stations, trade_flows = flows,
     station_inbox = {}, station_event_inbox = {}, pending_deliveries = {}, outbound_acked = {}, delivery_seq = {},
     inbox_dropped = { total = 0, by_station = {} },
   }
@@ -108,6 +116,7 @@ end
 local function _stationDay(universe, fs, factions)
   local out = {}
   for i = 1, #universe.known_stations do
+    sb2_budget.tick()
     local rec = universe.known_stations[i]
     out[rec.station_id] = {
       supply = _copy(rec.availability) or {}, level = _copy(rec.category_snapshot) or {},
@@ -118,10 +127,25 @@ local function _stationDay(universe, fs, factions)
   return out
 end
 
+-- Internal: odhad velkosti (JSON) s tickom; vysledok jobu sa meria raz, nie pri kazdom /sb2 status
+local function _bytes(v)
+  local t = type(v)
+  if t == "string" then return #v + 2 end
+  if t ~= "table" then return 8 end
+  local n = 2
+  for k, x in pairs(v) do
+    if type(k) == "string" then n = n + #k + 3 end
+    n = n + _bytes(x) + 1
+  end
+  sb2_budget.tick()
+  return n
+end
+
 -- Public API (stable)
--- Novy job predpovede pre den universe.economy_last_day. Zivy stav sa iba cita (kopia v prvom kroku).
+-- Novy job predpovede pre den universe.economy_last_day. Zivy stav sa iba cita.
 -- opts = { log(msg, level)?, clock = fn() -> sekundy (os.clock)? , rev? }.
--- job:step() spravi JEDEN krok a vrati true ked je job.forecast hotovy.
+-- job.step() spravi JEDEN rez (cfg.slice_ms) a vrati true ked je job.forecast hotovy.
+-- job.copying = este sa cita zivy stav (zmena vtedy = dovod zacat odznova).
 function sb2_almanac.newJob(universe, faction_state, ctx, cfg, opts)
   sb2_util.require(type(universe) == "table" and type(universe.economy_last_day) == "number",
     "almanac: universe with economy_last_day required")
@@ -129,48 +153,46 @@ function sb2_almanac.newJob(universe, faction_state, ctx, cfg, opts)
   sb2_almanac.validateConfig(cfg)
   opts = opts or {}
   local day, H = universe.economy_last_day, cfg.horizon_days
-  local job = { day = day, k = 0, done = false, rev = opts.rev or 0 }
-  local function now() return opts.clock and opts.clock() or nil end
-  local function ms(t0)
-    local t1 = now()
-    return (t0 and t1) and (t1 - t0) * 1000 or nil
-  end
-  local su, sf, sctx, f
+  local job = { day = day, done = false, rev = opts.rev or 0, universe = universe, copying = true, phase = "copy" }
+  local computed = { days_ms = {}, copy_ms = 0, index_ms = 0, max_slice_ms = 0, slices = 0 }
 
-  local function copyStep()
-    local t0 = now()
-    su, sf = _maskedUniverse(universe), _copy(faction_state)
-    sctx = _shadowCtx(ctx, opts.log)
-    f = { v = sb2_almanac.PROTOCOL_VERSION, day = day, horizon = H, rev = job.rev, stations = {}, convoys = {},
+  local function work()
+    -- zoznamy a frakcny stav naraz v prvom reze, aby boli konzistentne
+    local su = _maskedUniverse(universe)
+    local sf = _copy(faction_state)
+    local sctx = _shadowCtx(ctx, opts.log)
+    local f = { v = sb2_almanac.PROTOCOL_VERSION, day = day, horizon = H, rev = job.rev, stations = {}, convoys = {},
       new_convoys = {}, uncertain = sctx.forecast.uncertain, fs = {}, actions = {}, explain = {},
-      computed = { days_ms = {} } }
-    f.computed.copy_ms = ms(t0)
+      computed = computed }
     f.first_seq = su.next_convoy_seq or 1
+    for i = 1, #su.known_stations do su.known_stations[i] = sb2_budget.copy(su.known_stations[i]) end
+    for i = 1, #su.trade_flows do su.trade_flows[i] = sb2_budget.copy(su.trade_flows[i]) end
+    job.copying = false
     f.info = {}
     for i = 1, #su.known_stations do
+      sb2_budget.tick()
       local r = su.known_stations[i]
       f.info[r.station_id] = { name = r.display_name, system_key = _systemKey(r),
         coords = _copy(r.world_coords), snapshot_day = r.snapshot_day }
     end
-    f.convoys = _copy(su.trade_flows) or {}
+    f.convoys = sb2_budget.copy(su.trade_flows)
     f.stations[0] = _stationDay(su, sf, ctx.factions)
-    f.fs[0] = _copy(sf)
-  end
-
-  local function dayStep(k)
-    local t0 = now()
-    sctx.forecast.explain = {}
-    local result = sb2_economy_day.universeDay(su, sf, day + k, sctx)
-    f.stations[k] = _stationDay(su, sf, ctx.factions)
-    f.fs[k] = _copy(sf)
-    f.explain[k] = sctx.forecast.explain
-    f.actions[k] = result.actions or {}
-    f.computed.days_ms[k] = ms(t0)
-  end
-
-  local function indexStep()
-    local t0 = now()
+    f.fs[0] = sb2_budget.copy(sf)
+    for k = 1, H do
+      sb2_budget.cut()
+      job.phase = k
+      sctx.forecast.explain = {}
+      local result = sb2_economy_day.universeDay(su, sf, day + k, sctx)
+      sb2_budget.tick()
+      f.stations[k] = _stationDay(su, sf, ctx.factions)
+      f.fs[k] = sb2_budget.copy(sf)
+      f.explain[k] = sctx.forecast.explain
+      f.actions[k] = result.actions or {}
+    end
+    sb2_budget.cut()
+    job.phase = "index"
     for i = 1, #su.trade_flows do
+      sb2_budget.tick()
       local c = su.trade_flows[i]
       if _seq(c.id) >= f.first_seq then f.new_convoys[#f.new_convoys + 1] = c end
     end
@@ -178,6 +200,7 @@ function sb2_almanac.newJob(universe, faction_state, ctx, cfg, opts)
     f.inbox = {}
     for sid, list in pairs(su.station_inbox) do
       for i = 1, #list do
+        sb2_budget.tick()
         local ev = list[i]
         if ev.convoy_id ~= nil and _seq(ev.convoy_id) < f.first_seq then
           local box = f.inbox[sid] or {}
@@ -186,20 +209,26 @@ function sb2_almanac.newJob(universe, faction_state, ctx, cfg, opts)
         end
       end
     end
-    su, sf, sctx = nil, nil, nil
-    f.computed.index_ms = ms(t0)
+    f.bytes = _bytes(f)
+    job.forecast = f
   end
+
+  local slicer = sb2_budget.new(work, { clock = opts.clock, ms = cfg.slice_ms, units = cfg.slice_units })
 
   function job.step()
     if job.done then return true end
-    if job.k == 0 then copyStep()
-    elseif job.k <= H then dayStep(job.k)
-    else
-      indexStep()
-      job.forecast, job.done = f, true
+    local phase, t0 = job.phase, opts.clock and opts.clock() or nil
+    local done = slicer.step()
+    computed.slices = slicer.slices
+    if t0 then
+      local spent = (opts.clock() - t0) * 1000
+      computed.max_slice_ms = math.max(computed.max_slice_ms, spent)
+      if phase == "copy" then computed.copy_ms = computed.copy_ms + spent
+      elseif phase == "index" then computed.index_ms = computed.index_ms + spent
+      else computed.days_ms[phase] = (computed.days_ms[phase] or 0) + spent end
     end
-    job.k = job.k + 1
-    return job.done
+    job.done = done
+    return done
   end
 
   return job

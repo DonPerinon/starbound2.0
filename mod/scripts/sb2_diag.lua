@@ -133,7 +133,8 @@ function sb2_diag.status(info, T)
     if a.disabled then lines[#lines + 1] = "  " .. T("diag.status.almanacOff")
     elseif a.pending then lines[#lines + 1] = "  " .. T("diag.status.almanacPending")
     else
-      lines[#lines + 1] = "  " .. T("diag.status.almanac", a.copy, a.days, a.index, tostring(a.kb), tostring(a.day), tostring(a.rev))
+      lines[#lines + 1] = "  " .. T("diag.status.almanac", a.copy, a.days, a.index, tostring(a.kb), tostring(a.day), tostring(a.rev),
+        tostring(a.slices), a.max)
     end
   end
   return table.concat(lines, "\n")
