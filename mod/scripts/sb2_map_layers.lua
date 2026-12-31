@@ -1,0 +1,591 @@
+-- mod/scripts/sb2_map_layers.lua
+-- Vrstvy mapy galaxie (docs/galaxy-map.md): z pohladu na frakcie (`{ state, stations, day }`,
+-- rovnaky tvar ako odpovede sb2.host.mirror / sb2.host.getFactions / sb2.universe.getFactions)
+-- postavi vrstvy vo formate engine F14 (canvas:setLayer, sekcia 5.3 docu), segmenty okrajov pre
+-- Lua fallback a suhrn per system pre tooltip. Cisty modul: ziadne widget/world/celestial API.
+-- Used by: mod/interface/cockpit/sb2_map_overlay.lua, testy
+-- Performance: cold path (otvorenie konzoly, zmena dat, prepnutie vrstvy, posun mimo okna);
+--   screenRects() sa vola iba pri zmene kamery (fallback)
+-- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
+
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
+local sb2_faction_state = sb2_load("sb2_faction_state")
+local sb2_faction_view = sb2_load("sb2_faction_view")
+local sb2_station = sb2_load("sb2_station")
+
+local sb2_map_layers = {}
+
+sb2_map_layers.CONFIG_SCHEMA_VERSION = 1
+sb2_map_layers.TERRITORY_LAYER = "sb2_territory"
+sb2_map_layers.LABEL_LAYER = "sb2_labels"
+-- limity F14 (docs/galaxy-map.md 5.4); porusenie = chyba, nic sa ticho neoreze
+sb2_map_layers.LIMITS = { palette = 64, cells = 262144, borders = 1024, rings = 256, labels = 64 }
+
+local RING_RADIUS = 13          -- interface px (ako vyberovy kruh konzoly)
+local RING_DASH = { 3, 2 }
+local LABEL_OFFSET = { 14, 8 }
+
+local floor, ceil, abs, max, min = math.floor, math.ceil, math.abs, math.max, math.min
+
+local function _isNumber(v) return type(v) == "number" and v == v end
+
+local function _isColor(c)
+  if type(c) ~= "table" or (#c ~= 3 and #c ~= 4) then return false end
+  for i = 1, #c do
+    if not _isNumber(c[i]) or c[i] < 0 or c[i] > 255 then return false end
+  end
+  return true
+end
+
+-- Public API (stable)
+-- Overi sb2_map.config; chyba = error s menom pola. Vrati cfg.
+function sb2_map_layers.validateConfig(cfg)
+  sb2_util.require(type(cfg) == "table" and cfg.schema_version == sb2_map_layers.CONFIG_SCHEMA_VERSION,
+    "sb2_map.config: schema_version must be " .. sb2_map_layers.CONFIG_SCHEMA_VERSION)
+  for _, k in ipairs({ "cell_units", "territory_radius_units", "poll_seconds", "request_refresh_seconds",
+    "rebuild_seconds", "fallback_max_calls", "stale_days" }) do
+    sb2_util.require(_isNumber(cfg[k]) and cfg[k] > 0, "sb2_map.config: " .. k .. " must be a number > 0")
+  end
+  for _, k in ipairs({ "contested_margin", "contested_min", "fill_brightness", "edge_brightness" }) do
+    sb2_util.require(_isNumber(cfg[k]) and cfg[k] >= 0 and cfg[k] <= 1, "sb2_map.config: " .. k .. " must be in 0..1")
+  end
+  sb2_util.require(_isNumber(cfg.available_phase), "sb2_map.config: available_phase must be a number")
+  sb2_util.require(type(cfg.colors) == "table", "sb2_map.config: colors required")
+  for _, k in ipairs({ "war", "war_outline", "label_text", "label_fill", "label_border" }) do
+    sb2_util.require(_isColor(cfg.colors[k]), "sb2_map.config: colors." .. k .. " must be a color")
+  end
+  sb2_util.require(type(cfg.layers) == "table" and #cfg.layers > 0, "sb2_map.config: layers required")
+  local seen = {}
+  for i = 1, #cfg.layers do
+    local l = cfg.layers[i]
+    sb2_util.require(type(l) == "table" and type(l.id) == "string" and not seen[l.id]
+      and type(l.widget) == "string" and type(l.icon) == "string" and _isNumber(l.phase)
+      and type(l.default_on) == "boolean", "sb2_map.config: layer #" .. i .. " is invalid")
+    seen[l.id] = true
+  end
+  return cfg
+end
+
+local function _scaleColor(color, k)
+  return { floor(color[1] * k + 0.5), floor(color[2] * k + 0.5), floor(color[3] * k + 0.5), 255 }
+end
+
+-- Public API (stable)
+-- Tlmene farby frakcie na mape: { fill, edge } (RGBA). Config frakcie moze dat map_fill / map_edge.
+function sb2_map_layers.factionColors(faction_def, cfg)
+  sb2_util.require(type(faction_def) == "table", "map: unknown faction definition")
+  sb2_util.require(_isColor(faction_def.color), "map: faction has no color")
+  local fill, edge = faction_def.map_fill, faction_def.map_edge
+  if fill ~= nil then sb2_util.require(_isColor(fill), "map: faction map_fill is not a color") end
+  if edge ~= nil then sb2_util.require(_isColor(edge), "map: faction map_edge is not a color") end
+  return { fill = _scaleColor(fill or faction_def.color, fill and 1 or cfg.fill_brightness),
+    edge = _scaleColor(edge or faction_def.color, edge and 1 or cfg.edge_brightness) }
+end
+
+-- Public API (stable)
+-- Kto kontroluje system s priemernymi podielmi `shares` (faction -> 0..1).
+-- Vrati { owner|nil, first, second, contested }. Sporny = rozdiel prvych dvoch < contested_margin
+-- a obaja >= contested_min; inak vlastnik ma >= sphere_threshold.
+function sb2_map_layers.classify(shares, sphere_threshold, cfg)
+  local first, second = nil, nil
+  for _, id in ipairs(sb2_util.sortedKeys(shares)) do
+    local v = shares[id]
+    if v > 0 then
+      if first == nil or v > shares[first] then
+        first, second = id, first
+      elseif second == nil or v > shares[second] then
+        second = id
+      end
+    end
+  end
+  local out = { first = first, second = second, contested = false }
+  if second ~= nil and shares[second] >= cfg.contested_min - 1e-9
+      and shares[first] - shares[second] < cfg.contested_margin - 1e-9 then
+    out.contested = true
+  elseif first ~= nil and shares[first] >= sphere_threshold - 1e-9 then
+    out.owner = first
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Znalosti (docs/galaxy-map.md 7.1): "public" vrstvy (frakcie, konflikty) su vzdy aktualne;
+-- trhove data maju vek. Vrati { level = "public"|"fresh"|"stale"|"unknown", age|nil }.
+function sb2_map_layers.knowledge(kind, data_day, today, stale_days)
+  if kind == "public" then return { level = "public" } end
+  sb2_util.require(kind == "market", "map: unknown knowledge kind " .. tostring(kind))
+  if not _isNumber(data_day) or not _isNumber(today) then return { level = "unknown" } end
+  local age = max(0, today - data_day)
+  return { level = age > stale_days and "stale" or "fresh", age = age }
+end
+
+-- Public API (stable)
+-- Konvoj (zaznam zrkadla `c/`) je viditelny, ak skupinka pozna zdroj alebo ciel.
+function sb2_map_layers.visibleConvoys(convoys, known_station_ids)
+  local out = {}
+  for _, id in ipairs(sb2_util.sortedKeys(convoys)) do
+    local c = convoys[id]
+    if known_station_ids[c.s] or known_station_ids[c.d] then out[#out + 1] = id end
+  end
+  return out
+end
+
+local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+local function _base64(bytes, n)
+  local out = {}
+  for i = 1, n, 3 do
+    local v = bytes[i] * 65536 + (bytes[i + 1] or 0) * 256 + (bytes[i + 2] or 0)
+    local c1 = floor(v / 262144) % 64 + 1
+    local c2 = floor(v / 4096) % 64 + 1
+    local c3 = floor(v / 64) % 64 + 1
+    local c4 = v % 64 + 1
+    out[#out + 1] = B64:sub(c1, c1) .. B64:sub(c2, c2)
+      .. (i + 1 <= n and B64:sub(c3, c3) or "=") .. (i + 2 <= n and B64:sub(c4, c4) or "=")
+  end
+  return table.concat(out)
+end
+
+-- Internal: systemy zo stanic: zoznam { key, x, y, shares } (zoradene podla kluca)
+local function _systems(view, fcfg, stats)
+  local placed = {}
+  for i = 1, #view.stations do
+    local rec = view.stations[i]
+    local c = rec.world_coords
+    if type(c) == "table" and _isNumber(c[1]) and _isNumber(c[2]) and _isNumber(c[3]) then
+      placed[#placed + 1] = rec
+    else
+      stats.stations_without_coords = stats.stations_without_coords + 1
+    end
+  end
+  local shares = sb2_faction_view.systemShares(view.state, placed, fcfg)
+  local at = {}
+  for i = 1, #placed do
+    local c = placed[i].world_coords
+    at[placed[i].system_key or sb2_station.systemKey(c)] = { c[1], c[2] }
+  end
+  local list = {}
+  for _, key in ipairs(sb2_util.sortedKeys(shares)) do
+    list[#list + 1] = { key = key, x = at[key][1], y = at[key][2], shares = shares[key].shares }
+  end
+  return list, at
+end
+
+-- Internal: suradnice systemu z kluca "system_x_y_z" (blokada systemu bez znamej stanice)
+local function _keyPosition(key)
+  local x, y = string.match(tostring(key), "^system_(%-?%d+)_(%-?%d+)_%-?%d+$")
+  if x == nil then return nil end
+  return { tonumber(x), tonumber(y) }
+end
+
+-- Internal: mriezka uzemia zarovnana na nasobky cell_units. claims = zoznam { x, y, strength, tag }.
+-- Bunku vyhra najvyssie strength * (1 - d/R)^0.6 (remiza: skorsi claim). Vrati nil, ak nie je co kreslit.
+local function _grid(claims, window, cfg)
+  if #claims == 0 then return nil end
+  local size, radius = cfg.cell_units, cfg.territory_radius_units
+  local x0, y0, x1, y1
+  for i = 1, #claims do
+    local c = claims[i]
+    x0 = x0 and min(x0, c.x - radius) or c.x - radius
+    y0 = y0 and min(y0, c.y - radius) or c.y - radius
+    x1 = x1 and max(x1, c.x + radius) or c.x + radius
+    y1 = y1 and max(y1, c.y + radius) or c.y + radius
+  end
+  if window then
+    x0, y0, x1, y1 = max(x0, window[1]), max(y0, window[2]), min(x1, window[3]), min(y1, window[4])
+  end
+  local i0, j0 = floor(x0 / size), floor(y0 / size)
+  local w, h = ceil(x1 / size) - i0, ceil(y1 / size) - j0
+  if w <= 0 or h <= 0 then return nil end
+  sb2_util.require(w * h <= sb2_map_layers.LIMITS.cells, "map layer '" .. sb2_map_layers.TERRITORY_LAYER
+    .. "': " .. w .. "x" .. h .. " cells exceed the limit " .. sb2_map_layers.LIMITS.cells)
+  local score, tag = {}, {}
+  for n = 1, #claims do
+    local c = claims[n]
+    local ci0, ci1 = max(floor((c.x - radius) / size) - i0, 0), min(ceil((c.x + radius) / size) - i0, w - 1)
+    local cj0, cj1 = max(floor((c.y - radius) / size) - j0, 0), min(ceil((c.y + radius) / size) - j0, h - 1)
+    for j = cj0, cj1 do
+      local dy = (j0 + j + 0.5) * size - c.y
+      for i = ci0, ci1 do
+        local dx = (i0 + i + 0.5) * size - c.x
+        local d = math.sqrt(dx * dx + dy * dy)
+        if d < radius then
+          local v = c.strength * (1 - d / radius) ^ 0.6
+          local idx = j * w + i + 1
+          if score[idx] == nil or v > score[idx] then
+            score[idx], tag[idx] = v, c.tag
+          end
+        end
+      end
+    end
+  end
+  if next(tag) == nil then return nil end
+  return { i0 = i0, j0 = j0, w = w, h = h, size = size, tag = tag }
+end
+
+-- Internal: pravidlo okraja pre bunku v voci susedovi n; rovnaka priorita ako engine F14
+-- (presne (v,n) > obratene (n,v) > (v,*), skorsie pravidlo vyhrava). Vrati color, thickness alebo nil.
+local function _borderRule(rules, v, n)
+  local exact, reversed, wild
+  for i = 1, #rules do
+    local r = rules[i]
+    if r.a == v and r.b == "*" then wild = wild or r
+    elseif r.a == v and (r.b or 0) == n then exact = exact or r
+    elseif r.a == n and r.b == v then reversed = reversed or r end
+  end
+  if exact then
+    return exact.color, (n == 0) and exact.width or ceil(exact.width / 2)
+  elseif reversed then
+    return reversed.color, floor(reversed.width / 2)
+  elseif wild then
+    return wild.color, (n == 0) and wild.width or ceil(wild.width / 2)
+  end
+  return nil, 0
+end
+
+-- Public API (stable)
+-- Segmenty okrajov v jednotkach vesmiru: { dir = "v"|"h", at, from, to, inward = 1|-1, color, width }.
+-- `at` je suradnica hrany, inward urcuje na ktoru stranu od nej lezi hrubka (px). Susedne kusy
+-- jednej priamky su zlucene. grid = { i0, j0, w, h, size }, values[j*w+i+1] (vsetky w*h, 0 = prazdno), rules = cells.borders.
+function sb2_map_layers.borderSegments(grid, values, rules)
+  local w, h, size = grid.w, grid.h, grid.size
+  local cache, lines, keys = {}, {}, {}
+  local function add(v, n, dir, at, pos, inward)
+    local k = v * 256 + n
+    local rule = cache[k]
+    if rule == nil then
+      local color, width = _borderRule(rules, v, n)
+      rule = { color = color, width = width }
+      cache[k] = rule
+    end
+    if rule.color == nil or rule.width == 0 then return end
+    local key = dir .. ":" .. at .. ":" .. inward .. ":" .. rule.color .. ":" .. rule.width
+    local line = lines[key]
+    if line == nil then
+      line = { dir = dir, at = at, inward = inward, color = rule.color, width = rule.width }
+      lines[key] = line
+      keys[#keys + 1] = key
+    end
+    line[#line + 1] = pos
+  end
+  for j = 0, h - 1 do
+    local row, y = j * w, grid.j0 + j
+    for i = 0, w - 1 do
+      local idx = row + i + 1
+      local v = values[idx]
+      if v ~= 0 then
+        -- susedia mimo mriezky = 0 (prazdno); priamy index, lebo je to najteplejsia slucka build
+        local left = i > 0 and values[idx - 1] or 0
+        local right = i < w - 1 and values[idx + 1] or 0
+        local below = j > 0 and values[idx - w] or 0
+        local above = j < h - 1 and values[idx + w] or 0
+        if left ~= v then add(v, left, "v", grid.i0 + i, y, 1) end
+        if right ~= v then add(v, right, "v", grid.i0 + i + 1, y, -1) end
+        if below ~= v then add(v, below, "h", y, grid.i0 + i, 1) end
+        if above ~= v then add(v, above, "h", y + 1, grid.i0 + i, -1) end
+      end
+    end
+  end
+  table.sort(keys)
+  local out = {}
+  for k = 1, #keys do
+    local line = lines[keys[k]]
+    table.sort(line)
+    local from = line[1]
+    for p = 1, #line do
+      if line[p + 1] ~= line[p] + 1 then
+        out[#out + 1] = { dir = line.dir, at = line.at * size, from = from * size, to = (line[p] + 1) * size,
+          inward = line.inward, color = line.color, width = line.width }
+        from = line[p + 1]
+      end
+    end
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Fallback bez F14: segmenty -> obdlzniky { {x0, y0, x1, y1}, color } v px canvasu pre danu kameru.
+-- Zaokruhlovanie zhodne s F14 (px = round(u*scale) + round(offset - origin*scale)). Mimo canvasu sa
+-- zahadzuje; nad max_calls sa dalsie segmenty nekreslia a druha navratova hodnota je pocet vynechanych.
+function sb2_map_layers.screenRects(segments, colors, camera, scale, canvas_size, max_calls)
+  local cw, ch = canvas_size[1], canvas_size[2]
+  local shift_x = floor(cw / 2 - camera[1] * scale + 0.5)
+  local shift_y = floor(ch / 2 - camera[2] * scale + 0.5)
+  local out, dropped = {}, 0
+  for i = 1, #segments do
+    local s = segments[i]
+    local vertical = s.dir == "v"
+    local at = floor(s.at * scale + 0.5) + (vertical and shift_x or shift_y)
+    local from = floor(s.from * scale + 0.5) + (vertical and shift_y or shift_x)
+    local to = floor(s.to * scale + 0.5) + (vertical and shift_y or shift_x)
+    local lo, hi = at, at + s.width
+    if s.inward < 0 then lo, hi = at - s.width, at end
+    local x0, y0, x1, y1
+    if vertical then x0, y0, x1, y1 = lo, from, hi, to else x0, y0, x1, y1 = from, lo, to, hi end
+    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, cw), min(y1, ch)
+    if x0 < x1 and y0 < y1 then
+      if #out < max_calls then
+        out[#out + 1] = { rect = { x0, y0, x1, y1 }, color = colors[s.color + 1] }
+      else
+        dropped = dropped + 1
+      end
+    end
+  end
+  return out, dropped
+end
+
+-- Internal: aktivne dvojice frakcii vo vojne { a, b, days } (a < b), zoradene
+local function _wars(state, fcfg)
+  local seen, out = {}, {}
+  for _, id in ipairs(sb2_util.sortedKeys(state.factions)) do
+    local enemy = state.factions[id].at_war_with
+    if enemy and state.factions[enemy] and sb2_faction_state.isActive(state, id, fcfg)
+        and sb2_faction_state.isActive(state, enemy, fcfg) then
+      local a, b = id, enemy
+      if b < a then a, b = b, a end
+      if not seen[a .. "|" .. b] then
+        seen[a .. "|" .. b] = true
+        out[#out + 1] = { a = a, b = b,
+          days = max(state.factions[a].war_days or 0, state.factions[b].war_days or 0) }
+      end
+    end
+  end
+  return out
+end
+
+-- Internal: paleta F14 (index 0 = priehladna); add(color) vrati 0-based index, rovnaky kluc raz
+local function _palette()
+  local list, index = { { 0, 0, 0, 0 } }, {}
+  local function add(key, color)
+    if index[key] == nil then
+      list[#list + 1] = { color[1], color[2], color[3], color[4] or 255 }
+      index[key] = #list - 1
+    end
+    return index[key]
+  end
+  return list, add
+end
+
+-- Internal: sablona textu s {nazov} -> hodnota
+local function _fill(template, values)
+  return (template:gsub("{(%w+)}", function(name) return tostring(values[name]) end))
+end
+
+local function _inWindow(at, window, margin)
+  if window == nil then return true end
+  return at[1] >= window[1] - margin and at[1] <= window[3] + margin
+    and at[2] >= window[2] - margin and at[2] <= window[4] + margin
+end
+
+-- Public API (stable od P1)
+-- view: { state = sb2_faction_state, stations = { {station_id, world_coords} }, day }.
+-- player_state: rezervovane pre vrstvu Moje stopy (P3), zatial nepouzite.
+-- config: sb2_map.config. opts = { active = {factions=true, conflicts=true}, fcfg = sb2_factions.config,
+--   translate(key) -> text, window = {x0,y0,x1,y1} v jednotkach vesmiru (volitelne), scale = px/jednotku }.
+-- Vrati { layers = { {name, spec}, ... }, fallback = { segments, colors }, summary, stats }.
+function sb2_map_layers.build(view, player_state, config, opts)
+  sb2_util.require(type(view) == "table" and type(view.state) == "table" and type(view.stations) == "table",
+    "map.build: factions view { state, stations, day } required")
+  sb2_util.require(type(opts) == "table" and type(opts.active) == "table" and type(opts.fcfg) == "table"
+    and type(opts.translate) == "function" and _isNumber(opts.scale) and opts.scale > 0,
+    "map.build: opts.active, opts.fcfg, opts.translate and opts.scale required")
+  local clock = type(os) == "table" and type(os.clock) == "function" and os.clock or nil
+  local t0 = clock and clock() or 0
+  local state, fcfg, window = view.state, opts.fcfg, opts.window
+  local today = view.day or state.day
+  local show_factions = opts.active.factions == true
+  local show_conflicts = opts.active.conflicts == true
+  local stats = { systems = 0, cells = 0, segments = 0, rings = 0, labels = 0, labels_hidden = 0,
+    stations_without_coords = 0 }
+
+  local systems, positions = _systems(view, fcfg, stats)
+  stats.systems = #systems
+  local summary, claims, used = {}, {}, {}
+  for i = 1, #systems do
+    local s = systems[i]
+    local c = sb2_map_layers.classify(s.shares, fcfg.thresholds.sphere_threshold, config)
+    local entry = { owner = c.owner, contested = c.contested, shares = {}, blockades = {} }
+    for _, id in ipairs({ c.first, c.second }) do
+      entry.shares[#entry.shares + 1] = { faction = id, pct = sb2_util.round(100 * s.shares[id]) }
+    end
+    summary[s.key] = entry
+    if c.contested then
+      local a, b = c.first, c.second
+      if b < a then a, b = b, a end
+      claims[#claims + 1] = { x = s.x, y = s.y, strength = s.shares[c.first], tag = a .. "|" .. b }
+      used[a], used[b] = true, true
+    elseif c.owner then
+      claims[#claims + 1] = { x = s.x, y = s.y, strength = s.shares[c.owner], tag = c.owner }
+      used[c.owner] = true
+    end
+  end
+
+  local palette, color = _palette()
+  local colors = config.colors
+  local fill_index, edge_index = {}, {}
+  for _, id in ipairs(sb2_util.sortedKeys(used)) do
+    local fc = sb2_map_layers.factionColors(fcfg.factions[id], config)
+    -- bez vrstvy Frakcie ostanu bunky (kvoli hraniciam vojen), ale s priehladnou vyplnou
+    fill_index[id] = color("fill:" .. id, show_factions and fc.fill or { fc.fill[1], fc.fill[2], fc.fill[3], 0 })
+    edge_index[id] = color("edge:" .. id, fc.edge)
+  end
+  local war_color = color("war", colors.war)
+
+  local wars = show_conflicts and _wars(state, fcfg) or {}
+  local grid = nil
+  if show_factions or #wars > 0 then grid = _grid(claims, window, config) end
+
+  local territory = nil
+  local segments, war_points = {}, {}
+  if grid then
+    -- hodnota bunky: index vyplne frakcie, sporny par = vzor od 255 nadol
+    local tag_value, patterns, contested_tags = {}, {}, {}
+    for _, t in pairs(grid.tag) do
+      if string.find(t, "|", 1, true) then contested_tags[t] = true else tag_value[t] = fill_index[t] end
+    end
+    local next_pattern = 255
+    local rules = {}
+    for _, t in ipairs(sb2_util.sortedKeys(contested_tags)) do
+      if show_factions then
+        local a, b = string.match(t, "^(.-)|(.+)$")
+        tag_value[t] = next_pattern
+        patterns[tostring(next_pattern)] = { checker = { fill_index[a], fill_index[b] } }
+        rules[#rules + 1] = { a = next_pattern, b = "*", color = edge_index[a], width = 1 }
+        -- jeden 1px okraj medzi frakciou a jej spornym uzemim (strana frakcie)
+        for _, f in ipairs({ a, b }) do
+          rules[#rules + 1] = { a = fill_index[f], b = next_pattern, color = edge_index[f], width = 1 }
+        end
+        next_pattern = next_pattern - 1
+      end
+    end
+    for _, war in ipairs(wars) do
+      local va, vb = fill_index[war.a], fill_index[war.b]
+      if va and vb then
+        rules[#rules + 1] = { a = va, b = vb, color = war_color, width = 2 }
+      end
+    end
+    if show_factions then
+      for _, id in ipairs(sb2_util.sortedKeys(used)) do
+        rules[#rules + 1] = { a = fill_index[id], b = "*", color = edge_index[id], width = 1 }
+      end
+    end
+    sb2_util.require(#rules <= sb2_map_layers.LIMITS.borders, "map layer '" .. sb2_map_layers.TERRITORY_LAYER
+      .. "': " .. #rules .. " borders exceed the limit " .. sb2_map_layers.LIMITS.borders)
+
+    local values, n = {}, grid.w * grid.h
+    for i = 1, n do
+      local t = grid.tag[i]
+      values[i] = t and tag_value[t] or 0
+      if values[i] ~= 0 then stats.cells = stats.cells + 1 end
+    end
+    if stats.cells > 0 and #rules > 0 then
+      segments = sb2_map_layers.borderSegments(grid, values, rules)
+      -- vojnove hranice prve: strop fallbacku ich nikdy neodreze pred beznymi okrajmi
+      local war_first, rest = {}, {}
+      for i = 1, #segments do
+        local s = segments[i]
+        if s.color == war_color then war_first[#war_first + 1] = s else rest[#rest + 1] = s end
+      end
+      for i = 1, #rest do war_first[#war_first + 1] = rest[i] end
+      segments = war_first
+    end
+    if stats.cells > 0 and (show_factions or #segments > 0) then
+      territory = { v = 1, z = "under", palette = palette, transform = { scale = opts.scale },
+        cells = { origin = { grid.i0 * grid.size, grid.j0 * grid.size }, size = grid.size, w = grid.w, h = grid.h,
+          data = _base64(values, n), borders = rules } }
+      if next(patterns) ~= nil then territory.cells.patterns = patterns end
+    end
+    -- tazisko spolocnej hranice kazdej vojny (pre stitok)
+    for _, war in ipairs(wars) do
+      local va, vb = fill_index[war.a], fill_index[war.b]
+      if va and vb then
+        local sx, sy, count = 0, 0, 0
+        local gw, gh = grid.w, grid.h
+        local function edge(dx, dy, i, j)
+          sx, sy, count = sx + (grid.i0 + i + dx) * grid.size, sy + (grid.j0 + j + dy) * grid.size, count + 1
+        end
+        for j = 0, gh - 1 do
+          for i = 0, gw - 1 do
+            local idx = j * gw + i + 1
+            if values[idx] == va then
+              if i > 0 and values[idx - 1] == vb then edge(0, 0.5, i, j) end
+              if i < gw - 1 and values[idx + 1] == vb then edge(1, 0.5, i, j) end
+              if j > 0 and values[idx - gw] == vb then edge(0.5, 0, i, j) end
+              if j < gh - 1 and values[idx + gw] == vb then edge(0.5, 1, i, j) end
+            end
+          end
+        end
+        if count > 0 then war_points[#war_points + 1] = { war = war, at = { sx / count, sy / count } } end
+      end
+    end
+  end
+  stats.segments = #segments
+
+  -- blokady (prstence a stitky) a stitky vojen
+  local rings, labels = {}, {}
+  local text_i = color("label_text", colors.label_text)
+  local box = { color("label_fill", colors.label_fill), color("label_border", colors.label_border) }
+  local margin = RING_RADIUS / opts.scale
+  if show_conflicts then
+    local outline = color("war_outline", colors.war_outline)
+    local events = sb2_faction_state.activeEvents(state, today, "blockade")
+    for i = 1, #events do
+      local ev = events[i]
+      if sb2_faction_state.isActive(state, ev.faction, fcfg) then
+        local days = ev.expires_day - today
+        if summary[ev.regional_key] then
+          table.insert(summary[ev.regional_key].blockades, { faction = ev.faction, days = days })
+        end
+        local at = positions[ev.regional_key] or _keyPosition(ev.regional_key)
+        if at and _inWindow(at, window, margin) then
+          rings[#rings + 1] = { at = { at[1], at[2] }, r = RING_RADIUS, color = war_color, outline = outline,
+            dash = { RING_DASH[1], RING_DASH[2] } }
+          local name = opts.translate(fcfg.factions[ev.faction].name_key)
+          labels[#labels + 1] = { at = { at[1], at[2] }, offset = { LABEL_OFFSET[1], LABEL_OFFSET[2] },
+            box = box, lines = { { _fill(opts.translate("map.tooltip.blockade"), { faction = name, days = days }), text_i } } }
+        end
+      end
+    end
+    for _, p in ipairs(war_points) do
+      local a = opts.translate(fcfg.factions[p.war.a].name_key)
+      local b = opts.translate(fcfg.factions[p.war.b].name_key)
+      labels[#labels + 1] = { at = p.at, offset = { 0, 6 }, box = box,
+        lines = { { _fill(opts.translate("map.war_label"),
+          { a = a, b = b, day = p.war.days, max = fcfg.thresholds.max_war_days }), text_i } } }
+    end
+  end
+  sb2_util.require(#rings <= sb2_map_layers.LIMITS.rings, "map layer '" .. sb2_map_layers.TERRITORY_LAYER
+    .. "': " .. #rings .. " rings exceed the limit " .. sb2_map_layers.LIMITS.rings)
+  sb2_util.require(#palette <= sb2_map_layers.LIMITS.palette, "map: " .. #palette
+    .. " palette colors exceed the limit " .. sb2_map_layers.LIMITS.palette)
+  -- rozhodnutie 11.8: nad 64 stitkov iba pri hoveri (P1 tooltip); pocet ostava v stats
+  if #labels > sb2_map_layers.LIMITS.labels then
+    stats.labels_hidden, labels = #labels, {}
+  end
+  stats.rings, stats.labels = #rings, #labels
+
+  if #rings > 0 then
+    territory = territory or { v = 1, z = "under", palette = palette, transform = { scale = opts.scale } }
+    territory.rings = rings
+  end
+  local layers = {}
+  if territory then layers[#layers + 1] = { name = sb2_map_layers.TERRITORY_LAYER, spec = territory } end
+  if #labels > 0 then
+    layers[#layers + 1] = { name = sb2_map_layers.LABEL_LAYER,
+      spec = { v = 1, z = "over", palette = palette, transform = { scale = opts.scale }, labels = labels } }
+  end
+  stats.ms = clock and (clock() - t0) * 1000 or nil
+  return { layers = layers, fallback = { segments = segments, colors = palette }, summary = summary, stats = stats }
+end
+
+_G["sb2_map_layers"] = sb2_map_layers
+return sb2_map_layers

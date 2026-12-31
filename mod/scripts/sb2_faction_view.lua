@@ -145,6 +145,9 @@ local function _systemShares(state, stations, fcfg)
   return systems, skipped
 end
 
+-- Public API (stable): priemer vplyvu per system (aj pre vrstvy mapy galaxie, sb2_map_layers)
+sb2_faction_view.systemShares = _systemShares
+
 -- Internal: aktivne blokady zoskupene podla systemu (pre tag v riadku systemu)
 local function _blockadesBySystem(events, state, fcfg)
   local by = {}

@@ -1,0 +1,184 @@
+-- mod/tests/sb2_map_overlay_test.lua – glue vrstiev mapy v navigacnej konzole so stubmi enginu:
+-- obalenie cockpit funkcii, retaz zrkadlo -> host -> universe, fallback drawRect, F14 cesta.
+package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
+local t = require("sb2_test_harness")
+local real_require = require
+require = function(name)
+  local module = string.match(name, "^/scripts/(.-)%.lua$")
+  return real_require(module or name)
+end
+local proto = require("sb2_host_protocol")
+local faction_state = require("sb2_faction_state")
+local panel = require("sb2_faction_panel")
+
+local logs = {}
+local function logger(level) return function(fmt, ...) logs[#logs + 1] = level .. " " .. string.format(fmt, ...) end end
+sb = { logInfo = logger("info"), logWarn = logger("warn"), logError = logger("error") }
+root = { assetExists = function() return true end, assetJson = function(p) return SB2_TEST_CONFIGS[p] end }
+local function logged(part)
+  local n = 0
+  for _, l in ipairs(logs) do if l:find(part, 1, true) then n = n + 1 end end
+  return n
+end
+
+local function promise(result, ok)
+  return { finished = function() return true end, succeeded = function() return ok ~= false end,
+    result = function() return result end, error = function() return "no handler" end }
+end
+
+local function demoReply()
+  local fcfg = SB2_TEST_CONFIGS["/configs/sb2_factions.config"]
+  local state, stations = panel.buildDemo(fcfg)
+  return { ok = true, day = state.day, state = state, stations = stations }
+end
+
+-- spusti cerstvy overlay nad stubmi; opts = { f14, replies = { [msg] = fn(args) }, universe, no_view }
+local function open(opts)
+  logs = {}
+  local env = { visible = {}, images = {}, sent = {}, rects = {}, layers = {}, layer_visible = {}, transforms = 0,
+    props = {}, orig = { init = 0, update = 0, tooltip = 0, render = 0, stars = 0 }, child = nil }
+  local canvas = { drawRect = function(_, rect, color) env.rects[#env.rects + 1] = { rect, color } end }
+  if opts.f14 then
+    canvas.setLayer = function(_, name, spec) env.layers[name] = spec end
+    canvas.setLayerTransform = function(_, _, tr) env.transforms = env.transforms + 1; env.transform = tr end
+    canvas.setLayerVisible = function(_, name, v) env.layer_visible[name] = v end
+    canvas.removeLayer = function(_, name) env.layers[name] = nil end
+  end
+  View = nil
+  if not opts.no_view then
+    View = { canvas = canvas, universeCamera = { position = { 2, 2 }, scale = 3 }, drawStars = true, stars = {},
+      scale = function() return 3 end,
+      renderStars = function() env.orig.stars = env.orig.stars + 1 end,
+      render = function(self, dt)
+        env.orig.render = env.orig.render + 1
+        env.rects = {}
+        if self.drawStars then self:renderStars(self.stars, dt) end
+      end }
+  end
+  init = function() env.orig.init = env.orig.init + 1 end
+  update = function(dt) env.orig.update = env.orig.update + 1; if View then View:render(dt) end end
+  createTooltip = function() env.orig.tooltip = env.orig.tooltip + 1; return "vanilla" end
+  config = { getParameter = function(k) if k == "sb2Map" then return "/configs/sb2_map.config" end end }
+  widget = { getSize = function() return { 394, 321 } end, setVisible = function(n, v) env.visible[n] = v end,
+    setButtonImages = function(n, i) env.images[n] = i end, getChildAt = function() return env.child end }
+  player = { id = function() return 7 end, getProperty = function(k) return env.props[k] end,
+    setProperty = function(k, v) env.props[k] = v end }
+  world = { sendEntityMessage = function(_, msg, args)
+    env.sent[#env.sent + 1] = msg
+    local reply = opts.replies and opts.replies[msg]
+    if reply == nil then return promise(nil, false) end
+    return promise(reply(args))
+  end }
+  universe = opts.universe
+  dofile("mod/interface/cockpit/sb2_map_overlay.lua")
+  init()
+  env.frame = function(n) for _ = 1, n or 1 do update(1 / 60) end end
+  return env
+end
+
+-- 1) zrkadlo, bez F14: fallback okraje, povodne funkcie volane
+local seq = 5
+local replies = {
+  [proto.MSG.mirror] = function() local r = demoReply(); r.source = "mirror"; r.seq = seq; return r end,
+  [proto.MSG.mirrorKeys] = function() return { ok = true, seq = seq, entries = {} } end,
+}
+local e = open({ replies = replies })
+e.frame(3)
+t.check(e.orig.init == 1 and e.orig.update == 3 and e.orig.render == 3 and e.orig.stars == 3, "wraps call the originals")
+t.check(#e.rects > 0, "fallback: territory borders drawn with drawRect (" .. #e.rects .. " calls per frame)")
+t.check(logged("fallback (no F14): " .. #e.rects .. " drawRect calls per frame") == 1, "fallback: call count logged once")
+t.check(e.visible.sb2LayerFactions == true and e.visible.sb2LayerConflicts == true and e.visible.sb2LayerTrade == false,
+  "buttons: only phase 1 layers are shown")
+t.check(e.images.sb2LayerFactions.base == "/interface/sb2/map/layerbutton.png:factions_on", "buttons: on image")
+t.check(logged("error ") == 0, "no errors")
+local before = #e.sent
+e.frame(200)
+local polls, fetches = 0, 0
+for i = before + 1, #e.sent do
+  if e.sent[i] == proto.MSG.mirrorKeys then polls = polls + 1 end
+  if e.sent[i] == proto.MSG.mirror then fetches = fetches + 1 end
+end
+t.check(polls >= 1 and polls <= 2 and fetches == 0, "mirror: unchanged seq only polls, no full view transfer")
+seq = 6
+e.frame(200)
+local full = 0
+for i = before + 1, #e.sent do if e.sent[i] == proto.MSG.mirror then full = full + 1 end end
+t.check(full == 1, "mirror: new seq fetches the view again")
+
+-- pohlad na system: nic sa nekresli
+View.drawStars = false
+e.frame(1)
+t.check(#e.rects == 0, "fallback: nothing outside the universe view")
+View.drawStars = true
+View.universeCamera.scale = 300
+e.frame(1)
+t.check(#e.rects == 0, "fallback: nothing during zoom transitions")
+View.universeCamera.scale = 3
+
+-- tooltip a prepinac
+e.child = ".sb2LayerFactions"
+t.check(createTooltip({ 0, 0 }) == "Factions: on", "tooltip: layer button")
+e.child = ".consoleScreenCanvas"
+t.check(createTooltip({ 0, 0 }) == "vanilla", "tooltip: everything else goes to the cockpit")
+sb2MapToggleFactions()
+e.frame(1)
+t.check(e.props.sb2_map_prefs.layers.factions == false and e.props.sb2_map_prefs.schema_version == 1, "prefs: saved per player")
+t.check(#e.rects > 0 and e.images.sb2LayerFactions.base:find("factions_off", 1, true) ~= nil, "factions off: only war borders remain")
+sb2MapToggleConflicts()
+e.frame(1)
+t.check(#e.rects == 0, "both off: nothing drawn")
+
+-- 2) F14: vrstvy v engine, ziadne drawRect, transform iba pri pohybe
+e = open({ f14 = true, replies = replies })
+e.frame(2)
+t.check(e.layers.sb2_territory ~= nil and e.layers.sb2_labels ~= nil and #e.rects == 0, "F14: layers set, no drawRect")
+t.check(e.transform.scale == 3 and e.transform.offset[1] == 197 and e.transform.origin[1] == 2, "F14: transform matches View:uToScreen")
+local moves = e.transforms
+e.frame(10)
+t.check(e.transforms == moves, "F14: no calls while the camera rests")
+View.universeCamera.position = { 3, 2 }
+e.frame(1)
+t.check(e.transforms == moves + 2, "F14: one transform per layer when the camera moves")
+View.drawStars = false
+e.frame(1)
+t.check(e.layer_visible.sb2_territory == false and e.layer_visible.sb2_labels == false, "F14: hidden in the system view")
+View.drawStars = true
+e.frame(1)
+t.check(e.layer_visible.sb2_territory == true, "F14: shown again")
+sb2MapToggleConflicts()
+e.frame(1)
+t.check(e.layers.sb2_labels == nil and e.layers.sb2_territory.rings == nil, "F14: conflicts off removes labels and rings")
+
+-- F14 chyba -> fallback
+e = open({ f14 = true, replies = replies })
+View.canvas.setLayer = function() error("limit") end
+e.frame(2)
+t.check(#e.rects > 0 and logged("engine canvas layers failed") == 1, "F14 error: logged and Lua fallback used")
+
+-- 3) bez zrkadla: host, potom universe
+local asked = {}
+e = open({ replies = { [proto.MSG.factions] = function() return { ok = false, reason = proto.REASON_USE_UNIVERSE } end },
+  universe = { sendServerUniverseMessage = function(msg) asked[#asked + 1] = msg; return promise(demoReply()) end } })
+e.frame(5)
+t.check(asked[1] == proto.UMSG.factions and #e.rects > 0, "no mirror: host, then the universe request path")
+
+-- 4) ziadne data: mapa bez vrstiev, tlacidla povedia preco
+e = open({})
+e.frame(5)
+e.child = ".sb2LayerConflicts"
+t.check(#e.rects == 0 and createTooltip({ 0, 0 }) == "Conflicts: Galaxy data is not available" and logged("error ") == 0,
+  "unavailable: no layers, tooltip says so, no error")
+
+-- 5) zmenene API konzoly
+e = open({ no_view = true })
+e.frame(2)
+t.check(logged("cockpit API changed: View missing") == 1 and #e.sent == 0 and e.orig.update == 2,
+  "API changed: one loud error, console keeps working")
+
+-- 6) chyba dat nezhodi konzolu
+e = open({ replies = { [proto.MSG.mirror] = function() return { ok = true, seq = 1, day = 1, state = {}, stations = {} } end } })
+e.frame(5)
+t.check(logged("map layers disabled") == 1 and e.orig.update == 5 and e.orig.render == 5, "bad data: logged once, console keeps working")
+
+require = real_require
+t.finish()

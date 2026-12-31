@@ -1,0 +1,16 @@
+[
+  {"op": "add", "path": "/scripts/-", "value": "/interface/cockpit/sb2_map_overlay.lua"},
+  {"op": "add", "path": "/sb2Map", "value": "/configs/sb2_map.config"},
+  {"op": "add", "path": "/gui/sb2LayerFactions", "value": {"type": "button", "zlevel": 3, "position": [4, 238], "base": "/interface/sb2/map/layerbutton.png:factions_off", "hover": "/interface/sb2/map/layerbutton.png:factions_hover", "pressed": "/interface/sb2/map/layerbutton.png:factions_off", "pressedOffset": [0, 0], "callback": "sb2MapToggleFactions", "visible": false}},
+  {"op": "add", "path": "/gui/sb2LayerConflicts", "value": {"type": "button", "zlevel": 3, "position": [4, 223], "base": "/interface/sb2/map/layerbutton.png:conflicts_off", "hover": "/interface/sb2/map/layerbutton.png:conflicts_hover", "pressed": "/interface/sb2/map/layerbutton.png:conflicts_off", "pressedOffset": [0, 0], "callback": "sb2MapToggleConflicts", "visible": false}},
+  {"op": "add", "path": "/gui/sb2LayerTrade", "value": {"type": "button", "zlevel": 3, "position": [4, 208], "base": "/interface/sb2/map/layerbutton.png:trade_off", "hover": "/interface/sb2/map/layerbutton.png:trade_hover", "pressed": "/interface/sb2/map/layerbutton.png:trade_off", "pressedOffset": [0, 0], "callback": "sb2MapToggleTrade", "visible": false}},
+  {"op": "add", "path": "/gui/sb2LayerPrices", "value": {"type": "button", "zlevel": 3, "position": [4, 193], "base": "/interface/sb2/map/layerbutton.png:prices_off", "hover": "/interface/sb2/map/layerbutton.png:prices_hover", "pressed": "/interface/sb2/map/layerbutton.png:prices_off", "pressedOffset": [0, 0], "callback": "sb2MapTogglePrices", "visible": false}},
+  {"op": "add", "path": "/gui/sb2LayerDanger", "value": {"type": "button", "zlevel": 3, "position": [4, 178], "base": "/interface/sb2/map/layerbutton.png:danger_off", "hover": "/interface/sb2/map/layerbutton.png:danger_hover", "pressed": "/interface/sb2/map/layerbutton.png:danger_off", "pressedOffset": [0, 0], "callback": "sb2MapToggleDanger", "visible": false}},
+  {"op": "add", "path": "/gui/sb2LayerTrail", "value": {"type": "button", "zlevel": 3, "position": [4, 163], "base": "/interface/sb2/map/layerbutton.png:trail_off", "hover": "/interface/sb2/map/layerbutton.png:trail_hover", "pressed": "/interface/sb2/map/layerbutton.png:trail_off", "pressedOffset": [0, 0], "callback": "sb2MapToggleTrail", "visible": false}},
+  {"op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2MapToggleFactions"},
+  {"op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2MapToggleConflicts"},
+  {"op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2MapToggleTrade"},
+  {"op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2MapTogglePrices"},
+  {"op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2MapToggleDanger"},
+  {"op": "add", "path": "/scriptWidgetCallbacks/-", "value": "sb2MapToggleTrail"}
+]

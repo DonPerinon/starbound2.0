@@ -1,0 +1,44 @@
+{
+  "frameGrid": {
+    "size": [
+      13,
+      13
+    ],
+    "dimensions": [
+      3,
+      6
+    ],
+    "names": [
+      [
+        "factions_on",
+        "factions_off",
+        "factions_hover"
+      ],
+      [
+        "conflicts_on",
+        "conflicts_off",
+        "conflicts_hover"
+      ],
+      [
+        "trade_on",
+        "trade_off",
+        "trade_hover"
+      ],
+      [
+        "prices_on",
+        "prices_off",
+        "prices_hover"
+      ],
+      [
+        "danger_on",
+        "danger_off",
+        "danger_hover"
+      ],
+      [
+        "trail_on",
+        "trail_off",
+        "trail_hover"
+      ]
+    ]
+  }
+}

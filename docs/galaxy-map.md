@@ -1,6 +1,6 @@
 # Vrstvy mapy galaxie v navigačnej konzole – Design Document (feature 28)
 
-Stav: **návrh** (2026-12-31), bez kódu. Brzda projektu platí: žiadny nový kód, kým nie sú in-game overené M5–M8 a zrkadlo F4. Tento dokument je podklad pre rozhodnutie autora a pre neskoršiu implementáciu.
+Stav: **fáza P0 implementovaná** (2026-12-31, strana modu), v hre neoverená. Engine F14 sa robí vo forku paralelne. Podrobnosti v sekcii Status.
 
 Súvisiace: `docs/influence-system.md` (sféry, blokády, vojny, kontrakt `sb2_faction_status`), `docs/trade-flow-v01.md` (konvoje, exporty, `category_snapshot`), `docs/coop-mirror.md` (F4, kľúče zrkadla), `docs/event-log.md` (denník, príčiny), `docs/gang-networks.md` (územia gangov, intel), `docs/engine-fork.md` (F5, nový riadok F14). Mockup: `prototypes/visual-mockup/render_galaxy_map.py` → `out_real/sb2_mockup_sheet_5.png`.
 
@@ -336,6 +336,18 @@ Bresenham koncové body a čiarkovanie 4/2, midpoint kruh a dash 3/2, šachovnic
 
 ## Status
 
-- **Verzia**: v1 návrh
+- **Verzia**: v1, fáza P0 implementovaná (strana modu)
 - **Dátum**: 2026-12-31
-- **Stav**: design + mockup (`prototypes/visual-mockup/render_galaxy_map.py`, sheet 5); žiadny kód modu ani enginu. Otázky v sekcii 11 rozhodnuté (2026-12-31, navrhnuté odpovede prijaté). Čaká na in-game overenie M5–M8 a F4 (brzda).
+- **Stav**: `mod/scripts/sb2_map_layers.lua` (čistý modul), `mod/interface/cockpit/` (patch + overlay), `mod/configs/sb2_map.config`, tlačidlá `mod/interface/sb2/map/layerbutton.png` (generátor `prototypes/sprites/draw_map_buttons.py`), testy `sb2_map_layers_test.lua` a `sb2_map_overlay_test.lua`. V hre neoverené. Otázky v sekcii 11 rozhodnuté (2026-12-31).
+- **S F14** (`canvas.setLayer`, zistené za behu): modul posiela výplne, šachovnicu, okraje, vojnovú hranicu, kruhy blokád a štítky (vrstvy `sb2_territory`, `sb2_labels`). Overené iba proti pravidlám validácie zo zdrojáku F14, nie v engine.
+- **Bez F14**: iba okraje území a 2 px vojnová hranica cez `drawRect` (kruhy, štítky a šachovnica sa nekreslia).
+- **Merania** (testy, 394×321 px, zoom 3): 60 staníc: 9 224 buniek, 472 segmentov, **104 `drawRect` za frame**; 4 systémy: 107. Strop `fallback_max_calls` 800. `build` 8–20 ms v interpretovanom Lua pre okno 4× väčšie než obraz (cieľ 10 ms; beží iba pri zmene dát a opustení okna).
+
+Odchýlky od návrhu:
+
+1. Vstup `build` je pohľad na frakcie `{ state, stations, day }` (odpoveď `sb2.host.mirror` / `getFactions`), nie plochá mapa zrkadla; seq sa zisťuje cez `sb2.host.mirrorKeys {"m"}`.
+2. Mriežka sa počíta iba pre okno okolo kamery (±2 polovice obrazu) a prestaví sa po jeho opustení; nad celou galaxiou by prekročila limit 262 144 buniek.
+3. Tlačidlá vrstiev fáz 2 a 3 sú v patchi, ale skryté (`available_phase` = 1 v `sb2_map.config`).
+4. Tooltip systému s riadkami SB2 (1.2) nie je v P0; `summary[system_key]` je pripravený pre P1. Tlačidlá majú tooltip s názvom a stavom.
+5. **Otvorené pre F14**: vrstva `z = "under"` leží pod celým okamžitým kreslením, teda aj pod `renderBackground` (nebula, priemerná alfa ~20 %). Územie bude jemne prefarbené. Poradie zo sekcie 2.9 (pozadie → územie) by potrebovalo v F14 napr. kreslenie vrstvy na danom mieste poradia.
+6. „Seed demo“ terminálu (10.3 bod 2) mapu nenaplní: demo stav žije v objekte, mapa číta hosta ekonomiky (skutočné registrované stanice).

@@ -1,0 +1,377 @@
+-- mod/interface/cockpit/sb2_map_overlay.lua
+-- Vrstvy mapy galaxie v navigacnej konzole (docs/galaxy-map.md 4.2). Nacita sa patchom
+-- cockpit.config ZA cockpit.lua (vanilla aj FU) a iba obaluje init, update, createTooltip,
+-- View.render a View.renderStars; povodne funkcie vola vzdy. S engine F14 (canvas:setLayer)
+-- posle vrstvy enginu, inak kresli iba okraje uzemi cez drawRect.
+-- Used by: interface/cockpit/cockpit.config (patch)
+-- Performance: za frame porovnanie kamery (fallback + drawRect z hotoveho zoznamu); build iba pri
+--   zmene dat, prepnuti vrstvy alebo opusteni okna
+-- Lua 5.1 striktne.
+local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
+
+require("/scripts/sb2_util.lua")
+require("/scripts/sb2_config.lua")
+require("/scripts/sb2_i18n.lua")
+require("/scripts/sb2_fu_check.lua")
+require("/scripts/sb2_host_protocol.lua")
+require("/scripts/sb2_map_layers.lua")
+
+local PREFS_KEY = "sb2_map_prefs"
+local PREFS_SCHEMA = 1
+local BUTTON_IMAGE = "/interface/sb2/map/layerbutton.png"
+local FACTIONS_CONFIG = "/configs/sb2_factions.config"
+local LAYER_NAMES = { sb2_map_layers.TERRITORY_LAYER, sb2_map_layers.LABEL_LAYER }
+
+local orig_init, orig_update, orig_createTooltip = init, update, createTooltip
+
+local ui = { disabled = false, ready = false }
+
+local function log(level, msg)
+  local fn = level == "error" and sb.logError or level == "warn" and sb.logWarn or sb.logInfo
+  fn("%s", "[SB2_MAP] " .. msg)
+end
+
+local function f14Available()
+  local ok, fn = pcall(function() return View.canvas.setLayer end)
+  return ok and type(fn) == "function"
+end
+
+local function removeLayers()
+  if not ui.f14 then return end
+  for _, name in ipairs(LAYER_NAMES) do
+    if ui.layers[name] then
+      pcall(function() View.canvas:removeLayer(name) end)
+      ui.layers[name] = nil
+    end
+  end
+end
+
+-- Internal: chyba overlayu nikdy nezhodi konzolu; zaloguje sa hlasno a overlay sa vypne
+local function guard(what, fn, ...)
+  if ui.disabled then return end
+  local ok, err = pcall(fn, ...)
+  if not ok then
+    ui.disabled = true
+    log("error", what .. " failed, map layers disabled: " .. tostring(err))
+    pcall(removeLayers)
+  end
+end
+
+local function savePrefs()
+  player.setProperty(PREFS_KEY, { schema_version = PREFS_SCHEMA, layers = ui.active })
+end
+
+local function loadPrefs()
+  local active = {}
+  for _, l in ipairs(ui.cfg.layers) do active[l.id] = l.default_on end
+  local saved = player.getProperty(PREFS_KEY)
+  if saved ~= nil then
+    if type(saved) == "table" and saved.schema_version == PREFS_SCHEMA and type(saved.layers) == "table" then
+      for _, l in ipairs(ui.cfg.layers) do
+        if type(saved.layers[l.id]) == "boolean" then active[l.id] = saved.layers[l.id] end
+      end
+    else
+      log("warn", PREFS_KEY .. " has an unknown format, using default layers")
+    end
+  end
+  return active
+end
+
+local function layerAvailable(l) return l.phase <= ui.cfg.available_phase end
+
+local function refreshButtons()
+  for _, l in ipairs(ui.cfg.layers) do
+    local shown = layerAvailable(l)
+    widget.setVisible(l.widget, shown)
+    if shown then
+      local base = BUTTON_IMAGE .. ":" .. l.icon .. (ui.active[l.id] and "_on" or "_off")
+      widget.setButtonImages(l.widget, { base = base, hover = BUTTON_IMAGE .. ":" .. l.icon .. "_hover", pressed = base })
+    end
+  end
+end
+
+local function toggle(id)
+  guard("layer toggle", function()
+    ui.active[id] = not ui.active[id]
+    savePrefs()
+    refreshButtons()
+    ui.dirty = true
+  end)
+end
+
+-- callbacky tlacidiel (scriptWidgetCallbacks v patchi); vrstvy fazy 2/3 maju tlacidla skryte
+function sb2MapToggleFactions() toggle("factions") end
+function sb2MapToggleConflicts() toggle("conflicts") end
+function sb2MapToggleTrade() toggle("trade") end
+function sb2MapTogglePrices() toggle("prices") end
+function sb2MapToggleDanger() toggle("danger") end
+function sb2MapToggleTrail() toggle("trail") end
+
+-- ---------------------------------------------------------------------------------------------
+-- Data: zrkadlo player hosta -> host (standalone) -> universe server, ako panel Frakcie
+-- ---------------------------------------------------------------------------------------------
+local function toHost(stage, msg, args)
+  ui.req = { stage = stage, promise = world.sendEntityMessage(player.id(), msg, args) }
+end
+
+local function requestData()
+  ui.since_poll = 0
+  toHost("mirror", sb2_host_protocol.MSG.mirror, {})
+end
+
+local function signature(v, buf)
+  if type(v) ~= "table" then
+    buf[#buf + 1] = tostring(v)
+    return
+  end
+  buf[#buf + 1] = "{"
+  for _, k in ipairs(sb2_util.sortedKeys(v)) do
+    buf[#buf + 1] = tostring(k)
+    signature(v[k], buf)
+  end
+  buf[#buf + 1] = "}"
+end
+
+local function accept(reply, source)
+  local buf = {}
+  signature({ reply.day, reply.state, reply.stations }, buf)
+  local sig = table.concat(buf)
+  ui.source, ui.seq, ui.unavailable = source, reply.seq, nil
+  if sig ~= ui.sig then
+    ui.sig, ui.data, ui.dirty = sig, reply, true
+  end
+end
+
+local function unavailable(reason)
+  if ui.unavailable ~= reason then log("info", "galaxy data not available: " .. tostring(reason)) end
+  ui.unavailable, ui.source, ui.data, ui.sig, ui.built = reason or "unknown", nil, nil, nil, nil
+  removeLayers()
+end
+
+local function onReply(stage, promise)
+  local ok = promise:succeeded()
+  local reply = ok and promise:result() or nil
+  local good = type(reply) == "table" and reply.ok == true
+  local reason = type(reply) == "table" and reply.reason or (not ok and promise:error()) or "no_reply"
+  if stage == "seq" then
+    if not good or reply.seq ~= ui.seq then requestData() end
+  elseif stage == "mirror" then
+    if good then accept(reply, "mirror") else toHost("host", sb2_host_protocol.MSG.factions, {}) end
+  elseif stage == "host" then
+    if good then
+      accept(reply, "host")
+    elseif reason == sb2_host_protocol.REASON_USE_UNIVERSE and type(universe) == "table"
+        and type(universe.sendServerUniverseMessage) == "function" then
+      ui.req = { stage = "universe", promise = universe.sendServerUniverseMessage(sb2_host_protocol.UMSG.factions, {}) }
+    else
+      unavailable(reason)
+    end
+  else
+    if good then accept(reply, "universe") else unavailable(reason) end
+  end
+end
+
+local function pollData(dt)
+  if ui.req then
+    if ui.req.promise:finished() then
+      local req = ui.req
+      ui.req = nil
+      onReply(req.stage, req.promise)
+    end
+    return
+  end
+  ui.since_poll = ui.since_poll + dt
+  if ui.source == "mirror" then
+    -- iba zisti seq zrkadla; cely pohlad sa prenasa az pri zmene
+    if ui.since_poll >= ui.cfg.poll_seconds then
+      ui.since_poll = 0
+      toHost("seq", sb2_host_protocol.MSG.mirrorKeys, { prefixes = { "m" } })
+    end
+  elseif ui.since_poll >= ui.cfg.request_refresh_seconds then
+    requestData()
+  end
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- Vrstvy
+-- ---------------------------------------------------------------------------------------------
+local function visibleNow()
+  local cam = View.universeCamera
+  -- iba pohlad na hviezdokopu v jeho mierke; pri prechode do systemu sa vrstvy skryju
+  return View.drawStars == true and math.abs(cam.scale - ui.nominal_scale) < 1e-6
+end
+
+local function logMeasurement(calls, dropped)
+  if ui.logged_calls == nil or calls >= ui.logged_calls + 50 then
+    ui.logged_calls = calls
+    local s = ui.built.stats
+    log("info", string.format("fallback (no F14): %d drawRect calls per frame, %d border segments, build %s ms",
+      calls, s.segments, s.ms and string.format("%.1f", s.ms) or "?"))
+  end
+  if dropped > 0 and not ui.logged_capped then
+    ui.logged_capped = true
+    log("warn", "fallback draw call limit " .. ui.cfg.fallback_max_calls .. " reached, " .. dropped
+      .. " border segments not drawn (war borders are drawn first)")
+  end
+end
+
+local function applyF14(built)
+  local present = {}
+  for _, layer in ipairs(built.layers) do
+    View.canvas:setLayer(layer.name, layer.spec)
+    present[layer.name] = true
+    ui.layers[layer.name] = true
+  end
+  for _, name in ipairs(LAYER_NAMES) do
+    if ui.layers[name] and not present[name] then
+      View.canvas:removeLayer(name)
+      ui.layers[name] = nil
+    end
+  end
+  if not ui.logged_f14 and built.stats.cells > 0 then
+    ui.logged_f14 = true
+    log("info", string.format("engine canvas layers (F14): %d cells, %d rings, %d labels, build %s ms",
+      built.stats.cells, built.stats.rings, built.stats.labels,
+      built.stats.ms and string.format("%.1f", built.stats.ms) or "?"))
+  end
+end
+
+local function rebuild(position)
+  local half = { ui.size[1] / 2 / ui.nominal_scale, ui.size[2] / 2 / ui.nominal_scale }
+  local window = { position[1] - 2 * half[1], position[2] - 2 * half[2],
+    position[1] + 2 * half[1], position[2] + 2 * half[2] }
+  local built = sb2_map_layers.build(ui.data, nil, ui.cfg, { active = ui.active, fcfg = ui.fcfg,
+    translate = sb2_i18n.t, window = window, scale = ui.nominal_scale })
+  if built.stats.stations_without_coords > 0 and not ui.logged_no_coords then
+    ui.logged_no_coords = true
+    log("warn", built.stats.stations_without_coords .. " station(s) without world_coords are not on the map")
+  end
+  ui.built, ui.center, ui.half = built, { position[1], position[2] }, half
+  ui.dirty, ui.since_build, ui.rects, ui.shown, ui.camera = false, 0, nil, nil, nil
+  if ui.f14 then
+    local ok, err = pcall(applyF14, built)
+    if not ok then
+      log("error", "engine canvas layers failed, using the Lua fallback: " .. tostring(err))
+      removeLayers()
+      ui.f14 = false
+    end
+  end
+end
+
+-- Internal: pred kazdym View:render; lacne porovnania, prestavba iba ked treba
+local function sync(dt)
+  ui.since_build = ui.since_build + dt
+  local visible = visibleNow()
+  local cam = View.universeCamera
+  if visible and ui.data then
+    local moved_out = ui.built and (math.abs(cam.position[1] - ui.center[1]) > ui.half[1] * 0.9
+      or math.abs(cam.position[2] - ui.center[2]) > ui.half[2] * 0.9)
+    if ui.dirty or not ui.built or (moved_out and ui.since_build >= ui.cfg.rebuild_seconds) then
+      rebuild(cam.position)
+    end
+  end
+  if ui.f14 then
+    if ui.shown ~= visible then
+      ui.shown = visible
+      for name in pairs(ui.layers) do View.canvas:setLayerVisible(name, visible) end
+    end
+    local x, y = cam.position[1], cam.position[2]
+    if visible and next(ui.layers) ~= nil and (ui.camera == nil or ui.camera[1] ~= x or ui.camera[2] ~= y) then
+      ui.camera = { x, y }
+      local t = { origin = { x, y }, scale = cam.scale, offset = { ui.size[1] / 2, ui.size[2] / 2 } }
+      for name in pairs(ui.layers) do View.canvas:setLayerTransform(name, t) end
+    end
+  end
+end
+
+-- Internal: fallback okraje, volane pred povodnym renderStars (hviezdy ostanu nad nimi)
+local function drawFallback()
+  if ui.f14 or not ui.built or not visibleNow() then return end
+  local cam = View.universeCamera
+  local x, y = cam.position[1], cam.position[2]
+  if ui.rects == nil or ui.camera == nil or ui.camera[1] ~= x or ui.camera[2] ~= y then
+    ui.camera = { x, y }
+    local f = ui.built.fallback
+    local dropped
+    ui.rects, dropped = sb2_map_layers.screenRects(f.segments, f.colors, cam.position, cam.scale, ui.size,
+      ui.cfg.fallback_max_calls)
+    logMeasurement(#ui.rects, dropped)
+  end
+  local canvas, rects = View.canvas, ui.rects
+  for i = 1, #rects do canvas:drawRect(rects[i].rect, rects[i].color) end
+end
+
+local function setup()
+  sb2_fu_check.assertPresent()
+  local missing = {}
+  if type(View) ~= "table" then
+    missing[#missing + 1] = "View"
+  else
+    for _, name in ipairs({ "render", "renderStars", "scale" }) do
+      if type(View[name]) ~= "function" then missing[#missing + 1] = "View." .. name end
+    end
+    if View.canvas == nil or type(View.universeCamera) ~= "table" then missing[#missing + 1] = "View.canvas/universeCamera" end
+  end
+  if type(orig_createTooltip) ~= "function" then missing[#missing + 1] = "createTooltip" end
+  if type(orig_update) ~= "function" then missing[#missing + 1] = "update" end
+  if #missing > 0 then
+    ui.disabled = true
+    log("error", "cockpit API changed: " .. table.concat(missing, ", ") .. " missing, map layers disabled")
+    return
+  end
+  ui.cfg = sb2_map_layers.validateConfig(sb2_config.load(config.getParameter("sb2Map")))
+  ui.fcfg = sb2_config.load(FACTIONS_CONFIG)
+  sb2_i18n.load(nil)
+  ui.active = loadPrefs()
+  ui.size = widget.getSize("consoleScreenCanvas")
+  ui.nominal_scale = View:scale("universe", "universe")
+  ui.f14 = f14Available()
+  ui.layers, ui.since_build, ui.since_poll = {}, 0, 0
+
+  local orig_render, orig_stars = View.render, View.renderStars
+  View.render = function(self, dt)
+    guard("map sync", sync, dt)
+    return orig_render(self, dt)
+  end
+  View.renderStars = function(self, args, dt)
+    guard("map draw", drawFallback)
+    return orig_stars(self, args, dt)
+  end
+
+  refreshButtons()
+  ui.ready = true
+  requestData()
+end
+
+function init()
+  if orig_init then orig_init() end
+  guard("init", setup)
+end
+
+function update(dt)
+  if orig_update then orig_update(dt) end
+  if ui.ready then guard("data poll", pollData, dt) end
+end
+
+-- Internal: tooltip nasich tlacidiel; nil = nie sme nad nimi
+local function buttonTooltip(position)
+  local child = widget.getChildAt(position)
+  for _, l in ipairs(ui.cfg.layers) do
+    if layerAvailable(l) and child == "." .. l.widget then
+      local name = sb2_i18n.t("map.layer." .. l.id)
+      if ui.unavailable then return name .. ": " .. sb2_i18n.t("map.unavailable") end
+      return name .. ": " .. sb2_i18n.t(ui.active[l.id] and "map.on" or "map.off")
+    end
+  end
+  return nil
+end
+
+function createTooltip(position)
+  if ui.ready and not ui.disabled then
+    local ok, tip = pcall(buttonTooltip, position)
+    if ok and tip then return tip end
+    if not ok then guard("tooltip", error, tip) end
+  end
+  if orig_createTooltip then return orig_createTooltip(position) end
+  return nil
+end
