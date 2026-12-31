@@ -23,7 +23,7 @@ sb2_contraband.PATH = "/configs/sb2_contraband.config"
 sb2_contraband.SMUGGLING_PATH = "/configs/sb2_smuggling.config"
 sb2_contraband.TIERS = { "nemesis", "hostile", "suspect", "neutral", "trusted", "honored", "ally" }
 local CATEGORIES = { ore = true, food = true, fuel = true, refined_metal = true, medicine = true, advanced_component = true }
-local MATCH_FIELDS = { "items", "currencies", "tags", "categories" }
+local MATCH_FIELDS = { "items", "currencies", "tags", "categories", "exempt_rarities" }
 
 -- Public API (stable): poradie urovne reputacie (1 = nemesis) alebo nil
 function sb2_contraband.tierRank(tier)
@@ -192,6 +192,7 @@ function sb2_contraband.listFor(ccfg, faction, ctx)
     local rank = sb2_contraband.tierRank(ctx.tier or "neutral") or 0
     if rank < sb2_contraband.tierRank(w.exempt_min_tier) then
       out[#out + 1] = { id = "war_regime", reason = w.reason, tags = w.tags, categories = w.categories, regime = true,
+        exempt_rarities = w.exempt_rarities,
         enemy = ctx.war, exempt_tier = w.exempt_min_tier }
     end
   end
@@ -206,11 +207,15 @@ local function _has(list, v)
 end
 
 -- Public API (stable)
--- Prvy riadok pravidiel, ktory zodpoveda riadku manifestu { k = "item"|"cur", name, tags?, cat? }, alebo nil.
+-- Prvy riadok pravidiel, ktory zodpoveda riadku manifestu { k = "item"|"cur", name, tags?, cat?, rarity? }, alebo nil.
+-- Pravidlo s exempt_rarities preskoci predmet tej vzacnosti (napr. vojnovy rezim neberie legendarne zbrane).
 function sb2_contraband.match(rules, row)
   for i = 1, #rules do
     local r = rules[i]
-    if row.k == "cur" then
+    local exempt = row.k ~= "cur" and type(row.rarity) == "string" and _has(r.exempt_rarities, string.lower(row.rarity))
+    if exempt then
+      -- vynimka z tohto pravidla; dalsie pravidla sa skusaju normalne
+    elseif row.k == "cur" then
       if _has(r.currencies, row.name) then return r end
     else
       if _has(r.items, row.name) or (row.cat ~= nil and _has(r.categories, row.cat)) then return r end

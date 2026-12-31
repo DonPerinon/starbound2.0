@@ -918,3 +918,5 @@ Ak by v1.0 bola veľká, **strih**: A + B je samostatne hrateľná slučka (kúp
 - Sken posiela kandidátov zo všetkých zoznamov, platné pravidlá filtruje host; strop riadkov 64 (`limits.max_manifest_rows`).
 - Mimo fázy A ostáva: blokádny bod a `blockade_cargo`, `marked`, `wanted`, korupcia gangu (člen rizika je pripravený), Peacekeeper colnica.
 - F31 (`player.inventoryItems`) a F33 (`npc.setHostileTo`) sa použijú, ak ich engine má; F32 nemá definované API, náhrada je znovuotvorenie okna a pokuta za chýbajúci tovar.
+
+**Rozhodnutie autora 2026-12-31:** vojnový režim colnice neberie unikátne zbrane. Pravidlo má `exempt_rarities` (`legendary`, `essential`); vzácnosť sa číta z parametrov inštancie predmetu, inak z jeho configu. Bežné, neobvyklé a vzácne zbrane ostávajú vo vojne kontrabandom pre hráčov pod stupňom Dôveryhodný.
