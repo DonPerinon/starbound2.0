@@ -21,7 +21,7 @@ Starbound 2.0 je vrstva nad Frackin' Universe, v ktorej galaxia žije aj keď sa
 ### Čo mod nie je
 - Nie je to prepis FU. Žiadne zmeny balansu, receptov ani existujúcich itemov. Všetko ide cez JSON patche a runtime hooky.
 - Nie je to MMO ani PvP. Singleplayer first, co-op pre 2 až 8 kamarátov s eventual consistency.
-- Nie je to RTS. Hráč má jednu loď, nie flotilu.
+- Nie je to RTS. Hráč bojuje so svojou loďou; firma môže mať flotilu, ktorej dáva strategické rozkazy z veliteľského pultu (rozhodnutie 2026-12-31, `docs/player-power.md`).
 - Nie je to questová kampaň. Príbeh vzniká z interakcie systémov.
 
 ### Pre koho
