@@ -755,6 +755,8 @@ Platí brzda z `CLAUDE.md`: implementácia až po overení hlavnej slučky v hre
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede v sekcii 21 sú prijaté. Firma je zároveň základ návrhu `docs/player-power.md` (vplyv, územie, flotila).
+
 ## 22. Test plan
 
 ### 22.1 Unit testy (`python3 tools/run_lua_tests.py`, Lua 5.1/5.3/5.4)
@@ -796,7 +798,7 @@ Platí brzda z `CLAUDE.md`: implementácia až po overení hlavnej slučky v hre
 
 ## Status
 
-- **Verzia**: v1 draft
+- **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
 - **Fáza**: návrh, 16 otvorených otázok s navrhnutou odpoveďou (sekcia 21)
 - **Cieľová release**: jadro C1 v0.5+ (po zmluvách a reputácii), sklady a spoločné zmluvy C2 v1.0

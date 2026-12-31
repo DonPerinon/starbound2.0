@@ -42,7 +42,7 @@ Všetko (suroviny, frakcie, planéty) stavia na existujúcich FU dátach. Mod ni
 - Žiadny engine od nuly, žiadna vlastná fyzika ani shadery v v0.x. **Fork OpenStarboundu je v rozsahu** (rozhodnutie 2026-12-12, sekcia „Engine“ nižšie): engine funkcie, ktoré mod potrebuje, pridávame do vlastného forku a ponúkame upstream. Vanilla Starbound 1.4.4 nie je cieľový engine; kompatibilita s ním sa drží tam, kde je lacná (detekcia API za behu), nie je požiadavka.
 - Žiadne procedurálne questy s textom generovaným AI alebo šablónami; emergent príbeh vzniká zo systémov, nie z quest generátora.
 - Žiadna podpora pre vanilla Starbound bez FU – FU je tvrdá dependencia, nebudeme udržiavať dve verzie.
-- Žiadne RTS-style flotily (mikromanažment 20+ lodí naraz); combat scope je jedna hráčova loď + sprievod max. niekoľkých AI lodí.
+- Žiadny RTS mikromanažment flotíl. Flotila firmy hráčov je povolená: rozkazy skupinám lodí z veliteľského pultu (eskorta, hliadka, blokáda, preprava), počet lodí rastie s mocou firmy, výsledok počíta galaxia so šancami a dôvodmi, hráč sa môže pripojiť a bojovať osobne v 2D (rozhodnutie 2026-12-31).
 - Žiadne mikrotransakcie, externé služby, telemetria, ani sieťové volania mimo Starbound MP protokolu.
 - Žiadne LLM-driven NPC dialógy – ani lokálne, ani cez API. Frakčné správy sú template-based, hráč nehovorí s jazykovým modelom.
 - Žiadna ML / neural network AI v ľubovoľnej podobe – frakčná AI je rules-based + utility-based, nie naučená.

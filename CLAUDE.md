@@ -105,7 +105,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 ## Out of scope (globálne)
 - 3D vesmírny combat (ostávame 2D)
 - Prepisovanie FU balance (ceny, recepty, damage existujúcich itemov)
-- RTS-style flotily (mikromanažment 20+ lodí)
+- RTS mikromanažment flotíl (výber lodí myšou, rozkazy každej lodi v reálnom čase); povolená je flotila firmy so strategickými rozkazmi z veliteľského pultu, počet lodí rastie s mocou firmy, výsledky počíta galaxia s čitateľnými dôvodmi a hráč sa môže do boja pripojiť osobne (rozhodnutie 2026-12-31, návrh `docs/player-power.md`)
 - LLM-driven NPC dialogue, ML, neural networks
 - Persistent MMO-style servery, stovky hráčov
 - PvP-zamerané mechaniky
