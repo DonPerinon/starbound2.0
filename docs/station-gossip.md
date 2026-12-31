@@ -98,13 +98,13 @@ Prečo tak:
 
 ### 3.4 Jazyk v co-ope
 
-Bublinu vidia všetci, text je jeden. Text sa vykreslí v jazyku hráča, **ktorému NPC hovorí** (najbližší hráč, ktorý prešiel výberom). Skupinka autora hrá v jednom jazyku, takže v praxi to stačí. Lokalizovaná bublina per klient je voliteľný engine riadok F27 (sekcia 11).
+Bublinu vidia všetci, text je jeden. Text sa vykreslí v jazyku hráča, **ktorému NPC hovorí** (najbližší hráč, ktorý prešiel výberom). Skupinka autora hrá v jednom jazyku, takže v praxi to stačí. Lokalizovaná bublina per klient je voliteľný engine riadok F28 (sekcia 11).
 
 ### 3.5 Fallback, ak `callScriptedEntity(..., "npc.say")` v G0 zlyhá
 
 | Poradie | Riešenie | Cena |
 |---|---|---|
-| 1 | engine riadok F28 `world.entitySay(id, text)` (server, bez skriptu NPC) | S, vo forku |
+| 1 | engine riadok F29 `world.entitySay(id, text)` (server, bez skriptu NPC) | S, vo forku |
 | 2 | patch `scripts` pridaním `/scripts/sb2_gossip_npc.lua` (globálna funkcia `sb2GossipSay`) do `base.npctype` **a** zoznamu FU typov s vlastným `scripts` (generovaný nástrojom ako `tools/gen_merchant_patches.py`) | krehké pri update FU, iba ak 1 nie je |
 
 ---
@@ -370,7 +370,7 @@ Validácia pri init (chyba = error v logu a klebety vypnuté, ekonomika beží; 
 | Udalosť o stanici, ktorá už nie je v `known_stations` | meno cez `display_name` z návštevnej cache, inak variant „jedna stanica v okolí“ |
 | `pl:` meno so znakmi `^`, `<` | sanitizácia 7.3 |
 | Dvaja hráči pri jednom NPC | hovorí najbližšiemu; `world_cooldown` zabráni dvom bublinám naraz |
-| Mixed jazyky v co-ope | bublina v jazyku osloveného hráča (3.4), F27 neskôr |
+| Mixed jazyky v co-ope | bublina v jazyku osloveného hráča (3.4), F28 neskôr |
 | Reset denníka (`log_uid` iný) | `sb2_station_visits` sa vyprázdni, prvá návšteva všade |
 | Dlhá neprítomnosť, kompakcia zmazala záznamy | riadok `visit.gap` + odkaz na kroniku; súhrn použije čo je |
 | Catch-up preskočil dni (`system.catchup_skipped`) | v súhrne ako riadok `visit.gap`, nie klebeta |
@@ -402,9 +402,9 @@ Nič z jadra G1–G2 nevyžaduje zmenu forku. Voliteľné riadky:
 
 | # | Zmena | Dôvod | Veľkosť | Stav |
 |---|---|---|---|---|
-| F27 | Lokalizovaná bublina: `npc.say` / `world.entitySay` s `{ key, args }`, text dosadí každý klient vo svojom jazyku cez assety (napr. `/configs/lang` modu) | co-op so zmiešaným jazykom (3.4) | M | voliteľné, v1.0 |
-| F28 | `world.entitySay(entityId, text, options)` zo servera bez volania skriptu entity | fallback, ak `callScriptedEntity(id, "npc.say")` v G0 zlyhá (3.5) | S | iba ak G0 test 1 zlyhá |
-| F29 | Meno planéty/systému na serveri (`celestial.planetName` vo world/universe kontexte) | serverové `display_name` pri auto registrácii, mená pre bounty/zmluvy bez klienta | S | voliteľné |
+| F28 | Lokalizovaná bublina: `npc.say` / `world.entitySay` s `{ key, args }`, text dosadí každý klient vo svojom jazyku cez assety (napr. `/configs/lang` modu) | co-op so zmiešaným jazykom (3.4) | M | voliteľné, v1.0 |
+| F29 | `world.entitySay(entityId, text, options)` zo servera bez volania skriptu entity | fallback, ak `callScriptedEntity(id, "npc.say")` v G0 zlyhá (3.5) | S | iba ak G0 test 1 zlyhá |
+| F30 | Meno planéty/systému na serveri (`celestial.planetName` vo world/universe kontexte) | serverové `display_name` pri auto registrácii, mená pre bounty/zmluvy bez klienta | S | voliteľné |
 
 ---
 
@@ -416,7 +416,7 @@ Nič z jadra G1–G2 nevyžaduje zmenu forku. Voliteľné riadky:
 | **G1** (v0.5) | „Od tvojej poslednej návštevy“: `sb2_gossip_visits`, request pri príchode, radio správa, prepínač v Denníku | súhrn funguje v SP aj co-op, test plan 14.2 body 1–4 |
 | **G2** (v0.5) | ambientné klebety: `sb2_gossip`, `sb2_world_gossip`, config, šablóny en/sk/cs pre typy 4.4 | 14.2 body 5–10 |
 | **G3** (v0.5 / v1.0) | poznámka obchodníka po `merchantStart` (cez merchant hook, ktorý už pozná jazyk hráča); vety zo stavu (prebiehajúca vojna „trvá už {n} dní“ zo zrkadla `e/`, `f/`); tón podľa reputácie (05: „Pre teba nič nemám.“ pri Nepriateľovi); odkaz na zmluvy (02) | |
-| v1.0 | F27, verejný hook `sb2_gossip.registerType` v `docs/MODDING.md`, klebety v nezaregistrovaných FU dedinách (otázka 9), Regional Heat (07) a gangy (27) ako zdroj | |
+| v1.0 | F28, verejný hook `sb2_gossip.registerType` v `docs/MODDING.md`, klebety v nezaregistrovaných FU dedinách (otázka 9), Regional Heat (07) a gangy (27) ako zdroj | |
 
 ---
 
@@ -431,7 +431,7 @@ Nič z jadra G1–G2 nevyžaduje zmenu forku. Voliteľné riadky:
 | 5 | Mená spoluhráčov v klebetách („Za tým vraj stojí Rasťo“)? | áno (skupinka kamarátov, je to zábava a dôkaz vplyvu hráča); prepínač v configu `player_names: true` |
 | 6 | Presnosť: klebety s menami a číslami, alebo zámerne vágne („niekde na juhu“)? | **presné mená**, vágny iba tón („vraj“); čísla iba percento ceny; presné čísla v súhrne a Denníku (transparent depth) |
 | 7 | Smú klebetiť aj stráže a obchodníci? | obchodníci áno (s `merchant_grace`), stráže áno, ak nie sú nepriateľské; posádka lode nie |
-| 8 | Zmiešané jazyky v co-ope: stačí jazyk osloveného hráča? | áno pre v0.5; F27 iba ak to v skupinke reálne vadí |
+| 8 | Zmiešané jazyky v co-ope: stačí jazyk osloveného hráča? | áno pre v0.5; F28 iba ak to v skupinke reálne vadí |
 | 9 | Klebety aj na FU dedinách / outpostoch, ktoré nie sú zaregistrovanou stanicou? | nie vo v0.5 (bez station id nevieme „okolie“ ani súhrn); v1.0 s pomenovanými sektormi (`roadmap.md`) cez súradnice systému |
 | 10 | Rasové prízvuky (Floran „sss“, Glitch „Konštatovanie:“) ako vanilla? | voliteľné v G3: kľúč `gossip.lead.<species>.<v>`, iba úvod vety, fakt ostáva rovnaký |
 | 11 | Perzistovať anti-repetíciu medzi sedeniami? | nie; ring za session stačí, ušetrí property |
