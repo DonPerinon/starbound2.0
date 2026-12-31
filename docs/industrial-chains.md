@@ -547,8 +547,8 @@ Pre hrudník T3: 950 / (3 200 × 0,2) = **1,48**, teda slučka na tej istej stan
 
 | Riziko | Ochrana |
 |---|---|
-| Výstup zdražie, vstupy zlacnejú na tej istej stanici | strop: `M_o ≤ M_in_w × max(1, safe_ratio) × guard` (0,9), kde `M_in_w` = vážený priemer `M` vstupov; uplatní sa ako modifikátor `chain_cap` s dôvodom „strop reťazca“ |
-| Recepty, kde FU sama dovolí zisk (`safe_ratio < 1`) | náš strop nedovolí rozšíriť maržu (`M_o ≤ M_in_w`); generátor ich vypíše v `--report`, FU balans nemeníme |
+| Výstup zdražie, vstupy zlacnejú na tej istej stanici | strop: `M_o ≤ M_in_w × max(headroom, safe_ratio × guard)` (guard 0,9), kde `M_in_w` = vážený priemer `M` vstupov; `headroom` = `1 + min_headroom` (0,25), pri `safe_ratio ≥ 1` najviac `safe_ratio` (bod zvratu); uplatní sa ako modifikátor `chain_cap` s dôvodom „strop reťazca“ |
+| Recepty, kde FU sama dovolí zisk (`safe_ratio < 1`) | zisk dáva už FU, strop `M_in_w` by iba zmrazil vlastný nedostatok výrobku; výrobok smie nad vstupy najviac o `min_headroom` (25 %). Generátor ich vypíše v `--report`, FU balans nemeníme |
 | Hráč pumpuje cenu vstupu nákupom, aby zdražil výrobok | player pressure a jitter vstupu sa do reťazca nepočítajú; posun dostupnosti od hráča prejde až na druhý deň a s útlmom 0,5; property test: strata z dumpingu/nákupu > zisk z výrobku |
 | Rozklad (uncrafting) lacného výrobku na drahé vstupy | odvodený uzol nikdy neklesne pod `derived_min` (0,85) a vstupy nad `chain_max`; pri výkupe 0,2× je spätná slučka nerentabilná; generátor vypíše recepty bez `nouncrafting` s pomerom `q_o × base_o × buy / Σ q_i × base_i × sell < 1,5` |
 | Vnútrodenná slučka | oneskorenie 1 deň (5.1) |
@@ -667,4 +667,23 @@ Neskôr (v1.0+) môže reťazec bežať v natívnej simulácii F6 spolu s denný
   6. Blok Reťazec nie je pod dôvodmi, ale za prepínačom (v detaile nie je miesto na oboje); odvodený hotový výrobok v ňom zatiaľ nie je (I3).
   7. Texty dôvodu vstupu sú v kľúčoch `chain.reason` / `chain.reasonCause`; `reason.chain_input` je iba krátky názov.
 - **Balans** (`sb2_balance_test.lua`, 4 galaxie × 60 dní, 8 a 30 staníc): podiel dvojíc stanica × kategória pod 0,35 priemer 4,2 % / 3,5 %, najhoršie 8,9 % / 4,3 % (pred zmenou 3,1 % / 3,75 %, najhoršie 10,4 % / 5,0 %); rez výroby pod 50 % na 8,6 % / 4,5 % dní staníc; straty konvojov 7,9 % / 8,0 % (pred zmenou 3,3 % / 7,4 %, hranica testu 8 % je tesná).
+- **Doladenie 2026-12-31** (32 galaxií × 60 dní, `M_in_w` strop a exporty vyššie):
+  1. Nárast strát aj časť nárastu nedostatku spôsobila nová kategória `crafting_material`: stanica dostávala 2 exporty zo 7 namiesto zo 6, exporterov potravín ubudlo, pribudli hlad, blokády a vojny. Rez výroby ani `draw` na straty vplyv nemali. Kategória je teraz bonusový export (`export_bonus_categories` v `sb2_trade_flow.config`, šanca 0,3, navyše k 2 slotom); uložené galaxie ju raz doplnia prideleným staniciam; bez jediného exportera sa nespotrebúva.
+  2. Riziko konvojov: `war_risk` 0,12 -> 0,07, `blockade_risk` 0,15 -> 0,09.
+  3. Strop reťazca: nový `anti_exploit.min_headroom` 0,25 (8.4), 8 tesných receptov môže zdražieť.
+
+| 32 galaxií × 60 dní | pred reťazcami | po I1 | po doladení |
+|---|---|---|---|
+| 8 staníc: nedostatok deň 30/60, priemer / najhoršie | 6,8 / 29,2 % | 6,7 / 33,9 % | 7,3 / 33,9 % |
+| 8 staníc: nedostatok, všetky dni 10–60 | 14,6 % | 18,4 % | 14,7 % |
+| 8 staníc: straty konvojov | 7,4 % | 8,0 % | 4,1 % |
+| 8 staníc: rez výroby pod 50 % (stanico-dni) | – | 11,5 % | 11,2 % |
+| 8 staníc: vojny na galaxiu / medián prvej vojny | 2,9 / deň 5 | 3,4 / deň 5 | 2,9 / deň 5 |
+| 30 staníc: nedostatok deň 30/60, priemer / najhoršie | 3,3 / 10,6 % | 4,0 / 12,4 % | 3,1 / 11,9 % |
+| 30 staníc: nedostatok, všetky dni 10–60 | 6,8 % | 9,0 % | 6,6 % |
+| 30 staníc: straty konvojov | 7,2 % | 7,5 % | 4,6 % |
+| 30 staníc: rez výroby pod 50 % | – | 4,8 % | 4,3 % |
+| 30 staníc: vojny na galaxiu / medián prvej vojny | 3,9 / deň 5 | 4,6 / deň 5 | 4,1 / deň 5 |
+
+- **Nesplnené:** cieľ „nedostatok ≤ 5 % pri 8 staniciach“ na 32 galaxiách nespĺňa ani ekonomika pred reťazcami. Vzorka dní 30 a 60 je okrem toho nespoľahlivá (vojny sú cyklické, priemer všetkých dní je dvojnásobný). Spotreba potravín 0,17 -> 0,15 dá ~5,0 %, ale menej vojen a neprejdú testy rytmu vojny; rozhodnutie autora.
 - **Ďalej:** I2 (materializácia podľa roly, zvyšných ~51 položiek, tlačidlo filtra), I3 (odvodené uzly v merchant hooku). `KI-031`: hranicu 5 % zo sekcie 5.4 nespĺňala ani ekonomika pred reťazcami, test drží 20 %.

@@ -18,6 +18,11 @@ local emit = require("sb2_event_emit")
 local i18n = require("sb2_i18n")
 
 local unpack = unpack or table.unpack
+-- the mechanics below are tested with fixed risk numbers, not with the tuned values of the shipped config
+do
+  local r = SB2_TEST_CONFIGS["/configs/sb2_escort.config"].risk
+  r.war_risk, r.blockade_risk = 0.12, 0.15
+end
 local cfg = risk.loadConfig()
 
 local function eq(a, b)

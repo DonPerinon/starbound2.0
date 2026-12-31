@@ -166,7 +166,7 @@ There is no market config file yet. What exists:
 |---|---|---|
 | Station id | `sb2_market` object parameter `sb2_station_id` (string); else derived from `world.id()`. Characters outside `[A-Za-z0-9_-]` become `_`. | Yes: place the object with a parameter, or ship an object that sets it. One station = one world in v0.1. |
 | System key | `system_<x>_<y>_<z>` from celestial coordinates (`sb2_station.systemKey`). | Fixed format. |
-| Station record in universe state | `world_coords`, `system_key`, `home_race`, `exports` (list of categories), `export_items` (category -> list of item ids), passed to `sb2_trade_flow.registerStation`. | **Wired** (M7, PR #14): a registration without `exports` gets 2 categories assigned deterministically from the world seed (`sb2_trade_flow.assignExports`, `exports_source = "assigned"`); explicit exports are kept (`"explicit"`). There is no JSON source for per-station exports yet. |
+| Station record in universe state | `world_coords`, `system_key`, `home_race`, `exports` (list of categories), `export_items` (category -> list of item ids), passed to `sb2_trade_flow.registerStation`. | **Wired** (M7, PR #14): a registration without `exports` gets 2 categories (plus each `export_bonus_categories` entry by its chance) assigned deterministically from the world seed (`sb2_trade_flow.assignExports`, `exports_source = "assigned"`); explicit exports are kept (`"explicit"`). There is no JSON source for per-station exports yet. |
 | `station_specialization` local modifier | Always `1.0` in `sb2_market_state.ensureItem`. | **Not wired**: nothing sets it yet. |
 | Base price | Passed in by the caller (merchant hook, M6). SB2 never rewrites FU prices. | Not configurable in SB2. |
 

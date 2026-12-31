@@ -769,6 +769,13 @@ function sb2_trade_flow.runDays(universe, target_day, ctx)
 end
 
 -- Public API (stable)
+-- Hod bonusovej exportnej kategorie (cfg.export_bonus_categories): rovnaky pre novu registraciu aj pre
+-- jednorazove doplnenie do ulozenej galaxie (sb2_host_core).
+function sb2_trade_flow.hasBonusExport(world_seed, station_id, category, chance)
+  return _mixedPrng(sb2_prng.hash(world_seed, "exports_bonus", station_id, category)):next() < chance
+end
+
+-- Public API (stable)
 -- Deterministicke priradenie exportnych kategorii stanici (M7): bez toho by kazda stanica
 -- exportovala rovnaku kategoriu (default) a scheduler by nenasiel ziadnu trasu (ciel nesmie
 -- exportovat kategoriu konvoja). Vstup: world_seed, station_id, zoznam kategorii, pocet.
@@ -800,7 +807,7 @@ function sb2_trade_flow.assignExports(world_seed, station_id, categories, count,
   local out = {}
   for i = 1, n do out[i] = pool[i] end
   for i = 1, #extra do
-    if _mixedPrng(sb2_prng.hash(world_seed, "exports_bonus", station_id, extra[i])):next() < bonus[extra[i]] then
+    if sb2_trade_flow.hasBonusExport(world_seed, station_id, extra[i], bonus[extra[i]]) then
       out[#out + 1] = extra[i]
     end
   end

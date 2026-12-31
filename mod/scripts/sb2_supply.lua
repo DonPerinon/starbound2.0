@@ -233,7 +233,7 @@ end
 -- Public API (stable)
 -- One economic day of one station. `flows` = universe.trade_flows; convoys count once
 -- (arrive_day / depart_day in (rec.supply_day, day]). Idempotent per day.
-function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_magnitude, cfg, chain_rules)
+function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_magnitude, cfg, chain_rules, dormant)
   if rec.supply_day ~= nil and rec.supply_day >= day then return false end
   local since = rec.supply_day or (day - 1)
   local exports = {}
@@ -261,11 +261,11 @@ function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_mag
     local a = 1 + ((rec.availability[category] or 1.0) - 1) * cfg.recovery_factor
     if exports[category] then
       a = a + (row and row.production or cfg.default_production) * (ratio[category] or 1)
-    else
+    elseif not (dormant and dormant[category]) then
       a = a - (row and row.consumption or cfg.default_consumption)
       if blockaded then a = a - cfg.blockade_drain end
     end
-    a = sb2_util.clamp(a + (convoy[category] or 0) - (draws[category] or 0), cfg.min_availability, cfg.max_availability)
+    a = sb2_util.clamp(a + (convoy[category] or 0) - (dormant and dormant[category] and 0 or draws[category] or 0), cfg.min_availability, cfg.max_availability)
     rec.availability[category] = a
     local offset = rec.player_stock and rec.player_stock[category]
     if offset ~= nil then
@@ -282,10 +282,18 @@ end
 -- All known stations for day `day`. ctx = sb2_economy_day ctx (supply_cfg, tags, tfcfg, factions).
 function sb2_supply.universeDay(universe, faction_state, day, ctx)
   local categories = sb2_util.sortedKeys(ctx.tags.category_defaults)
+  -- bonusova kategoria bez jedineho exportera v galaxii je neutralna (ziadny odber), inak by
+  -- ostala v trvalom nedostatku: konvoje vychadzaju iba z exporterov
+  local dormant = {}
+  for category in pairs(ctx.tfcfg.export_bonus_categories or {}) do dormant[category] = true end
+  for i = 1, #universe.known_stations do
+    local exports = universe.known_stations[i].exports or {}
+    for k = 1, #exports do dormant[exports[k]] = nil end
+  end
   for i = 1, #universe.known_stations do
     local rec = universe.known_stations[i]
     sb2_supply.stepStation(rec, categories, day, universe.trade_flows,
-      _blockaded(rec, faction_state, day, ctx.factions), ctx.tfcfg.base_magnitude, ctx.supply_cfg, ctx.chain_rules)
+      _blockaded(rec, faction_state, day, ctx.factions), ctx.tfcfg.base_magnitude, ctx.supply_cfg, ctx.chain_rules, dormant)
   end
 end
 

@@ -216,6 +216,49 @@ t.check(legacy_ok, "legacy default exports are reassigned on init")
 t.check(hz2.universe.known_stations[6].exports_source == "explicit" and hz2.universe.known_stations[6].exports[1] == "medicine",
   "non-default legacy exports are kept as explicit")
 
+-- galaxia ulozena pred kategoriou crafting_material: raz sa doplni prideleným staniciam
+do
+  local inner = storage.newMemoryBackend()
+  local backend = storage.newUniverseBackend(inner)
+  local function open()
+    local h = core.new({ backend = backend, ctx = ctx, cfg = cfg, log = function(m) logs[#logs + 1] = m end,
+      make_seed = function() return "seedP" end, make_uid = function() return "uid00004" end })
+    h:init()
+    return h
+  end
+  local old = open()
+  for i = 1, 20 do old:registerStation({ station_id = "world_p" .. i }) end
+  old:registerStation({ station_id = "world_pex", info = { exports = { "medicine" } } })
+  -- stav spred chains: ziadny exporter novej kategorie, ziadny zaznam o doplneni
+  for _, rec in ipairs(old.universe.known_stations) do
+    for k = #rec.exports, 1, -1 do
+      if rec.exports[k] == "crafting_material" then table.remove(rec.exports, k) end
+    end
+  end
+  old.universe.export_bonus_applied = nil
+  old.dirty.stations, old.dirty.core = true, true
+  old:flush()
+  local function exporters(h)
+    local out = {}
+    for _, rec in ipairs(h.universe.known_stations) do
+      if table.concat(rec.exports, "+"):find("crafting_material", 1, true) then out[#out + 1] = rec.station_id end
+    end
+    return table.concat(out, ",")
+  end
+  local first = open()
+  local added = exporters(first)
+  t.check(added ~= "" and not added:find("world_pex", 1, true), "old save gets exporters of the new category (" .. added .. ")")
+  t.check(first.universe.export_bonus_applied.crafting_material == true, "the reconcile is recorded")
+  local rec = first.universe.known_stations[1]
+  for k = #rec.exports, 1, -1 do
+    if rec.exports[k] == "crafting_material" then table.remove(rec.exports, k) end
+  end
+  first.dirty.stations = true
+  first:flush()
+  local before = exporters(first)
+  t.check(exporters(open()) == before, "the reconcile runs only once")
+end
+
 -- stropy: max_departures_per_day, max_active_convoys, inbox
 local function bigWorld(count, seed)
   local lg = {}
