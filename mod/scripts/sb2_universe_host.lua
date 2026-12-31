@@ -61,6 +61,8 @@ sb2_universe_host.HOST_ACTIVE_KEY = "host_active"
 sb2_universe_host.SERVER_INFO_KEY = "universe_server"
 -- kluc v storage/starbound.config (marker, nezavisly od mod storage)
 sb2_universe_host.MARKER_CONFIG_KEY = "sb2_universe_marker"
+-- marker vlastneho storage dennika udalosti (poskodeny subor sa nacita ako prazdny = fail closed)
+sb2_universe_host.HISTORY_MARKER_CONFIG_KEY = "sb2_history_marker"
 
 local UniverseHost = {}
 UniverseHost.__index = UniverseHost
@@ -68,7 +70,7 @@ UniverseHost.__index = UniverseHost
 -- Public API (stable)
 -- Marker nad root.get/setConfiguration (OSB). `api` = { get, set } iba pre testy.
 -- Zapis sa preskoci, ak je hodnota rovnaka (backend ho vola pri kazdom save).
-function sb2_universe_host.newConfigMarker(api)
+function sb2_universe_host.newConfigMarker(api, config_key)
   if api == nil then
     sb2_util.require(type(root) == "table" and type(root.getConfiguration) == "function"
       and type(root.setConfiguration) == "function",
@@ -79,7 +81,7 @@ function sb2_universe_host.newConfigMarker(api)
       set = function(k, v) root.setConfiguration(k, v) end,
     }
   end
-  local key = sb2_universe_host.MARKER_CONFIG_KEY
+  local key = config_key or sb2_universe_host.MARKER_CONFIG_KEY
   local last = nil
   return {
     get = function() return api.get(key) end,
@@ -784,7 +786,8 @@ local function engineHistory(inner, ecfg)
     local sep, why = store.probeSeparate(engineMainKeys)
     if sep then
       engineLog("[SB2_UNIVERSE] event log storage: OWN 4 MiB (mod starbound-2.0-history, probe: separate from the main mod storage)", "info")
-      local backend = sb2_storage.newModStorageBackend({ api = store.api(), marker = false, log = engineLog,
+      local backend = sb2_storage.newModStorageBackend({ api = store.api(),
+        marker = sb2_universe_host.newConfigMarker(nil, sb2_universe_host.HISTORY_MARKER_CONFIG_KEY), log = engineLog,
         soft_limit_bytes = ecfg.own.soft_limit_bytes })
       return backend, "own", ecfg.own, nil
     end

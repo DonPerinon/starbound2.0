@@ -474,4 +474,34 @@ local draft = br.buildDraft({ event = { p = { boss = "b", level = 3, context = "
 t.check(draft.p.system == "system_1_2_3" and #draft.sub == 4 and draft.sub[1] == "sys:system_1_2_3" and draft.d == 7,
   "draft: system key, at most 4 subjects")
 
+-- review 2: pri plnom ulozisku sa najprv uvolnia segmenty, na ktore novy manifest neodkazuje
+do
+  local bf = newBackend()
+  local Lf = newLog(bf)
+  for i = 1, 60 do Lf:setDay(i); Lf:append(filler(i)) end
+  Lf:flush()
+  bf.mem.save("sb2_event_log__seg_900", { events = {} })
+  local Lg = newLog(bf)  -- osirely kluc sa naplanuje na zmazanie
+  local plain_save = bf.save
+  bf.save = function(k, v)
+    if bf.load("sb2_event_log__seg_900") ~= nil then error("P0: mod storage would exceed 4194304 bytes", 0) end
+    plain_save(k, v)
+  end
+  Lg:append(filler(61))
+  t.check(Lg:flush() == true and Lg:isEnabled(), "full storage: flush frees unreferenced keys first and keeps the log")
+  t.check(bf.load("sb2_event_log__seg_900") == nil and newLog(bf):count() == Lg:count(), "new data is written")
+end
+-- review 2: admin reset odomkne vlastne storage zamknute markerom
+do
+  local br = newBackend()
+  local locked = true
+  local load, keys = br.load, br.keys
+  br.load = function(k) if locked then error("P0: mod storage is empty but state existed before", 0) end return load(k) end
+  br.keys = function() if locked then error("P0: locked", 0) end return keys() end
+  br.resetMarker = function() locked = false end
+  local Lr, okr = newLog(br)
+  t.check(okr == false and not Lr:isEnabled() and br.saves == 0, "lost history file: log disabled, nothing written")
+  t.check(Lr:reset(5, "u1") and Lr:isEnabled(), "admin reset unlocks and starts a new log")
+end
+
 t.finish()

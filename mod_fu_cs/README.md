@@ -105,6 +105,10 @@ iná hodnota = varovanie v logu a angličtina. Zmena platí po reštarte hry. Na
 „Jazyk“/„Language“ (pane `interface/sb2_fu_cs_language/`, ručne udržiavaný, `build_patches.py` ho nemaže). Patch build
 nastavenie ignoruje. Podrobnosti: `docs/fu-translation-cs.md` 9.2.
 
+**Co-op: všetci musia mať rovnaký jazyk v tlačidle „Jazyk“** (teda rovnaké `sb2Language`, platí aj pre hostiteľa a
+server). Jazyk mení obsah assetov v pamäti, takže rozdielne nastavenie dá iný asset digest a hostiteľ pripojenie
+odmietne (svet hosťovaný klientom nedovoľuje nezhodu assetov). Po zmene jazyka hru reštartujte (KI-022).
+
 ## Ručne udržiavané: texty z enginu forku (`sb2_strings.config.patch`)
 
 Engine forku (OpenStarbound PR #8) berie 25 textov, ktoré boli napevno v C++ (rarita v tooltipe, 1/2-ruční,

@@ -35,7 +35,7 @@ sb2_bounty_host.ERR_BAD_REQUEST = "bounty.error.bad_request"
 
 -- Internal
 local function _log(self, msg, level) self.env.log("[SB2_BOUNTY] " .. msg, level) end
-local function _short(s, n) return tostring(s):sub(1, n or 64) end
+local function _short(s, n) return sb2_util.truncateUtf8(tostring(s), n or 64) end
 
 -- Public API (stable)
 -- env = { inner = backend s load/save(key), cfg = sb2_bounty_config (validovany), fcfg = sb2_factions.config,

@@ -58,5 +58,30 @@ function sb2_util.sortedKeys(tbl)
   return keys
 end
 
+-- Public API (stable)
+-- true ak tabulka ma iba kluce 1..n bez dier (prazdna tiez). Engine uklada take ako JSON pole.
+function sb2_util.isSequence(tbl)
+  if type(tbl) ~= "table" then return false end
+  local n = sb2_util.count(tbl)
+  for i = 1, n do
+    if tbl[i] == nil then return false end
+  end
+  return true
+end
+
+-- Public API (stable)
+-- Skrati retazec na najviac `max` bajtov bez rozseknutia UTF-8 znaku (mena s diakritikou).
+function sb2_util.truncateUtf8(s, max)
+  if #s <= max then return s end
+  local cut = max
+  -- bajt za rezom je pokracovanie znaku (10xxxxxx) = rez ide cez znak, posun sa pred jeho prvy bajt
+  while cut > 0 do
+    local b = string.byte(s, cut + 1)
+    if b < 128 or b >= 192 then break end
+    cut = cut - 1
+  end
+  return s:sub(1, cut)
+end
+
 _G["sb2_util"] = sb2_util
 return sb2_util

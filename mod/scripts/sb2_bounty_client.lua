@@ -36,6 +36,7 @@ local last_signature = nil  -- signatura kluov newBountyEvents pri poslednom sca
 local inflight = nil        -- { report_id, status, promise }
 local due = {}              -- report_id..status -> cas (s) najskor dalsieho pokusu v tejto session
 local now = 0
+local next_check = 0        -- cas (s), do ktoreho sendStep property vobec necita
 
 -- Internal
 local function _log(msg, level)
@@ -97,7 +98,10 @@ local function _loadState()
 end
 
 -- Internal
-local function _saveState(ps) player.setProperty(sb2_bounty_client.PLAYER_PROPERTY, ps) end
+local function _saveState(ps)
+  player.setProperty(sb2_bounty_client.PLAYER_PROPERTY, ps)
+  next_check = 0
+end
 
 -- Internal: signatura mnoziny klucov (poradie nezavisle), bez alokacie pre prazdnu tabulku
 local function _signature(events)
@@ -217,6 +221,9 @@ function sb2_bounty_client.sendStep(dt, notify)
     _saveState(ps)
     return
   end
+  -- citanie property kopiruje cely stav: iba raz za poll interval (outbox moze plnit aj iny kontext, napr. quest)
+  if now < next_check then return end
+  next_check = now + cfg.watch.poll_interval_seconds
   local ps = _loadState()
   if ps == nil or #ps.outbox == 0 then return end
   for i = 1, #ps.outbox do
@@ -240,7 +247,7 @@ end
 -- Public API (stable)
 -- Iba pre testy: vynuluje stav modulu (cfg, signatura, rozpracovany request).
 function sb2_bounty_client.reset()
-  cfg, disabled, last_signature, inflight, due, now = nil, nil, nil, nil, {}, 0
+  cfg, disabled, last_signature, inflight, due, now, next_check = nil, nil, nil, nil, {}, 0, 0
 end
 
 _G["sb2_bounty_client"] = sb2_bounty_client

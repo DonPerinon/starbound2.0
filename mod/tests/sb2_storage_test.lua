@@ -367,4 +367,33 @@ do
 end
 
 m.reset()
+-- review 2: checksum sa pocita z tvaru, ktory prezije reload (engine: diery / zmiesane kluce = objekt)
+do
+  local fp = storage.fingerprint
+  t.check(fp({ [5] = "a" }) == fp({ ["5"] = "a" }), "sparse number keys fingerprint like the reloaded object")
+  t.check(fp({ [1] = "a", x = 2 }) == fp({ ["1"] = "a", x = 2 }), "mixed keys fingerprint like the reloaded object")
+  t.check(fp({ [1] = "a", [3] = "c" }) == fp(storage.normalizeLoaded({ ["1"] = "a", ["3"] = "c" })), "list with a hole")
+  t.check(fp({ "a", "b" }) == fp(storage.normalizeLoaded({ ["1"] = "a", ["2"] = "b" })), "sequence stays a sequence")
+  local nan = 0 / 0
+  t.expectError(function() storage.checkSaveable({ a = { b = nan } }, "k") end, "non-finite", "NaN is refused")
+  t.expectError(function() storage.checkSaveable({ math.huge }) end, "non-finite", "inf is refused")
+  t.expectError(function() storage.checkSaveable({ [1] = "a", ["1"] = "b" }) end, "colliding", "keys 1 and \"1\" are refused")
+  local mem = storage.newMemoryBackend()
+  local sec = storage.newUniverseBackend(mem)
+  t.expectError(function() sec.save("sb2_economy_global", { schema_version = 1, known_stations = {}, clock = -math.huge }) end,
+    "non-finite", "sectioned save refuses inf in core")
+  t.check(mem.load("sb2_economy_global") == nil and #mem.keys() == 0, "nothing was written")
+  local util = require("sb2_util")
+  t.check(util.truncateUtf8("ab\195\161c", 3) == "ab" and util.truncateUtf8("ab\195\161c", 4) == "ab\195\161",
+    "truncation never splits a UTF-8 character")
+  t.check(util.truncateUtf8("abc", 8) == "abc" and util.truncateUtf8("\226\130\172", 2) == "", "short and too small limits")
+  local proto = require("sb2_host_protocol")
+  t.expectError(function() proto.validateStationInfo({ world_coords = { 1, 2, 3, [5] = 1 } }) end, "world_coords",
+    "world_coords with a hole is rejected")
+  t.expectError(function() proto.validateStationInfo({ exports = { "ore", [3] = "food" } }) end, "exports", "exports with a hole")
+  t.expectError(function() proto.validateStationInfo({ export_items = { ore = { [2] = "x" } } }) end, "export_items",
+    "export_items with a hole")
+  t.check(proto.validateStationInfo({ world_coords = { 1, 2, 3 }, export_items = { ore = { "a" } } }), "valid info passes")
+end
+
 t.finish()

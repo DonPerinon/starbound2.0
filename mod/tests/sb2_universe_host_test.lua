@@ -386,4 +386,17 @@ do
   universe = saved_universe
 end
 
+-- review 2: dennik ma vlastny marker (nezavisly kluc), takze poskodeny subor historie = P0, nie ticha nova historia
+do
+  local cells = {}
+  local mapi = { get = function(k) return cells[k] end, set = function(k, v) cells[k] = v end }
+  local hm = host_mod.newConfigMarker(mapi, host_mod.HISTORY_MARKER_CONFIG_KEY)
+  hm.set({ schema_version = 1, had_state = true, backend = "mod_storage" })
+  t.check(cells["sb2_history_marker"] ~= nil and cells[host_mod.MARKER_CONFIG_KEY] == nil, "history marker has its own key")
+  local data = {}
+  local api = { get = function(k) return data[k] end, set = function(k, v) data[k] = v end, keys = function() return {} end }
+  local hb = storage.newModStorageBackend({ api = api, marker = hm, log = function() end, allow_client = true })
+  t.expectError(function() hb.load("sb2_event_log") end, "P0", "empty history storage with a marker fails closed")
+end
+
 t.finish()

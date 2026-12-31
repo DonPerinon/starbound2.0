@@ -115,7 +115,11 @@ Priebeh privolania (beta logika + naše pravidlá):
 
 Prečo objekt a nie spotrebný item: beta to tak mala, je to čitateľné (vidíš, kde boss príde), a FU má rovnaké objekty ako rekvizity. Pozor na hustotu: objekt nie je `printable` (žiadne kopírovanie 3D tlačiarňou FU).
 
-**Žiadny cooldown sveta navyše**: obmedzenie farmenia je cena receptu a 1 aktívny súboj na svet (ako vanilla/Terraria summony). Ak playtest ukáže farmenie, pridá sa `world_cooldown_minutes` (config, default 0).
+**Cooldown sveta je predvolene vypnutý**: obmedzenie farmenia je cena receptu a 1 aktívny súboj na svet (ako vanilla/Terraria summony). Ak playtest ukáže farmenie, nastaví sa `limits.world_cooldown_minutes` (default 0); po porazení aj úteku bossa sa na svete ďalší neprivolá, kým neuplynie (`boss.refuse.cooldown`).
+
+**Spawn bossa**: telo bossa (collision poly monster typu) sa musí zmestiť na `spawn_offset`, prípadne až o `limits.spawn_search_tiles` dlaždíc vyššie, inak `boss.refuse.no_sky`. Oltár sa ničí cez `object.smash(true)` (nič z neho nevypadne). Potvrdiť privolanie môže iba hráč, ktorý ho začal.
+
+**Porážka bossa**: world death hook (fork F12) pošle smrť entity encounteru správou `encounter.death_message`; 1 Hz sledovanie ostáva ako záloha. Smrť spôsobená despawnom pri úteku sa nepočíta. Encounter po spawne nastaví bossovi `monster.setUniqueId` (engine `params.uniqueId` ignoruje).
 
 ### 3.2 Bossovia viazaní na systémy
 
@@ -229,7 +233,7 @@ Konvencie projektu: `schema_version` v každom perzistentnom JSON, správy majú
   "enabled": true,
   "limits": { "max_active_per_world": 1, "monitor_interval_seconds": 1.0, "arena_radius": 60, "leash_radius": 90,
               "leash_seconds": 60, "max_duration_seconds": 900, "colony_guard_radius": 40, "defeat_health_epsilon": 0.02,
-              "world_cooldown_minutes": 0 },
+              "world_cooldown_minutes": 0, "spawn_search_tiles": 8 },
   "coop": { "hp_per_extra_player": 0.5, "max_players_counted": 4, "max_reward_rolls": 4 },
   "bosses": {
     "dreadwing": {

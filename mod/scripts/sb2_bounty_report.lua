@@ -34,7 +34,7 @@ local SOURCES = { vanilla = true, sb2 = true }
 local VANILLA_STATUS = { Captured = "captured", Failed = "failed" }
 
 -- Internal
-local function _short(v, n) return tostring(v):sub(1, n or 64) end
+local function _short(v, n) return sb2_util.truncateUtf8(tostring(v), n or 64) end
 
 -- Public API (stable)
 -- Hracsky stav `sb2_bounty_player` (4.5).

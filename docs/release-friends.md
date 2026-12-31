@@ -71,6 +71,8 @@ Server sa Steamu na Workshop nepýta (UGC načítava iba klient, `StarClientAppl
 - [ ] V `logs\starbound.log`: `Detected asset source named 'base'` z cesty Steamu, `opensb`, `starbound-2.0`,
       `starbound-2.0-fu-cs`, FU z Workshopu, `[SB2_FU_CS] onLoad` súhrn, žiadne `[Error]` so `sb2`.
 - [ ] Options menu má tlačidlo „Jazyk“; terminál trhu prepína EN/SK/CS.
+- [ ] Co-op: všetci (aj hostiteľ/server) musia mať rovnaký jazyk v tlačidle „Jazyk“, inak hostiteľ pripojenie odmietne
+      (nezhoda assetov, KI-022); je to aj v návode v balíku.
 - [ ] Co-op: druhý počítač (alebo kamarát) sa pripojí cez Steam „Join Game“ aj cez `START_SERVER.bat` + Join Server.
 - [ ] Na čistom Windows 11 skúsiť, či Smart App Control blokuje `SDL3.dll` (README-sb2.md forku: blokoval).
 

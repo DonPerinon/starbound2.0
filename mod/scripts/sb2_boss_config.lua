@@ -98,7 +98,9 @@ function sb2_boss_config.validate(cfg)
   _req(cfg.enabled == true or cfg.enabled == false, "enabled", "must be boolean")
   _checkNums(cfg.limits, "limits", { "max_active_per_world", "monitor_interval_seconds", "arena_radius", "leash_radius",
     "leash_seconds", "max_duration_seconds", "colony_guard_radius", "defeat_health_epsilon", "confirm_window_seconds",
-    "language_wait_seconds", "world_cooldown_minutes", "max_participants" })
+    "language_wait_seconds", "world_cooldown_minutes", "spawn_search_tiles", "max_participants" })
+  _req(cfg.limits.spawn_search_tiles == math.floor(cfg.limits.spawn_search_tiles), "limits.spawn_search_tiles",
+    "must be a whole number")
   _req(cfg.limits.monitor_interval_seconds > 0, "limits.monitor_interval_seconds", "must be > 0")
   _req(cfg.limits.max_active_per_world == 1, "limits.max_active_per_world", "only 1 is supported in v0.5")
   _req(cfg.limits.leash_radius >= cfg.limits.arena_radius, "limits.leash_radius", "must be >= arena_radius")
@@ -118,7 +120,7 @@ function sb2_boss_config.validate(cfg)
   for _, n in ipairs({ "language", "radio", "music", "report" }) do _req(_isStr(m[n]), "messages." .. n, "must be a non-empty string") end
   local e = cfg.encounter
   _req(type(e) == "table", "encounter", "must be an object")
-  for _, n in ipairs({ "stagehand_type", "marker_type", "marker_die_message", "despawn_effect" }) do _req(_isStr(e[n]), "encounter." .. n, "must be a non-empty string") end
+  for _, n in ipairs({ "stagehand_type", "marker_type", "marker_die_message", "despawn_effect", "death_message" }) do _req(_isStr(e[n]), "encounter." .. n, "must be a non-empty string") end
   _checkPair(e.start_projectile_offset, "encounter.start_projectile_offset", false)
   _req(type(cfg.contexts) == "table", "contexts", "must be an object")
   for k, c in pairs(cfg.contexts) do

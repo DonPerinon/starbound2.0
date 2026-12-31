@@ -39,6 +39,7 @@ local known = {}          -- entity id hraca -> true (uz dostal hudbu / meno zap
 local clock = 0
 local accum = 0
 local finished = nil      -- { outcome, t } po skonceni (cakanie na flush sprav)
+local despawning = false  -- boss sa odstranuje (monsterdespawn = health 0 = smrt), nie je to porazka
 
 -- Internal
 local function _log(msg, level)
@@ -113,11 +114,12 @@ local function _report(outcome)
 end
 
 -- Internal: uprace stav sveta, ak patri nam (poskodeny stav sa nikdy neprepisuje)
-local function _clearState()
+local function _clearState(outcome)
   local ok, err = pcall(function()
     local kind, state = sb2_boss_logic.stateKind(world.getProperty(cfg.world.state_property))
     if kind == "active" and state.active.encounter_id == enc.encounter_id then
-      world.setProperty(cfg.world.state_property, sb2_boss_logic.makeState(math.max(state.seq, enc.seq), nil))
+      world.setProperty(cfg.world.state_property, sb2_boss_logic.makeState(math.max(state.seq, enc.seq), nil,
+        sb2_boss_logic.cooldownUntil(cfg, outcome, world.time()) or state.cooldown_until))
     elseif kind == "corrupt" then
       _log("world state is corrupt, left untouched", "error")
     end
@@ -134,6 +136,7 @@ local function _finish(outcome)
     if world.entityExists(pid) and #def.music > 0 then _music(pid, false) end
   end
   if outcome == "fled" and boss_entity ~= nil and def.despawn_on_flee and world.entityExists(boss_entity) then
+    despawning = true
     pcall(world.callScriptedEntity, boss_entity, "status.addEphemeralEffect", cfg.encounter.despawn_effect)
   end
   for _, s in ipairs(def.support_stagehands) do
@@ -143,7 +146,7 @@ local function _finish(outcome)
   local rok, rerr = pcall(_report, outcome)
   if not rok then _log("report failed: " .. tostring(rerr), "error") end
   if outcome ~= "lost" then _sayAll("boss.outcome." .. outcome, { key = def.name_key }) end
-  _clearState()
+  _clearState(outcome)
   finished = { outcome = outcome, t = 0 }
 end
 
@@ -161,11 +164,30 @@ local function _start()
     _finish("lost")
     return
   end
+  -- fork Monster ignoruje params.uniqueId (nastavuje ho iba bossMonster.lua): bez tohto Bone Dragon nema unique
+  -- id, death hook ho neoznaci ako encounter a smrt sa zapise dvakrat
+  local uok, uerr = pcall(world.callScriptedEntity, boss_entity, "monster.setUniqueId", enc.entity_unique_id)
+  if not uok then _log("could not set the boss unique id: " .. tostring(uerr), "error") end
   last_pos = enc.spawn_position
   _noteParticipants(enc.origin)
   _sayAll("boss.started", { key = def.name_key }, enc.level, enc.counted_players, string.format("%.1f", enc.hp_mult))
   _log(string.format("encounter %s started boss=%s type=%s level=%d hp_mult=%.2f", enc.encounter_id, enc.boss_id, def.monster_type,
     enc.level, enc.hp_mult))
+end
+
+-- Internal: sprava od world death hooku (sb2_world_deaths): boss zomrel. Iba zo servera sveta, klient ju
+-- nevie podvrhnut. Vysledok "defeated" bez cakania na 1 Hz sledovanie (to ostava ako zaloha).
+local function _onEntityDeath(_, is_local, payload)
+  if not is_local or finished ~= nil or despawning then return false end
+  if type(payload) ~= "table" or payload.entity_unique_id ~= enc.entity_unique_id then return false end
+  local p = payload.position
+  if type(p) == "table" and type(p[1]) == "number" and type(p[2]) == "number" then last_pos = { p[1], p[2] } end
+  local ok, err = pcall(function()
+    _noteParticipants(last_pos or enc.spawn_position)
+    _finish("defeated")
+  end)
+  if not ok then _log("death handling failed: " .. tostring(err), "error") end
+  return ok
 end
 
 -- Internal: jeden krok sledovania (1 Hz)
@@ -210,6 +232,7 @@ function init()
     return
   end
   storage.sb2_started = true
+  message.setHandler(cfg.encounter.death_message, _onEntityDeath)
   _start()
 end
 

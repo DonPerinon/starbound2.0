@@ -216,4 +216,15 @@ h:uninit()
 local h2 = newHost()
 h2:init()
 t.check(h2:handleMessage(M.bossDeath, deepCopy(p)).duplicate == true, "dedupe survives a restart")
+-- review 2: smrt encounter entity sa povie encounteru (nepreposiela sa universe hostu)
+do
+  local bd = require("sb2_boss_death")
+  local reg = require("sb2_boss_registry")
+  local told, sent_n = {}, 0
+  local f = bd.newForwarder({ index = reg.load(), message = "m", log = function() end,
+    send = function() sent_n = sent_n + 1 end, notifyEncounter = function(ev) told[#told + 1] = ev.uniqueId end })
+  local ok = f:onDeath({ typeName = "dragonboss", entityType = "monster", uniqueId = "sb2_boss_4", worldId = "w" })
+  t.check(ok == false and sent_n == 0 and told[1] == "sb2_boss_4", "encounter death: stagehand notified, not logged twice")
+end
+
 t.finish()

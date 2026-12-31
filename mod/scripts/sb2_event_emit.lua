@@ -54,7 +54,7 @@ end
 
 -- Internal
 local function _round2(v) return math.floor(v * 100 + 0.5) / 100 end
-local function _short(s) return tostring(s):sub(1, 64) end
+local function _short(s) return sb2_util.truncateUtf8(tostring(s), 64) end
 local function _pair(a, b) if a < b then return a .. "|" .. b end return b .. "|" .. a end
 
 -- Internal: zoznam priciny bez dier (nil hodnoty sa vynechaju)

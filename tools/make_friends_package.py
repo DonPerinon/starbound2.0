@@ -358,6 +358,8 @@ Varianta B - vlastní server (běží i když hostitel nehraje):
 JAZYK
 - Překlad hry (FU + základní hra): Options (Nastavení) > tlačítko "Jazyk" > Čeština / English.
   Projeví se po restartu hry. Výchozí je čeština.
+- Ve společné hře musí mít všichni (i hostitel a server) stejný jazyk v tlačítku
+  "Jazyk", jinak hostitel připojení odmítne (nesedí assety). Po změně hru restartuj.
 - Texty Starbound 2.0 (terminál trhu, frakce): v terminálu tlačítko "Jazyk: ..."
   přepíná EN / SK / CS.
 - Překlad je pracovní verze (draft): chyby hlas autorovi, ideálně se screenshotem.
@@ -435,6 +437,8 @@ Varianta B - vlastný server (beží aj keď hostiteľ nehrá):
 JAZYK
 - Preklad hry (FU + základná hra) je český: Options (Nastavenia) > tlačidlo "Jazyk" >
   Čeština / English. Prejaví sa po reštarte hry. Predvolená je čeština.
+- V spoločnej hre musia mať všetci (aj hostiteľ a server) rovnaký jazyk v tlačidle
+  "Jazyk", inak hostiteľ pripojenie odmietne (nesedia assety). Po zmene hru reštartuj.
 - Texty Starbound 2.0 (terminál trhu, frakcie): v termináli tlačidlo "Jazyk: ..."
   prepína EN / SK / CS.
 - Preklad je pracovná verzia (draft): chyby hlás autorovi, ideálne so screenshotom.

@@ -83,8 +83,8 @@ end
 function sb2_trade_report.playerOf(summary)
   local p = type(summary) == "table" and summary.player or nil
   if type(p) ~= "table" or type(p.name) ~= "string" or #p.name == 0 then return nil end
-  local out = { name = p.name:sub(1, sb2_trade_report.MAX_NAME) }
-  if type(p.uuid) == "string" and #p.uuid > 0 then out.uuid = p.uuid:sub(1, sb2_trade_report.MAX_NAME) end
+  local out = { name = sb2_util.truncateUtf8(p.name, sb2_trade_report.MAX_NAME) }
+  if type(p.uuid) == "string" and #p.uuid > 0 then out.uuid = sb2_util.truncateUtf8(p.uuid, sb2_trade_report.MAX_NAME) end
   return out
 end
 

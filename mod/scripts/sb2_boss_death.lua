@@ -19,6 +19,7 @@ local function sb2_load(name)
 end
 
 local sb2_boss_registry = sb2_load("sb2_boss_registry")
+local sb2_util = sb2_load("sb2_util")
 
 local sb2_boss_death = {}
 
@@ -30,7 +31,7 @@ local MAX_ID = 96  -- ako sb2_boss_report
 -- Internal
 local function _str(v, max)
   if type(v) ~= "string" or v == "" then return nil end
-  return v:sub(1, max)
+  return sb2_util.truncateUtf8(v, max)
 end
 local function _num(v) return type(v) == "number" and v == v and v > -1e9 and v < 1e9 and v or nil end
 
@@ -59,7 +60,7 @@ function sb2_boss_death.reportId(payload)
     key = string.format("death:%s:%s:%s:%d", payload.world_id, tostring(payload.entity_id or "?"), payload.type_name,
       math.floor(tonumber(payload.at) or 0))
   end
-  return key:sub(1, MAX_ID)
+  return sb2_util.truncateUtf8(key, MAX_ID)
 end
 
 -- Public API (stable)
@@ -90,6 +91,7 @@ Forwarder.__index = Forwarder
 
 -- Public API (stable)
 -- opts = { index (sb2_boss_registry.build), send(name, payload) -> promise|nil, message = UMSG.bossDeath,
+--   notifyEncounter(event) (volitelne: smrt entity summon encounteru, povie jeho stagehandu),
 --   worldId() -> string|nil, time() -> number|nil, threat() -> number|nil,
 --   players() -> { {id, name}, ... } (hraci na svete), nameOf(entity_id) -> string|nil,
 --   log(msg, level), retry_seconds = 15, max_attempts = 4 }
@@ -134,6 +136,10 @@ function Forwarder:onDeath(event)
   self.seen = self.seen + 1
   if sb2_boss_registry.isEncounterEntity(self.o.index, event.uniqueId) then
     self.skipped_encounter = self.skipped_encounter + 1  -- hlasi ho encounter sam (sb2.universe.bossReport)
+    if type(self.o.notifyEncounter) == "function" then
+      local ok, err = pcall(self.o.notifyEncounter, event)
+      if not ok then self.o.log("[SB2_DEATHS] encounter notification failed: " .. tostring(err), "error") end
+    end
     return false
   end
   local ok, err = pcall(function()

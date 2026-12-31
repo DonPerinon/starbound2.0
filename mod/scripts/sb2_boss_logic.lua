@@ -25,7 +25,7 @@ sb2_boss_logic.STATE_SCHEMA = 1
 sb2_boss_logic.REPORT_VERSION = 1
 -- Dovody odmietnutia = i18n kluce boss.refuse.<reason>
 sb2_boss_logic.REASONS = { "disabled", "unknown_boss", "boss_disabled", "not_planet", "no_combat", "bad_state", "fight_active",
-  "underground", "no_sky", "colony_near", "unavailable" }
+  "cooldown", "underground", "no_sky", "colony_near", "unavailable" }
 sb2_boss_logic.OUTCOMES = { "defeated", "escaped", "fled", "lost" }
 
 -- Public API (stable)
@@ -69,7 +69,7 @@ end
 
 -- Public API (stable)
 -- Rozhodnutie o privolani. facts = { terrestrial, no_combat, state_kind, underground, sky_clear, colony_near,
--- monster_available, players, threat }. Vrati { ok=false, reason } alebo { ok=true, plan }.
+-- monster_available, players, threat, cooldown_left (s) }. Vrati { ok=false, reason } alebo { ok=true, plan }.
 -- Poradie kontrol je pevne (prvy dovod vyhrava), aby bola odpoved cital'na a testovatelna.
 function sb2_boss_logic.evaluate(cfg, boss_id, facts)
   local def = cfg.bosses[boss_id]
@@ -80,6 +80,7 @@ function sb2_boss_logic.evaluate(cfg, boss_id, facts)
   if facts.no_combat == true then return { ok = false, reason = "no_combat" } end
   if facts.state_kind == "corrupt" then return { ok = false, reason = "bad_state" } end
   if facts.state_kind == "active" then return { ok = false, reason = "fight_active" } end
+  if (facts.cooldown_left or 0) > 0 then return { ok = false, reason = "cooldown" } end
   if facts.underground == true then return { ok = false, reason = "underground" } end
   if facts.sky_clear ~= true then return { ok = false, reason = "no_sky" } end
   if facts.colony_near == true then return { ok = false, reason = "colony_near" } end
@@ -192,9 +193,36 @@ function sb2_boss_logic.nextSeq(state)
 end
 
 -- Public API (stable)
--- Stav sveta: active = zaznam z activeRecord alebo nil (ziadny suboj).
-function sb2_boss_logic.makeState(seq, active)
-  return { schema_version = sb2_boss_logic.STATE_SCHEMA, seq = seq, active = active }
+-- Stav sveta: active = zaznam z activeRecord alebo nil (ziadny suboj). cooldown_until = world.time(), do ktoreho
+-- sa dalsi boss neprivola (limits.world_cooldown_minutes; nil = bez cooldownu).
+function sb2_boss_logic.makeState(seq, active, cooldown_until)
+  return { schema_version = sb2_boss_logic.STATE_SCHEMA, seq = seq, active = active, cooldown_until = cooldown_until }
+end
+
+-- Public API (stable)
+-- Cooldown sveta po suboji s vysledkom outcome: nil = ziadny (vypnuty config, "lost" = suboj neprebehol).
+function sb2_boss_logic.cooldownUntil(cfg, outcome, clock)
+  local minutes = cfg.limits.world_cooldown_minutes
+  if minutes <= 0 or outcome == "lost" or type(clock) ~= "number" then return nil end
+  return clock + minutes * 60
+end
+
+-- Public API (stable)
+-- Zostavajuce sekundy cooldownu sveta (0 = mozno privolat).
+function sb2_boss_logic.cooldownLeft(state, clock)
+  if type(state) ~= "table" or type(state.cooldown_until) ~= "number" or type(clock) ~= "number" then return 0 end
+  return math.max(0, state.cooldown_until - clock)
+end
+
+-- Public API (stable)
+-- Bod spawnu: prvy z base, base+1, ... base+search_tiles (hore), kde sa telo bossa (poly relativne k pozicii)
+-- nepretina s terenom. collides(poly, pos) -> bool (world.polyCollision). Nic nevyhovuje = nil.
+function sb2_boss_logic.findSpawn(poly, base, search_tiles, collides)
+  for dy = 0, search_tiles do
+    local pos = { base[1], base[2] + dy }
+    if not collides(poly, pos) then return pos end
+  end
+  return nil
 end
 
 -- Public API (stable)

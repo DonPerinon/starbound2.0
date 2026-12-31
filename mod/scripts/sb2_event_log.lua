@@ -1084,11 +1084,15 @@ local function _isLimitError(err) return tostring(err):find("would exceed", 1, t
 
 -- Public API (stable)
 -- Zapise zmenene segmenty a manifest (v tomto poradi), potom zmaze stare kluce. Vrati true/false.
+-- Poradie drzi atomickost: kym nie je zapisany novy manifest, stary ukazuje na existujuce kluce. Vynimka:
+-- ak zapis narazi na strop uloziska, najprv sa uvolnia kluce, na ktore novy manifest neodkazuje (inak by
+-- "nove + este nezmazane stare" prekrocilo 4 MiB a dennik by sa vypol). Pad medzi mazanim a manifestom
+-- necha stary manifest s chybajucim zahadzovanym segmentom: ten sa len oznaci ako poskodeny.
 -- Chyba zapisu: najprv zmensenie a jeden retry, potom vypnutie denniku (nikdy nezhodi ekonomiku).
 function Log:flush()
   if self.state ~= "ok" then return true end
   if not self.manifest_dirty and next(self.dirty) == nil and next(self.deletes) == nil then return true end
-  local ok, err = pcall(function()
+  local function writeAll()
     for _, key in ipairs(sb2_util.sortedKeys(self.dirty)) do
       local info = self.dirty[key]
       local events = _events(self, key, info.meta)
@@ -1104,7 +1108,21 @@ function Log:flush()
     self.m.pins = pins
     self.m.chronicle.bytes = self.chr_bytes
     self.backend.save(sb2_event_log.MANIFEST_KEY, self.m)
-    for _, key in ipairs(sb2_util.sortedKeys(self.deletes)) do self.backend.delete(key) end
+  end
+  local function deleteAll()
+    for _, key in ipairs(sb2_util.sortedKeys(self.deletes)) do
+      if self.dirty[key] == nil then self.backend.delete(key) end
+    end
+  end
+  local ok, err = pcall(function()
+    local wok, werr = pcall(writeAll)
+    if not wok then
+      if not _isLimitError(werr) or next(self.deletes) == nil then error(werr, 0) end
+      _say(self, "storage is full, removing unreferenced segments before writing", "warn")
+      deleteAll()
+      writeAll()
+    end
+    deleteAll()
   end)
   if ok then
     self.dirty, self.deletes, self.manifest_dirty, self.flush_retry = {}, {}, false, false
@@ -1144,6 +1162,9 @@ function Log:reset(day, universe_uid)
   if self.m ~= nil then epoch = tonumber((self.m.log_uid or ""):match("_e(%d+)$")) or 1 end
   local backed, lost = 0, 0
   local ok, err = pcall(function()
+    -- admin reset je vedomy novy zaciatok: odomkne vlastne storage zamknute markerom (spolocne nie, to je
+    -- marker celeho vesmiru)
+    if self.mode == "own" and type(self.backend.resetMarker) == "function" then self.backend.resetMarker() end
     local prefix = BAK_PREFIX .. day
     local keys = self.backend.keys() or {}
     for _, k in ipairs(keys) do  -- jedna zaloha: stare zalohy prec

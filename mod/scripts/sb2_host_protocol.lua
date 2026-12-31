@@ -160,20 +160,29 @@ function sb2_host_protocol.validateUid(uid)
 end
 
 -- Public API (stable)
--- info stanice: { home_race = string, exports = {string}, world_coords = {x, y, z} }, vsetko volitelne.
+-- info stanice: { home_race = string, exports = {string}, export_items = {kategoria = {item}},
+-- world_coords = {x, y, z} }, vsetko volitelne. Zoznamy musia byt bez dier (inak sa po reloade zmenia na mapu).
 function sb2_host_protocol.validateStationInfo(info, where)
   where = where or "station info"
   sb2_util.require(type(info) == "table", where .. " must be a table")
   sb2_util.require(info.home_race == nil or _nonEmpty(info.home_race), where .. ": home_race must be a non-empty string")
-  if info.exports ~= nil then
-    sb2_util.require(type(info.exports) == "table", where .. ": exports must be a list")
-    for i = 1, #info.exports do
-      sb2_util.require(_nonEmpty(info.exports[i]), where .. ": exports must contain non-empty strings")
+  local function stringList(list, what)
+    sb2_util.require(sb2_util.isSequence(list), where .. ": " .. what .. " must be a list")
+    for i = 1, #list do
+      sb2_util.require(_nonEmpty(list[i]), where .. ": " .. what .. " must contain non-empty strings")
+    end
+  end
+  if info.exports ~= nil then stringList(info.exports, "exports") end
+  if info.export_items ~= nil then
+    sb2_util.require(type(info.export_items) == "table", where .. ": export_items must be a map category -> list")
+    for category, list in pairs(info.export_items) do
+      sb2_util.require(_nonEmpty(category), where .. ": export_items keys must be category names")
+      stringList(list, "export_items." .. category)
     end
   end
   if info.world_coords ~= nil then
     local c = info.world_coords
-    sb2_util.require(type(c) == "table" and #c >= 3 and type(c[1]) == "number" and type(c[2]) == "number"
+    sb2_util.require(sb2_util.isSequence(c) and #c >= 3 and type(c[1]) == "number" and type(c[2]) == "number"
       and type(c[3]) == "number", where .. ": world_coords must be {x, y, z} numbers")
   end
   return true

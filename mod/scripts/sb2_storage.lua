@@ -85,6 +85,7 @@ function sb2_storage.newWorldPropertyBackend()
     end,
     save = function(key, value)
       sb2_util.require(type(value) == "table", "worldProperty.save: value must be table")
+      sb2_storage.checkSaveable(value, key)
       world.setProperty(key, value)
     end,
     delete = function(key) world.setProperty(key, nil) end,
@@ -108,6 +109,7 @@ function sb2_storage.newPlayerPropertyBackend()
     end,
     save = function(key, value)
       sb2_util.require(type(value) == "table", "playerProperty.save: value must be table")
+      sb2_storage.checkSaveable(value, key)
       player.setProperty(key, value)
     end,
     delete = function(key) player.setProperty(key, nil) end,
@@ -130,15 +132,27 @@ end
 
 local MANIFEST_FLAG = "sb2_sectioned"
 
--- Internal: stabilna serializacia (zoradene kluce) do zoznamu fragmentov
+-- Internal: pole po round tripe = kluce (cisla alebo cislice po nacitani) su presne 1..n.
+-- Engine (StarLua.cpp tableToJsonContainer) uklada ako pole iba tabulku bez string klucov s max klucom == pocet;
+-- vsetko ostatne ako objekt so string klucmi. normalizeLoaded potom mapu "1".."n" zmeni spat na pole.
+local function _isArrayForm(v, n)
+  for i = 1, n do
+    if v[i] == nil and v[tostring(i)] == nil then return false end
+  end
+  return true
+end
+
+-- Internal: stabilna serializacia (zoradene kluce) do zoznamu fragmentov v TVARE PO RELOADE:
+-- pole ma kluce "number:i", vsetky ostatne tabulky "string:k" (aj ked boli v pamati cisla).
 local function _serialize(v, out)
   local t = type(v)
   if t == "table" then
     out[#out + 1] = "{"
     local keys = sb2_util.sortedKeys(v)
+    local label = _isArrayForm(v, #keys) and "number:" or "string:"
     for i = 1, #keys do
       local k = keys[i]
-      out[#out + 1] = type(k) .. ":" .. tostring(k) .. "="
+      out[#out + 1] = label .. tostring(k) .. "="
       _serialize(v[k], out)
       out[#out + 1] = ";"
     end
@@ -150,6 +164,26 @@ local function _serialize(v, out)
     out[#out + 1] = #v .. ":" .. v
   else
     out[#out + 1] = tostring(v)
+  end
+end
+
+-- Public API (stable)
+-- Odmietne hodnoty, ktore save/reload nezachova: NaN a nekonecno (engine ich zapise ako neplatny JSON)
+-- a tabulku s klucmi 1 aj "1" (engine ich zluci a jeden stratí). Chyba menuje cestu; nic sa nezapise.
+function sb2_storage.checkSaveable(value, where)
+  where = where or "value"
+  local t = type(value)
+  if t == "number" then
+    sb2_util.require(value == value and value ~= math.huge and value ~= -math.huge,
+      "P0: refusing to save non-finite number (NaN/inf) at " .. where)
+  elseif t == "table" then
+    for k, v in pairs(value) do
+      if type(k) == "number" then
+        sb2_util.require(value[tostring(k)] == nil, "P0: refusing to save colliding keys " .. tostring(k)
+          .. " (number and string) at " .. where)
+      end
+      sb2_storage.checkSaveable(v, where .. "." .. tostring(k))
+    end
   end
 end
 
@@ -289,6 +323,7 @@ function sb2_storage.newSectionedBackend(inner, layout)
 
   function backend.saveSections(key, value, dirty)
     sb2_util.require(type(value) == "table", "sectioned.save: value must be table")
+    sb2_storage.checkSaveable(value, key)  -- pred prvym zapisom, aby nevznikol polovicny stav
     local lay = layouts[key]
     if lay == nil then inner.save(key, value); return end
     local fields = fields_of[key]
@@ -550,6 +585,7 @@ function sb2_storage.newModStorageBackend(opts)
 
   function backend.save(key, value)
     sb2_util.require(type(value) == "table", "mod_storage.save: value must be table")
+    sb2_storage.checkSaveable(value, key)
     ensureReady()
     local skey = mapKey(key)
     local new_size = _jsonSize(value) + #skey + MOD_STORAGE_KEY_OVERHEAD

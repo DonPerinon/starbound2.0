@@ -309,4 +309,20 @@ local en = config.load("/configs/lang/en.config").strings
 for _, k in ipairs(needed) do t.check(en[k] ~= nil, "en has " .. k) end
 t.check(en["// bounty"] ~= nil, "bounty block marker key is present")
 
+-- review 2: sendStep necita hracsku property kazdy frame
+do
+  local client = require("sb2_bounty_client")
+  local old_player, old_universe, old_root = player, universe, root
+  local reads = 0
+  player = { getProperty = function() reads = reads + 1 return nil end, setProperty = function() end }
+  universe = { sendServerUniverseMessage = function() error("nothing to send") end }
+  root = { assetJson = function() return { majorGang = {} } end }
+  client.reset()
+  t.check(client.init() == true, "client initialises")
+  for _ = 1, 600 do client.sendStep(1 / 60) end  -- 10 s
+  t.check(reads >= 1 and reads <= 6, "outbox is read once per poll interval, got " .. reads)
+  client.reset()
+  player, universe, root = old_player, old_universe, old_root
+end
+
 t.finish()

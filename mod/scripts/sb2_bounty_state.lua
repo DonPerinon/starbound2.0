@@ -123,15 +123,15 @@ function sb2_bounty_state.submit(state, report, day, cfg)
     if report.source == "vanilla" then
       -- zdielany plagat: ten isty report_id od druheho hraca uz bol `duplicate` vyssie (dedupe ring)
       state.pending[#state.pending + 1] = { report_id = id, source = "vanilla", category = report.category,
-        systems = sb2_util.deepCopy(report.systems), target = report.target.name and tostring(report.target.name):sub(1, 64) or "?",
-        gang = report.target.gang and tostring(report.target.gang):sub(1, 64) or "", received_day = day, apply_day = day + 1 }
+        systems = sb2_util.deepCopy(report.systems), target = report.target.name and sb2_util.truncateUtf8(tostring(report.target.name), 64) or "?",
+        gang = report.target.gang and sb2_util.truncateUtf8(tostring(report.target.gang), 64) or "", received_day = day, apply_day = day + 1 }
       reply.effect, reply.apply_day = "pending", day + 1
     else
       local offer = state.offers[report.offer_id]
       if offer == nil then
         reply.effect = "unknown_offer"
       elseif offer.status == "open" then
-        offer.status, offer.resolved_by, offer.resolved_day = "resolved", tostring(report.player):sub(1, 64), day
+        offer.status, offer.resolved_by, offer.resolved_day = "resolved", sb2_util.truncateUtf8(tostring(report.player), 64), day
         state.stats.by_kind[offer.kind] = (state.stats.by_kind[offer.kind] or 0) + 1
         state.pending[#state.pending + 1] = { report_id = id, source = "sb2", offer_id = offer.id, kind = offer.kind,
           received_day = day, apply_day = day + 1 }

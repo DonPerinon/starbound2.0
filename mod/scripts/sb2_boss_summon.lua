@@ -32,6 +32,7 @@ local boss_id = nil
 local say = nil
 local now = 0          -- sekundy od init objektu (z update dt)
 local armed_until = nil
+local armed_by = nil   -- hrac, ktory potvrdenie zacal; potvrdit ho moze iba on
 -- Pouzije sa iba ked sb2_bosses.config je neplatny: hracovi sa aj tak vie povedat "bossovia vypnuti"
 local FALLBACK_CFG = { limits = { language_wait_seconds = 3 }, messages = { radio = "queueRadioMessage", language = "sb2.merchant.language" } }
 
@@ -69,7 +70,7 @@ local function _readState()
     local sid = type(uid) == "string" and world.loadUniqueEntity(uid) or nil
     if sid == nil or not world.entityExists(sid) then
       _log("stale encounter " .. state.active.encounter_id .. " cleared (stagehand is gone)", "warn")
-      state = sb2_boss_logic.makeState(state.seq, nil)
+      state = sb2_boss_logic.makeState(state.seq, nil, state.cooldown_until)
       world.setProperty(cfg.world.state_property, state)
       return "none", state
     end
@@ -83,6 +84,21 @@ local function _skyClear(def)
   local ll = object.toAbsolutePosition({ -w / 2, 1.0 })
   local tr = object.toAbsolutePosition({ w / 2, h })
   return not world.rectTileCollision({ ll[1], ll[2], tr[1], tr[2] }, cfg.world.sky_collision_kinds)
+end
+
+-- Internal: bod, kde sa zmesti telo bossa (collision poly z monster typu pri spawn_offset, pripadne o par
+-- dlazdic vyssie). Vrati pos | nil (nezmesti sa); druhy vysledok false = typ nema citatelny poly.
+local function _spawnPoint(def)
+  local ok, ms = pcall(root.monsterMovementSettings, def.monster_type)
+  -- fork (StarLuaGameConverters) vracia standingPoly; "collisionPoly" je iba synonymum v configu
+  local poly = ok and type(ms) == "table" and (ms.standingPoly or ms.collisionPoly) or nil
+  if type(poly) ~= "table" or #poly < 3 then
+    _log("monster " .. def.monster_type .. " has no readable collision poly: " .. tostring(ms), "error")
+    return nil, false
+  end
+  local pos = sb2_boss_logic.findSpawn(poly, object.toAbsolutePosition(def.spawn_offset), cfg.limits.spawn_search_tiles,
+    function(p, at) return world.polyCollision(p, at, cfg.world.sky_collision_kinds) end)
+  return pos, true
 end
 
 -- Internal: kolonia (deed) v colony_guard_radius?
@@ -104,10 +120,13 @@ end
 local function _facts(def, pos)
   local state_kind, state = _readState()
   local ok, params = pcall(root.monsterParameters, def.monster_type)
+  local spawn_pos, poly_ok = _spawnPoint(def)
   return {
     terrestrial = world.terrestrial(), no_combat = world.getProperty(cfg.world.no_combat_property) == true,
-    state_kind = state_kind, state = state, underground = world.underground(pos), sky_clear = _skyClear(def),
-    colony_near = _colonyNear(pos), monster_available = ok and type(params) == "table",
+    state_kind = state_kind, state = state, underground = world.underground(pos),
+    sky_clear = _skyClear(def) and (spawn_pos ~= nil or not poly_ok), spawn_position = spawn_pos,
+    cooldown_left = sb2_boss_logic.cooldownLeft(state, world.time()),
+    colony_near = _colonyNear(pos), monster_available = poly_ok and ok and type(params) == "table",
     monster_params = ok and params or nil, players = #_playersNear(pos), threat = world.threatLevel(),
   }
 end
@@ -127,17 +146,19 @@ local function _summon(def, pos, facts, plan, pid)
     names[#names + 1] = world.entityName(id) or "?"
   end
   local enc = { encounter_id = encounter_id, boss_id = boss_id, level = plan.level, hp_mult = plan.hp_mult, players = names,
-    seq = seq, origin = pos, spawn_position = object.toAbsolutePosition(def.spawn_offset), spawn_params = params,
+    seq = seq, origin = pos, spawn_position = facts.spawn_position, spawn_params = params,
     entity_unique_id = "sb2_boss_" .. seq, stagehand_unique_id = "sb2_boss_enc_" .. seq, counted_players = plan.players }
   local sid = world.spawnStagehand(pos, cfg.encounter.stagehand_type, { uniqueId = enc.stagehand_unique_id, sb2_encounter = enc })
   if sid == nil then error("world.spawnStagehand returned nil for " .. cfg.encounter.stagehand_type) end
-  world.setProperty(cfg.world.state_property, sb2_boss_logic.makeState(seq, sb2_boss_logic.activeRecord(seq, enc, world.time())))
+  world.setProperty(cfg.world.state_property, sb2_boss_logic.makeState(seq, sb2_boss_logic.activeRecord(seq, enc, world.time()),
+    facts.state and facts.state.cooldown_until))
   _log(string.format("summon boss=%s level=%d players=%d hp_mult=%.2f encounter=%s by=%s", boss_id, plan.level, plan.players,
     plan.hp_mult, encounter_id, tostring(pid)))
   if def.start_projectile ~= nil then
     pcall(world.spawnProjectile, def.start_projectile, object.toAbsolutePosition(cfg.encounter.start_projectile_offset))
   end
-  object.smash()
+  -- smash(true): health 0, bez smashDropPool nevypadne nic; smash() by vratil oltar ako predmet (farmenie)
+  object.smash(true)
 end
 
 -- Internal: jedna interakcia
@@ -149,18 +170,18 @@ local function _interact(pid)
   local facts = _facts(def, pos)
   local verdict = sb2_boss_logic.evaluate(cfg, boss_id, facts)
   if not verdict.ok then
-    armed_until = nil
+    armed_until, armed_by = nil, nil
     _log("refused boss=" .. boss_id .. " reason=" .. verdict.reason)
     say:say(pid, "boss.refuse." .. verdict.reason)
     return
   end
   local plan = verdict.plan
-  if armed_until ~= nil and now <= armed_until then
-    armed_until = nil
+  if armed_until ~= nil and now <= armed_until and armed_by == pid then
+    armed_until, armed_by = nil, nil
     _summon(def, pos, facts, plan, pid)
     return
   end
-  armed_until = now + cfg.limits.confirm_window_seconds
+  armed_until, armed_by = now + cfg.limits.confirm_window_seconds, pid
   say:say(pid, "boss.confirm.line", { key = def.name_key }, plan.level, plan.min_level, plan.players,
     string.format("%.1f", plan.hp_mult), cfg.limits.confirm_window_seconds)
   if plan.destroys_blocks then say:say(pid, "boss.confirm.destroys") end
@@ -188,7 +209,7 @@ end
 -- Engine callback
 function update(dt)
   now = now + dt
-  if armed_until ~= nil and now > armed_until then armed_until = nil end
+  if armed_until ~= nil and now > armed_until then armed_until, armed_by = nil, nil end
   if say ~= nil then say:update() end
 end
 

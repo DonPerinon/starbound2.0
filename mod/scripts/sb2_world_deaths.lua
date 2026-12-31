@@ -18,6 +18,8 @@ end
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_boss_registry = sb2_load("sb2_boss_registry")
 local sb2_boss_death = sb2_load("sb2_boss_death")
+local sb2_boss_config = sb2_load("sb2_boss_config")
+local sb2_boss_logic = sb2_load("sb2_boss_logic")
 
 local sb2_world_deaths = {}
 
@@ -50,6 +52,15 @@ local function engineEnv()
     end,
     time = function() return type(world) == "table" and type(world.time) == "function" and world.time() or nil end,
     threat = function() return type(world) == "table" and type(world.threatLevel) == "function" and world.threatLevel() or nil end,
+    -- Smrt entity aktivneho suboja: encounter stagehand ju inak pri 1 Hz sledovani nemusi stihnut (Bone Dragon
+    -- zmizne ~0.1 s po smrti a suboj by skoncil ako "fled").
+    notifyEncounter = function(event)
+      local cfg = sb2_boss_config.load()
+      local kind, state = sb2_boss_logic.stateKind(world.getProperty(cfg.world.state_property))
+      if kind ~= "active" or state.active.entity_unique_id ~= event.uniqueId then return end
+      world.sendEntityMessage(state.active.stagehand_unique_id, cfg.encounter.death_message,
+        { entity_unique_id = event.uniqueId, position = event.position })
+    end,
   }
 end
 
@@ -60,7 +71,7 @@ function sb2_world_deaths.init()
     local env = engineEnv()
     forwarder = sb2_boss_death.newForwarder({ index = sb2_boss_registry.load(), send = env.send,
       message = sb2_host_protocol.UMSG.bossDeath, time = env.time, threat = env.threat, players = env.players,
-      nameOf = env.nameOf, log = engineLog })
+      nameOf = env.nameOf, notifyEncounter = env.notifyEncounter, log = engineLog })
   end)
   if not ok then
     failed = true

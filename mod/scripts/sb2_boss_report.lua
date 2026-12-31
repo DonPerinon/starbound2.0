@@ -44,7 +44,8 @@ end
 -- celestial.currentSystem().location; bez nich "?"), `sub` = sys:<kluc> + pl:<meno> (max 4 spolu).
 function sb2_boss_report.buildDraft(report, coords, day)
   local ev = report.event
-  local p = { boss = tostring(ev.p.boss or "?"):sub(1, 64), context = tostring(ev.p.context or "?"):sub(1, 64),
+  local p = { boss = sb2_util.truncateUtf8(tostring(ev.p.boss or "?"), 64),
+    context = sb2_util.truncateUtf8(tostring(ev.p.context or "?"), 64),
     level = tonumber(ev.p.level) or 0, players = tonumber(ev.p.players) or 0 }
   local sub = {}
   if type(coords) == "table" and #coords >= 3 and type(coords[1]) == "number" and type(coords[2]) == "number"
