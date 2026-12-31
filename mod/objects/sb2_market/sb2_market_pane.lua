@@ -541,6 +541,7 @@ local function applyLanguage()
   setText("graphToggle", T("graph.button"))
   setText("conPostTest", T("contract.postTest"))
   setText("advanceDayButton", T("market.advanceDay"))
+  setText("companyButton", T("company.button.open"))
   setText("repPlus", T("rep.panel.adminPlus"))
   setText("repMinus", T("rep.panel.adminMinus"))
   setText("convHdrId", T("convoy.col.id"))
@@ -1100,6 +1101,15 @@ function tabFactions() switchTab("factions") end
 function tabConvoys() switchTab("convoys") end
 function tabLog() switchTab("log") end
 function tabContracts() switchTab("contracts") end
+
+-- Firma (docs/trading-company.md 11): samostatny panel, zalozky terminalu sa nemenia
+function openCompany()
+  local ok, err = pcall(function()
+    if type(player.interact) ~= "function" then error("player.interact is not available on this engine") end
+    player.interact("ScriptPane", root.assetJson("/interface/scripted/sb2_company/sb2_company_pane.config"), player.id())
+  end)
+  if not ok then log("cannot open the company panel: " .. tostring(err)) end
+end
 
 -- Colnica (docs/smuggling.md 11.1): samostatny panel, aby sa zalozky terminalu nemenili
 function openCustoms()

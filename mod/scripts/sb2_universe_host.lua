@@ -57,6 +57,8 @@ local sb2_rep_config = sb2_load("sb2_rep_config")
 local sb2_smuggling_host = sb2_load("sb2_smuggling_host")
 local sb2_contraband = sb2_load("sb2_contraband")
 local sb2_diag = sb2_load("sb2_diag")
+local sb2_company = sb2_load("sb2_company")
+local sb2_company_host = sb2_load("sb2_company_host")
 local sb2_i18n = sb2_load("sb2_i18n")
 
 local sb2_universe_host = {}
@@ -326,6 +328,21 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: smuggling disabled, setup failed: " .. tostring(smug), "error")
     end
   end
+  -- Obchodna firma (docs/trading-company.md): chyba ju iba vypne (ekonomika ide dalej).
+  -- self.company (a core.ctx.company) pouzivaju aj ine moduly: credit / debit / getState
+  core.ctx.company, self.company = nil, nil
+  if type(self.env.make_company) == "function" then
+    local ok, company = pcall(self.env.make_company, function() return self.events and self.events.log or nil end,
+      function() return core:day() end, function() return core.universe.clock_seconds or 0 end)
+    if ok and company ~= nil then
+      if company:init() then
+        self.company = company
+        core.ctx.company = company
+      end
+    elseif not ok then
+      _log(self, "[SB2_UNIVERSE] error: trading company disabled, setup failed: " .. tostring(company), "error")
+    end
+  end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
@@ -418,6 +435,8 @@ function UniverseHost:update(dt)
   if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved then
     sb2_storage.flush(self.env.inner)
   end
+  -- firma: praca iba pri novom dni (pozvanky, lehoty byvalych clenov); zapis si riesi sama
+  if self.company ~= nil then self.company:tick(core:day()) end
   if self.mirror ~= nil then
     -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
     if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
@@ -700,6 +719,14 @@ function UniverseHost:smugglingMessage(name, args)
   return r
 end
 
+-- Obchodna firma (docs/trading-company.md 15.4). Bez nej (vypnuta, poskodeny stav) = chyba s i18n klucom.
+function UniverseHost:companyMessage(name, args, caller_id)
+  if self.state ~= "running" or self.company == nil then
+    return { ok = false, error = sb2_company_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  return self.company:message(name, args, caller_id)
+end
+
 -- Zmluvy na dodavky (docs/delivery-contracts.md 9.3). Bez nich (vypnute, poskodeny stav) = chyba s i18n klucom.
 function UniverseHost:contractMessage(name, args)
   local M = sb2_host_protocol.UMSG
@@ -707,7 +734,16 @@ function UniverseHost:contractMessage(name, args)
     return { ok = false, error = sb2_contract_host.ERR_UNAVAILABLE, reason = "disabled" }
   end
   local core, h = self.core, self.contracts
-  if name == M.contracts then return h:listReply(core.universe, core:day(), args) end
+  if name == M.contracts then
+    local r = h:listReply(core.universe, core:day(), args)
+    local pct = r.ok and self.company ~= nil and type(args.uuid) == "string" and self.company:titheRate(args.uuid) or 0
+    if pct > 0 then
+      for i = 1, #r.contracts do
+        if r.contracts[i].status == "open" then r.contracts[i].company_tithe = pct end
+      end
+    end
+    return r
+  end
   if name == M.contractClaim then
     local r = h:claim(args)
     if r.ok then _contractsChanged(self, false) end
@@ -720,6 +756,14 @@ function UniverseHost:contractMessage(name, args)
   end
   if name == M.contractDeliver then
     local r, effect = h:deliver(core.universe, args, core:day())
+    -- desiatok firmy (docs/trading-company.md 4.4): aj pri opakovanej dodavke ta ista suma; pred zapisom zmluv
+    if r.ok and self.company ~= nil then
+      local part = self.company:tithe(args, r)
+      if part > 0 then
+        r.company_part = part
+        r.payout = r.payout - part
+      end
+    end
     if r.ok and r.result == "accepted" then
       if effect ~= nil and effect.event ~= nil then
         sb2_economy_day.addHookEvent(core.universe, effect.station_id, effect.event, core.ctx)
@@ -906,6 +950,8 @@ function UniverseHost:handleMessage(name, args, caller_id)
         or name == M.customsRisk or name == M.customsAdmin then
       return self:smugglingMessage(name, args)
     end
+    local company_message = name:match("^sb2%.universe%.(company%a+)$")
+    if company_message ~= nil then return self:companyMessage(company_message, args, caller_id) end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
@@ -948,6 +994,17 @@ local function engineIsAdminUuid(uuids)
     end
   end
   return false
+end
+
+-- Internal: pripojeni hraci { id, uuid, name } pre firmu (pozvanky, overenie autora)
+local function engineConnected()
+  local out = {}
+  for _, id in ipairs(universe.clientIds()) do
+    local uuid = universe.uuidForClient(id)
+    local name = type(universe.clientNick) == "function" and universe.clientNick(id) or nil
+    if uuid ~= nil then out[#out + 1] = { id = id, uuid = uuid, name = name } end
+  end
+  return out
 end
 
 -- Internal: handlery sprav z player hosta / panelu; bez instancie (setup zlyhal) odpovie status "failed",
@@ -1073,6 +1130,11 @@ local function engineInit()
       make_reputation = function(get_log, get_contracts)
         return sb2_rep_host.new({ inner = inner, cfg = sb2_rep_config.load(), factions = ctx.factions, tags = ctx.tags,
           log = engineLog, get_log = get_log, contracts = get_contracts })
+      end,
+      make_company = function(get_log, get_day, get_clock)
+        return sb2_company_host.new({ inner = inner, cfg = sb2_company.loadConfig(), log = engineLog, get_log = get_log,
+          day = get_day, clock = get_clock, connected = admin_api and engineConnected or nil,
+          is_admin_uuid = admin_api and engineIsAdminUuid or nil })
       end,
       make_smuggling = function(get_log, get_reputation)
         local ccfg, scfg = sb2_contraband.load()

@@ -100,6 +100,24 @@ sb2_host_protocol.UMSG = {
   contractRelease = "sb2.universe.contractRelease",
   contractDeliver = "sb2.universe.contractDeliver",
   contractPost = "sb2.universe.contractPost",
+  -- Obchodna firma (docs/trading-company.md 15.4), vsetky { v, player = {uuid,name}, ... }, viz sb2_company_host
+  companyStatus = "sb2.universe.companyStatus",
+  companyLedger = "sb2.universe.companyLedger",
+  companyCreate = "sb2.universe.companyCreate",
+  companyInvite = "sb2.universe.companyInvite",
+  companyJoin = "sb2.universe.companyJoin",
+  companyDecline = "sb2.universe.companyDecline",
+  companyLeave = "sb2.universe.companyLeave",
+  companyKick = "sb2.universe.companyKick",
+  companyWake = "sb2.universe.companyWake",
+  companyClaimFounder = "sb2.universe.companyClaimFounder",
+  companySettings = "sb2.universe.companySettings",
+  companyDissolve = "sb2.universe.companyDissolve",
+  companyDeposit = "sb2.universe.companyDeposit",
+  companyWithdraw = "sb2.universe.companyWithdraw",
+  companyTransfer = "sb2.universe.companyTransfer",
+  companyAdjust = "sb2.universe.companyAdjust",
+  companyAdmin = "sb2.universe.companyAdmin",    -- admin test +pixely do fondu (uuids)
 }
 
 -- Lokalne spravy universe hosta (iba zo serverovych skriptov, handler odmietne spravu od klienta). Nie su v UMSG,

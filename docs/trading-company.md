@@ -805,3 +805,19 @@ Platí brzda z `CLAUDE.md`: implementácia až po overení hlavnej slučky v hre
 - **Závislosti**: universe host (F2), zrkadlo (F4), zmluvy (02, v1.0 prijatie), eskorta (31), reputácia (05), Event Log + `sb2_history`, F15 (C2); voliteľne F41–F43, F34
 - **Zistenie pri návrhu**: `faction-reputation.md` 6.4 opisuje platbu pokuty cez `player.consumeItem("money")`; mena nie je item v batohu, FU aj vanilla platia cez `player.consumeCurrency("money", n)` (`spaceStation.lua:600`). Pri implementácii pokút použiť `consumeCurrency` (overí sonda C0.1)
 - **Súvisiace zmeny mimo tohto docu** (pri implementácii): `docs/faction-reputation.md` 5.2 (skupina = členovia firmy), `docs/delivery-contracts.md` 13 (prijatie firmou, pravidlá rozdelenia), `docs/convoy-escort.md` (`accepted_by` firma), `docs/terminal-ui.md` (6. záložka), `docs/engine-fork.md` (F41–F43, doplní autor), `docs/roadmap.md` (24 → odkaz na tento doc)
+
+---
+
+## Stav implementácie (2026-12-31, fáza C1 bez skladov)
+
+Hotové: `sb2_company` (stav, členstvo, pokladnica, desiatok, stable API), `sb2_company_ledger`, `sb2_company_host` (`credit` / `debit` pre iné moduly), `sb2_company_client` + `sb2_company_player` (outbox), `sb2_company_view` + panel `interface/scripted/sb2_company/` (tlačidlo v termináli, nie šiesta záložka), config `sb2_company.config`, udalosti `company.*`, testy `mod/tests/sb2_company_test.lua`.
+
+Odchýlky od návrhu:
+
+- Sonda C0.2 (z kódu forku): handler universe správy nedostáva id klienta (dostane názov správy a príznak `local`). Autor je preto uuid z payloadu, ktoré musí patriť pripojenému klientovi; overený odosielateľ čaká na F41.
+- F42: `player.save()` vo forku už existuje a iba vracia JSON hráča, nič nezapíše. F42 potrebuje iný názov (klient použije `player.saveToDisk`, ak bude). Bez neho ostáva okno pádu pri vklade aj ako možný duplikát (správa odišla, súbor hráča sa neuložil), nielen strata riadka.
+- Kniha je v hlavnom mod storage (F34); otvorený segment je súčasť `sb2_company_state` (jeden zápis so zostatkami), zapečatené segmenty vo vlastných kľúčoch.
+- Konečné odmietnutie vkladu / výberu sa ukladá do dedupe ringu; vrátenie pixelov nemá riadok v knihe (host nič nezaúčtoval).
+- Desiatok iba zo zmlúv na dodávky.
+
+Odložené: sklady a spoločné zmluvy (C2), Výkaz členov, zrkadlo `co` (oznámenie sa ukáže pri otvorení panelu), `party_share` iba medzi členmi (`sb2_rep_host`), filter „Firma“ v Deníku, `/sb2 company verify`, ikony znakov, F41 / F42 / F43.

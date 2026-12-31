@@ -116,7 +116,7 @@ local function _onDeliver(self, item)
     _save(self, st)  -- najprv zaznam prec, potom peniaze (rovnaky update)
     if reply.payout >= 1 then self.env.player.giveItem({ name = "money", count = math.floor(reply.payout) }) end
     _log(self, "delivery " .. item.claim_id .. " paid " .. reply.payout .. " px (" .. tostring(reply.result) .. ")")
-    return { type = "paid", payout = reply.payout, remaining = reply.remaining }
+    return { type = "paid", payout = reply.payout, remaining = reply.remaining, company_part = reply.company_part }
   end
   entry.tries = (entry.tries or 0) + 1
   _save(self, st)

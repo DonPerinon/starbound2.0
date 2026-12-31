@@ -121,6 +121,7 @@ local function _renderDetail(self)
   -- reputacia (docs/faction-reputation.md 6.3): zakaz / bonus k vyplate a predpoved bodov za moj podiel
   if c.status == "open" then
     local rep = {}
+    if c.company_tithe then rep[#rep + 1] = T("contract.card.tithe", sb2_util.round(c.company_tithe * 100)) end
     if c.rep_blocked then rep[#rep + 1] = T("contract.error.standing") end
     if c.rep_bonus then rep[#rep + 1] = T("contract.card.rep_bonus", sb2_util.round(c.rep_bonus * 100)) end
     local p = c.rep_points
@@ -264,7 +265,8 @@ function Panel:step(dt)
   elseif ev.type == "refused" then env.set_text("statusLabel", T("contract.error." .. tostring(ev.reason)))
   elseif ev.type == "retry" then env.set_text("statusLabel", T("contract.retry"))
   elseif ev.type == "paid" then
-    env.set_text("statusLabel", T("contract.paid", ev.payout))
+    env.set_text("statusLabel", ev.company_part and T("contract.paidCompany", ev.payout, ev.company_part)
+      or T("contract.paid", ev.payout))
     return true
   end
   return false
