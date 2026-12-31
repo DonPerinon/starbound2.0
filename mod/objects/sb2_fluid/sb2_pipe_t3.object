@@ -1,0 +1,77 @@
+{
+  "objectName": "sb2_pipe_t3",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Common",
+  "category": "wire",
+  "price": 90,
+  "printable": false,
+  "description": "Fluid pipe, 300 units per second. Connects to touching pipes, tanks and ports. The slowest pipe limits the whole network.",
+  "shortdescription": "SB2 Pipe Mk3",
+  "race": "generic",
+  "objectType": "object",
+  "health": 2.0,
+  "inventoryIcon": "sb2_pipe_t3_icon.png",
+  "sb2_fluid": {
+    "type": "pipe",
+    "tier": 3
+  },
+  "orientations": [
+    {
+      "image": "sb2_pipe_t3.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "background"
+      ]
+    },
+    {
+      "image": "sb2_pipe_t3.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    },
+    {
+      "image": "sb2_pipe_t3.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "top"
+      ]
+    },
+    {
+      "image": "sb2_pipe_t3.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "left"
+      ]
+    },
+    {
+      "image": "sb2_pipe_t3.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "right"
+      ]
+    }
+  ]
+}

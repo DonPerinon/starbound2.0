@@ -1,0 +1,21 @@
+{
+  "input": [
+    {
+      "item": "ironbar",
+      "count": 2
+    },
+    {
+      "item": "copperbar",
+      "count": 1
+    }
+  ],
+  "duration": 2,
+  "output": {
+    "item": "sb2_valve",
+    "count": 1
+  },
+  "groups": [
+    "craftinganvil2",
+    "all"
+  ]
+}

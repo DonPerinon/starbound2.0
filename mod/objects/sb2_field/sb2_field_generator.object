@@ -1,0 +1,61 @@
+{
+  "objectName": "sb2_field_generator",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Rare",
+  "category": "wire",
+  "price": 2000,
+  "printable": false,
+  "description": "Raises a shield that stops hostile shots and pushes hostiles out. Lower input: grid power. Upper input: on/off wire.",
+  "shortdescription": "SB2 Field Generator",
+  "race": "generic",
+  "objectType": "object",
+  "health": 2.0,
+  "inventoryIcon": "/objects/sb2_field/sb2_field_generator_icon.png",
+  "orientations": [
+    {
+      "image": "sb2_field_generator.png:closed",
+      "imagePosition": [
+        -8,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "inputNodes": [
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "outputNodes": [
+    [
+      0,
+      1
+    ]
+  ],
+  "animation": "/objects/sb2_fluid/sb2_flow.animation",
+  "animationParts": {
+    "body": "sb2_field_generator.png"
+  },
+  "animationPosition": [
+    -8,
+    0
+  ],
+  "scripts": [
+    "/objects/sb2_field/sb2_field_generator.lua"
+  ],
+  "scriptDelta": 30,
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": "/objects/sb2_fluid/sb2_machine_pane.config",
+  "isn_requiredPower": 60
+}

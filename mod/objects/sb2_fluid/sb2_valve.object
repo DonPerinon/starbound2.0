@@ -1,0 +1,98 @@
+{
+  "objectName": "sb2_valve",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Common",
+  "category": "wire",
+  "price": 120,
+  "printable": false,
+  "description": "A pipe that can be closed, here or by wire.",
+  "shortdescription": "SB2 Valve",
+  "race": "generic",
+  "objectType": "object",
+  "health": 2.0,
+  "inventoryIcon": "sb2_valve_icon.png",
+  "sb2_fluid": {
+    "type": "pipe",
+    "tier": 3
+  },
+  "inputNodes": [
+    [
+      0,
+      0
+    ]
+  ],
+  "orientations": [
+    {
+      "image": "sb2_valve.png:closed",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "background"
+      ]
+    },
+    {
+      "image": "sb2_valve.png:closed",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    },
+    {
+      "image": "sb2_valve.png:closed",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "top"
+      ]
+    },
+    {
+      "image": "sb2_valve.png:closed",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "left"
+      ]
+    },
+    {
+      "image": "sb2_valve.png:closed",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "right"
+      ]
+    }
+  ],
+  "animation": "/objects/sb2_fluid/sb2_flow.animation",
+  "animationParts": {
+    "body": "sb2_valve.png"
+  },
+  "animationPosition": [
+    0,
+    0
+  ],
+  "scripts": [
+    "/objects/sb2_fluid/sb2_valve.lua"
+  ],
+  "scriptDelta": 10,
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": "/objects/sb2_fluid/sb2_machine_pane.config"
+}
