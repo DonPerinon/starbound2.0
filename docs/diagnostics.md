@@ -16,6 +16,7 @@ ktorý prežije mod storage (`docs/event-log.md` rozhodnutie 4, fork riadok F9 v
 | `/sb2 lang <en\|sk\|cs>` | každý | jazyk odpovedí `/sb2` pre daného hráča (podľa uuid, do reštartu servera) |
 | `/sb2 day` | admin | posunie ekonomiku o jeden deň (tá istá cesta ako tlačidlo „Ďalší deň“, `sb2_host_core:advanceDay`) |
 | `/sb2 export` | admin | celý denník do `<storage>/sb2_exports/chronicle_<uid>_day<deň>.txt`, odpoveď s počtom záznamov a cestou |
+| `/sb2 gossipprobe` | admin | sonda G0 (`docs/station-gossip.md`): NPC najbližšie k hráčovi na jeho svete dostane testovaciu vetu cez `npc.say`; výsledok v chate a v logu `[SB2_GOSSIP] probe:` |
 
 Texty pre hráča idú cez `sb2_i18n` (kľúče `diag.*` v en/sk/cs). Identifikátory (id stanice, predmetu,
 report id, uuid hráča) ostávajú surové, je to diagnostika.

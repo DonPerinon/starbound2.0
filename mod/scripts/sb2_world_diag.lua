@@ -65,6 +65,14 @@ function sb2_world_diag.handle(env, args)
   local okT, lerr = pcall(sb2_i18n.load, type(args.lang) == "string" and args.lang or nil)
   if not okT then return "sb2 diag: language packs failed to load: " .. tostring(lerr) end
   local T = sb2_i18n.t
+  if args.sub == "gossipprobe" then
+    local pok, text = pcall(function()
+      return sb2_load("sb2_gossip_probe").run(env.probe or {}, T)
+    end)
+    if pok then return text end
+    if env.log then env.log("[SB2_GOSSIP] probe: FAILED " .. tostring(text), "error") end
+    return T("diag.gossipprobe.failed", tostring(text))
+  end
   local ok, reply = pcall(function()
     local state, a, b = sb2_world_diag.loadState(env)
     if state == nil then return sb2_diag.worldProblem(a, b, T) end
@@ -90,6 +98,16 @@ end
 local function engineEnv()
   local c = _configs()
   return {
+    probe = {
+      players = function() local list = world.players(); return list end,
+      position = function(id) local p = world.entityPosition(id); return p end,
+      npcs = function(pos, radius)
+        local list = world.npcQuery(pos, radius, { order = "nearest" })
+        return list
+      end,
+      say = function(id, text) local r = world.callScriptedEntity(id, "npc.say", text); return r end,
+      log = function(msg) sb.logInfo("%s", msg) end,
+    },
     hcfg = c.hcfg, ecfg = c.ecfg, trade_cfg = c.trade_cfg,
     get_property = function(key) local v = world.getProperty(key); return v end,
     world_id = function()

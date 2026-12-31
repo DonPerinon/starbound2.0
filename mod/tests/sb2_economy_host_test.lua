@@ -120,6 +120,25 @@ tickN(10)
 t.check(#server_calls >= 2, "standby: relay talks to the universe host (status requested)")
 t.check(entity_calls[1] ~= nil and entity_calls[1].message == MSG.hello and entity_calls[1].target == cfg.agent_unique_id,
   "standby: relay says hello to the station agent")
+-- suhrn pri prichode: relayHello potvrdi stanicu -> po summary.delay jeden request na dennik
+entity_calls = {}
+world.sendEntityMessage = function(target, msg, args)
+  entity_calls[#entity_calls + 1] = { target = target, message = msg, args = args }
+  if msg == MSG.hello then return newPromise(true, { ok = true, station_id = "world_w1" }) end
+  return newPromise(false, "no such entity")
+end
+world.entityName = function() return "Ann" end
+player.id = function() return 1 end
+load_glue()
+init()
+tickN(40)
+local asked = 0
+for _, c in ipairs(server_calls) do if c.message == "sb2.universe.eventLog" then asked = asked + 1 end end
+t.check(asked == 1, "standby: one event log request after arriving on a station (" .. asked .. ")")
+world.sendEntityMessage = function(target, msg, args)
+  entity_calls[#entity_calls + 1] = { target = target, message = msg, args = args }
+  return newPromise(false, "no such entity")
+end
 t.check(count("migration offer") == 0, "no migration offered when the universe host already has state")
 uninit()  -- standby: nic na flushnutie, bez chyby
 

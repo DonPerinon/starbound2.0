@@ -40,6 +40,9 @@ local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_convoy_view = sb2_load("sb2_convoy_view")
 local sb2_fu_check = sb2_load("sb2_fu_check")
 local sb2_boss_report = sb2_load("sb2_boss_report")
+local sb2_gossip = sb2_load("sb2_gossip")
+local sb2_visit_summary = sb2_load("sb2_visit_summary")
+local sb2_event_log = sb2_load("sb2_event_log")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
@@ -53,6 +56,7 @@ local promise, promise_id = nil, nil
 local probe, migrate_promise = nil, nil
 local mirror_client = nil -- sb2_mirror klient (iba keby cfg.mirror_enabled); aktivny az v standby
 local mirror_promise = nil
+local visit_summary = nil -- sb2_visit_summary ("od poslednej navstevy"); iba standby (dennik ma len universe host)
 local boss_outbox, boss_promise = nil, nil  -- reporty o zabitych bossoch -> sb2.universe.bossReport (docs/bosses.md 11.4)
 
 local function log(msg, level)
@@ -201,10 +205,38 @@ local function offerMigration()
   end
 end
 
+-- Internal: suhrn pri prichode na stanicu (docs/station-gossip.md 6). Chyba configu iba vypne suhrn.
+local function setupVisitSummary()
+  visit_summary = sb2_visit_summary.new({
+    cfg = sb2_gossip.loadConfig(), types = sb2_event_log.loadTypes(), log = log,
+    get_property = function(key) local v = player.getProperty(key); return v end,
+    set_property = function(key, value) player.setProperty(key, value) end,
+    request = function(msg, args) return universe.sendServerUniverseMessage(msg, args) end,
+    radio = function(payload) player.radioMessage(payload) end,
+    planet_name = function(coord) local name = celestial.planetName(coord); return name end,
+    item_name = function(item)
+      local c = root.itemConfig(item)
+      return c and c.config and c.config.shortdescription or nil
+    end,
+    player_name = function()
+      local ok, name = pcall(function() return world.entityName(player.id()) end)
+      return ok and name or nil
+    end,
+    mirror_entry = function(key) return mirror_client ~= nil and mirror_client.entries[key] or nil end,
+  })
+end
+
 -- Internal
 local function enterStandby(status)
   mode = "standby"
-  relay = sb2_agent_relay.new({ cfg = cfg, log = log })
+  local vok, verr = pcall(setupVisitSummary)
+  if not vok then
+    visit_summary = nil
+    log("[SB2_GOSSIP] disabled: " .. tostring(verr), "error")
+  end
+  relay = sb2_agent_relay.new({ cfg = cfg, log = log, on_station = function(station_id, day, world_key)
+    if visit_summary ~= nil then visit_summary:arrive(station_id, day, world_key) end
+  end })
   log("[SB2] host: universe host active (since " .. tostring(status.since) .. ", day " .. tostring(status.day)
     .. ", backend " .. tostring(status.backend) .. ", state " .. tostring(status.host_state)
     .. "), player host in standby: no clock, no S-B state, agent relay only")
@@ -265,7 +297,15 @@ local function standbyStep(dt)
       log("[SB2] host: mirror step failed: " .. tostring(merr), "warn")
     end
   end
-  local req = relay:poll(dt, worldKey())
+  local key = worldKey()
+  if visit_summary ~= nil then
+    local sok, serr = pcall(visit_summary.step, visit_summary, dt, key)
+    if not sok then
+      visit_summary = nil
+      log("[SB2_GOSSIP] disabled: summary step failed: " .. tostring(serr), "warn")
+    end
+  end
+  local req = relay:poll(dt, key)
   if req ~= nil then
     if req.via == "universe" then
       promise = universe.sendServerUniverseMessage(req.message, req.args)

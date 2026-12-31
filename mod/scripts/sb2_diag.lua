@@ -27,8 +27,8 @@ sb2_diag.SCHEMA_VERSION = 1
 sb2_diag.COMMAND = "sb2"
 -- kde sa podprikaz vybavuje: local = command processor, universe = universe host, world = svet hraca
 sb2_diag.ROUTE = { help = "local", lang = "local", status = "universe", day = "universe", export = "universe",
-  station = "world", price = "world", trades = "world" }
-sb2_diag.ADMIN = { day = true, export = true }
+  station = "world", price = "world", trades = "world", gossipprobe = "world" }
+sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true }
 sb2_diag.TOP_CHANGES = 5        -- /sb2 station: kolko najvacsich zmien cien
 sb2_diag.MAX_REASONS = 3        -- dovody na riadok
 sb2_diag.DEFAULT_TRADES = 10    -- /sb2 trades bez N
@@ -90,6 +90,7 @@ function sb2_diag.help(T, is_admin)
     lines[#lines + 1] = T("diag.help.adminTitle")
     lines[#lines + 1] = "  " .. T("diag.help.day")
     lines[#lines + 1] = "  " .. T("diag.help.export")
+    lines[#lines + 1] = "  " .. T("diag.help.gossipprobe")
   end
   return table.concat(lines, "\n")
 end

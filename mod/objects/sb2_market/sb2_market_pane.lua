@@ -33,6 +33,7 @@ require("/scripts/sb2_rep_view.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_convoy_view.lua")
 require("/scripts/sb2_eventlog_view.lua")
+require("/scripts/sb2_gossip_visits.lua")
 require("/scripts/sb2_boss_registry.lua")
 require("/scripts/sb2_boss_overview_view.lua")
 require("/scripts/sb2_contract_config.lua")
@@ -752,6 +753,16 @@ requestBossFirst = function()
   end
 end
 
+-- Internal: prepinace klebiet hraca; necitatelna property = nil (neprepisuje sa)
+local function gossipSettings()
+  local ok, settings = pcall(function()
+    return sb2_gossip_visits.loadSettings(player.getProperty(sb2_gossip_visits.SETTINGS_PROPERTY))
+  end)
+  if ok then return settings end
+  log("cannot read " .. sb2_gossip_visits.SETTINGS_PROPERTY .. ": " .. tostring(settings))
+  return nil
+end
+
 -- Internal: dokonci zber (registry + agregacia); chyba registra = jasna poznamka, nie pad
 local function finishBosses()
   if boss_state.registry == nil and not boss_state.registry_error then
@@ -838,6 +849,8 @@ updateLogTexts = function()
   setText("logConvoys", log_state.show_convoys and T("eventlog.convoysShown") or T("eventlog.convoysHidden"))
   setText("logHide", log_state.hidden and T("eventlog.hideOn") or T("eventlog.hideOff"))
   setText("logOlder", T("eventlog.older"))
+  local gossip = gossipSettings()
+  setText("logSummary", (gossip == nil or gossip.summary) and T("eventlog.summaryOn") or T("eventlog.summaryOff"))
   setText("logBosses", boss_state.on and T("eventlog.filterActive", T("bossov.toggle")) or T("bossov.toggle"))
   setText("logSort", T("bossov.sort." .. boss_state.sort))
   setButtonState("logAll", f == "all", ui.filterImages, ui.filterActiveImages)
@@ -882,6 +895,17 @@ function logToggleHide()
   if not ok then log("cannot store " .. ui.eventLogHiddenProperty .. ": " .. tostring(err)) end
   if not log_state.hidden and pending == nil then ensureModeData() end
   safeRenderLog()
+end
+
+-- Per-hrac: suhrn "od poslednej navstevy" pri prichode na stanicu (docs/station-gossip.md 6.3)
+function logToggleSummary()
+  local settings = gossipSettings()
+  if settings == nil then return end
+  settings.summary = not settings.summary
+  local ok, err = pcall(player.setProperty, sb2_gossip_visits.SETTINGS_PROPERTY, settings)
+  if not ok then log("cannot store " .. sb2_gossip_visits.SETTINGS_PROPERTY .. ": " .. tostring(err)) end
+  local on = settings.summary
+  setText("logSummary", on and T("eventlog.summaryOn") or T("eventlog.summaryOff"))
 end
 
 -- Prepinac Prehled bossu v zalozke Denik; data sa dotiahnu lazy (pocas rozpracovaneho requestu az po nom)

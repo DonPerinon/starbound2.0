@@ -1,6 +1,6 @@
 # Klebety na staniciach a „Od tvojej poslednej návštevy“ (`sb2_gossip`) – Design Document (feature 23 Sector Chronicle, v0.5)
 
-> **Stav:** draft v1 (2026-12-31), otvorené otázky v sekcii 13 s navrhnutými odpoveďami. Nápad autora 2026-12-31 (`docs/roadmap.md`, blok nápadov: „Klebety na staniciach“ a „Ranné správy stanice“). Obe sú **pohľad na Galaxy Event Log** (`docs/event-log.md`), nie nový zdroj pravdy.
+> **Stav:** v1, odpovede na otázky 1–12 prijaté (2026-12-31); G0 sonda a G1 implementované, čakajú na in-game test (sekcia 15). Nápad autora 2026-12-31 (`docs/roadmap.md`, blok nápadov: „Klebety na staniciach“ a „Ranné správy stanice“). Obe sú **pohľad na Galaxy Event Log** (`docs/event-log.md`), nie nový zdroj pravdy.
 
 NPC na stanici občas povie, čo sa deje v okolí: „Počul si? Na stanici Zeta-4 je nedostatok potravín.“ Veta je poskladaná zo šablóny a záznamu denníka, nikdy nie z LLM. Pri príchode na stanicu hráč dostane krátky súhrn „Od tvojej poslednej návštevy (pred 6 dňami)“ s 1 až 3 najdôležitejšími udalosťami, ktoré sa týkajú tejto stanice a jej okolia.
 
@@ -477,6 +477,15 @@ Nič z jadra G1–G2 nevyžaduje zmenu forku. Voliteľné riadky:
 
 ## 15. Stav
 
-- **Fáza**: design draft, čaká na odpovede autora (sekcia 13) a sondu G0
+- **Fáza** (2026-12-31): G0 sonda a G1 implementované a pokryté unit testami (`mod/tests/sb2_gossip_visits_test.lua`), **in-game neoverené**; G2 (ambientné klebety) nezačaté
+- **G0 sonda**: admin príkaz `/sb2 gossipprobe` na stanici (world skript `sb2_world_diag` -> `sb2_gossip_probe`): NPC najbližšie k hráčovi (30 blokov) dostane `npc.say` cez `world.callScriptedEntity`; výsledok v chate a v logu `[SB2_GOSSIP] probe: CALLED|FAILED|NO_NPC|NO_PLAYER`. `CALLED` neznamená, že bublina je vidieť, to treba overiť očami. Body G0 2–4 (promise z world skriptu, `celestial.planetName` pre nenavštívený systém, dĺžka radio správy) sa overia pri testoch G1/G2
+- **G1 moduly**: `sb2_gossip` (platnosť, dosah, skóre; čistý), `sb2_gossip_visits` (property, LRU, plán súhrnu; čistý), `sb2_visit_summary` (klient, text a radio správa), hook `on_station` v `sb2_agent_relay`, `sb2_i18n.plural`, config `mod/configs/sb2_gossip.config` (schema 1), prepínač „Súhrn príchodu“ v záložke Denník
+- **Odchýlky od návrhu**:
+  - počas pobytu sa posúva iba deň navštívenia (nie videné `n`), aby „od poslednej návštevy“ znamenalo od odchodu;
+  - `visit.gap` sa ukáže iba pri skutočnej diere v okne od `n` (nie pri každom `compacted = true`) a pri `system.catchup_skipped`;
+  - štart a koniec stavu sa rušia oboma smermi (starší nahradí novší), riadi to `supersedes` v configu;
+  - pribudol typ `market.shortage_end_wide`; `boss.defeated` je `galactic` s `require_min.players = 1` aj pri závažnosti 2;
+  - meno stanice bez `celestial.planetName` je „v okolí“ (`display_name` zo zrkadla sa nepoužíva);
+  - portrét správy je zatiaľ vanilla `captain`
 - **Cieľová release**: v0.5 (časť 23 Sector Chronicle), G1 pred G2
-- **Závislosti**: `sb2_event_log` + `sb2.universe.eventLog` (hotové), zrkadlo F4 (hotové), world `scriptContexts` (hotové), auto stanice / station id (hotové), `sb2_i18n` plurál (nové, malé)
+- **Závislosti**: `sb2_event_log` + `sb2.universe.eventLog`, zrkadlo F4, world `scriptContexts`, auto stanice / station id, `sb2_i18n.plural` (hotové)

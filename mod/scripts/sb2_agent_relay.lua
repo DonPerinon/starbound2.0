@@ -30,7 +30,8 @@ Relay.__index = Relay
 local MSG, UMSG = sb2_host_protocol.MSG, sb2_host_protocol.UMSG
 
 -- Public API (stable)
--- env = { cfg = sb2_host_protocol config, log = fn(msg, level) }
+-- env = { cfg = sb2_host_protocol config, log = fn(msg, level),
+--   on_station = fn(station_id, day, world_key) (volitelne: server potvrdil stanicu na tomto svete) }
 function sb2_agent_relay.new(env)
   sb2_util.require(type(env) == "table" and type(env.log) == "function", "agent relay: env.log required")
   sb2_host_protocol.validateConfig(env.cfg)
@@ -135,6 +136,11 @@ function Relay:onResponse(id, ok, payload)
     end
   elseif kind == "relayHello" then
     if good and payload.ok == true then
+      local hello = self.carry.hello
+      if self.env.on_station ~= nil and hello ~= nil and type(hello.station_id) == "string" then
+        local ok_cb, err = pcall(self.env.on_station, hello.station_id, self.info.day, self.world_key)
+        if not ok_cb then _log(self, "warning: station callback failed: " .. tostring(err), "warn") end
+      end
       if payload.deliver == true and type(payload.args) == "table" then
         self.carry.deliver_args = payload.args
         self.carry.station_id = payload.args.delivery and payload.args.delivery.station_id

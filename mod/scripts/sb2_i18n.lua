@@ -160,6 +160,18 @@ function sb2_i18n.t(key, ...)
 end
 
 -- Public API (stable)
+-- Plural podla poctu: kluc <base>.one|few|many, {n} v texte sa nahradi cislom.
+-- sk/cs: 1 = one, 2-4 = few, inak many (aj 0, 21, 22); ostatne jazyky: 1 = one, inak many.
+function sb2_i18n.plural(key_base, n)
+  sb2_util.require(type(n) == "number", "plural: count must be a number")
+  local lang = sb2_i18n.getLanguage()
+  local form = "many"
+  if n == 1 then form = "one"
+  elseif (lang == "sk" or lang == "cs") and (n == 2 or n == 3 or n == 4) then form = "few" end
+  return (sb2_i18n.t(key_base .. "." .. form):gsub("{n}", tostring(n)))
+end
+
+-- Public API (stable)
 -- Vsetky kluce s prefixom "prefix." ako tabulka suffix -> text (napr. "reason").
 -- Zlucuje default jazyk a aktivny jazyk (aktivny ma prednost).
 function sb2_i18n.section(prefix)
