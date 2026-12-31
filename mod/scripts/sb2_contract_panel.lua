@@ -118,6 +118,23 @@ local function _renderDetail(self)
   end
   local lines = { self:whyText(c.why) }
   lines[#lines + 1] = c.issuer and T("contract.card.issuer", env.faction_name(c.issuer)) or T("contract.card.neutral")
+  -- reputacia (docs/faction-reputation.md 6.3): zakaz / bonus k vyplate a predpoved bodov za moj podiel
+  if c.status == "open" then
+    local rep = {}
+    if c.rep_blocked then rep[#rep + 1] = T("contract.error.standing") end
+    if c.rep_bonus then rep[#rep + 1] = T("contract.card.rep_bonus", sb2_util.round(c.rep_bonus * 100)) end
+    local p = c.rep_points
+    if p ~= nil then
+      local share = math.min(1, (count > 0 and count or c.remaining) / math.max(1, c.quantity))
+      local function points(faction, value)
+        local n = value and faction and sb2_util.round(value * share) or 0
+        if n ~= 0 then rep[#rep + 1] = T("contract.card.rep_effect", env.faction_name(faction), n) end
+      end
+      points(c.issuer, p.issuer)
+      points(p.faction, p.blockader)
+    end
+    if #rep > 0 then lines[#lines] = lines[#lines] .. "  |  " .. table.concat(rep, ", ") end
+  end
   if c.status == "open" then
     local p = sb2_contract_view.predict(c, count > 0 and count or c.remaining)
     lines[#lines + 1] = T("contract.card.effect", count > 0 and count or c.remaining, p.price_pct, p.days)

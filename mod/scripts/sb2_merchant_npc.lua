@@ -56,7 +56,9 @@ function sb2_merchant_npc.install()
           local source = type(args) == "table" and args.sourceId or nil
           local npc_type = nil
           pcall(function() npc_type = npc.npcType() end)
-          action = { action[1], provider:decorate(action[2], "npc", npc_type, source) }
+          local trading, refusal = provider:decorate(action[2], "npc", npc_type, source)
+          -- reputacia: obchodnik odmietne obchodovat (docs/faction-reputation.md 6.2)
+          if refusal ~= nil then action = { "ShowPopup", refusal } else action = { action[1], trading } end
         end
       end)
       if not ok then sb.logError((("[SB2_MERCHANT] npc hook failed, opening FU config: " .. tostring(err)):gsub("%%", "%%%%"))) end

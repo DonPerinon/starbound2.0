@@ -8,7 +8,9 @@
 --    den (clamp + warn) a zapise hracsky tlak cez sb2_market_state.applyTransaction (`apply`), ktory
 --    hned prepocita cenu dotknutej polozky.
 -- TradeReport v1 = { v = 1, report_id = "<world_id>:<entity_id>:<seq>", station_id, kind = "buy"|"sell",
---   player = { name, uuid } | nil, lines = { { item, count >= 1, total >= 0 } } (max 16), at = world time }
+--   player = { name, uuid } | nil, lines = { { item, count >= 1, total >= 0 } } (max 16), at = world time,
+--   rep_lines = nil | { { item, count, total, tag } } (max 16) -- nesledovane strategicke predmety iba pre reputaciu,
+--   nikdy nejdu do market stavu; report smie mat prazdne `lines`, ak ma rep_lines }
 -- Aditivne pole market stavu (bez bumpu schemy): state.player_trades = { day, ids = {report_id}, units = { ["<hrac>|<item>"] = n } }
 -- Used by: sb2_merchant_glue (build), sb2_station_agent (check, apply), testy
 -- Performance: cold path (raz za nakup / predaj u obchodnika), nic v update
@@ -116,23 +118,26 @@ local function _sellLines(items, total, ctx)
       p.weight = p.weight + unit * count
     end
   end
-  local lines = {}
+  local lines, rep_lines = {}, {}
   for i = 1, #order do
     local name = order[i]
+    local p = per[name]
+    local share
+    if weight_all > 0 then share = p.weight / weight_all else share = p.count / math.max(1, count_all) end
     if ctx.tracked(name) then
-      local p = per[name]
-      local share
-      if weight_all > 0 then share = p.weight / weight_all else share = p.count / math.max(1, count_all) end
       lines[#lines + 1] = { item = name, count = p.count, total = math.floor(total * share) }
+    else
+      local tag = ctx.rep_tag and ctx.rep_tag(name) or nil
+      if tag ~= nil then rep_lines[#rep_lines + 1] = { item = name, count = p.count, total = math.floor(total * share), tag = tag } end
     end
   end
-  return lines
+  return lines, rep_lines
 end
 
 -- Public API (stable)
 -- Zostavi TradeReport v1. kind = "buy" | "sell", summary = engine summary.
 -- ctx = { world_id, entity_id, seq, station_id, at, tracked = fn(name) -> bool, unit_price = fn(name) -> number|nil,
---         max_lines (default MAX_LINES) }.
+--         max_lines (default MAX_LINES), rep_tag = fn(name) -> tag|nil (volitelne), max_rep_lines }.
 -- Vrati report alebo nil + dovod: "bad_summary" (zly tvar od enginu), "no_tracked_items" (iba nesledovane
 -- predmety, FU compatibility first: ziadny report). Pure: nic nemeni.
 function sb2_trade_report.build(kind, summary, ctx)
@@ -143,17 +148,24 @@ function sb2_trade_report.build(kind, summary, ctx)
   local total = tonumber(summary.total)
   if total == nil or total ~= total or total < 0 then return nil, "bad_summary" end
   total = math.floor(total)
-  local lines
+  local lines, rep_lines
   if kind == "buy" then
     local name, count = sb2_trade_report.descriptorOf(summary.item)
     if name == nil then return nil, "bad_summary" end
-    lines = {}
-    if ctx.tracked(name) then lines[1] = { item = name, count = count, total = total } end
+    lines, rep_lines = {}, {}
+    if ctx.tracked(name) then
+      lines[1] = { item = name, count = count, total = total }
+    else
+      local tag = ctx.rep_tag and ctx.rep_tag(name) or nil
+      if tag ~= nil then rep_lines[1] = { item = name, count = count, total = total, tag = tag } end
+    end
   else
     if type(summary.items) ~= "table" then return nil, "bad_summary" end
-    lines = _sellLines(summary.items, total, ctx)
+    lines, rep_lines = _sellLines(summary.items, total, ctx)
   end
-  if #lines == 0 then return nil, "no_tracked_items" end
+  local max_rep = math.min(ctx.max_rep_lines or sb2_trade_report.MAX_LINES, sb2_trade_report.MAX_LINES)
+  while #rep_lines > max_rep do rep_lines[#rep_lines] = nil end
+  if #lines == 0 and #rep_lines == 0 then return nil, "no_tracked_items" end
   local max_lines = math.min(ctx.max_lines or sb2_trade_report.MAX_LINES, sb2_trade_report.MAX_LINES)
   local truncated = 0
   if #lines > max_lines then
@@ -169,6 +181,7 @@ function sb2_trade_report.build(kind, summary, ctx)
     report_id = (tostring(ctx.world_id) .. ":" .. tostring(ctx.entity_id) .. ":" .. tostring(ctx.seq)):sub(1, sb2_trade_report.MAX_ID),
     station_id = ctx.station_id, kind = kind, player = sb2_trade_report.playerOf(summary), lines = lines,
     at = tonumber(ctx.at) or 0 }
+  if #rep_lines > 0 then report.rep_lines = rep_lines end
   return report, nil, truncated
 end
 
@@ -189,7 +202,18 @@ function sb2_trade_report.check(report)
     return false, "player must be nil or { name, uuid }"
   end
   local lines = report.lines
-  if type(lines) ~= "table" or #lines < 1 or #lines > sb2_trade_report.MAX_LINES then
+  local rl = report.rep_lines
+  if rl ~= nil then
+    if type(rl) ~= "table" or #rl > sb2_trade_report.MAX_LINES then return false, "rep_lines must be a short list" end
+    for i = 1, #rl do
+      local l = rl[i]
+      if type(l) ~= "table" or type(l.item) ~= "string" or #l.item == 0 or not _isInt(l.total) or l.total < 0 then
+        return false, "rep_lines[" .. i .. "] must be { item, count, total, tag }"
+      end
+    end
+  end
+  local min_lines = (rl ~= nil and #rl > 0) and 0 or 1
+  if type(lines) ~= "table" or #lines < min_lines or #lines > sb2_trade_report.MAX_LINES then
     return false, "lines must be a list of 1.." .. sb2_trade_report.MAX_LINES
   end
   for i = 1, #lines do

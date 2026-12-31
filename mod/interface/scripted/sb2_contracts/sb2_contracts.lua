@@ -49,7 +49,8 @@ end
 local function requestContracts()
   local ok, promise = false, nil
   if type(universe) == "table" and type(universe.sendServerUniverseMessage) == "function" then
-    ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.contracts, {})
+    ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.contracts,
+      { uuid = type(player.uniqueId) == "function" and player.uniqueId() or nil })
   end
   if not ok or promise == nil then return fail("contract.error.unavailable") end
   pending, pending_kind = promise, "contracts"

@@ -111,6 +111,9 @@ function sb2_economy_day.validateContext(ctx)
   sb2_util.require(ctx.contracts == nil or (type(ctx.contracts) == "table" and type(ctx.contracts.beforeFaction) == "function"
     and type(ctx.contracts.afterFaction) == "function" and type(ctx.contracts.watchFor) == "function"),
     "ctx.contracts needs beforeFaction, afterFaction and watchFor functions")
+  -- Reputacia (docs/faction-reputation.md 8): denny krok a urovne pre dorucenia stanic
+  sb2_util.require(ctx.reputation == nil or (type(ctx.reputation) == "table" and type(ctx.reputation.afterFaction) == "function"
+    and type(ctx.reputation.tiersFor) == "function"), "ctx.reputation needs afterFaction and tiersFor functions")
   sb2_util.require(ctx.notable_cfg == nil or (type(ctx.notable_cfg) == "table"
     and type(ctx.notable_cfg.price_shock_pct) == "number" and type(ctx.notable_cfg.player_pressure_pct) == "number"
     and type(ctx.notable_cfg.max_notable) == "number"), "ctx.notable_cfg needs price_shock_pct, player_pressure_pct, max_notable")
@@ -330,6 +333,11 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
         { last = d == target_day })
       if not cok then _log(ctx, "error: contract step failed on day " .. d .. ": " .. tostring(cres)) end
     end
+    -- (6) reputacia: za zmluvami a bounty (cita uzavrete zmluvy, frontu a mier z akcii); chyba ekonomiku nezastavi
+    if ctx.reputation ~= nil then
+      local rok, rerr = pcall(ctx.reputation.afterFaction, ctx.reputation, d, universe, faction_state, applied, result.actions)
+      if not rok then _log(ctx, "error: reputation step failed on day " .. d .. ": " .. tostring(rerr)) end
+    end
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
     end
@@ -450,7 +458,13 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     local wok, watch = pcall(ctx.contracts.watchFor, ctx.contracts, station_id)
     if wok then contracts_open = watch else _log(ctx, "error: contract watch failed for " .. station_id .. ": " .. tostring(watch)) end
   end
+  local rep_tiers = nil
+  if ctx.reputation ~= nil and faction_state ~= nil then
+    local tok, tiers = pcall(ctx.reputation.tiersFor, ctx.reputation, station_id, faction_state)
+    if tok then rep_tiers = tiers else _log(ctx, "error: reputation tiers failed for " .. station_id .. ": " .. tostring(tiers)) end
+  end
   return {
+    rep_tiers = rep_tiers, rep_rev = rec.rep_rev,
     -- contract_rev ide vzdy (aj pri vypnutych zmluvach bez zoznamu), inak by ack nedobehol a host dorucoval dokola
     contracts_open = contracts_open, contract_rev = rec.contract_rev,
     delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
@@ -544,6 +558,9 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
     out.watch_changed = sb2_market_state.setContractWatch(market_state, delivery.contracts_open) or nil
   end
   out.contract_rev = delivery.contract_rev
+  -- reputacia: urovne sa nahradzaju celé (nil / bez vlastnika = ziadne); zmena zneplatni cache obchodnikov
+  if sb2_market_state.setRepTiers(market_state, delivery.rep_tiers) then out.watch_changed = true end
+  out.rep_rev = delivery.rep_rev
   local mods = delivery.faction_mods or {}
   for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
   sb2_market_state.applyPendingEvents(market_state, day)
@@ -678,6 +695,7 @@ function sb2_economy_day.commitDelivery(universe, station_id, delivery_id, resul
   sb2_trade_flow.applySnapshot(universe, station_id, _mergeSnapshot(rec, result.snapshot, ctx), result.day)
   if result.turnover ~= nil then rec.turnover = result.turnover end  -- obrat posledneho aktivneho dna pre FIS
   if type(result.contract_rev) == "number" then rec.contract_ack = result.contract_rev end
+  if type(result.rep_rev) == "number" then rec.rep_ack = result.rep_rev end
   local routed = 0
   if #(result.outbound_events or {}) > 0 then
     routed = _routeOutbound(universe, rec, sb2_util.deepCopy(result.outbound_events), ctx)

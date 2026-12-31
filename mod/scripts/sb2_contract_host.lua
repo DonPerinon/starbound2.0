@@ -36,7 +36,7 @@ local function _short(s) return sb2_util.truncateUtf8(tostring(s), 64) end
 -- Public API (stable)
 -- env = { inner = load/save(key), cfg = sb2_contract_config, tags, factions, supply_cfg,
 --         base_price = fn(item) -> number|nil, clock = fn() -> s, day_seconds = number,
---         log = fn(msg, level), get_log = fn() -> sb2_event_log|nil }
+--         log = fn(msg, level), get_log = fn() -> sb2_event_log|nil, reputation = sb2_rep_host (volitelne) }
 function sb2_contract_host.new(env)
   sb2_util.require(type(env) == "table" and type(env.inner) == "table" and type(env.inner.load) == "function"
     and type(env.inner.save) == "function", "contract host: env.inner needs load/save")
@@ -204,16 +204,54 @@ local function _clock(self, universe)
   return { day_seconds = self.env.day_seconds, now = universe.clock_seconds or 0 }
 end
 
--- Public API (stable): sb2.universe.contracts
-function Host:listReply(universe, day)
+-- Internal: reputacne efekty hraca u vydavatela (nil = reputacia nie je / neutralna zmluva)
+local function _repEffects(self, uuid, faction)
+  local rep = self.env.reputation
+  if rep == nil or type(uuid) ~= "string" then return nil end
+  return rep:effectsFor(uuid, faction)
+end
+
+-- Internal: doplni do zoznamu body frakcii pri 100 % podiele a (pre `uuid`) bonus / zakaz prevzatia
+local function _decorate(self, list, uuid)
+  local rep = self.env.reputation
+  if rep == nil or not rep:isEnabled() then return end
+  for i = 1, #list do
+    local e = list[i]
+    if e.status == "open" then
+      local c = self.state.contracts[e.id]
+      local row = rep.cfg.sources.contract.by_template[c.template]
+      if row ~= nil and c.issuer ~= nil then
+        e.rep_points = { issuer = row.issuer, blockader = row.blockader,
+          faction = row.blockader and type(c.why.params) == "table" and c.why.params.faction or nil }
+      end
+      local eff = _repEffects(self, uuid, c.issuer)
+      if eff ~= nil then
+        if eff.bonus > 0 then e.rep_bonus = eff.bonus end
+        if not eff.can_claim then e.rep_blocked = eff.tier end
+      end
+    end
+  end
+end
+
+-- Public API (stable): sb2.universe.contracts { uuid? }
+function Host:listReply(universe, day, args)
   if not self:isEnabled() then return { ok = false, error = sb2_contract_host.ERR_UNAVAILABLE } end
   if sb2_contract_claims.expire(self.state, self.env.clock()) > 0 then self.dirty = true end
-  return { ok = true, day = day, contracts = sb2_contract_view.list(self.state, universe, day, _clock(self, universe)) }
+  local list = sb2_contract_view.list(self.state, universe, day, _clock(self, universe))
+  _decorate(self, list, type(args) == "table" and args.uuid or nil)
+  return { ok = true, day = day, contracts = list }
 end
 
 -- Public API (stable): sb2.universe.contractClaim
 function Host:claim(args)
   if not self:isEnabled() then return { ok = false, reason = "disabled" } end
+  -- reputacia: vydavatel hracovi s prilis nizkou urovnou zmluvu neda (docs/faction-reputation.md 6.3)
+  local c = type(args) == "table" and type(args.contract_id) == "string" and self.state.contracts[args.contract_id] or nil
+  local eff = c and type(args.player) == "table" and _repEffects(self, args.player.uuid, c.issuer) or nil
+  if eff ~= nil and not eff.can_claim then
+    _log(self, "claim on " .. c.id .. " refused: standing " .. eff.tier .. " with " .. c.issuer)
+    return { ok = false, reason = "standing" }
+  end
   local r = sb2_contract_claims.claim(self.state, self.cfg, args, self.env.clock())
   if r.ok then
     self.dirty = true
@@ -235,7 +273,10 @@ end
 -- Public API (stable): sb2.universe.contractDeliver. Vrati reply a (volitelne) cenovy event { station_id, event }.
 function Host:deliver(universe, args, day)
   if not self:isEnabled() then return { ok = false, error = sb2_contract_host.ERR_UNAVAILABLE } end
-  local r, info = sb2_contract_claims.deliver(self.state, self.cfg, args, day)
+  local r, info = sb2_contract_claims.deliver(self.state, self.cfg, args, day, function(uuid, issuer)
+    local eff = _repEffects(self, uuid, issuer)
+    return eff and eff.bonus or 0
+  end)
   if not r.ok then
     _log(self, "delivery refused: " .. tostring(r.reason), "warn")
     return r

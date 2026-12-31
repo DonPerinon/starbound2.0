@@ -194,6 +194,12 @@ local function _agentEnv()
       local rev = world.getProperty(sb2_trade_report.REV_PROPERTY)
       world.setProperty(sb2_trade_report.REV_PROPERTY, (type(rev) == "number" and rev or 0) + 1)
     end,
+    send_rep = function(msg)
+      -- fork: svet smie posielat spravy universe hostu; bez bindingu sa reputacia z obchodu nepocita
+      if type(universe) == "table" and type(universe.sendOwnUniverseMessage) == "function" then
+        universe.sendOwnUniverseMessage(sb2_host_protocol.UMSG.repTrade, msg)
+      end
+    end,
     base_price = function(name)
       local ok, cfg = pcall(root.itemConfig, name)
       if ok and type(cfg) == "table" and type(cfg.config) == "table" then return cfg.config.price end

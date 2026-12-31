@@ -69,6 +69,9 @@ function sb2_market_state.validate(state)
     sb2_util.require(type(w) == "table" and type(w.id) == "string" and type(w.item) == "string"
       and type(w.expires_day) == "number", "validate: contract_watch #" .. i .. " is malformed")
   end
+  local rt = state.rep_tiers
+  sb2_util.require(rt == nil or (type(rt) == "table" and type(rt.owner) == "string"
+    and (rt.by_uuid == nil or type(rt.by_uuid) == "table")), "validate: rep_tiers is malformed")
   sb2_util.require(state.delivered_ids == nil or type(state.delivered_ids) == "table", "validate: delivered_ids must be a list")
   for i = 1, #(state.delivered_ids or {}) do
     sb2_util.require(type(state.delivered_ids[i]) == "string", "validate: delivered_ids must contain strings")
@@ -349,6 +352,30 @@ function sb2_market_state.setContractWatch(state, list)
     copy[i] = { id = w.id, item = w.item, posted_day = w.posted_day, expires_day = w.expires_day, hide = w.hide == true }
   end
   state.contract_watch = copy
+  return changed
+end
+
+-- Public API (stable): urovne hracov u vlastnika stanice (docs/faction-reputation.md 8.3), cele nahradenie.
+-- tiers = { owner, by_uuid = { [uuid] = uroven } } | {} | nil. Vrati true ak sa nieco zmenilo.
+function sb2_market_state.setRepTiers(state, tiers)
+  local new = nil
+  if type(tiers) == "table" and type(tiers.owner) == "string" then
+    new = { owner = tiers.owner }
+    if type(tiers.by_uuid) == "table" and next(tiers.by_uuid) ~= nil then
+      new.by_uuid = {}
+      for uuid, tier in pairs(tiers.by_uuid) do new.by_uuid[uuid] = tier end
+    end
+  end
+  local function sig(t)
+    if t == nil then return "" end
+    local keys, out = {}, { t.owner }
+    for k in pairs(t.by_uuid or {}) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for i = 1, #keys do out[#out + 1] = keys[i] .. "=" .. tostring(t.by_uuid[keys[i]]) end
+    return table.concat(out, ",")
+  end
+  local changed = sig(new) ~= sig(state.rep_tiers)
+  state.rep_tiers = new
   return changed
 end
 

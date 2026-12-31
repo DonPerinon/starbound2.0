@@ -295,6 +295,8 @@ local function _wantsDeliveryFor(self, a)
   -- zmenil sa zoznam otvorenych zmluv stanice (skrytie itemu u obchodnikov)
   local rec = _findStation(self, sid)
   if rec ~= nil and (rec.contract_rev or 0) > (rec.contract_ack or 0) then return true end
+  -- zmenila sa uroven reputacie niekoho u vlastnika stanice (rep_tiers)
+  if rec ~= nil and (rec.rep_rev or 0) > (rec.rep_ack or 0) then return true end
   if u.pending_deliveries[sid] ~= nil then return true end
   return #(u.station_inbox[sid] or {}) > 0 or #(u.station_event_inbox[sid] or {}) > 0
 end

@@ -38,7 +38,7 @@ end
 -- Vrati { payout, contract_id? }: globalny kruh, potom zoznamy zmluv (prezije pretocenie kruhu)
 local function _delivered(state, claim_id)
   for i = #state.delivered_ring, 1, -1 do
-    if state.delivered_ring[i].id == claim_id then return { payout = state.delivered_ring[i].payout } end
+    if state.delivered_ring[i].id == claim_id then return { payout = state.delivered_ring[i].payout, bonus = state.delivered_ring[i].bonus } end
   end
   for contract_id, c in pairs(state.contracts) do
     if c.delivered ~= nil and c.delivered[claim_id] ~= nil then
@@ -103,9 +103,11 @@ end
 
 -- Public API (stable)
 -- args = { v, claim_id, report_id, contract_id, count, unit_reward, player }. `day` = ekonomicky den.
+-- bonus_of(uuid, issuer) (volitelne, reputacia) -> podiel priplatku k vyplate; unit_reward sa nemeni, priplatok
+-- ide ako samostatne pole reply.payout_bonus a je zahrnuty v payout.
 -- Vrati reply { ok, result = accepted|duplicate, payout, remaining } a (iba pre accepted) info
 -- { contract|nil, count, player, price_event|nil, completed }.
-function sb2_contract_claims.deliver(state, cfg, args, day)
+function sb2_contract_claims.deliver(state, cfg, args, day, bonus_of)
   local player = type(args) == "table" and _player(args.player) or nil
   if player == nil or args.v ~= PROTOCOL or not _id(args.claim_id) or not _id(args.contract_id)
       or not _int(args.count) or type(args.unit_reward) ~= "number" or not (args.unit_reward >= 1) then
@@ -116,7 +118,8 @@ function sb2_contract_claims.deliver(state, cfg, args, day)
   if done ~= nil then
     -- nic sa nezauctuje; vyplata sa iba zopakuje (klient plati raz podla outboxu, odpoved sa mohla stratit)
     local dc = done.contract_id and state.contracts[done.contract_id] or c
-    return { ok = true, result = "duplicate", payout = done.payout, remaining = dc and dc.remaining or 0 }
+    return { ok = true, result = "duplicate", payout = done.payout, payout_bonus = done.bonus,
+      remaining = dc and dc.remaining or 0 }
   end
   local claim = state.claims[args.claim_id]
   local count = claim and claim.granted or math.min(args.count, cfg.claims.max_units_per_claim)
@@ -125,17 +128,32 @@ function sb2_contract_claims.deliver(state, cfg, args, day)
   local contract_id = claim and claim.contract_id or args.contract_id
   c = state.contracts[contract_id]
   local payout = count * unit
+  local uuid = (claim and claim.uuid) or player.uuid
+  if uuid == "?" then uuid = nil end
+  local bonus = nil
+  if bonus_of ~= nil and uuid ~= nil and c ~= nil and c.issuer ~= nil then
+    local pct = bonus_of(uuid, c.issuer)
+    if type(pct) == "number" and pct > 0 then
+      bonus = math.floor(payout * pct + 0.5)
+      payout = payout + bonus
+    end
+  end
   state.claims[args.claim_id] = nil
-  state.delivered_ring[#state.delivered_ring + 1] = { id = args.claim_id, payout = payout }
+  state.delivered_ring[#state.delivered_ring + 1] = { id = args.claim_id, payout = payout, bonus = bonus }
   while #state.delivered_ring > cfg.limits.delivered_ring do table.remove(state.delivered_ring, 1) end
   state.stats.paid_total = state.stats.paid_total + payout
   local info = { contract = c, count = count, player = player.name, payout = payout }
-  if c == nil then return { ok = true, result = "accepted", payout = payout, remaining = 0 }, info end
+  if c == nil then return { ok = true, result = "accepted", payout = payout, payout_bonus = bonus, remaining = 0 }, info end
   c.delivered = c.delivered or {}
   if sb2_util.count(c.delivered) < cfg.limits.delivered_per_contract then c.delivered[args.claim_id] = payout end
   c.overfill = c.overfill + math.max(0, count - math.max(0, c.remaining))
   c.remaining = math.max(0, c.remaining - count)
   c.contributions[player.name] = (c.contributions[player.name] or 0) + count
+  if uuid ~= nil and #uuid <= 64 then  -- aditivne pole pre reputaciu (stare save ho nemaju)
+    c.contrib_uuid, c.contrib_names = c.contrib_uuid or {}, c.contrib_names or {}
+    c.contrib_uuid[uuid] = (c.contrib_uuid[uuid] or 0) + count
+    c.contrib_names[uuid] = player.name
+  end
   local e, pe = c.effects, c.price_effect
   pe.delivered_total = pe.delivered_total + count
   -- kumulativna hodnota za celu zmluvu (label sa prepisuje), zaporna = viac ponuky = nizsia cena
@@ -146,7 +164,7 @@ function sb2_contract_claims.deliver(state, cfg, args, day)
   if c.status == "open" and c.remaining <= 0 then
     info.completed = sb2_contract_state.close(state, c, "completed", day, cfg)
   end
-  return { ok = true, result = "accepted", payout = payout, remaining = c.remaining }, info
+  return { ok = true, result = "accepted", payout = payout, payout_bonus = bonus, remaining = c.remaining }, info
 end
 
 _G["sb2_contract_claims"] = sb2_contract_claims

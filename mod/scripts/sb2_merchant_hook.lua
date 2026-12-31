@@ -232,6 +232,86 @@ function sb2_merchant_hook.decorate(trading, snapshot, opts)
 end
 
 -- Public API (stable)
+-- Reputacia hraca u vlastnika stanice (docs/faction-reputation.md 6.1, 6.2): per-hrac prirazka na uz zlozeny
+-- config (market stav sa nemeni). opts = { price = prirazka nakupu (+0.15 = o 15 % drahsie, vykup opacne),
+--   reason = text riadku dovodu|nil, hide_strategic = bool, is_strategic(name) -> bool, unit_price(name),
+--   tracked(name) -> bool, buy_factor, sell_factor, max_sell_ratio, warn(name) (volitelne) }.
+-- Vrati novy config (alebo povodny ak sa nic nemeni) a stats = { priced, hidden, empty }. empty = po skryti
+-- strategickych poloziek neostalo nic -> volajuci obchod neotvori.
+-- Invariant: vykup <= max_sell_ratio x nakup pre kazdu ponukanu polozku s vlastnou vykupnou cenou.
+function sb2_merchant_hook.applyReputation(trading, opts)
+  sb2_util.require(type(trading) == "table" and type(opts) == "table" and type(opts.unit_price) == "function",
+    "applyReputation: trading and opts.unit_price required")
+  local m = opts.price or 0
+  local stats = { priced = 0, hidden = 0, empty = false }
+  local hide = opts.hide_strategic and type(opts.is_strategic) == "function"
+  if m == 0 and not hide then return trading, stats end
+  local out = {}
+  for k, v in pairs(trading) do out[k] = v end
+  local buy_factor = type(trading.buyFactor) == "number" and trading.buyFactor or opts.buy_factor or 1
+  local factor = type(trading.sellFactor) == "number" and trading.sellFactor >= 0 and trading.sellFactor
+    or opts.sell_factor or 0
+  local sell = {}
+  if type(trading.sellPrices) == "table" then
+    for name, v in pairs(trading.sellPrices) do sell[name] = v end
+  end
+  local buy_unit = {}
+  if type(trading.items) == "table" then
+    local items = {}
+    for i = 1, #trading.items do
+      local entry = trading.items[i]
+      local name, count = nil, 1
+      if type(entry) == "table" then name, count = _entryItem(entry) end
+      if name ~= nil and hide and opts.is_strategic(name) then
+        stats.hidden = stats.hidden + 1
+      else
+        if name ~= nil then
+          local unit = opts.unit_price(name)
+          local base = entry.price
+          if type(base) ~= "number" and type(unit) == "number" and unit > 0 then base = unit * count end
+          if type(base) == "number" and base > 0 then
+            if m ~= 0 then
+              local copy = {}
+              for k, v in pairs(entry) do copy[k] = v end
+              base = math.max(1, sb2_util.round(base * (1 + m)))
+              copy.price = base
+              if opts.reason ~= nil then
+                copy.priceReason = copy.priceReason and (copy.priceReason .. "\n" .. opts.reason) or opts.reason
+              end
+              entry = copy
+              stats.priced = stats.priced + 1
+            end
+            buy_unit[name] = base * buy_factor / count
+            -- sledovany ponukany tovar bez vlastnej vykupnej ceny: doplnit (generovane zbrane sa nikdy neprepisu)
+            if sell[name] == nil and type(unit) == "number" and unit > 0 and opts.tracked ~= nil and opts.tracked(name) then
+              sell[name] = sb2_util.round(unit * factor)
+            end
+          end
+        end
+        items[#items + 1] = entry
+      end
+    end
+    out.items = items
+    stats.empty = #items == 0 and stats.hidden > 0
+  end
+  local any = false
+  for name, v in pairs(sell) do
+    any = true
+    if type(v) == "number" then
+      local price = math.max(0, sb2_util.round(v * (1 - m)))
+      local limit = buy_unit[name] and math.floor(buy_unit[name] * (opts.max_sell_ratio or 0.9)) or nil
+      if limit ~= nil and price > limit then
+        price = math.max(0, limit)
+        if opts.warn ~= nil then opts.warn(name) end
+      end
+      sell[name] = price
+    end
+  end
+  if any then out.sellPrices = sell end
+  return out, stats
+end
+
+-- Public API (stable)
 -- Pomocne: je to merchant akcia? (action = { "OpenMerchantInterface", config })
 function sb2_merchant_hook.isMerchantAction(action)
   return type(action) == "table" and action[1] == sb2_merchant_hook.OPEN_ACTION and type(action[2]) == "table"

@@ -29,7 +29,7 @@ sb2_eventlog_view.MAX_CHAIN_DEPTH = 4
 
 -- domena (cast typu pred prvou bodkou) -> skupina filtra
 local DOMAIN_GROUP = { market = "market", station = "market", contract = "market", faction = "factions", bounty = "bounty",
-  convoy = "convoys", trade = "convoys" }
+  convoy = "convoys", trade = "convoys", rep = "factions" }
 
 -- Public API (stable)
 -- Text orezany na max_chars UTF-8 znakov (Lua 5.1 nema utf8 kniznicu); orezany text konci "..".

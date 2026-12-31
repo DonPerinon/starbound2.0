@@ -124,11 +124,31 @@ function sb2_station_agent.handleDeliver(env, args)
   return { ok = true, result = result, bootstrapped = bootstrapped }
 end
 
+-- Internal: obchod hraca pre reputaciu (docs/faction-reputation.md 4): iba s uuid, so skutocne zapocitanymi
+-- kusmi (strop plati aj tu) plus nesledovane strategicke riadky. Chyba nikdy nezhodi obchod.
+local function _reportRep(env, report, res)
+  local p = report.player
+  if type(env.send_rep) ~= "function" or p == nil or p.uuid == nil then return end
+  local lines = {}
+  for i = 1, #res.lines do
+    local l, src = res.lines[i], report.lines[i]
+    if l.applied > 0 then
+      lines[#lines + 1] = { item = l.item, total = math.floor(src.total * l.applied / src.count) }
+    end
+  end
+  local rep_lines = report.rep_lines or {}
+  if #lines == 0 and #rep_lines == 0 then return end
+  local ok, err = pcall(env.send_rep, { v = 1, report_id = report.report_id, station_id = report.station_id,
+    kind = report.kind, player = { uuid = p.uuid, name = p.name }, lines = lines, rep_lines = rep_lines })
+  if not ok then _log(env, "warning: reputation report not sent: " .. tostring(err), "warn") end
+end
+
 -- Public API (stable)
 -- Sprava sb2.agent.trade od obchodnika na tomto svete (docs/player-trade-loop.md 4): hracov nakup/predaj
 -- -> hracsky tlak v market stave (dedupe podla report_id, denny strop na hraca a polozku), cena dotknutych
 -- poloziek sa prepocita hned a stav sa ulozi; env.bump_rev() (volitelne) zneplatni cache snapshotu obchodnikov.
--- env navyse: trade_cfg (sb2_trade_report config). args = { protocol, uid, report }.
+-- env navyse: trade_cfg (sb2_trade_report config), send_rep(msg) (volitelne: sb2.universe.repTrade universe hostu).
+-- args = { protocol, uid, report }.
 -- Odpoved { ok = true, result = applied|duplicate|ignored, lines } alebo
 -- { ok = false, reason = bad_request|disabled|wrong_station|no_state|invalid_state|apply_failed|save_failed, detail }.
 -- Bez market stavu sa nic nezaklada (stav vznikne az pri doruceni od hosta, obchod sa nezapocita).
@@ -174,6 +194,7 @@ function sb2_station_agent.handleTrade(env, args)
       local bok, berr = pcall(env.bump_rev)
       if not bok then _log(env, "warning: merchant cache revision not bumped: " .. tostring(berr), "warn") end
     end
+    _reportRep(env, report, res)
   end
   local lines = sb2_trade_report.applyLog(report, res)
   for i = 1, #lines do

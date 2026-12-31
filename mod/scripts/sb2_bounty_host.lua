@@ -126,6 +126,8 @@ function Host:handleReport(args, day)
       .. tostring(reply.effect) .. ")", "info")
     if report.source == "sb2" and reply.effect == "pending" then
       local offer = self.state.offers[report.offer_id]
+      -- reputacia za frakcnu zakazku (docs/faction-reputation.md 4.1): aplikuje sa v najblizsom dennom kroku
+      if self.env.reputation ~= nil then self.env.reputation:queueBounty(report.report_id, report.player, offer, day) end
       local cause = _cause(self, "fev:" .. tostring(offer.event_id), day)
       _emit(self, { t = "bounty.contract_resolved", d = day, c = cause and { cause } or nil,
         p = { faction = offer.faction, kind = offer.kind, station = _short(offer.target_station) } })

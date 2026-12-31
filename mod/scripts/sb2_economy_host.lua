@@ -319,6 +319,28 @@ local function bossStep(dt)
     { report = req.report, system = req.system }) }
 end
 
+-- Internal: ohlasi hraca reputacii (uuid, meno, rasa pre start domovskej frakcie); raz za session, pri strate
+-- spravy najviac 3 pokusy. Odpoved { ok = false } (reputacia vypnuta) sa neopakuje.
+local rep_hello = { tries = 0, promise = nil, done = false }
+local function repHelloStep()
+  if rep_hello.done then return end
+  if rep_hello.promise ~= nil then
+    if not rep_hello.promise:finished() then return end
+    rep_hello.done = rep_hello.promise:succeeded() or rep_hello.tries >= 3
+    rep_hello.promise = nil
+    return
+  end
+  if type(player) ~= "table" or type(player.uniqueId) ~= "function" then rep_hello.done = true; return end
+  rep_hello.tries = rep_hello.tries + 1
+  local name = nil
+  pcall(function() name = world.entityName(player.id()) end)
+  local race = nil
+  pcall(function() race = player.species() end)
+  rep_hello.promise = universe.sendServerUniverseMessage(UMSG.repHello,
+    { v = 1, uuid = player.uniqueId(), name = name, race = race })
+  if rep_hello.promise == nil then rep_hello.done = true end
+end
+
 function init()
   sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
   local ok, err = pcall(function()
@@ -374,6 +396,11 @@ function update(dt)
       startStandalone()
     end
   elseif mode == "standby" then
+    local hok, herr = pcall(repHelloStep)
+    if not hok then
+      rep_hello.done = true
+      log("[SB2] host: reputation hello failed: " .. tostring(herr), "warn")
+    end
     local ok, err = pcall(standbyStep, dt)
     if not ok then
       mode = "failed"
