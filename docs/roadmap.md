@@ -99,6 +99,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Spoločná firma co-op skupiny (pokladnica, sklady, zmluvy, kto čo zarobil) | 24 Trading Company | v1.0 | |
 | Diplomatické udalosti s voľbou hráča | 17 Diplomatic Envoy | v1.0 | |
 | Mapa galaxie s vrstvami (frakcie, konflikty, obchod, ceny) | nová feature, `docs/galaxy-map.md` | v1.0 | veľký cieľ, engine F14+ |
+| Pomenované sektory (vesmír rozdelený na pomenované oblasti, napr. „Apexské pohraničí“, každá s vlastnými frakciami, cenami a nebezpečenstvom; správa pri vstupe; na mape ako územia) | nová feature, stavia na regiónoch vplyvu (FIS), mape galaxie (28) a denníku | v1.0 | dátová vrstva modu, bez zmeny enginu; náhrada za „viac galaxií“, ktoré engine nepozná a neodporúčame ich (2026-12-31) |
 
 Platí brzda (`CLAUDE.md`): každý z nich až po overení hlavnej slučky v hre a s vlastným návrhovým dokumentom.
 
