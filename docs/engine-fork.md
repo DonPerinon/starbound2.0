@@ -66,6 +66,19 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F36 | Export zlúčených receptov po všetkých patchoch | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F37 | `root.assetJson` so subpath bez výnimky (nil) | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F38 | Natívna hlboká kópia JSON (`sb.jsonCopy`) | `docs/galactic-almanac.md` | S | iba ak meranie A0 ukáže kópiu > 2 ms |
+| F41 | Overený odosielateľ universe správy: handler dostane `clientId` (`universe.uuidForClient`) | `docs/trading-company.md` | S | odporúčané pre pokladnicu firmy |
+| F42 | `player.save()`: vynútené uloženie súboru hráča z Lua (throttle) | `docs/trading-company.md` 4.6 | S | odporúčané pre sklady firmy |
+| F43 | Značka skupiny pri mene hráča (nameplate, chat prefix) | `docs/trading-company.md` | S–M | voliteľné, v1.0+ |
+| F44 | Pohyblivý objekt systému s cieľom, menovkou a farbou (flotila na mape) | `docs/player-power.md` 22 | M | voliteľné |
+| F45 | Vlastník stanice v hlavičke okna obchodníka (`interactData.stationOwner`) | `docs/player-power.md` 22 | S | voliteľné |
+| F46 | Lua API posádky hráča: `player.crewMembers/removeCrewMember/addCrewMember` | `docs/player-power.md` 22 | S–M | iba ak sonda C0.5 zlyhá |
+| F47 | Úprava prostredia sveta za behu: nebezpečenstvá, `airless`, počasie z biómu, zrkadlo do celestial DB | `docs/terraforming.md` 16 | S–M | plánované (T1) |
+| F48 | Lenivá premena kvapalín a materiálov po sektoroch, s rozpočtom a preskočením hráčskych dlaždíc | `docs/terraforming.md` 16 | M | plánované (T2/T3) |
+| F49 | Odstránenie dočasného objektu systému z Lua a jeho životnosť pri spawne | `docs/convoy-escort-b.md` 12 | S | voliteľné |
+| F50 | Neznámy typ objektu systému sa pri načítaní preskočí s logom namiesto pádu | `docs/convoy-escort-b.md` 12 | S | odporúčané, ak sonda S8 ukáže pád |
+| F51 | Rádiová správa s tlačidlom akcie („Pripojiť sa“) | `docs/convoy-escort-b.md` 12 | S–M | voliteľné |
+| F52 | Dotaz na svety systému z universe skriptu (`universe.systemWorlds`) | `docs/player-power.md` 25 | S | voliteľné (M-C) |
+| F53 | Trvalý objekt systému s vlastníkom (orbitálna plošina) a warp do jej inštancie | `docs/player-power.md` 25 | M | voliteľné (M-C) |
 | E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
 
 Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.
@@ -110,3 +123,5 @@ Nekandidáti: fyzika, shadery, 3D, čokoľvek z „Out of scope“ vo vision.md.
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-12
 - **Stav**: E0 hotové (Q1d 6/6 v hre na forku), E1 build a release skript (fork PR #1), F1 (fork PR #2), F8 (fork PR #3), F4 (fork PR #4) implementované; F2 použité z upstreamu (mod PR #3, #6). Lokálne spojené vo vetve forku `sb2/dev`, nainštalované v `C:\Users\rasti\sb2_engine`; čaká in-game test a zlúčenie. Aktualizované 2026-12-13.
+
+**Zmeny 2026-12-31 (teraformácia):** F20 dostane pozičné nebezpečenstvá a dýchateľnosť pod kupolou a háčik spotreby plynu; F21 nahradí dopyt na hráčske dlaždice filtrom v `reapplyBiome`; F22 sa zmenší na S a spojí so zrkadlom F47 (`docs/terraforming.md` 3).

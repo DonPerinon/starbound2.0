@@ -1114,6 +1114,8 @@ Test riadkov: F52 gtest dotazu (súpis svetov systému sa zhoduje s klientskym `
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede v sekcii 23 (1–19) aj v rev. 25 (20–34, ťažobné holdingy) sú prijaté. Riadky enginu F44–F46 a F52–F53 sú zapísané v `docs/engine-fork.md`.
+
 ## 24. Test plan
 
 ### 24.1 Unit testy (`python3 tools/run_lua_tests.py`, Lua 5.1/5.3/5.4)
@@ -1520,7 +1522,7 @@ Výpalné a koncesia idú existujúcou správou `powerDiplomacy` (akcie `extorti
 
 ## Status
 
-- **Verzia**: v1.1 draft (rev. 25: ťažobné holdingy, revízia limitov, prahov a cien lodí)
+- **Verzia**: v1.1 (otázky rozhodnuté 2026-12-31) (rev. 25: ťažobné holdingy, revízia limitov, prahov a cien lodí)
 - **Dátum**: 2026-12-31
 - **Fáza**: návrh, 34 otvorených otázok s navrhnutou odpoveďou (sekcia 23; 20–34 k ťažbe); bez kódu; pred M-A sonda výnosu M0 a predpoklady M-P1–M-P3
 - **Cieľová release**: P0–P2 v1.0, P3 v1.0+ / v2.0; ťažba M-A s P1 (v1.0), M-B s P2 (v1.0), M-C s P3 (v1.0+ / v2.0)

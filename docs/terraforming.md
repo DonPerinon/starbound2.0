@@ -595,9 +595,11 @@ Zmeny existujúcich riadkov (zapísať do engine-fork.md spolu s F47/F48):
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede v sekcii 20 sú prijaté. Riadky enginu F47–F48 a zmeny F20/F21/F22 sú zapísané v `docs/engine-fork.md`.
+
 ## Status
 
-- **Verzia**: v1 draft
+- **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
 - **Stav**: návrh, bez kódu, čaká na rozhodnutie autora k otázkam v sekcii 20
 - **Závislosti**: F17 (hotové), F19 a F20 (v práci), F21, F22 (zmenšené), nové F47, F48; holding (`docs/raids.md`), 13 Colony Demand, denník udalostí, F4 zrkadlo, vrstvy mapy (`docs/galaxy-map.md`), agendy frakcií v2.0 pre T3

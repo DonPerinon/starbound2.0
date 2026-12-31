@@ -598,6 +598,8 @@ Po B2 Tactical Space Combat (v1.0 jadro) vymení obsah šablóny `fleet`/`convoy
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede v sekcii 14 sú prijaté. Riadky enginu F49–F51 sú zapísané v `docs/engine-fork.md`.
+
 ## 15. Test plan
 
 ### 15.1 Unit testy (`mod/tests/sb2_encounter_test.lua`, `python3 tools/run_lua_tests.py`, Lua 5.1/5.3/5.4)

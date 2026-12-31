@@ -93,7 +93,8 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Reputácia u frakcie s čitateľným dôvodom (zľavy, clo, odmietnutie) | 05 Faction Standing & Perks | v0.5 | top 2, návrh `docs/faction-reputation.md` (schválený 2026-12-31) |
 | Elektrická sieť v engine (priority, výpadky, panel siete), väzba na ceny paliva | 28 Power Grid | v1.0 | najprv meranie G0; návrh `docs/power-grid-pipes.md` (schválený 2026-12-31) |
 | Silové polia (obrana proti nájazdom), neskôr kopule | 29 Force Fields | v1.0 / v2.0 | `docs/power-grid-pipes.md` 8 |
-| Fluidné potrubia a pokročilá teraformácia (stav planéty: atmosféra, teplota, voda) | 30 Pipes & Terraforming | v2.0+ | `docs/power-grid-pipes.md` 6–7 |
+| Fluidné potrubia a pokročilá teraformácia (stav planéty: atmosféra, teplota, voda) | 30 Pipes & Terraforming | v2.0+ | `docs/power-grid-pipes.md` 6–7; teraformácia `docs/terraforming.md` (schválený 2026-12-31, T0 prieskum skôr) |
+| Mocnosť hráčov: vplyv firmy, prevzatie staníc, kvadranty, flotila z veliteľského pultu, ťažobné základne a plošiny | 34 Player Power | v1.0 (P3 v1.0+/v2.0) | `docs/player-power.md` (schválený 2026-12-31) |
 | Graf ceny v termináli s udalosťami na osi | 04 Price History Ticker | v0.5 | top 3 |
 | Predpoveď na 3 dni (konvoje, nedostatok, blokády, smer ceny) v záložke Výhled | 15 Galactic Almanac | v0.5 | návrh `docs/galactic-almanac.md` (schválený 2026-12-31) |
 | Informácie ako tovar, ceny vzdialených staníc zastarávajú | 22 Market Intel Beacons | v0.5 | |
@@ -103,7 +104,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Spoločná firma co-op skupiny (pokladnica, sklady, zmluvy, kto čo zarobil) | 24 Trading Company | v1.0 | |
 | Diplomatické udalosti s voľbou hráča | 17 Diplomatic Envoy | v1.0 | |
 | Klebety na staniciach: NPC hovoria, čo sa deje v okolí (z denníka) | 23 Sector Chronicle | v0.5 | nápad autora 2026-12-31, malé, nad denníkom |
-| Eskorta konvojov: zákazka doprevadiť konvoj, prepad zdraží tovar | 31 Convoy Escort | v0.5 | nápad autora 2026-12-31, nad konvojmi a zmluvami |
+| Eskorta konvojov: zákazka doprevadiť konvoj, prepad zdraží tovar | 31 Convoy Escort | v0.5 | fáza A hotová; fáza B „Pripojiť sa“ `docs/convoy-escort-b.md` (schválený 2026-12-31) |
 | Pašovanie a čierny trh: zakázaný tovar, colné kontroly frakcií, blokáda ako príležitosť, čierny trh ovládaný gangom | 32 Smuggling & Black Market | v1.0 | návrh `docs/smuggling.md` (schválený 2026-12-31), väzba na 12 clá, 27 gangy |
 | Obchodné trasy vlastnými loďami medzi kolóniami a stanicami | 24 Trading Company / 03 | v1.0 | nápad autora 2026-12-31 |
 | Orbitálne udalosti: SOS signály, vraky s časovým limitom, anomálie ako zákazky a záznamy v denníku | 33 Orbital Events | v1.0 | nápad autora 2026-12-31 |
