@@ -164,16 +164,35 @@ local function stationName(station_id)
   if type(station_id) ~= "string" then return tostring(station_id) end
   local cached = station_names[station_id]
   if cached ~= nil then return cached end
-  local name = station_id
   local coord = sb2_market_view.stationCoordinate(station_id)
   if coord ~= nil and type(celestial) == "table" and type(celestial.planetName) == "function" then
     local ok, pn = pcall(celestial.planetName, coord)
     if ok and type(pn) == "string" and pn ~= "" then
-      name = pn:gsub("%^[^;]*;", "")
+      local name = pn:gsub("%^[^;]*;", "")
+      station_names[station_id] = name   -- cache iba uspech: celestial data mozu prist neskor
+      return name
     end
   end
-  station_names[station_id] = name
-  return name
+  return station_id
+end
+
+-- Internal: meno hviezdneho systemu z kluca "system_x_y_z" (celestial.planetName na suradnici systemu);
+-- cache iba uspech, inak surovy kluc
+local system_names = {}
+local function systemName(system_key)
+  if type(system_key) ~= "string" then return tostring(system_key) end
+  local cached = system_names[system_key]
+  if cached ~= nil then return cached end
+  local x, y, z = system_key:match("^system_(%-?%d+)_(%-?%d+)_(%-?%d+)$")
+  if x ~= nil and type(celestial) == "table" and type(celestial.planetName) == "function" then
+    local ok, pn = pcall(celestial.planetName, { location = { tonumber(x), tonumber(y), tonumber(z) }, planet = 0, satellite = 0 })
+    if ok and type(pn) == "string" and pn ~= "" then
+      local name = pn:gsub("%^[^;]*;", "")
+      system_names[system_key] = name
+      return name
+    end
+  end
+  return system_key
 end
 
 -- Internal: titulok okna (hlavicka ako vanilla okna): "SB2 Market" + stanica a den
@@ -744,6 +763,7 @@ local function logFormatArgs(rec)
   if not _log_types then return nil end
   return _log_types.mod.formatArgs(_log_types.types, rec, { lang = function(key) return T(key) end,
     item = function(v) return itemName(v) end, station = function(v) return stationName(v) end,
+    system = function(v) return systemName(v) end,
     faction = function(v)   -- meno frakcie z jazykoveho balika, neznama frakcia ostane ako id
       local k = "faction." .. tostring(v)
       local t = T(k)
