@@ -29741,7 +29741,7 @@
    "status": "draft"
   },
   "/interface/confirmation/teleportconfirmation.config|/techscientist_morphball/subtitle": {
-   "cs": "Test deformační koule",
+   "cs": "Test zkreslující koule",
    "en": "Distortion Sphere Test",
    "status": "draft"
   },
@@ -198621,7 +198621,7 @@
    "status": "draft"
   },
   "/tech/distortionsphere/distortionsphere.tech|/shortDescription": {
-   "cs": "Deformační koule",
+   "cs": "Zkreslující koule",
    "en": "Distortion Sphere",
    "status": "draft"
   },
