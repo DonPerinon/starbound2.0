@@ -376,4 +376,45 @@ do
   t.check(inner.load("sb2_contract_state").contracts[c1.id].price_effect.delivered_total == 10, "contract state persisted")
 end
 
+-- 14) F15 button in the merchant window: interact data key only with open contracts
+do
+  local glue = require("sb2_merchant_glue")
+  local state = market.new("world_a", {}, 11)
+  market.ensureItem(state, c.item, 100, params)
+  market.recomputeAll(state, ctx.ecfg)
+  local props = { sb2_uid = "u1" }
+  local proto = require("sb2_host_protocol")
+  local hcfg = proto.loadConfig()
+  props[hcfg.agent_uid_property] = "uid00001"
+  local key = storage.marketKey(require("sb2_station").resolveStationId(nil, "world_a"), "uid00001")
+  state.station_id = require("sb2_station").resolveStationId(nil, "world_a")
+  props[key] = state
+  local clock = 0
+  local function provider(lang)
+    return glue.new({ cfg = mcfg, hcfg = hcfg, now = function() clock = clock + 1000; return clock end,
+      get_property = function(k) return props[k] end, world_id = function() return "world_a" end, unit_price = price, log = log,
+      request_language = function() return lang and { finished = function() return true end,
+        succeeded = function() return true end, result = function() return lang end } or nil end })
+  end
+  local function open(p)
+    p:decorate(trading, "npc", "merchant", 5)  -- first open only asks for the language
+    return p:decorate(trading, "npc", "merchant", 5)
+  end
+  state.contract_watch = {}
+  t.check(open(provider("en")).scriptPaneButton == nil, "no contracts: no button")
+  state.contract_watch = { { id = "ct_0001", item = c.item, expires_day = 20, hide = false },
+    { id = "ct_0002", item = "torch", expires_day = 14, hide = false },
+    { id = "ct_0003", item = "torch", expires_day = 11, hide = false } }
+  local b = open(provider("en")).scriptPaneButton
+  t.check(b ~= nil and b.count == 2 and b.caption == "Contracts" and b.pane == hook.CONTRACTS_PANE, "button counts open contracts")
+  t.check(open(provider("sk")).scriptPaneButton.caption == "Zákazky", "caption sk")
+  t.check(open(provider("cs")).scriptPaneButton.caption == "Zakázky", "caption cs")
+  t.check(trading.scriptPaneButton == nil, "merchant config itself is not modified")
+  t.check(hook.withContractButton({ scriptPaneButton = b }, 0, "x").scriptPaneButton == nil, "stale own button removed")
+  local foreign = { scriptPaneButton = { caption = "Other", pane = "/x.config" } }
+  t.check(hook.withContractButton(foreign, 2, "x") == foreign, "another mod's button is kept")
+  local reply = provider("en"):stationReply()
+  t.check(reply.ok and reply.station_id == state.station_id, "merchant tells the pane its station")
+end
+
 t.finish()

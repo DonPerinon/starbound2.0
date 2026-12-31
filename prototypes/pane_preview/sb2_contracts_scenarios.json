@@ -1,0 +1,203 @@
+{
+  "pane": "mod/interface/scripted/sb2_contracts/sb2_contracts.config",
+  "lang": "mod/configs/lang/{lang}.config",
+  "common": [
+    "background",
+    "windowtitle",
+    "close",
+    "refreshButton",
+    "statusLabel"
+  ],
+  "commonTexts": {
+    "refreshButton": "@market.refresh",
+    "title": "@merchant.contracts_button"
+  },
+  "scenarios": [
+    {
+      "caption": "Pane od obchodnika: zmluvy stanice, detail, odovzdanie",
+      "visible": [
+        "conArea",
+        "detailBox",
+        "conDetail",
+        "conHandIn",
+        "formulaLabel"
+      ],
+      "title": "@merchant.contracts_button",
+      "subtitle": "terramart_01",
+      "texts": {
+        "statusLabel": {
+          "key": "contract.statusLine",
+          "args": [
+            162,
+            2,
+            0
+          ]
+        },
+        "formulaLabel": "@contract.note",
+        "conHandIn": {
+          "key": "contract.handIn",
+          "args": [
+            60
+          ]
+        },
+        "conDetail": {
+          "join": [
+            {
+              "fit": {
+                "key": "contract.why.shortage_blockade",
+                "args": [
+                  "@faction.apex",
+                  "@event.category.medicine",
+                  72
+                ]
+              },
+              "px": 344
+            },
+            {
+              "fit": {
+                "key": "contract.card.issuer",
+                "args": [
+                  "@faction.floran"
+                ]
+              },
+              "px": 344
+            },
+            {
+              "fit": {
+                "join": [
+                  {
+                    "key": "contract.card.effect",
+                    "args": [
+                      60,
+                      -12,
+                      3
+                    ]
+                  },
+                  {
+                    "key": "contract.card.influence",
+                    "args": [
+                      "@faction.floran",
+                      "0.6"
+                    ]
+                  }
+                ]
+              },
+              "px": 344
+            },
+            {
+              "fit": {
+                "key": "contract.card.convoy",
+                "args": [
+                  80,
+                  164
+                ]
+              },
+              "px": 344
+            },
+            {
+              "fit": {
+                "key": "contract.card.delivered",
+                "args": [
+                  "Gamma 60"
+                ]
+              },
+              "px": 344
+            }
+          ],
+          "sep": "\n"
+        }
+      },
+      "lists": {
+        "conArea.conList": [
+          {
+            "title": {
+              "fit": {
+                "key": "contract.card.title",
+                "args": [
+                  "Terramart 01",
+                  "Obvaz",
+                  200,
+                  140
+                ]
+              },
+              "px": 428
+            },
+            "sub": {
+              "fit": {
+                "key": "contract.card.sub",
+                "args": [
+                  56,
+                  40,
+                  40,
+                  {
+                    "key": "contract.card.time",
+                    "args": [
+                      1,
+                      10
+                    ]
+                  }
+                ]
+              },
+              "px": 428
+            }
+          },
+          {
+            "title": {
+              "fit": {
+                "key": "contract.card.title",
+                "args": [
+                  "Terramart 01",
+                  "Konzervovane jidlo",
+                  400,
+                  400
+                ]
+              },
+              "px": 428
+            },
+            "sub": {
+              "fit": {
+                "key": "contract.card.sub",
+                "args": [
+                  23,
+                  40,
+                  16,
+                  {
+                    "key": "contract.card.time",
+                    "args": [
+                      0,
+                      42
+                    ]
+                  }
+                ]
+              },
+              "px": 428
+            }
+          }
+        ]
+      },
+      "selected": {
+        "conArea.conList": 0
+      },
+      "name": "01_contracts"
+    },
+    {
+      "name": "02_empty",
+      "caption": "Prazdny stav",
+      "visible": [
+        "conEmpty",
+        "detailBox",
+        "formulaLabel"
+      ],
+      "title": "@merchant.contracts_button",
+      "subtitle": "terramart_01",
+      "texts": {
+        "conEmpty": "@contract.empty",
+        "formulaLabel": "@contract.note"
+      }
+    }
+  ],
+  "textMetrics": [
+    "sb2",
+    "textMetrics"
+  ]
+}
