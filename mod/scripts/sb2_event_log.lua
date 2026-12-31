@@ -133,7 +133,7 @@ function sb2_event_log.validateConfig(cfg)
   sb2_util.require(cfg.thresholds.shortage_low < cfg.thresholds.shortage_end
     and cfg.thresholds.surplus_end < cfg.thresholds.surplus_high,
     "event log config: hysteresis needs shortage_low < shortage_end and surplus_end < surplus_high")
-  for _, mode in ipairs({ "own", "shared" }) do
+  for _, mode in ipairs({ "own", "shared", "main" }) do
     local lim = cfg[mode]
     sb2_util.require(type(lim) == "table", "event log config: '" .. mode .. "' limits required")
     for _, name in ipairs(LIMIT_NUMBERS) do
@@ -142,6 +142,14 @@ function sb2_event_log.validateConfig(cfg)
     sb2_util.require(lim.chronicle_max_bytes < lim.log_max_bytes, "event log config: " .. mode
       .. ".chronicle_max_bytes must be below log_max_bytes")
   end
+  local main = cfg.main
+  sb2_util.require(_isInt(main.min_storage_bytes) and main.min_storage_bytes > 4194304,
+    "event log config: main.min_storage_bytes must be an integer above 4 MiB")
+  sb2_util.require(_isFinite(main.trim_above) and _isFinite(main.trim_target) and main.trim_target > 0
+    and main.trim_target < main.trim_above and main.trim_above < 1,
+    "event log config: main needs 0 < trim_target < trim_above < 1")
+  sb2_util.require(_isInt(main.trim_keep_segments) and main.trim_keep_segments >= 1,
+    "event log config: main.trim_keep_segments must be an integer >= 1")
   return true
 end
 
@@ -631,6 +639,33 @@ function Log:shrink(why)
   _compact(self)
   self.manifest_dirty = true
   return true
+end
+
+-- Public API (stable)
+-- Uvolni aspon `need` bajtov (odhad) od najstarsich zaznamov: najprv najstarsie segmenty kroniky,
+-- potom kompakcia najstarsieho hot segmentu (ponecha `keep` segmentov). Vrati pocet zahodenych
+-- zaznamov; kluce sa zmazu pri dalsom flushi.
+function Log:trim(need, keep)
+  if self.state ~= "ok" or not (need > 0) then return 0 end
+  keep = math.max(1, keep or 2)
+  local stats = self.m.stats
+  local dropped = stats.compacted + stats.chronicle_dropped + stats.damaged_lost
+  local before = self.hot_bytes + self.chr_bytes
+  while before - (self.hot_bytes + self.chr_bytes) < need do
+    if self.m.chronicle.segments[1] ~= nil then
+      _dropOldestChronicle(self)
+    elseif #self.m.segments > keep then
+      _compactOldest(self)
+    else
+      break
+    end
+  end
+  dropped = stats.compacted + stats.chronicle_dropped + stats.damaged_lost - dropped
+  if dropped > 0 then
+    self.manifest_dirty, self.mc_n = true, nil
+    _say(self, "storage nearly full, trimmed the " .. dropped .. " oldest record(s)", "warn")
+  end
+  return dropped
 end
 
 -- ---------------------------------------------------------------------------------------------

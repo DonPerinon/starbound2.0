@@ -14,12 +14,16 @@ require("/scripts/sb2_config.lua")
 require("/scripts/sb2_i18n.lua")
 require("/scripts/sb2_fu_check.lua")
 require("/scripts/sb2_host_protocol.lua")
+require("/scripts/sb2_station.lua")
 require("/scripts/sb2_map_layers.lua")
+require("/scripts/sb2_map_tooltip.lua")
 
 local PREFS_KEY = "sb2_map_prefs"
 local PREFS_SCHEMA = 1
 local BUTTON_IMAGE = "/interface/sb2/map/layerbutton.png"
 local FACTIONS_CONFIG = "/configs/sb2_factions.config"
+local ECONOMY_CONFIG = "/configs/sb2_faction_economy.config"
+local HOVER_RANGE = 2.5 -- ako universeScreenState v cockpit.lua
 local LAYER_NAMES = { sb2_map_layers.TERRITORY_LAYER, sb2_map_layers.LABEL_LAYER }
 
 local orig_init, orig_update, orig_createTooltip = init, update, createTooltip
@@ -142,9 +146,19 @@ local function accept(reply, source)
   end
 end
 
+-- Trhove snapshoty (nedostatok v tooltipe) ma iba zrkadlo; host/universe cesta ich nenesie
+local function acceptMarket(reply)
+  if type(reply) == "table" and reply.ok == true and type(reply.entries) == "table" then
+    ui.market = sb2_map_tooltip.marketFromEntries(reply.entries, reply.economy_day)
+  else
+    ui.market = nil
+  end
+end
+
 local function unavailable(reason)
   if ui.unavailable ~= reason then log("info", "galaxy data not available: " .. tostring(reason)) end
   ui.unavailable, ui.source, ui.data, ui.sig, ui.built = reason or "unknown", nil, nil, nil, nil
+  ui.market = nil
   removeLayers()
 end
 
@@ -153,10 +167,18 @@ local function onReply(stage, promise)
   local reply = ok and promise:result() or nil
   local good = type(reply) == "table" and reply.ok == true
   local reason = type(reply) == "table" and reply.reason or (not ok and promise:error()) or "no_reply"
-  if stage == "seq" then
+  if stage == "market" then
+    acceptMarket(reply)
+  elseif stage == "seq" then
     if not good or reply.seq ~= ui.seq then requestData() end
   elseif stage == "mirror" then
-    if good then accept(reply, "mirror") else toHost("host", sb2_host_protocol.MSG.factions, {}) end
+    if good then
+      accept(reply, "mirror")
+      toHost("market", sb2_host_protocol.MSG.mirrorKeys, { prefixes = { "s/" } })
+    else
+      ui.market = nil
+      toHost("host", sb2_host_protocol.MSG.factions, {})
+    end
   elseif stage == "host" then
     if good then
       accept(reply, "host")
@@ -312,6 +334,12 @@ local function setup()
     end
     if View.canvas == nil or type(View.universeCamera) ~= "table" then missing[#missing + 1] = "View.canvas/universeCamera" end
   end
+  if type(closestSystemInRange) ~= "function" then missing[#missing + 1] = "closestSystemInRange" end
+  if type(View) == "table" then
+    for _, name in ipairs({ "toUniverse", "mousePosition" }) do
+      if type(View[name]) ~= "function" then missing[#missing + 1] = "View." .. name end
+    end
+  end
   if type(orig_createTooltip) ~= "function" then missing[#missing + 1] = "createTooltip" end
   if type(orig_update) ~= "function" then missing[#missing + 1] = "update" end
   if #missing > 0 then
@@ -321,6 +349,10 @@ local function setup()
   end
   ui.cfg = sb2_map_layers.validateConfig(sb2_config.load(config.getParameter("sb2Map")))
   ui.fcfg = sb2_config.load(FACTIONS_CONFIG)
+  -- bez configu ekonomiky tooltip iba neukaze percenta pri blokade a vojne
+  local ok, economy = pcall(sb2_config.load, ECONOMY_CONFIG)
+  if not ok then log("warn", "price effects not shown: " .. tostring(economy)) end
+  ui.effects = sb2_map_tooltip.priceEffects(ok and economy or nil)
   sb2_i18n.load(nil)
   ui.active = loadPrefs()
   ui.size = widget.getSize("consoleScreenCanvas")
@@ -366,12 +398,30 @@ local function buttonTooltip(position)
   return nil
 end
 
+-- Internal: vanilla tooltip hviezdy doplneny o riadky SB2; ine tooltipy vracia bez zmeny
+local function systemTooltip(tip, position)
+  if type(tip) ~= "table" or not (tip.background and tip.name and tip.type and tip.explored) then return tip end
+  if ui.built == nil or not visibleNow() or widget.getChildAt(position) ~= ".consoleScreenCanvas" then return tip end
+  local system = closestSystemInRange(View:toUniverse(View:mousePosition()), View.stars.systems, HOVER_RANGE)
+  if system == nil then return tip end
+  local rows = sb2_map_tooltip.rows(ui.built, sb2_station.systemKey(system.location), { active = ui.active,
+    fcfg = ui.fcfg, cfg = ui.cfg, translate = sb2_i18n.t, effects = ui.effects, market = ui.market })
+  return sb2_map_tooltip.extend(tip, rows, ui.cfg)
+end
+
 function createTooltip(position)
-  if ui.ready and not ui.disabled then
+  local live = ui.ready and not ui.disabled
+  if live then
     local ok, tip = pcall(buttonTooltip, position)
     if ok and tip then return tip end
     if not ok then guard("tooltip", error, tip) end
   end
-  if orig_createTooltip then return orig_createTooltip(position) end
-  return nil
+  local tip = nil
+  if orig_createTooltip then tip = orig_createTooltip(position) end
+  if live and not ui.disabled then
+    local ok, extended = pcall(systemTooltip, tip, position)
+    if ok then return extended end
+    guard("system tooltip", error, extended)
+  end
+  return tip
 end

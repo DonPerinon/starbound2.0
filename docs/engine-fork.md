@@ -61,7 +61,7 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F31 | `player.inventoryItems()`: celý inventár vrátane kurzora, lišty, vybavenia a rúk | `docs/smuggling.md` 15 | S | iba ak sken inventára v hre nevidí všetko (P1) |
 | F32 | Zadržanie hráča pri príchode a okno, ktoré nejde zavrieť bez voľby | `docs/smuggling.md` 15 | S–M | voliteľné, v1.0+ |
 | F33 | Cielená nepriateľskosť NPC k vybraným hráčom (`npc.setHostileTo`) | `docs/smuggling.md` 15 | M | pre co-op colnicu a lovcov odmien |
-| F34 | Konfigurovateľný limit mod storage (predvolene 32 MiB), bezpečný zápis, `root.modStorageUsage` | `docs/engine-fork.md` (E3) | S | v práci 2026-12-31 |
+| F34 | Konfigurovateľný limit mod storage (predvolene 32 MiB), bezpečný zápis, `root.modStorageUsage` | `docs/engine-fork.md` (E3) | S | mod napojený 2026-12-31 (`docs/event-log.md` 5.5: limit z enginu, presun denníka, orezávanie); čaká in-game test na builde forku |
 | F35 | Odtlačok načítaných assetov za behu (meno, verzia, hash) | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F36 | Export zlúčených receptov po všetkých patchoch | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F37 | `root.assetJson` so subpath bez výnimky (nil) | `docs/industrial-chains.md` 10 | S | voliteľné |

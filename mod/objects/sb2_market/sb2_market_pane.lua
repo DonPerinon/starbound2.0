@@ -515,6 +515,13 @@ end
 
 local updateTabs, updateLogTexts  -- forward declarations (definovane nizsie)
 
+-- Internal: paticka Denika (s vyuzitim uloziska, ak ho host poslal)
+local function logFooter()
+  local usage = sb2_eventlog_view.storageText(log_state.storage, T)
+  if usage == "" then return T("eventlog.footer") end
+  return T("eventlog.footer") .. "  " .. usage
+end
+
 -- Internal: nastavi vsetky staticke texty podla aktivneho jazyka
 local function applyLanguage()
   reason_labels = sb2_i18n.section("reason")
@@ -522,7 +529,7 @@ local function applyLanguage()
   applyColumnHeaders()
   updateTitle()
   setText("formulaLabel", (current_view == "convoys" and T("convoy.note"))
-    or (current_view == "log" and T("eventlog.footer"))
+    or (current_view == "log" and logFooter())
     or (current_view == "factions" and T("factionpanel.note"))
     or (current_view == "contracts" and T("contract.note"))
     or marketNote())
@@ -742,6 +749,7 @@ local function renderLog()
   widget.clearListItems("logArea.logList")
   log_state.shown = {}
   updateLogTexts()
+  setText("formulaLabel", logFooter())
   local function note(text)
     setEmpty("logArea", text)
     setText("statusLabel", text)
@@ -777,7 +785,7 @@ local function renderBosses()
   local function note(text)
     setEmpty("bossArea", text)
     setText("statusLabel", text)
-    setText("formulaLabel", T("eventlog.footer"))
+    setText("formulaLabel", logFooter())
   end
   if log_state.hidden then return note(T("eventlog.hiddenNote")) end
   if log_state.unavailable then return note(T("eventlog.unavailable")) end
@@ -902,6 +910,7 @@ onLogReply = function(kind, reply)
   else
     local merged = sb2_eventlog_view.merge(log_state.known, parsed.records)
     log_state.loaded, log_state.disabled, log_state.total = true, parsed.disabled, parsed.total
+    log_state.storage = parsed.storage or log_state.storage
     if kind ~= "logcause" then
       local page = math.min(ui.logPageSize, sb2_eventlog_view.MAX_LIMIT)
       if merged.oldest ~= nil and (log_state.oldest == nil or merged.oldest < log_state.oldest) then

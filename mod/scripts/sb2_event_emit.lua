@@ -21,6 +21,7 @@ local sb2_event_log = sb2_load("sb2_event_log")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_station = sb2_load("sb2_station")
 local sb2_boss_report = sb2_load("sb2_boss_report")
+local sb2_grid_events = sb2_load("sb2_grid_events")
 
 local sb2_event_emit = {}
 local Emit = {}
@@ -35,6 +36,7 @@ sb2_event_emit.ERR_NOT_ADMIN = "event.error.not_admin"
 -- opts = { log = sb2_event_log instance (po open), cfg = sb2_event_log config, factions = factions
 --          config (ctx.factions), tfcfg = trade flow config, food_category = string,
 --          pressure = fn()->bool|nil (spolocne storage: true = blizi sa k limitu),
+--          trim = fn()->number|nil (hlavne storage: bajty, ktore treba uvolnit), trim_keep = number,
 --          chain_rules = sb2_chains rules|nil (udalosti market.chain_shortage) }
 function sb2_event_emit.new(opts)
   sb2_util.require(type(opts) == "table" and type(opts.log) == "table", "event emit: log required")
@@ -44,6 +46,7 @@ function sb2_event_emit.new(opts)
     "event emit: trade flow config required")
   return setmetatable({ log = opts.log, cfg = opts.cfg, factions = opts.factions, tfcfg = opts.tfcfg,
     food = opts.food_category or "food", pressure = opts.pressure, last_shrink_day = -1,
+    trim = opts.trim, trim_keep = opts.trim_keep, last_trim_day = -1,
     chain = opts.chain_rules }, Emit)
 end
 
@@ -447,8 +450,43 @@ function Emit:onBossReport(report, coords, day)
 end
 
 -- Public API (stable)
+-- Hlasenie monitora siete (sb2.universe.gridReport). Vrati { ok, accepted, n? }; accepted = false pri
+-- vypnutom denniku alebo ked ho zahodil limiter; neplatne hlasenie = { ok = false, error }.
+function Emit:onGridReport(report, day)
+  if not sb2_grid_events.check(report) then return { ok = false, error = sb2_event_emit.ERR_BAD_REQUEST } end
+  if not self.log:isEnabled() then return { ok = true, accepted = false } end
+  local out = { ok = true, accepted = false }
+  _guard(self, "onGridReport", function(s)
+    if s.grid_limiter == nil then s.grid_limiter = sb2_grid_events.newLimiter(sb2_grid_events.loadConfig()) end
+    s.log:setDay(day)
+    if not s.grid_limiter:allow(report, day) then return end
+    local draft = sb2_grid_events.buildDraft(report, day)
+    local key = "grid:" .. report.world_id
+    if report.kind == "restored" then draft.c = _causes(s.log:cause(key, day)) end
+    out.n = s.log:append(draft)
+    out.accepted = out.n ~= nil
+    if report.kind == "blackout" then s.log:note(key, out.n, day) end
+  end)
+  return out
+end
+
+-- Public API (stable)
 -- Zapis dennika (vola Host:flush). Pri blizeacom sa limite spolocneho storage zmensi (max 1x za den).
 function Emit:flush()
+  -- orezanie PRED zapisom (nad ~90 % limitu), aby zapis nikdy nenarazil na strop
+  if self.trim ~= nil and self.log:isEnabled() then
+    local tok, err = pcall(function()
+      local need = self.trim()
+      if need == nil then return end
+      local dropped = self.log:trim(need, self.trim_keep)
+      if dropped > 0 and self.last_trim_day ~= self.log.day then
+        self.last_trim_day = self.log.day
+        self.log:append({ t = "system.history_trimmed", d = self.log.day,
+          p = { day = self.log.day, dropped = dropped } }, true)
+      end
+    end)
+    if not tok then self.log:disable("trimming failed: " .. tostring(err)) end
+  end
   if not self.log:isEnabled() then return false end
   local ok = self.log:flush()
   if ok and self.pressure ~= nil and self.log:isEnabled() and self.last_shrink_day ~= self.log.day then

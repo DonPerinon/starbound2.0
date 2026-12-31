@@ -8,6 +8,8 @@ Inšpirácia: X4 (eskortné misie s viditeľným rizikom sektora), EVE (high/low
 
 Súvisiace: `docs/trade-flow-v01.md` (konvoj ako záznam, scheduler, inbox, znamienko 2.1, blokáda 2.6), `docs/economy-system.md` (regional eventy, dôvody cien, availability 2.5), `docs/delivery-contracts.md` (nástenka, claim/odovzdanie, outbox, výplata, zrkadlo `k/`), `docs/faction-reputation.md` (zdroje reputácie, podiel skupiny), `docs/gang-networks.md` (územie, sila, `raid_chance`, vendeta, intel), `docs/raids.md` (director, vlny, nájazdníci `sb2_raider_*`, co-op škálovanie), `docs/influence-system.md` (vojny, blokády, `trade_presence`, `applyExternal`), `docs/event-log.md` (`convoy.lost` rezervované), `docs/coop-mirror.md`, `docs/engine-fork.md`.
 
+**Fáza B v plnom rozsahu („Pripojiť sa“: eskorta, SOS konvoja, stretnutie flotily, spoločné jadro `sb2_encounter`) je v `docs/convoy-escort-b.md`** (návrh 2026-12-31). Po schválení nahrádza sekcie 4, 8.1 (bloky `encounter`, `raiders`) a 8.3 (správy `escortJoin`/`escortStart`/`escortProgress`/`escortResult`) tohto dokumentu.
+
 ## Out of scope tohto dokumentu
 
 - **Prepadávanie konvojov hráčom** (06 Blockade Running, 14 Letters of Marque, v1.0). Hráč tu konvoj chráni, nie prepadáva. Model rizika a stav `lost` sú pripravené tak, aby ich 06/14 použili.
