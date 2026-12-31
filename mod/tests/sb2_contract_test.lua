@@ -315,6 +315,31 @@ cl:handIn({ id = "ct_1", item = "bandage" }, "a", 10, { name = "G", uuid = "u" }
 t.check(cl:step(1).reason == "no_items" and #props[client_mod.PROPERTY].outbox == 0 and sent[#sent]:find("contractRelease") ~= nil,
   "failed consume releases the claim")
 
+-- F42: s player.saveToDisk sa dorucenie posle az po zapise suboru hraca, po vyplate sa zapise znova
+do
+  local saves, delivers = 0, 0
+  items.bandage, money = 50, 0
+  player.saveToDisk = function() saves = saves + 1; return true end
+  local base_send = send
+  local function counting(name, args)
+    if name:find("contractDeliver") then delivers = delivers + 1 end
+    return base_send(name, args)
+  end
+  local c3 = client_mod.new({ player = player, send = counting, cfg = cfg, log = log, make_id = function() return "f42" end })
+  local other = client_mod.new({ player = player, send = counting, cfg = cfg, log = log, make_id = function() return "f42b" end })
+  c3:handIn({ id = "ct_1", item = "bandage" }, "a", 10, { name = "G", uuid = "u" })
+  t.check(c3:step(0.1).type == "consumed" and saves == 1 and props[client_mod.PROPERTY].outbox[1].save_wait == true,
+    "F42: consume is followed by a forced save")
+  c3:step(1); other:step(1); other:step(1)
+  t.check(delivers == 0, "F42: no delivery before the save settles (both contexts)")
+  c3:step(1)
+  t.check(delivers == 0, "F42: still waiting at 2.1 s")
+  c3:step(1); c3:step(1)
+  t.check(delivers == 1 and money == 70 and saves == 2 and #props[client_mod.PROPERTY].outbox == 0,
+    "F42: delivered after the settle, payout saved")
+  player.saveToDisk = nil
+end
+
 -- dedupe prezije pretocenie globalneho kruhu; zoznam zmluvy je ohraniceny
 do
   local small = util.deepCopy(cfg)
