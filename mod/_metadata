@@ -4,6 +4,13 @@
   "description": "Living economy, faction influence, and space combat extension for Frackin' Universe",
   "author": "DonPerinon",
   "version": "0.0.1",
-  "includes": ["FrackinUniverse"],
-  "priority": 9999
+  "includes": [
+    "FrackinUniverse"
+  ],
+  "priority": 9999,
+  "scripts": {
+    "postLoad": [
+      "/scripts/sb2_grid/sb2_grid_postload.lua"
+    ]
+  }
 }
