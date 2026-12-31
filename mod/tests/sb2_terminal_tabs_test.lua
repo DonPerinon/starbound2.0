@@ -112,6 +112,7 @@ end
 
 local texts, visible, lists, selected, data, images, prop = {}, {}, {}, {}, {}, {}, {}
 local image_scales = {}
+local canvas_ops = {}
 local bad_widgets = {}
 local function checkName(path)
   local base = path:match("^([^.]+%.[^.]+)%.") or path
@@ -135,6 +136,11 @@ widget = {
   addListItem = function(n) checkName(n); lists[n] = lists[n] or {}; local id = "it" .. (#lists[n] + 1); lists[n][#lists[n] + 1] = id; return id end,
   getListSelected = function(n) return selected[n] end,
   setData = function(n, v) data[n] = v end,
+  bindCanvas = function(n) checkName(n); return {
+    clear = function() canvas_ops = {} end,
+    drawRect = function(_, r) canvas_ops[#canvas_ops + 1] = { "rect" } end,
+    drawLine = function(_, a, b) canvas_ops[#canvas_ops + 1] = { "line" } end,
+    drawText = function(_, text) canvas_ops[#canvas_ops + 1] = { "text", text } end } end,
   getData = function(n) return data[n] end,
 }
 sb = { logInfo = function() end, logWarn = function() end, logError = function() end }
@@ -166,7 +172,8 @@ fu.assertPresent = function() return true end
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
   "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
-  "sb2_contract_panel" }) do
+  "sb2_contract_panel",
+  "sb2_price_graph_panel" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
@@ -176,6 +183,7 @@ local function promise(ok, value)
     result = function() return value end, error = function() return value end }
 end
 local breakdown = { ok = true, station_id = "here", day_index = 162, last_recompute_day = 162, info = { exports = { "ore" } },
+  history = { days = { 160, 161, 162 }, prices = { titaniumore = { 10, 11, 9 } }, arrivals = { titaniumore = { 161 } }, departures = {} },
   rows = { { item = "titaniumore", category = "ore", base = 10, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0,
     final = 9, delta_pct = -12, top_reasons = { { label = "trade_flow", delta_pct = -12,
       reason = { key = "econ_convoy.arrival", params = { { value = "Apex 02" } } } } } },
@@ -267,6 +275,32 @@ rowSelected()
 t.check(texts.reasonLabel == "" and texts.detailTitle:find("Name titaniumore", 1, true) == 1
   and texts.detailPct1 == down .. "-12" .. NB .. "%^reset;" and texts.detailText1 == "Konvoj dorazil ze stanice Apex 02"
   and texts.detailPct2 == "" and texts.detailText2 == "", "pane: detail is a title line plus one line per reason")
+-- ---- graf historie ceny (docs/price-history.md) ----
+local function canvasHas(text)
+  for i = 1, #canvas_ops do if canvas_ops[i][1] == "text" and canvas_ops[i][2] == text then return true end end
+  return false
+end
+filterAll()
+t.check(visible.priceGraph ~= true and #universe_log == 0, "graph: off by default, no event log request")
+toggleGraph()
+t.check(visible.priceGraph == true and visible.detailBox == false and visible.formulaLabel == false and canvasHas(T("graph.selectHint")),
+  "graph: on without selection shows the hint instead of the reasons")
+rowSelected()
+t.check(#universe_log == 1 and universe_log[1].msg == "sb2.universe.eventLog" and canvasHas(T("graph.markersLoading")),
+  "graph: event log is requested only once a row with history is shown")
+pump()
+t.check(canvasHas(T("graph.day", 161, T("graph.marker.arrival"))) and canvasHas(T("graph.axisDay", 160))
+  and canvasHas(T("graph.axisDay", 162)) and not canvasHas(T("graph.markersLoading")), "graph: convoy marker in the legend, days on the axis")
+tabFactions()
+t.check(visible.priceGraph == false, "graph: hidden on other tabs")
+tabMarket()
+pump()
+t.check(visible.priceGraph == true and visible.detailText1 == false, "graph: back on the market tab")
+toggleGraph()
+t.check(visible.priceGraph == false and visible.detailBox == true and visible.detailText1 == true, "graph: off restores the reasons area")
+rowSelected()
+universe_log = {}
+
 filterAll()
 t.check(texts.detailTitle == "" and texts.reasonLabel:find(T("market.selectHint"), 1, true) == 1, "pane: re-render clears the detail, hint back")
 t.check(visible.marketEmpty == false, "pane: market note hidden when there are rows")

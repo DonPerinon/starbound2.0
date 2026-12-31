@@ -190,6 +190,24 @@ class PanePreviewTest(unittest.TestCase):
     def test_comments_in_json(self):
         self.assertEqual(rpp.strip_comments('{"a": "//x", /* c */ "b": 1} // tail'), '{"a": "//x",  "b": 1} ')
 
+class CanvasPreviewTest(unittest.TestCase):
+    def test_canvas_ops_drawn_in_local_coords(self):
+        pane = {"gui": {"background": {"type": "background", "fileHeader": "/h.png", "fileBody": "/b.png",
+                                       "fileFooter": "/f.png"},
+                        "cv": {"type": "canvas", "rect": [10, 10, 110, 60]}}}
+        with tempfile.TemporaryDirectory() as d:
+            for name, h in (("h", 10), ("b", 80), ("f", 10)):
+                png(os.path.join(d, name + ".png"), (200, h), (20, 20, 20, 255))
+            fonts = rpp.Fonts(os.path.join(d, "nofont.ttf"))
+            r = rpp.PaneRenderer(pane, rpp.Assets([d], d), fonts, rpp.Texts({}))
+            ops = [{"kind": "rect", "rect": [0, 0, 10, 10], "color": [255, 0, 0, 255]},
+                   {"kind": "line", "from": [0, 40], "to": [50, 40], "color": [0, 255, 0, 255], "width": 2},
+                   {"kind": "text", "text": "x" * 80, "position": [0, 20], "color": [255, 255, 255, 255]}]
+            im = r.render({"name": "c", "canvas": {"cv": ops}}, ["cv"])
+            self.assertEqual(im.getpixel(r.to_px(15, 15))[:3], (255, 0, 0))
+            self.assertEqual(im.getpixel(r.to_px(30, 50))[:3], (0, 255, 0))
+            self.assertTrue(any("leaves the canvas" in w for w in r.warnings))
+
 
 if __name__ == "__main__":
     unittest.main()

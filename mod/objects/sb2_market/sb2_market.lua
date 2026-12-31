@@ -94,7 +94,8 @@ local function handleGetBreakdown()
       day_index = state.day_index,
       sold_out = sb2_market_state.hiddenItems(state, state.day_index),
       last_recompute_day = state.last_recompute_day,
-      rows = sb2_market_state.breakdownRows(state, cfg)
+      rows = sb2_market_state.breakdownRows(state, cfg),
+      history = state.history   -- graf (docs/price-history.md)
     }
   end)
   if not ok then
@@ -155,6 +156,7 @@ local function handleSeedDemo()
       sb2_market_state.ensureItem(state, name, demo_base[name] or 10, params)
     end
     sb2_market_state.recomputeAll(state, cfg)
+    sb2_market_state.recordHistory(state)
     -- trochu pohybu: blokada, konvoj, predaj hraca, dva day ticky
     sb2_market_state.queueEvent(state, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, categories = { "*" }, day = 2, expires_day = 9 })
     sb2_market_state.queueEvent(state, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.12, day = 2 })

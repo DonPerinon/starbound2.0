@@ -65,6 +65,7 @@ function sb2_station_agent.newStationState(env, day)
     sb2_market_state.ensureItem(state, name, base, params)
   end
   sb2_market_state.recomputeAll(state, ctx.ecfg)
+  sb2_market_state.recordHistory(state)
   return state
 end
 

@@ -22,10 +22,11 @@ local sb2_pricing = sb2_load("sb2_pricing")
 local sb2_prng = sb2_load("sb2_prng")
 local sb2_migrations = sb2_load("sb2_migrations")
 local sb2_supply = sb2_load("sb2_supply")
+local sb2_price_history = sb2_load("sb2_price_history")
 
 local sb2_market_state = {}
 
-sb2_market_state.SCHEMA_VERSION = 2
+sb2_market_state.SCHEMA_VERSION = 3
 sb2_market_state.PLAYER_TRACK_CAP = 8   -- KI-018: max roznych hracov v atribucii tlaku na polozku za den
 sb2_market_state.STATE_TYPE = "market_state"
 
@@ -43,6 +44,7 @@ function sb2_market_state.new(station_id, world_coords, day_index)
     items = {},
     pending_events = {},
     outbound_events = {},
+    history = sb2_price_history.new(),  -- denne ceny pre graf (docs/price-history.md)
     migration_history = {}
   }
 end
@@ -82,6 +84,7 @@ function sb2_market_state.validate(state)
   local pt = state.player_trades
   sb2_util.require(pt == nil or (type(pt) == "table" and type(pt.day) == "number" and type(pt.ids) == "table"
     and type(pt.units) == "table"), "validate: player_trades must be { day, ids, units }")
+  sb2_price_history.validate(state.history)
   sb2_supply.validateMarket(state.supply)  -- availability signal (KI-021), additive field
   return true
 end
@@ -158,6 +161,14 @@ function sb2_market_state.recomputeAll(state, cfg, context)
 end
 
 -- Public API (stable)
+-- Zapise aktualne ceny ako cenu dna state.day_index do historie (upsert, docs/price-history.md 1).
+function sb2_market_state.recordHistory(state)
+  local prices = {}
+  for name, item in pairs(state.items) do prices[name] = item.last_final_price end
+  sb2_price_history.record(state.history, state.day_index, prices)
+end
+
+-- Public API (stable)
 -- Cena je zastarana, ak posledny recompute je starsi ako recompute_max_age_days (2.1).
 function sb2_market_state.isStale(state, cfg)
   return (state.day_index - state.last_recompute_day) >= cfg.recompute_max_age_days
@@ -228,6 +239,7 @@ function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cf
   end
 
   sb2_market_state.recomputeItem(state, item_name, cfg)
+  sb2_market_state.recordHistory(state)
   return { pressure = pressure, delta = delta, share = share, extreme = extreme }
 end
 
@@ -286,6 +298,7 @@ local function _applyEvent(state, event)
       -- prichod tovaru = vacsia ponuka = nizsia cena; odchod = vyssia
       item.regional_modifiers_cached.trade_flow =
         (item.regional_modifiers_cached.trade_flow or 0) - sign * event.magnitude
+      sb2_price_history.addFlow(state.history, sign == 1 and "arrivals" or "departures", event.item, state.day_index)
       if event.reason ~= nil then
         -- dovod konvoja {key, params} (M7): posledny event drzi text, zije s modifikatorom
         item.event_reasons = item.event_reasons or {}
@@ -431,6 +444,7 @@ function sb2_market_state.dayTick(state, cfg, world_seed)
   _applyJitter(state, world_seed, cfg)
   sb2_market_state.applyPendingEvents(state, state.day_index)
   sb2_market_state.recomputeAll(state, cfg)
+  sb2_market_state.recordHistory(state)
 end
 
 -- Public API (stable)
@@ -460,6 +474,7 @@ function sb2_market_state.advanceTo(state, target_day, cfg, world_seed)
   _applyJitter(state, world_seed, cfg)
   sb2_market_state.applyPendingEvents(state, state.day_index)
   sb2_market_state.recomputeAll(state, cfg)
+  sb2_market_state.recordHistory(state)
   return elapsed
 end
 
@@ -568,6 +583,13 @@ sb2_migrations.register(sb2_market_state.STATE_TYPE, 1, function(state)
     end
   end
   state.schema_version = 2
+  return state
+end)
+
+-- Migracia v2 -> v3 (docs/price-history.md): historia cien pre graf; stare savy zacinaju s prazdnou.
+sb2_migrations.register(sb2_market_state.STATE_TYPE, 2, function(state)
+  state.history = sb2_price_history.new()
+  state.schema_version = 3
   return state
 end)
 

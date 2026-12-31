@@ -548,6 +548,7 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
   sb2_market_state.applyPendingEvents(market_state, day)
   sb2_market_state.recomputeAll(market_state, ctx.ecfg)
+  sb2_market_state.recordHistory(market_state)
   if delivery.delivery_id ~= nil and not duplicate then
     local pruned = sb2_market_state.markDelivered(market_state, delivery.delivery_id, ctx.day_cfg.delivered_ids_max)
     if pruned > 0 then _log(ctx, "info: delivered_ids pruned " .. pruned .. " oldest ids on " .. market_state.station_id) end
