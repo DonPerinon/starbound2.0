@@ -634,6 +634,10 @@ Neskôr (v1.0+) môže reťazec bežať v natívnej simulácii F6 spolu s denný
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–12) prijaté. Riadky F35–F37 zapísané do `docs/engine-fork.md` ako voliteľné. Spúšťa sa fáza I0.
+
+---
+
 ## 14. Stav
 
 - **Fáza** (2026-12-31): návrh v1, nič neimplementované; čaká na odpovede autora (sekcia 13) a fázu I0 (generátor a meranie).
