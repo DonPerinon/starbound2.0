@@ -163,4 +163,12 @@ t.check(cells.final == "125 000" and cells.base == "12 500" and cells.change == 
 t.check(view.marketCells({ item = "y", base = 10, final = 10, delta_pct = 0, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0 },
   { translate = tr, metrics = m, colors = colors }).reason == "-", "marketCells: no reason -> '-'")
 
+-- stationCoordinate: id nebeskeho sveta -> koordinat pre celestial.planetName
+do
+  local c = view.stationCoordinate("CelestialWorld_-892964345_-59075223_-284841483_10")
+  t.check(c ~= nil and c.location[1] == -892964345 and c.location[3] == -284841483 and c.planet == 10 and c.satellite == 0, "planet station id parsed")
+  local m = view.stationCoordinate("CelestialWorld_1_2_3_4_2")
+  t.check(m ~= nil and m.planet == 4 and m.satellite == 2, "moon station id parsed")
+  t.check(view.stationCoordinate("world_aaaa") == nil and view.stationCoordinate("CelestialWorld_1_x_3_4") == nil and view.stationCoordinate(nil) == nil, "other ids -> nil")
+end
 t.finish()

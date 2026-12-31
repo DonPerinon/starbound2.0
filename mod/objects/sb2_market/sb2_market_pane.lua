@@ -119,12 +119,31 @@ local function setEmpty(area, text)
   refreshEmpty(area)
 end
 
+-- Internal: zobrazovane meno stanice: meno planety (celestial.planetName) namiesto technickeho id;
+-- cache, fallback surove id (nikdy pad UI). Hra pise meno planety s farebnymi kodmi ^...; -> odstranit.
+local station_names = {}
+local function stationName(station_id)
+  if type(station_id) ~= "string" then return tostring(station_id) end
+  local cached = station_names[station_id]
+  if cached ~= nil then return cached end
+  local name = station_id
+  local coord = sb2_market_view.stationCoordinate(station_id)
+  if coord ~= nil and type(celestial) == "table" and type(celestial.planetName) == "function" then
+    local ok, pn = pcall(celestial.planetName, coord)
+    if ok and type(pn) == "string" and pn ~= "" then
+      name = pn:gsub("%^[^;]*;", "")
+    end
+  end
+  station_names[station_id] = name
+  return name
+end
+
 -- Internal: titulok okna (hlavicka ako vanilla okna): "SB2 Market" + stanica a den
 local function updateTitle()
   if type(pane.setTitle) ~= "function" then return end
   local subtitle = ""
   if my_station_id ~= nil then
-    local shown_id = sb2_eventlog_view.truncate(tostring(my_station_id), ui.subtitleStationWidth)
+    local shown_id = sb2_eventlog_view.truncate(stationName(my_station_id), ui.subtitleStationWidth)
     subtitle = my_day and T("market.subtitle", shown_id, my_day) or shown_id
   end
   local ok, err = pcall(pane.setTitle, T("market.title"), subtitle)
@@ -480,7 +499,7 @@ local function renderConvoys()
   end
   local day = convoy_mirror.economy_day or convoy_mirror.day
   local view = sb2_convoy_view.build(convoy_mirror.entries, my_station_id, day, T,
-    { station_width = ui.stationWidth, explicit_exports = my_info and my_info.exports or nil })
+    { station_width = ui.stationWidth, explicit_exports = my_info and my_info.exports or nil, station_name = stationName })
   setText("convTradeLabel", sb2_convoy_view.tradeLine(view, T))
   setEmpty("convArea", #view.rows == 0 and T("convoy.empty") or nil)
   for i = 1, #view.rows do
@@ -589,7 +608,8 @@ local function logFormatArgs(rec)
     _log_types = (ok and type(types) == "table") and { mod = log_mod, types = types } or false
   end
   if not _log_types then return nil end
-  return _log_types.mod.formatArgs(_log_types.types, rec, { lang = function(key) return T(key) end })
+  return _log_types.mod.formatArgs(_log_types.types, rec, { lang = function(key) return T(key) end,
+    item = function(v) return itemName(v) end, station = function(v) return stationName(v) end })
 end
 
 local function renderCause()

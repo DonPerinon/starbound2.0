@@ -113,8 +113,9 @@ function sb2_convoy_view.build(entries, station_id, day, translate, opts)
         if from_here then exports[c.c] = true end
         if to_here then imports[c.c] = true end
         local status = sb2_convoy_view.status(c, day)
-        local from_text = from_here and here or _shortStation(c.s, width)
-        local to_text = to_here and here or _shortStation(c.d, width)
+        local namer = type(opts.station_name) == "function" and opts.station_name or nil  -- volitelne: id -> meno
+        local from_text = from_here and here or _shortStation(namer and namer(c.s) or c.s, width)
+        local to_text = to_here and here or _shortStation(namer and namer(c.d) or c.d, width)
         rows[#rows + 1] = {
           id = id, short_id = _shortId(id), from = c.s, to = c.d, from_text = from_text, to_text = to_text,
           route_text = translate("convoy.route", from_text, to_text),

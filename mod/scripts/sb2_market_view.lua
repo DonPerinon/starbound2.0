@@ -411,5 +411,22 @@ function sb2_market_view.pressureLine(row, translate)
   return translate("market.playerPressure", string.format("%+d", pct), who)
 end
 
+-- Public API (stable)
+-- Id stanice nebeskeho sveta "CelestialWorld_x_y_z_planet[_satellite]" -> celestial koordinat
+-- { location = {x,y,z}, planet = p, satellite = s } pre celestial.planetName; iny tvar -> nil.
+function sb2_market_view.stationCoordinate(station_id)
+  if type(station_id) ~= "string" then return nil end
+  local rest = station_id:match("^CelestialWorld_(.+)$")
+  if rest == nil then return nil end
+  local nums = {}
+  for part in (rest .. "_"):gmatch("([^_]*)_") do
+    local n = tonumber(part)
+    if n == nil or n ~= math.floor(n) then return nil end
+    nums[#nums + 1] = n
+  end
+  if #nums < 4 or #nums > 5 then return nil end
+  return { location = { nums[1], nums[2], nums[3] }, planet = nums[4], satellite = nums[5] or 0 }
+end
+
 _G["sb2_market_view"] = sb2_market_view
 return sb2_market_view
