@@ -111,7 +111,7 @@ local function simulate(seed, days)
     local id = "st" .. i
     ed.registerStation(universe, factions, id, { world_coords = { (i - 1) % 4, math.floor((i - 1) / 4), 0 },
       home_race = races[(i - 1) % 4 + 1],
-      exports = tf.assignExports(seed, id, cats, ctx.tfcfg.export_categories_per_station) }, ctx)
+      exports = tf.assignExports(seed, id, cats, ctx.tfcfg.export_categories_per_station, ctx.tfcfg.export_bonus_categories) }, ctx)
   end
   local mem = storage.newMemoryBackend()
   mem.flush = function() end

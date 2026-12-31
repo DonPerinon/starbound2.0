@@ -75,7 +75,7 @@ end
 local function _assignExports(self, station_id)
   local cats = sb2_util.sortedKeys(self.ctx.tags.category_defaults)
   return sb2_trade_flow.assignExports(self.universe.world_seed, station_id, cats,
-    self.ctx.tfcfg.export_categories_per_station)
+    self.ctx.tfcfg.export_categories_per_station, self.ctx.tfcfg.export_bonus_categories)
 end
 
 -- Internal: stanice bez `exports_source` (stary stav pred M7) dostanu zdroj exportov. Stary default
