@@ -367,6 +367,14 @@ local function setup()
   end
   View.renderStars = function(self, args, dt)
     guard("map draw", drawFallback)
+    -- F14 drawLayer (fork 699d3a52): uzemie medzi hmlovinu a hviezdy; bez neho ostava z = "under"
+    guard("map layer", function()
+      local c = View.canvas
+      if ui.f14 and ui.layers ~= nil and ui.layers[sb2_map_layers.TERRITORY_LAYER] and c ~= nil and c.drawLayer ~= nil
+          and visibleNow() then
+        c:drawLayer(sb2_map_layers.TERRITORY_LAYER)
+      end
+    end)
     return orig_stars(self, args, dt)
   end
 
