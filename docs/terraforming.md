@@ -604,3 +604,13 @@ Zmeny existujúcich riadkov (zapísať do engine-fork.md spolu s F47/F48):
 - **Stav**: návrh, bez kódu, čaká na rozhodnutie autora k otázkam v sekcii 20
 - **Závislosti**: F17 (hotové), F19 a F20 (v práci), F21, F22 (zmenšené), nové F47, F48; holding (`docs/raids.md`), 13 Colony Demand, denník udalostí, F4 zrkadlo, vrstvy mapy (`docs/galaxy-map.md`), agendy frakcií v2.0 pre T3
 - **Zmeny voči `docs/power-grid-pipes.md` 7**: sekcia 3 (Z1–Z8); po schválení doplniť do power-grid-pipes.md 7 odkaz na tento dokument a opraviť P3/P4 v jeho tabuľke 2.7
+
+## Stav implementácie T0 (prieskum)
+
+Hotové: `tools/gen_terraform.py`, `sb2_terraform.config`, `sb2_terraform_effects.config`, `sb2_terraform` / `_view` / `_world`, objekt `sb2_tf_scanner` s panelom (iba čítanie). Upresnenia oproti návrhu:
+
+- Pravidlá efektov (os, hodnota, rodina) a `biome_defaults` sú ručné v `sb2_terraform.config`; generátor ich overí voči FU, doplní cesty, ciele a odtlačok.
+- Zdrojom hrozieb je **živý svet** (`world.environmentStatusEffects`, `world.breathable`), lebo po `setPlanetType` celestial databáza hrozby a `primaryBiome` neaktualizuje; celestial dodá bióm, veľkosť a kvapaliny.
+- Premena ponúka iba cieľové biómy bez hrozieb a so vzduchom; všetky majú cieľ z príkladu `arboreal` (`goals.convert`, výnimky `target_overrides`).
+- Rozsah teploty je −4 až +4 (rebrík chladu ide po `ffbiomecold4`); rodiny `cold0`, `jungle`, `desert`, vanilla heat/cold/radiation majú vlastné rebríky, aby nikdy nepribudol efekt, ktorý planéta nemala.
+- `excluded_planet_types` namiesto `allowed_planet_types`; vrstva v navigačnej konzole (prieskum bez letu) a denníková udalosť nie sú súčasťou T0.

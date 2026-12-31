@@ -1,0 +1,26 @@
+{
+  "objectName" : "sb2_tf_scanner",
+  "colonyTags" : ["electronic"],
+  "rarity" : "Uncommon",
+  "category" : "wire",
+  "price" : 900,
+  "printable" : false,
+  "description" : "Surveys this planet for terraforming: hazards, liquids, what a project would change and cost. Reads only.",
+  "shortdescription" : "SB2 Planet Scanner",
+  "race" : "generic",
+  "objectType" : "object",
+  "health" : 2.0,
+  "interactive" : true,
+  "scripts" : ["/objects/sb2_terraform/sb2_tf_scanner.lua"],
+  "interactAction" : "ScriptPane",
+  "interactData" : "/objects/sb2_terraform/sb2_tf_scanner_pane.config",
+  "inventoryIcon" : "sb2_tf_scanner_icon.png",
+  "orientations" : [
+    {
+      "image" : "sb2_tf_scanner.png",
+      "imagePosition" : [-8, 0],
+      "spaceScan" : 0.1,
+      "anchors" : ["bottom"]
+    }
+  ]
+}

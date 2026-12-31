@@ -1,0 +1,1277 @@
+{
+ "pane": "mod/objects/sb2_terraform/sb2_tf_scanner_pane.config",
+ "lang": "mod/configs/lang/{lang}.config",
+ "common": [
+  "background",
+  "windowtitle",
+  "close"
+ ],
+ "scenarios": [
+  {
+   "name": "moon_en",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Type: Volcanic Moon | Biome: Volcanic Moon | Threat: 4",
+    "sizeLabel": "Size: medium | Gravity: 68",
+    "rescan": "Rescan",
+    "modeStabilize": "Stabilise",
+    "modeConvert": "Convert",
+    "countMinus": "Fewer",
+    "countPlus": "More",
+    "countLabel": "Processors of each type: 1"
+   },
+   "title": "Terraforming survey",
+   "subtitle": "Planet scanner (read only)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Environment^reset;"
+     },
+     {
+      "text": "^red;Air: none (airless)^reset;"
+     },
+     {
+      "text": "^red;Hazard: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hazard: Vacuum^reset;"
+     },
+     {
+      "text": "Cave liquids: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Planet axes^reset;"
+     },
+     {
+      "text": "Atmosphere: 0 (goal at least 60)^reset;"
+     },
+     {
+      "text": "Temperature: 2 (goal -0.5 to 0.5)^reset;"
+     },
+     {
+      "text": "Toxicity: 0 (goal at most 10)^reset;"
+     },
+     {
+      "text": "Water: 0 (no goal)^reset;"
+     },
+     {
+      "text": "Biosphere: 0 (no goal)^reset;"
+     },
+     {
+      "text": "^orange;Habitability 0% (held back by: Atmosphere)^reset;"
+     },
+     {
+      "text": "Moderate Heat (Resist: Fire) turns into Mild Heat^reset;"
+     },
+     {
+      "text": "  (Resist: Fire) below 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Project^reset;"
+     },
+     {
+      "text": "Stabilisation: hazards go, the biome stays^reset;"
+     },
+     {
+      "text": "Removes: Moderate Heat (Resist: Fire), Vacuum^reset;"
+     },
+     {
+      "text": "The air becomes breathable^reset;"
+     },
+     {
+      "text": "Keeps the biome, ores and liquids^reset;"
+     },
+     {
+      "text": "Threat level stays 4 (monsters and loot unchanged)^reset;"
+     },
+     {
+      "text": "Hazards also disappear underground^reset;"
+     },
+     {
+      "text": "^cyan;Time^reset;"
+     },
+     {
+      "text": "^green;About 19 days (9.5 h of time spent on this planet)^reset;"
+     },
+     {
+      "text": "Including 2 settling days; full power and supplies^reset;"
+     },
+     {
+      "text": "Planet size speed: x1^reset;"
+     },
+     {
+      "text": "^cyan;Processors^reset;"
+     },
+     {
+      "text": "Atmosphere processor x1: 600 W, from day 1, for 17 days^reset;"
+     },
+     {
+      "text": "Thermal regulator x1: 800 W, from day 6, for 9 days^reset;"
+     },
+     {
+      "text": "Peak power: 1,450 W (includes core 50 W)^reset;"
+     },
+     {
+      "text": "^cyan;Inputs^reset;"
+     },
+     {
+      "text": "Oxygen: 40 per day, 680 in total^reset;"
+     },
+     {
+      "text": "Nitrogen: 40 per day, 680 in total^reset;"
+     },
+     {
+      "text": "Liquid Nitrogen: 30 per day, 270 in total^reset;"
+     },
+     {
+      "text": "Inputs at base price: about 16,300 px^reset;"
+     },
+     {
+      "text": "^gray;Survey only: nothing on the planet is changed.^reset;"
+     },
+     {
+      "text": "^gray;The core and processors cannot be built yet.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "convert_en",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "targetPrev",
+    "targetNext",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Type: Volcanic Moon | Biome: Volcanic Moon | Threat: 4",
+    "sizeLabel": "Size: medium | Gravity: 68",
+    "rescan": "Rescan",
+    "modeStabilize": "Stabilise",
+    "modeConvert": "Convert",
+    "countMinus": "Fewer",
+    "countPlus": "More",
+    "targetPrev": "<",
+    "targetNext": ">",
+    "countLabel": "Processors of each type: 1"
+   },
+   "title": "Terraforming survey",
+   "subtitle": "Planet scanner (read only)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Environment^reset;"
+     },
+     {
+      "text": "^red;Air: none (airless)^reset;"
+     },
+     {
+      "text": "^red;Hazard: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hazard: Vacuum^reset;"
+     },
+     {
+      "text": "Cave liquids: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Planet axes^reset;"
+     },
+     {
+      "text": "Atmosphere: 0 (goal at least 80)^reset;"
+     },
+     {
+      "text": "Temperature: 2 (goal -0.5 to 0.5)^reset;"
+     },
+     {
+      "text": "Toxicity: 0 (goal at most 5)^reset;"
+     },
+     {
+      "text": "Water: 0 (goal at least 60)^reset;"
+     },
+     {
+      "text": "Biosphere: 0 (goal at least 70)^reset;"
+     },
+     {
+      "text": "^orange;Habitability 0% (held back by: Atmosphere)^reset;"
+     },
+     {
+      "text": "Moderate Heat (Resist: Fire) turns into Mild Heat^reset;"
+     },
+     {
+      "text": "  (Resist: Fire) below 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Project^reset;"
+     },
+     {
+      "text": "Conversion to bog (target 2 of 8)^reset;"
+     },
+     {
+      "text": "Planet type and biome become bog; surface blocks change^reset;"
+     },
+     {
+      "text": "All current hazards are removed^reset;"
+     },
+     {
+      "text": "Threat level stays 4 (monsters and loot unchanged)^reset;"
+     },
+     {
+      "text": "Hazards also disappear underground^reset;"
+     },
+     {
+      "text": "^cyan;Time^reset;"
+     },
+     {
+      "text": "^green;About 50 days (25 h of time spent on this planet)^reset;"
+     },
+     {
+      "text": "Including 2 settling days; full power and supplies^reset;"
+     },
+     {
+      "text": "Planet size speed: x1^reset;"
+     },
+     {
+      "text": "^orange;Surface conversion time is not included.^reset;"
+     },
+     {
+      "text": "^cyan;Processors^reset;"
+     },
+     {
+      "text": "Atmosphere processor x1: 600 W, from day 1, for 22 days^reset;"
+     },
+     {
+      "text": "Thermal regulator x1: 800 W, from day 6, for 9 days^reset;"
+     },
+     {
+      "text": "Hydro station x1: 300 W, from day 9, for 22 days^reset;"
+     },
+     {
+      "text": "Seeder x1: 200 W, from day 23, for 26 days^reset;"
+     },
+     {
+      "text": "Peak power: 1,750 W (includes core 50 W)^reset;"
+     },
+     {
+      "text": "^cyan;Inputs^reset;"
+     },
+     {
+      "text": "Oxygen: 40 per day, 880 in total^reset;"
+     },
+     {
+      "text": "Nitrogen: 40 per day, 880 in total^reset;"
+     },
+     {
+      "text": "Liquid Nitrogen: 30 per day, 270 in total^reset;"
+     },
+     {
+      "text": "Water: 200 per day, 4,400 in total^reset;"
+     },
+     {
+      "text": "Fertilizer: 20 per day, 520 in total^reset;"
+     },
+     {
+      "text": "Biospore: 5 per day, 130 in total^reset;"
+     },
+     {
+      "text": "Wheat Seed: 10 per day, 260 in total^reset;"
+     },
+     {
+      "text": "Inputs at base price: about 29,400 px^reset;"
+     },
+     {
+      "text": "^gray;No base price, not counted: Water^reset;"
+     },
+     {
+      "text": "^cyan;Frackin' Universe^reset;"
+     },
+     {
+      "text": "Instant alternative: terraformerbog^reset;"
+     },
+     {
+      "text": "^gray;Survey only: nothing on the planet is changed.^reset;"
+     },
+     {
+      "text": "^gray;The core and processors cannot be built yet.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blocked_en",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Type: Atropus | Biome: Atropus | Threat: 4",
+    "sizeLabel": "Size: medium | Gravity: 68",
+    "rescan": "Rescan",
+    "modeStabilize": "Stabilise",
+    "modeConvert": "Convert",
+    "countMinus": "Fewer",
+    "countPlus": "More",
+    "countLabel": "Processors of each type: 1"
+   },
+   "title": "Terraforming survey",
+   "subtitle": "Planet scanner (read only)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Environment^reset;"
+     },
+     {
+      "text": "^green;Air: breathable^reset;"
+     },
+     {
+      "text": "^red;Hazard: Maddening Atmosphere^reset;"
+     },
+     {
+      "text": "Cave liquids: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Planet axes^reset;"
+     },
+     {
+      "text": "Atmosphere: 100 (goal at least 60)^reset;"
+     },
+     {
+      "text": "Temperature: 0 (goal -0.5 to 0.5)^reset;"
+     },
+     {
+      "text": "Toxicity: 0 (goal at most 10)^reset;"
+     },
+     {
+      "text": "Water: 30 (no goal)^reset;"
+     },
+     {
+      "text": "Biosphere: 30 (no goal)^reset;"
+     },
+     {
+      "text": "^orange;Water and biosphere are a guess for this biome.^reset;"
+     },
+     {
+      "text": "^green;Habitability 100%^reset;"
+     },
+     {
+      "text": "^cyan;Project^reset;"
+     },
+     {
+      "text": "Stabilisation: hazards go, the biome stays^reset;"
+     },
+     {
+      "text": "^red;Not possible: Maddening Atmosphere cannot be cleaned^reset;"
+     },
+     {
+      "text": "^red;  away, only converted.^reset;"
+     },
+     {
+      "text": "^gray;Survey only: nothing on the planet is changed.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ship_en",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Type: unknown",
+    "sizeLabel": "",
+    "rescan": "Rescan"
+   },
+   "title": "Terraforming survey",
+   "subtitle": "Planet scanner (read only)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^red;Not terraformable: only planet and moon surfaces can be^reset;"
+     },
+     {
+      "text": "^red;  surveyed.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "moon_sk",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: Volcanic Moon | Bióm: Volcanic Moon | Hrozba: 4",
+    "sizeLabel": "Veľkosť: stredná | Gravitácia: 68",
+    "rescan": "Znova",
+    "modeStabilize": "Ustáliť",
+    "modeConvert": "Premeniť",
+    "countMinus": "Menej",
+    "countPlus": "Viac",
+    "countLabel": "Procesory každého druhu: 1"
+   },
+   "title": "Prieskum terraformácie",
+   "subtitle": "Skener planéty (iba čítanie)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Prostredie^reset;"
+     },
+     {
+      "text": "^red;Vzduch: žiadny (vákuum)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Vacuum^reset;"
+     },
+     {
+      "text": "Kvapaliny v jaskyniach: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Osi planéty^reset;"
+     },
+     {
+      "text": "Atmosféra: 0 (cieľ aspoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 2 (cieľ -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamorenie: 0 (cieľ najviac 10)^reset;"
+     },
+     {
+      "text": "Voda: 0 (bez cieľa)^reset;"
+     },
+     {
+      "text": "Biosféra: 0 (bez cieľa)^reset;"
+     },
+     {
+      "text": "^orange;Obývateľnosť 0 % (brzdí: Atmosféra)^reset;"
+     },
+     {
+      "text": "Moderate Heat (Resist: Fire) sa zmení na Mild Heat^reset;"
+     },
+     {
+      "text": "  (Resist: Fire) pod 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Projekt^reset;"
+     },
+     {
+      "text": "Ustálenie: hrozby zmiznú, bióm ostane^reset;"
+     },
+     {
+      "text": "Odstráni: Moderate Heat (Resist: Fire), Vacuum^reset;"
+     },
+     {
+      "text": "Vzduch bude dýchateľný^reset;"
+     },
+     {
+      "text": "Bióm, rudy a kvapaliny ostanú^reset;"
+     },
+     {
+      "text": "Úroveň hrozby ostane 4 (príšery a korisť sa nemenia)^reset;"
+     },
+     {
+      "text": "Hrozby zmiznú aj v podzemí^reset;"
+     },
+     {
+      "text": "^cyan;Trvanie^reset;"
+     },
+     {
+      "text": "^green;Asi 19 dní (9.5 h času na tejto planéte)^reset;"
+     },
+     {
+      "text": "Vrátane 2 dní ustálenia; plný prúd a zásoby^reset;"
+     },
+     {
+      "text": "Rýchlosť podľa veľkosti: x1^reset;"
+     },
+     {
+      "text": "^cyan;Procesory^reset;"
+     },
+     {
+      "text": "Procesor atmosféry x1: 600 W, od dňa 1, počas 17 dní^reset;"
+     },
+     {
+      "text": "Termoregulátor x1: 800 W, od dňa 6, počas 9 dní^reset;"
+     },
+     {
+      "text": "Špičkový príkon: 1 450 W (vrátane jadra 50 W)^reset;"
+     },
+     {
+      "text": "^cyan;Vstupy^reset;"
+     },
+     {
+      "text": "Oxygen: 40 za deň, spolu 680^reset;"
+     },
+     {
+      "text": "Nitrogen: 40 za deň, spolu 680^reset;"
+     },
+     {
+      "text": "Liquid Nitrogen: 30 za deň, spolu 270^reset;"
+     },
+     {
+      "text": "Vstupy za základné ceny: asi 16 300 px^reset;"
+     },
+     {
+      "text": "^gray;Iba prieskum: na planéte sa nič nemení.^reset;"
+     },
+     {
+      "text": "^gray;Jadro a procesory sa zatiaľ nedajú postaviť.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "convert_sk",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "targetPrev",
+    "targetNext",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: Volcanic Moon | Bióm: Volcanic Moon | Hrozba: 4",
+    "sizeLabel": "Veľkosť: stredná | Gravitácia: 68",
+    "rescan": "Znova",
+    "modeStabilize": "Ustáliť",
+    "modeConvert": "Premeniť",
+    "countMinus": "Menej",
+    "countPlus": "Viac",
+    "targetPrev": "<",
+    "targetNext": ">",
+    "countLabel": "Procesory každého druhu: 1"
+   },
+   "title": "Prieskum terraformácie",
+   "subtitle": "Skener planéty (iba čítanie)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Prostredie^reset;"
+     },
+     {
+      "text": "^red;Vzduch: žiadny (vákuum)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Vacuum^reset;"
+     },
+     {
+      "text": "Kvapaliny v jaskyniach: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Osi planéty^reset;"
+     },
+     {
+      "text": "Atmosféra: 0 (cieľ aspoň 80)^reset;"
+     },
+     {
+      "text": "Teplota: 2 (cieľ -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamorenie: 0 (cieľ najviac 5)^reset;"
+     },
+     {
+      "text": "Voda: 0 (cieľ aspoň 60)^reset;"
+     },
+     {
+      "text": "Biosféra: 0 (cieľ aspoň 70)^reset;"
+     },
+     {
+      "text": "^orange;Obývateľnosť 0 % (brzdí: Atmosféra)^reset;"
+     },
+     {
+      "text": "Moderate Heat (Resist: Fire) sa zmení na Mild Heat^reset;"
+     },
+     {
+      "text": "  (Resist: Fire) pod 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Projekt^reset;"
+     },
+     {
+      "text": "Premena na bog (cieľ 2 z 8)^reset;"
+     },
+     {
+      "text": "Typ a bióm planéty budú bog; bloky povrchu sa zmenia^reset;"
+     },
+     {
+      "text": "Všetky terajšie hrozby zmiznú^reset;"
+     },
+     {
+      "text": "Úroveň hrozby ostane 4 (príšery a korisť sa nemenia)^reset;"
+     },
+     {
+      "text": "Hrozby zmiznú aj v podzemí^reset;"
+     },
+     {
+      "text": "^cyan;Trvanie^reset;"
+     },
+     {
+      "text": "^green;Asi 50 dní (25 h času na tejto planéte)^reset;"
+     },
+     {
+      "text": "Vrátane 2 dní ustálenia; plný prúd a zásoby^reset;"
+     },
+     {
+      "text": "Rýchlosť podľa veľkosti: x1^reset;"
+     },
+     {
+      "text": "^orange;Čas premeny povrchu nie je započítaný.^reset;"
+     },
+     {
+      "text": "^cyan;Procesory^reset;"
+     },
+     {
+      "text": "Procesor atmosféry x1: 600 W, od dňa 1, počas 22 dní^reset;"
+     },
+     {
+      "text": "Termoregulátor x1: 800 W, od dňa 6, počas 9 dní^reset;"
+     },
+     {
+      "text": "Hydro stanica x1: 300 W, od dňa 9, počas 22 dní^reset;"
+     },
+     {
+      "text": "Semenáreň x1: 200 W, od dňa 23, počas 26 dní^reset;"
+     },
+     {
+      "text": "Špičkový príkon: 1 750 W (vrátane jadra 50 W)^reset;"
+     },
+     {
+      "text": "^cyan;Vstupy^reset;"
+     },
+     {
+      "text": "Oxygen: 40 za deň, spolu 880^reset;"
+     },
+     {
+      "text": "Nitrogen: 40 za deň, spolu 880^reset;"
+     },
+     {
+      "text": "Liquid Nitrogen: 30 za deň, spolu 270^reset;"
+     },
+     {
+      "text": "Water: 200 za deň, spolu 4 400^reset;"
+     },
+     {
+      "text": "Fertilizer: 20 za deň, spolu 520^reset;"
+     },
+     {
+      "text": "Biospore: 5 za deň, spolu 130^reset;"
+     },
+     {
+      "text": "Wheat Seed: 10 za deň, spolu 260^reset;"
+     },
+     {
+      "text": "Vstupy za základné ceny: asi 29 400 px^reset;"
+     },
+     {
+      "text": "^gray;Bez základnej ceny, nezapočítané: Water^reset;"
+     },
+     {
+      "text": "^cyan;Frackin' Universe^reset;"
+     },
+     {
+      "text": "Okamžitá alternatíva: terraformerbog^reset;"
+     },
+     {
+      "text": "^gray;Iba prieskum: na planéte sa nič nemení.^reset;"
+     },
+     {
+      "text": "^gray;Jadro a procesory sa zatiaľ nedajú postaviť.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blocked_sk",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: Atropus | Bióm: Atropus | Hrozba: 4",
+    "sizeLabel": "Veľkosť: stredná | Gravitácia: 68",
+    "rescan": "Znova",
+    "modeStabilize": "Ustáliť",
+    "modeConvert": "Premeniť",
+    "countMinus": "Menej",
+    "countPlus": "Viac",
+    "countLabel": "Procesory každého druhu: 1"
+   },
+   "title": "Prieskum terraformácie",
+   "subtitle": "Skener planéty (iba čítanie)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Prostredie^reset;"
+     },
+     {
+      "text": "^green;Vzduch: dýchateľný^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Maddening Atmosphere^reset;"
+     },
+     {
+      "text": "Kvapaliny v jaskyniach: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Osi planéty^reset;"
+     },
+     {
+      "text": "Atmosféra: 100 (cieľ aspoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 0 (cieľ -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamorenie: 0 (cieľ najviac 10)^reset;"
+     },
+     {
+      "text": "Voda: 30 (bez cieľa)^reset;"
+     },
+     {
+      "text": "Biosféra: 30 (bez cieľa)^reset;"
+     },
+     {
+      "text": "^orange;Voda a biosféra sú pre tento bióm odhad.^reset;"
+     },
+     {
+      "text": "^green;Obývateľnosť 100 %^reset;"
+     },
+     {
+      "text": "^cyan;Projekt^reset;"
+     },
+     {
+      "text": "Ustálenie: hrozby zmiznú, bióm ostane^reset;"
+     },
+     {
+      "text": "^red;Nedá sa: Maddening Atmosphere sa nedá vyčistiť, iba^reset;"
+     },
+     {
+      "text": "^red;  premeniť.^reset;"
+     },
+     {
+      "text": "^gray;Iba prieskum: na planéte sa nič nemení.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ship_sk",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: unknown",
+    "sizeLabel": "",
+    "rescan": "Znova"
+   },
+   "title": "Prieskum terraformácie",
+   "subtitle": "Skener planéty (iba čítanie)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^red;Nedá sa terraformovať: skúmať sa dajú iba povrchy planét^reset;"
+     },
+     {
+      "text": "^red;  a mesiacov.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "moon_cs",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: Volcanic Moon | Biom: Volcanic Moon | Hrozba: 4",
+    "sizeLabel": "Velikost: střední | Gravitace: 68",
+    "rescan": "Znovu",
+    "modeStabilize": "Ustálit",
+    "modeConvert": "Přeměnit",
+    "countMinus": "Méně",
+    "countPlus": "Více",
+    "countLabel": "Procesory každého druhu: 1"
+   },
+   "title": "Průzkum terraformace",
+   "subtitle": "Skener planety (jen čtení)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Prostředí^reset;"
+     },
+     {
+      "text": "^red;Vzduch: žádný (vakuum)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Vacuum^reset;"
+     },
+     {
+      "text": "Kapaliny v jeskyních: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Osy planety^reset;"
+     },
+     {
+      "text": "Atmosféra: 0 (cíl alespoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 2 (cíl -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamoření: 0 (cíl nejvýše 10)^reset;"
+     },
+     {
+      "text": "Voda: 0 (bez cíle)^reset;"
+     },
+     {
+      "text": "Biosféra: 0 (bez cíle)^reset;"
+     },
+     {
+      "text": "^orange;Obyvatelnost 0 % (brzdí: Atmosféra)^reset;"
+     },
+     {
+      "text": "Moderate Heat (Resist: Fire) se změní na Mild Heat^reset;"
+     },
+     {
+      "text": "  (Resist: Fire) pod 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Projekt^reset;"
+     },
+     {
+      "text": "Ustálení: hrozby zmizí, biom zůstane^reset;"
+     },
+     {
+      "text": "Odstraní: Moderate Heat (Resist: Fire), Vacuum^reset;"
+     },
+     {
+      "text": "Vzduch bude dýchatelný^reset;"
+     },
+     {
+      "text": "Biom, rudy a kapaliny zůstanou^reset;"
+     },
+     {
+      "text": "Úroveň hrozby zůstane 4 (příšery a kořist se nemění)^reset;"
+     },
+     {
+      "text": "Hrozby zmizí i v podzemí^reset;"
+     },
+     {
+      "text": "^cyan;Trvání^reset;"
+     },
+     {
+      "text": "^green;Asi 19 dní (9.5 h času na této planetě)^reset;"
+     },
+     {
+      "text": "Včetně 2 dní ustálení; plný proud a zásoby^reset;"
+     },
+     {
+      "text": "Rychlost podle velikosti: x1^reset;"
+     },
+     {
+      "text": "^cyan;Procesory^reset;"
+     },
+     {
+      "text": "Procesor atmosféry x1: 600 W, ode dne 1, po 17 dní^reset;"
+     },
+     {
+      "text": "Termoregulátor x1: 800 W, ode dne 6, po 9 dní^reset;"
+     },
+     {
+      "text": "Špičkový příkon: 1 450 W (včetně jádra 50 W)^reset;"
+     },
+     {
+      "text": "^cyan;Vstupy^reset;"
+     },
+     {
+      "text": "Oxygen: 40 za den, celkem 680^reset;"
+     },
+     {
+      "text": "Nitrogen: 40 za den, celkem 680^reset;"
+     },
+     {
+      "text": "Liquid Nitrogen: 30 za den, celkem 270^reset;"
+     },
+     {
+      "text": "Vstupy za základní ceny: asi 16 300 px^reset;"
+     },
+     {
+      "text": "^gray;Jen průzkum: na planetě se nic nemění.^reset;"
+     },
+     {
+      "text": "^gray;Jádro a procesory zatím nelze postavit.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "convert_cs",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "targetPrev",
+    "targetNext",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: Volcanic Moon | Biom: Volcanic Moon | Hrozba: 4",
+    "sizeLabel": "Velikost: střední | Gravitace: 68",
+    "rescan": "Znovu",
+    "modeStabilize": "Ustálit",
+    "modeConvert": "Přeměnit",
+    "countMinus": "Méně",
+    "countPlus": "Více",
+    "targetPrev": "<",
+    "targetNext": ">",
+    "countLabel": "Procesory každého druhu: 1"
+   },
+   "title": "Průzkum terraformace",
+   "subtitle": "Skener planety (jen čtení)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Prostředí^reset;"
+     },
+     {
+      "text": "^red;Vzduch: žádný (vakuum)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Vacuum^reset;"
+     },
+     {
+      "text": "Kapaliny v jeskyních: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Osy planety^reset;"
+     },
+     {
+      "text": "Atmosféra: 0 (cíl alespoň 80)^reset;"
+     },
+     {
+      "text": "Teplota: 2 (cíl -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamoření: 0 (cíl nejvýše 5)^reset;"
+     },
+     {
+      "text": "Voda: 0 (cíl alespoň 60)^reset;"
+     },
+     {
+      "text": "Biosféra: 0 (cíl alespoň 70)^reset;"
+     },
+     {
+      "text": "^orange;Obyvatelnost 0 % (brzdí: Atmosféra)^reset;"
+     },
+     {
+      "text": "Moderate Heat (Resist: Fire) se změní na Mild Heat^reset;"
+     },
+     {
+      "text": "  (Resist: Fire) pod 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Projekt^reset;"
+     },
+     {
+      "text": "Přeměna na bog (cíl 2 z 8)^reset;"
+     },
+     {
+      "text": "Typ a biom planety budou bog; bloky povrchu se změní^reset;"
+     },
+     {
+      "text": "Všechny současné hrozby zmizí^reset;"
+     },
+     {
+      "text": "Úroveň hrozby zůstane 4 (příšery a kořist se nemění)^reset;"
+     },
+     {
+      "text": "Hrozby zmizí i v podzemí^reset;"
+     },
+     {
+      "text": "^cyan;Trvání^reset;"
+     },
+     {
+      "text": "^green;Asi 50 dní (25 h času na této planetě)^reset;"
+     },
+     {
+      "text": "Včetně 2 dní ustálení; plný proud a zásoby^reset;"
+     },
+     {
+      "text": "Rychlost podle velikosti: x1^reset;"
+     },
+     {
+      "text": "^orange;Čas přeměny povrchu není započítán.^reset;"
+     },
+     {
+      "text": "^cyan;Procesory^reset;"
+     },
+     {
+      "text": "Procesor atmosféry x1: 600 W, ode dne 1, po 22 dní^reset;"
+     },
+     {
+      "text": "Termoregulátor x1: 800 W, ode dne 6, po 9 dní^reset;"
+     },
+     {
+      "text": "Hydro stanice x1: 300 W, ode dne 9, po 22 dní^reset;"
+     },
+     {
+      "text": "Semenárna x1: 200 W, ode dne 23, po 26 dní^reset;"
+     },
+     {
+      "text": "Špičkový příkon: 1 750 W (včetně jádra 50 W)^reset;"
+     },
+     {
+      "text": "^cyan;Vstupy^reset;"
+     },
+     {
+      "text": "Oxygen: 40 za den, celkem 880^reset;"
+     },
+     {
+      "text": "Nitrogen: 40 za den, celkem 880^reset;"
+     },
+     {
+      "text": "Liquid Nitrogen: 30 za den, celkem 270^reset;"
+     },
+     {
+      "text": "Water: 200 za den, celkem 4 400^reset;"
+     },
+     {
+      "text": "Fertilizer: 20 za den, celkem 520^reset;"
+     },
+     {
+      "text": "Biospore: 5 za den, celkem 130^reset;"
+     },
+     {
+      "text": "Wheat Seed: 10 za den, celkem 260^reset;"
+     },
+     {
+      "text": "Vstupy za základní ceny: asi 29 400 px^reset;"
+     },
+     {
+      "text": "^gray;Bez základní ceny, nezapočítáno: Water^reset;"
+     },
+     {
+      "text": "^cyan;Frackin' Universe^reset;"
+     },
+     {
+      "text": "Okamžitá alternativa: terraformerbog^reset;"
+     },
+     {
+      "text": "^gray;Jen průzkum: na planetě se nic nemění.^reset;"
+     },
+     {
+      "text": "^gray;Jádro a procesory zatím nelze postavit.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blocked_cs",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan",
+    "modeStabilize",
+    "modeConvert",
+    "countMinus",
+    "countPlus",
+    "countLabel"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: Atropus | Biom: Atropus | Hrozba: 4",
+    "sizeLabel": "Velikost: střední | Gravitace: 68",
+    "rescan": "Znovu",
+    "modeStabilize": "Ustálit",
+    "modeConvert": "Přeměnit",
+    "countMinus": "Méně",
+    "countPlus": "Více",
+    "countLabel": "Procesory každého druhu: 1"
+   },
+   "title": "Průzkum terraformace",
+   "subtitle": "Skener planety (jen čtení)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Prostředí^reset;"
+     },
+     {
+      "text": "^green;Vzduch: dýchatelný^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Maddening Atmosphere^reset;"
+     },
+     {
+      "text": "Kapaliny v jeskyních: Lava^reset;"
+     },
+     {
+      "text": "^cyan;Osy planety^reset;"
+     },
+     {
+      "text": "Atmosféra: 100 (cíl alespoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 0 (cíl -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamoření: 0 (cíl nejvýše 10)^reset;"
+     },
+     {
+      "text": "Voda: 30 (bez cíle)^reset;"
+     },
+     {
+      "text": "Biosféra: 30 (bez cíle)^reset;"
+     },
+     {
+      "text": "^orange;Voda a biosféra jsou pro tento biom odhad.^reset;"
+     },
+     {
+      "text": "^green;Obyvatelnost 100 %^reset;"
+     },
+     {
+      "text": "^cyan;Projekt^reset;"
+     },
+     {
+      "text": "Ustálení: hrozby zmizí, biom zůstane^reset;"
+     },
+     {
+      "text": "^red;Nelze: Maddening Atmosphere nejde vyčistit, jen^reset;"
+     },
+     {
+      "text": "^red;  přeměnit.^reset;"
+     },
+     {
+      "text": "^gray;Jen průzkum: na planetě se nic nemění.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ship_cs",
+   "visible": [
+    "planetLabel",
+    "infoLabel",
+    "sizeLabel",
+    "report",
+    "rescan"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "infoLabel": "Typ: unknown",
+    "sizeLabel": "",
+    "rescan": "Znovu"
+   },
+   "title": "Průzkum terraformace",
+   "subtitle": "Skener planety (jen čtení)",
+   "lists": {
+    "report.list": [
+     {
+      "text": "^red;Nelze terraformovat: zkoumat lze jen povrchy planet a^reset;"
+     },
+     {
+      "text": "^red;  měsíců.^reset;"
+     }
+    ]
+   }
+  }
+ ]
+}
