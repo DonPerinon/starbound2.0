@@ -410,8 +410,10 @@ function UniverseHost:update(dt)
     return
   end
   local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
-  local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
+  -- reputacia PRED zmluvami: zmluvy nesu `rep_done`; pad medzi zapismi nesmie reputaciu stratit
+  -- (opakovanie je bezpecne, id `contract:<id>:<uuid>` sa zapocita raz)
   local rep_saved = self.reputation ~= nil and self.reputation:save(core:day())
+  local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
   local smug_saved = self.smuggling ~= nil and self.smuggling:save()
   if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved then
     sb2_storage.flush(self.env.inner)
@@ -434,8 +436,8 @@ function UniverseHost:uninit()
   if self.state == "running" then
     self.core:flush()
     if self.bounty ~= nil then self.bounty:save(self.core:day()) end
-    if self.contracts ~= nil then self.contracts:save(self.core:day()) end
     if self.reputation ~= nil then self.reputation:save(self.core:day()) end
+    if self.contracts ~= nil then self.contracts:save(self.core:day()) end
     if self.smuggling ~= nil then self.smuggling:save() end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
@@ -783,8 +785,9 @@ function UniverseHost:advanceDayChecked()
   _log(self, "[SB2_UNIVERSE] admin advance day " .. before .. " -> " .. after, "info")
   sb2_storage.flush(self.env.inner)
   if self.bounty ~= nil and self.bounty:save(after) then sb2_storage.flush(self.env.inner) end
-  if self.contracts ~= nil and self.contracts:save(after) then sb2_storage.flush(self.env.inner) end
+  -- poradie ako v update(): reputacia pred zmluvami (rep_done)
   if self.reputation ~= nil and self.reputation:save(after) then sb2_storage.flush(self.env.inner) end
+  if self.contracts ~= nil and self.contracts:save(after) then sb2_storage.flush(self.env.inner) end
   _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
     since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
   self.mirror_dirty, self.mirror_wait = true, 0

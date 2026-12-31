@@ -114,7 +114,7 @@ end
 -- (7) anti-exploit: realne hrany, nahodne nasobitele v medziach
 do
   local prng = require("sb2_prng").new(12345)
-  local guard = rules.anti_exploit.guard
+  local guard, h = rules.anti_exploit.guard, rules.anti_exploit.min_headroom
   local bad, n = 0, 0
   for name, e in pairs(real.edges) do
     for _ = 1, 50 do
@@ -124,14 +124,14 @@ do
         used = used + e["in"][i][2]
       end
       m = m + math.max(0, 1 - used)
-      local out = chains.capFactor(m, e.safe_ratio, guard)
+      local out = chains.capFactor(m, e.safe_ratio, guard, h)
       -- sell output = 0.2 * price * factor; buying the inputs = safe_ratio * that sell price * inputs factor
       if e.safe_ratio >= 1 and out > m * e.safe_ratio + 1e-9 then bad = bad + 1 end
-      if e.safe_ratio < 1 and out > m + 1e-9 then bad = bad + 1 end
+      if e.safe_ratio < 1 and out > m * (1 + h) + 1e-9 then bad = bad + 1 end
       n = n + 1
     end
   end
-  t.check(n > 1000 and bad == 0, "cap: selling never beats buying the inputs (" .. n .. " samples)")
+  t.check(n > 1000 and bad == 0, "cap: no new buy-craft-sell loop, FU's own loops bounded (" .. n .. " samples)")
   -- strop v behu: recept s tesnym pomerom
   local c = build(data_of({ titaniumbar = edge({ { "titaniumore", 1.0, 2 } }, 1.0) }))
   local s = newState({ "titaniumore", "titaniumbar" })
@@ -146,6 +146,46 @@ do
   t.check(found, "cap is a visible reason")
 end
 
+-- (7b) tesne recepty (safe_ratio < 1.2): vystup moze zdraziet, a slucka kup-vyrob-predaj sa neoplati
+do
+  local guard, h = rules.anti_exploit.guard, rules.anti_exploit.min_headroom
+  local tight = {}
+  for _, name in ipairs(util.sortedKeys(real.edges)) do
+    if real.edges[name].safe_ratio < 1.2 then tight[#tight + 1] = name end
+  end
+  t.check(#tight >= 8, "tight recipes in the generated data (" .. #tight .. ")")
+  for _, name in ipairs(tight) do
+    local sr = real.edges[name].safe_ratio
+    local neutral = chains.capFactor(1.0, sr, guard, h)
+    local short = chains.capFactor(1.3, sr, guard, h)
+    t.check(neutral >= 1.1, name .. ": may rise above the base price at neutral inputs (cap " .. neutral .. ")")
+    t.approx(short, neutral * 1.3, 1e-9, name .. ": the cap rises with an input shortage")
+    -- profit of one craft on the station ~ sale factor - safe_ratio * input factor
+    if sr >= 1 then
+      t.check(neutral - sr <= 1e-9 and short - sr * 1.3 <= 1e-9, name .. ": buy, craft, sell never profits")
+    else
+      t.check(neutral <= 1 + h + 1e-9, name .. ": FU's own margin grows by the headroom at most")
+    end
+  end
+  -- v behu: nedostatok samotneho vystupu aj vstupu cenu zdvihne, strop drzi slucku
+  for _, case in ipairs({ { out = "nuclearcore", sr = 1.196 }, { out = "battery", sr = 0.92 } }) do
+    local input = "goldbar"
+    local c = build(data_of({ [case.out] = edge({ { input, 1.0, 1 } }, case.sr) }))
+    local s = newState({ input, case.out })
+    s.items[case.out].local_modifiers.station_specialization = 1.5
+    ms.recomputeAll(s, ecfg)
+    step(s, c, {})
+    local limit = chains.capFactor(1.0, case.sr, guard, h)
+    t.approx(factor(s, case.out), limit, 0.01, case.out .. ": own shortage raises the price up to the cap")
+    t.check(factor(s, case.out) > 1.1, case.out .. ": the price did rise")
+    s.items[input].local_modifiers.station_specialization = 1.3
+    ms.recomputeAll(s, ecfg)
+    step(s, c, {})
+    t.approx(factor(s, case.out), math.min(1.5 * (s.items[case.out].local_modifiers.chain_input or 1),
+      limit * factor(s, input)), 0.01, case.out .. ": input shortage lifts price and cap")
+  end
+end
+
 -- (8) validacia
 do
   local function bad(change, pattern, label)
@@ -154,6 +194,7 @@ do
     t.expectError(function() chains.validateRules(copy, tags) end, pattern, label)
   end
   bad(function(r) r.schema_version = 2 end, "schema_version", "bad rules version")
+  bad(function(r) r.anti_exploit.min_headroom = nil end, "min_headroom", "missing min_headroom")
   bad(function(r) r.pass_through.default = 1 end, "pass_through.default", "pass_through >= 1")
   bad(function(r) r.category_chains[1]["in"] = "gems" end, "unknown category", "unknown category")
   local s = newState({ "titaniumbar" })

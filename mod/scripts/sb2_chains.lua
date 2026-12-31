@@ -87,6 +87,7 @@ function sb2_chains.validateRules(rules, tags)
   local a = rules.anti_exploit
   sb2_util.require(type(a) == "table" and _number(a.guard) and a.guard > 0 and a.guard <= 1,
     "chain rules: anti_exploit.guard must be in (0, 1]")
+  _share(a.min_headroom, "anti_exploit.min_headroom")
   local e = rules.events
   sb2_util.require(type(e) == "table" and _number(e.cut_threshold) and _number(e.end_threshold)
     and e.cut_threshold <= e.end_threshold and _number(e.chain_events_per_day),
@@ -370,10 +371,15 @@ local function _depth(edges, name, seen)
   return best
 end
 
--- Public API (stable): highest price factor of a product so that buying its inputs and selling it on the
--- same station never pays better than FU itself does (design 8.4)
-function sb2_chains.capFactor(inputs_factor, safe_ratio, guard)
-  return inputs_factor * math.max(1, safe_ratio * guard)
+-- Public API (stable): highest price factor of a product (design 8.4). Buying the inputs and selling the
+-- product on the same station pays when factor > inputs_factor * safe_ratio.
+-- safe_ratio >= 1: the product may rise up to min_headroom, but never past that break-even (no new loop).
+-- safe_ratio < 1: FU itself already pays for the craft, a cap at the input factor would only freeze the
+-- product's own shortage or blockade; it may rise min_headroom above its inputs, no further.
+function sb2_chains.capFactor(inputs_factor, safe_ratio, guard, min_headroom)
+  local headroom = 1 + min_headroom
+  if safe_ratio >= 1 then headroom = math.min(headroom, safe_ratio) end
+  return inputs_factor * math.max(headroom, safe_ratio * guard)
 end
 
 -- Public API (stable): remove all chain modifiers. Returns the names of changed items.
@@ -443,7 +449,8 @@ function sb2_chains.apply(state, chains, ecfg, prev, recompute)
       used = used + w
     end
     inputs_factor = inputs_factor + math.max(0, 1 - used)
-    local cap = sb2_chains.capFactor(inputs_factor, edge.safe_ratio, rules.anti_exploit.guard)
+    local cap = sb2_chains.capFactor(inputs_factor, edge.safe_ratio, rules.anti_exploit.guard,
+      rules.anti_exploit.min_headroom)
     local own = sb2_chains.cleanFactor(item, ecfg)
     if own > cap * 1.0001 then
       item.local_modifiers.chain_cap = cap / own

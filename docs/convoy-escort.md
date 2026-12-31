@@ -76,8 +76,8 @@ Súvisiace: `docs/trade-flow-v01.md` (konvoj ako záznam, scheduler, inbox, znam
 | Zdroj (`risk.src.<id>`) | Podmienka | Pravdepodobnosť `p_i` (default) | Závislosť |
 |---|---|---|---|
 | `gang` | systém zdroja alebo cieľa je v území aktívneho gangu | `gang_loss_factor (0.6) × archetype.raid_chance × strength`; pirates 0,30 → max 0,18; vendeta × 1,5 | 27 (bez 27 zdroj neexistuje) |
-| `war` | frakcia konvoja je vo vojne s frakciou, ktorá vlastní sféru stanice zdroja alebo cieľa alebo susednej stanice (≤ `neighbour_distance`) | `war_risk` 0,12 za každú takú frakciu, najviac 2 | FIS |
-| `blockade` | konvoj má `blocked_by` (trade flow 2.6) | `blockade_risk` 0,15 | FIS + trade flow |
+| `war` | frakcia konvoja je vo vojne s frakciou, ktorá vlastní sféru stanice zdroja alebo cieľa alebo susednej stanice (≤ `neighbour_distance`) | `war_risk` 0,07 za každú takú frakciu, najviac 2 | FIS |
+| `blockade` | konvoj má `blocked_by` (trade flow 2.6) | `blockade_risk` 0,09 | FIS + trade flow |
 | `base` | vždy | `base_risk` **0** | – |
 
 ```
@@ -202,7 +202,7 @@ Malý ScriptPane `sb2_escort_hud` (otvorí ho player script pri vstupe do `sb2_c
 ```json
 "convoy_escort": {
   "enabled": true, "priority": 12, "kind": "escort",
-  "trigger": { "type": "convoy_risk", "min_risk": 0.15, "min_window_days": 1 },
+  "trigger": { "type": "convoy_risk", "min_risk": 0.12, "min_window_days": 1 },
   "reward": { "fee_pct": 0.06, "risk_mult_base": 0.5, "risk_mult_per_risk": 2.0, "min_px": 300, "max_px": 6000,
               "neutral_factor": 0.8 },
   "limits": { "max_open": 3, "max_active_per_player": 1 },
@@ -325,8 +325,8 @@ Zákazka používa existujúce `contract.posted` / `contract.completed` / `contr
   "risk": {
     "base_risk": 0.0, "max_risk": 0.5,
     "gang_loss_factor": 0.6, "vendetta_mult": 1.5,
-    "war_risk": 0.12, "war_max_factions": 2,
-    "blockade_risk": 0.15
+    "war_risk": 0.07, "war_max_factions": 2,
+    "blockade_risk": 0.09
   },
   "losses": { "enabled": true, "max_losses_per_day": 2, "lost_price_factor": 1.0, "lost_price_max": 0.20, "lost_price_days": 3 },
   "encounter": {

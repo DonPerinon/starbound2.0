@@ -399,4 +399,27 @@ do
   t.expectError(function() hb.load("sb2_event_log") end, "P0", "empty history storage with a marker fails closed")
 end
 
+-- save order: reputation before contracts (contract state carries `rep_done`; a crash in between must not lose reputation)
+do
+  local api5, marker5 = newApi(), { v = nil }
+  local h5 = newHost(api5, marker5)
+  h5:init()
+  local order = {}
+  local function stub(name)
+    return { save = function() order[#order + 1] = name return true end }
+  end
+  h5.bounty, h5.contracts, h5.reputation = stub("bounty"), stub("contracts"), stub("reputation")
+  h5.mirror = nil
+  local function ordered(what)
+    t.check(table.concat(order, ",") == "bounty,reputation,contracts", what .. ": " .. table.concat(order, ","))
+    order = {}
+  end
+  h5:advanceDayChecked()
+  ordered("advance day saves reputation before contracts")
+  tick(h5, 1)
+  ordered("update saves reputation before contracts")
+  h5:uninit()
+  ordered("uninit saves reputation before contracts")
+end
+
 t.finish()

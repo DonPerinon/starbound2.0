@@ -75,7 +75,7 @@ end
 local function _assignExports(self, station_id)
   local cats = sb2_util.sortedKeys(self.ctx.tags.category_defaults)
   return sb2_trade_flow.assignExports(self.universe.world_seed, station_id, cats,
-    self.ctx.tfcfg.export_categories_per_station)
+    self.ctx.tfcfg.export_categories_per_station, self.ctx.tfcfg.export_bonus_categories)
 end
 
 -- Internal: stanice bez `exports_source` (stary stav pred M7) dostanu zdroj exportov. Stary default
@@ -100,6 +100,37 @@ local function _reconcileExports(self)
     self.dirty.stations = true
     _log(self, "exports reconciled for " .. changed .. " station(s), " .. assigned
       .. " assigned from the seed (legacy default 'ore' replaced)")
+  end
+end
+
+-- Internal: kategoria pridana po vzniku galaxie (cfg.export_bonus_categories) nema v ulozenom stave
+-- ziadneho exportera. Raz na kategoriu ju dostanu pridelene stanice rovnakym hodom ako nove
+-- registracie; explicitne exporty sa nemenia. Zaznam: universe.export_bonus_applied (manifest core).
+local function _reconcileBonusExports(self)
+  local u, bonus = self.universe, self.ctx.tfcfg.export_bonus_categories or {}
+  for _, category in ipairs(sb2_util.sortedKeys(bonus)) do
+    local applied = u.export_bonus_applied or {}
+    if not applied[category] and self.ctx.tags.category_defaults[category] ~= nil then
+      local added = 0
+      for i = 1, #u.known_stations do
+        local rec = u.known_stations[i]
+        local has = false
+        for k = 1, #(rec.exports or {}) do has = has or rec.exports[k] == category end
+        if rec.exports_source == "assigned" and not has
+          and sb2_trade_flow.hasBonusExport(u.world_seed, rec.station_id, category, bonus[category]) then
+          rec.exports[#rec.exports + 1] = category
+          table.sort(rec.exports)
+          added = added + 1
+        end
+      end
+      applied[category] = true
+      u.export_bonus_applied = applied
+      self.dirty.core = true
+      if added > 0 then
+        self.dirty.stations = true
+        _log(self, "export category " .. category .. " added to " .. added .. " existing station(s)")
+      end
+    end
   end
 end
 
@@ -146,6 +177,7 @@ function Host:init()
     end
     self.universe, self.faction = universe, faction
     _reconcileExports(self)
+    _reconcileBonusExports(self)
   end)
   if not ok then
     _fail(self, "cannot load economy state, nothing will be written: " .. tostring(err))

@@ -45,7 +45,8 @@ local function simulate(seed, n)
     local id = "st" .. i
     ed.registerStation(universe, factions, id, { world_coords = { (i - 1) % side, math.floor((i - 1) / side), 0 },
       home_race = races[(i - 1) % 4 + 1],
-      exports = tf.assignExports(seed, id, cats, ctx.tfcfg.export_categories_per_station) }, ctx)
+      exports = tf.assignExports(seed, id, cats, ctx.tfcfg.export_categories_per_station,
+        ctx.tfcfg.export_bonus_categories) }, ctx)
   end
   local log, emitter = newLog(ecfg)
   local chain_events_written, append = 0, log.append

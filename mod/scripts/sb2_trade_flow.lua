@@ -78,6 +78,22 @@ function sb2_trade_flow.validateConfig(cfg)
     sb2_util.require(type(cfg.max_departures_cap) == "number" and cfg.max_departures_cap >= cfg.max_departures_per_day,
       "trade flow config: 'max_departures_cap' must be >= max_departures_per_day")
   end
+  local bonus = cfg.export_bonus_categories
+  if bonus ~= nil then
+    sb2_util.require(type(bonus) == "table", "trade flow config: 'export_bonus_categories' must be an object")
+    for name, chance in pairs(bonus) do
+      sb2_util.require(type(name) == "string" and type(chance) == "number" and chance >= 0 and chance <= 1,
+        "trade flow config: 'export_bonus_categories." .. tostring(name) .. "' must be a number in 0..1")
+    end
+  end
+  local bonus = cfg.export_bonus_categories
+  if bonus ~= nil then
+    sb2_util.require(type(bonus) == "table", "trade flow config: 'export_bonus_categories' must be an object")
+    for name, chance in pairs(bonus) do
+      sb2_util.require(type(name) == "string" and type(chance) == "number" and chance >= 0 and chance <= 1,
+        "trade flow config: 'export_bonus_categories." .. tostring(name) .. "' must be a number in 0..1")
+    end
+  end
   return true
 end
 
@@ -753,20 +769,33 @@ function sb2_trade_flow.runDays(universe, target_day, ctx)
 end
 
 -- Public API (stable)
+-- Hod bonusovej exportnej kategorie (cfg.export_bonus_categories): rovnaky pre novu registraciu aj pre
+-- jednorazove doplnenie do ulozenej galaxie (sb2_host_core).
+function sb2_trade_flow.hasBonusExport(world_seed, station_id, category, chance)
+  return _mixedPrng(sb2_prng.hash(world_seed, "exports_bonus", station_id, category)):next() < chance
+end
+
+-- Public API (stable)
 -- Deterministicke priradenie exportnych kategorii stanici (M7): bez toho by kazda stanica
 -- exportovala rovnaku kategoriu (default) a scheduler by nenasiel ziadnu trasu (ciel nesmie
 -- exportovat kategoriu konvoja). Vstup: world_seed, station_id, zoznam kategorii, pocet.
 -- Rovnaky vstup = rovnaky vystup (sb2_prng, nie math.random); vystup zoradeny podla mena.
-function sb2_trade_flow.assignExports(world_seed, station_id, categories, count)
+-- bonus (volitelne, cfg.export_bonus_categories = { kategoria = sanca 0..1 }): tieto kategorie nesutazia
+-- o `count` slotov, stanica ich dostane navyse so svojou sancou (vlastny seed). Nova kategoria tak
+-- nezriedi exporterov potravin a ostatnych kategorii (hlad -> vojny -> straty konvojov).
+function sb2_trade_flow.assignExports(world_seed, station_id, categories, count, bonus)
   sb2_util.require(world_seed ~= nil and world_seed ~= "", "assignExports: world_seed required")
   sb2_util.require(type(station_id) == "string" and #station_id > 0, "assignExports: station_id required")
   sb2_util.require(type(categories) == "table" and #categories > 0, "assignExports: categories list required")
   sb2_util.require(type(count) == "number" and count >= 1, "assignExports: count must be >= 1")
   local pool = {}
+  local extra = {}
   for i = 1, #categories do
     sb2_util.require(type(categories[i]) == "string", "assignExports: categories must be strings")
-    pool[i] = categories[i]
+    local list = (bonus and bonus[categories[i]]) and extra or pool
+    list[#list + 1] = categories[i]
   end
+  table.sort(extra)
   table.sort(pool)
   -- zahriaty PRNG: bez neho susedne id davali takmer rovnake exporty (cela galaxia vyvazala food, KI-030)
   local prng = _mixedPrng(sb2_prng.hash(world_seed, "exports", station_id))
@@ -777,6 +806,11 @@ function sb2_trade_flow.assignExports(world_seed, station_id, categories, count)
   end
   local out = {}
   for i = 1, n do out[i] = pool[i] end
+  for i = 1, #extra do
+    if sb2_trade_flow.hasBonusExport(world_seed, station_id, extra[i], bonus[extra[i]]) then
+      out[#out + 1] = extra[i]
+    end
+  end
   table.sort(out)
   return out
 end

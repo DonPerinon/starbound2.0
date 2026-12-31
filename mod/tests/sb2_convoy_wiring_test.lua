@@ -149,6 +149,14 @@ local function newHost()
   hh:init()
   return hh
 end
+-- bonus categories (crafting_material) come on top of the base slots
+local function baseCount(exports)
+  local n = 0
+  for i = 1, #exports do
+    if not ctx.tfcfg.export_bonus_categories[exports[i]] then n = n + 1 end
+  end
+  return n
+end
 local hx = newHost()
 local seen = {}
 for i = 1, 12 do
@@ -156,7 +164,7 @@ for i = 1, 12 do
 end
 for i = 1, #hx.universe.known_stations do
   local rec = hx.universe.known_stations[i]
-  t.check(#rec.exports == ctx.tfcfg.export_categories_per_station and rec.exports_source == "assigned",
+  t.check(baseCount(rec.exports) == ctx.tfcfg.export_categories_per_station and rec.exports_source == "assigned",
     "station " .. rec.station_id .. " got " .. #rec.exports .. " assigned exports")
   seen[table.concat(rec.exports, "+")] = true
 end
@@ -168,6 +176,21 @@ hx:registerStation({ station_id = "world_ex", info = { exports = { "medicine" } 
 local ex = hx.universe.known_stations[#hx.universe.known_stations]
 t.check(ex.exports[1] == "medicine" and #ex.exports == 1 and ex.exports_source == "explicit", "explicit exports are kept")
 t.expectError(function() tf.assignExports("s", "x", {}, 1) end, "categories", "assignExports needs categories")
+
+-- a bonus category never takes a slot from the others: same base exports with and without it
+local base_cats, all_cats = { "food", "fuel", "medicine", "ore" }, { "extra", "food", "fuel", "medicine", "ore" }
+local with_bonus, same_base = 0, true
+for i = 1, 60 do
+  local plain = tf.assignExports("s", "st" .. i, base_cats, 2)
+  local bonus = tf.assignExports("s", "st" .. i, all_cats, 2, { extra = 0.3 })
+  local rest = {}
+  for k = 1, #bonus do
+    if bonus[k] == "extra" then with_bonus = with_bonus + 1 else rest[#rest + 1] = bonus[k] end
+  end
+  if table.concat(rest, "+") ~= table.concat(plain, "+") then same_base = false end
+end
+t.check(same_base, "bonus category does not change the other exports")
+t.check(with_bonus > 6 and with_bonus < 30, "bonus category reaches about the configured share (" .. with_bonus .. "/60)")
 
 -- reconcile stareho stavu (default {"ore"} u vsetkych stanic) pri init
 local inner_old = storage.newMemoryBackend()
@@ -187,11 +210,54 @@ hz2:init()
 local legacy_ok = true
 for i = 1, 5 do
   local rec = hz2.universe.known_stations[i]
-  if rec.exports_source ~= "assigned" or #rec.exports ~= ctx.tfcfg.export_categories_per_station then legacy_ok = false end
+  if rec.exports_source ~= "assigned" or baseCount(rec.exports) ~= ctx.tfcfg.export_categories_per_station then legacy_ok = false end
 end
 t.check(legacy_ok, "legacy default exports are reassigned on init")
 t.check(hz2.universe.known_stations[6].exports_source == "explicit" and hz2.universe.known_stations[6].exports[1] == "medicine",
   "non-default legacy exports are kept as explicit")
+
+-- galaxia ulozena pred kategoriou crafting_material: raz sa doplni prideleným staniciam
+do
+  local inner = storage.newMemoryBackend()
+  local backend = storage.newUniverseBackend(inner)
+  local function open()
+    local h = core.new({ backend = backend, ctx = ctx, cfg = cfg, log = function(m) logs[#logs + 1] = m end,
+      make_seed = function() return "seedP" end, make_uid = function() return "uid00004" end })
+    h:init()
+    return h
+  end
+  local old = open()
+  for i = 1, 20 do old:registerStation({ station_id = "world_p" .. i }) end
+  old:registerStation({ station_id = "world_pex", info = { exports = { "medicine" } } })
+  -- stav spred chains: ziadny exporter novej kategorie, ziadny zaznam o doplneni
+  for _, rec in ipairs(old.universe.known_stations) do
+    for k = #rec.exports, 1, -1 do
+      if rec.exports[k] == "crafting_material" then table.remove(rec.exports, k) end
+    end
+  end
+  old.universe.export_bonus_applied = nil
+  old.dirty.stations, old.dirty.core = true, true
+  old:flush()
+  local function exporters(h)
+    local out = {}
+    for _, rec in ipairs(h.universe.known_stations) do
+      if table.concat(rec.exports, "+"):find("crafting_material", 1, true) then out[#out + 1] = rec.station_id end
+    end
+    return table.concat(out, ",")
+  end
+  local first = open()
+  local added = exporters(first)
+  t.check(added ~= "" and not added:find("world_pex", 1, true), "old save gets exporters of the new category (" .. added .. ")")
+  t.check(first.universe.export_bonus_applied.crafting_material == true, "the reconcile is recorded")
+  local rec = first.universe.known_stations[1]
+  for k = #rec.exports, 1, -1 do
+    if rec.exports[k] == "crafting_material" then table.remove(rec.exports, k) end
+  end
+  first.dirty.stations = true
+  first:flush()
+  local before = exporters(first)
+  t.check(exporters(open()) == before, "the reconcile runs only once")
+end
 
 -- stropy: max_departures_per_day, max_active_convoys, inbox
 local function bigWorld(count, seed)
@@ -203,7 +269,7 @@ local function bigWorld(count, seed)
   for i = 1, count do
     local sid = string.format("w%03d", i)
     ed.registerStation(u, f, sid, { world_coords = { i % 7, math.floor(i / 7) % 5, 0 }, home_race = "human",
-      exports = tf.assignExports(u.world_seed, sid, cats, c.tfcfg.export_categories_per_station) }, c)
+      exports = tf.assignExports(u.world_seed, sid, cats, c.tfcfg.export_categories_per_station, c.tfcfg.export_bonus_categories) }, c)
   end
   return u, f, c
 end
