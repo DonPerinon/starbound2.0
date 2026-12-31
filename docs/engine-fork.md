@@ -65,6 +65,7 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F35 | Odtlačok načítaných assetov za behu (meno, verzia, hash) | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F36 | Export zlúčených receptov po všetkých patchoch | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F37 | `root.assetJson` so subpath bez výnimky (nil) | `docs/industrial-chains.md` 10 | S | voliteľné |
+| F38 | Natívna hlboká kópia JSON (`sb.jsonCopy`) | `docs/galactic-almanac.md` | S | iba ak meranie A0 ukáže kópiu > 2 ms |
 | E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
 
 Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.

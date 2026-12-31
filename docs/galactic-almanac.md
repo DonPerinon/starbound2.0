@@ -498,6 +498,10 @@ Fáza A je užitočná aj bez B: hráč vidí konvoje, nedostatky a politiku tri
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–15) prijaté. Riadok F38 zapísaný do `docs/engine-fork.md` ako podmienený. Kód až po in-game teste rozpracovaných funkcií.
+
+---
+
 ## 15. Test plan
 
 ### 15.1 Unit testy (`mod/tests/sb2_almanac_test.lua`, `sb2_almanac_price_test.lua`; `python3 tools/run_lua_tests.py`, Lua 5.1/5.3/5.4)
