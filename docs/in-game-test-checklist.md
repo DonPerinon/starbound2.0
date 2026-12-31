@@ -42,5 +42,11 @@ a **čo má byť vidieť**. Ak niečo nesedí, stačí screenshot; zvyšok si pr
 ## 6. Export (voliteľné)
 - `/sb2 export` – **má byť** cesta k súboru v `storage\sb2_exports\`; otvor ho, diakritika má sedieť.
 
+## 7. Nedostatok a vojna (KI-021, voliteľné, ~5 min)
+- **Prečo:** nedostatok tovaru teraz vzniká sám (spotreba, konvoje, tvoje obchody) a z hladu frakcie môže vzniknúť blokáda a vojna.
+- **Nová galaxia** (nová postava alebo nový vesmír): v starom save môžu mať všetky stanice rovnaký export (KI-030) a hlad nevznikne.
+- Polož terminál aspoň na 2–3 svetoch rôznych rás, potom v termináli ~10× **Další den** (vždy počkaj pár sekúnd).
+- **Má byť:** v Deníku nedostatok jedla, rastúca agresia, blokáda, vojna; pri cene dôvod „Nedostatek“.
+
 ## Koniec
 Hru zavri a napíš **„hotovo“** (+ screenshoty). Log si prečítam sám.
