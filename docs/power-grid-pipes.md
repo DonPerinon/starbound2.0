@@ -684,7 +684,7 @@ Dôvod poradia: elektrina je základ pre všetko ostatné a je jediná, ktorá r
 
 ---
 
-**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–14) prijaté. Riadky F17–F22 zapísané do `docs/engine-fork.md` sekcie 3 ako plánované.
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–14) prijaté. Doplnok 2026-12-31: autor chce natívnu sieť (F17) bez ohľadu na výsledok G0; meranie `/sb2perf` slúži iba ako porovnanie pred a po, nie ako podmienka. Riadky F17–F22 zapísané do `docs/engine-fork.md` sekcie 3 ako plánované.
 
 ---
 
