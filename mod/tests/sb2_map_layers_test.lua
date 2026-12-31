@@ -255,6 +255,41 @@ for x = -20, 80, 2 do
 end
 t.check(same and w1.cells.origin[1] % cfg.cell_units == 0, "alignment: moving the window does not change the cells")
 
+-- kotva: suradnice galaxie (|x| ~ 9e8) sa do vrstvy F14 posielaju relativne (float32/int32 v engine)
+local FX, FY = -892964346, -59075224 -- parne: rovnake zarovnanie buniek ako pri 0, 0
+local far_list = {}
+for i, s in ipairs(demo) do far_list[i] = { s[1], s[2] + FX, s[3] + FY, s[4] } end
+local far_view = view(far_list, true, 9)
+t.expectError(function() build(far_view) end, "too far from the layer anchor",
+  "anchor: absolute galaxy coordinates in a layer are an error, not a silent misdraw")
+local anchor = M.layerAnchor({ FX + 7.3, FY - 3.1 }, cfg.cell_units)
+local AX, AY = anchor[1], anchor[2]
+t.check(AX % cfg.cell_units == 0 and AY % cfg.cell_units == 0 and FX + 7.3 - AX >= 0 and FX + 7.3 - AX < cfg.cell_units
+  and FY - 3.1 - AY >= 0 and FY - 3.1 - AY < cfg.cell_units, "anchor: aligned to cell_units")
+local fb = M.build(far_view, nil, cfg, { active = both, fcfg = fcfg, translate = i18n.t, scale = 3, anchor = anchor })
+local fsp, near = layer(fb, "sb2_territory"), layer(b, "sb2_territory")
+t.check(checkSpec(fsp) == nil and fsp.cells.data == near.cells.data and fsp.cells.w == near.cells.w
+  and fsp.cells.origin[1] == near.cells.origin[1] + FX - AX and fsp.cells.origin[2] == near.cells.origin[2] + FY - AY,
+  "anchor: same cells, origin relative to the anchor")
+t.check(fsp.rings[1].at[1] == FX - AX and fsp.rings[1].at[2] == FY - AY, "anchor: rings relative to the anchor")
+local flab = layer(fb, "sb2_labels").labels
+local nlab = layer(b, "sb2_labels").labels
+t.check(flab[1].at[1] == nlab[1].at[1] + FX - AX and flab[1].offset[2] == nlab[1].offset[2], "anchor: labels relative, same spreading")
+t.check(fb.anchor[1] == anchor[1] and fb.fallback.segments[1].at ~= nil
+  and math.abs(fb.fallback.segments[1].at - FX) < 200, "anchor: fallback segments stay absolute")
+local tr = M.layerTransform({ FX + 7.5, FY + 1 }, anchor, 3, { 394, 321 })
+t.check(tr.origin[1] == FX + 7.5 - AX and tr.origin[2] == FY + 1 - AY and tr.offset[1] == 197 and tr.scale == 3, "transform: camera relative to the anchor")
+-- engine vzorec px = round(u*s) + round(offset - origin*s) dava to iste ako View:uToScreen absolutnej polohy
+local function rnd(v) return math.floor(v + 0.5) end
+local ux = fsp.cells.origin[1] + 10 * cfg.cell_units
+local px = rnd(ux * 3) + rnd(tr.offset[1] - tr.origin[1] * 3)
+t.check(px == rnd(((ux + anchor[1]) - (FX + 7.5)) * 3 + 197), "transform: engine px equals View:uToScreen")
+t.expectError(function() M.layerTransform({ FX, FY }, { 0, 0 }, 3, { 394, 321 }) end, "too far from the layer anchor",
+  "transform: a stale anchor far from the camera is an error")
+t.check(M.visibleCells(fb, { FX, FY }, 3, { 394, 321 }) > 0 and M.visibleCells(fb, { FX + 5000, FY }, 3, { 394, 321 }) == 0
+  and M.visibleCells(fb, { FX, FY }, 3, { 394, 321 }) <= fb.stats.cells, "visibleCells: counts cells on the canvas")
+t.check(M.visibleCells(build(view({}, false)), { 0, 0 }, 3, { 394, 321 }) == 0, "visibleCells: no grid, 0")
+
 -- chybne data
 local nocoords = view(demo, false)
 nocoords.stations[1].world_coords = nil

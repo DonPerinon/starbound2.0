@@ -36,6 +36,7 @@ Klasifikácia podľa `CLAUDE.md`: **P0** save corruption / crash (fix do 7 dní)
 
 | ID | Prio | Oblasť | Popis | Oprava |
 |---|---|---|---|---|
+| KI-058 | P1 | mapa galaxie (`sb2_map_layers`, overlay konzoly) | Územie frakcií sa v navigačnej konzole nezobrazilo: absolútne súradnice galaxie (\|x\| ~ 9·10^8) pretiekli int32 pixely a float32 polohy enginu F14. | vrstvy dostávajú polohy relatívne ku kotve pri kamere, transform tiež; diagnostický riadok `[SB2_MAP] layer check` (this change), `docs/galaxy-map.md` „Oprava: súradnice galaxie“ |
 | KI-042 | P0 | `sb2_company_client` | Nevybavený vklad alebo výber sa poslal hostiteľovi iného vesmíru; `no_company` vrátil pixely (zdvojené peniaze) alebo zahodil výber (stratené). | záznam outboxu nesie id vesmíru, iný host odpovie `wrong_universe`, konečné odmietnutie platí iba od toho istého vesmíru (this change). Zvyškové riziko: záznam vytvorený pred opravou sa môže zaúčtovať aj vo firme iného vesmíru, ktorej je hráč členom (v knihe značka „uncertain“). |
 | KI-043 | P0 | `sb2_company` | Opakovanie operácie staršie ako `op_ring` (512) sa zaúčtovalo znova. | po orezaní ringu sa hľadá v knihe podľa `op_id`; neoveriteľná operácia = `stale`, opraví ju zakladateľ (`adjust`) (this change) |
 | KI-044 | P1 | terraforming | „Obnoviť“ po FU terraformeri použilo pôvodné hazardy starého typu planéty. | `env_type` v stave; pri inom type sa pôvodný stav nepoužije (this change) |
