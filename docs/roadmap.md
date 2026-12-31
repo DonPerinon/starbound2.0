@@ -82,6 +82,26 @@ Features (všetky čistý výpočet nad dátami v0.1, bez combatu):
 
 Otvorená otázka v0.5, **OpenStarbound fast path**: OSB má `root.setModStorage` (4 MiB per mod, serverové universe úložisko), `world.isServer()`, `onLoad` asset skripty a `.patch.lua`. Môže dať backend S-D pre universe stav a jednoduchší český preklad. Podmienka: vanilla cesta ostáva povinná, OSB sa deteguje za behu. Fakty a test plan v `docs/m4-decision-options.md` 2.6, zadanie pre lokálnu session v `docs/tasks/local-agent-openstarbound.md`. Vlastný fork enginu je mimo rozsahu (CLAUDE.md), pri reálnej potrebe engine funkcie je cesta PR do OpenStarboundu.
 
+#### Nápady autora a Clauda (2026-12-31), priradenie k existujúcim features
+
+Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-loop.md`) sú toto kandidáti s najväčším prínosom pre
+„rozhodnem sa → galaxia zareaguje → vidím prečo“. Väčšina už má číslo, tu je poradie a väzba:
+
+| Nápad | Feature | Verzia | Poznámka |
+|---|---|---|---|
+| Zmluvy na dodávky (stanica v nedostatku vypíše zákazku, dopad na cenu aj frakciu) | 02 Dynamic Contract Board | v0.5 | top 1 |
+| Reputácia u frakcie s čitateľným dôvodom (zľavy, clo, odmietnutie) | 05 Faction Standing & Perks | v0.5 | top 2 |
+| Graf ceny v termináli s udalosťami na osi | 04 Price History Ticker | v0.5 | top 3 |
+| Informácie ako tovar, ceny vzdialených staníc zastarávajú | 22 Market Intel Beacons | v0.5 | |
+| Výroba FU v trhu (ruda → tyč → zbroj) | 20 Industrial Chains | v0.5 | |
+| Ranné správy stanice: čo sa zmenilo od poslednej návštevy | 23 Sector Chronicle (pohľad na denník) | v0.5 | nové, malé, nad denníkom |
+| Vlastný sklad / pobočka, NPC predáva za hráča | 03 Player Trade Post | v1.0 | |
+| Spoločná firma co-op skupiny (pokladnica, sklady, zmluvy, kto čo zarobil) | 24 Trading Company | v1.0 | |
+| Diplomatické udalosti s voľbou hráča | 17 Diplomatic Envoy | v1.0 | |
+| Mapa galaxie s vrstvami (frakcie, konflikty, obchod, ceny) | nová feature, `docs/galaxy-map.md` | v1.0 | veľký cieľ, engine F14+ |
+
+Platí brzda (`CLAUDE.md`): každý z nich až po overení hlavnej slučky v hre a s vlastným návrhovým dokumentom.
+
 ### v1.0 – „Feature-complete platforma“
 **Cieľ**: combat uzavrie slučku ekonomika ↔ vplyv ↔ boj. Public Lua hooky.
 
