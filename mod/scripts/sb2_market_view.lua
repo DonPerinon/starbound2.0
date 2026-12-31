@@ -383,6 +383,8 @@ function sb2_market_view.marketCells(row, ctx)
   end
   local change = (row.base and row.base > 0) and ((row.final - row.base) / row.base * 100) or 0
   local reason = ctx.reason_text or T("market.noReasons")
+  -- cena sa (po zaokruhleni) nezmenila: dovod by mátol ("Nedostatek" pri 0 %), ukaz "bez zmeny" (in-game 2026-12-31)
+  if sb2_util.round(change) == 0 and sb2_util.round(row.delta_pct or 0) == 0 and row.final == row.base then reason = T("market.noReasons") end
   return {
     name = sb2_market_view.fitText(ctx.name or row.item, ctx.name_px or 124, m),
     base = sb2_market_view.formatInt(row.base, ctx.thousands),

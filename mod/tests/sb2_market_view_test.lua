@@ -162,6 +162,8 @@ t.check(cells.final == "125 000" and cells.base == "12 500" and cells.change == 
   "marketCells: thousands, colored change vs base / per day / factors, truncated name")
 t.check(view.marketCells({ item = "y", base = 10, final = 10, delta_pct = 0, m_local = 1, a_regional = 0, m_global = 1, p_pressure = 0 },
   { translate = tr, metrics = m, colors = colors }).reason == "-", "marketCells: no reason -> '-'")
+t.check(view.marketCells({ item = "rawsteak", base = 4, final = 4, delta_pct = 0.3, m_local = 1.06, a_regional = 0, m_global = 1, p_pressure = 0 },
+  { translate = tr, metrics = m, colors = colors, reason_text = "Nedostatek" }).reason == "-", "marketCells: unchanged shown price -> no reason (steak 4 -> 4)")
 
 -- stationCoordinate: id nebeskeho sveta -> koordinat pre celestial.planetName
 do
