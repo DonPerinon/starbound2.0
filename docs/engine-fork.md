@@ -58,6 +58,9 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F28 | Lokalizovaná bublina `{ key, args }`, text dosadí každý klient | `docs/station-gossip.md` 11 | S–M | neskôr (co-op so zmiešanými jazykmi) |
 | F29 | `world.entitySay` zo servera bez skriptu entity | `docs/station-gossip.md` 11 | S | iba ak sonda G0 zlyhá |
 | F30 | Meno planéty/systému na serveri | `docs/station-gossip.md` 11 | S | voliteľné |
+| F31 | `player.inventoryItems()`: celý inventár vrátane kurzora, lišty, vybavenia a rúk | `docs/smuggling.md` 15 | S | iba ak sken inventára v hre nevidí všetko (P1) |
+| F32 | Zadržanie hráča pri príchode a okno, ktoré nejde zavrieť bez voľby | `docs/smuggling.md` 15 | S–M | voliteľné, v1.0+ |
+| F33 | Cielená nepriateľskosť NPC k vybraným hráčom (`npc.setHostileTo`) | `docs/smuggling.md` 15 | M | pre co-op colnicu a lovcov odmien |
 | E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
 
 Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.

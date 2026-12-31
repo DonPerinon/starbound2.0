@@ -103,7 +103,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Diplomatické udalosti s voľbou hráča | 17 Diplomatic Envoy | v1.0 | |
 | Klebety na staniciach: NPC hovoria, čo sa deje v okolí (z denníka) | 23 Sector Chronicle | v0.5 | nápad autora 2026-12-31, malé, nad denníkom |
 | Eskorta konvojov: zákazka doprevadiť konvoj, prepad zdraží tovar | 31 Convoy Escort | v0.5 | nápad autora 2026-12-31, nad konvojmi a zmluvami |
-| Pašovanie a čierny trh: zakázaný tovar, colné kontroly frakcií, blokáda ako príležitosť, čierny trh ovládaný gangom | 32 Smuggling & Black Market | v1.0 | nápad autora 2026-12-31, väzba na 12 clá, 27 gangy |
+| Pašovanie a čierny trh: zakázaný tovar, colné kontroly frakcií, blokáda ako príležitosť, čierny trh ovládaný gangom | 32 Smuggling & Black Market | v1.0 | návrh `docs/smuggling.md` (schválený 2026-12-31), väzba na 12 clá, 27 gangy |
 | Obchodné trasy vlastnými loďami medzi kolóniami a stanicami | 24 Trading Company / 03 | v1.0 | nápad autora 2026-12-31 |
 | Orbitálne udalosti: SOS signály, vraky s časovým limitom, anomálie ako zákazky a záznamy v denníku | 33 Orbital Events | v1.0 | nápad autora 2026-12-31 |
 | Reštaurácia nad varením FU: NPC kolónie a stanice kupujú jedlá FU, dopyt podľa ekonomiky | 13 Colony Demand (rozšírenie) | v1.0 | nadstavba, varenie ostáva FU |

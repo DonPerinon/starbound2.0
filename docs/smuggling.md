@@ -850,6 +850,10 @@ Ak by v1.0 bola veľká, **strih**: A + B je samostatne hrateľná slučka (kúp
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–18) prijaté. Riadky F31–F33 zapísané do `docs/engine-fork.md` ako voliteľné. Spresnenia v iných dokumentoch (sekcia 10) sa doplnia pri implementácii fázy A.
+
+---
+
 ## 20. Test plan
 
 ### 20.1 Unit testy (`mod/tests/sb2_smuggling_test.lua`, `python3 tools/run_lua_tests.py`, Lua 5.1/5.3/5.4)
@@ -895,7 +899,7 @@ Ak by v1.0 bola veľká, **strih**: A + B je samostatne hrateľná slučka (kúp
 
 ## Status
 
-- **Verzia**: v1 draft
+- **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
 - **Fáza**: Design, bez kódu
 - **Feature**: 32 Smuggling & Black Market
