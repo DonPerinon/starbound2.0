@@ -179,3 +179,15 @@ Pošli: log (`[SB2]` riadky), či stav prežil reload (krok 4), či sa uid/stav 
 Keď bude Remote Control zdieľať priečinok repozitára z tohto počítača, agent spustí
 `local_dev.py` sám (inštalácia, log, extrakcia). Spustenie hry a klikanie v nej
 ostáva na autorovi.
+
+## Smoke test bez hry (headless server, 2026-12-31)
+
+`python tools/smoke_server.py` spustí `starbound_server.exe` forku z `C:\Users\rasti\sb2_engine` s našimi modmi
+a všetkými Workshop modmi, s **vlastným dočasným úložiskom** (save hráča sa nemení), počká, kým ekonomika na
+serveri prejde do stavu `running` (~2–3 min, vrátane 120 s okna na migráciu), a vypíše:
+- riadky `[SB2*]` (čeština onLoad, host, denník, prvý denný krok),
+- chyby a varovania nášho modu (exit 1, ak nejaké sú),
+- cudzie chyby (iné mody, FU, vanilla) iba informatívne.
+
+Nespustí sa, keď beží hra alebo iný server. Neotvára svety (nie je klient), takže skripty objektov a obchodníkov
+neoverí; tie stále treba v hre. Spustiť po každej inštalácii do `sb2_engine` pred tým, než autor spustí hru.
