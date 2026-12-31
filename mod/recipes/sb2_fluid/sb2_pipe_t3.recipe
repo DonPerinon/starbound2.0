@@ -1,0 +1,21 @@
+{
+  "input": [
+    {
+      "item": "titaniumbar",
+      "count": 2
+    },
+    {
+      "item": "durasteelbar",
+      "count": 1
+    }
+  ],
+  "duration": 2,
+  "output": {
+    "item": "sb2_pipe_t3",
+    "count": 10
+  },
+  "groups": [
+    "craftinganvil2",
+    "all"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "input": [
+    {
+      "item": "titaniumbar",
+      "count": 10
+    },
+    {
+      "item": "silverbar",
+      "count": 5
+    },
+    {
+      "item": "glass",
+      "count": 5
+    }
+  ],
+  "duration": 2,
+  "output": {
+    "item": "sb2_field_generator",
+    "count": 1
+  },
+  "groups": [
+    "craftinganvil2",
+    "all"
+  ]
+}

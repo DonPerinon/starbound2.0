@@ -1,0 +1,52 @@
+{
+  "objectName": "sb2_fluid_tank",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Common",
+  "category": "wire",
+  "price": 300,
+  "printable": false,
+  "description": "Holds 1000 units of one fluid. Keeps its content when picked up.",
+  "shortdescription": "SB2 Fluid Tank",
+  "race": "generic",
+  "objectType": "object",
+  "health": 2.0,
+  "inventoryIcon": "sb2_fluid_tank_icon.png",
+  "sb2_fluid": {
+    "type": "tank",
+    "capacity": 1000
+  },
+  "retainObjectParametersInItem": true,
+  "orientations": [
+    {
+      "image": "sb2_fluid_tank.png",
+      "imagePosition": [
+        -8,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    },
+    {
+      "image": "sb2_fluid_tank.png",
+      "imagePosition": [
+        -8,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "background"
+      ]
+    }
+  ],
+  "scripts": [
+    "/objects/sb2_fluid/sb2_fluid_tank.lua"
+  ],
+  "scriptDelta": 60,
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": "/objects/sb2_fluid/sb2_machine_pane.config"
+}

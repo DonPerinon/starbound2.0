@@ -73,9 +73,10 @@ function sb2_grid_view.model(info)
   local connected = generators + batteries + #rows > 0
   local events, src = {}, list(info.events)
   local newest = #src > 0 and num(src[#src].time) or 0
+  local now = info.now ~= nil and num(info.now) or newest  -- F17 networkInfo.now (fork 699d3a52); starsi engine: od najnovsej
   for i = #src, 1, -1 do
     local e = src[i]
-    events[#events + 1] = { state = e.state, deficit = num(e.deficit), shed = num(e.shed), age = newest - num(e.time) }
+    events[#events + 1] = { state = e.state, deficit = num(e.deficit), shed = num(e.shed), age = math.max(0, now - num(e.time)) }
   end
   local fuel = {}
   for _, name in ipairs(sb2_util.sortedKeys(list(info.fuel))) do
@@ -84,7 +85,9 @@ function sb2_grid_view.model(info)
   return { connected = connected, state = info.state, reason = reasonOf(info, connected, shed),
     supply = num(info.supply), demand = num(info.demand), stored = num(info.batteryStored),
     capacity = num(info.batteryCapacity), runway = info.batteryRunwaySeconds, generators = generators,
-    batteries = batteries, rows = rows, events = events, fuel = fuel, classes = list(info.classes) }
+    batteries = batteries, rows = rows, events = events, fuel = fuel, classes = list(info.classes),
+    average_draw = info.averageDraw ~= nil and num(info.averageDraw) or nil,
+    uptime = info.uptime ~= nil and num(info.uptime) or nil, fuel_rate = list(info.fuelPerMinute) }
 end
 
 -- Public API (stable)
@@ -134,6 +137,9 @@ function sb2_grid_view.render(model, T, name)
     out.reason = T(r[1])
   end
   out.supply = T("grid.supply", round(model.supply), round(model.demand), model.generators, #model.rows)
+  if model.average_draw ~= nil and model.uptime ~= nil then
+    out.supply = out.supply .. "\n" .. T("grid.average", round(model.average_draw), round(model.uptime * 100))
+  end
   if model.batteries == 0 then
     out.battery = T("grid.battery.none")
   else
@@ -146,7 +152,13 @@ function sb2_grid_view.render(model, T, name)
   else
     local parts = {}
     for i = 1, #model.fuel do
-      parts[i] = T("grid.fuel.item", round(model.fuel[i].count), name(model.fuel[i].item))
+      local f = model.fuel[i]
+      local rate = model.fuel_rate ~= nil and model.fuel_rate[f.item] or nil
+      if rate ~= nil and num(rate) > 0 then
+        parts[i] = T("grid.fuel.itemRate", round(f.count), name(f.item), round(num(rate) * 10) / 10)
+      else
+        parts[i] = T("grid.fuel.item", round(f.count), name(f.item))
+      end
     end
     out.fuel = T("grid.fuel", table.concat(parts, ", "))
   end
