@@ -1,0 +1,19 @@
+[
+  { "op": "add", "path": "/sb2_probe_contact", "value": {
+    "warpAction" : "InstanceWorld:merchantastroship",
+    "skyParameters" : {
+      "seed" : 0,
+      "horizonClouds" : false,
+      "horizonImages" : [ { "left": "/celestial/system/ships/shiphorizonleft.png", "right": "/celestial/system/ships/shiphorizonright.png" } ]
+    },
+    "moving" : false,
+    "speed" : 0.0,
+    "orbitRange" : [1, 1],
+    "lifeTime" : [300, 300],
+    "parameters" : {
+      "icon" : "/celestial/system/ships/npcship.png",
+      "displayName" : "SB2 probe contact (temporary)",
+      "description" : "Admin probe /sb2 escortprobe (docs/convoy-escort-b.md 11.1). Disappears after 5 minutes."
+    }
+  } }
+]
