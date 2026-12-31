@@ -65,6 +65,10 @@ sb2_host_protocol.UMSG = {
   customsRisk = "sb2.universe.customsRisk",
   customsAdmin = "sb2.universe.customsAdmin",
   status = "sb2.universe.status",
+  -- Mocnost hracov (docs/player-power.md 16.8, P0): powerStatus { v, uuid, station_id?, tier? } -> { ok, dormant? | rows };
+  -- powerInvest { v, op_id, uuid, station_id, px, tier? } -> { ok, pct, px } | { ok = false, reason }
+  powerStatus = "sb2.universe.powerStatus",
+  powerInvest = "sb2.universe.powerInvest",
   register = "sb2.universe.register",
   factions = "sb2.universe.getFactions",
   relayHello = "sb2.universe.relayHello",

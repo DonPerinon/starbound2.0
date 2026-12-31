@@ -92,7 +92,7 @@ function sb2_faction_rules.blockadeTarget(state, faction_id, context, cfg, day)
   local best = nil
   for _, station_id in ipairs(sb2_util.sortedKeys(context.stations)) do
     local st = context.stations[station_id]
-    local owner = fstate.sphereOwner(state, station_id, cfg)
+    local owner = fstate.sphereOwner(state, station_id, cfg)  -- nil pre stanicu firmy: R4 ju nikdy nevyberie
     if owner ~= nil and owner ~= faction_id and st.system_key and systems[st.system_key] and not blocked[station_id] then
       local turnover = st.turnover or 0
       if best == nil or turnover > best.turnover or (turnover == best.turnover and station_id < best.station_id) then
@@ -312,7 +312,18 @@ function sb2_faction_rules.applyExternal(state, external, cfg, day)
       end
       for _, d in ipairs(item.influence_deltas or {}) do
         local row = state.influence[d.station_id]
-        if row ~= nil and fstate.isActive(state, d.faction, cfg) then
+        local allowed = fstate.isActive(state, d.faction, cfg)
+        -- firma (@co, docs/player-power.md 4.1.1) iba z reportu mocnosti (item.power); stanica bez riadku ho dostane
+        if fstate.isPowerKey(d.faction) then
+          allowed = item.power == true and d.faction == fstate.POWER_ID
+          if allowed and row == nil then row = {}; state.influence[d.station_id] = row end
+          if not allowed and sb2_faction_rules.log and state.power_warn_day ~= day then
+            state.power_warn_day = day
+            sb2_faction_rules.log("warning: influence delta for '" .. tostring(d.faction) .. "' dropped (day "
+              .. tostring(day) .. "), player power is not enabled")
+          end
+        end
+        if row ~= nil and allowed then
           row[d.faction] = sb2_util.clamp((row[d.faction] or 0) + d.delta, 0, 1)
           if row[d.faction] == 0 then row[d.faction] = nil end
           fstate.normalize(row)

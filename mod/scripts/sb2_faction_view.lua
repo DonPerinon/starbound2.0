@@ -126,10 +126,12 @@ local function _systemShares(state, stations, fcfg)
       for faction_id, v in pairs(row) do
         sb2_util.require(type(v) == "number" and v >= 0,
           "faction view: bad influence value for " .. rec.station_id .. "/" .. tostring(faction_id))
+        -- firma (@co) ma vlastny pohlad (Uzemie, sb2_power_view); v podieloch NPC frakcii nie je
         -- frakcia odstranena z configu / retired: vplyv ostava v stave ako historia, view ho nezobrazi (KI-008)
-        sb2_util.require(fcfg.factions[faction_id] ~= nil or state.factions[faction_id] ~= nil,
+        local power = sb2_faction_state.isPowerKey(faction_id)
+        sb2_util.require(power or fcfg.factions[faction_id] ~= nil or state.factions[faction_id] ~= nil,
           "faction view: unknown faction '" .. tostring(faction_id) .. "' in influence of " .. rec.station_id)
-        if sb2_faction_state.isActive(state, faction_id, fcfg) then
+        if not power and sb2_faction_state.isActive(state, faction_id, fcfg) then
           sys.sum[faction_id] = (sys.sum[faction_id] or 0) + v
         end
       end

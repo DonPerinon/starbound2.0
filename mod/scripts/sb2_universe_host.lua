@@ -60,6 +60,8 @@ local sb2_diag = sb2_load("sb2_diag")
 local sb2_company = sb2_load("sb2_company")
 local sb2_company_host = sb2_load("sb2_company_host")
 local sb2_i18n = sb2_load("sb2_i18n")
+local sb2_power_host = sb2_load("sb2_power_host")
+local sb2_power_config = sb2_load("sb2_power_config")
 
 local sb2_universe_host = {}
 
@@ -343,6 +345,21 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: trading company disabled, setup failed: " .. tostring(company), "error")
     end
   end
+  -- Mocnost hracov (docs/player-power.md P0): bez firmy spi; chyba ju iba vypne (ekonomika ide dalej).
+  -- self.company = host obchodnej firmy (docs/trading-company.md), zisti sa lazy pri kazdom pouziti.
+  core.ctx.power, self.power = nil, nil
+  if type(self.env.make_power) == "function" then
+    local pok, power = pcall(self.env.make_power, function() return self.events and self.events.log or nil end,
+      function() return self.contracts end, function() return self.company end)
+    if pok and power ~= nil then
+      if power:init() then
+        self.power = power
+        core.ctx.power = power
+      end
+    elseif not pok then
+      _log(self, "[SB2_UNIVERSE] error: player power disabled, setup failed: " .. tostring(power), "error")
+    end
+  end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
@@ -432,7 +449,8 @@ function UniverseHost:update(dt)
   local rep_saved = self.reputation ~= nil and self.reputation:save(core:day())
   local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
   local smug_saved = self.smuggling ~= nil and self.smuggling:save()
-  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved then
+  local power_saved = self.power ~= nil and self.power:save()
+  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
     sb2_storage.flush(self.env.inner)
   end
   -- firma: praca iba pri novom dni (pozvanky, lehoty byvalych clenov); zapis si riesi sama
@@ -458,6 +476,7 @@ function UniverseHost:uninit()
     if self.reputation ~= nil then self.reputation:save(self.core:day()) end
     if self.contracts ~= nil then self.contracts:save(self.core:day()) end
     if self.smuggling ~= nil then self.smuggling:save() end
+    if self.power ~= nil then self.power:save() end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -661,9 +680,39 @@ local function _contractsChanged(self, flush_core)
 end
 
 -- Public API (stable)
+-- Mocnost hracov (docs/player-power.md 16.8, P0): powerStatus / powerInvest. Autor zo spojenia, ak ho engine pozna.
+function UniverseHost:powerMessage(name, args, caller_id)
+  if self.state ~= "running" or self.power == nil then
+    return { ok = false, error = sb2_power_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  if type(self.env.uuid_for_client) == "function" and caller_id ~= nil then
+    local uuid = self.env.uuid_for_client(caller_id)
+    if uuid ~= nil then
+      args = sb2_util.deepCopy(args)
+      args.uuid = uuid
+    end
+  end
+  local core, h = self.core, self.power
+  local r
+  if name == sb2_host_protocol.UMSG.powerInvest then
+    r = h:invest(core.universe, core.faction, core:day(), args)
+  else
+    r = h:status(core.universe, core.faction, core:day(), args)
+  end
+  if h:save() then sb2_storage.flush(self.env.inner) end
+  return r
+end
+
+-- Public API (stable)
 -- Reputacia (docs/faction-reputation.md 8). Bez nej (vypnuta, poskodeny stav) = chyba s i18n klucom.
 function UniverseHost:reputationMessage(name, args)
   local M = sb2_host_protocol.UMSG
+  -- obchod clena firmy je aj zdroj vplyvu mocnosti (aj ked je reputacia vypnuta)
+  if name == M.repTrade and self.state == "running" and self.power ~= nil then
+    local pok, perr = pcall(self.power.trade, self.power, self.core.universe, self.core:day(), args)
+    if not pok then _log(self, "[SB2_UNIVERSE] error: player power trade failed: " .. tostring(perr), "error") end
+    if self.power:save() then sb2_storage.flush(self.env.inner) end
+  end
   if self.state ~= "running" or self.reputation == nil then
     return { ok = false, error = sb2_rep_host.ERR_UNAVAILABLE, reason = "disabled" }
   end
@@ -832,6 +881,7 @@ function UniverseHost:advanceDayChecked()
   -- poradie ako v update(): reputacia pred zmluvami (rep_done)
   if self.reputation ~= nil and self.reputation:save(after) then sb2_storage.flush(self.env.inner) end
   if self.contracts ~= nil and self.contracts:save(after) then sb2_storage.flush(self.env.inner) end
+  if self.power ~= nil and self.power:save() then sb2_storage.flush(self.env.inner) end
   _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
     since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
   self.mirror_dirty, self.mirror_wait = true, 0
@@ -952,6 +1002,7 @@ function UniverseHost:handleMessage(name, args, caller_id)
     end
     local company_message = name:match("^sb2%.universe%.(company%a+)$")
     if company_message ~= nil then return self:companyMessage(company_message, args, caller_id) end
+    if name == M.powerStatus or name == M.powerInvest then return self:powerMessage(name, args, caller_id) end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
@@ -1141,6 +1192,12 @@ local function engineInit()
         return sb2_smuggling_host.new({ inner = inner, ccfg = ccfg, scfg = scfg, factions = ctx.factions,
           log = engineLog, get_log = get_log, reputation = get_reputation, clock = function() return os.time() end })
       end,
+      make_power = function(get_log, get_contracts, get_company_host)
+        return sb2_power_host.new({ inner = inner, cfg = sb2_power_config.load(), factions = ctx.factions,
+          chain_rules = ctx.chain_rules, log = engineLog, get_log = get_log, get_contracts = get_contracts,
+          get_company_host = get_company_host })
+      end,
+      uuid_for_client = admin_api and function(id) local u = universe.uuidForClient(id); return u end or nil,
       write_export = type(universe.writeExport) == "function" and function(name, text)
         local path, err = universe.writeExport(name, text)
         return path, err
