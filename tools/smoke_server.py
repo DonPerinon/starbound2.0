@@ -25,6 +25,9 @@ import time
 WORKSHOP = "C:/Program Files (x86)/Steam/steamapps/workshop/content/211820"
 READY = re.compile(r"SB2_UNIVERSE\] running|Shutting down|Fatal")
 OURS = re.compile(r"sb2|SB2|starbound-2\.0", re.I)
+# expected without a client: nobody answers the migration question, the server creates a new universe
+EXPECTED = re.compile(r"no migration decision in time")
+INFO = re.compile(r"\[SB2[A-Z_]*\]")
 
 
 def running(name):
@@ -91,8 +94,10 @@ def main():
     for ln in lines:
         if "[Error]" not in ln and not ("[Warn]" in ln and OURS.search(ln)):
             continue
+        if EXPECTED.search(ln):
+            continue
         (ours if OURS.search(ln) and "Detected asset source" not in ln else foreign).append(ln[:240])
-    info = [ln[:200] for ln in lines if re.search(r"\[(SB2|SB2_UNIVERSE|SB2_FU_CS)\]", ln)]
+    info = [ln[:200] for ln in lines if INFO.search(ln)]
 
     print("smoke: ready" if ready_at else "smoke: NOT ready within %d s" % a.seconds)
     print("-- sb2 info --")
