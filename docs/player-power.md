@@ -798,11 +798,13 @@ Validácia pri init: zoradené `tiers` s rastúcim `p`, `fleet_slots` a neklesaj
 }
 ```
 
-### 16.3 Universe stav `sb2_power_state` (schema 1)
+### 16.3 Universe stav `sb2_power_state` (schema 2)
+
+`company_id` je skutočné id firmy (`co_<n>`); `"@co"` je iba kľúč vplyvu. Migrácia 1 -> 2: `company_id` sa vynuluje a raz sa prevezme id aktuálnej firmy. Zmena id uvoľní územie.
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "company_id": "co_1",
   "tier": "concern", "power_p": 15, "tier_below_days": 0,
   "stations": {

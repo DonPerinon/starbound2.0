@@ -72,6 +72,7 @@ function Host:init()
   local ok, res = pcall(function()
     local raw = self.env.inner.load(sb2_power_state.KEY)
     if raw == nil then return sb2_power_state.new(nil) end
+    sb2_power_state.migrate(raw)
     sb2_power_state.validate(raw)
     return raw
   end)
@@ -115,7 +116,7 @@ local function _active(self)
     elseif why == "no_company" then
       _log(self, "dormant: no company has been founded")
     else
-      _log(self, "active for company " .. _short(co.api.id(co.state)))
+      _log(self, "active for company " .. _short(co.api.realId(co.state)))
     end
   end
   if why ~= nil then return nil, why, co end
@@ -233,16 +234,17 @@ local function _orphanDecay(self, day, fs)
   return { reports = { { id = "power:none:" .. day, power = true, influence_deltas = deltas } } }
 end
 
+local _sync  -- definovane nizsie (potrebuje _reset)
+
 -- Public API (stable): ctx.power.beforeFaction -> external pre FIS | nil
 function Host:beforeFaction(day, universe, fs)
   self.day_log = nil
   local co, why = _active(self)
   if why == "no_company" then return _orphanDecay(self, day, fs) end
   if co == nil then return nil end
+  _sync(self, co, universe, fs)
   local state = self.state
-  local id = co.api.id(co.state)
-  if state.company_id == nil then state.company_id = id end
-  if state.company_id ~= id then return nil end  -- afterFaction stary stav uvolni
+  local id = state.company_id
   local known = _known(universe)
   local shares, owned, unpaid, last_src = {}, {}, {}, {}
   for sid in pairs(fs.influence) do
@@ -305,6 +307,18 @@ local function _reset(self, universe, fs, id)
   self.dirty = true
 end
 
+-- Internal: stav patri prave jednej firme (skutocne id, nie vplyvovy kluc "@co"). Prazdny stav ju prevezme,
+-- iny pred nim uvolni stanice, dlhy, investicie aj uroven.
+function _sync(self, co, universe, fs)
+  local id = co.api.realId(co.state)
+  if self.state.company_id == nil then
+    self.state.company_id = id
+    self.dirty = true
+  elseif self.state.company_id ~= id then
+    _reset(self, universe, fs, id)
+  end
+end
+
 local function _logDay(self, sid, day, co_share, rival, rival_share)
   local log = self.state.influence_log[sid]
   if log == nil then log = {}; self.state.influence_log[sid] = log end
@@ -359,11 +373,13 @@ local function _day(self, day, universe, fs)
   local state = self.state
   if co == nil then
     -- firma zanikla (api je, ale neexistuje): uvolni jej stanice. Bez modulu nemenime nic.
-    if why == "no_company" and gone ~= nil and state.company_id ~= nil then _reset(self, universe, fs, nil) end
+    if why == "no_company" and gone ~= nil and (state.company_id ~= nil or next(state.stations) ~= nil) then
+      _reset(self, universe, fs, nil)
+    end
     return
   end
-  local id = co.api.id(co.state)
-  if state.company_id ~= id then _reset(self, universe, fs, id); state = self.state end
+  _sync(self, co, universe, fs)
+  state = self.state
   local known = _known(universe)
   local untakeable = {}
   for _, sid in ipairs(self.cfg.takeover.untakeable) do untakeable[sid] = true end
@@ -439,13 +455,16 @@ end
 
 -- Public API (stable)
 -- Obchod hraca (ten isty TradeReport ako sb2.universe.repTrade). Pocita sa iba clen firmy.
-function Host:trade(universe, day, msg)
+function Host:trade(universe, day, msg, fs)
   local co = _active(self)
   if co == nil or type(msg) ~= "table" then return false end
   local player = msg.player
   if type(player) ~= "table" or type(player.uuid) ~= "string" or not co.api.isMember(co.state, player.uuid) then return false end
   if type(msg.report_id) ~= "string" or msg.report_id == "" or #msg.report_id > 160
       or type(msg.station_id) ~= "string" or _known(universe)[msg.station_id] == nil then return false end
+  -- po zmene firmy: bez fs sa stanice nedaju uvolnit, hlasenie sa nepocita do stareho stavu
+  if self.state.company_id ~= nil and self.state.company_id ~= co.api.realId(co.state) and fs == nil then return false end
+  _sync(self, co, universe, fs)
   local state = self.state
   for i = 1, #state.trade_ring do
     if state.trade_ring[i] == msg.report_id then return false end
@@ -468,6 +487,7 @@ end
 function Host:escortWon(universe, station_id, uuids)
   local co = _active(self)
   if co == nil or _known(universe)[station_id] == nil then return false end
+  if self.state.company_id ~= nil and self.state.company_id ~= co.api.realId(co.state) then return false end
   for _, uuid in ipairs(uuids or {}) do
     if co.api.isMember(co.state, uuid) then
       self.state.today.escort[station_id] = (self.state.today.escort[station_id] or 0) + 1
@@ -506,6 +526,7 @@ function Host:status(universe, fs, day, args)
   args = type(args) == "table" and args or {}
   local co, why = _active(self)
   if co == nil then return { ok = true, dormant = why } end
+  _sync(self, co, universe, fs)
   local member = type(args.uuid) == "string" and co.api.isMember(co.state, args.uuid)
   _noteStation(self, universe, day, args, member)
   local state = self.state
@@ -572,9 +593,8 @@ function Host:invest(universe, fs, day, args)
     return { ok = false, reason = "bad_request" }
   end
   if type(args.uuid) ~= "string" or not co.api.isMember(co.state, args.uuid) then return { ok = false, reason = "not_member" } end
+  _sync(self, co, universe, fs)
   local state = self.state
-  if state.company_id == nil then state.company_id = co.api.id(co.state) end
-  if state.company_id ~= co.api.id(co.state) then return { ok = false, reason = "disabled" } end
   for i = 1, #state.op_ring do
     if state.op_ring[i][1] == args.op_id then return state.op_ring[i][2] end
   end

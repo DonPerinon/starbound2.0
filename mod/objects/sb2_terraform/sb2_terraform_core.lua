@@ -121,6 +121,20 @@ local function unitReports(key)
   return out
 end
 
+-- Internal: an FU terraformer changed the planet type since env_original was captured: recompute the project
+-- from the live world, so that the old original and hazards are never applied to the new type
+local function syncExternal(state)
+  if not state.project or not sb2_tf_project.typeChanged(state, world.type()) then return state, false end
+  local params = sb2_tf_engine.check(world)
+  if not params then return state, false end
+  local reading = sb2_terraform_world.read({ world = world, celestial = celestial, position = entity.position() })
+  state = sb2_tf_project.externalChange(state, reading, sb2_tf_engine.environment(params), rules, effects)
+  state.project.applied.weather_biome = params.weatherBiome
+  save(state)
+  report(state.project, { { kind = "external_change" } })
+  return state, true
+end
+
 local function closeDay(state)
   local p = state.project
   local day = dayStore(dayKey(p))
@@ -152,6 +166,9 @@ function update(dt)
     publish(state, false) -- no engine support: nothing runs, nothing is consumed
     return
   end
+  local changed
+  state, changed = syncExternal(state)
+  if changed then return end
   if p.status == "completed" then
     publish(state, false)
     retry_wait = retry_wait - dt
@@ -168,17 +185,6 @@ function update(dt)
   if not state.core_pos or state.core_pos[1] ~= own[1] or state.core_pos[2] ~= own[2] then
     state.core_pos = own
     save(state)
-  end
-  local world_type = world.type()
-  if p.planet_type_seen and world_type ~= p.planet_type_seen then
-    local reading = sb2_terraform_world.read({ world = world, celestial = celestial, position = entity.position() })
-    local params = sb2_tf_engine.check(world)
-    local live = sb2_tf_engine.environment(params)
-    state = sb2_tf_project.externalChange(state, reading, live, rules, effects)
-    state.project.applied.weather_biome = params.weatherBiome
-    save(state)
-    report(state.project, { { kind = "external_change" } })
-    return
   end
   publish(state, true)
   local day = dayStore(dayKey(p))
@@ -198,6 +204,9 @@ function ACTIONS.start(state, args)
   if params.original then
     original = sb2_tf_engine.environment({ environmentStatusEffects = params.original.environmentStatusEffects,
       airless = params.original.airless })
+  end
+  if sb2_tf_project.originalStale(state, reading.world_type, params.original ~= nil) then
+    state.env_original, state.env_type = nil, nil
   end
   local out, key = sb2_tf_project.start(state, reading, original, rules, effects,
     { id = sb.makeUuid(), uuid = args.uuid, name = args.name })
@@ -237,6 +246,7 @@ end
 
 function ACTIONS.cancel(state, args)
   if not state.project or state.project.status == "completed" then return "tf.core.error.unfinished" end
+  state.env_type = sb2_tf_project.originalType(state)
   state.owner_uuid, state.project = state.project.owner_uuid, nil
   save(state)
   publish(state, false)
@@ -247,17 +257,19 @@ function ACTIONS.revert(state, args)
   local params, why = sb2_tf_engine.check(world)
   if not params then return why end
   if not state.env_original then return "tf.core.error.unfinished" end
-  local ok, errors = sb2_tf_engine.revert(world, state.env_original)
+  -- another planet type: never apply the old original, only drop the engine snapshot and our record
+  local stale = sb2_tf_project.originalStale(state, world.type(), params.original ~= nil)
+  local ok, errors = sb2_tf_engine.revert(world, not stale and state.env_original or nil)
   if not ok then
     log("revert: " .. table.concat(errors, "; "))
-    return "tf.core.error.revert"
+    if not stale then return "tf.core.error.revert" end
   end
   local project = state.project
   save({ v = sb2_tf_project.VERSION })
   storage.day = nil
   publish(nil, false)
   if project then report(project, { { kind = "reverted" } }) end
-  return true
+  return stale and "tf.core.error.typeChanged" or true
 end
 
 function ACTIONS.day(state, args)
@@ -266,7 +278,7 @@ function ACTIONS.day(state, args)
   if not p or p.status == "completed" or p.status == "paused" then return "tf.core.error.unfinished" end
   local params, why = sb2_tf_engine.check(world)
   if not params then return why end
-  publish(closeDay(state), true)
+  publish(closeDay((syncExternal(state))), true)
   return true
 end
 
