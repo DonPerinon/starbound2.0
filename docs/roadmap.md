@@ -89,6 +89,8 @@ Jadro: modulárny vesmírny combat nad mech frameworkom a space encounter instan
 
 08 NPC Base Raids fázy A+B (`docs/raids.md`). Features závislé na combate alebo na trade poste: 03 Player Trade Post, 06 Blockade Running, 09 Crew Roster & Officers, 10 Insurance & Salvage, 14 Letters of Marque, 17 Diplomatic Envoy, 19 Wanted Level & Bounty Hunters, 21 Ship Wear & Dock Services, 24 Trading Company, plné verzie 13 a 18.
 
+28 Galaxy Map Layers (`docs/galaxy-map.md`, návrh 2026-12-31): vrstvy v navigačnej konzole lode (Frakce, Konflikty, Obchod, Ceny, Nebezpečí, Moje stopy) v pixelovom štýle vanilla konzoly; **P1 Frakce + Konflikty a P2 Obchod + Ceny sú cieľ v1.0**, P3 Nebezpečí + Moje stopy po v1.0 (po 27 a 07). Engine: fork F14 (retained vrstvy canvasu), bez F14 Lua fallback. Mockup `prototypes/visual-mockup/render_galaxy_map.py` (sheet 5).
+
 Bounties vo v1.0 (rozšírenie 25): frakčná AI generuje „wanted“ ciele z vlastných konfliktov (väzba na 14 Letters of Marque a 19), lodné a boarding bounty nad novým combatom, odmeny vo frakčnej reputácii a perkoch; vo v2.0+ ciele s pamäťou (utečený cieľ sa vráti, gang sa pomstí). Nápad autora 2026-12-13, autor chce mechaniku rozšíriť.
 
 ### v2.0+ – „Dlhá pamäť“
