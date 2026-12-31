@@ -200,6 +200,15 @@ Fork #18 je v engine, ale mod ešte nemá generátor poľa. Netestovať, doplní
 
 **Pošli:** „hotovo“ + screenshot Deníka.
 
+## 15. Prieskum planéty – terraformácia T0 [nový] (6 min)
+
+1. `/spawnitem sb2_tf_scanner`, polož na zem, otvor. Nič sa v logu nesmie objaviť s `[SB2_TF]`.
+2. Na mesiaci alebo sopečnej planéte: hrozby s menami ako v ikonách FU, vzduch, osi s cieľmi, odhad dní, procesory, vstupy.
+3. `Ustáliť` / `Premeniť`, šípky menia cieľový bióm, `Viac`/`Menej` mení počet procesorov (dni klesajú, príkon rastie).
+4. Na záhradnej planéte: „Nie je čo ustáliť“, premena ostáva. Na lodi: „Nedá sa terraformovať“.
+5. Po použití FU terraformera na KÓPII sveta: skener ukáže nové hrozby a vetu, že planéta bola zmenená.
+6. Prieskum nič nemení: počasie, bloky a efekty sú po skene rovnaké.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ screenshoty, pri ktorých blokoch). Log si prečítam sám z

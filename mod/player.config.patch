@@ -15,5 +15,6 @@
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_port" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_outlet" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_valve" } },
-  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_field_generator" } }
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_field_generator" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_scanner" } }
 ]
