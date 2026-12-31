@@ -662,7 +662,13 @@ local function logFormatArgs(rec)
   end
   if not _log_types then return nil end
   return _log_types.mod.formatArgs(_log_types.types, rec, { lang = function(key) return T(key) end,
-    item = function(v) return itemName(v) end, station = function(v) return stationName(v) end })
+    item = function(v) return itemName(v) end, station = function(v) return stationName(v) end,
+    faction = function(v)   -- meno frakcie z jazykoveho balika, neznama frakcia ostane ako id
+      local k = "faction." .. tostring(v)
+      local t = T(k)
+      if t == k then return tostring(v) end
+      return t
+    end })
 end
 
 local function renderCause()

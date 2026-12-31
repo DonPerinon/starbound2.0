@@ -246,7 +246,7 @@ Ak by ponuka ostala prázdna, obchodník ju neskryje celú (rovnaké pravidlo ak
 ### 6.4 Pokuta (cesta späť)
 
 - V termináli (záložka Frakcie, detail frakcie) tlačidlo „Zaplatiť pokutu“ pre úroveň Podozrivý a horšiu. Cena: `fine_px_per_point` (25 px) × body do −99 × násobok úrovne (`fine_tier_mult`: Podozrivý 1, Nepriateľ 1.5, Úhlavný 3), najviac `fine_max_points_per_day` (+300) na frakciu a deň.
-- Protokol ako odovzdanie zmluvy: `sb2.universe.repFineQuote` → pane zapíše outbox → `player.consumeItem("money")` → `sb2.universe.repFinePay { claim_id }` s retry; host dedupe podľa `claim_id`. Hráč nikdy nestratí pixely bez bodov potichu.
+- Protokol ako odovzdanie zmluvy: `sb2.universe.repFineQuote` → pane zapíše outbox → `player.consumeCurrency("money", n)` (pixely sú mena, nie predmet; tak platí aj FU) → `sb2.universe.repFinePay { claim_id }` s retry; host dedupe podľa `claim_id`. Hráč nikdy nestratí pixely bez bodov potichu.
 - Príklad: −520 → −99 = 421 bodov, strop 300 → zaplatí 300 × 25 × 1.5 = 11 250 px, výsledok −220 (Podozrivý).
 
 ### 6.5 Neskôr (rozhranie, bez kódu vo v0.5)
