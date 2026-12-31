@@ -1,216 +1,351 @@
-# In-game test – checklist (fork, 2026-12-31)
+# In-game test – checklist (fork, 2027-01-01)
 
-Cieľ: overiť v hre všetko, čo je nainštalované vo forku a ešte nebežalo (mod PR #35–#48, fork PR #9–#18).
-Bloky sú zoradené podľa dôležitosti; každý trvá 3–10 minút. Stačí spraviť toľko blokov, koľko je čas,
-vždy od začiatku. Pri každom bloku je, čo poslať späť: **screenshot** alebo len **„hotovo“**. Log si prečítam sám.
+Cieľ: overiť v hre všetko, čo je nainštalované vo forku a ešte nebežalo (mod PR #35–#64, fork PR #9–#23).
+Bloky sú zoradené podľa dôležitosti: najprv bezpečnosť savu, potom cesty peňazí, potom zvyšok. Každý blok
+má 3–8 krokov a trvá 3–15 minút. Stačí spraviť toľko blokov, koľko je čas, vždy od začiatku. Pri každom bloku
+je, čo poslať späť: **screenshot** alebo len **„hotovo“**. Log si prečítam sám
+(`C:\Users\rasti\sb2_engine\logs\starbound.log`).
 
-Už overené skôr (netreba opakovať): nákup v automate zdvihne cenu s dôvodom „Hráčský tlak“, Deník ukazuje
-udalosti, terminál sa otvorí, starý svet sa načíta.
+**Už overené v hre (netreba opakovať):** nákup v automate zdvihne cenu s dôvodom „Hráčský tlak“, terminál sa
+otvorí a Deník ukazuje udalosti, nedostatok (dôvod „Nedostatek“), český text v UI, územie frakcií na
+galaktickej mape (systém → galaxia tlačidlom zoomu vľavo dole; FU nemá zoom kolieskom).
 
-Značky: **[save]** = stačí existujúci save, **[nový]** = nová postava alebo nový vesmír.
+Značky:
+- **[save]** = stačí existujúci save
+- **[nový]** = nová postava alebo nový vesmír
+- **[trvalé]** = mení stav vesmíru natrvalo; pred blokom sprav zálohu (krok 0.3)
+- **[kópia]** = iba na záložnej kópii; po bloku vráť zálohu (krok 0.4)
 
-## 0. Príprava (5 min)
+## Rýchly test 15 min
+
+Ak je času málo, sprav iba toto (sú to kroky z blokov 1, 2, 3 a 6, netreba ich potom opakovať):
+
+1. Príprava 0.1–0.3 (hra vypnutá, záloha `storage`), spusti hru, načítaj postavu na planéte s terminálom, `/admin`.
+2. `/sb2 status`: riadok `mod storage: X KB / 32768 KB (Z %)`. Terminál → **Deník**: pätička „Úložiště: X z 32 MB“.
+3. Terminál → hlavička **Firma** → napíš názov do poľa **Název / důvod** → **Založit**. **+10 000 (test)**,
+   potom do poľa **Částka** `1000` → **Vybrat z fondu** (pixely pribudnú), znova `1000` → **Vložit do fondu**.
+   Záložka **Kniha**: tri riadky (oprava, výběr, vklad).
+4. Terminál → **Zakázky** → **+ Test** → `/spawnitem <tovar z karty> <množstvo>` → **Odevzdat N**: pixely pribudnú raz.
+5. Zavri hru cez menu (Quit), spusti znova, načítaj postavu: Deník má tie isté udalosti, **Firma → Kniha** tie isté
+   riadky, fond rovnaký.
+
+**Pošli:** screenshot `/sb2 status`, Knihy po reštarte a „hotovo“.
+
+## 0. Príprava a záloha (5 min)
 
 1. Hra nesmie bežať. V PowerShelli: `tasklist /FI "IMAGENAME eq starbound.exe"` musí napísať, že nič nebeží.
-2. Záloha: priečinok `C:\Users\rasti\sb2_engine\storage.bak-20261231-before-history-move` musí existovať.
-   Ak chýba, skopíruj `C:\Users\rasti\sb2_engine\storage` vedľa pod týmto menom ešte pred spustením.
-3. Spusti **Steam**, potom `C:\Users\rasti\sb2_engine\win\starbound.exe` (nie Steam Starbound).
-4. Načítaj postavu, choď na **planétu** (nie loď). Do chatu `/admin`.
-5. Užitočné príkazy:
-   - `/spawnitem money 10000` – pixely
-   - `/spawnitem sb2_market` – terminál (stanica vznikne tam, kde stojí)
+2. Stará záloha `C:\Users\rasti\sb2_engine\storage.bak-20261231-before-history-move` musí existovať (nemaž ju).
+3. **Nová záloha pred týmto testom** (celý priečinok, kopírovaním):
+   `Copy-Item -Recurse C:\Users\rasti\sb2_engine\storage C:\Users\rasti\sb2_engine\storage.bak-20270101`
+   Nikdy nepremenúvaj priečinky `universe` ani `modstorage` vnútri `storage` (stratí sa väzba vesmír ↔ dáta modu).
+4. **Návrat zálohy** (iba keď to blok povie alebo sa niečo pokazí; hra vypnutá):
+   `robocopy C:\Users\rasti\sb2_engine\storage.bak-20270101 C:\Users\rasti\sb2_engine\storage /MIR`
+   (`/MIR` vráti `storage` presne do stavu zálohy, všetko odohraté po zálohe zmizne.)
+5. Spusti **Steam**, potom `C:\Users\rasti\sb2_engine\win\starbound.exe` (nie Steam Starbound; obe naraz nikdy, KI-057).
+6. Načítaj postavu, choď na **planétu** (nie loď). Do chatu `/admin`.
+7. Užitočné príkazy:
+   - `/spawnitem money 10000` – pixely; `/spawnitem sb2_market` – terminál (stanica vznikne tam, kde stojí)
    - `/spawnitem vendingmachine` – obchodník (automat)
-   - `/spawnitem sb2_grid_monitor` – monitor elektrickej siete
-   - `/spawnitem powderednarcotics 5` – kontraband
-   - `/spawnitem commonassaultrifle` a `/spawnitem kluexstaff` – bežná a legendárna zbraň
-   - `/spawnitem titaniumore 50`, `/spawnitem titaniumbar 20` – suroviny pre reťazce
-   - `/sb2 status`, `/sb2 day` (ďalší ekonomický deň), `/sb2 trades`, `/sb2 help`
+   - `/sb2 status`, `/sb2 day` (ďalší ekonomický deň), `/sb2 trades`, `/sb2 station`, `/sb2 price <item>`, `/sb2 help`
+   - admin: `/sb2 gossipprobe`, `/sb2 tf status|day|revert`, `/sb2 escortprobe [all | warp [deploy|beam] | home]`
 
-## 1. Úložisko 32 MiB a presun Denníka [save] (5 min)
+## 1. Úložisko 32 MB a Deník po reštarte [save] (5 min)
 
 Fork F34 (#13) + mod #45, migrácia trhu v2 → v3 (#38), export pre staré savy (#48).
 
 1. Po načítaní sveta `/sb2 status`.
-   **Má byť:** úložisko s limitom **32 MB** (nie 4), percento nízke.
-2. Polož/otvor terminál, záložka **Deník**: staré udalosti z predchádzajúceho hrania sú stále tam,
-   v pätičke „Úložiště: X z 32 MB (Z %)“.
+   **Má byť:** `mod storage: X KB / 32768 KB (Z %)` (nie 4096 KB), percento nízke.
+2. Terminál → záložka **Deník**: staré udalosti z predchádzajúceho hrania sú tam, v pätičke
+   „Úložiště: X z 32 MB (Z %)“.
 3. Zavri hru úplne (menu → Quit), znova spusti, načítaj tú istú postavu, otvor Deník.
    **Má byť:** tie isté udalosti, žiadne duplikáty, nič nezmizlo.
-4. V logu má byť raz `[SB2] event log: moved ...` (pri prvom štarte), potom už iba
-   `[SB2_UNIVERSE] event log storage: MAIN mod storage`.
+4. Log: raz `[SB2] event log: moved ...` (iba pri prvom štarte po presune), potom pri každom štarte
+   `[SB2_UNIVERSE] event log storage: MAIN mod storage (limit ...)`.
 
-**Pošli:** screenshot `/sb2 status` + pätičky Denníka. Ak Deník po reštarte chýba, **ďalej nehraj** a napíš mi.
+**Pošli:** screenshot `/sb2 status` + pätičky Denníka. Ak Deník po reštarte chýba, **ďalej nehraj**, vráť zálohu (0.4) a napíš mi.
 
-## 2. Trh: graf ceny a množstvo u obchodníka [save] (6 min)
+## 2. Firma: založenie, vklad, výber, kniha po reštarte [save] [trvalé] (10 min)
 
-Mod #38 (graf), fork #10 (zadanie počtu).
+Mod #52 (firma C1), #58 (outbox a duplicity, KI-042), #55 (F42).
 
-1. Terminál → **Seed demo** → záložka **Trh** → vyber titánovú rudu → tlačidlo **Graf**.
-   **Má byť:** čiara s bodmi za dni, konvoj v legende.
-2. 2× **Další den** (vždy pár sekúnd počkaj), **Obnovit**: graf pribudol o body.
-3. Prepni záložky a jazyk (Lang) s otvoreným grafom: graf nepresakuje do iných záložiek.
-4. Automat: vyber tovar, klikni do poľa s počtom, napíš `25`. **Má byť:** počet 25, celková cena sa hneď
-   prepočíta; číslo nad maximum sa oreže na maximum; Enter iba potvrdí, nekúpi. Kúp.
-5. Terminál → **Další den** → graf toho tovaru: dnešný bod vyšší, značka tlaku.
+1. Terminál → tlačidlo **Firma** v hlavičke. **Má byť:** „V tomto vesmíru zatím není firma.“
+2. Do poľa **Název / důvod** napíš názov (3–32 znakov), **Další znak** / **Další barva**, **Založit**.
+   **Má byť:** hlavička s názvom, v Deníku „Firmu … založil hráč …“.
+3. Záložka **Peníze**: **+10 000 (test)** → „Společný fond: 10 000 px“.
+4. Do **Částka** `2000` → **Vybrat z fondu**: „Odesláno, čeká na potvrzení.“, potom „Vyplaceno do peněženky: 2000 px“,
+   pixely v inventári pribudnú **raz**. Potom `1000` → **Vložit do fondu** → „Vklad potvrzen: 1000 px“, pixely ubudnú raz.
+   Potvrdenie príde asi **2,5 s** po kliknutí (to je F42, čaká na uloženie hráča; ak príde hneď, napíš, F42 nie je v builde).
+5. Záložka **Kniha**: riadky „oprava“, „výběr“, „vklad“ s dňom a sumou. „Na potvrzení čeká operací“ nesmie ostať visieť.
+6. Zavri hru cez menu, spusti znova, Terminál → **Firma**: fond aj tvoj účet rovnaké, **Kniha** rovnaká, nič navyše.
+7. Log: `[SB2_COMPANY] running, company '<názov>', pool N px` s rovnakým N ako v paneli; **nesmie** byť
+   `ledger does not match the balances` ani `forced player save failed`.
 
-**Pošli:** screenshot grafu.
+**Pošli:** screenshot Knihy po reštarte. Firma ostane vo vesmíre (potrebujú ju bloky 4 a 15); zrušiť ide cez
+**Nastavení** → **Zrušit firmu** (najprv vyprázdniť účty).
 
-## 3. Priemyselné reťazce [save] (4 min)
+## 3. Pád hry hneď po vklade (F42) [save] (5 min, voliteľné)
 
-Mod #43, ladenie #48.
+Mod #55, fork F42 (PR OpenStarbound#21). Iba ak blok 2 ukázal oneskorenie ~2,5 s. Záloha 0.3 musí byť hotová.
 
-1. Terminál → Trh → vyber titánovú tyč → v detaile prepínač **Řetězec**.
-   **Má byť:** blok s rudou a počtom receptov, texty bez rozbitých znakov (šípky `←`).
-2. Ak je v deme blokáda: 2× **Další den** → pri tyči dôvod „vstup: titánová ruda … (blokáda …)“.
-3. V logu nesmie byť `[SB2_CHAINS]` hláška o vypnutí reťazcov (rozdielne recepty).
+1. Firma → Peníze: `500` → **Vložit do fondu** a **do 1 sekundy** v PowerShelli:
+   `Stop-Process -Name starbound -Force`
+2. Spusti hru, načítaj postavu, Firma → Peníze a Kniha.
+   **Má byť:** buď vklad v Knihe raz a pixely z peňaženky preč, alebo vklad nie je a pixely ostali; nikdy obidvoje
+   (peniaze dvakrát) ani nič (peniaze stratené). Riadok s príznakom „obnoveno po pádu“ je v poriadku.
+3. To isté s **Vybrat z fondu** `500`.
 
-**Pošli:** screenshot detailu s reťazcom.
+**Pošli:** pixely v peňaženke pred/po + screenshot Knihy.
 
-## 4. Zakázky a tlačidlo u obchodníka [save] (8 min)
+## 4. Zakázky, tlačidlo u obchodníka a desiatok firme [save] (10 min)
 
-Mod #35–#37, fork #9.
+Mod #35–#37, fork #9, firma #52 (desiatok).
 
-1. Terminál → záložka **Zakázky** → admin **+ Test**.
-   **Má byť:** karta s tovarom, množstvom, odmenou nad trhom, dôvodom; v Deníku „Nová zakázka: …“.
-2. Otvor automat na tej istej stanici. **Má byť:** tlačidlo **Zakázky (1)** vpravo od Kúpiť/Predať;
-   tovar zo zakázky v ponuke chýba.
-3. Klikni **Zakázky (1)**: okno obchodníka sa zavrie, otvorí sa okno zakázok stanice.
-4. `/spawnitem <tovar z karty> <polovica množstva>` (ak je to jedlo, vezmi ho z hry alebo spawnni;
-   jedlo s hnitím musí ísť odovzdať), **Odevzdat N**.
-   **Má byť:** pixely pribudnú **raz**, karta „zostáva N“; do ~30 s v Trhu dôvod „dodávka zo zakázky“.
+1. Firma → **Nastavení**: do **Částka** `10` → **Nastavit desátek** → „Desátek ze zakázek: 10 %“.
+2. Terminál → záložka **Zakázky** → **+ Test**.
+   **Má byť:** karta s tovarom, množstvom, odmenou nad trhom, dôvodom a riadkom „10 % jde firmě“; v Deníku nová zakázka.
+3. Otvor automat na tej istej stanici. **Má byť:** tlačidlo **Zakázky (1)** vpravo od Kúpiť/Predať; tovar
+   zo zakázky v ponuke chýba. Klikni: okno obchodníka sa zavrie, otvorí sa okno zakázok stanice.
+4. `/spawnitem <tovar z karty> <polovica množstva>`, **Odevzdat N**.
+   **Má byť:** „Dodávka potvrzena: +N px (M px firmě)“, pixely pribudnú **raz**, karta „zostáva …“; do ~30 s v Trhu
+   dôvod „dodávka zo zakázky“. Firma → Kniha: riadok „desátek ze zakázky“.
 5. Odovzdaj zvyšok: zakázka hotová, obchodník tovar zase predáva.
+6. Log: žiadny `[Error]` s `[SB2_CONTRACTS]`.
 
-**Pošli:** screenshot okna obchodníka s tlačidlom + „hotovo“.
+**Pošli:** screenshot okna obchodníka s tlačidlom + Knihy s desiatkom.
 
-## 5. Reputácia [save] (6 min)
+## 5. Colnica: pokuta, úplatok, vojnový režim [save] [trvalé] (10 min)
 
-Mod #39.
+Mod #47, F42 v colnici (#55).
 
-1. Terminál → **Frakce**: sekcia REPUTACE, domovská frakcia tvojej rasy +100 (Důvěryhodný), ostatné 0.
-2. Predaj v automate tovar za ~5000 px, po ~10 s Obnovit: pri frakcii stanice „+N obchod“.
-3. Admin **Rep +100** 2× → Ctěný. Otvor automat: ceny nižšie, v tooltipe riadok s reputáciou.
-   Deník: zmena úrovne.
-4. Admin **Rep −100** 4× → Nepřítel: palivo a zbrane v ponuke chýbajú, ceny vyššie s dôvodom.
-   Ďalšie 4× −100 → Úhlavní nepřítel: automat sa neotvorí, vyskočí okno s dôvodom.
-5. Vráť reputáciu späť (Rep +100 až na neutrál), aby nekazila ďalšie bloky.
-
-**Pošli:** screenshot tooltipu ceny pri Ctěný + okna odmietnutia.
-
-## 6. Colnica a vojnový režim [save] (10 min)
-
-Mod #47 (vojnový režim neberie legendárne a nevyhnutné zbrane).
-
-1. Terminál → tlačidlo **Celnice**: kontrola v %, zoznam kontrabandu, frakcie. Zapni **100%** (Test 100 %: ano).
-2. `/spawnitem powderednarcotics 5`, daj ich postupne do inventára, do akčnej lišty, do ruky:
-   v Celnici **Obnovit** → „Máte u sebe“ ich vidí vždy.
+1. Terminál → **Celnice**: kontrola v %, zoznam kontrabandu, frakcie. Prepni na **Test 100 %: ano**.
+2. `/spawnitem powderednarcotics 5`, daj ich do inventára, do akčnej lišty, do ruky: v Celnici **Obnovit** →
+   „Máte u sebe“ ich vidí vždy.
 3. Odíď na loď a beamni sa späť na planétu s terminálom.
-   **Má byť:** okno CELNÍ KONTROLA s tovarom, hodnotou, dôvodom a voľbami Zaplatit / Úplatek / Odmítnout.
-4. **Zaplatit**: narkotiká zmiznú, pixely ubudnú **raz**, Deník `customs.seized`.
+   **Má byť:** okno „CELNÍ KONTROLA · …“ s tovarom, hodnotou, dôvodom a tlačidlami **Zaplatit N px** / **Úplatek** / **Odmítnout**.
+4. **Zaplatit**: narkotiká zmiznú, pixely ubudnú **raz**, Deník konfiškácia.
 5. Znova narkotiká, znova príchod → **Úplatek** (výsledok podľa šance v okne).
-6. Znova príchod → **Odmítnout**: objavia sa colníci a útočia; utečieš na loď. Automat na stanici potom
-   odmietne obchod s dôvodom.
-7. Vojnový režim: Seed demo má vojnu; ak stanica patrí frakcii vo vojne, daj do inventára
-   `commonassaultrifle` aj `kluexstaff`, Celnice → Obnovit.
-   **Má byť:** bežná puška je v „Máte u sebe“ (vojnový režim), **legendárna kluexstaff nie**, ani manipulátor.
-8. Na konci vypni **100%**.
+6. (Voliteľné, kazí reputáciu a zakáže obchod na stanici) znova príchod → **Odmítnout**: colníci útočia, automat potom odmietne.
+7. Vojnový režim: ak stanica patrí frakcii vo vojne (Seed demo), daj do inventára `/spawnitem commonassaultrifle`
+   a `/spawnitem kluexstaff`, Celnice → **Obnovit**. **Má byť:** puška v „Máte u sebe“, legendárna kluexstaff nie.
+8. Na konci **Test 100 %: ne**. Log: žiadny `[Error]` s `[SB2_SMUGGLING]`.
 
 **Pošli:** screenshot colného okna + Celnice z kroku 7.
 
-## 7. Riziko konvojov [save] (4 min)
+## 6. Výhled (predpoveď na 3 dni) [save] (5 min)
 
-Mod #41, ladenie #48.
+Mod #57.
 
-1. Terminál → Seed demo (ak ešte nie) → 2× **Další den** → záložka **Konvoje**.
-   **Má byť:** stĺpec Riziko; konvoj z vojnovej zóny alebo blokády má riziko > 0 s riadkom „vojna …“ /
-   „blokáda …“ v detaile a dve predpovede ceny (príchod aj prepad).
-2. Ďalších ~5× **Další den**. Ak sa niektorý konvoj stratí: stav PŘEPADEN, v cieli dôvod ceny
-   „konvoj … přepaden“, v Deníku `convoy.lost`. (Strata nie je istá, ide o náhodu.)
+1. Terminál → záložka **Výhled**. Najprv „Počítám výhled...“, do pár sekúnd nadpis „Výhled: den X až Y, pokud nikdo nic neudělá“.
+2. Filtre **vše / ceny / konvoje / zásoby / politika**: každý ukáže riadky alebo vetu „… žádné …“. Vyber riadok: dôvody vpravo.
+3. Zapamätaj si jeden konvoj „Den N: konvoj ze stanice …“. **Další den** až do dňa N, záložka **Konvoje**: dorazil
+   alebo bol prepadnutý (predpoveď ukázala obe možnosti).
+4. `/sb2 status`: riadok `předpověď: kopie … ms, …` (nie „vypnutá“).
+5. Log: `[SB2_ALMANAC] running, horizon 3 days`; **nesmie** byť `[SB2_ALMANAC] error`.
+
+**Pošli:** screenshot Výhľadu s vybraným riadkom.
+
+## 7. Reputácia [save] (6 min)
+
+Mod #39, outbox reputácie #50.
+
+1. Terminál → **Frakce**: sekcia REPUTACE, domovská frakcia tvojej rasy +100, ostatné 0.
+2. Predaj v automate tovar za ~5000 px a **hneď** odíď na loď. Vráť sa, po ~15 s Terminál → Frakce → **Obnovit**:
+   pri frakcii stanice „+N“ (oznámenie prežilo odchod zo sveta).
+3. **Rep +100** 2× → Ctěný. Automat: ceny nižšie, v tooltipe riadok s reputáciou. Deník: zmena úrovne.
+4. **Rep -100** 4× → Nepřítel: palivo a zbrane v ponuke chýbajú. Ďalšie 4× → Úhlavní nepřítel: automat sa neotvorí, okno s dôvodom.
+5. Vráť reputáciu späť (**Rep +100** až na neutrál).
+
+**Pošli:** screenshot tooltipu ceny pri Ctěný + okna odmietnutia.
+
+## 8. Trh: graf ceny a počet u obchodníka [save] (5 min)
+
+Mod #38 (graf), fork #10 (zadanie počtu).
+
+1. Terminál → **Seed demo** → **Trh** → titánová ruda → tlačidlo **Graf** v hlavičke. **Má byť:** čiara s bodmi za dni.
+2. 2× **Další den** (vždy pár sekúnd počkaj), **Obnovit**: graf pribudol o body. Prepni záložky a jazyk: graf nepresakuje.
+3. Automat: vyber tovar, do poľa počtu napíš `25`: celková cena sa hneď prepočíta, nad maximum sa oreže, Enter nekúpi.
+
+**Pošli:** screenshot grafu.
+
+## 9. Priemyselné reťazce [save] (4 min)
+
+Mod #43, #48, mená v `/sb2` #50.
+
+1. Terminál → Trh → titánová tyč → prepínač **Řetězec**: blok s rudou a počtom receptov, šípky `←` bez rozbitých znakov.
+2. Ak je v deme blokáda: 2× **Další den** → pri tyči dôvod so vstupom (titánová ruda, blokáda).
+3. `/sb2 price titaniumbar`: v dôvode je **meno** rudy, nie `titaniumore`.
+4. Log: nesmie byť `[SB2_CHAINS]` hláška o vypnutí reťazcov.
+
+**Pošli:** screenshot detailu s reťazcom.
+
+## 10. Riziko konvojov [save] (4 min)
+
+Mod #41, #48.
+
+1. Terminál → **Konvoje** (po Seed demo a 2× Další den): stĺpec **riziko**; konvoj z vojny/blokády má riziko > 0 a
+   v detaile „RIZIKO PŘEPADU … %“ s oboma výsledkami.
+2. Ďalších ~5× **Další den**. Ak sa konvoj stratí (náhoda): stav **PŘEPADEN**, v cieli dôvod ceny „Konvoj … přepaden“, v Deníku záznam.
 
 **Pošli:** screenshot Konvojov s rizikom.
 
-## 8. Súhrn pri príchode a klebetná sonda [save] (5 min)
+## 11. Súhrn pri príchode a klebety [save] (5 min)
 
-Mod #40.
+Mod #40, #58 (firma nie je „frakcia“ v klebetách).
 
-1. Pri stanici s terminálom: odíď na loď, `/sb2 day` 2×, vráť sa na planétu.
-   **Má byť:** do ~5 s rádiová správa, max 3 udalosti a „(+N ďalších)“; v ten istý deň druhý príchod nič.
-2. Deník → prepínač **Souhrn příletu**: vypni, odíď/príď s `/sb2 day` → nič. Zapni späť.
-3. Postav sa k NPC na stanici (ak tam nie je, `/spawnnpc human villager`), `/sb2 gossipprobe`.
-   **Má byť:** v chate `CALLED` a NPC povie vetu v bubline. Ak chat povie `CALLED`, ale bublina nie je, napíš.
+1. Pri stanici s terminálom: odíď na loď, `/sb2 day` 2×, vráť sa. **Má byť:** do ~5 s rádiová správa, max 3 udalosti
+   a „(+N …)“; druhý príchod v ten istý deň nič.
+2. Deník → prepínač **Souhrn příletu: ANO/NE**: pri NE nič nepríde. Zapni späť.
+3. Postav sa k NPC na stanici (inak `/spawnnpc human villager`), `/sb2 gossipprobe`.
+   **Má byť:** v logu `[SB2_GOSSIP] probe: CALLED npc=…` a NPC povie vetu v bubline. Veta nesmie spomínať `@co`.
 
 **Pošli:** screenshot rádiovej správy + „bublina áno/nie“.
 
-## 9. Galaktická mapa a vrstvy canvasu [save] (6 min)
+## 12. Elektrická sieť a `/sb2perf` [save] (12 min)
 
-Mod #42 a #46, fork #14.
+Fork #15, #17, #11, mod #44, shim `fupower.lua`.
 
-1. Na lodi otvor navigačnú konzolu. **Má byť:** tlačidlá vrstiev **Frakce** a **Konflikty**,
-   farebné územia frakcií, sporný systém šachovnicou, blokáda kruhom, vojna hrubou hranicou, štítky s dňami.
-2. Posun a zoom: územie sa hýbe s hviezdami, okraje ostré, bez sekania.
-3. Prejdi myšou nad systém so stanicou: tooltip s vlastníkom/podielmi, blokádou, vojnou, nedostatkom,
-   počtom staníc a vekom dát.
-4. `/scriptpane` (bez parametra): demo okno vrstiev. Posuň, klikni **300x300**,
-   v stavovom riadku `drawMicros`; obraz ostrý aj pri inej mierke UI (Options → Interface scale 2 a 3).
+1. Log po štarte: `[SB2] grid: fupower.lua shim installed (FU …)`. Ak je tam `FU fupower.lua changed`, napíš (KI-051).
+2. Postav `isn_solarpanel`, `isn_thermalgenerator` (s uhlím), `isn_battery_t1`, `isn_arcsmelter`, `fu_growingtray`,
+   `isn_radiostationnew`, `isn_atmosregulator`; prepoj `wiretool`, generátory cez `smallwallswitch`; pridaj
+   `sb2_grid_monitor` a pripoj ho drôtom.
+3. Monitor: **Stabilní**, výroba vs spotreba, nabitie batérie, poradie vypínania.
+4. Vypni generátory: najprv na batérie, potom nedostatok proudu: najprv rádio, potom tray, atmos regulátor posledný.
+   Zapni: stroje sa vracajú postupne. V monitore **Držet déle** / **Shodit dřív** zmení poradie.
+5. Odíď na loď a späť: monitor ukazuje tú istú sieť a poradie.
+6. `/sb2perf on`, 15 s, `/sb2perf show` (top skripty v ms), `/sb2perf dump`, `/sb2perf off`.
 
-**Pošli:** screenshot mapy s tooltipom + screenshot dema.
+**Pošli:** screenshot monitora pri nedostatku proudu + výpisu `show`.
 
-## 10. Elektrická sieť [save] (10 min)
+## 13. Kvapaliny (F19) [save] (8 min)
 
-Fork #15 a #17, mod #44, shim `fupower.lua`.
+Mod #51, fork #16.
 
-1. Log po štarte: `[SB2] grid: fupower.lua shim installed`. Ak je tam `FU fupower.lua changed`, napíš (sieť beží po starom).
-2. Postav: `isn_solarpanel`, `isn_thermalgenerator` (s uhlím), `isn_battery_t1`, `isn_arcsmelter`,
-   `fu_growingtray`, `isn_radiostationnew`, `isn_atmosregulator`; prepoj `wiretool`, generátory cez
-   `smallwallswitch`. Pridaj `sb2_grid_monitor` a pripoj ho drôtom k sieti.
-3. Otvor monitor. **Má byť:** stav Stabilní, výroba vs spotreba, nabitie batérie, výdrž, poradie vypínania.
-   Stroje bežia ako predtým.
-4. Vypni solárny panel aj generátor vypínačom. **Má byť:** Běží na baterie; keď batéria dôjde, Nedostatek proudu:
-   najprv sa vypne rádio, potom tray, atmos regulátor posledný. Zapni späť: stroje sa vracajú postupne, bez blikania.
-5. V monitore u stroja **Držet déle** / **Shodit dřív**: poradie sa zmení.
-6. Rozbi čiastočne nabitú batériu a polož ju inde: náboj ostal.
-7. Ulož a odíď zo sveta (na loď), vráť sa: monitor ukazuje tú istú sieť a poradie (fix #17: uzly sa zaregistrujú hneď).
-8. Nechaj dobehnúť palivo pri prázdnej batérii: Výpadek, v Deníku výpadok proudu; po doplnení obnovené.
+1. `/spawnitem sb2_pipe_port`, `/spawnitem sb2_pipe_t1 20`, `/spawnitem sb2_fluid_tank`, `/spawnitem sb2_pipe_outlet`,
+   `/spawnitem sb2_valve`, `/spawnitem liquidwater 200`, `/spawnitem liquidlava 20`.
+2. Polož port → rúry (dotýkajú sa) → nádrž → ventil → rúra → výpust. Otvor nádrž.
+   **Má byť:** „Síť: v pořádku“, „Trubky …, nádrže 1, porty 1“. Ak „Tato verze hry nemá kapalinové sítě“, napíš a blok skonči.
+3. Vlož `liquidwater` do slotov portu: v nádrži „Obsah … / 1000“ rastie, „Tekutina: …“ voda.
+4. Výpust → **Otevřít**: voda pomaly tečie do sveta (max 2 za sekundu). Ventil → **Zavřít**: tok sa zastaví.
+5. Vlož do portu `liquidlava`: odmietnutie „V síti je jiná tekutina.“, láva ostane v slote.
+6. Rozbi nádrž s obsahom a polož inde: obsah ostal.
 
-**Pošli:** screenshot monitora pri stave Nedostatek proudu.
+**Pošli:** screenshot okna nádrže.
 
-## 11. Výkon skriptov `/sb2perf` [save] (3 min)
+## 14. Silové pole (F20) [save] (6 min)
 
-Fork #11.
+Mod #51, fork #18.
 
-1. Pri sieti z bloku 10: `/sb2perf on`, počkaj 15 s, `/sb2perf show`.
-   **Má byť:** súčty za svet, top skripty, top entity v ms.
-2. `/sb2perf dump` → súbor v `C:\Users\rasti\sb2_engine\storage\sb2_perf\`. `/sb2perf off`.
+1. `/spawnitem sb2_field_generator`, polož, otvor. **Má byť:** „Pole: stojí“, „Nabití … J“, „Bez elektrické sítě: běží z kondenzátoru.“
+   Ak „Tato verze hry nemá silová pole“, napíš a blok skonči.
+2. **Menší** / **Větší**: polomer sa mení (4–32). **Vypnout** / **Zapnout**.
+3. Pripoj ho drôtom k sieti z bloku 12: „Napájeno ze sítě.“
+4. `/spawnitem sb2_field_generator_enemy` (admin variant), polož kúsok ďalej, strieľaj do kruhu:
+   strely sa zastavia, „zastavené zásahy“ rastú. Strieľaj dlho: „Přetížené zásahy“ alebo prázdny kondenzátor → „spadlo“.
+   (Melee, lúče a výbuchy pole nezastaví, to je známe, KI-053.)
 
-**Pošli:** screenshot výpisu `show`.
+**Pošli:** screenshot okna generátora pri streľbe.
 
-## 12. Kvapaliny (F19) – čaká na objekty
+## 15. Moc hráča: Územie a prevzatie stanice [save] [trvalé] (10 min, celé prevzatie +15 min)
 
-Fork #16 je v engine, ale mod ešte nemá rúry, nádrž, port ani výpust. Netestovať, doplním po ich pridaní.
+Mod #54, #58 (identita firmy). Potrebuje firmu z bloku 2.
 
-## 13. Silové polia (F20) – čaká na objekty
+1. Log: `[SB2_POWER] running` a `[SB2_POWER] active for company …` (bez firmy „dormant: no company has been founded“).
+2. Terminál → **Frakce** → tlačidlo **Území** v hlavičke. **Má byť:** „<firma> | Obchodní spolek (moc …)“, zoznam
+   staníc „firma N %“, soupeř, ZDE pri tejto stanici. Ak „Firma zatím nemá vliv“, predaj niečo v automate a daj **Další den**.
+3. Vyber túto stanicu: detail s dôvodmi a predpoveďou („Při tomto tempu převzetí za ~N dní“).
+4. Firma → **+10 000 (test)** 2×. Späť v Území: **+5000** → „Klikni znovu a investuj …“ → znova → „Investováno …“.
+   Firma → Kniha: riadok „investice do vlivu“.
+5. **Další den**: podiel firmy stúpol (~+3 %). Ešte raz investuj v ten istý deň: „Dnešní limit investic … je vyčerpán“.
+6. (Voliteľné, celé prevzatie) opakuj **+5000** + **Další den** ~17–25× (KI-044: trvá to dlhšie než v návrhu).
+   **Má byť:** pri 50 % a náskoku 5 bodov po 2 dňoch „NAŠE“ / „VLASTNÍME od dne N“, Deník „… převzala … stanici …“,
+   log `[SB2_POWER] day N: station <id> taken (company … %)`.
 
-Fork #18 je v engine, ale mod ešte nemá generátor poľa. Netestovať, doplním po jeho pridaní.
+**Pošli:** screenshot Územia s vybranou stanicou (+ po prevzatí).
 
-## 14. Nedostatok a vojna sami od seba [nový] (voliteľné, 10 min)
+## 16. Terraformácia T0: skener planéty [save] (6 min)
+
+Mod #53. Skener nič nemení.
+
+1. `/spawnitem sb2_tf_scanner`, polož na zem na mesiaci alebo sopečnej planéte, otvor („Průzkum terraformace“).
+2. **Má byť:** hrozby s menami ako v ikonách FU, vzduch, osi s cieľmi, „Asi N dní“, procesory, vstupy, „Jen průzkum“.
+3. **Ustálit** / **Přeměnit**, **Více** / **Méně**: dni klesajú, príkon rastie.
+4. Na záhradnej planéte: „Není co ustálit …“. Na lodi: „Nelze terraformovat …“.
+5. Log: žiadny riadok `[SB2_TF]`; počasie, bloky a efekty po skene rovnaké.
+
+**Pošli:** screenshot skenera na mesiaci.
+
+## 17. Terraformácia T1: jadro a ustálenie [kópia] (15 min)
+
+Mod #56, #58 (revert po FU terraformeri), fork F47 (PR OpenStarbound#20). Sprav na konci sedenia, lebo po bloku
+sa vracia záloha.
+
+1. Hra vypnutá: čerstvá záloha `Copy-Item -Recurse C:\Users\rasti\sb2_engine\storage C:\Users\rasti\sb2_engine\storage.bak-20270101-tf`.
+2. Na mesiaci (vakuum): `/spawnitem sb2_terraform_core`, `/spawnitem sb2_tf_atmo_processor`, `/spawnitem sb2_tf_scrubber`,
+   `/spawnitem sb2_tf_thermal`; polož ich blízko jadra, napájanie z FU generátora drôtom (ako blok 12), vstupy do slotov
+   podľa skenera. Otvor jadro. Ak „Vyžaduje engine sb2 (F47)“, napíš a blok skonči.
+3. **Spustit** a znova **Spustit** (potvrdenie). Stav „Běží“, v Deníku „Na planetě … začala terraformace“.
+4. **Den teď** (admin) alebo `/sb2 tf day`, potom `/sb2 tf status`: „Terraformace: …, den 1, atm …“; v paneli
+   „Poslední den“ s dôvodmi (napájanie, vstupy). Vypni generátor a **Den teď**: „Stojí“ / „brzdí napájení“.
+5. Opakuj **Den teď**, kým nepríde zmena hrozby (Deník „… zesláblo“ / „zmizelo“) alebo ikona efektu hráča sa nezmení.
+6. **Obnovit** 2× (potvrdenie): v Deníku „Původní prostředí planety … bylo obnoveno“, efekty a vakuum sú presne
+   ako pred testom (`/sb2 tf revert` robí to isté).
+7. Log: žiadny `[SB2_TF]` s chybou. Zavri hru a **vráť zálohu**:
+   `robocopy C:\Users\rasti\sb2_engine\storage.bak-20270101-tf C:\Users\rasti\sb2_engine\storage /MIR`
+
+**Pošli:** screenshot jadra po dni + po Obnovit.
+
+## 18. Sondy eskorty `/sb2 escortprobe` [save] (8 min)
+
+Mod #61. Dočasný kontakt v systéme žije 5 min, dočasný svet 10 min.
+
+1. Na lodi v hviezdnom systéme (nie na planéte): `/sb2 escortprobe`.
+   **Má byť:** „Sonda eskorty 'all' běží …“ a v chate/logu riadky `[SB2_ESCORT_PROBE] S7 …`, `S6`, `S1`, `S1dup`,
+   `S1b`, `S3`, `S5` s PASS/FAIL/SKIP a `S8 INFO`; rádiová správa „SB2 sonda eskorty S6 …“.
+2. V navigácii lode je objekt „SB2 zkušební kontakt (dočasný)“.
+3. S mechom: `/sb2 escortprobe warp deploy`; bez mechu `/sb2 escortprobe warp beam`. Po príchode riadky
+   `S1b-live`, `S2`, `S4` (bez mechu S2 = SKIP).
+4. Návrat: `/sb2 escortprobe home` (alebo beam up).
+
+**Pošli:** „hotovo“ (riadky si prečítam z logu), pri FAIL screenshot chatu.
+
+## 19. Mapa: zvyšok vrstiev [save] (4 min)
+
+Mod #42, #46, #62, fork #14 a #23 (F14 spevnenie). Územie je overené.
+
+1. Navigačná konzola, galaxia: tlačidlo vrstvy **Konflikty**: sporný systém šachovnicou, blokáda kruhom, vojna hrubou
+   hranicou, štítok „VÁLKA … den N z M“. Vypni/zapni **Frakce**.
+2. Myš nad systém so stanicou: tooltip „Drží …, vliv …“, blokáda, vojna, nedostatok, „Známé stanice: N“, vek dát.
+3. Log: jeden `[SB2_MAP] layer check: …` s `on screen` > 0 a `drawLayer yes`; žiadny `canvas layer … outside`.
+4. `/scriptpane` (bez parametra): demo vrstiev ostré aj pri Options → Interface scale 2 a 3.
+
+**Pošli:** screenshot mapy s tooltipom.
+
+## 20. F50: systém s objektom neznámeho typu [kópia] (10 min, voliteľné)
+
+Fork #23 (F50), mod #63. Overuje, že po odinštalovaní modu sa stanica v systéme nezmaže.
+
+1. Hra vypnutá: záloha `Copy-Item -Recurse C:\Users\rasti\sb2_engine\storage C:\Users\rasti\sb2_engine\storage.bak-20270101-f50`.
+2. Na lodi v systéme s tvojou stanicou (alebo iným trvalým objektom): `/sb2 escortprobe`, do 4 min hru zavri cez menu.
+3. Napíš mi: modul `sb2` dočasne odinštalujem ja (nie `local_dev.py` naslepo, musí ísť do forku, nie Steam).
+4. Spusti hru, načítaj postavu v tom istom systéme. **Má byť:** hra nespadne, stanica v navigácii je, v logu jeden
+   `skipping system object … of unknown type`, v `storage\universe` žiadny nový súbor `*.system.*.fail`.
+5. Hru zavri, napíš mi, mod vrátim; potom **vráť zálohu** (`robocopy … storage.bak-20270101-f50 … storage /MIR`).
+
+**Pošli:** screenshot navigácie v kroku 4.
+
+## 21. Vojna sama od seba [nový] (voliteľné, 10 min)
+
+Nedostatok je overený; ostáva agresia, blokáda a vojna bez Seed demo.
 
 1. Nová postava alebo nový vesmír. Polož terminál aspoň na 2–3 svetoch rôznych rás.
 2. V termináli ~10× **Další den** (vždy počkaj pár sekúnd).
-3. **Má byť:** v Deníku nedostatok jedla, rastúca agresia, blokáda, vojna; pri cene dôvod „Nedostatek“;
-   v Konvojoch riziko a občas stratený konvoj (do ~5 %).
+3. **Má byť:** v Deníku rastúca agresia, blokáda, vojna; v Konvojoch riziko a občas stratený konvoj (do ~5 %).
 
 **Pošli:** „hotovo“ + screenshot Deníka.
 
-## 15. Prieskum planéty – terraformácia T0 [nový] (6 min)
-
-1. `/spawnitem sb2_tf_scanner`, polož na zem, otvor. Nič sa v logu nesmie objaviť s `[SB2_TF]`.
-2. Na mesiaci alebo sopečnej planéte: hrozby s menami ako v ikonách FU, vzduch, osi s cieľmi, odhad dní, procesory, vstupy.
-3. `Ustáliť` / `Premeniť`, šípky menia cieľový bióm, `Viac`/`Menej` mení počet procesorov (dni klesajú, príkon rastie).
-4. Na záhradnej planéte: „Nie je čo ustáliť“, premena ostáva. Na lodi: „Nedá sa terraformovať“.
-5. Po použití FU terraformera na KÓPII sveta: skener ukáže nové hrozby a vetu, že planéta bola zmenená.
-6. Prieskum nič nemení: počasie, bloky a efekty sú po skene rovnaké.
-
 ## Koniec
 
-Hru zavri cez menu a napíš **„hotovo“** (+ screenshoty, pri ktorých blokoch). Log si prečítam sám z
-`C:\Users\rasti\sb2_engine\logs\starbound.log`. Sledujem v ňom značky `[SB2]`, `[SB2_UNIVERSE]`,
-`[SB2_SMUGGLING]`, `[SB2_GRID]`, `[SB2_MAP]` a `[SB2] grid:`, plus každý `[Error]`.
+Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
+(`python3 tools/local_dev.py results` vypíše aj počty riadkov podľa značky). Sledujem značky `[SB2]`,
+`[SB2_UNIVERSE]`, `[SB2_COMPANY]`, `[SB2_POWER]`, `[SB2_ALMANAC]`, `[SB2_CONTRACTS]`, `[SB2_SMUGGLING]`, `[SB2_REP]`,
+`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
