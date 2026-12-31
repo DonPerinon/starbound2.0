@@ -149,7 +149,7 @@ Medicína a potraviny nie sú strategické: predaj jedla obeti blokády je `bloc
 ### 4.4 Zabitie NPC na stanici (F12)
 
 - World skript `sb2_world_deaths` dnes filtruje bossov. Pribudne druhý lacný filter: `entityType == "npc"` **a** `killerType == "player"` **a** svet je stanica ekonomiky (`sb2_auto_station` id alebo terminál). Ostatné smrti končia jedným porovnaním.
-- Vylúčené typy (`npc_kill.exclude_types`): `bountytarget`, `gangmember`, `sb2_commander`, FU pirátske a nepriateľské typy, všetko s `baseType` hostile, ak to engine povie (F17). Bez F17 iba zoznam; otvorená otázka 7.
+- Vylúčené typy (`npc_kill.exclude_types`): `bountytarget`, `gangmember`, `sb2_commander`, FU pirátske a nepriateľské typy, všetko s `baseType` hostile, ak to engine povie (F23). Bez F23 iba zoznam; otvorená otázka 7.
 - Správa ide existujúcou cestou world → universe (`universe.sendOwnUniverseMessage`, vzor `sb2.universe.bossDeath`) ako `sb2.universe.repKill { v, report_id = "kill:<world>:<entity>:<time>", station_world, type_name, killer_uuid }`.
 - Host určí vlastníka stanice (`sphereOwner`); bez vlastníka žiadna zmena.
 
@@ -185,7 +185,7 @@ Zmeny, ktoré prídu mimo denného kroku (obchod, zabitie, pokuta), sa aplikujú
 | Jeden hráč v co-ope farmí, ostatní profitujú | podiel skupiny je iba `party_share` (25 %) a nepočíta sa do stropov príjemcu, ale rešpektuje strop zdroja |
 | Pokuta ako nákup reputácie | pokuta zvedie najviac na −99 (Neutrálny), nikdy nad |
 | Opakovaný report (retry, reštart) | dedupe podľa id zmeny (`trade:<report_id>`, `contract:<id>:<uuid>`, `bounty:<report_id>`, `kill:<…>`) v kruhu `applied` |
-| Zabitie NPC, ktoré hráča napadlo | v0.5 sa nerozlišuje (vanilla NPC na staniciach útočia iba po provokácii); F17 + `exclude_types`; strop −200/deň |
+| Zabitie NPC, ktoré hráča napadlo | v0.5 sa nerozlišuje (vanilla NPC na staniciach útočia iba po provokácii); F23 + `exclude_types`; strop −200/deň |
 | Klamanie klienta | trust-based co-op (vision.md), host overuje tvar a stropy, nie pravdivosť |
 
 ---
@@ -476,10 +476,10 @@ Pre v0.5 jadro **nie je potrebná** žiadna nová zmena: uuid hráča v obchode 
 
 | # | Funkcia | Prečo Lua nestačí | Náročnosť (odhad) | Upstream |
 |---|---|---|---|---|
-| F17 | `entityDeath` event doplní o obeť `damageTeamType` (`friendly`/`enemy`/`passive`…) a `npcBaseType` (alebo `persistent`/`aggressive`) | rozlíšiť „hráč zabil obchodníka/strážcu“ od „hráč sa bránil pirátovi na stanici“ dnes vie iba ručný zoznam typov; FU a iné mody pridávajú NPC typy, zoznam nikdy nebude úplný | S | možno (rozšírenie F12) |
-| F18 | (iba ak P1 neplatí) `interactData` obchodníka dostane `sourcePlayerUuid` alebo MerchantPane prenásobí ceny per hráč cez `interactData.playerPriceFactor` | ak `world.entityUniqueId(args.sourceId)` v kontexte NPC/objektu obchodníka na serveri nevráti uuid hráča, hook nevie, komu prirážka patrí | S | nie |
+| F23 | `entityDeath` event doplní o obeť `damageTeamType` (`friendly`/`enemy`/`passive`…) a `npcBaseType` (alebo `persistent`/`aggressive`) | rozlíšiť „hráč zabil obchodníka/strážcu“ od „hráč sa bránil pirátovi na stanici“ dnes vie iba ručný zoznam typov; FU a iné mody pridávajú NPC typy, zoznam nikdy nebude úplný | S | možno (rozšírenie F12) |
+| F24 | (iba ak P1 neplatí) `interactData` obchodníka dostane `sourcePlayerUuid` alebo MerchantPane prenásobí ceny per hráč cez `interactData.playerPriceFactor` | ak `world.entityUniqueId(args.sourceId)` v kontexte NPC/objektu obchodníka na serveri nevráti uuid hráča, hook nevie, komu prirážka patrí | S | nie |
 
-Test riadkov: F17 gtest na zostavenie eventu + in-game zabitie mierumilovného NPC vs. pirát; F18 in-game dvaja hráči pri jednom obchodníkovi s rôznymi cenami.
+Test riadkov: F23 gtest na zostavenie eventu + in-game zabitie mierumilovného NPC vs. pirát; F24 in-game dvaja hráči pri jednom obchodníkovi s rôznymi cenami.
 
 ---
 
@@ -525,7 +525,7 @@ Test riadkov: F17 gtest na zostavenie eventu + in-game zabitie mierumilovného N
 | Verzia | Obsah |
 |---|---|
 | **v0.5 (minimálny rez)** | stav, config, 7 úrovní s hysterézou, decay; zdroje `trade`, `strategic_sale`, `blockade_run`, `contract`, `bounty_contract`, `amnesty`, `admin`; podiel skupiny; cenový násobok s dôvodom; odmietnutie (Úhlavný) a strategický tovar (Nepriateľ); brána a bonus zmlúv; sekcia REPUTÁCIA v termináli s históriou; denník `rep.tier_changed`; zrkadlo `r/` |
-| v0.5+ | `npc_kill` (po overení F12 v hre, ideálne s F17), pokuta (6.4), frakčná ponuka `perk_stock`, exkluzívne zmluvy, `gang_capture` (27), clá 12 čítajú úroveň |
+| v0.5+ | `npc_kill` (po overení F12 v hre, ideálne s F23), pokuta (6.4), frakčná ponuka `perk_stock`, exkluzívne zmluvy, `gang_capture` (27), clá 12 čítajú úroveň |
 | v1.0 | wanted a lovci odmien (19), nájazdy čítajú reputáciu skupiny (08), `convoy_raid` (06/14), licencie len pre Cteného (14), envoy (17), váhy podľa osobnosti, public hook `onReputationChange` |
 | v2.0+ | frakcia si pamätá konkrétne činy hráča (inter-faction memory), „dlh vďaky“ a zrada (prechod zo Spojenca na Nepriateľa má vlastnú udalosť a dlhší decay) |
 
@@ -541,13 +541,17 @@ Test riadkov: F17 gtest na zostavenie eventu + in-game zabitie mierumilovného N
 | 4 | Cenové efekty −10 % … +15 %, odmietnutie od Úhlavného, strategický tovar od Nepriateľa? | áno; slabšie než blokáda (+30 %), aby frakčná politika ostala hlavný cenový signál |
 | 5 | Strategický tovar = palivo + zbrane (tag `weapon`)? Pridať muníciu / FU výbušniny / mech palivo? | palivo + zbrane; `liquidmechfuel` je v kategórii fuel, teda už zahrnuté; ostatné cez config, keď sa ukáže potreba |
 | 6 | Trade dáva reputáciu iba do Dôveryhodného (+299)? | áno; Ctený a Spojenec si treba „zaslúžiť“ zmluvami, blokádami a zákazkami (vzor X4: obchod nestačí na najvyšší rank) |
-| 7 | Zabitie NPC na stanici (F12): vo v0.5, alebo až s F17? | v0.5+ s ručným `exclude_types`; F17 pridať do forku, keď sa bude robiť ďalšia zmena F12 |
+| 7 | Zabitie NPC na stanici (F12): vo v0.5, alebo až s F23? | v0.5+ s ručným `exclude_types`; F23 pridať do forku, keď sa bude robiť ďalšia zmena F12 |
 | 8 | Peacekeepers zostávajú mimo reputácie a `bountyPoints` sa nedotýkame? | áno (konzistentné s bounty doc 11, otázky 2 a 3) |
 | 9 | `raids.md` otázka 1: nahradiť `hostility` reputáciou skupiny? | áno, keď vzniknú nájazdy (v1.0): `hostility = max(0, −group) / 1000`, vstupy nájazdov sa stanú zdrojmi reputácie; žiadne druhé číslo |
 | 10 | Štart +100 u domovskej frakcie rasy hráča? | áno (Dôveryhodný na hrane, po 3 dňoch decay spadne do Neutrálneho, ak hráč nič neurobí; je to „pozdrav“, nie výhoda) |
 | 11 | Ukazovať v termináli reputáciu ostatných hráčov skupiny? | áno (trust-based co-op; pomáha pochopiť podiel skupiny) |
 | 12 | Pokuta ako cesta späť (pixely → body, najviac na −99) už vo v0.5? | v0.5+ (hneď po jadre); bez nej je cesta späť iba decay a zmluvy, čo pri Úhlavnom trvá dlho |
 | 13 | Poradie: implementovať po in-game teste zmlúv (02)? | áno; zmluvy dodajú najsilnejší kladný zdroj a `contrib_uuid` treba pridať tak či tak |
+
+---
+
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–13) prijaté. Riadky forku prečíslované na F23/F24 (F17–F22 patria elektrickej sieti, `docs/power-grid-pipes.md`).
 
 ---
 
@@ -593,10 +597,10 @@ Test riadkov: F17 gtest na zostavenie eventu + in-game zabitie mierumilovného N
 
 ## Status
 
-- **Verzia**: v1 draft
+- **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
 - **Fáza**: Design (v0.5 rez + náčrt v0.5+ až v2.0+), bez kódu
 - **Cieľová release**: v0.5, po in-game teste zmlúv na dodávky (02) a hlavnej slučky (brzda z `CLAUDE.md`)
-- **Závislosti**: FIS (sféry, vojny, blokády), TradeReport + F13, zmluvy (`contrib_uuid`), bounty (frakčné zákazky), F12 (v0.5+), universe host (F2), zrkadlo (F4), Event Log, merchant hook + F1; voliteľne F17/F18 (sekcia 10)
+- **Závislosti**: FIS (sféry, vojny, blokády), TradeReport + F13, zmluvy (`contrib_uuid`), bounty (frakčné zákazky), F12 (v0.5+), universe host (F2), zrkadlo (F4), Event Log, merchant hook + F1; voliteľne F23/F24 (sekcia 10)
 - **Predpoklady na overenie v hre**: P1 `world.entityUniqueId(args.sourceId)` vráti uuid hráča v interakcii obchodníka na serveri; P2 obchodník (NPC aj objekt) vie namiesto obchodu vrátiť popup / rádio správu
 - **Súvisiace docs**: `docs/roadmap.md` (05, top 2), `docs/influence-system.md`, `docs/economy-system.md`, `docs/player-trade-loop.md`, `docs/delivery-contracts.md`, `docs/bounty-integration.md`, `docs/bosses.md`, `docs/raids.md`, `docs/gang-networks.md`, `docs/event-log.md`, `docs/coop-mirror.md`, `docs/terminal-ui.md`, `docs/engine-fork.md`, `docs/planned-features-analysis.md`

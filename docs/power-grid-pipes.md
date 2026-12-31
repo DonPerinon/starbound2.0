@@ -638,7 +638,7 @@ Dôvod poradia: elektrina je základ pre všetko ostatné a je jediná, ktorá r
 
 ---
 
-## 14. Návrh riadkov pre `docs/engine-fork.md` sekciu 3 (draft, needitované)
+## 14. Návrh riadkov pre `docs/engine-fork.md` sekciu 3 (zapísané do engine-fork.md 2026-12-31)
 
 | # | Funkcia | Prečo Lua nestačí | Náročnosť (odhad) | Upstream |
 |---|---|---|---|---|
@@ -684,6 +684,10 @@ Dôvod poradia: elektrina je základ pre všetko ostatné a je jediná, ktorá r
 
 ---
 
+**Rozhodnutie autora 2026-12-31:** všetky navrhnuté odpovede (1–14) prijaté. Riadky F17–F22 zapísané do `docs/engine-fork.md` sekcie 3 ako plánované.
+
+---
+
 ## 17. Test plan
 
 ### 17.1 Meranie G0 (fork build, autor)
@@ -720,5 +724,5 @@ Dôvod poradia: elektrina je základ pre všetko ostatné a je jediná, ktorá r
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-31
-- **Stav**: návrh, bez kódu; čaká na odpovede autora (sekcia 16) a meranie G0
+- **Stav**: návrh schválený (otázky rozhodnuté 2026-12-31), bez kódu; ďalší krok meranie G0
 - **Závislosti**: holding (`docs/raids.md`), 13 Colony Demand (bez vlastného docu), denník udalostí (v0.5), F4 zrkadlo, F12 cesta world → universe; riadky F17–F22 čakajú na zápis do `docs/engine-fork.md` po schválení

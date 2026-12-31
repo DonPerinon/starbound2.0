@@ -90,7 +90,10 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Nápad | Feature | Verzia | Poznámka |
 |---|---|---|---|
 | Zmluvy na dodávky (stanica v nedostatku vypíše zákazku, dopad na cenu aj frakciu) | 02 Dynamic Contract Board | v0.5 | top 1, návrh `docs/delivery-contracts.md` |
-| Reputácia u frakcie s čitateľným dôvodom (zľavy, clo, odmietnutie) | 05 Faction Standing & Perks | v0.5 | top 2 |
+| Reputácia u frakcie s čitateľným dôvodom (zľavy, clo, odmietnutie) | 05 Faction Standing & Perks | v0.5 | top 2, návrh `docs/faction-reputation.md` (schválený 2026-12-31) |
+| Elektrická sieť v engine (priority, výpadky, panel siete), väzba na ceny paliva | 28 Power Grid | v1.0 | najprv meranie G0; návrh `docs/power-grid-pipes.md` (schválený 2026-12-31) |
+| Silové polia (obrana proti nájazdom), neskôr kopule | 29 Force Fields | v1.0 / v2.0 | `docs/power-grid-pipes.md` 8 |
+| Fluidné potrubia a pokročilá teraformácia (stav planéty: atmosféra, teplota, voda) | 30 Pipes & Terraforming | v2.0+ | `docs/power-grid-pipes.md` 6–7 |
 | Graf ceny v termináli s udalosťami na osi | 04 Price History Ticker | v0.5 | top 3 |
 | Informácie ako tovar, ceny vzdialených staníc zastarávajú | 22 Market Intel Beacons | v0.5 | |
 | Výroba FU v trhu (ruda → tyč → zbroj) | 20 Industrial Chains | v0.5 | |
