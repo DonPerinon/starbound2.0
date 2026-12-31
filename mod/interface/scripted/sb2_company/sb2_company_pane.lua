@@ -146,7 +146,7 @@ local function money(kind, account)
   local n = amount()
   if n == nil or n < 1 then return status(errorText("bad_amount")) end
   local ok, why
-  if kind == "deposit" then ok, why = client:deposit(account, n, who()) else ok, why = client:withdraw(account, n, who()) end
+  if kind == "deposit" then ok, why = client:deposit(account, n, who(), reply) else ok, why = client:withdraw(account, n, who(), reply) end
   status(ok and T("company.sent") or errorText(why))
   render()
 end
@@ -304,7 +304,10 @@ function update(dt)
     elseif ev.type == "refunded" then status(T("company.refunded", sb2_company_view.px(ev.amount), errorText(ev.reason)))
     elseif ev.type == "refused" then status(errorText(ev.reason))
     elseif ev.type == "held" then status(errorText("wallet_cap"))
-    elseif ev.type == "retry" then status(T("company.retry")) end
+    elseif ev.type == "retry" then
+      if ev.reason == "wrong_universe" or ev.reason == "stale" then status(errorText(ev.reason))
+      else status(T("company.retry")) end
+    end
     if pending == nil and ev.type ~= "retry" and ui.view ~= "ledger" then requestStatus() end
   end
   if pending == nil or not pending:finished() then return end

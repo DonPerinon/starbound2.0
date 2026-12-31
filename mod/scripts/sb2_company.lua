@@ -8,6 +8,7 @@
 -- STABLE API pre ine moduly (`state` = tabulka zo sb2_company_host:getState(), iba citat):
 --   sb2_company.exists(state) -> bool          firma je zalozena (aj spiaca)
 --   sb2_company.id(state) -> "@co"             konstanta (aj sb2_company.ID), kluc v tabulke vplyvu
+--   sb2_company.realId(state) -> "co_<n>"|nil  identita konkretnej firmy (po zruseni a zalozeni ina)
 --   sb2_company.name(state) -> string|nil
 --   sb2_company.members(state) -> { uuid, ... } zoradene podla uuid; prazdny zoznam bez firmy
 --   sb2_company.isMember(state, uuid) -> bool
@@ -134,6 +135,10 @@ end
 
 function sb2_company.exists(state) return type(state) == "table" and type(state.company) == "table" end
 function sb2_company.id(_) return sb2_company.ID end
+function sb2_company.realId(state)
+  if not sb2_company.exists(state) then return nil end
+  return state.company.id
+end
 function sb2_company.name(state)
   if not sb2_company.exists(state) then return nil end
   return state.company.name
@@ -187,7 +192,9 @@ end
 
 local function _ring(list, entry, max)
   list[#list + 1] = entry
-  while #list > max do table.remove(list, 1) end
+  local trimmed = false
+  while #list > max do table.remove(list, 1); trimmed = true end
+  return trimmed
 end
 
 local function _find(list, id)
@@ -486,6 +493,27 @@ local function _alert(st, env, name, amount, before)
   _event(env, "company.withdraw_large", { player = name, px = amount, pct = pct })
 end
 
+-- typ riadku knihy, ktorym sa prijata operacia zapise
+local ROW_TYPE = { deposit = "deposit", withdraw = "withdraw", transfer = "transfer_out", adjust = "adjust" }
+
+-- Internal: operacia najdena iba v knihe (ring ju uz zabudol) -> duplicate | op_conflict
+local function _booked(st, actor, args, kind, rows)
+  local from, to = args.account, nil
+  if kind == "transfer" then from, to = args.from, args.to end
+  if from == "mine" then from = "m:" .. actor.uuid end
+  if to == "mine" then to = "m:" .. actor.uuid end
+  local main, other = nil, to == nil
+  for i = 1, #rows do
+    if rows[i].t == ROW_TYPE[kind] then main = rows[i] end
+    if rows[i].t == "transfer_in" and rows[i].acct == to then other = true end
+  end
+  local px = (kind == "withdraw" or kind == "transfer") and -args.amount or args.amount
+  if main == nil or not other or main.a ~= actor.uuid or main.px ~= px or main.acct ~= from then
+    return _no("op_conflict")
+  end
+  return { ok = true, result = "duplicate", known = true, amount = args.amount, bal = st.balances[main.acct] or 0 }
+end
+
 -- Internal
 -- Dedupe podla op_id PRED akoukolvek kontrolou clenstva: opakovana ziadost prijateho vkladu po odchode clena
 -- musi dostat "duplicate", nie odmietnutie (inak by klient pixely vratil a firma by ich mala tiez).
@@ -498,13 +526,24 @@ local function _operation(st, cfg, actor, args, env, kind, fn)
   local old = _find(st.ops, args.op_id)
   if old ~= nil then
     if old.u ~= actor.uuid or old.k ~= kind or old.px ~= args.amount or old.a ~= acct_arg then return _no("op_conflict") end
-    if old.r ~= "accepted" then return _no(old.r) end
-    return { ok = true, result = "duplicate", amount = old.px, bal = st.balances[old.acct or ""] or 0 }
+    if old.r ~= "accepted" then return { ok = false, reason = old.r, known = true } end
+    return { ok = true, result = "duplicate", known = true, amount = old.px, bal = st.balances[old.acct or ""] or 0 }
+  end
+  -- ring uz niekedy orezal stare zaznamy: prijata operacia ostava v knihe pod ref = op_id
+  if st.ops_trimmed or #st.ops >= cfg.treasury.op_ring then
+    local since = _int(args.since) and args.since or nil
+    local rows, conclusive = sb2_company_ledger.findRef(st.ledger, env.load, args.op_id, since)
+    if rows[1] ~= nil then return _booked(st, actor, args, kind, rows) end
+    -- opakuju sa iba vklady a vybery (outbox); ked uz sa neda overit, nezauctuje sa (oprava: adjust)
+    if not conclusive and (kind == "deposit" or kind == "withdraw") then return _no("stale") end
   end
   local reply, acct = fn()
-  if reply.ok or sb2_company.FINAL_REASONS[reply.reason] then
-    _ring(st.ops, { id = args.op_id, u = actor.uuid, k = kind, px = args.amount, a = acct_arg, acct = acct,
-      r = reply.ok and "accepted" or reply.reason }, cfg.treasury.op_ring)
+  -- odmietnutie zaznamu bez oznacenia vesmiru (legacy) sa nepamata: klient mu veri iba z povodneho hosta
+  if reply.ok or (sb2_company.FINAL_REASONS[reply.reason] and args.legacy ~= true) then
+    if _ring(st.ops, { id = args.op_id, u = actor.uuid, k = kind, px = args.amount, a = acct_arg, acct = acct,
+        r = reply.ok and "accepted" or reply.reason }, cfg.treasury.op_ring) then
+      st.ops_trimmed = true
+    end
   end
   return reply
 end

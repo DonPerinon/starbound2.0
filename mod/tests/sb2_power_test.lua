@@ -173,6 +173,7 @@ local function fakeCompany(founded)
   local api = {
     exists = function(s) return s.founded == true end,
     id = function() return CO end,
+    realId = function(s) return s.id or "co_1" end,
     name = function() return "Stardust" end,
     members = function() return { "uA", "uB" } end,
     isMember = function(_, uuid) return members[uuid] == true end,
@@ -385,6 +386,39 @@ t.check(ext.reports[1].influence_deltas[1].delta == -cfg.influence.neglect, "orp
 p4:afterFaction(9, u4, f4)
 t.check(f4.power_owned == nil and next(p4.state.stations) == nil, "dissolved company releases its stations")
 
+-- review: dissolve and found again within one economy day: nothing is inherited
+do
+  local u7, f7 = world()
+  local api7, company7 = fakeCompany(true)
+  local p7 = newPower({ api = api7, company = company7 })
+  p7.state.company_id, p7.state.tier = "co_1", "firm"
+  p7.state.stations.st1 = { owned_since = 1, consolidated_until = 6, unpaid = true }
+  p7.state.today.invest.st1 = { pct = 0.02, px = 100 }
+  f7.influence.st1 = { apex = 0.3, [CO] = 0.6 }
+  fstate.setPowerOwned(f7, "st1", true)
+  company7.state.id = "co_2"
+  p7:beforeFaction(9, u7, f7)
+  t.check(p7.state.company_id == "co_2" and (p7.state.stations.st1 or {}).owned_since == nil
+    and (p7.state.stations.st1 or {}).unpaid == nil and p7.state.tier == "guild"
+    and f7.power_owned == nil and next(p7.state.today.invest) == nil, "new company inherits no territory")
+  -- v1 -> v2: "@co" sa raz prevezme, stanice ostanu
+  local old = pstate.new(CO)
+  old.schema_version = 1
+  old.stations.st1 = { owned_since = 1, lead_days = 0, loss_days = 0 }
+  local bk = storage.newMemoryBackend()
+  bk.save(pstate.KEY, old)
+  local p8 = newPower({ inner = bk, api = api7, company = company7 })
+  t.check(p8:isEnabled() and p8.state.schema_version == 2 and p8.state.company_id == nil, "v1 state migrated")
+  local u8, f8 = world()
+  p8:beforeFaction(9, u8, f8)
+  t.check(p8.state.company_id == "co_2" and p8.state.stations.st1.owned_since == 1, "current company adopts it once")
+  -- dissolved before the adoption: the stations are still released
+  local p9 = newPower({ inner = bk, api = api7, company = company7 })
+  company7.state.founded = false
+  p9:afterFaction(9, u8, f8)
+  t.check(next(p9.state.stations) == nil, "migrated state of a dissolved company is released")
+end
+
 -- fail closed
 local broken_inner = storage.newMemoryBackend()
 broken_inner.save(pstate.KEY, { schema_version = 9 })
@@ -423,7 +457,6 @@ do
   t.check(ch:getState().balances.pool == 50000 - first.px, "replay charges nothing")
   -- denny prijem z drzanej stanice
   pr.state.stations.st1 = { owned_since = 1, consolidated_until = 6 }
-  pr.state.company_id = CO
   fr.influence.st1 = { [CO] = 0.6 }
   fstate.setPowerOwned(fr, "st1", true)
   local pool = ch:getState().balances.pool
