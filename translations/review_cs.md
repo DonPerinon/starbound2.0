@@ -27,6 +27,9 @@ Rozhodnuté pojmy sa presúvajú do `glossary_cs.md` (sekcia „Dohodnuté pojmy
 | 17 | Floran v množnom čísle | Floranové aj „Floran jsou“ | **Floranové** (okrem lámanej reči Floranov) |
 | 18 | Kapitán (oslovenie hráča) | Kapitán aj kapitán | **kapitáne** malým, ak nie je na začiatku vety |
 | 25 | Rim (okrajové oblasti) | Rim aj Okraj (mix) | zjednotiť na **Okraj** / nechať **Rim** |
+| 26 | Názvy techov (Phase Sprint, Flutter Jump vs Power Jump, Defense Matrix) | mix: Phase Sprint / Flutter Jump / Air Blink / Zero Burst po anglicky, Silný skok / Obrněná koule / Obranná matrice / Dash s píkou po česky | nechať / **všetky po anglicky** / všetky preložiť |
+| 27 | Caketop, Cupcaketop (poptopy) | príšery Dortohlav / Košíčkohlav, predmety „Maska Caketop“; ostatné varianty (Shocktop...) po anglicky | **nechať Caketop** / Dortohlav všade |
+| 28 | Toxin Thirds (meno príšery) | Toxin Thirds | nechať / Toxinová třetina |
 | 19 | S.A.I.L. rod | mix ženského a mužského rodu | vyber jeden: **mužský** (lodní systém) / ženský |
 
 ## Slovné hračky, ktoré sa stratili

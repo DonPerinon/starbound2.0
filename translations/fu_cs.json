@@ -18936,7 +18936,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/matMods/18/description": {
-   "cs": "Hlína.",
+   "cs": "Jíl.",
    "en": "Clay.",
    "status": "draft"
   },
@@ -19006,7 +19006,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/matMods/30/description": {
-   "cs": "Hnusná, hnědá tráva.",
+   "cs": "Hnusná, zatracená tráva.",
    "en": "Gross, hecky grass.",
    "status": "draft"
   },
@@ -19336,7 +19336,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_matmodplacer/fu_matmodplacer.config|/matMods/90/description": {
-   "cs": "Syrový nocxium. K položení vyžaduje nocxiovou rudu.",
+   "cs": "Syrové nocxium. K položení vyžaduje nocxiovou rudu.",
    "en": "Raw nocxium. Requires nocxium ore to place.",
    "status": "draft"
   },
@@ -19386,7 +19386,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_planetcockpit/fu_planetcockpit.config|/gui/disabledLabel/value": {
-   "cs": "NELZE SE SPOJIT SE S.A.I.L",
+   "cs": "NELZE SE SPOJIT S S.A.I.L",
    "en": "CAN'T CONNECT TO S.A.I.L",
    "status": "draft"
   },
@@ -19436,7 +19436,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable.config|/gui/btnUpgrade/caption": {
-   "cs": "Vylepšení",
+   "cs": "Vylepšit",
    "en": "Upgrade",
    "status": "draft"
   },
@@ -19456,7 +19456,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable.config|/gui/upgradeTargetLabel/value": {
-   "cs": "Komu:",
+   "cs": "Na:",
    "en": "To: ",
    "status": "draft"
   },
@@ -19481,7 +19481,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/btnUpgrade/caption": {
-   "cs": "Vylepšení",
+   "cs": "Vylepšit",
    "en": "Upgrade",
    "status": "draft"
   },
@@ -19501,7 +19501,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/upgradeTargetLabel/value": {
-   "cs": "Komu:",
+   "cs": "Na:",
    "en": "To: ",
    "status": "draft"
   },
@@ -19521,12 +19521,12 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable2.config|/gui/windowtitle/title": {
-   "cs": "Kelímek Precursorů",
+   "cs": "Precursorský tyglík",
    "en": " Precursor Crucible",
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/btnUpgrade/caption": {
-   "cs": "Vylepšení",
+   "cs": "Vylepšit",
    "en": "Upgrade",
    "status": "draft"
   },
@@ -19546,7 +19546,7 @@
    "status": "draft"
   },
   "/interface/scripted/fu_upgradetable/fu_upgradetable3.config|/gui/upgradeTargetLabel/value": {
-   "cs": "Komu:",
+   "cs": "Na:",
    "en": "To: ",
    "status": "draft"
   },
@@ -19976,7 +19976,7 @@
    "status": "draft"
   },
   "/interface/scripted/statWindow/statWindow.config|/gui/expandButton8Label/value": {
-   "cs": "Vylepšení",
+   "cs": "Vylepšit",
    "en": "Upgrade",
    "status": "draft"
   },
@@ -21811,7 +21811,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/boozekit.config|/paneLayout/windowtitle/subtitle": {
-   "cs": "Tvá vlastní domácí pálenice",
+   "cs": "Tvůj vlastní domácí pivovar",
    "en": "Your very own homebrewing kit.",
    "status": "draft"
   },
@@ -22841,7 +22841,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/fufoodshopfloran.config|/paneLayout/lblSubTitle/value": {
-   "cs": " Čerstvééé masssso!",
+   "cs": " Berte čersstvé masssso!",
    "en": " Getss fressh meatss!",
    "status": "draft"
   },
@@ -23856,7 +23856,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/samplingarray2.config|/paneLayout/windowtitle/title": {
-   "cs": "  HMOTOVÝ SESTAVOVAČ",
+   "cs": "  SESTAVOVAČ HMOTY",
    "en": "  MATTER ASSEMBLER",
    "status": "draft"
   },
@@ -36716,7 +36716,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/aetheriumassaultrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -36731,7 +36731,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/aetheriumpistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -36756,7 +36756,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/aetheriumshotgun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -36771,7 +36771,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/aetheriumsniperrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -37161,7 +37161,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/corerifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -37451,7 +37451,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/densiniumrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -37466,7 +37466,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/densiniumshotgun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -37631,7 +37631,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/energyassault.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -37656,7 +37656,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/energyassaultunique.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38261,7 +38261,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/furainbowgun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38321,7 +38321,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/furepairgun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38461,7 +38461,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/fuvaporizer.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38516,7 +38516,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/gravitongun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38531,7 +38531,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/gravitonpistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38546,7 +38546,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/gravitonpistolunique.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38651,7 +38651,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/ionrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38701,7 +38701,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/isn_magmavulcan.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38716,7 +38716,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/isogensemiautopistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38741,7 +38741,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/k3rifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38766,7 +38766,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/kirhos/kirhospistol/kirhospistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -38836,7 +38836,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/lasrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39011,7 +39011,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/mechgun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39026,7 +39026,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/mechpistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39041,7 +39041,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/mineralcannon.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39056,7 +39056,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/mineralcannonadv.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39071,7 +39071,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/mineralcannonadv2.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39086,7 +39086,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/mineralpistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39226,7 +39226,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/murdermanipulator.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39251,7 +39251,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/murdermanipulator2.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39371,7 +39371,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/peglaci/cripplermachinegun/chargemachinegun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39781,7 +39781,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/precursorcannon.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -39816,7 +39816,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/protogun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -40866,7 +40866,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/tentabane.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41116,7 +41116,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/theblackmarket/sentryguns/mobiusrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41136,7 +41136,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/theblackmarket/sentryguns/mobiusrifle2.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41396,7 +41396,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/xithriciteassaultrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41411,7 +41411,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/xithricitepistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41426,7 +41426,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/xithriciterocketlauncher.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41441,7 +41441,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/xithriciteshotgun.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41456,7 +41456,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/xithricitesmg.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41471,7 +41471,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/xithricitesniper.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41501,7 +41501,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/zerchesiumassaultrifle.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41516,7 +41516,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/zerchesiumpistol.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -41556,7 +41556,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/zerchesiumsmg.activeitem|/weaponType": {
-   "cs": "Energie",
+   "cs": "Energetická",
    "en": "Energy",
    "status": "draft"
   },
@@ -51376,7 +51376,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/biooozeprotection.augment|/augment/displayName": {
-   "cs": "Štít z biobahna",
+   "cs": "Štít proti bio-slizu",
    "en": "Bio-Ooze Shield",
    "status": "draft"
   },
@@ -51406,7 +51406,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/coldImmunity.augment|/augment/displayName": {
-   "cs": "Chladový štít I",
+   "cs": "Štít proti chladu I",
    "en": "Cold Shield I",
    "status": "draft"
   },
@@ -51416,12 +51416,12 @@
    "status": "draft"
   },
   "/items/augments/back/environment/coldImmunity.augment|/shortdescription": {
-   "cs": "Chladový štít I",
+   "cs": "Štít proti chladu I",
    "en": "Cold Shield I",
    "status": "draft"
   },
   "/items/augments/back/environment/coldImmunity2.augment|/augment/displayName": {
-   "cs": "Chladový štít II",
+   "cs": "Štít proti chladu II",
    "en": "Cold Shield II",
    "status": "draft"
   },
@@ -51431,12 +51431,12 @@
    "status": "draft"
   },
   "/items/augments/back/environment/coldImmunity2.augment|/shortdescription": {
-   "cs": "Chladový štít II",
+   "cs": "Štít proti chladu II",
    "en": "Cold Shield II",
    "status": "draft"
   },
   "/items/augments/back/environment/cosmic.augment|/augment/displayName": {
-   "cs": "Odolnost proti kosmu I",
+   "cs": "Kosmická odolnost I",
    "en": "Cosmic Resist I",
    "status": "draft"
   },
@@ -51446,12 +51446,12 @@
    "status": "draft"
   },
   "/items/augments/back/environment/cosmic.augment|/shortdescription": {
-   "cs": "Odolnost proti kosmu I",
+   "cs": "Kosmická odolnost I",
    "en": "Cosmic Resist I",
    "status": "draft"
   },
   "/items/augments/back/environment/cosmic2.augment|/augment/displayName": {
-   "cs": "Odolnost proti kosmu II",
+   "cs": "Kosmická odolnost II",
    "en": "Cosmic Resist II",
    "status": "draft"
   },
@@ -51461,12 +51461,12 @@
    "status": "draft"
   },
   "/items/augments/back/environment/cosmic2.augment|/shortdescription": {
-   "cs": "Odolnost proti kosmu II",
+   "cs": "Kosmická odolnost II",
    "en": "Cosmic Resist II",
    "status": "draft"
   },
   "/items/augments/back/environment/cosmic3.augment|/augment/displayName": {
-   "cs": "Odolnost proti kosmu III",
+   "cs": "Kosmická odolnost III",
    "en": "Cosmic Resist III",
    "status": "draft"
   },
@@ -51476,7 +51476,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/cosmic3.augment|/shortdescription": {
-   "cs": "Odolnost proti kosmu III",
+   "cs": "Kosmická odolnost III",
    "en": "Cosmic Resist III",
    "status": "draft"
   },
@@ -51541,7 +51541,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/ghostimmunity.augment|/augment/displayName": {
-   "cs": "Duchovní štít",
+   "cs": "Štít proti duchům",
    "en": "Ghost Shield",
    "status": "draft"
   },
@@ -51631,7 +51631,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/poisonimmunity.augment|/augment/displayName": {
-   "cs": "Jedový štít",
+   "cs": "Štít proti jedu",
    "en": "Poison Shield",
    "status": "draft"
   },
@@ -51641,7 +51641,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/poisonimmunity.augment|/shortdescription": {
-   "cs": "Jedový štít",
+   "cs": "Štít proti jedu",
    "en": "Poison Shield",
    "status": "draft"
   },
@@ -51661,7 +51661,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/radImmunity.augment|/augment/displayName": {
-   "cs": "Radiační štít I",
+   "cs": "Štít proti záření I",
    "en": "Radiation Shield I",
    "status": "draft"
   },
@@ -51671,12 +51671,12 @@
    "status": "draft"
   },
   "/items/augments/back/environment/radImmunity.augment|/shortdescription": {
-   "cs": "Radiační štít I",
+   "cs": "Štít proti záření I",
    "en": "Radiation Shield I",
    "status": "draft"
   },
   "/items/augments/back/environment/radImmunity2.augment|/augment/displayName": {
-   "cs": "Radiační štít II",
+   "cs": "Štít proti záření II",
    "en": "Radiation Shield II",
    "status": "draft"
   },
@@ -51686,7 +51686,7 @@
    "status": "draft"
   },
   "/items/augments/back/environment/radImmunity2.augment|/shortdescription": {
-   "cs": "Radiační štít II",
+   "cs": "Štít proti záření II",
    "en": "Radiation Shield II",
    "status": "draft"
   },
@@ -52381,7 +52381,7 @@
    "status": "draft"
   },
   "/items/augments/back/resistances/poisonresistance.augment|/augment/displayName": {
-   "cs": "Jedovatá bariéra",
+   "cs": "Protijedová bariéra",
    "en": "Poison Barrier",
    "status": "draft"
   },
@@ -52396,7 +52396,7 @@
    "status": "draft"
   },
   "/items/augments/back/resistances/radioactiveresistance.augment|/augment/displayName": {
-   "cs": "Radioaktivní bariéra",
+   "cs": "Bariéra proti záření",
    "en": "Radioactive Barrier",
    "status": "draft"
   },
@@ -52406,7 +52406,7 @@
    "status": "draft"
   },
   "/items/augments/back/resistances/radioactiveresistance.augment|/shortdescription": {
-   "cs": "Radioaktivní bariéra",
+   "cs": "Bariéra proti záření",
    "en": "Radioactive Barrier",
    "status": "draft"
   },
@@ -52441,7 +52441,7 @@
    "status": "draft"
   },
   "/items/augments/extragravityaugment.augment|/augment/displayName": {
-   "cs": "Závětří",
+   "cs": "Slipstream",
    "en": "Slipstream",
    "status": "draft"
   },
@@ -52471,7 +52471,7 @@
    "status": "draft"
   },
   "/items/augments/extraspringaugment.augment|/augment/displayName": {
-   "cs": "Jaro",
+   "cs": "Pružina",
    "en": "Spring",
    "status": "draft"
   },
@@ -53001,7 +53001,7 @@
    "status": "draft"
   },
   "/items/augments/quest/erchiusartifact.augment|/augment/displayName": {
-   "cs": "Střep Erchia",
+   "cs": "Erchiový střep",
    "en": "Erchius Shard",
    "status": "draft"
   },
@@ -53031,7 +53031,7 @@
    "status": "draft"
   },
   "/items/augments/quest/fleamarketspecial.augment|/augment/displayName": {
-   "cs": "Bleší trh speciál",
+   "cs": "Speciál z blešího trhu",
    "en": "Flea Market Special",
    "status": "draft"
   },
@@ -53216,12 +53216,12 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/artifactElderResearched": {
-   "cs": "^cyan;Zkoumaný artefakt^reset;",
+   "cs": "^cyan;Prozkoumaný artefakt^reset;",
    "en": "^cyan;Researched Artifact^reset;",
    "status": "draft"
   },
   "/items/categories.config|/labels/artifactResearched": {
-   "cs": "^cyan;Zkoumaný artefakt^reset;",
+   "cs": "^cyan;Prozkoumaný artefakt^reset;",
    "en": "^cyan;Researched Artifact^reset;",
    "status": "draft"
   },
@@ -53231,7 +53231,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/bugResearched": {
-   "cs": "^cyan;Zkoumaný hmyz^reset;",
+   "cs": "^cyan;Prozkoumaný hmyz^reset;",
    "en": "^cyan;Researched Insect^reset;",
    "status": "draft"
   },
@@ -53261,7 +53261,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/elder": {
-   "cs": "Starší",
+   "cs": "Elder",
    "en": "Elder",
    "status": "draft"
   },
@@ -53276,7 +53276,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/fossilResearched": {
-   "cs": "^cyan;Zkoumaná zkamenělina^reset;",
+   "cs": "^cyan;Prozkoumaná zkamenělina^reset;",
    "en": "^cyan;Researched Fossil^reset;",
    "status": "draft"
   },
@@ -53286,7 +53286,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/geodeResearched": {
-   "cs": "^cyan;Zkoumaná geoda^reset;",
+   "cs": "^cyan;Prozkoumaná geoda^reset;",
    "en": "^cyan;Researched Geode^reset;",
    "status": "draft"
   },
@@ -53316,7 +53316,7 @@
    "status": "draft"
   },
   "/items/categories.config|/labels/lance": {
-   "cs": "Kopí",
+   "cs": "Píka",
    "en": "Lance",
    "status": "draft"
   },
@@ -63776,12 +63776,12 @@
    "status": "draft"
   },
   "/items/materials/aenplatform.matitem|/florandescription": {
-   "cs": "Jssednoduché dřevěné plošinysss.",
+   "cs": "Prosssté dřevěné plošinysss.",
    "en": "Ssimple wood platformsss.",
    "status": "draft"
   },
   "/items/materials/aenplatform.matitem|/glitchdescription": {
-   "cs": "Povědomé. Tohle je obyčejná dřevěná plošina.",
+   "cs": "Povědomě. Tohle je obyčejná dřevěná plošina.",
    "en": "Familiar. This is a basic wood platform.",
    "status": "draft"
   },
@@ -65526,7 +65526,7 @@
    "status": "draft"
   },
   "/items/materials/fuaccentedwoodwall.matitem|/florandescription": {
-   "cs": "Podivné panely s obrazovkousss.",
+   "cs": "Podivné zássstěnové panelysss.",
    "en": "Sstrange screen panelss.",
    "status": "draft"
   },
@@ -65536,7 +65536,7 @@
    "status": "draft"
   },
   "/items/materials/fuaccentedwoodwall.matitem|/novakiddescription": {
-   "cs": "Parádně vypadajícej panel s obrazovkou.",
+   "cs": "Parádně vypadajícej zástěnovej panel.",
    "en": "A fancy lookin' screen panel.",
    "status": "draft"
   },
@@ -72291,7 +72291,7 @@
    "status": "draft"
   },
   "/items/tools/inspectiontool/scantoolproto.inspectiontool|/outOfRangeText/glitch/1": {
-   "cs": "Zmateně. Nezdá se, že bych získal údaje; možná bych se měl přiblížit.",
+   "cs": "Zmateně. Nedaří se mi získat údaje; možná bych se měl přiblížit.",
    "en": "Puzzled. I cannot seem to get a reading; perhaps I should get closer.",
    "status": "draft"
   },
@@ -73186,7 +73186,7 @@
    "status": "draft"
   },
   "/monsters/crawlers/fumechspiderultra/fumechspiderultra.monstertype|/description": {
-   "cs": "Připravená ničit.",
+   "cs": "Připravený ničit.",
    "en": "Ready to annihilate.",
    "status": "draft"
   },
@@ -73356,7 +73356,7 @@
    "status": "draft"
   },
   "/monsters/critter/fufireball/fufireball.monstertype|/description": {
-   "cs": "Nesnáší Iceballery. Navzájem.",
+   "cs": "Nesnáší ledové koule. Navzájem.",
    "en": "Hates Iceballers. It's mutual.",
    "status": "draft"
   },
@@ -73436,7 +73436,7 @@
    "status": "draft"
   },
   "/monsters/critter/fusnowball/fusnowball.monstertype|/description": {
-   "cs": "Jejich nenávist k Ohňovým koulím nemá obdoby.",
+   "cs": "Jejich nenávist k ohnivým koulím nemá obdoby.",
    "en": "Their loathing of the Fireballs is unmatched.",
    "status": "draft"
   },
@@ -73541,7 +73541,7 @@
    "status": "draft"
   },
   "/monsters/critter/mcm/fuduckcritter/fuduckcritter.monstertype|/shortdescription": {
-   "cs": "Dřep",
+   "cs": "Kachna",
    "en": "Duck",
    "status": "draft"
   },
@@ -73681,7 +73681,7 @@
    "status": "draft"
   },
   "/monsters/critter/mcm/furoadrunnercritter/furoadrunnercritter.monstertype|/shortdescription": {
-   "cs": "Kukačka",
+   "cs": "Kukačka kohoutí",
    "en": "Roadrunner",
    "status": "draft"
   },
@@ -73716,7 +73716,7 @@
    "status": "draft"
   },
   "/monsters/critter/mcm/fuspidercritter/fuspidercritter.monstertype|/description": {
-   "cs": "Drobný hnědý brouk, který nemá síť, ale dokáže skákat na krátké vzdálenosti.",
+   "cs": "Drobná hnědá havěť, která nemá pavučinu, ale dokáže skákat na krátké vzdálenosti.",
    "en": "A tiny brown bug that lacks a web but can leap short distances.",
    "status": "draft"
   },
@@ -73766,7 +73766,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/doll/doll.monstertype|/description": {
-   "cs": "Posedlé zlým duchem",
+   "cs": "Posedlá zlým duchem",
    "en": "Possessed by an evil spirit",
    "status": "draft"
   },
@@ -73776,7 +73776,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/doll/doll2.monstertype|/description": {
-   "cs": "Posedlé zlým duchem",
+   "cs": "Posedlá zlým duchem",
    "en": "Possessed by an evil spirit",
    "status": "draft"
   },
@@ -73846,7 +73846,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/starspawns/starspawn/starspawn.monstertype|/description": {
-   "cs": "Prastaré, vyzařuje zlobu.",
+   "cs": "Prastarý a vyzařuje zlobu.",
    "en": "Ancient, and emanating malice.",
    "status": "draft"
   },
@@ -73856,7 +73856,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/starspawns/starspawn2/starspawn2.monstertype|/description": {
-   "cs": "Prastaré, vyzařuje zlobu.",
+   "cs": "Prastarý a vyzařuje zlobu.",
    "en": "Ancient, and emanating malice.",
    "status": "draft"
   },
@@ -73866,7 +73866,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/starspawns/starspawn3/starspawn3.monstertype|/description": {
-   "cs": "Prastaré, vyzařuje zlobu.",
+   "cs": "Prastarý a vyzařuje zlobu.",
    "en": "Ancient, and emanating malice.",
    "status": "draft"
   },
@@ -73876,7 +73876,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/starspawns/starspawn4/starspawn4.monstertype|/description": {
-   "cs": "Prastaré, vyzařuje zlobu.",
+   "cs": "Prastarý a vyzařuje zlobu.",
    "en": "Ancient, and emanating malice.",
    "status": "draft"
   },
@@ -73886,12 +73886,12 @@
    "status": "draft"
   },
   "/monsters/dungeon/toyhorse/toyhorse.monstertype|/description": {
-   "cs": "Plné hračkářských rytířů.",
+   "cs": "Plný hračkových rytířů.",
    "en": "Filled with toy knights.",
    "status": "draft"
   },
   "/monsters/dungeon/toyhorse/toyhorse.monstertype|/shortdescription": {
-   "cs": "Hračkářský kůň",
+   "cs": "Hračkový kůň",
    "en": "Toy Horse",
    "status": "draft"
   },
@@ -73901,7 +73901,7 @@
    "status": "draft"
   },
   "/monsters/dungeon/toyknight/toyknight.monstertype|/shortdescription": {
-   "cs": "Hračkářský rytíř",
+   "cs": "Hračkový rytíř",
    "en": "Toy Knight",
    "status": "draft"
   },
@@ -74091,7 +74091,7 @@
    "status": "draft"
   },
   "/monsters/fish/clearjelly/clearjelly.monstertype|/description": {
-   "cs": "Nejspíš nebezpečné na dotek, přestože je neskutečně krásné.",
+   "cs": "Nejspíš nebezpečná na dotek, přestože je neskutečně krásná.",
    "en": "Likely unsafe to touch, despite its surreal beauty.",
    "status": "draft"
   },
@@ -74101,7 +74101,7 @@
    "status": "draft"
   },
   "/monsters/fish/deathjelly/deathjelly.monstertype|/description": {
-   "cs": "Šokující až šokuje. Nesahat.",
+   "cs": "Šokuje, až to šokuje. Nesahat.",
    "en": "Shockingly shocking. Do not touch.",
    "status": "draft"
   },
@@ -74111,7 +74111,7 @@
    "status": "draft"
   },
   "/monsters/fish/deathjelly/deathjellypeaceful.monstertype|/description": {
-   "cs": "Relativně neškodné.",
+   "cs": "Relativně neškodná.",
    "en": "Relatively harmless.",
    "status": "draft"
   },
@@ -74241,7 +74241,7 @@
    "status": "draft"
   },
   "/monsters/flyers/eyejellies/eyejellykingspawn/eyejellykingspawn.monstertype|/description": {
-   "cs": "Oko rosolovitého obra.",
+   "cs": "Oko rosolovitého behemota.",
    "en": "The eye of a gelatinous behemoth.",
    "status": "draft"
   },
@@ -74291,7 +74291,7 @@
    "status": "draft"
   },
   "/monsters/flyers/eyejellies/eyeslimekingspawn/eyeslimekingspawn.monstertype|/description": {
-   "cs": "Oko slizového obra.",
+   "cs": "Oko slizového behemota.",
    "en": "The eye of a slime behemoth.",
    "status": "draft"
   },
@@ -74741,7 +74741,7 @@
    "status": "draft"
   },
   "/monsters/flyers/sentryminidrone2/sentryminidrone2.monstertype|/description": {
-   "cs": "Rychlé, chráněné a spolehlivé.",
+   "cs": "Rychlý, chráněný a spolehlivý.",
    "en": "Swift, protected and reliable.",
    "status": "draft"
   },
@@ -74751,7 +74751,7 @@
    "status": "draft"
   },
   "/monsters/flyers/sentryminidrone2/sentryminidronemine.monstertype|/description": {
-   "cs": "Rychlé, chráněné a spolehlivé.",
+   "cs": "Rychlý, chráněný a spolehlivý.",
    "en": "Swift, protected and reliable.",
    "status": "draft"
   },
@@ -74761,7 +74761,7 @@
    "status": "draft"
   },
   "/monsters/flyers/sentryspawned/sentryspawned.monstertype|/description": {
-   "cs": "Rychlé, chráněné a spolehlivé.",
+   "cs": "Rychlý, chráněný a spolehlivý.",
    "en": "Swift, protected and reliable.",
    "status": "draft"
   },
@@ -74781,7 +74781,7 @@
    "status": "draft"
   },
   "/monsters/flyers/servitors/capturebot/servitorcapturebot.monstertype|/description": {
-   "cs": "Určeno k odchytu tvorů do pouzder pro mazlíčky",
+   "cs": "Určeno k odchytu tvorů do modulů pro mazlíčky",
    "en": "Designed to catch creatures in pet pods",
    "status": "draft"
   },
@@ -74906,7 +74906,7 @@
    "status": "draft"
   },
   "/monsters/flyers/skywhale/skywhale2.monstertype|/shortdescription": {
-   "cs": "Kosmický paprsek",
+   "cs": "Kosmický rejnok",
    "en": "Cosmic Ray",
    "status": "draft"
   },
@@ -74981,7 +74981,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/doomspirit/doomspirit.monstertype|/description": {
-   "cs": "Stínoví tvorové podobní duchům, kteří rádi vyčkávají na kořist ve tmě.",
+   "cs": "Stínoví tvorové podobní duchům, kteří rádi ve tmě stopují kořist.",
    "en": "Shadowy spirit-like beasts that love to stalk their prey in the dark.",
    "status": "draft"
   },
@@ -75056,7 +75056,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/wisperish/crisper/crisper.monstertype|/shortdescription": {
-   "cs": "Zásuvka na zeleninu",
+   "cs": "Crisper",
    "en": "Crisper",
    "status": "draft"
   },
@@ -75121,7 +75121,7 @@
    "status": "draft"
   },
   "/monsters/pandorasboxuniques/ghosts/pandorasboxerchit/pandorasboxerchit.monstertype|/description": {
-   "cs": "Pronásledovatel měsíčních návštěvníků. Neúnavně pronásleduje své cíle, dokud neodejdou.",
+   "cs": "Stopař měsíčních návštěvníků. Neúnavně pronásleduje své cíle, dokud neodejdou.",
    "en": "A stalker of moon visitors. They relentlessly pursue their targets until they leave.",
    "status": "draft"
   },
@@ -75191,7 +75191,7 @@
    "status": "draft"
   },
   "/monsters/pandorasboxuniques/walkers/pandorasboxcaketop/pandorasboxcupcaketop.monstertype|/description": {
-   "cs": "Cupcakoví tlouštíci se jen zřídka vzdalují od matky. V tomhle věku umí vyrábět jen cupcaky.",
+   "cs": "Košíčkohlavové se jen zřídka vzdalují od matky. V tomto věku umějí vyrábět jen košíčky.",
    "en": "Cupcaketops rarely stray from their mother. They can only produce cupcakes at this age.",
    "status": "draft"
   },
@@ -75201,7 +75201,7 @@
    "status": "draft"
   },
   "/monsters/pandorasboxuniques/walkers/pandorasboxcaketop/pandorasboxmamacaketop.monstertype|/description": {
-   "cs": "Maminy Caketops vychovávají další generaci roztomilých Caketopsů!",
+   "cs": "Mámy Dortohlavové vychovávají další generaci roztomilých Dortohlavů!",
    "en": "Mama Caketops rear up the next generation of adorable Caketops!",
    "status": "draft"
   },
@@ -75256,12 +75256,12 @@
    "status": "draft"
   },
   "/monsters/pandorasboxuniques/walkers/pandorasboxfleshgummi/pandorasboxfleshgummi.monstertype|/shortdescription": {
-   "cs": "Masitý gumový bonbón",
+   "cs": "Masitý gumídek",
    "en": "Flesh Gummi",
    "status": "draft"
   },
   "/monsters/pandorasboxuniques/walkers/pandorasboxfleshgummini/pandorasboxfleshgummini.monstertype|/description": {
-   "cs": "I ty nejmenší kousky Masové gumy se mohou stát Masovými gummini.",
+   "cs": "I ty nejmenší kousky masitého gumídka se mohou stát gumíčky.",
    "en": "Even the smallest Flesh Gummi chunks can become Flesh Gumminis.",
    "status": "draft"
   },
@@ -76561,22 +76561,22 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/aquasnake/aquasnake.monstertype|/description": {
-   "cs": "Hadovitý konstrukt složený z akvamarínových zkreslujících koulí.",
+   "cs": "Hadovitý konstrukt složený z vodních zkreslujících koulí.",
    "en": "A snake-like construct composed of aqua distortion spheres.",
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/aquasnake/aquasnake.monstertype|/shortdescription": {
-   "cs": "Hlava hada vodní koule.",
+   "cs": "Hlava hada z vodních koulí.",
    "en": "The head of an aqua sphere snake.",
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/aquasnake/aquasnakesegment.monstertype|/description": {
-   "cs": "Hadovitý konstrukt složený z akvamarínových zkreslujících koulí.",
+   "cs": "Hadovitý konstrukt složený z vodních zkreslujících koulí.",
    "en": "A snake-like construct composed of aqua distortion spheres.",
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/aquasnake/aquasnakesegment.monstertype|/shortdescription": {
-   "cs": "Článek hada s vodní koulí.",
+   "cs": "Článek hada z vodních koulí.",
    "en": "A segment of an aqua sphere snake.",
    "status": "draft"
   },
@@ -76586,7 +76586,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/sonicsnake/sonicesnakesegment.monstertype|/shortdescription": {
-   "cs": "Článek hada s koulí",
+   "cs": "Článek hada z koulí",
    "en": "A segment of a sphere sphere snake",
    "status": "draft"
   },
@@ -76596,7 +76596,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/sonicsnake/sonicsnake.monstertype|/shortdescription": {
-   "cs": "Hlava hada zvukové koule",
+   "cs": "Hlava hada ze zvukových koulí",
    "en": "The head of a sonic sphere snake",
    "status": "draft"
   },
@@ -76606,7 +76606,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/spheresnake/spheresnake.monstertype|/shortdescription": {
-   "cs": "Hlava hada zkreslující koule",
+   "cs": "Hlava hada ze zkreslujících koulí",
    "en": "The head of a distortion sphere snake",
    "status": "draft"
   },
@@ -76616,7 +76616,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/spheresnake/spheresnakesegment.monstertype|/shortdescription": {
-   "cs": "Článek hada se zkreslující koulí",
+   "cs": "Článek hada ze zkreslujících koulí",
    "en": "A segment of a distortion sphere snake",
    "status": "draft"
   },
@@ -76626,7 +76626,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/spheresnake2/spheresnake2.monstertype|/shortdescription": {
-   "cs": "Hlava hada zkreslující koule",
+   "cs": "Hlava hada ze zkreslujících koulí",
    "en": "The head of a distortion sphere snake",
    "status": "draft"
   },
@@ -76636,7 +76636,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/spheresnake2/spheresnakesegment2.monstertype|/shortdescription": {
-   "cs": "Článek hada se zkreslující koulí",
+   "cs": "Článek hada ze zkreslujících koulí",
    "en": "A segment of a distortion sphere snake",
    "status": "draft"
   },
@@ -76646,7 +76646,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/spikesnake/spikesnake.monstertype|/shortdescription": {
-   "cs": "Hlava hada ostnaté koule",
+   "cs": "Hlava hada z ostnatých koulí",
    "en": "The head of a spiked sphere snake",
    "status": "draft"
   },
@@ -76656,7 +76656,7 @@
    "status": "draft"
   },
   "/monsters/segmented/distortionsnakes/spikesnake/spikesnakesegment.monstertype|/shortdescription": {
-   "cs": "Článek hada s ostnatou koulí",
+   "cs": "Článek hada z ostnatých koulí",
    "en": "A segment of a spiked sphere snake",
    "status": "draft"
   },
@@ -76741,7 +76741,7 @@
    "status": "draft"
   },
   "/monsters/space/fuomnicannon/fuomnicannon.monstertype|/description": {
-   "cs": "Všesměrový bodový obranný kanón",
+   "cs": "Všesměrový kanón bodové obrany",
    "en": "An omni-directional point defence cannon",
    "status": "draft"
   },
@@ -76751,7 +76751,7 @@
    "status": "draft"
   },
   "/monsters/space/fuomnicannon/fuomnicannon2.monstertype|/description": {
-   "cs": "Všesměrový bodový obranný kanón",
+   "cs": "Všesměrový kanón bodové obrany",
    "en": "An omni-directional point defence cannon",
    "status": "draft"
   },
@@ -76771,7 +76771,7 @@
    "status": "draft"
   },
   "/monsters/space/futwigun/futwigun.monstertype|/description": {
-   "cs": "Připravená tě zabít.",
+   "cs": "Připravený tě zabít.",
    "en": "Ready and able to kill you.",
    "status": "draft"
   },
@@ -76781,7 +76781,7 @@
    "status": "draft"
   },
   "/monsters/space/futwigun/futwigun2.monstertype|/description": {
-   "cs": "Připravená tě zabít.",
+   "cs": "Připravený tě zabít.",
    "en": "Ready and able to kill you.",
    "status": "draft"
   },
@@ -76791,7 +76791,7 @@
    "status": "draft"
   },
   "/monsters/space/futwigun/futwigunboss.monstertype|/description": {
-   "cs": "Připravená tě zabít.",
+   "cs": "Připravený tě zabít.",
    "en": "Ready and able to kill you.",
    "status": "draft"
   },
@@ -76801,7 +76801,7 @@
    "status": "draft"
   },
   "/monsters/space/futwigun/futwigunpet.monstertype|/description": {
-   "cs": "Připravená tě zabít.",
+   "cs": "Připravený tě zabít.",
    "en": "Ready and able to kill you.",
    "status": "draft"
   },
@@ -76821,7 +76821,7 @@
    "status": "draft"
   },
   "/monsters/space/masteroid/masteroid.monstertype|/description": {
-   "cs": "Tvor na bázi boru, který se po zranění dokáže rozdělit na tělo i vědomí.",
+   "cs": "Tvor na bázi boru, který po zranění dokáže rozdělit své tělo i vědomí.",
    "en": "A boron-based creature that can split its body and consciousness when damaged.",
    "status": "draft"
   },
@@ -76831,7 +76831,7 @@
    "status": "draft"
   },
   "/monsters/space/masteroidlarge/masteroidlarge.monstertype|/description": {
-   "cs": "Tvor na bázi boru, který se po zranění dokáže rozdělit na tělo i vědomí.",
+   "cs": "Tvor na bázi boru, který po zranění dokáže rozdělit své tělo i vědomí.",
    "en": "A boron-based creature that can split its body and consciousness when damaged.",
    "status": "draft"
   },
@@ -76841,7 +76841,7 @@
    "status": "draft"
   },
   "/monsters/space/masteroidmid/masteroidmid.monstertype|/description": {
-   "cs": "Tvor na bázi boru, který se po zranění dokáže rozdělit na tělo i vědomí.",
+   "cs": "Tvor na bázi boru, který po zranění dokáže rozdělit své tělo i vědomí.",
    "en": "A boron-based creature that can split its body and consciousness when damaged.",
    "status": "draft"
   },
@@ -77201,7 +77201,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/cheerful/24": {
-   "cs": "Jedno se vesmírem",
+   "cs": "Jedno s vesmírem",
    "en": "One with the universe",
    "status": "draft"
   },
@@ -77296,7 +77296,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/clumsy/0": {
-   "cs": "Připadá si jako ubohá omluva za příšeru",
+   "cs": "Připadá si jako ubohá náhražka příšery",
    "en": "Feels like a sorry excuse for a monster",
    "status": "draft"
   },
@@ -77401,7 +77401,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/clumsy/28": {
-   "cs": "Pouští míč",
+   "cs": "Kazí to",
    "en": "Dropping the ball",
    "status": "draft"
   },
@@ -77451,7 +77451,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/clumsy/9": {
-   "cs": "Uklouzl",
+   "cs": "Dělá přešlapy",
    "en": "Slipping up",
    "status": "draft"
   },
@@ -77681,7 +77681,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/enthusiastic/4": {
-   "cs": "Dychtivě pomáhá",
+   "cs": "Dychtí pomoct",
    "en": "Eager to help",
    "status": "draft"
   },
@@ -77856,7 +77856,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/generic/35": {
-   "cs": "Snaží se vzpomenout, kolik jim je",
+   "cs": "Snaží se vzpomenout, kolik mu je",
    "en": "Trying to remember how old they are",
    "status": "draft"
   },
@@ -77916,7 +77916,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/generic/46": {
-   "cs": "Je z toho mimo",
+   "cs": "Nestačí na to",
    "en": "Out of their depth",
    "status": "draft"
   },
@@ -78176,7 +78176,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/generic/93": {
-   "cs": "Kymácí lodí",
+   "cs": "Rozhoupává loď",
    "en": "Rocking the boat",
    "status": "draft"
   },
@@ -78406,7 +78406,7 @@
    "status": "draft"
   },
   "/monsters/statuses.config|/statuses/robotic/3": {
-   "cs": "Nedotčený nedávnými událostmi",
+   "cs": "Nevzrušený nedávnými událostmi",
    "en": "Unphased by recent events",
    "status": "draft"
   },
@@ -78636,7 +78636,7 @@
    "status": "draft"
   },
   "/monsters/walkers/adultpoptop/motherpoptop2.monstertype|/description": {
-   "cs": "Tenhle má... miminka s noži? Jak do...",
+   "cs": "Tenhle má... miminka s noži? Jak sakra...",
    "en": "This one has...babies with knives? How the...",
    "status": "draft"
   },
@@ -78796,7 +78796,7 @@
    "status": "draft"
   },
   "/monsters/walkers/bobotish/chromabot/chromabot.monstertype|/description": {
-   "cs": "Šíleně rychlé. Pekelně otravné.",
+   "cs": "Šíleně rychlý. Pekelně otravný.",
    "en": "Insanely fast. Really damned annoying.",
    "status": "draft"
   },
@@ -78876,7 +78876,7 @@
    "status": "draft"
   },
   "/monsters/walkers/crabcanoish/icecrab/icecrab.monstertype|/description": {
-   "cs": "I když nemusí být nutně smrtící, dokážou udělat pohyb dost nebezpečným.",
+   "cs": "I když nemusí být nutně smrtící, dokážou z pohybu udělat dost nebezpečnou záležitost.",
    "en": "While not necessarily lethal, they can make getting around rather hazardous.",
    "status": "draft"
   },
@@ -78886,7 +78886,7 @@
    "status": "draft"
   },
   "/monsters/walkers/crabcanoish/shadowcrab/shadowcrab.monstertype|/description": {
-   "cs": "Nenech tyhle potvory vybuchnout ti do obličeje. Nebude se ti to líbit.",
+   "cs": "Nenech si tyhle potvory vybuchnout do obličeje. Nebude se ti to líbit.",
    "en": "Don't let these guys erupt in your face. You won't like it.",
    "status": "draft"
   },
@@ -78916,7 +78916,7 @@
    "status": "draft"
   },
   "/monsters/walkers/deathbunny/deathbunny.monstertype|/description": {
-   "cs": "Tato zajíci podobná bestie je ztělesněné zlo. PODÍVEJ SE NA TY KOSTI!",
+   "cs": "Tato králíkovi podobná bestie je ztělesněné zlo. PODÍVEJ SE NA TY KOSTI!",
    "en": "This rabbit-like beast is evil incarnate. LOOK AT THE BONES!",
    "status": "draft"
   },
@@ -78976,7 +78976,7 @@
    "status": "draft"
   },
   "/monsters/walkers/fennixish/fusnowfennix/fusnowfennix.monstertype|/description": {
-   "cs": "Ledová malá krasavice.",
+   "cs": "Ledový malý roztomilec.",
    "en": "An icy little cutie.",
    "status": "draft"
   },
@@ -79226,7 +79226,7 @@
    "status": "draft"
   },
   "/monsters/walkers/garflipp/garflipp.monstertype|/description": {
-   "cs": "Neobvykle chutné, neškodné a uklidňuje mysl.",
+   "cs": "Neobvykle chutný, neškodný a dokáže zklidnit mysl.",
    "en": "Unusually delicious, harmless, and able to calm the mind.",
    "status": "draft"
   },
@@ -79256,7 +79256,7 @@
    "status": "draft"
   },
   "/monsters/walkers/gleapish/gleapalpha/gleapbeta.monstertype|/description": {
-   "cs": "Mutace gleapa na cestě stát se Alfou.",
+   "cs": "Mutace gleapa na cestě k Alfě.",
    "en": "A gleap mutation on its way to becoming an Alpha.",
    "status": "draft"
   },
@@ -79286,7 +79286,7 @@
    "status": "draft"
   },
   "/monsters/walkers/golemish/fuashgolem/fuashgolem.monstertype|/description": {
-   "cs": "Je alergické na kouř a popel.",
+   "cs": "Je alergický na kouř a popel.",
    "en": "It's allergic to smoke and ash.",
    "status": "draft"
   },
@@ -79296,7 +79296,7 @@
    "status": "draft"
   },
   "/monsters/walkers/golemish/fubloodgolem/fubloodgolem.monstertype|/description": {
-   "cs": "Tohle by ani nemělo být možné, a přesto to tu je. Troufni si jedno olíznout.",
+   "cs": "Tohle by ani nemělo být možné, a přesto to tu je. Troufni si ho olíznout.",
    "en": "This shouldn't even be possible, but there you have it. I dare you to lick one.",
    "status": "draft"
   },
@@ -79316,7 +79316,7 @@
    "status": "draft"
   },
   "/monsters/walkers/golemish/futoxicgolem/futoxicgolem.monstertype|/description": {
-   "cs": "Tohle by ani nemělo být možné, a přesto to tu je. Troufni si jedno olíznout.",
+   "cs": "Tohle by ani nemělo být možné, a přesto to tu je. Troufni si ho olíznout.",
    "en": "This shouldn't even be possible, but there you have it. I dare you to lick one.",
    "status": "draft"
   },
@@ -79566,7 +79566,7 @@
    "status": "draft"
   },
   "/monsters/walkers/poptop/poptopduplicated.monstertype|/description": {
-   "cs": "Poptop krásně bzučí, aby zmátl svou kořist.",
+   "cs": "Poptop krásně brouká, aby zmátl svou kořist.",
    "en": "The Poptop hums beautifully to confuse its prey.",
    "status": "draft"
   },
@@ -79576,7 +79576,7 @@
    "status": "draft"
   },
   "/monsters/walkers/poptop/poptopmadnesspet.monstertype|/description": {
-   "cs": "Poptop krásně bzučí, aby zmátl svou kořist.",
+   "cs": "Poptop krásně brouká, aby zmátl svou kořist.",
    "en": "The Poptop hums beautifully to confuse its prey.",
    "status": "draft"
   },
@@ -79606,7 +79606,7 @@
    "status": "draft"
   },
   "/monsters/walkers/poptopish/frosttop/frosttop.monstertype|/description": {
-   "cs": "Chladné, ale roztomilé.",
+   "cs": "Chladný, ale roztomilý.",
    "en": "Chilly but cute.",
    "status": "draft"
   },
@@ -79656,7 +79656,7 @@
    "status": "draft"
   },
   "/monsters/walkers/poptopish/poptopmicro/poptopmicromadnesspet.monstertype|/description": {
-   "cs": "Poptop krásně bzučí, aby zmátl svou kořist.",
+   "cs": "Poptop krásně brouká, aby zmátl svou kořist.",
    "en": "The Poptop hums beautifully to confuse its prey.",
    "status": "draft"
   },
@@ -79686,7 +79686,7 @@
    "status": "draft"
   },
   "/monsters/walkers/poptopish/shocktop/shocktop.monstertype|/description": {
-   "cs": "Zaptastický exemplář.",
+   "cs": "Elektrizující exemplář.",
    "en": "A zaptastic specimen.",
    "status": "draft"
   },
@@ -79726,7 +79726,7 @@
    "status": "draft"
   },
   "/monsters/walkers/rotter/burntrotter/burntrotter.monstertype|/description": {
-   "cs": "Napůl mrtvá, ohnivá ohavnost. Skvělá pro děti.",
+   "cs": "Napůl mrtvá, ohnivá ohavnost. Umí to s dětmi.",
    "en": "A half-dead, fire-breathing abomination. Great with kids.",
    "status": "draft"
   },
@@ -79781,7 +79781,7 @@
    "status": "draft"
   },
   "/monsters/walkers/serpentdroidish/deathdroid/deathdroid.monstertype|/shortdescription": {
-   "cs": "Glitchský smrtobot",
+   "cs": "Porouchaný smrtobot",
    "en": "Glitched Deathbot",
    "status": "draft"
   },
@@ -79791,7 +79791,7 @@
    "status": "draft"
   },
   "/monsters/walkers/serpentdroidish/deathdroid2/deathdroid2.monstertype|/shortdescription": {
-   "cs": "Glitchský smrtobot",
+   "cs": "Porouchaný smrtobot",
    "en": "Glitched Deathbot",
    "status": "draft"
   },
@@ -80116,7 +80116,7 @@
    "status": "draft"
   },
   "/monsters/walkers/trolls/furocktroll/rocktroll/rocktroll.monstertype|/description": {
-   "cs": "Cestu ke štěstí si tenhle chlápek představuje jako vymlácení si ho pěstmi.",
+   "cs": "Vymlátit si cestu ke štěstí pěstmi - to je podle tohohle chlápka zábava.",
    "en": "Punching his way to happiness is this guy's idea of a good time.",
    "status": "draft"
   },
@@ -80206,7 +80206,7 @@
    "status": "draft"
   },
   "/monsters/walkers/zombot/zombot.monstertype|/description": {
-   "cs": "Pomalé, těžkopádné a nesmírně dobře pancéřované.",
+   "cs": "Pomalý, těžkopádný a nesmírně dobře pancéřovaný.",
    "en": "Slow, plodding and extremely well armored.",
    "status": "draft"
   },
@@ -233776,12 +233776,12 @@
    "status": "draft"
   },
   "/quests/tech/distortionsphere/armorsphere.questtemplate|/completionText": {
-   "cs": "Prastará technologie mě přivedla k návrhu ^orange;obrněné deformační koule^reset;! Když je aktivní, měla by poskytovat ^orange;20 jednotek brnění^reset;.",
+   "cs": "Prastará technologie mě přivedla k návrhu ^orange;obrněné zkreslující koule^reset;! Když je aktivní, měla by poskytovat ^orange;20 jednotek brnění^reset;.",
    "en": "Ancient technology has led me to devise a ^orange;armored distortion sphere^reset;! It should provide ^orange;20 units of armor^reset; when active.",
    "status": "draft"
   },
   "/quests/tech/distortionsphere/armorsphere.questtemplate|/text": {
-   "cs": "Prastará technologie mě přivedla k návrhu ^orange;obrněné deformační koule^reset;! Když je aktivní, měla by poskytovat ^orange;20 jednotek brnění^reset;.",
+   "cs": "Prastará technologie mě přivedla k návrhu ^orange;obrněné zkreslující koule^reset;! Když je aktivní, měla by poskytovat ^orange;20 jednotek brnění^reset;.",
    "en": "Ancient technology has led me to devise a ^orange;armored distortion sphere^reset;! It should provide ^orange;20 units of armor^reset; when active.",
    "status": "draft"
   },
@@ -233791,12 +233791,12 @@
    "status": "draft"
   },
   "/quests/tech/distortionsphere/bouncesphere.questtemplate|/completionText": {
-   "cs": "Myslím, že jsem vymyslel, jak ^orange;deformační kouli^reset; trochu posílit. Můžu k ní připojit ^orange;antigravitační trysky^reset; a dát jí schopnost skákat!",
+   "cs": "Myslím, že jsem vymyslel, jak ^orange;zkreslující kouli^reset; trochu posílit. Můžu k ní připojit ^orange;antigravitační trysky^reset; a dát jí schopnost skákat!",
    "en": "I think I've devised a way to get the ^orange;distortion sphere^reset;! powered up a tad. I can attach some ^orange;anti-grav jets^reset; to give it jump capability!",
    "status": "draft"
   },
   "/quests/tech/distortionsphere/bouncesphere.questtemplate|/text": {
-   "cs": "Myslím, že jsem vymyslel, jak ^orange;deformační kouli^reset; trochu posílit. Můžu k ní připojit ^orange;antigravitační trysky^reset; a dát jí schopnost skákat!",
+   "cs": "Myslím, že jsem vymyslel, jak ^orange;zkreslující kouli^reset; trochu posílit. Můžu k ní připojit ^orange;antigravitační trysky^reset; a dát jí schopnost skákat!",
    "en": "I think I've devised a way to get the ^orange;distortion sphere^reset;! powered up a tad. I can attach some ^orange;anti-grav jets^reset; to give it jump capability!",
    "status": "draft"
   },
@@ -233816,7 +233816,7 @@
    "status": "draft"
   },
   "/quests/tech/distortionsphere/distortionsphere.questtemplate|/title": {
-   "cs": "Deformační koule",
+   "cs": "Zkreslující koule",
    "en": "Distortion Sphere",
    "status": "draft"
   },
@@ -233826,7 +233826,7 @@
    "status": "draft"
   },
   "/quests/tech/distortionsphere/distortionsphere2.questtemplate|/text": {
-   "cs": "Několika jednoduchými úpravami kvantově posuvného regulátoru, který pohání deformační kouli, bych jí mohl dodat větší smrtonosnost...",
+   "cs": "Několika jednoduchými úpravami kvantově posuvného regulátoru, který pohání zkreslující kouli, bych jí mohl dodat větší smrtonosnost...",
    "en": "With a few simple tweaks to the quantum-displacement regulator used to make the Distortion Sphere work I could probably provide added deadliness...",
    "status": "draft"
   },
@@ -233841,7 +233841,7 @@
    "status": "draft"
   },
   "/quests/tech/distortionsphere/funball.questtemplate|/text": {
-   "cs": "Asi jsem si praštil hlavou trochu moc... Vymyslel jsem novou deformační kouli, ale vůbec netuším, k čemu by se mohla hodit...",
+   "cs": "Asi jsem si praštil hlavou trochu moc... Vymyslel jsem novou zkreslující kouli, ale vůbec netuším, k čemu by se mohla hodit...",
    "en": "I think I bumped my head a bit too hard or something...I devised a new distortion sphere but have no idea where this could be useful...",
    "status": "draft"
   },
@@ -233851,12 +233851,12 @@
    "status": "draft"
   },
   "/quests/tech/distortionsphere/microsphere.questtemplate|/completionText": {
-   "cs": "Díky tomuto novému průlomu můžu svou stávající deformační kouli zmenšit ještě víc...na ^orange;mikrokouli^reset;!",
+   "cs": "Díky tomuto novému průlomu můžu svou stávající zkreslující kouli zmenšit ještě víc...na ^orange;mikrokouli^reset;!",
    "en": "Thanks to this new breakthrough, I can shrink my existing distortionsphere even smaller...into a ^orange;Microsphere^reset;!",
    "status": "draft"
   },
   "/quests/tech/distortionsphere/microsphere.questtemplate|/text": {
-   "cs": "Díky tomuto novému průlomu můžu svou stávající deformační kouli zmenšit ještě víc...na ^orange;mikrokouli^reset;!",
+   "cs": "Díky tomuto novému průlomu můžu svou stávající zkreslující kouli zmenšit ještě víc...na ^orange;mikrokouli^reset;!",
    "en": "Thanks to this new breakthrough, I can shrink my existing distortionsphere even smaller...into a ^orange;Microsphere^reset;!",
    "status": "draft"
   },
@@ -236031,7 +236031,7 @@
    "status": "draft"
   },
   "/species/elduukhar.species|/charCreationTooltip/description": {
-   "cs": "Stoičtí, klidní a tajemní Elduukhar se raději věnují řemeslu nebo filozofii. Hledají objevy a osvícení.\n\n  ^orange;Strava^reset;: Sní skoro cokoli\n\n^orange;Výhody^reset;:\n  Max. zdraví x^green;1.05^reset;, Poškození pádem x^green;0.75^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% proti ohni a ledu, +^cyan;5^reset;% proti fyzickému, +^cyan;4^reset;% proti stínu\n  ^cyan;Při 50% zdraví vypouští zpomalující ledové mraky.^reset;\n  Tech: ^green;Krystalový dech^reset;, ^green;Let Elduukharů^reset;\n\n^orange;Prostředí^reset;:\n  Biomy ^green;Aetherové moře, Krystalové, Chromatické, Rudá poušť^reset;: Zdraví x^green;1.25^reset; a +^green;10^reset;% kritické poškození.\n  ^green;Horké^reset; biomy: Obrana x^green;1.15^reset; a Zdraví x^red;0.75^reset;.\n  ^red;Studené^reset; biomy: Obrana x^red;0.85^reset; a Zdraví x^green;1.25^reset;.\n\n^orange;Zbraně^reset;:\n  Krystal / Lunari: +^green;12^reset;% max. zdraví a obrana\n\n^red;Slabiny^reset;:\n  ^red;Vysoký metabolismus^reset;: +^red;15^reset;% rychlost hladovění\n  ^red;Vysoká spotřeba jídla^reset; pro útok Krystalovým dechem a let.\n  ^red;Odolnost^reset;: -^red;20^reset;% proti jedu, -^red;10^reset;% proti elektřině",
+   "cs": "Stoičtí, klidní a tajemní Elduukhar se raději věnují řemeslu nebo filozofii. Hledají objevy a osvícení.\n\n  ^orange;Strava^reset;: Sní skoro cokoli\n\n^orange;Výhody^reset;:\n  Max. zdraví x^green;1,05^reset;, Poškození pádem x^green;0,75^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% proti ohni a ledu, +^cyan;5^reset;% proti fyzickému, +^cyan;4^reset;% proti stínu\n  ^cyan;Při 50% zdraví vypouští zpomalující ledové mraky.^reset;\n  Tech: ^green;Krystalový dech^reset;, ^green;Let Elduukharů^reset;\n\n^orange;Prostředí^reset;:\n  Biomy ^green;Aetherové moře, Krystalové, Chromatické, Rudá poušť^reset;: Zdraví x^green;1,25^reset; a +^green;10^reset;% kritické poškození.\n  ^green;Horké^reset; biomy: Obrana x^green;1,15^reset; a Zdraví x^red;0,75^reset;.\n  ^red;Studené^reset; biomy: Obrana x^red;0,85^reset; a Zdraví x^green;1,25^reset;.\n\n^orange;Zbraně^reset;:\n  Krystal / Lunari: +^green;12^reset;% max. zdraví a obrana\n\n^red;Slabiny^reset;:\n  ^red;Vysoký metabolismus^reset;: +^red;15^reset;% rychlost hladovění\n  ^red;Vysoká spotřeba jídla^reset; pro útok Krystalovým dechem a let.\n  ^red;Odolnost^reset;: -^red;20^reset;% proti jedu, -^red;10^reset;% proti elektřině",
    "en": "Stoic, calm and mysterious, the Elduukhar prefer to take the role of artisans or philosophers. They seek discovery and enlightenment.\n\n  ^orange;Diet^reset;: Can eat almost anything\n\n^orange;Perks^reset;:\n  Max Health x^green;1.05^reset;, Fall Damage x^green;0.75^reset;\n  ^green;Resist^reset;: +^cyan;15^reset;% Fire & Ice, +^cyan;5^reset;% Physical,+^cyan;4^reset;% Shadow\n  ^cyan;When at 50% Health, emit slowing ice clouds.^reset;\n  Tech: ^green;Crystal Breath^reset;, ^green;Elduukhar Flight^reset;\n\n^orange;Environment^reset;:\n  ^green;Aether Sea, Crystal, Chromatic, Red Desert^reset; biomes: Health x^green;1.25^reset; and +^green;10^reset;% Crit Damage.\n  ^green;Hot^reset; biomes: Defense x^green;1.15^reset; and Health x^red;0.75^reset;.\n  ^red;Cold^reset; biomes: Defense x^red;0.85^reset; and Health x^green;1.25^reset;.\n\n^orange;Weapons^reset;:\n  Crystal / Lunari: +^green;12^reset;% Max Health & Defense\n\n^red;Weaknesses^reset;:\n  ^red;High Metabolism^reset;: +^red;15^reset;% hunger rate\n  ^red;High Food Cost^reset; for Crystal Breath attack and Flight.\n  ^red;Resist^reset;: -^red;20^reset;% Poison, -^red;10^reset;% Electric",
    "status": "draft"
   },
@@ -236221,7 +236221,7 @@
    "status": "draft"
   },
   "/species/fuizku.species|/charCreationTooltip/description": {
-   "cs": "Mistři téměř ničeho, Izku postoupili jen díky čirému štěstí.",
+   "cs": "Izku, mistři téměř ničeho, se vypracovali jen díky čirému štěstí.",
    "en": "Masters of nearly nothing, the Izku advanced through sheer luck.",
    "status": "draft"
   },
@@ -236286,7 +236286,7 @@
    "status": "draft"
   },
   "/species/fukirhos.species|/charCreationTooltip/description": {
-   "cs": "Získali si pověst obchodníků, když putují kosmem na gigantických lodích Archa, které tvoří jádro jejich společnosti. Tito vesmírní hlodavci se dobře vyznají v ekonomice a průzkumu.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  +^green;10^reset;% Rychlost\n  ^green;Odolnost^reset;: +^cyan;15^reset;% Elektrická, +^cyan;10^reset;% Radioaktivní a ledová, +^cyan;7^reset;% Mentální\n  Skvělí obchodníci: +^green;25^reset;% Charisma, +1000 počáteční hotovosti\n  +^green;72^reset; Max. jídlo\n\n^orange;Zbraně^reset;:\n  Začínají se spolehlivou pistolí\n  Mistrovství v energetických zbraních: +^green;15^reset;%\n  Mistrovství ve Strikerech: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% Jed, -^red;10^reset;% Oheň, -^red;5^reset;% Fyzická",
+   "cs": "Získali si pověst obchodníků, když putují kosmem na gigantických lodích zvaných archy, které tvoří jádro jejich společnosti. Tito vesmírní hlodavci se dobře vyznají v ekonomice a průzkumu.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  +^green;10^reset;% rychlosti\n  ^green;Odolnost^reset;: +^cyan;15^reset;% elektrická, +^cyan;10^reset;% radioaktivní a ledová, +^cyan;7^reset;% mentální\n  Skvělí obchodníci: +^green;25^reset;% charisma, +1000 pixelů do začátku\n  +^green;72^reset; max. jídlo\n\n^orange;Zbraně^reset;:\n  Začínají se spolehlivou pistolí\n  Mistrovství v energetických zbraních: +^green;15^reset;%\n  Mistrovství ve Strikerech: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% jedová, -^red;10^reset;% ohnivá, -^red;5^reset;% fyzická",
    "en": "They've earned a reputation as traders as they wander through the cosmos on gigantic Ark ships that form the core of their society. These space rodents are well-versed in economics and exploration.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  +^green;10^reset;% Speed\n  ^green;Resist^reset;: +^cyan;15^reset;% Electric, +^cyan;10^reset;% Radioactive & Ice, +^cyan;7^reset;% Mental\n  Great Traders: +^green;25^reset;% Charisma, +1000 Start Cash\n  +^green;72^reset; Max Food\n\n^orange;Weapons^reset;:\n  Start with reliable sidearm\n  Energy Weapon Mastery: +^green;15^reset;%\n  Striker Mastery: +^green;15^reset;%\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Poison, -^red;10^reset;% Fire, -^red;5^reset;%Physical",
    "status": "draft"
   },
@@ -236351,7 +236351,7 @@
    "status": "draft"
   },
   "/species/fumantis.species|/charCreationTooltip/description": {
-   "cs": "Pracovití a houževnatí Mantis jsou neuvěřitelně nemoudří a nesympatičtí.",
+   "cs": "Pracovití a houževnatí Mantis jsou krajně nerozumní a nesympatičtí.",
    "en": "Productive and tough, the Mantis are incredibly unwise and unlikeable.",
    "status": "draft"
   },
@@ -236481,7 +236481,7 @@
    "status": "draft"
   },
   "/species/fupeglaci.species|/charCreationTooltip/description": {
-   "cs": "Odolní všežraví tvorové z mrazivých krajů se záhadným původem v dávné minulosti.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Zdraví x^green;1.15^reset;, Energie x^green;1.12^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti ledu, +^cyan;5^reset;% proti radioaktivitě\n  +^green;8^reset;% výška skoku, Poškození pádem x^cyan;0.8^reset;\n  ^cyan;Imunita^reset;: tekutý dusík, mražení, kluzký led\n\n^orange;Prostředí^reset;:\n  V ^green;chladných^reset; biomech: Zdraví a Energie x^green;1.15^reset;\n  V ^red;horkých^reset; biomech: Zdraví a Energie x^red;0.8^reset;\n\n^orange;Zbraně^reset;:\n  Všechny střelné zbraně: Poškození x^green;1.1^reset;, +^green;5^reset;% kritické poškození\n  Mistrovství se sekerou: +^green;15^reset;%\n  Mistrovství s automatickou pistolí: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;30^reset;% proti ohni",
+   "cs": "Odolní všežraví tvorové z mrazivých krajů se záhadným původem v dávné minulosti.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Zdraví x^green;1,15^reset;, Energie x^green;1,12^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti ledu, +^cyan;5^reset;% proti radioaktivitě\n  +^green;8^reset;% výška skoku, Poškození pádem x^cyan;0,8^reset;\n  ^cyan;Imunita^reset;: tekutý dusík, mražení, kluzký led\n\n^orange;Prostředí^reset;:\n  V ^green;chladných^reset; biomech: Zdraví a Energie x^green;1,15^reset;\n  V ^red;horkých^reset; biomech: Zdraví a Energie x^red;0,8^reset;\n\n^orange;Zbraně^reset;:\n  Všechny střelné zbraně: Poškození x^green;1,1^reset;, +^green;5^reset;% kritické poškození\n  Mistrovství se sekerou: +^green;15^reset;%\n  Mistrovství s automatickou pistolí: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;30^reset;% proti ohni",
    "en": "Resilient, cold-dwelling omnivorous creatures with a mysterious origin rooted in the distant past.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Health x^green;1.15^reset;, Energy x^green;1.12^reset;\n  ^green;Resist^reset;: +^cyan;30^reset;% Ice, +^cyan;5^reset;% Radioactive\n  +^green;8^reset;% Jump Height, Fall Damage x^cyan;0.8^reset;\n  ^cyan;Immune^reset;: Liquid Nitrogen, Freezing, Ice Slip\n\n^orange;Environment^reset;:\n  In ^green;cold^reset; biomes: Health & Energy x^green;1.15^reset;\n  In ^red;hot^reset; biomes: Health & Energy x^red;0.8^reset;\n\n^orange;Weapons^reset;:\n  All Guns: Damage x^green;1.1^reset;, +^green;5^reset;% Crit Damage\n  Axe Mastery: +^green;15^reset;%\n  Machine Pistol Mastery: +^green;15^reset;%\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;30^reset;% Fire",
    "status": "draft"
   },
@@ -236616,7 +236616,7 @@
    "status": "draft"
   },
   "/species/fuslimeperson.species|/charCreationTooltip/description": {
-   "cs": "Pokud jde o kontrolu migrace, někteří vládní úředníci slizy zjevně nevidí. ^green;Regenerace zdraví, ^cyan;Imunita^reset;: sliz, otrava, elektrizace,^reset; ^orange;^green;Odolnost^reset;: oheň,^reset; ^red;^green;Odolnost^reset;: led^reset;",
+   "cs": "Pokud jde o kontrolu migrace, někteří vládní úředníci slizy zjevně nevidí. ^green;Regenerace zdraví, ^cyan;Imunita^reset;: sliz, otrava, šok,^reset; ^orange;^green;Odolnost^reset;: oheň,^reset; ^red;^green;Odolnost^reset;: led^reset;",
    "en": "When it comes to control of migration, certain government officials just don't seem to see slimes. ^green;Health regen, ^cyan;Immune^reset;: Slime, Poisoned, Electrified,^reset; ^orange;^green;Resist^reset;: fire,^reset; ^red;^green;Resist^reset;: ice^reset;",
    "status": "draft"
   },
@@ -236741,7 +236741,7 @@
    "status": "draft"
   },
   "/species/nightar.species|/charCreationTooltip/description": {
-   "cs": "Nightarové se vyvinuli v hlubinách Penumbrálního světa a světlo intenzivně nenávidí. Jsou to schopní bojovníci a zdatní špióni.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Tech: ^green;Conshak^reset;(světelná aura, detekce příšer, odolnost vůči zranění. ^red;Nabíjení 7 s^reset;)\n  ^green;Odolnost^reset;: +^cyan;15^reset;% Stín, +^cyan;10^reset;% Jed, +^cyan;5^reset;% Led\n  ^cyan;Imunita^reset;: Otrava\n\n^orange;Prostředí^reset;:\n  ^green;Tma^reset;: Zvyšuje ^green;fyzickou odolnost^reset; a ^green;poškození^reset;. Vysávací útoky.\n  ^red;Světlo^reset;: Snižuje ^red;energii, zdraví, fyzickou odolnost a poškození^reset;. Ruší ^red;vysávání^reset; z útoků.\n\n^orange;Zbraně^reset;:\n  Všechny meče: ^green;3^reset;% šance na Stínový výbuch (^green;5 poškození^reset;) ve tmě.\n  Mistrovství širokého meče : ^green;25^reset;%\n  Mistrovství krátkého meče : ^green;25^reset;%\n  Mistrovství dlouhého meče : ^green;25^reset;%\n  Štít: +^green;25^reset;% odolnost vůči odhození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% Kosmická, -^red;15^reset;% Elektrická",
+   "cs": "Nightarové se vyvinuli v hlubinách Penumbrálního světa a světlo intenzivně nenávidí. Jsou to schopní bojovníci a zdatní špehové.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Tech: ^green;Conshak^reset;(světelná aura, detekce příšer, odolnost vůči zranění. ^red;Nabíjení 7 s^reset;)\n  ^green;Odolnost^reset;: +^cyan;15^reset;% stín, +^cyan;10^reset;% jed, +^cyan;5^reset;% led\n  ^cyan;Imunita^reset;: Otrava\n\n^orange;Prostředí^reset;:\n  ^green;Tma^reset;: Zvyšuje ^green;fyzickou odolnost^reset; a ^green;poškození^reset;. Vysávací útoky.\n  ^red;Světlo^reset;: Snižuje ^red;energii, zdraví, fyzickou odolnost a poškození^reset;. Ruší ^red;vysávání^reset; z útoků.\n\n^orange;Zbraně^reset;:\n  Všechny meče: ^green;3^reset;% šance na Stínový výbuch (^green;5 poškození^reset;) ve tmě.\n  Mistrovství širokého meče : ^green;25^reset;%\n  Mistrovství krátkého meče : ^green;25^reset;%\n  Mistrovství dlouhého meče : ^green;25^reset;%\n  Štít: +^green;25^reset;% odolnost vůči odhození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% kosmická, -^red;15^reset;% elektrická",
    "en": "Evolved in the depths of a Penumbral world, the Nightar dislike light intensely. They are able warriors and capable spies.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Tech: ^green;Conshak^reset;(light aura, detect monsters, resist damage. ^red;7s charge^reset;)\n  ^green;Resist^reset;: +^cyan;15^reset;% Shadow, +^cyan;10^reset;% Poison, +^cyan;5^reset;% Ice\n  ^cyan;Immune^reset;: Poisoned\n\n^orange;Environment^reset;:\n  ^green;Darkness^reset;: Increases ^green;Physical Res.^reset; and ^green;Damage^reset;. Draining strikes.\n  ^red;Light^reset;: Reduces ^red;Energy, Health, Physical Resistance and Damage^reset;. Cancels ^red;Drain effect^reset; of attacks.\n\n^orange;Weapons^reset;:\n  All Swords: ^green;3^reset;% Shadow Burst Chance (^green;5 damage^reset;) in darkness.\n  Broadsword Mastery : ^green;25^reset;%\n  Shortsword Mastery : ^green;25^reset;%\n  Longsword Mastery : ^green;25^reset;%\n  Shield: +^green;25^reset;% Knockback Resist\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Cosmic, -^red;15^reset;% Electric",
    "status": "draft"
   },
@@ -236806,7 +236806,7 @@
    "status": "draft"
   },
   "/species/precursor.species|/charCreationTooltip/description": {
-   "cs": "Bezohledné a mazané.",
+   "cs": "Bezohlední a mazaní.",
    "en": "Ruthless and cunning.",
    "status": "draft"
   },
@@ -236941,7 +236941,7 @@
    "status": "draft"
   },
   "/species/skath.species|/charCreationTooltip/description": {
-   "cs": "Kdysi je napadla cizí síla, která je donutila soustředit se na armádu a obranu, takže jsou to mimořádně dobře vycvičení bojovníci. Díky vodnímu původu jsou obzvlášť nebezpeční ve vodě a je s nimi třeba počítat.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Energie x^green;1.05^reset;, +^green;5^reset; obrana, +^green;500^reset; dech\n  ^green;Odolnost^reset;: +^cyan;20^reset;% led, +^cyan;10^reset;% radioaktivita\n  ^cyan;Plavání +2^reset;\n\n^orange;Prostředí^reset;:\n  Oceánské biomy: zdraví x^green;1.25^reset; a +^green;6^reset; obrana\n  Horké biomy: energie x^red;0.7^reset;, zdraví x^red;0.7^reset;, rychlost x^red;0.8^reset;\n  Voda (léčivá/odpadní/bažinná): +^green;0.1^reset;% regenerace zdraví\n\n^orange;Zbraně^reset;:\n  Mistrovství energetických zbraní: +^green;15^reset;%\n  Mistrovství útočných pušek: +^green;25^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% elektřina",
+   "cs": "Kdysi je napadla cizí síla, která je donutila soustředit se na armádu a obranu, takže jsou to mimořádně dobře vycvičení bojovníci. Díky vodnímu původu jsou obzvlášť nebezpeční ve vodě a je s nimi třeba počítat.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Energie x^green;1,05^reset;, +^green;5^reset; obrana, +^green;500^reset; dech\n  ^green;Odolnost^reset;: +^cyan;20^reset;% led, +^cyan;10^reset;% radioaktivita\n  ^cyan;Plavání +2^reset;\n\n^orange;Prostředí^reset;:\n  Oceánské biomy: zdraví x^green;1,25^reset; a +^green;6^reset; obrana\n  Horké biomy: energie x^red;0,7^reset;, zdraví x^red;0,7^reset;, rychlost x^red;0,8^reset;\n  Voda (léčivá/odpadní/bažinná): +^green;0,1^reset;% regenerace zdraví\n\n^orange;Zbraně^reset;:\n  Mistrovství energetických zbraní: +^green;15^reset;%\n  Mistrovství útočných pušek: +^green;25^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% elektřina",
    "en": "Once invaded by an alien force which forced them to focus on their military and their defenses, they're extraordinary well trained fighters. Their aquatic origins make them especially dangerous in water and make them a force to be reckoned with.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Energy x^green;1.05^reset;, +^green;5^reset; Defense, +^green;500^reset; Breath\n  ^green;Resist^reset;: +^cyan;20^reset;% Ice, +^cyan;10^reset;% Radioactive\n  ^cyan;Swim Boost 2^reset;\n\n^orange;Environment^reset;:\n  Ocean biomes: Health x^green;1.25^reset; and +^green;6^reset; Defense\n  Hot biomes: Energy x^red;0.7^reset;, Health x^red;0.7^reset;, Speed x^red;0.8^reset;\n  (Healing/Waste/Swamp) Water: +^green;0.1^reset;% Health Regen\n\n^orange;Weapons^reset;:\n  Energy Weapon Mastery: +^green;15^reset;%\n  Assault Rifle Mastery: +^green;25^reset;%\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Electric",
    "status": "draft"
   },
@@ -237126,7 +237126,7 @@
    "status": "draft"
   },
   "/species/slimeperson.species|/charCreationTooltip/description": {
-   "cs": "Symbionti zrození z padlých. Vnímající. Neobvyklý a odolný lid, který se potýká s vlastním původem.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Poškození pádem x^green;0.5^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti jedu, +^cyan;10^reset;% proti radioaktivitě, +^cyan;4^reset;% proti elektřině, +^cyan;3^reset;% proti kosmickému\n  +^green;1^reset;% regenerace zdraví (stálá)\n  Tech: ^green;Lepkavá koule, Chycení se zdi^reset;\n  ^cyan;Imunita^reset;: slizový odraz, slizové přilnutí, otrava, sítě\n\n^orange;Prostředí^reset;:\n  Biomy želatinové, bažinné a močálové: Zdraví x^green;1.25^reset; a +^green;15^reset;% rychlost\n  Studené biomy: Zdraví x^red;0.75^reset;\n  Dokáže dýchat v tekutém slizu\n\n^orange;Zbraně^reset;:\n  Mistrovství s bičem:  x^green;15^reset;%\n  Biozbraň: Poškození x^green;1.15^reset;, +^green;20^reset;%^reset; kritické poškození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% proti ohni a ledu\n  +^red;25^reset;% úbytek sytosti",
+   "cs": "Symbionti zrození z padlých. Vnímající. Neobvyklý a odolný lid, který se potýká s vlastním původem.\n\n  ^orange;Strava^reset;: Všežravec\n\n^orange;Výhody^reset;:\n  Poškození pádem x^green;0,5^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% proti jedu, +^cyan;10^reset;% proti radioaktivitě, +^cyan;4^reset;% proti elektřině, +^cyan;3^reset;% proti kosmickému\n  +^green;1^reset;% regenerace zdraví (stálá)\n  Tech: ^green;Lepkavá koule, Chycení se zdi^reset;\n  ^cyan;Imunita^reset;: slizový odraz, slizové přilnutí, otrava, sítě\n\n^orange;Prostředí^reset;:\n  Biomy želatinové, bažinné a močálové: Zdraví x^green;1,25^reset; a +^green;15^reset;% rychlost\n  Studené biomy: Zdraví x^red;0,75^reset;\n  Dokáže dýchat v tekutém slizu\n\n^orange;Zbraně^reset;:\n  Mistrovství s bičem:  x^green;15^reset;%\n  Biozbraň: Poškození x^green;1,15^reset;, +^green;20^reset;%^reset; kritické poškození\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;20^reset;% proti ohni a ledu\n  +^red;25^reset;% úbytek sytosti",
    "en": "Symbiotes birthed from the fallen. Sentient. An unusual and resilient people who struggle to come to grips with where they came from.\n\n  ^orange;Diet^reset;: Omnivore\n\n^orange;Perks^reset;:\n  Fall Damage x^green;0.5^reset;\n  ^green;Resist^reset;: +^cyan;30^reset;% Poison, +^cyan;10^reset;% Radioactive, +^cyan;4^reset;% Electric, +^cyan;3^reset;% Cosmic\n  +^green;1^reset;% Health Regen (Constant)\n  Tech: ^green;Sticky ball, Wall Grab^reset;\n  ^cyan;Immune^reset;: Slime Bounce, Slime Stick, Poisoned, Webs\n\n^orange;Environment^reset;:\n  Gelatinous, Bog and Swamp biomes: Health x^green;1.25^reset; and +^green;15^reset;% Speed\n  Cold biomes: Health x^red;0.75^reset;\n  Can breathe in liquid slime\n\n^orange;Weapons^reset;:\n  Whip Mastery:  x^green;15^reset;%\n  Bioweapon: Damage x^green;1.15^reset;, +^green;20^reset;%^reset; Crit Damage\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;20^reset;% Fire & Ice\n  +^red;25^reset;% Hunger Drain",
    "status": "draft"
   },
@@ -237191,7 +237191,7 @@
    "status": "draft"
   },
   "/species/spiderdroid.species|/charCreationTooltip/subTitle": {
-   "cs": "Měl by být zavražděn.",
+   "cs": "Zaslouží si zničit.",
    "en": "Should be murdered.",
    "status": "draft"
   },
@@ -237256,7 +237256,7 @@
    "status": "draft"
   },
   "/species/thelusian.species|/charCreationTooltip/description": {
-   "cs": "Masožraví Thelusiani jsou známí svým pevným chitinovým krunýřem a mimořádně nebezpečnými bojovými schopnostmi. Dokážou se přizpůsobit jakékoli bojové situaci.\n\n  ^orange;Strava^reset;: Masožravec\n\n^orange;Výhody^reset;:\n  Zdraví x^green;1.25^reset;, +^green;8^reset; Obrana, Poškození pádem x^green;0.4^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% Mentální, +^cyan;15^reset;% Fyzická, +^cyan;20^reset;% Radioaktivní\n  ^cyan;Imunita^reset;: Šílenství\n  Tech: ^green;Válečnické instinkty^reset;\n\n^orange;Prostředí^reset;:\n  ^green;Horké^reset; biomy: Zdraví x^green;1.1^reset;\n  Lepší přilnavost k zemi\n\n^orange;Zbraně^reset;:\n  Mistrovství v kose: +^green;15^reset;%\n  Mistrovství v širokém meči: +^green;15^reset;%\n  Mistrovství v sekeře: +^green;10^reset;%\n  Štít: Obrana x^green;1.1^reset;\n  Dokonalý blok: Zvyšuje šanci na ^green;Úder štítem^reset;\n\n^red;Slabiny^reset;:\n  Energie x^red;0.75^reset;, -^red;25^reset;% Charisma\n  ^red;Odolnost^reset;: -^red;30^reset;% Oheň, -^red;15^reset;% Led",
+   "cs": "Masožraví Thelusiané jsou známí svým pevným chitinovým krunýřem a mimořádně nebezpečnými bojovými schopnostmi. Dokážou se přizpůsobit jakékoli bojové situaci.\n\n  ^orange;Strava^reset;: Masožravec\n\n^orange;Výhody^reset;:\n  Zdraví x^green;1,25^reset;, +^green;8^reset; obrana, poškození pádem x^green;0,4^reset;\n  ^green;Odolnost^reset;: +^cyan;30^reset;% mentální, +^cyan;15^reset;% fyzická, +^cyan;20^reset;% radioaktivní\n  ^cyan;Imunita^reset;: Šílenství\n  Tech: ^green;Válečnické instinkty^reset;\n\n^orange;Prostředí^reset;:\n  ^green;Horké^reset; biomy: Zdraví x^green;1,1^reset;\n  Lepší přilnavost k zemi\n\n^orange;Zbraně^reset;:\n  Mistrovství v kose: +^green;15^reset;%\n  Mistrovství v širokém meči: +^green;15^reset;%\n  Mistrovství v sekeře: +^green;10^reset;%\n  Štít: Obrana x^green;1,1^reset;\n  Dokonalý blok: Zvyšuje šanci na ^green;Úder štítem^reset;\n\n^red;Slabiny^reset;:\n  Energie x^red;0,75^reset;, -^red;25^reset;% charisma\n  ^red;Odolnost^reset;: -^red;30^reset;% ohnivá, -^red;15^reset;% ledová",
    "en": "The carnivorous Thelusians are well known for their tough chitin shell and exceptionally dangerous combat abilities. Able to adapt to suit any combat situation.\n\n  ^orange;Diet^reset;: Carnivore\n\n^orange;Perks^reset;:\n  Health x^green;1.25^reset;, +^green;8^reset; Defense, Fall Damage x^green;0.4^reset;\n  ^green;Resist^reset;: +^cyan;30^reset;% Mental, +^cyan;15^reset;% Physical, +^cyan;20^reset;% Radiaoactive\n  ^cyan;Immune^reset;: Insanity\n  Tech: ^green;Warrior Instincts^reset;\n\n^orange;Environment^reset;:\n  ^green;Hot^reset; biomes: Health x^green;1.1^reset;\n  Improved ground traction\n\n^orange;Weapons^reset;:\n  Scythe Mastery: +^green;15^reset;%\n  Broadsword Mastery: +^green;15^reset;%\n  Axe Mastery: +^green;10^reset;%\n  Shield: Defense x^green;1.1^reset;\n  Perfect Block: Increases ^green;Shield Bash^reset; chance\n\n^red;Weaknesses^reset;:\n  Energy x^red;0.75^reset;, -^red;25^reset;% Charisma\n  ^red;Resist^reset;: -^red;30^reset;% Fire, -^red;15^reset;% Ice",
    "status": "draft"
   },
@@ -237321,7 +237321,7 @@
    "status": "draft"
   },
   "/species/veluu.species|/charCreationTooltip/description": {
-   "cs": "Rozštěpená rasa inteligentních koček. Polovina jsou mírumilovní svobodní myslitelé, zbytek válkychtiví netvoři.\n\n  ^orange;Strava^reset;: Všežravec, smí jíst syrové maso.\n\n^orange;Výhody^reset;:\n  Zdraví: x^green;1.05^reset;, poškození x^green;1.05^reset;\n  Získá ^green;13^reset;% rychlosti skoku a ^green;6^reset;% rychlosti běhu^reset;, poškození pádem x^green;0.8^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% led, +^cyan;5^reset;% elektřina\n  ^cyan;Noční vidění^reset;\n  Tech: ^green;Břitké drápy^reset;\n  ^green;Imunita^reset;: džungle, bahno\n\n^orange;Prostředí^reset;:\n  ^green;Džungle, Pravěk, Les, Deštný prales, Poušť^reset;: Zdraví x^green;1.1^reset;, Energie x^green;1.1^reset;\n  ^green;Pustina, Sirnatý, Infernus^reset;: Zdraví x^red;0.8^reset;, Energie x^red;0.8^reset;\n\n^orange;Zbraně^reset;:\n  Mistrovství v pěstních zbraních: +^green;20^reset;%\n  Mistrovství v dýkách: ^green;15^reset;%\n  Mistrovství v pažních kanónech: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;10^reset;% oheň, jed, radioaktivita, -^red;5^reset;% fyzické",
+   "cs": "Rozštěpená rasa inteligentních koček. Polovina jsou mírumilovní svobodní myslitelé, zbytek válkychtivé zrůdy.\n\n  ^orange;Strava^reset;: Všežravec, může jíst syrové maso.\n\n^orange;Výhody^reset;:\n  Zdraví: x^green;1,05^reset;, poškození x^green;1,05^reset;\n  Získá ^green;13^reset;% skoku a ^green;6^reset;% rychlosti běhu^reset;, poškození pádem x^green;0,8^reset;\n  ^green;Odolnost^reset;: +^cyan;15^reset;% led, +^cyan;5^reset;% elektřina\n  ^cyan;Noční vidění^reset;\n  Tech: ^green;Břitké drápy^reset;\n  ^green;Imunita^reset;: džungle, bahno\n\n^orange;Prostředí^reset;:\n  ^green;Džungle, Pravěk, Les, Deštný prales, Poušť^reset;: Zdraví x^green;1,1^reset;, Energie x^green;1,1^reset;\n  ^green;Pustina, Sírové, Infernus^reset;: Zdraví x^red;0,8^reset;, Energie x^red;0,8^reset;\n\n^orange;Zbraně^reset;:\n  Mistrovství v pěstních zbraních: +^green;20^reset;%\n  Mistrovství v dýkách: ^green;15^reset;%\n  Mistrovství v pažních kanónech: +^green;15^reset;%\n\n^red;Slabiny^reset;:\n  ^red;Odolnost^reset;: -^red;10^reset;% oheň, jed, radioaktivita, -^red;5^reset;% fyzické",
    "en": "A fractured race of sapient cats. Half are peace loving free-thinkers, while the rest are war-hungry monsters.\n\n  ^orange;Diet^reset;: Omnivore, can eat raw meat.\n\n^orange;Perks^reset;:\n  Health: x^green;1.05^reset;, Damage x^green;1.05^reset;\n  Gain ^green;13^reset;% Jump and ^green;6^reset;% Run Speed^reset;, Fall Damage x^green;0.8^reset;\n  ^green;Resist^reset;: +^cyan;15^reset;% Ice,+^cyan;5^reset;% Electric\n  ^cyan;Nightvision^reset;\n  Tech: ^green;Razor Claws^reset;\n  ^green;Immune^reset;: Jungle, Mud\n\n^orange;Environment^reset;:\n  ^green;Jungle, Primeval, Forest, Rainforest, Desert^reset;: Health x^green;1.1^reset;, Energy x^green;1.1^reset;\n  ^green;Barren, Sulphuric, Infernus^reset;: Health x^red;0.8^reset;, Energy x^red;0.8^reset;\n\n^orange;Weapons^reset;:\n  Fist Mastery: +^green;20^reset;%\n  Dagger Mastery: ^green;15^reset;%\n  Arm Cannon Mastery: +^green;15^reset;%\n\n^red;Weaknesses^reset;:\n  ^red;Resist^reset;: -^red;10^reset;% Fire, Poison, Radioactive, -^red;5^reset;% Physical",
    "status": "draft"
   },
@@ -237906,7 +237906,7 @@
    "status": "draft"
   },
   "/stats/effects/food/penalty/egg_penalty.statuseffect|/label": {
-   "cs": "Pro tebe stejně nepoživatelné jako skutečné zlato. Užij si tekuté stolice!",
+   "cs": "Pro tebe stejně nepoživatelné jako skutečné zlato. Užij si průjem!",
    "en": "Just as inedible as actual gold, for you. Enjoy pooping liquid!",
    "status": "draft"
   },
@@ -238061,17 +238061,17 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu05.statuseffect|/label": {
-   "cs": "+2.5% regen. en., -1.25% blok. en.",
+   "cs": "+2,5% regen. en., -1,25% blok. en.",
    "en": "+2.5% E. Regen -1.25% E. Block",
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu10.statuseffect|/label": {
-   "cs": "+5% regen. en., -2.5% blok. en.",
+   "cs": "+5% regen. en., -2,5% blok. en.",
    "en": "+5% E. Regen -2.5% E. Block",
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu15.statuseffect|/label": {
-   "cs": "+7.5% regen. en., -3.25% blok. en.",
+   "cs": "+7,5% regen. en., -3,25% blok. en.",
    "en": "+7.5% E. Regen -3.25% E. Block",
    "status": "draft"
   },
@@ -238081,12 +238081,12 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu25.statuseffect|/label": {
-   "cs": "+12.5% regen. en., -6.25% blok. en.",
+   "cs": "+12,5% regen. en., -6,25% blok. en.",
    "en": "+12.5% E. Regen -6.25% E. Block",
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu35.statuseffect|/label": {
-   "cs": "+17.5% regen. en., -8.75% blok. en.",
+   "cs": "+17,5% regen. en., -8,75% blok. en.",
    "en": "+17.5% E. Regen -8.75% E. Block",
    "status": "draft"
   },
@@ -238096,7 +238096,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu50.statuseffect|/label": {
-   "cs": "+25% regen. en., -12.5% blok. en.",
+   "cs": "+25% regen. en., -12,5% blok. en.",
    "en": "+25% E. Regen -12.5% E. Block",
    "status": "draft"
   },
@@ -238106,7 +238106,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/energyregenfu/energyregenfu75.statuseffect|/label": {
-   "cs": "+37.5% regen. en., -18.75% blok. en.",
+   "cs": "+37,5% regen. en., -18,75% blok. en.",
    "en": "+37.5% E. Regen -18.75% E. Block",
    "status": "draft"
   },
@@ -238591,27 +238591,27 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/percentarmorboost/percentarmorboostneg1.statuseffect|/label": {
-   "cs": "Obrana ×0.9",
+   "cs": "Obrana ×0,9",
    "en": "Defense x0.9",
    "status": "draft"
   },
   "/stats/effects/fu_effects/percentarmorboost/percentarmorboostneg2.statuseffect|/label": {
-   "cs": "Obr. ×0.8",
+   "cs": "Obr. ×0,8",
    "en": "Def x0.8",
    "status": "draft"
   },
   "/stats/effects/fu_effects/percentarmorboost/percentarmorboostneg3.statuseffect|/label": {
-   "cs": "Obr. ×0.7",
+   "cs": "Obr. ×0,7",
    "en": "Def x0.7",
    "status": "draft"
   },
   "/stats/effects/fu_effects/percentarmorboost/percentarmorboostneg4.statuseffect|/label": {
-   "cs": "Obr. ×0.6",
+   "cs": "Obr. ×0,6",
    "en": "Def x0.6",
    "status": "draft"
   },
   "/stats/effects/fu_effects/percentarmorboost/percentarmorboostneg5.statuseffect|/label": {
-   "cs": "Obrana ×0.5",
+   "cs": "Obrana ×0,5",
    "en": "Defense x0.5",
    "status": "draft"
   },
@@ -238621,7 +238621,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_effects/percentarmorboost/percentarmorboostnegproto.statuseffect|/label": {
-   "cs": "Obr. ×0.9",
+   "cs": "Obr. ×0,9",
    "en": "Def x0.9",
    "status": "draft"
   },
@@ -238906,7 +238906,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_immunityeffects/isn_atmosprotection.statuseffect|/label": {
-   "cs": "Ochrana atmosférou",
+   "cs": "Ochrana před atmosférou",
    "en": "Atmospheric Protection",
    "status": "draft"
   },
@@ -239136,7 +239136,7 @@
    "status": "draft"
   },
   "/stats/effects/fu_tileeffects/poison_effects/shoggothburn/shoggothburn.statuseffect|/label": {
-   "cs": "Koroze šogota",
+   "cs": "Koroze shoggotha",
    "en": "Shoggoth Corrosion",
    "status": "draft"
   },
@@ -239291,27 +239291,27 @@
    "status": "draft"
   },
   "/stats/effects/fu_weaponeffects/ammobelt/fureloader.statuseffect|/label": {
-   "cs": "Rychlejší přebíjení o 0.1 s",
+   "cs": "Rychlejší přebíjení o 0,1 s",
    "en": "Increased Weapon Reload by -0.1s",
    "status": "draft"
   },
   "/stats/effects/fu_weaponeffects/ammobelt/fureloader2.statuseffect|/label": {
-   "cs": "Rychlejší přebíjení o 0.2 s",
+   "cs": "Rychlejší přebíjení o 0,2 s",
    "en": "Increased Weapon Reload by -0.2s",
    "status": "draft"
   },
   "/stats/effects/fu_weaponeffects/ammobelt/fureloader3.statuseffect|/label": {
-   "cs": "Rychlejší přebíjení o 0.3 s",
+   "cs": "Rychlejší přebíjení o 0,3 s",
    "en": "Increased Weapon Reload by -0.3s",
    "status": "draft"
   },
   "/stats/effects/fu_weaponeffects/ammobelt/fureloader4.statuseffect|/label": {
-   "cs": "Rychlejší přebíjení o 0.4 s",
+   "cs": "Rychlejší přebíjení o 0,4 s",
    "en": "Increased Weapon Reload by -0.4s",
    "status": "draft"
   },
   "/stats/effects/fu_weaponeffects/ammobelt/fureloader5.statuseffect|/label": {
-   "cs": "Rychlejší přebíjení o 0.5 s",
+   "cs": "Rychlejší přebíjení o 0,5 s",
    "en": "Increased Weapon Reload by -0.5s",
    "status": "draft"
   },
@@ -239861,7 +239861,7 @@
    "status": "draft"
   },
   "/stats/effects/lowgrav/fulowgrav.statuseffect|/label": {
-   "cs": "Světlo",
+   "cs": "Lehkost",
    "en": "Light",
    "status": "draft"
   },
@@ -239886,7 +239886,7 @@
    "status": "draft"
   },
   "/stats/effects/lowgrav/lowgrav_intrepid.statuseffect|/label": {
-   "cs": "Světlo",
+   "cs": "Lehkost",
    "en": "Light",
    "status": "draft"
   },
@@ -239901,12 +239901,12 @@
    "status": "draft"
   },
   "/stats/effects/lowgrav/lowgrav_stim.statuseffect|/label": {
-   "cs": "Světlo",
+   "cs": "Lehkost",
    "en": "Light",
    "status": "draft"
   },
   "/stats/effects/lowgrav/lowgrav_supergrav.statuseffect|/label": {
-   "cs": "Těžký",
+   "cs": "Tíha",
    "en": "Heavy",
    "status": "draft"
   },
@@ -240691,7 +240691,7 @@
    "status": "draft"
   },
   "/stats/effects/teamswap/teamshuffle.statuseffect|/label": {
-   "cs": "Pomatený",
+   "cs": "Pomatení",
    "en": "Deranged",
    "status": "draft"
   },
@@ -240806,7 +240806,7 @@
    "status": "draft"
   },
   "/stats/effects/wet/wet.statuseffect|/label": {
-   "cs": "Mokrost",
+   "cs": "Promočení",
    "en": "Wet",
    "status": "draft"
   },
@@ -240821,7 +240821,7 @@
    "status": "draft"
   },
   "/stats/effects/wet/wethealingwater.statuseffect|/label": {
-   "cs": "Mokrost",
+   "cs": "Promočení",
    "en": "Wet",
    "status": "draft"
   },
@@ -240831,7 +240831,7 @@
    "status": "draft"
   },
   "/stats/effects/wet/wettar.statuseffect|/label": {
-   "cs": "Mokrost",
+   "cs": "Promočení",
    "en": "Wet",
    "status": "draft"
   },
@@ -240996,7 +240996,7 @@
    "status": "draft"
   },
   "/tech/dash/speedbootsweak.tech|/description": {
-   "cs": "Rychlost a úskok. Postihy k energii a hladu.",
+   "cs": "Rychlost a dash. Postihy k energii a hladu.",
    "en": "Speed and a Dash. Energy and Hunger penalties.",
    "status": "draft"
   },
@@ -241086,7 +241086,7 @@
    "status": "draft"
   },
   "/tech/distortionsphere/colorvariableslimesphere.tech|/description": {
-   "cs": "Slizová varianta Spike Sphere. ^green;[F]^reset;",
+   "cs": "Slizová varianta Ostnaté koule. ^green;[F]^reset;",
    "en": "A slime variant of the Spike Sphere. ^green;[F]^reset;",
    "status": "draft"
   },
@@ -241176,12 +241176,12 @@
    "status": "draft"
   },
   "/tech/items/armorsphere.item|/description": {
-   "cs": "Těžce pancéřovaná deformační koule.",
+   "cs": "Těžce pancéřovaná zkreslující koule.",
    "en": "A heavily armored distortion sphere.",
    "status": "draft"
   },
   "/tech/items/armorsphere.item|/shortdescription": {
-   "cs": "^#77acc3;Pancéřová koule^reset;",
+   "cs": "^#77acc3;Obrněná koule^reset;",
    "en": "^#77acc3;Armor Sphere^reset;",
    "status": "draft"
   },
@@ -241191,12 +241191,12 @@
    "status": "draft"
   },
   "/tech/items/blinkdash2.item|/shortdescription": {
-   "cs": "^#77acc3;Vzdušný blink^reset;",
+   "cs": "^#77acc3;Air Blink^reset;",
    "en": "^#77acc3;Air Blink^reset;",
    "status": "draft"
   },
   "/tech/items/bouncesphere.item|/description": {
-   "cs": "Poskakující deformační koule. Docela užitečná.",
+   "cs": "Poskakující zkreslující koule. Docela užitečná.",
    "en": "A bouncing distortion sphere. Quite useful.",
    "status": "draft"
   },
@@ -241206,7 +241206,7 @@
    "status": "draft"
   },
   "/tech/items/combatmaneuvering1.item|/description": {
-   "cs": "Úskok dvojitým klepnutím na krátkou vzdálenost. Zvyšuje šanci na odražení štítem a ochranu.\n^green;Tenhle předmět můžeš v klidu prodat, techniku neztratíš.^reset;\n^yellow;V multiplayeru:^reset; když předmět dáš jinému hráči, naučí se tuto techniku.",
+   "cs": "Úskok dvojitým klepnutím na krátkou vzdálenost. Zvyšuje šanci na odražení štítem a ochranu.\n^green;Tenhle předmět můžeš v klidu prodat, o tech nepřijdeš.^reset;\n^yellow;V multiplayeru:^reset; když předmět dáš jinému hráči, naučí se tento tech.",
    "en": "Short-ranged double-tap dodge. Increases Shield Bash chance and Protection.\n^green;It's safe to sell this item, you won't lose the tech.^reset;\n^yellow;In multiplayer:^reset; giving this item to another player will teach them this tech.",
    "status": "draft"
   },
@@ -241241,7 +241241,7 @@
    "status": "draft"
   },
   "/tech/items/dashcombat.item|/shortdescription": {
-   "cs": "^#77acc3;Dash s kopím^reset;",
+   "cs": "^#77acc3;Dash s píkou^reset;",
    "en": "^#77acc3;Lance Dash^reset;",
    "status": "draft"
   },
@@ -241291,7 +241291,7 @@
    "status": "draft"
   },
   "/tech/items/fadesprint.item|/shortdescription": {
-   "cs": "^#77acc3;Fázový sprint^reset;",
+   "cs": "^#77acc3;Phase Sprint^reset;",
    "en": "^#77acc3;Phase Sprint^reset;",
    "status": "draft"
   },
@@ -241301,7 +241301,7 @@
    "status": "draft"
   },
   "/tech/items/fadesprint2.item|/shortdescription": {
-   "cs": "^#77acc3;Fázový sprint II^reset;",
+   "cs": "^#77acc3;Phase Sprint II^reset;",
    "en": "^#77acc3;Phase Sprint II^reset;",
    "status": "draft"
   },
@@ -241311,7 +241311,7 @@
    "status": "draft"
   },
   "/tech/items/fadesprint3.item|/shortdescription": {
-   "cs": "^#77acc3;Fázový sprint III^reset;",
+   "cs": "^#77acc3;Phase Sprint III^reset;",
    "en": "^#77acc3;Phase Sprint III^reset;",
    "status": "draft"
   },
@@ -241381,7 +241381,7 @@
    "status": "draft"
   },
   "/tech/items/funball.item|/shortdescription": {
-   "cs": "^#77acc3;Zvláštní koule^reset;",
+   "cs": "^#77acc3;Podivínská koule^reset;",
    "en": "^#77acc3;Oddball Sphere^reset;",
    "status": "draft"
   },
@@ -241426,7 +241426,7 @@
    "status": "draft"
   },
   "/tech/items/fuwalljump2.item|/description": {
-   "cs": "Zvyšuje přilnavost, skok a schopnost Wall Jump.",
+   "cs": "Zvyšuje přilnavost, skok a možnosti skoku ze zdi.",
    "en": "Increases grip, leap and capability of Wall Jump.",
    "status": "draft"
   },
@@ -241436,7 +241436,7 @@
    "status": "draft"
   },
   "/tech/items/fuwalljump3.item|/description": {
-   "cs": "Zvyšuje přilnavost, skok a schopnost Wall Jump.",
+   "cs": "Zvyšuje přilnavost, skok a možnosti skoku ze zdi.",
    "en": "Increases grip, leap and capability of Wall Jump.",
    "status": "draft"
   },
@@ -241481,7 +241481,7 @@
    "status": "draft"
   },
   "/tech/items/longjump2.item|/shortdescription": {
-   "cs": "^#77acc3;Třepotavý skok^reset;",
+   "cs": "^#77acc3;Flutter Jump^reset;",
    "en": "^#77acc3;Flutter Jump^reset;",
    "status": "draft"
   },
@@ -241491,7 +241491,7 @@
    "status": "draft"
   },
   "/tech/items/longjump3.item|/shortdescription": {
-   "cs": "^#77acc3;Třepotavý skok II^reset;",
+   "cs": "^#77acc3;Flutter Jump II^reset;",
    "en": "^#77acc3;Flutter Jump II^reset;",
    "status": "draft"
   },
@@ -241501,12 +241501,12 @@
    "status": "draft"
   },
   "/tech/items/longjump4.item|/shortdescription": {
-   "cs": "^#77acc3;Třepotavý skok III^reset;",
+   "cs": "^#77acc3;Flutter Jump III^reset;",
    "en": "^#77acc3;Flutter Jump III^reset;",
    "status": "draft"
   },
   "/tech/items/microsphere.item|/description": {
-   "cs": "Drobounká, maličká deformační koulička.",
+   "cs": "Drobounká, maličká zkreslující koulička.",
    "en": "A teency, tiny little distortionsphere.",
    "status": "draft"
   },
@@ -241516,7 +241516,7 @@
    "status": "draft"
   },
   "/tech/items/microspherebomb.item|/description": {
-   "cs": "Drobounká, maličká deformační koulička. S bombou uvnitř.",
+   "cs": "Drobounká, maličká zkreslující koulička. S bombou uvnitř.",
    "en": "A teency, tiny little distortionsphere. With a bomb in it.",
    "status": "draft"
   },
@@ -241701,7 +241701,7 @@
    "status": "draft"
   },
   "/tech/items/teleportdash.item|/shortdescription": {
-   "cs": "^#77acc3;Blink dash II^reset;",
+   "cs": "^#77acc3;Blink Dash II^reset;",
    "en": "^#77acc3;Blink Dash II^reset;",
    "status": "draft"
   },
@@ -241711,7 +241711,7 @@
    "status": "draft"
   },
   "/tech/items/zeroburst.item|/shortdescription": {
-   "cs": "^#77acc3;Nulový výbuch I^reset;",
+   "cs": "^#77acc3;Zero Burst I^reset;",
    "en": "^#77acc3;Zero Burst I^reset;",
    "status": "draft"
   },
@@ -241721,7 +241721,7 @@
    "status": "draft"
   },
   "/tech/items/zeroburst2.item|/shortdescription": {
-   "cs": "^#77acc3;Nulový výbuch II^reset;",
+   "cs": "^#77acc3;Zero Burst II^reset;",
    "en": "^#77acc3;Zero Burst II^reset;",
    "status": "draft"
   },
@@ -241731,7 +241731,7 @@
    "status": "draft"
   },
   "/tech/items/zeroburst3.item|/shortdescription": {
-   "cs": "^#77acc3;Nulový výbuch III^reset;",
+   "cs": "^#77acc3;Zero Burst III^reset;",
    "en": "^#77acc3;Zero Burst III^reset;",
    "status": "draft"
   },
@@ -241741,7 +241741,7 @@
    "status": "draft"
   },
   "/tech/items/zeroburst4.item|/shortdescription": {
-   "cs": "^#77acc3;Nulový výbuch IV^reset;",
+   "cs": "^#77acc3;Zero Burst IV^reset;",
    "en": "^#77acc3;Zero Burst IV^reset;",
    "status": "draft"
   },
@@ -241766,7 +241766,7 @@
    "status": "draft"
   },
   "/tech/jump/fuwallclingtriangle.tech|/description": {
-   "cs": "Klouzání po zdi, dvojitý a trojitý skok",
+   "cs": "Klouzání po zdi, dvojitý a trojúhelníkový skok",
    "en": "Wall Slide, Double and Triangle-Jump",
    "status": "draft"
   },
@@ -241816,12 +241816,12 @@
    "status": "draft"
   },
   "/tech/jump/longjump.tech|/description": {
-   "cs": "Vyšší skok, nižší poškození pádem, wall jump, wall slide.",
+   "cs": "Vyšší skok, nižší poškození pádem, skok ze zdi a klouzání po zdi.",
    "en": "Jump height boost, lower fall damage, wall jump, wall slide.",
    "status": "draft"
   },
   "/tech/jump/longjump.tech|/shortDescription": {
-   "cs": "Silový skok",
+   "cs": "Silný skok",
    "en": "Power Jump",
    "status": "draft"
   },
@@ -241836,7 +241836,7 @@
    "status": "draft"
   },
   "/tech/jump/longjump2.tech|/description": {
-   "cs": "Silnější výskok s mikrovýbuchy po doskoku.",
+   "cs": "Vylepšený silný skok s mikrovýbuchy po odrazu.",
    "en": "Stronger Power Jump with post-jump microbursts.",
    "status": "draft"
   },
@@ -242071,7 +242071,7 @@
    "status": "draft"
   },
   "/tech/other/fuarmorboost.tech|/shortDescription": {
-   "cs": "Obranná matice I",
+   "cs": "Obranná matrice I",
    "en": "Defense Matrix I",
    "status": "draft"
   },
@@ -242081,7 +242081,7 @@
    "status": "draft"
   },
   "/tech/other/fuarmorboost2.tech|/shortDescription": {
-   "cs": "Obranná matice II",
+   "cs": "Obranná matrice II",
    "en": "Defense Matrix II",
    "status": "draft"
   },
@@ -242091,7 +242091,7 @@
    "status": "draft"
   },
   "/tech/other/fuarmorboost3.tech|/shortDescription": {
-   "cs": "Obranná matice III",
+   "cs": "Obranná matrice III",
    "en": "Defense Matrix III",
    "status": "draft"
   },
