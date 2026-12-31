@@ -396,4 +396,22 @@ do
   t.check(proto.validateStationInfo({ world_coords = { 1, 2, 3 }, export_items = { ore = { "a" } } }), "valid info passes")
 end
 
+-- fingerprint a checkSaveable po optimalizacii: rovnaky vysledok ako hash po jednom bajte, rovnaka cesta v chybe
+do
+  local function byByte(s)
+    local h = 5381
+    for i = 1, #s do h = (h * 33 + string.byte(s, i)) % 4294967296 end
+    return string.format("%08x", h) .. "-" .. #s
+  end
+  local all = true
+  for len = 0, 9 do
+    local text = string.rep("\255", len)
+    all = all and storage.fingerprint(text) == byByte(#text .. ":" .. text)
+  end
+  t.check(all, "fingerprint equals the byte-wise hash for every tail length")
+  t.expectError(function() storage.checkSaveable({ a = { b = { 1, 0 / 0 } } }, "k") end, "at k.a.b.2", "error names the path")
+  t.expectError(function() storage.checkSaveable({ a = { [1] = 1, ["1"] = 2 } }, "k") end,
+    "colliding keys 1 (number and string) at k.a", "collision names key and path")
+end
+
 t.finish()

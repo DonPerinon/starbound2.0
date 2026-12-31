@@ -167,37 +167,53 @@ local function _serialize(v, out)
   end
 end
 
+-- Internal: prejde hodnotu; pri prvej neulozitelnej vrati dovod ("number" | "keys"), cestu od tejto
+-- hodnoty nadol a kolidujuci kluc. Cesta sa sklada az pri chybe (hot path: bez alokacii na uzol).
+local function _unsaveable(value)
+  local t = type(value)
+  if t == "number" then
+    if value ~= value or value == math.huge or value == -math.huge then return "number", "" end
+  elseif t == "table" then
+    for k, v in pairs(value) do
+      if type(k) == "number" and value[tostring(k)] ~= nil then return "keys", "", tostring(k) end
+      local tv = type(v)
+      if tv == "table" or tv == "number" then
+        local why, path, key = _unsaveable(v)
+        if why then return why, "." .. tostring(k) .. path, key end
+      end
+    end
+  end
+  return nil
+end
+
 -- Public API (stable)
 -- Odmietne hodnoty, ktore save/reload nezachova: NaN a nekonecno (engine ich zapise ako neplatny JSON)
 -- a tabulku s klucmi 1 aj "1" (engine ich zluci a jeden stratí). Chyba menuje cestu; nic sa nezapise.
 function sb2_storage.checkSaveable(value, where)
-  where = where or "value"
-  local t = type(value)
-  if t == "number" then
-    sb2_util.require(value == value and value ~= math.huge and value ~= -math.huge,
-      "P0: refusing to save non-finite number (NaN/inf) at " .. where)
-  elseif t == "table" then
-    for k, v in pairs(value) do
-      if type(k) == "number" then
-        sb2_util.require(value[tostring(k)] == nil, "P0: refusing to save colliding keys " .. tostring(k)
-          .. " (number and string) at " .. where)
-      end
-      sb2_storage.checkSaveable(v, where .. "." .. tostring(k))
-    end
+  local why, path, key = _unsaveable(value)
+  if not why then return end
+  where = (where or "value") .. path
+  if why == "number" then
+    sb2_util.require(false, "P0: refusing to save non-finite number (NaN/inf) at " .. where)
   end
+  sb2_util.require(false, "P0: refusing to save colliding keys " .. key .. " (number and string) at " .. where)
 end
 
 -- Internal: 32-bit hash (h*33 + byte mod 2^32; vsetko ostava presne v double) -> "%08x"
 local function _fingerprint(value)
   local parts = {}
   _serialize(value, parts)
-  local h, n = 5381, 0
-  for i = 1, #parts do
-    local frag = parts[i]
-    for j = 1, #frag do
-      h = (h * 33 + string.byte(frag, j)) % 4294967296
-    end
-    n = n + #frag
+  local text = table.concat(parts)
+  local byte = string.byte
+  local h, n = 5381, #text
+  local quads = n - n % 4
+  -- 4 bajty naraz (33^4 = 1185921, 33^3 = 35937): rovnaky vysledok ako po jednom, medzisucet < 2^53
+  for i = 1, quads, 4 do
+    local a, b, c, d = byte(text, i, i + 3)
+    h = (h * 1185921 + a * 35937 + b * 1089 + c * 33 + d) % 4294967296
+  end
+  for i = quads + 1, n do
+    h = (h * 33 + byte(text, i)) % 4294967296
   end
   return string.format("%08x", h) .. "-" .. n
 end
