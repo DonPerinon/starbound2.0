@@ -29,6 +29,7 @@ local sb2_storage = sb2_load("sb2_storage")
 local sb2_migrations = sb2_load("sb2_migrations")
 local sb2_station = sb2_load("sb2_station")
 local sb2_supply = sb2_load("sb2_supply")
+local sb2_convoy_risk = sb2_load("sb2_convoy_risk")
 
 local sb2_trade_flow = {}
 
@@ -463,6 +464,12 @@ local function _inboxAdd(universe, station_id, event, ctx)
   end
 end
 
+-- Internal: prichodovy event jedneho itemu do inboxu ciela (den = arrive_day konvoja)
+local function _arrivalEvent(universe, convoy, name, ctx)
+  _inboxAdd(universe, convoy.dest_station, { type = "trade_flow_arrival", item = name,
+    magnitude = convoy.magnitude, day = convoy.arrive_day, convoy_id = convoy.id, partner = convoy.source_station }, ctx)
+end
+
 -- Public API (stable)
 -- Stavy konvojov podla dna (scheduled -> departed -> arrived) a retencia (2.7).
 function sb2_trade_flow.refreshConvoys(universe, day, cfg)
@@ -470,14 +477,17 @@ function sb2_trade_flow.refreshConvoys(universe, day, cfg)
   local keep = {}
   for i = 1, #universe.trade_flows do
     local c = universe.trade_flows[i]
-    if c.arrive_day <= day then
+    local pending = c.arrival_deferred and not c.resolved  -- este nevyhodnoteny: nesmie sa zmazat
+    if c.status == "lost" then  -- strata je konecna (convoy-escort 3.4)
+      c.status = "lost"
+    elseif c.arrive_day <= day then
       c.status = "arrived"
     elseif c.depart_day <= day then
       c.status = "departed"
     else
       c.status = "scheduled"
     end
-    if not (c.status == "arrived" and c.arrive_day < day - cfg.retention_days) then
+    if pending or not ((c.status == "arrived" or c.status == "lost") and c.arrive_day < day - cfg.retention_days) then
       keep[#keep + 1] = c
     end
   end
@@ -572,14 +582,94 @@ local function _createConvoy(universe, route, day, ctx)
   }
   universe.next_convoy_seq = universe.next_convoy_seq + 1
   universe.trade_flows[#universe.trade_flows + 1] = convoy
+  -- riziko sa zmrazi pri odchode (convoy-escort 3.1); prichod rizikoveho konvoja zapise az vyhodnotenie
+  if sb2_convoy_risk.active(ctx.risk_cfg) then
+    local ok, risk = pcall(sb2_convoy_risk.assess, universe, convoy, day, ctx, true)
+    if not ok then
+      _log(ctx, "error: convoy risk failed on day " .. day .. " for " .. convoy.id .. ": " .. tostring(risk))
+    elseif risk then
+      convoy.risk, convoy.arrival_deferred = risk, true
+    end
+  end
   for _, name in ipairs(route.items) do
     -- partner = druha stanica trasy (M7): z nej sa pri doruceni sklada dovod "convoy arrived from <X>"
     _inboxAdd(universe, convoy.source_station, { type = "trade_flow_departure", item = name,
       magnitude = magnitude, day = day, convoy_id = convoy.id, partner = convoy.dest_station }, ctx)
-    _inboxAdd(universe, convoy.dest_station, { type = "trade_flow_arrival", item = name,
-      magnitude = magnitude, day = arrive_day, convoy_id = convoy.id, partner = convoy.source_station }, ctx)
+    if not convoy.arrival_deferred then _arrivalEvent(universe, convoy, name, ctx) end
   end
   return convoy
+end
+
+-- Internal: strata jedneho konvoja: stav + cenovy event do hook-inboxu ciela (namiesto prichodu)
+local function _lose(universe, convoy, by, names, ctx)
+  local src = _findStation(universe, convoy.source_station)
+  local ev = sb2_convoy_risk.lossEvent(ctx.risk_cfg, convoy, names,
+    src and src.display_name or convoy.source_station, by)
+  if _findStation(universe, convoy.dest_station) then
+    if ctx.add_hook_event then
+      ctx.add_hook_event(convoy.dest_station, ev)
+    else
+      universe.station_event_inbox = universe.station_event_inbox or {}
+      local box = universe.station_event_inbox[convoy.dest_station] or {}
+      universe.station_event_inbox[convoy.dest_station] = box
+      ev.eid = sb2_trade_flow.nextEventId(universe)
+      box[#box + 1] = ev
+    end
+  end
+  convoy.status = "lost"
+  convoy.lost = { day = convoy.arrive_day, pct = sb2_util.round(100 * ev.magnitude),
+    by = by and { k = by.k, id = by.id, f = by.f } or nil }
+end
+
+-- Public API (stable)
+-- Vyhodnoti konvoje s odlozenym prichodom, ktorym nadisiel den (arrive_day <= day, v poradi dni):
+-- bud zapise prichod (s povodnym dnom), alebo stratu. Riziko vypnute neskor = prichod bez hodu;
+-- chyba pri vyhodnoteni = konvoj dorazi (bezpecny default). Vrati zoznam stratenych konvojov.
+function sb2_trade_flow.resolveArrivals(universe, day, ctx)
+  _ensure(universe)
+  local due, per_day = {}, {}
+  for i = 1, #universe.trade_flows do
+    local c = universe.trade_flows[i]
+    if c.lost then per_day[c.lost.day] = (per_day[c.lost.day] or 0) + 1 end
+    if c.arrival_deferred and not c.resolved and c.arrive_day <= day then due[#due + 1] = c end
+  end
+  table.sort(due, function(a, b)
+    if a.arrive_day ~= b.arrive_day then return a.arrive_day < b.arrive_day end
+    return a.id < b.id
+  end)
+  local active = sb2_convoy_risk.active(ctx.risk_cfg)
+  local lost, logged_off = {}, false
+  for i = 1, #due do
+    local c = due[i]
+    local names = sb2_util.sortedKeys(c.items)
+    local done = false
+    if not active then
+      if not logged_off then
+        _log(ctx, "info: convoy losses are off, deferred convoys arrive without a roll")
+        logged_off = true
+      end
+    else
+      local ok, err = pcall(function()
+        local hit, p, by = sb2_convoy_risk.evaluate(universe, c, c.arrive_day, ctx)
+        if p < c.risk.p then c.risk.now = p end
+        -- denny strop strat: nad nim konvoj dorazi
+        if hit and (per_day[c.arrive_day] or 0) < ctx.risk_cfg.losses.max_losses_per_day then
+          _lose(universe, c, by, names, ctx)
+          per_day[c.arrive_day] = (per_day[c.arrive_day] or 0) + 1
+          lost[#lost + 1] = c
+          done = true
+        end
+      end)
+      if not ok then
+        _log(ctx, "error: convoy raid check failed on day " .. day .. " for " .. c.id .. ", it arrives: " .. tostring(err))
+      end
+    end
+    if not done then
+      for n = 1, #names do _arrivalEvent(universe, c, names[n], ctx) end
+    end
+    c.resolved = true
+  end
+  return lost
 end
 
 -- Public API (stable)
@@ -597,19 +687,21 @@ end
 -- Public API (stable)
 -- Jeden den scheduleru (2.3). ctx = { cfg = trade flow config (povinne),
 --   tags = tags config (volitelne, fallback itemov), factions + faction_state (volitelne, FIS),
---   log = fn(msg) (volitelne) }. Vrati zoznam novych konvojov a (druha hodnota) podzoznam tych,
---   ktore dostali blokadne oneskorenie (blocked_by ~= nil), pre Event Log.
+--   log = fn(msg) (volitelne), risk_cfg = sb2_escort config (volitelne; bez neho ziadne riziko),
+--   add_hook_event = fn(station_id, ev) (volitelne) }. Vrati zoznam novych konvojov, (druha hodnota)
+--   podzoznam tych s blokadnym oneskorenim (blocked_by ~= nil) a (tretia) konvoje stratene v tento den.
 function sb2_trade_flow.scheduleDay(universe, day, ctx)
   sb2_util.require(type(day) == "number", "scheduleDay: day must be a number")
   sb2_util.require(type(ctx) == "table" and ctx.cfg, "scheduleDay: ctx.cfg required")
   sb2_trade_flow.validateConfig(ctx.cfg)
   _ensure(universe)
+  local lost = sb2_trade_flow.resolveArrivals(universe, day, ctx)  -- pred novymi konvojmi a ponukou
   sb2_trade_flow.refreshConvoys(universe, day, ctx.cfg)
 
   local created, delayed = {}, {}
   if #universe.known_stations < 2 then
     _log(ctx, "info: fewer than 2 known stations, nothing to schedule")
-    return created, delayed
+    return created, delayed, lost
   end
   -- strop plati pre konvoje na ceste; dorazene (historia retention_days) kapacitu neblokuju
   local en_route = 0
@@ -619,7 +711,7 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
   local room = ctx.cfg.max_active_convoys - en_route
   if room <= 0 then
     _log(ctx, "info: max_active_convoys reached, no new convoys on day " .. day)
-    return created, delayed
+    return created, delayed, lost
   end
   local limit = math.min(sb2_trade_flow.departureLimit(#universe.known_stations, ctx.cfg), room)
   local routes = _buildRoutes(universe, day, ctx)
@@ -635,7 +727,7 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
       if convoy.blocked_by then delayed[#delayed + 1] = convoy end
     end
   end
-  return created, delayed
+  return created, delayed, lost
 end
 
 -- Public API (stable)
@@ -698,7 +790,7 @@ function sb2_trade_flow.summary(universe, day)
   for i = 1, #universe.trade_flows do
     local c = universe.trade_flows[i]
     if c.arrive_day > day then out.active = out.active + 1 end
-    if c.arrive_day == day then out.arriving = out.arriving + 1 end
+    if c.arrive_day == day and c.status ~= "lost" then out.arriving = out.arriving + 1 end
     if c.depart_day == day then out.departing = out.departing + 1 end
   end
   return out
@@ -748,7 +840,7 @@ function sb2_trade_flow.tradePresence(universe, faction_id, station_id, day, cfg
   local total, mine = 0, 0
   for i = 1, #universe.trade_flows do
     local c = universe.trade_flows[i]
-    if c.dest_station == station_id and c.arrive_day <= day and c.arrive_day > day - cfg.presence_window_days then
+    if c.status ~= "lost" and c.dest_station == station_id and c.arrive_day <= day and c.arrive_day > day - cfg.presence_window_days then
       total = total + 1
       if c.faction == faction_id then mine = mine + 1 end
     end

@@ -157,7 +157,7 @@ local function _adjust(state, env, universe, stations, day, out)
         for j = 1, #(universe.trade_flows or {}) do
           local v = universe.trade_flows[j]
           local n = v.items and v.items[c.item]
-          if c.status == "open" and n and v.dest_station == c.station_id and v.arrive_day > c.posted_day
+          if c.status == "open" and n and v.status ~= "lost" and v.dest_station == c.station_id and v.arrive_day > c.posted_day
               and v.arrive_day <= day and c.convoy_reduced[v.id] == nil then
             local reserved = sb2_contract_state.reserved(state, c.id)
             local cut = math.max(0, math.min(n, c.remaining - reserved))

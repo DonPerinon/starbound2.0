@@ -32,6 +32,7 @@ require("/scripts/sb2_rep_config.lua")
 require("/scripts/sb2_rep_view.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_convoy_view.lua")
+require("/scripts/sb2_convoy_risk.lua")
 require("/scripts/sb2_eventlog_view.lua")
 require("/scripts/sb2_gossip_visits.lua")
 require("/scripts/sb2_boss_registry.lua")
@@ -87,6 +88,7 @@ local is_admin = false
 local convoy_mirror = nil   -- posledna odpoved `sb2.host.mirrorKeys` (alebo nil = zrkadlo nie je k dispozicii)
 local convoy_checked = false  -- odpoved na mirrorKeys uz prisla (rozlisi "nacitavam" od "nedostupne")
 local convoy_lines = {}     -- riadky konvojov (pre convSelected)
+local escort_cfg = false    -- sb2_escort.config (lazy; nil = chybny, detail bez predpovede)
 local log_state = { known = {}, filter = "all", show_convoys = false, hidden = false, oldest = nil, total = 0,
   disabled = false, unavailable = false, error_key = nil, more = false, loaded = false, shown = {},
   selected = nil, unresolved = {}, cause_asked = {}, cause_fetches = 0, cause_pending = nil }
@@ -491,6 +493,7 @@ local function applyLanguage()
   setText("convHdrId", T("convoy.col.id"))
   setText("convHdrRoute", T("convoy.col.route"))
   setText("convHdrCargo", T("convoy.col.cargo"))
+  setText("convHdrRisk", T("convoy.col.risk"))
   setText("convHdrStatus", T("convoy.col.status"))
   setText("convHdrArrive", T("convoy.col.arrive"))
   setText("impactHeader", T("convoy.impactHeader"))
@@ -510,6 +513,30 @@ requestConvoysMirror = function()
   pending = world.sendEntityMessage(player.id(), MSG.mirrorKeys, { prefixes = ui.mirrorKeysConvoys })
   pending_kind = "convmirror"
   setText("statusLabel", T("market.loading"))
+end
+
+-- spodny zoznam zalozky: dopad na ceny, po vybere rizikoveho konvoja detail jeho rizika
+local function renderImpact(detail)
+  widget.clearListItems("impactArea.impactList")
+  local function add(pct, item, reason)
+    local base = "impactArea.impactList." .. widget.addListItem("impactArea.impactList")
+    widget.setText(base .. ".pct", pct)
+    widget.setText(base .. ".item", item)
+    widget.setText(base .. ".reason", reason)
+  end
+  if detail then
+    setText("impactHeader", detail.title)
+    setEmpty("impactArea", nil)
+    for i = 1, #detail.lines do add(detail.lines[i].pct_text, detail.lines[i].name, detail.lines[i].text) end
+    return
+  end
+  setText("impactHeader", T("convoy.impactHeader"))
+  local impact = sb2_convoy_view.impactLines(all_rows, T, itemName)
+  setEmpty("impactArea", #impact == 0 and T("convoy.noImpact") or nil)
+  for i = 1, #impact do
+    local l = impact[i]
+    add(sb2_market_view.colorize(sb2_market_view.formatPct(l.delta_pct, T, true), l.delta_pct, ui.colors), l.name, l.text)
+  end
 end
 
 local function renderConvoys()
@@ -534,24 +561,17 @@ local function renderConvoys()
     local base = "convArea.convList." .. item
     widget.setData(base, i)
     -- rovnaky vyznam farieb ako na trhu: cervena = horsie pre hraca (zdrzanie), zelena = lepsie (dorucene)
-    local color = r.status == "delayed" and ui.colors.up or (r.status == "delivered" and ui.colors.down or "")
+    local color = (r.status == "delayed" or r.status == "lost") and ui.colors.up
+      or (r.status == "delivered" and ui.colors.down or "")
     widget.setText(base .. ".id", r.short_id)
     widget.setText(base .. ".route", r.route_text)
     widget.setText(base .. ".cargo", r.category_text)
+    widget.setText(base .. ".risk", r.risk_text)
     widget.setText(base .. ".status", color .. r.status_text .. "^reset;")
     widget.setText(base .. ".arrive", color .. r.arrive_text .. "^reset;")
     convoy_lines[i] = r
   end
-  local impact = sb2_convoy_view.impactLines(all_rows, T, itemName)
-  setEmpty("impactArea", #impact == 0 and T("convoy.noImpact") or nil)
-  for i = 1, #impact do
-    local l = impact[i]
-    local item = widget.addListItem("impactArea.impactList")
-    local base = "impactArea.impactList." .. item
-    widget.setText(base .. ".pct", sb2_market_view.colorize(sb2_market_view.formatPct(l.delta_pct, T, true), l.delta_pct, ui.colors))
-    widget.setText(base .. ".item", l.name)
-    widget.setText(base .. ".reason", l.text)
-  end
+  renderImpact(nil)
   setText("statusLabel", T("convoy.statusLine", day, #view.rows, view.total)
     .. (convoy_mirror.seq and ("  |  " .. T("factionpanel.mirror", convoy_mirror.seq)) or ""))
 end
@@ -573,6 +593,13 @@ function convSelected()
   -- cele id stanic (v liste su skratene); dovod zdrzania ak je
   setText("statusLabel", T("convoy.detail", r.id, r.from, r.to)
     .. (r.blocked_by and ("  |  " .. T("convoy.blockedBy", r.blocked_by)) or ""))
+  if escort_cfg == false then
+    local ok, cfg = pcall(sb2_convoy_risk.loadConfig)
+    if not ok then log("escort config: " .. tostring(cfg)) end
+    escort_cfg = ok and cfg or nil
+  end
+  local ok, err = pcall(function() renderImpact(sb2_convoy_view.riskDetail(r, T, escort_cfg)) end)
+  if not ok then log("convoy risk detail failed: " .. tostring(err)) end
 end
 
 -- ---------------------------------------------------------------------------------------------

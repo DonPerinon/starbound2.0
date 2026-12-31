@@ -140,8 +140,13 @@ local function _renderDetail(self)
     lines[#lines + 1] = T("contract.card.effect", count > 0 and count or c.remaining, p.price_pct, p.days)
       .. (c.issuer and T("contract.card.influence", env.faction_name(c.issuer), tostring(p.influence_pct)) or "")
   end
+  if c.lost_convoy then
+    lines[#lines + 1] = T("contract.card.convoy_lost", c.lost_convoy.from, c.lost_convoy.count)
+  end
   if c.convoys and c.convoys[1] then
-    lines[#lines + 1] = T("contract.card.convoy", c.convoys[1].count, c.convoys[1].day)
+    local v = c.convoys[1]
+    lines[#lines + 1] = v.risk and T("contract.card.convoy_risk", v.count, v.day, v.risk)
+      or T("contract.card.convoy", v.count, v.day)
   elseif c.status == "open" and c.station_id ~= env.station_id() then
     lines[#lines + 1] = T("contract.card.elsewhere", _stationName(self, c))
   end

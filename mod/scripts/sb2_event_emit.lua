@@ -204,11 +204,24 @@ local function _day(self, info)
         from = _short(c.source_station), to = _short(c.dest_station) } })
     L:note("st:" .. c.dest_station .. ":delay", n, d)
   end
+  -- stratene konvoje (convoy-escort 7): pricina = vojna / blokada v denniku
+  for i = 1, #(info.lost or {}) do
+    local c = info.lost[i]
+    local by = c.lost.by or { k = "base" }
+    local cause = nil
+    if by.k == "war" then cause = L:cause("war:" .. _pair(c.faction, by.f), d)
+    elseif by.k == "blockade" then cause = L:cause("fac:" .. by.f .. ":blk", d) end
+    L:append({ t = "convoy.lost", d = d, c = _causes(cause),
+      p = { category = _short(c.category), convoy = _short(c.id), from = _short(c.source_station),
+        odds = math.floor(100 * (c.risk.now or c.risk.p) + 0.5), to = _short(c.dest_station), via = by.k,
+        who = _short(by.f or by.id or "-") } })
+  end
   local created = info.convoys or {}
   if #created > 0 then
     local arrivals = 0
     for i = 1, #(info.universe and info.universe.trade_flows or {}) do
-      if info.universe.trade_flows[i].arrive_day == d then arrivals = arrivals + 1 end
+      local c = info.universe.trade_flows[i]
+      if c.arrive_day == d and c.status ~= "lost" then arrivals = arrivals + 1 end
     end
     local first = created[1]
     L:append({ t = "trade.day_summary", d = d, p = { arrivals = arrivals, convoys = #created,
@@ -299,7 +312,7 @@ end
 local function _reason(label)
   label = tostring(label or "supply_demand")
   local head = label:match("^(%a+)_")
-  if head == "blockade" or head == "war" then return head end
+  if head == "blockade" or head == "war" or head == "convoy" then return head end
   return _short(label)
 end
 

@@ -170,7 +170,7 @@ fu.assertPresent = function() return true end
 
 -- moduly se registruju ako globaly; require("/scripts/x.lua") v panelu ma byt no-op
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
-  "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view", "sb2_gossip_visits",
+  "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_prng", "sb2_convoy_risk", "sb2_eventlog_view", "sb2_gossip_visits",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
   "sb2_contract_panel",
   "sb2_price_graph_panel" }) do
@@ -331,6 +331,17 @@ t.check(#(lists["convArea.convList"] or {}) == 4 and #(lists["impactArea.impactL
 t.check(texts.convTradeLabel and texts.convTradeLabel:find("Vyváží", 1, true), "pane: exports/imports line")
 t.check(texts["impactArea.impactList.it1.reason"] == "Konvoj dorazil ze stanice Apex 02", "pane: impact reason text from econ_convoy.arrival")
 t.check(texts.tabConvoys == "Konvoje" and texts.tabLog == "Deník", "pane: tab captions")
+-- riziko: stlpec a detail po vybere riadku (convoy-escort 6.1)
+mirror_reply.entries["c/convoy_000002"].k = 25
+mirror_reply.entries["c/convoy_000002"].rs = { { s = "war", f = "apex", p = 25 } }
+refresh()
+pump()
+local risk_row
+for i = 1, 4 do if texts["convArea.convList.it" .. i .. ".risk"] == "25 %" then risk_row = "it" .. i end end
+t.check(risk_row ~= nil, "pane: risk column")
+selected["convArea.convList"] = risk_row
+convSelected()
+t.check(texts.impactHeader:find("25 %", 1, true) ~= nil and #lists["impactArea.impactList"] == 3, "pane: risk detail with reasons and prediction")
 mirror_ok = false
 refresh()
 pump()

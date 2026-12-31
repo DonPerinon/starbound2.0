@@ -112,13 +112,26 @@ function sb2_mirror.collect(universe, faction, event_log, extra)
     e["s/" .. rec.station_id] = s
   end
   -- konvoje (M7, kompaktne): c/<id> = { s = zdroj, d = ciel, f = frakcia, c = kategoria, a = odchod,
-  -- r = prichod, m = sila, b = blokada }; stav (na ceste/dorazil) si klient odvodi z m.d. Pocet je
+  -- r = prichod, m = sila, b = blokada, [k, kn, rs, x = riziko a strata] }; stav (na ceste/dorazil) si klient odvodi z m.d. Pocet je
   -- ohraniceny max_active_convoys + retenciou, zmazane konvoje zmiznu cez del.
   for i = 1, #(universe.trade_flows or {}) do
     local c = universe.trade_flows[i]
     sb2_util.require(type(c.id) == "string", "mirror.collect: convoy without id")
-    e["c/" .. c.id] = { s = c.source_station, d = c.dest_station, f = c.faction, c = c.category,
+    local row = { s = c.source_station, d = c.dest_station, f = c.faction, c = c.category,
       a = c.depart_day, r = c.arrive_day, m = _round3(c.magnitude), b = c.blocked_by }
+    -- convoy-escort 8.5: k = riziko v %, kn = riziko pri prichode (ak kleslo), x = "l" prepadnuty,
+    -- rs = dovody rizika (iba rizikove konvoje)
+    if c.risk then
+      row.k = sb2_util.round(100 * c.risk.p)
+      if c.risk.now then row.kn = sb2_util.round(100 * c.risk.now) end
+      row.rs = {}
+      for n = 1, #c.risk.src do
+        local s = c.risk.src[n]
+        row.rs[n] = { s = s.k, f = s.f or s.id, p = sb2_util.round(100 * s.p) }
+      end
+    end
+    if c.status == "lost" then row.x = "l" end
+    e["c/" .. c.id] = row
   end
   for sid, row in pairs(faction.influence) do e["i/" .. sid] = sb2_util.deepCopy(row) end
   for fid, f in pairs(faction.factions) do e["f/" .. fid] = sb2_util.deepCopy(f) end

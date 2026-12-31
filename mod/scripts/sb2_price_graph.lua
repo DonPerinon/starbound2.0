@@ -35,6 +35,7 @@ local LOG_KINDS = {
   ["market.surplus_end"] = { "surplus_end", "category" },
   ["market.surplus_end_wide"] = { "surplus_end", "category" },
   ["convoy.delayed"] = { "delayed", "convoy" },
+  ["convoy.lost"] = { "lost", "convoy" },
 }
 
 -- Internal: zaznam sa tyka stanice? (Event Log skracuje ids na 64 znakov; _wide ma dalsie v sub)

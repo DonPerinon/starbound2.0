@@ -569,7 +569,8 @@ Fáza A je užitočná aj bez B: galaxia dostane čitateľné straty a ceny, kto
 
 - **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
-- **Fáza**: Design, bez kódu
+- **Fáza**: A („Riziko“) implementovaná (2026-12-31, `sb2_convoy_risk`, testy `mod/tests/sb2_escort_test.lua` a balance), čaká na in-game test; B–D bez kódu
+- **Odchýlky fázy A od návrhu**: config `sb2_escort.config` obsahuje iba `enabled`, `risk`, `losses` (bloky `encounter`, `raiders`, `limits` prídu s B); vypnuté `enabled` alebo `losses.enabled` = riziko sa nepriraďuje vôbec; gang zdroj je pripravený cez `ctx.gang_sources`, bez 27 prispieva 0; udalosť `convoy.lost` má parametre `odds`, `via`, `who` (bez `risk`, `by`, `escort`; kvôli poradiu `%s`); hod je `sb2_convoy_risk.roll`; zrkadlo `c/<id>` má `k`, `kn`, `rs` (dôvody), `x`; `convoy.lost` neskrýva prepínač konvojov v denníku; detail rizika je v spodnom zozname záložky Konvoje; admin „Vynútiť prepad“ (17.2 krok 3) zatiaľ nie je
 - **Cieľová release**: v0.5 (fáza A a B), v0.5+ (C, F25), v1.0 (D s combatom)
 - **Závislosti**: trade flow (konvoje, inbox), `sb2_supply`, FIS (vojny, blokády, `applyExternal`), zmluvy (02, nástenka, outbox), Event Log, zrkadlo F4, universe host F2, `universe.sendOwnUniverseMessage`; voliteľne reputácia (05), gangy (27), nájazdníci z 08, F15 (tlačidlo u obchodníka), F25–F27
 - **Predpoklady na overenie v hre**: P1 `player.warp("InstanceWorld:<name>:<uuid>:<level>")` z ScriptPane vytvorí zdieľanú instanciu pre všetkých hráčov s rovnakým uuid; P2 promise z `universe.sendOwnUniverseMessage` vo world skripte (rozhodne o F27); P3 `root.itemConfig` v universe kontexte (rovnako ako zmluvy 16)

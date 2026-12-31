@@ -25,12 +25,27 @@ local function _convoys(universe, c, day)
   for i = 1, #(universe.trade_flows or {}) do
     local v = universe.trade_flows[i]
     local n = v.items and v.items[c.item]
-    if n and v.dest_station == c.station_id and v.arrive_day > day then
-      out[#out + 1] = { from = v.source_station, day = v.arrive_day, count = n }
+    if n and v.status ~= "lost" and v.dest_station == c.station_id and v.arrive_day > day then
+      out[#out + 1] = { from = v.source_station, day = v.arrive_day, count = n,
+        risk = v.risk and sb2_util.round(100 * v.risk.p) or nil }
     end
   end
   table.sort(out, function(a, b) return a.day < b.day end)
   return out
+end
+
+-- Internal: posledny konvoj s tovarom zmluvy, prepadnuty od jej vypisania (alebo nil)
+local function _lostConvoy(universe, c, names)
+  local best = nil
+  for i = 1, #(universe.trade_flows or {}) do
+    local v = universe.trade_flows[i]
+    local n = v.items and v.items[c.item]
+    if n and v.status == "lost" and v.dest_station == c.station_id and v.lost.day > c.posted_day
+        and (best == nil or v.lost.day > best.day) then
+      best = { from = names[v.source_station] or v.source_station, day = v.lost.day, count = n }
+    end
+  end
+  return best
 end
 
 -- Public API (stable)
@@ -55,7 +70,8 @@ function sb2_contract_view.list(state, universe, day, clock)
       posted_day = c.posted_day, seconds_left = left, status = c.status, why = sb2_util.deepCopy(c.why),
       effects = sb2_util.deepCopy(c.effects), baseline = c.baseline, delivered = c.price_effect.delivered_total,
       contributions = sb2_util.deepCopy(c.contributions),
-      convoys = c.status == "open" and _convoys(universe, c, day) or {} }
+      convoys = c.status == "open" and _convoys(universe, c, day) or {},
+      lost_convoy = c.status == "open" and _lostConvoy(universe, c, names) or nil }
   end
   table.sort(out, function(a, b)
     local ao, bo = a.status == "open", b.status == "open"

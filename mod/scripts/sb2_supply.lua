@@ -208,7 +208,7 @@ function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_mag
   for i = 1, #(flows or {}) do
     local c = flows[i]
     local scale = (base_magnitude > 0) and ((c.magnitude or base_magnitude) / base_magnitude) or 1
-    if c.dest_station == rec.station_id and c.arrive_day > since and c.arrive_day <= day then
+    if c.status ~= "lost" and c.dest_station == rec.station_id and c.arrive_day > since and c.arrive_day <= day then
       convoy[c.category] = (convoy[c.category] or 0) + cfg.convoy_arrival_relief * scale
     end
     if c.source_station == rec.station_id and c.depart_day > since and c.depart_day <= day then

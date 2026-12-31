@@ -48,10 +48,29 @@ local function simulate(seed, n)
   end
   local log, emitter = newLog(ecfg)
   local c = ed.buildContext({ event_sink = function(info) emitter:onDay(info) end })
-  local out = { low = {}, longest_peace = 0 }
+  local out = { low = {}, longest_peace = 0, lost = 0, risky = 0, convoys = 0, max_day = 0, unexplained = 0, max_p = 0 }
+  local seen = {}
   local run = {}
   for d = 1, 60 do
     local r = ed.universeDay(universe, factions, d, c)
+    -- straty konvojov (convoy-escort 3): kazda ma pomenovanu pricinu, strop za den
+    local today = 0
+    for _, v in ipairs(universe.trade_flows) do
+      if not seen[v.id] then
+        seen[v.id] = true
+        out.convoys = out.convoys + 1
+        if v.risk then
+          out.risky = out.risky + 1
+          out.max_p = math.max(out.max_p, v.risk.p)
+        end
+      end
+      if v.lost and v.lost.day == d then
+        today = today + 1
+        if v.lost.by == nil or v.lost.by.k == "base" or v.risk == nil then out.unexplained = out.unexplained + 1 end
+      end
+    end
+    out.lost = out.lost + today
+    out.max_day = math.max(out.max_day, today)
     for _, a in pairs(r.actions) do if a.war and not out.war_day then out.war_day = d end end
     for fid, f in pairs(factions.factions) do
       if f.at_war_with then run[fid] = 0
@@ -77,6 +96,7 @@ end
 
 for _, n in ipairs({ 8, 30 }) do
   local wars, lows, worst, dropped, peace = 0, 0, 0, 0, 0
+  local lost, risky, convoys, max_day, unexplained, max_p = 0, 0, 0, 0, 0, 0
   for i = 1, 4 do
     local s = simulate("seed" .. (i * 7919), n)
     if s.war_day and s.war_day <= 10 then wars = wars + 1 end
@@ -84,12 +104,19 @@ for _, n in ipairs({ 8, 30 }) do
     worst = math.max(worst, s.low[30], s.low[60])
     dropped = dropped + s.dropped
     peace = math.max(peace, s.longest_peace)
+    lost, risky, convoys = lost + s.lost, risky + s.risky, convoys + s.convoys
+    max_day, unexplained, max_p = math.max(max_day, s.max_day), unexplained + s.unexplained, math.max(max_p, s.max_p)
   end
   t.check(worst < 20, n .. " stations: day 30/60 shortage share under 20 % in every galaxy (worst " .. worst .. ")")
   t.check(lows > 0, n .. " stations: shortages still exist in the steady state")
   t.check(wars >= 3, n .. " stations: war within 10 days in " .. wars .. "/4 galaxies")
   t.check(peace >= 8, n .. " stations: peace periods last (longest " .. peace .. " days)")
   t.check(dropped == 0, n .. " stations: no event is dropped by the daily cap (" .. dropped .. ")")
+  print(string.format("INFO  %d stations, 4 galaxies x 60 days: convoys %d, with risk %d, lost %d (%.1f %%), worst day %d, max risk %.0f %%",
+    n, convoys, risky, lost, 100 * lost / convoys, max_day, 100 * max_p))
+  t.check(lost > 0 and lost < 0.08 * convoys, n .. " stations: convoy losses happen but are rare (" .. lost .. "/" .. convoys .. ")")
+  t.check(unexplained == 0, n .. " stations: every lost convoy has a named reason")
+  t.check(max_day <= 2, n .. " stations: at most 2 losses per day")
 end
 
 -- (2) kapacita odchodov rastie so stanicami

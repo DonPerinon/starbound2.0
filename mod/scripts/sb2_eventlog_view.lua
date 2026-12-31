@@ -69,7 +69,8 @@ end
 -- Je zaznam viditelny? Konvoje iba ked show_convoys; filter "all" ukaze ostatne skupiny.
 function sb2_eventlog_view.visible(rec, filter, show_convoys)
   local group = sb2_eventlog_view.group(rec.t)
-  if group == "convoys" and not show_convoys then return false end
+  -- strata konvoja hybe cenou, preto ju prepinac dennych konvojov neskryva
+  if group == "convoys" and not show_convoys and rec.t ~= "convoy.lost" then return false end
   if filter == nil or filter == "all" then return true end
   return group == filter
 end

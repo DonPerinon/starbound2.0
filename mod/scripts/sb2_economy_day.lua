@@ -32,6 +32,7 @@ local sb2_faction_rules = sb2_load("sb2_faction_rules")
 local sb2_trade_flow = sb2_load("sb2_trade_flow")
 local sb2_economy_clock = sb2_load("sb2_economy_clock")
 local sb2_supply = sb2_load("sb2_supply")
+local sb2_convoy_risk = sb2_load("sb2_convoy_risk")
 
 local sb2_economy_day = {}
 
@@ -85,6 +86,16 @@ function sb2_economy_day.buildContext(overrides)
     supply_cfg = sb2_supply.config(),
   }
   for k, v in pairs(overrides or {}) do ctx[k] = v end
+  -- chybny sb2_escort.config vypne riziko aj straty (hlasna chyba), ekonomika bezi dalej
+  if ctx.escort_cfg == nil then
+    local ok, res = pcall(sb2_convoy_risk.loadConfig)
+    if ok then
+      ctx.escort_cfg = res
+    else
+      local msg = "[SB2_ESCORT] error: convoy risk and losses disabled: " .. tostring(res)
+      if ctx.log then ctx.log(msg) elseif sb then sb.logError((msg:gsub("%%", "%%%%"))) end
+    end
+  end
   sb2_economy_day.validateContext(ctx)
   return ctx
 end
@@ -138,7 +149,7 @@ end
 -- Internal: ctx pre sb2_trade_flow
 local function _tfCtx(ctx, faction_state)
   return { cfg = ctx.tfcfg, tags = ctx.tags, factions = ctx.factions,
-    faction_state = faction_state, log = ctx.log }
+    faction_state = faction_state, log = ctx.log, risk_cfg = ctx.escort_cfg, gang_sources = ctx.gang_sources }
 end
 
 -- Public API (stable)
@@ -296,9 +307,12 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     _log(ctx, "info: inactivity catch-up, skipped days " .. (last + 1) .. ".." .. (first - 1))
   end
   local tfctx = _tfCtx(ctx, faction_state)
+  tfctx.add_hook_event = function(station_id, ev) sb2_economy_day.addHookEvent(universe, station_id, ev, ctx) end
+  result.lost = 0
   for d = first, target_day do
-    local made, delayed = sb2_trade_flow.scheduleDay(universe, d, tfctx)
+    local made, delayed, lost = sb2_trade_flow.scheduleDay(universe, d, tfctx)
     result.convoys = result.convoys + #made
+    result.lost = result.lost + #lost
     -- dostupnost kazdej znamej stanice (aj nenacitanej): spotreba, vyroba, konvoje, blokady (KI-021)
     sb2_supply.universeDay(universe, faction_state, d, ctx)
     local first_event_seq = faction_state.next_event_seq or 1
@@ -344,7 +358,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     -- Event Log: akcie KAZDEHO simulovaneho dna (nie iba posledneho); chyba sinku nezastavi ekonomiku
     if ctx.event_sink then
       local info = { day = d, actions = result.actions, faction_state = faction_state, universe = universe,
-        first_event_seq = first_event_seq, convoys = made, delayed = delayed }
+        first_event_seq = first_event_seq, convoys = made, delayed = delayed, lost = lost }
       if d == first and result.skipped > 0 then info.skipped = { from = last + 1, to = first - 1 } end
       local sok, serr = pcall(ctx.event_sink, info)
       if not sok then _log(ctx, "error: event sink failed on day " .. d .. ": " .. tostring(serr)) end
