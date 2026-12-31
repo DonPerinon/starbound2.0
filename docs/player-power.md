@@ -4,16 +4,20 @@ Firma co-op skupiny (`docs/trading-company.md`) prestane byť iba pokladnicou a 
 
 Rozhodnutia autora z 2026-12-31 (zadanie tohto dokumentu): firma ako mocnosť s vplyvom a prevzatím staníc, vlastníctvo hút a tovární v reťazcoch, reakcie frakcií, vlastníctvo kvadrantov s farbou firmy na mape, flotila z veliteľského pultu bez RTS (pravidlo zapísané v `CLAUDE.md` a `docs/vision.md`), veľkosť flotily podľa moci (2–3 lode malá firma, 10–15 dominantná), cena lodí, typy lodí, limit a posádka. Mockup: https://claude.ai/artifact/AfGmx9RvE57ZcvNhF2GmGm (záložka Územie: Fenrir Hub Apex 46 % proti firme 41 %, prah 50 %, dôvody po dňoch; záložka Flotila: tri lode s jedným rozkazom; eskortný rozkaz so šancami 74 % / 17 % / 9 % a riadkami dôvodov; reťaz následkov v Deníku).
 
-Inšpirácia: Stellaris (vplyv a nárok na systém ako číslo s dôvodmi, ponuky paktov), X4 (vlastné lode s rozkazmi, nie s mikromanažmentom), EVE (suverenita nad systémami, údržba ako stály tlak na pokladnicu).
+**Doplnok autora z 2026-12-31 (2. kolo): ťažobné holdingy firmy.** Firma môže ťažiť dvoma spôsobmi: **planetárna ťažobná základňa** (hráč ju postaví z FU strojov napojených na sieť F17, mod ju zaregistruje malým objektom `sb2_mining_claim`) a **orbitálna ťažobná plošina** (kúpi sa a umiestni do systému s ložiskom, ťaží denne bez hráča, potrebuje posádku a palivo, rudu odváža nákladná loď flotily). Obe sú zdroj peňazí, ponuky rudy v regióne, vplyvu a moci P a zároveň cieľ krivdy frakcií, gangov a nájazdov. Kvôli nim sa revidujú limity flotily, prahy úrovní a ceny lodí. Celý návrh je v **sekcii 25**; zmenené čísla sú v 7.3, 9.1, 9.3 a 16.1–16.2 označené „(rev. 25)“.
 
-Súvisiace: `docs/vision.md` (pravidlo flotily, bez PvP), `docs/trading-company.md` (firma, pokladnica, kniha, sklady, roly), `docs/influence-system.md` (tabuľka vplyvu, R1–R6, normalizácia, `applyExternal`), `docs/faction-reputation.md` (úrovne, cenové riadky, reputácia skupiny = priemer členov), `docs/convoy-escort.md` (model rizika, `sb2_convoy_risk`, instancia stretnutia, `sb2_wave_core`), `docs/raids.md` (holdingy, nepriateľstvo, spojenci), `docs/gang-networks.md` (gangy, žoldnieri, patrón, vendeta), `docs/industrial-chains.md` (roly staníc z `exports`, `chain_input`, `chain_cause`), `docs/galaxy-map.md` (vrstvy konzoly, F14), `docs/delivery-contracts.md` (vplyv vydavateľa pri uzavretí), `docs/trade-flow-v01.md` (scheduler konvojov), `docs/economy-system.md` (vrstvy ceny), `docs/event-log.md` (denník, príčiny), `docs/coop-mirror.md` (F4), `docs/engine-fork.md` (nové riadky od F44), `docs/roadmap.md` (riadok „Pomenované sektory“, riadok 108 vlastné lode).
+Inšpirácia: Stellaris (vplyv a nárok na systém ako číslo s dôvodmi, ponuky paktov), X4 (vlastné lode s rozkazmi, nie s mikromanažmentom; ťažobné stanice a zberné lode), EVE (suverenita nad systémami, údržba ako stály tlak na pokladnicu; ťažba v nulsec ako lákavý cieľ).
+
+Súvisiace: `docs/vision.md` (pravidlo flotily, bez PvP), `docs/trading-company.md` (firma, pokladnica, kniha, sklady, roly), `docs/influence-system.md` (tabuľka vplyvu, R1–R6, normalizácia, `applyExternal`), `docs/faction-reputation.md` (úrovne, cenové riadky, reputácia skupiny = priemer členov), `docs/convoy-escort.md` (model rizika, `sb2_convoy_risk`, instancia stretnutia, `sb2_wave_core`), `docs/raids.md` (holdingy, nepriateľstvo, spojenci), `docs/gang-networks.md` (gangy, žoldnieri, patrón, vendeta), `docs/industrial-chains.md` (roly staníc z `exports`, `chain_input`, `chain_cause`), `docs/galaxy-map.md` (vrstvy konzoly, F14), `docs/delivery-contracts.md` (vplyv vydavateľa pri uzavretí), `docs/trade-flow-v01.md` (scheduler konvojov), `docs/economy-system.md` (vrstvy ceny), `docs/event-log.md` (denník, príčiny), `docs/coop-mirror.md` (F4), `docs/engine-fork.md` (nové riadky od F44; ťažba F52–F53), `docs/roadmap.md` (riadok „Pomenované sektory“, riadok 108 vlastné lode, riadok 113 ťažobné plošiny), `docs/power-grid-pipes.md` (F17 sieť, F19 potrubia, F20 polia), `docs/terraforming.md` (spotreba zo siete, vzor projektu na svete hráča), `docs/convoy-escort-b.md` (šablóna `sb2_enc_station` pre obranu plošiny).
 
 ## Out of scope tohto dokumentu
 
 - **RTS.** Žiadne ťahanie lodí po mape, žiadne formácie, žiadne priame riadenie boja lodí. Lode dostanú rozkaz na deň až niekoľko dní, výsledok je hod so zobrazenou šancou. Osobne hrá iba hráč, keď sa pripojí (sekcia 11).
 - **PvP a súperiace firmy.** Jedna firma na vesmír (`trading-company.md` otázka 1). Celá skupina je jedna mocnosť proti NPC frakciám a gangom.
 - **Vesmírny súboj loď proti lodi** (Tactical Space Combat, v1.0 jadro). Osobný boj „Pripojiť sa“ používa do jeho príchodu pozemnú/dokovú instanciu z eskorty. Keď combat príde, stretnutie sa preň iba prepne.
-- **Stavba vlastnej stanice a ťažobných plošín** (v2.0, `roadmap.md` 113). Tu firma vlastní existujúce ekonomické stanice.
+- **Stavba vlastnej obchodnej stanice** (v2.0, `roadmap.md` 113). Tu firma vlastní existujúce ekonomické stanice. **Ťažobné plošiny a základne sú od 2. kola v rozsahu** (sekcia 25), vlastná stanica s obchodníkmi nie.
+- **Nové ťažobné stroje.** Planetárna základňa sa stavia výhradne z FU strojov (kameňolomy kheAA, drvič, triedič, extrakčné laboratóriá, kvantový extraktor); mod pridáva iba registračný objekt.
+- **Simulácia nenačítaných svetov.** Stroje FU bežia iba v načítanom svete; výroba bez hráča je abstraktný odhad z nameraného výkonu (25.3), nie udržiavanie chunkov pri živote.
 - **Pomenované sektory ako obsah** (mená, správa pri vstupe). Tento doc iba definuje, čo vlastníctvo kvadrantu potrebuje, a do príchodu sektorov používa mriežkový náhradník (7.1).
 - **Prepis FU.** Žiadna zmena FU staníc, posádky, lodí BYOS, cien ani receptov.
 
@@ -49,6 +53,7 @@ Súvisiace: `docs/vision.md` (pravidlo flotily, bez PvP), `docs/trading-company.
 | FU BYOS lode, `crewSize` z objektov (`fu_crewbed*`, `fu_shipstatmodifier.lua`) | `fu_unpacked/objects/ship/` | lode hráča a ich kapacita posádky ostávajú FU; flotila firmy nie sú lode hráča, ale záznamy v stave galaxie |
 | Pohyblivé objekty systému (`pirateship`) s warpom do instancie | `system_objects.config` | vzor pre budúce zobrazenie lodí firmy v systéme (F25 + F44) |
 | Frakcie, vojny, vlastníctvo staníc | – | vanilla ani FU nemajú hráčsku mocnosť ani vlastníctvo staníc; nič neduplikujeme |
+| Ťažobné stroje FU (grep 2026-12-31): kameňolomy kheAA `network_quarry` (meď), `…iron`, `…titanium`, `…densinium`, `…ultra` (`kheAA_excavatorRate` 1 / 3 / 6 / 12 / 32, priestor 24×36 až 128×128, **bez elektriny**, zapína ich drôt cez `transferUtil.powerLevel`, výstup do siete kheAA); spracovanie **na elektrinu**: `fu_rockcrusher` 30 W, `isn_powdersifter` 40 W, `extractionlab` 10 J/extrakcia, `extractionlabadv` 30 J, `quantumextractor` 60 J; bez elektriny `fu_woodensifter`; plyny/kvapaliny `isn_atmoscondenser` 50 J/2 s, `fu_liquidcondenser` 15 W, čerpadlá `kheAA_pump*` | `fu_unpacked/objects/kheAA/kheAA_quarry/*.object`, `scripts/kheAA/excavatorCommon.lua`, `objects/power/fu_rockcrusher/`, `isn_powdersifter/`, `quantumextractor/`, `objects/crafting/extractionlab*/`, recepty `objects/generic/centrifuge_recipes.config` (`itemMapRocks`, `itemMapPowder`) | planetárna základňa = tieto stroje + sieť kheAA + naša registrácia (25.2). Kameňolom je konečný (vyťaží svoj obdĺžnik) a nejde cez FU elektrinu; výpadok siete teda zastaví **spracovanie** (drvič, triedič, extraktory), nie kopanie. Toto rozlíšenie musí UI povedať (25.4) |
 
 ### 2.2 Náš mod
 
@@ -64,6 +69,9 @@ Súvisiace: `docs/vision.md` (pravidlo flotily, bez PvP), `docs/trading-company.
 | Reťazce (20) | rola stanice z `exports` (baňa, huta, továreň), `chain_cause` s dôvodom | návrh |
 | Mapa (28) | vrstvy Frakce/Konflikty/…, farby z configu, F14 | P0 kód |
 | Event Log, `sb2_history` | typy, príčiny, kronika | kód |
+| Elektrina F17 (`power-grid-pipes.md` 4) | sieť ako objekt v enginu, priority, brownout/blackout, `powerGrid.networkInfo`; FU stroje volajú to isté `power.consume` | vo forku, zapnutá |
+| Potrubia F19, polia F20 | F19 voliteľne pre kvapalné/plynné ložiská (25.10), F20 modul poľa plošiny a pole na základni (zložka obrany) | v práci |
+| Holding (`raids.md` 3), listina `sb2_colony_charter` | kotva základne: registrovať ťažbu sa dá iba na holdingu (25.2) | návrh |
 
 **Dôsledok:** mocnosť je hlavne **nová strana v tabuľke vplyvu** plus pravidlá nad existujúcimi cenovými a konvojovými cestami. Flotila je nový stav, ale jej vyhodnotenie je `sb2_convoy_risk.compute` + súboj síl ako abstraktný nájazd (`raids.md` 7.3). Osobný boj je instancia eskorty.
 
@@ -135,6 +143,8 @@ Výpočet robí `sb2_power_influence` v kroku 2c (16.7) a odovzdá FIS external 
 | `besieged` | NPC blokáda stanice firmy (C2/C6) | −0,020 | – |
 | `unpaid_garrison` | správa vlastnenej stanice nezaplatená (6.4) | −0,010 | – |
 | `withdraw` | frakcia F ustupuje z kvadrantu firmy (C3) | F: −0,010 (nie firma) | – |
+| `mining` | ťažba firmy dodaná na stanicu (predaj alebo ponuka zo základne/plošiny, 25.6) | +0,001 za 1 000 px hodnoty rudy | +0,006 |
+| `mining_presence` | aktívna plošina alebo registrovaná základňa v systéme stanice | +0,002 | +0,004 |
 
 NPC frakcie medzitým rastú po svojom (`w_trade × trade_presence`, do +0,04/deň). Firma teda musí na stanici **aktívne pôsobiť**, inak ju normalizácia a zanedbanie vrátia späť. Čísla sú odhad (otázka 2).
 
@@ -234,12 +244,13 @@ Vlastnená **huta alebo továreň** (rola z `exports`) dáva navyše: príjem ×
 ```
 income_s   = base_income (150) × tier × (0,5 + co_s) × facility_mult × quadrant_mult
            + Σ tariff_income_s (príchody konvojov dňa)
-upkeep_s   = station_upkeep (60) × tier × (1 + 0,05 × max(0, vlastnené_stanice − 8))
+upkeep_s   = station_upkeep (60) × tier × admin_mult
+admin_mult = 1 + 0,05 × max(0, vlastnené_stanice + ťažobné_holdingy − 8)      -- (rev. 25): základne a plošiny sa rátajú
 net        = Σ_s (income_s − upkeep_s)                   -> jeden riadok knihy `territory_income` denne
 ```
 
 - Fenrir Hub (tier 4, co 0,55): 150 × 4 × 1,05 = 630 px + clo ~300 px − správa 240 px = **~690 px/deň** (≈ 1 380 px za hodinu hrania).
-- Stúpajúca správa nad 8 staníc (+5 % za každú ďalšiu) brzdí lavínu bez tvrdého stropu (otázka 15).
+- Stúpajúca správa nad 8 holdingov (stanice + ťažobné základne + plošiny, +5 % za každý ďalší) brzdí lavínu bez tvrdého stropu (otázka 15). Ten istý `admin_mult` násobí údržbu plošín (25.5).
 - Blokovaná stanica (C2/C6): `income_s × 0,5`, clo nula (konvoje nechodia).
 - Rozpis za 14 dní je v stave (16.3) a v Územie → stanica → Príjem.
 
@@ -283,21 +294,25 @@ NPC frakcie kvadranty „nevlastnia“ v tomto doku (mapa ich ukazuje cez sféry
 ### 7.3 Moc firmy a úrovne
 
 ```
-P = Σ tier vlastnených staníc + 4 × vlastnené kvadranty
+P = Σ tier vlastnených staníc + 4 × vlastnené kvadranty + min(mining_p_cap (10), Σ P ťažobných holdingov)     -- (rev. 25)
 ```
 
-| Úroveň (`power.tier.<id>`) | SK | Podmienka | Limit lodí | Odomkne |
-|---|---|---|---|---|
-| 0 `guild` | Obchodný spolok | firma existuje | **2** | nákladná loď, hliadkovač; rozkazy Preprava, Hliadka, Eskorta |
-| 1 `firm` | Firma s územím | P ≥ 1 | **3** | eskortná fregata; Stráž |
-| 2 `concern` | Koncern | P ≥ 8 | **5** | ťažký krížnik; Blokáda; skupiny lodí |
-| 3 `power` | Regionálna mocnosť | P ≥ 18 a ≥ 1 kvadrant | **8** | dôstojníci 2 na skupinu; C3 rešpekt v kvadrante |
-| 4 `dominant` | Dominantná mocnosť | P ≥ 32 a ≥ 2 kvadranty | **12** | – |
-| 5 `hegemon` | Hegemón | P ≥ 50 a ≥ 3 kvadranty | **15** | – |
+P ťažobného holdingu (25.7, odhad): základňa 1 (namerané ≥ 1 500 px hodnoty rudy za deň) alebo 2 (≥ 6 000 px), plošina 2 (chudobné/bežné ložisko) alebo 3 (bohaté ložisko, asteroidové pole); základňa v režime „neutrálna osada“, nečinná, odstavená alebo zabraná plošina 0. Strop 10 znamená, že **samotná ťažba firmu dovedie najviac ku Koncernu**; vyššie úrovne potrebujú kvadranty, teda stanice.
 
+| Úroveň (`power.tier.<id>`) | SK | Podmienka (rev. 25) | Limit (sloty, rev. 25) | Plošín najviac (25.5) | Odomkne |
+|---|---|---|---|---|---|
+| 0 `guild` | Obchodný spolok | firma existuje | **2** | 0 | nákladná loď, hliadkovač; rozkazy Preprava, Hliadka, Eskorta; ťažobná základňa |
+| 1 `firm` | Firma s územím | P ≥ 1 | **3** | 1 | eskortná fregata; Stráž; ťažobná plošina |
+| 2 `concern` | Koncern | P ≥ 8 | **5** | 2 | ťažký krížnik; Blokáda; skupiny lodí |
+| 3 `power` | Regionálna mocnosť | P ≥ **20** (bolo 18) a ≥ 1 kvadrant | **8** | 3 | dôstojníci 2 na skupinu; C3 rešpekt v kvadrante |
+| 4 `dominant` | Dominantná mocnosť | P ≥ **40** (bolo 32) a ≥ 2 kvadranty | **12** | 4 | – |
+| 5 `hegemon` | Hegemón | P ≥ **60** (bolo 50) a ≥ 3 kvadranty | **15** | 6 | – |
+
+- **Sloty namiesto kusov (rev. 25):** limit počíta sloty; nákladná loď zaberá **0,5 slotu**, ostatné typy 1 (`slot` v 16.2). Ťažba potrebuje odvoz, a bez tejto výnimky by logistika vytlačila bojové lode, ktorými sa plošiny bránia. Počty bojových lodí z rozhodnutia autora (2–3 malá firma, 10–15 dominantná) ostávajú; dominantná firma môže mať napr. 15 trupov na 12 slotoch (9.3).
+- Prahy úrovní 3–5 sú vyššie o príspevok ťažby, aby firma s plným stropom ťažby (+10) nepreskočila úroveň bez ďalšieho územia; prah Koncernu (8) ostáva, ťažba k nemu zámerne pomáha.
 - Hysteréza: úroveň klesne, až keď `P < 0,85 × prah` alebo podmienka kvadrantov neplatí 3 dni po sebe.
-- **Pokles pod počet lodí:** žiadna loď nezmizne. Lode nad limitom (najnovšie) idú do **zálohy** (`reserve`): bez rozkazov, údržba 25 %, hlásenie „Mýtus Orion do zálohy: limit 5 (Koncern)“. Pri návrate úrovne sa vrátia na príkaz hráča.
-- Príklad: 3 stanice tier 4 + 1 tier 3 = P 15 (Koncern); s prvým kvadrantom 19 (Regionálna mocnosť, 8 lodí).
+- **Pokles pod počet lodí:** žiadna loď nezmizne. Lode nad limitom (najnovšie) idú do **zálohy** (`reserve`): bez rozkazov, údržba 25 %, hlásenie „Mýtus Orion do zálohy: limit 5 (Koncern)“. Pri návrate úrovne sa vrátia na príkaz hráča. Plošiny nad stropom úrovne prejdú do režimu `idle` (bez výroby, údržba 25 %), nikdy nezmiznú.
+- Príklad: 3 stanice tier 4 + 1 tier 3 = P 15 (Koncern); s prvým kvadrantom 19, čo je pod novým prahom 20; s jednou ťažobnou základňou (+1) 20 → Regionálna mocnosť, 8 slotov.
 
 ---
 
@@ -318,6 +333,8 @@ Stav krivdy a vojen s firmou píše **power modul** (nie FIS): FIS ostáva jedin
 | clo ≥ 10 % na konvoje F; prirážka proti F | +0,01/deň; +0,02/deň |
 | embargo voči F; embargo všetkým, ktoré F zasiahne | +0,02/deň; +0,01/deň |
 | blokáda F flotilou firmy (10.4) | +0,10/deň |
+| ťažba vo sfére F bez koncesie (25.8): základňa / plošina; bohaté ložisko × 1,5; konkurencia baňe F v tom istom systéme +0,005 | +0,005 / +0,010 za deň, strop ťažby +0,03/deň |
+| koncesia: firma platí F podiel z ťažby v jeho sfére (25.8) | ťažba v tej sfére bez krivdy |
 | flotila firmy porazila nájazdníkov F (zdroj `war`/`co_war`/`blockade` s F) | +0,02 za udalosť |
 | zrada paktu alebo aliancie | +0,30 |
 | diplomatický dar z pokladnice (12.3) | −0,05 za `gift_px` = 1 000 × (1 + počet staníc F), strop −0,15/deň |
@@ -330,10 +347,11 @@ Sila v okolí: `ratio(F) = local_power(F) / local_power(@co)`, kde `local_power 
 
 ```
 C1  PEACE_CO        if co_war[F] and (war_days >= max_co_war_days (20) or ratio < 0.3)        -> ponuka mieru
-C2  CONTINUE_WAR_CO if co_war[F]                                                              -> drží blokádu stanice firmy s najvyšším obratom v susedstve
+C2  CONTINUE_WAR_CO if co_war[F]                                                              -> drží blokádu stanice alebo plošiny firmy s najvyšším obratom v susedstve (rev. 25)
 C5  WAR_CO          if grievance >= 0.80 and ratio >= 0.70 and F nie je vo vojne R (FIS)       -> vojna s firmou
-C6  BLOCKADE_CO     if grievance >= 0.60 and ratio >= 0.50 and cooldown                       -> blokáda stanice firmy (14 dní), bez vojny
+C6  BLOCKADE_CO     if grievance >= 0.60 and ratio >= 0.50 and cooldown                       -> blokáda stanice alebo plošiny firmy (14 dní), bez vojny
 C7  HIRE_GANG       if grievance >= 0.50 and gang v susedstve (alebo žoldnieri s patrónom F) and cooldown 10 dní -> najme gang proti firme
+                       (gang prednostne prepadne plošinu firmy vo svojom území, 25.9)
 C4  ALLIANCE_OFFER  if F je vo vojne R s G a G je nepriateľ firmy (co_war[G] alebo grievance[G] >= 0.60)
                        and grievance[F] < 0.30 and reputácia firmy u F >= Neutrálny          -> ponuka aliancie (3 dni)
 C3  SUBMIT/WITHDRAW if firma vlastní kvadrant Q, F má v Q stanicu s vplyvom >= 0.10,
@@ -374,12 +392,14 @@ Všetky čísla v tejto sekcii sú **prvý návrh balansu (odhad)** a kalibrujú
 
 ### 9.1 Typy lodí (`sb2_power_ships.config`)
 
-| Id | SK meno | Úloha | Cena (px) | Údržba/deň | Posádka min / plná | Sila S | Rýchlosť | Stavba | Od úrovne |
-|---|---|---|---|---|---|---|---|---|---|
-| `freighter` | Nákladná loď | preprava | 16 000 | 90 | 3 / 5 | 0,8 | 0,8 | 1 deň | 0 |
-| `patrol` | Rýchly hliadkovač | hliadka, prieskum | 14 000 | 80 | 3 / 5 | 1,8 | 1,5 | 1 deň | 0 |
-| `escort` | Eskortná fregata | eskorta, stráž | 24 000 | 150 | 6 / 10 | 3,0 | 1,0 | 2 dni | 1 |
-| `heavy` | Ťažký krížnik | blokáda, ťažký boj | 60 000 | 450 | 12 / 20 | 7,0 | 0,7 | 4 dni | 2 |
+Revízia 25 (odhad): logistika lacnejšia (ťažba ju potrebuje), bojové lode drahšie (príjem z ťažby by inak flotilu zlacnil na bezvýznamnosť), mzda posádky 8 → 10 px. Pôvodné hodnoty v zátvorke.
+
+| Id | SK meno | Úloha | Cena (px) | Údržba/deň | Posádka min / plná | Sila S | Rýchlosť | Stavba | Od úrovne | Slot | Náklad |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `freighter` | Nákladná loď | preprava, odvoz rudy | **14 000** (16 000) | **70** (90) | 3 / 5 | 0,8 | 0,8 | 1 deň | 0 | **0,5** | 8 000 px hodnoty rudy na deň odvozu |
+| `patrol` | Rýchly hliadkovač | hliadka, prieskum | **16 000** (14 000) | **90** (80) | 3 / 5 | 1,8 | 1,5 | 1 deň | 0 | 1 | – |
+| `escort` | Eskortná fregata | eskorta, stráž | **28 000** (24 000) | **180** (150) | 6 / 10 | 3,0 | 1,0 | 2 dni | 1 | 1 | – |
+| `heavy` | Ťažký krížnik | blokáda, ťažký boj | **72 000** (60 000) | **550** (450) | 12 / 20 | 7,0 | 0,7 | 4 dni | 2 | 1 | – |
 
 Násobky úlohy (`role_mult`): eskortná fregata na Eskorte a Stráži × 1,2; hliadkovač na Hliadke × 1,25 (proti gangom), na Eskorte × 0,8; ťažký krížnik na Blokáde × 1,3; nákladná loď bojuje iba v obrane (× 1,0). Preprava vyžaduje aspoň jednu nákladnú loď, Blokáda ťažký krížnik alebo `S ≥` obrana stanice.
 
@@ -402,11 +422,13 @@ Extension mod pridá typ patchom `add` (id, ceny, S, posádka, úloha, sprite pr
 | Oprava | v doku lodenice alebo stanice firmy: `cena × 0,3 × (100 − cond)/100`, 1 deň na 40 bodov; riadok `ship_repair` |
 | Vyradenie | `40 % × cena × cond/100` do `pool` (riadok `ship_sell`); posádka ide do poolu stanice |
 
-Príklady (odhad): **malá firma** (nákladná + hliadkovač, plná posádka) 170 + 10 × 8 = **250 px/deň** (≈ 500 px/h). **Dominantná** (2 ťažké, 6 fregát, 4 nákladné, 3 hliadkovače, 6 dôstojníkov) 2 400 + 135 × 8 + 6 × 40 = **3 720 px/deň** (≈ 7 400 px/h); nákup ≈ 370 000 px. Príjem 10 staníc tier 4 (6.3) ≈ 7 000 px/deň čisto, teda dominancia je zisková o ~3 500 px/deň, kým nepríde vojna (blokáda polovice staníc ju preklopí do mínusu). To je zamýšľaný tlak.
+Príklady (odhad, rev. 25): **malá firma** (nákladná + hliadkovač, plná posádka) 70 + 90 + 10 × 10 = **260 px/deň** (≈ 520 px/h; predtým 250). **Dominantná** (2 ťažké, 5 fregát, 6 nákladných, 2 hliadkovače = 15 trupov na 12 slotoch, 6 dôstojníkov) 1 100 + 900 + 420 + 180 + 130 × 10 + 6 × 40 = **4 140 px/deň** (≈ 8 300 px/h; predtým 3 720 so zložením 2/6/4/3); nákup ≈ 144 000 + 140 000 + 84 000 + 32 000 = **400 000 px**.
+
+Bez ťažby by dominancia s 10 stanicami tier 4 (≈ 7 000 px/deň čisto, 6.3) bola zisková iba o ~2 900 px/deň a prvá blokáda by ju preklopila do mínusu. **S ťažbou** (8 staníc, 3 základne, 4 plošiny) je zisková o ~7 000 px/deň v mieri, ~3 600 vo vojne s jednou silnou frakciou a ~0–1 000 na dvoch frontoch (prepočet v 25.12). Zisk sa teda presúva zo „stanice platia“ na „holdingy, ktoré treba brániť“; to je zamýšľaný tlak.
 
 ### 9.4 Posádka
 
-- **Abstraktná**: číslo na loď (`crew`), najíma sa na stanici (pult v systéme stanice alebo terminál): pool stanice `crew_pool = tier × 4`, obnova `+tier`/deň, náborné `crew_hire_px` 150 px/osoba (riadok `crew_hire`), mzda `crew_wage_px` 8 px/osoba/deň (v `fleet_upkeep`).
+- **Abstraktná**: číslo na loď (`crew`), najíma sa na stanici (pult v systéme stanice alebo terminál): pool stanice `crew_pool = tier × 4`, obnova `+tier`/deň, náborné `crew_hire_px` 150 px/osoba (riadok `crew_hire`), mzda `crew_wage_px` **10** px/osoba/deň (rev. 25, bolo 8; v `fleet_upkeep`). Posádka plošín (25.5) sa najíma z toho istého poolu staníc za rovnakú cenu.
 - Loď s `crew < min` neprijme rozkaz („Orion: posádka 5/6, najmi 1“). Medzi min a plnou: `crew_factor = 0,6 + 0,4 × (crew − min)/(full − min)`.
 - **Skúsenosť** lode: +1 za deň rozkazu s kontaktom (`ok`/`damaged`), +2 za vyhratý osobný boj; úrovne 1/2/3 pri 3/8/15 bodoch → S × (1 + 0,1 × úroveň).
 - **Straty**: `damaged` −10 % posádky, `lost` −40 % (zaokrúhlené nahor, min 1); medik (9.5) polovica.
@@ -439,8 +461,8 @@ Od úrovne 2: skupina = 2–5 lodí s menom; rozkaz pre skupinu je jeden rozkaz 
 |---|---|---|---|---|---|
 | `escort` Eskorta trasy | dve známe stanice A → B | aspoň 1 bojová | 1–5 dní | `sb2_convoy_risk` pre trasu A–B: gangy v území A/B, vojny frakcií sfér A/B/susedov, blokáda, `co_war` | NPC konvoje a preprava firmy, ktoré v ten deň dorazia na trase, majú `p_loss = 0`; vplyv +0,004 na A aj B; reputácia u frakcie chráneného konvoja +5 (nový zdroj `fleet_escort`, denný strop +15) |
 | `patrol` Hliadka | kvadrant alebo systém | hliadkovače / bojové | 1–7 dní | gangy s územím v cieli, `co_war` frakcie so sférou v cieli | gang v cieli: `ranks −1` (external do `sb2_gang_rules`, najviac 1 za gang a 2 dni) a jeho cenový riadok × 0,5 na 1 deň; vplyv +0,002 na stanicu; 1 bod fámy do spisu gangu |
-| `haul` Preprava | A → B, kategória (`supply`) alebo položky skladu (`depot`, C2 firmy) | aspoň 1 nákladná | cesta podľa vzdialenosti | ako eskorta (preprava je konvoj firmy) | `supply`: konvoj `operator = "@co"` v `sb2_trade_flow` s `magnitude = 0,06 × nákladné` (strop 0,2), bežné odchodové a príchodové eventy; `depot`: položky sa presunú (outbox ako sklady); vplyv +0,005 v B |
-| `guard` Stráž | vlastnená stanica | bojové | do odvolania | blokáda alebo vojna voči stanici, nájazd na holding pri stanici | vplyv +0,01; dve `ok` za sebou počas NPC blokády stanicu **odblokujú** (event skončí, krivda bez zmeny); +4 body obrany holdingu pri stanici (`raids.md` 6.1, zložka spojenci) |
+| `haul` Preprava | A → B, kategória (`supply`) alebo položky skladu (`depot`, C2 firmy); **od rev. 25 aj `mining`: plošina → stanica** (25.6) | aspoň 1 nákladná | cesta podľa vzdialenosti; `mining` je stály rozkaz (do odvolania) | ako eskorta (preprava je konvoj firmy) | `supply`: konvoj `operator = "@co"` v `sb2_trade_flow` s `magnitude = 0,06 × nákladné` (strop 0,2), bežné odchodové a príchodové eventy; `depot`: položky sa presunú (outbox ako sklady); `mining`: odvoz zásoby plošiny (≤ 8 000 px hodnoty na nákladnú loď a deň), predaj v B a ponuka rudy v B (25.6); vplyv +0,005 v B |
+| `guard` Stráž | vlastnená stanica; **od rev. 25 aj plošina firmy** (25.9) | bojové | do odvolania | blokáda alebo vojna voči stanici/plošine, nájazd na holding pri stanici alebo na plošinu | vplyv +0,01; dve `ok` za sebou počas NPC blokády stanicu **odblokujú** (event skončí, krivda bez zmeny); +4 body obrany holdingu pri stanici (`raids.md` 6.1, zložka spojenci) |
 | `blockade` Blokáda | stanica frakcie F | aspoň ťažký krížnik alebo S ≥ obrana | do odvolania | vždy kontakt (`p_enc = 1`, zdroj `station_defense`) | regional event `blockade_co` +30 % na stanici (dôvod „blokáda firmy X“), vplyv F −0,02/deň a populačný postih ako blokáda FIS, krivda F +0,10/deň; bez vojny s F sa začne vojna (potvrdenie) |
 | `return` Návrat do doku | stanica | ľubovoľné | cesta | žiadne | loď v doku (oprava, posádka) |
 
@@ -506,7 +528,7 @@ Blokáda stanice frakcie F, s ktorou firma nie je vo vojne, je **vyhlásenie voj
 
 ### 10.5 Limity proti lavíne
 
-Najviac `max_active_orders` = limit lodí; najviac 1 aktívna Blokáda na úroveň 2–3, 2 od úrovne 4. Globálny strop strát lodí `max_ship_losses_per_day` (1) ako pri konvojoch: ďalší `lost` v ten deň sa zmení na `damaged` (hlásenie to povie).
+Najviac `max_active_orders` = `ceil(limit slotov)` (rev. 25; stály odvoz `mining` sa počíta ako rozkaz); najviac 1 aktívna Blokáda na úroveň 2–3, 2 od úrovne 4. Globálny strop strát lodí `max_ship_losses_per_day` (1) ako pri konvojoch: ďalší `lost` v ten deň sa zmení na `damaged` (hlásenie to povie).
 
 ---
 
@@ -633,6 +655,7 @@ Tlačidlo 13×13 pod Moje stopy (y = 148). Ukazuje lode (5×5 značka vo farbe f
 | `fleet.crew_deserted` | 2 | `ship`, `count`, `unpaid_days` | |
 | `faction.co_tariff`, `faction.co_blockade`, `faction.co_war`, `faction.co_peace`, `faction.co_hired_gang`, `faction.co_alliance_offer`, `faction.co_submit`, `faction.co_withdraw` | 2 / 3 / 3 / 2 / 3 / 2 / 2 / 2 | `faction`, `grievance`, `rule`, `station?`, `gang?`, `enemy?` | najväčšie vstupy krivdy (max 3) |
 | `power.alliance_accepted` / `power.pact_accepted` / `power.alliance_broken` | 2 / 2 / 3 | `faction`, `player`, `reason?` | ponuka |
+| `mining.*` (rev. 25) | 1–3 | základne a plošiny: registrácia, výpadok, vyťažené ložisko, nákup, zásoba plná, nájazd, zabratie, koncesia, výpalné | sekcia 25.11 |
 
 Strop `max_power_events_per_day` 10 (s ≥ 2 vždy), `fleet.order_result` s = 1 nejde do denníka, iba do Hlásení.
 
@@ -677,6 +700,8 @@ Každý riadok je klikateľný na príčinu (`cause_index` kľúč `co:<id>`), k
 | `ship_buy` / `ship_sell` / `ship_repair` / `salvage` | − / + / − / + | `ship:<id>` |
 | `crew_hire` / `officer_hire` | − | `ship:<id>` |
 | `peace_payment` / `gift` | − | `faction:<f>` |
+| `mining_net` (rev. 25) | ± (predaj rudy − údržba plošín − koncesie − výpalné, čistý súčet dňa) | `day:<d>` (rozpis v `sb2_power_mining`) |
+| `claim_fee` / `platform_buy` / `platform_module` / `platform_move` / `platform_repair` | − | `claim:<id>` / `platform:<id>` |
 
 Dva denné riadky (`territory_income`, `fleet_upkeep`) = ~60 riadkov za večer navyše k bežným ~20, hot ring 2 000 riadkov vydrží ~25 večerov; rozpis po staniciach a lodiach je v `income_days` (16.3), nie v knihe. Nákupy nad `notice_px` firmy dostanú značku `large` a oznámenie.
 
@@ -712,13 +737,14 @@ Všetko so `schema_version`, migrácie cez `sb2_migrations` so zálohou, chyba s
   "quadrant": { "grid_units": 8, "min_stations": 2, "share": 0.60, "share_loss": 0.50, "loss_days": 2,
                 "income_mult": 1.10, "upkeep_mult": 0.80, "patrol_mult": 1.2, "power_points": 4 },
   "tiers": [
-    { "id": "guild",    "p": 0,  "quadrants": 0, "fleet": 2 },
-    { "id": "firm",     "p": 1,  "quadrants": 0, "fleet": 3 },
-    { "id": "concern",  "p": 8,  "quadrants": 0, "fleet": 5 },
-    { "id": "power",    "p": 18, "quadrants": 1, "fleet": 8 },
-    { "id": "dominant", "p": 32, "quadrants": 2, "fleet": 12 },
-    { "id": "hegemon",  "p": 50, "quadrants": 3, "fleet": 15 }
+    { "id": "guild",    "p": 0,  "quadrants": 0, "fleet_slots": 2,  "platforms": 0 },
+    { "id": "firm",     "p": 1,  "quadrants": 0, "fleet_slots": 3,  "platforms": 1 },
+    { "id": "concern",  "p": 8,  "quadrants": 0, "fleet_slots": 5,  "platforms": 2 },
+    { "id": "power",    "p": 20, "quadrants": 1, "fleet_slots": 8,  "platforms": 3 },
+    { "id": "dominant", "p": 40, "quadrants": 2, "fleet_slots": 12, "platforms": 4 },
+    { "id": "hegemon",  "p": 60, "quadrants": 3, "fleet_slots": 15, "platforms": 6 }
   ],
+  "mining_p_cap": 10,
   "tier_hysteresis": 0.85, "reserve_upkeep": 0.25,
   "grievance": { "takeover": 0.30, "expansion_per_station": 0.01, "expansion_cap": 0.05,
                  "tariff": 0.01, "tariff_extra": 0.02, "embargo_target": 0.02, "embargo_all": 0.01,
@@ -738,7 +764,7 @@ Všetko so `schema_version`, migrácie cez `sb2_migrations` so zálohou, chyba s
               "secondary_weight": 0.25, "travel_units_per_day": 4, "max_ship_losses_per_day": 1,
               "damage": { "damaged": 25, "lost": 70 }, "crew_loss": { "damaged": 0.10, "lost": 0.40 },
               "salvage_pct": 0.10, "odds_tolerance_pp": 2, "min_time_left_seconds": 600, "join_max_distance": 2 },
-  "crew": { "pool_per_tier": 4, "regen_per_tier": 1, "hire_px": 150, "wage_px": 8,
+  "crew": { "pool_per_tier": 4, "regen_per_tier": 1, "hire_px": 150, "wage_px": 10,
             "unpaid_grace_days": 2, "desert_pct": 0.25, "xp_levels": [3, 8, 15], "xp_mult": 0.1 },
   "officers": { "hire_px": 5000, "wage_px": 40, "min_station_tier": 3,
                 "roles": { "soldier": { "s_mult": 1.15 }, "engineer": { "upkeep_mult": 0.85 },
@@ -754,7 +780,7 @@ Všetko so `schema_version`, migrácie cez `sb2_migrations` so zálohou, chyba s
 }
 ```
 
-Validácia pri init: zoradené `tiers` s rastúcim `p` a `fleet`, `0 ≤ p ≤ 1` pri pravdepodobnostiach, `rules.order` je permutácia C1–C9, `influence.id` začína `@`, neznáma rola v `crew_role_map` = chyba s názvom poľa. Chyba = mocnosť a flotila vypnuté, firma beží ako bez nich.
+Validácia pri init: zoradené `tiers` s rastúcim `p`, `fleet_slots` a neklesajúcim `platforms`, `mining_p_cap ≥ 0`, `slot ∈ {0,5; 1}` pri každom type lode, `0 ≤ p ≤ 1` pri pravdepodobnostiach, `rules.order` je permutácia C1–C9, `influence.id` začína `@`, neznáma rola v `crew_role_map` = chyba s názvom poľa. Chyba = mocnosť a flotila vypnuté, firma beží ako bez nich.
 
 ### 16.2 Config `mod/configs/sb2_power_ships.config` (schema 1)
 
@@ -762,10 +788,10 @@ Validácia pri init: zoradené `tiers` s rastúcim `p` a `fleet`, `0 ≤ p ≤ 1
 {
   "schema_version": 1,
   "types": {
-    "freighter": { "name_key": "fleet.type.freighter", "price": 16000, "upkeep": 90,  "crew": [3, 5],  "s": 0.8, "speed": 0.8, "build_days": 1, "min_tier": 0, "cargo_slots": 10, "supply_magnitude": 0.06, "role_mult": {} ,               "map_glyph": "freighter" },
-    "patrol":    { "name_key": "fleet.type.patrol",    "price": 14000, "upkeep": 80,  "crew": [3, 5],  "s": 1.8, "speed": 1.5, "build_days": 1, "min_tier": 0, "role_mult": { "patrol": 1.25, "escort": 0.8 }, "map_glyph": "patrol" },
-    "escort":    { "name_key": "fleet.type.escort",    "price": 24000, "upkeep": 150, "crew": [6, 10], "s": 3.0, "speed": 1.0, "build_days": 2, "min_tier": 1, "role_mult": { "escort": 1.2, "guard": 1.2 }, "map_glyph": "escort" },
-    "heavy":     { "name_key": "fleet.type.heavy",     "price": 60000, "upkeep": 450, "crew": [12, 20],"s": 7.0, "speed": 0.7, "build_days": 4, "min_tier": 2, "role_mult": { "blockade": 1.3 }, "map_glyph": "heavy" }
+    "freighter": { "name_key": "fleet.type.freighter", "price": 14000, "upkeep": 70,  "crew": [3, 5],  "s": 0.8, "speed": 0.8, "build_days": 1, "min_tier": 0, "slot": 0.5, "cargo_slots": 10, "supply_magnitude": 0.06, "ore_cargo_px": 8000, "role_mult": {} , "map_glyph": "freighter" },
+    "patrol":    { "name_key": "fleet.type.patrol",    "price": 16000, "upkeep": 90,  "crew": [3, 5],  "s": 1.8, "speed": 1.5, "build_days": 1, "min_tier": 0, "slot": 1, "role_mult": { "patrol": 1.25, "escort": 0.8 }, "map_glyph": "patrol" },
+    "escort":    { "name_key": "fleet.type.escort",    "price": 28000, "upkeep": 180, "crew": [6, 10], "s": 3.0, "speed": 1.0, "build_days": 2, "min_tier": 1, "slot": 1, "role_mult": { "escort": 1.2, "guard": 1.2 }, "map_glyph": "escort" },
+    "heavy":     { "name_key": "fleet.type.heavy",     "price": 72000, "upkeep": 550, "crew": [12, 20],"s": 7.0, "speed": 0.7, "build_days": 4, "min_tier": 2, "slot": 1, "role_mult": { "blockade": 1.3 }, "map_glyph": "heavy" }
   },
   "names": ["Vega", "Orion", "Lyra", "Kassia", "Draco", "Nadir"],
   "supply_magnitude_cap": 0.2
@@ -847,17 +873,17 @@ Validácia pri init: zoradené `tiers` s rastúcim `p` a `fleet`, `0 ≤ p ≤ 1
 | `raids` vstupy `hostility` | `co_war`, `gang_hired` | 8.4 |
 | merchant hook osobné riadky | zoznam namiesto jedného násobku | 6.5 |
 
-### 16.6 Zrkadlo (F4) kľúč `pw` (≤ 4 KB)
+### 16.6 Zrkadlo (F4) kľúč `pw` (≤ 4 KB, s ťažbou ≤ 5 KB)
 
-`{ t (tier), p, fl = [cap, used], st = [[sid, co_pct, owned(0/1), tariff]], q = [[sector, share]], sh = [[id, type, status, cond, loc, order_short]], en = [[id, order, due_clock, p_win, joined]], of = n (počet ponúk), rs = seq hlásení, al = alert }`. Detaily request cestou (`powerStation`, `fleetList`, `orderPreview`, `powerReports`). Throttle 10 s ako ostatné kľúče.
+`{ t (tier), p, fl = [cap_slots, used_slots], st = [[sid, co_pct, owned(0/1), tariff]], q = [[sector, share]], sh = [[id, type, status, cond, loc, order_short]], en = [[id, order, due_clock, p_win, joined]], mn = [[id, kind(b/p), status, out_day, stock_pct]] (rev. 25, ≤ 14 × ~40 B), of = n (počet ponúk), rs = seq hlásení, al = alert }`. Detaily request cestou (`powerStation`, `fleetList`, `orderPreview`, `powerReports`, `miningStatus`). Throttle 10 s ako ostatné kľúče. S `mn` strop kľúča **≤ 5 KB** (sonda C0.1 overí 5 KB).
 
 ### 16.7 Poradie v dennom kroku (`sb2_economy_day.universeDay`, deň d)
 
 1. trade flow (konvoje; tariff váhy a embargá zo stavu d−1, preprava firmy)
 2. bounty efekty, 2b. gangy
-3. **2c `sb2_power.preFaction`**: vyhodnotenie rozkazov dňa (fáza 1 a stretnutia z d−1), zdroje vplyvu firmy → `external` report, cenové eventy (`blockade_co`, `co_tariff_*`, C6/C2 blokády firmy) do hook-inboxu
+3. **2c `sb2_power.preFaction`**: **ťažba dňa (25.13: relácie základní, výroba a zásoba plošín)**, vyhodnotenie rozkazov dňa (fáza 1 a stretnutia z d−1; odvoz `mining` po výrobe), predaj rudy a eventy `co_mining_*` do hook-inboxu, zdroje vplyvu firmy (vrátane `mining`) → `external` report, cenové eventy (`blockade_co`, `co_tariff_*`, C6/C2 blokády firmy) do hook-inboxu
 4. FIS (aplikuje `external` vrátane `@co`, normalizácia)
-5. **3b `sb2_power.afterFaction`**: prevzatie/strata, kvadranty, úroveň, krivda a C-pravidlá (čítajú nový stav FIS), príjem a údržba do knihy, hlásenia, denník, zrkadlo
+5. **3b `sb2_power.afterFaction`**: prevzatie/strata, kvadranty, úroveň (P vrátane ťažby), krivda (vrátane ťažby vo sfére) a C-pravidlá (čítajú nový stav FIS), príjem, údržba a `mining_net` do knihy, vstupy nepriateľstva nájazdov na plošiny, hlásenia, denník, zrkadlo
 6. zmluvy a bounty refresh, 7. hook-inbox
 
 ### 16.8 Správy (protokol `v = 1`, prefix `sb2.universe.power*` / `fleet*` / `order*` / `engagement*`)
@@ -886,10 +912,11 @@ Autor operácie zo spojenia (`trading-company.md` C0.2 / F41). Všetky platby s�
 |---|---|---|
 | `sb2_power_state` | 96 KiB | hlavné mod storage |
 | `sb2_power_fleet` | 64 KiB | hlavné mod storage (samostatný kľúč: zmena rozkazu neprepisuje územie) |
+| `sb2_power_mining` (rev. 25) | 24 KiB | hlavné mod storage (samostatný kľúč; relácie základní prichádzajú často) |
 | hlásenia a výsledky v denníku | podľa `event-log.md` | `sb2_history` |
 | `@co` v `faction_state` | +~12 B × známe stanice (≤ 200) ≈ 2,4 KB | existujúci kľúč |
 
-Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc × 7 dní × ~120 B ≈ 34 KB, krivda 10 frakcií × ~1,2 KB, príjem 14 dní × ~1 KB → **~60 KB**; flotila 15 lodí × ~350 B + 10 záloha + 15 rozkazov × ~400 B + 50 hlásení × ~120 B + história 50 × ~100 B ≈ **~30 KB**. Spolu ≤ 100 KiB.
+Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc × 7 dní × ~120 B ≈ 34 KB, krivda 10 frakcií × ~1,2 KB, príjem 14 dní × ~1 KB → **~60 KB**; flotila 15 lodí × ~350 B + 10 záloha + 15 rozkazov × ~400 B + 50 hlásení × ~120 B + história 50 × ~100 B ≈ **~30 KB**; ťažba 6 základní × ~600 B + 6 plošín × ~500 B + rozpis 14 dní × ~300 B ≈ **~11 KB** (25.13). Spolu ≤ 110 KiB.
 
 **Fork (F34, 32 MiB):** pohodlne, stropy z configu. **Upstream 4 MiB:** mocnosť sa zmestí, ale rezerva `event-log.md` 5.4 (~250 KiB) už nesie firmu (~120 KiB); pri zistenom limite 4 MiB (`root.modStorageUsage` chýba) sa použijú zmenšené stropy (`influence_log` 3 dni, hlásenia 20, história 20, príjem 7 dní → ≤ 48 KiB spolu) a log raz povie „power: reduced caps (4 MiB storage)“. Pri prekročení stropu sa orezávajú logy a hlásenia, **nikdy** lode, rozkazy, vlastníctvo ani krivda.
 
@@ -922,6 +949,11 @@ Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc ×
 | `sb2_escort_director`, `sb2_wave_core` | world / čistý | mód `fleet` (spojenci z flotily) | rozšírenie (P3) |
 | `sb2_map_layers`, `sb2_map.config` | čistý | firma vo vrstve Frakce, vrstva 7 Firma | rozšírenie |
 | `sb2_economy_day`, `sb2_mirror`, `sb2_event_types.config`, `sb2_reputation.config`, `lang/*.config` | – | kroky 2c/3b, kľúč `pw`, typy, zdroje, texty | rozšírenie |
+| `sb2_power_mining.lua` (rev. 25) | čistý | relácie základní, hodnotenie výkonu, výroba bez dozoru, plošiny (výroba, zásoba, ložisko, údržba, moduly, presun), predaj, eventy `co_mining_*`, P ťažby, krivda ťažby, koncesie, výpalné | nový |
+| `objects/sb2_mining_claim/` + `sb2_mining_claim.lua` (rev. 25) | world | registrácia, výkup/meranie, súpis strojov, stav siete, relácia | nový |
+| `sb2_mining_machines.config`, `sb2_power_mining.config` (rev. 25) | dáta | stroje FU a ich kapacita, parametre ťažby | nový |
+| `sb2_raid_rules` (`raids.md`) | čistý | cieľ druhu `platform` (abstraktné vyhodnotenie), vstupy `co_mining` (rev. 25) | rozšírenie |
+| `sb2_gang_rules` (`gang-networks.md`) | čistý | výpalné z plošiny v území, prepad plošiny pri najatí (rev. 25) | rozšírenie |
 
 **Čo ostáva nedotknuté:** FU vesmírna stanica hráča a jej najímanie posádky, vanilla/FU posádka hráča (do P3 sondy), lode hráča a BYOS, sortiment a platby obchodníkov, ceny a recepty FU, `sb2_pricing` výpočet (iba nové labely a osobné riadky cez existujúce cesty), FIS R1–R6.
 
@@ -941,6 +973,8 @@ Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc ×
 | Zrkadlo `pw` | pri zmene, throttle 10 s | ≤ 4 KB |
 | Osobný boj | iba v instancii s hráčmi | rozpočet directora eskorty (`convoy-escort.md` 11) |
 | Mapa | lazy pri zmene `seq` | +≤ 30 prvkov vrstvy |
+| Ťažba v dennom kroku (rev. 25) | raz za deň | O(základne ≤ 6 + plošiny ≤ 6), žiadny prístup k svetu, < 0,2 ms |
+| Objekt `sb2_mining_claim` | iba v načítanom svete, `scriptDelta` 600 (10 s) | výkup ≤ 1 kontajner, < 0,05 ms; súpis strojov `objectQuery` v polomere 60 raz za 30 min a pri interakcii |
 
 Žiadny per-frame kód na serveri ani v objekte. Celý denný krok mocnosti < 2 ms raz za 30 min hrania; strop 1 ms na entitu sa týka update tickov a dodrží ho rozdelenie kroku.
 
@@ -957,6 +991,9 @@ Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc ×
 | FU NPC a rasy | spojenci `sb2_company_crew` zo zoznamu rás bounty (s FU rasami) | NPC typy FU |
 | FU `furaider` | nie (má zbrane s poškodením dlaždíc); nájazdníci sú `sb2_raider_*` z 08 | – |
 | Mena `money` | iba cez pokladnicu firmy (vklad/výber existujúcim protokolom) | `currencies.config` |
+| Ťažobné stroje FU (rev. 25): kameňolomy kheAA, drvič, triedič, extrakčné laboratóriá, kvantový extraktor, kondenzátory | tvoria základňu; náš objekt je kontajner v sieti kheAA a ich výstup vykúpi (25.2); kapacita strojov v našom configu (`sb2_mining_machines.config`) | žiadny `.object` ani skript FU, žiadna zmena výťažnosti ani receptov centrifúgy |
+| FU ceny rúd | hodnota výkupu = FU `price` × `sale_ratio` × `M_ore` (25.6) | ceny FU |
+| FU palivo (`liquidfuel`, `solidfuel`, `fu_hydrogen`…) | palivo plošiny sa platí podľa ceny kategórie `fuel` na stanici zásobovania (25.5) | palivá a generátory FU |
 
 Žiadny JSON patch FU súboru; nové veci sú vlastné objekty, configy a patch `instance_worlds.config` (`add`).
 
@@ -998,23 +1035,36 @@ Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc ×
 | **P2 – Flotila** | v1.0 | `sb2_command_console`, typy lodí, lodenica, údržba, posádka, dôstojníci (abstraktní), limit podľa úrovne, záloha, skupiny, rozkazy Eskorta/Hliadka/Preprava `supply`/Stráž/Blokáda/Návrat, vyhodnotenie so `sb2_convoy_risk`, stretnutia (bez osobného boja), Hlásenia, rádio, kniha, vrstva 7 Firma | P1, riziko konvojov A (hotové), firma C1; voliteľne sektory |
 | **P3 – Pripojiť sa a hĺbka** | v1.0+ / v2.0 | osobný boj (instancia z eskorty B, spojenci z flotily), Preprava `depot` (sklady firmy C2), rozvoj prevádzky, materiál lodí, vyslanie vanilla člena posádky (sonda C0.5 / F46), pomenované sektory namiesto mriežky, F44 lode v systéme, F45 vlastník v okne obchodníka | P2, eskorta B, firma C2, sektory, F25, Tactical Space Combat (prepnutie stretnutia) |
 
+**Ťažba (rev. 25) sa delí do troch častí a viaže sa na fázy vyššie:**
+
+| Fáza | Verzia | Obsah | Závislosti |
+|---|---|---|---|
+| **M-A – Základňa** (s P1) | v1.0 | `sb2_mining_claim`, registrácia na holdingu, výkup a meranie, hodnotenie výkonu, výroba bez dozoru, predaj do `pool`, eventy `co_mining_supply` a `chain_cause` `co_mining_stopped`, zdroj vplyvu `mining`, P ťažby, krivda ťažby a koncesia, `mining_net`, Územie → Ťažba (iba základne) | P0 (firma, `@co`), holding a listina (`raids.md` A), reťazce I2 (pre `chain_cause`); F17 voliteľne (stav siete, rezerva paliva) |
+| **M-B – Plošiny** (s P2) | v1.0 | nákup a umiestnenie plošiny, ložiská systémov, výroba, zásoba, posádka, palivo, údržba, moduly (vrátane poľa, ak F20 existuje), odvoz rozkazom `haul mining`, Stráž plošiny, abstraktné nájazdy a výpalné gangov, C2/C6 blokáda plošiny, zabratie vo vojne, presun, vyťaženie ložiska | M-A, P2 (flotila, rozkazy), nájazdy 08 A (cieľ `platform`), gangy 27 (výpalné, voliteľne) |
+| **M-C – Hĺbka** (s P3) | v1.0+ / v2.0 | živá obrana plošiny („Pripojiť sa“ do `sb2_enc_station`), plošina v navigácii systému (F53), odvoz skutočných FU itemov do skladu firmy (`depot`), zberač plynov na plynných obroch (kategória `fuel`), kvapalné ložiská cez F19, ložisko z celestial na hoste (F52) | M-B, eskorta B2, F25/F49, firma C2 |
+
 Brzda z `CLAUDE.md` platí: implementácia až po overení hlavnej slučky v hre; P0 až po firme C1.
 
-**Sondy C0 (pred P2/P3):** C0.1 zrkadlo F4 unesie `pw` 4 KB s throttlom; C0.2 `player.radioMessage` z player skriptu s textom z kľúča; C0.3 typ sveta pre umiestnenie pultu (`world.type()`, loď, FU stanica, holding); C0.4 poloha lode hráča na klientovi (`celestial.currentSystem` alebo ekvivalent v pane); C0.5 pridať/odobrať člena posádky hráča zo skriptu mimo `scripts/companions/player.lua` (správa `recruits.offerRecruit`, `dismissCompanion`).
+**Sondy C0 (pred P2/P3):** C0.1 zrkadlo F4 unesie `pw` 5 KB (s ťažbou, rev. 25) s throttlom; C0.2 `player.radioMessage` z player skriptu s textom z kľúča; C0.3 typ sveta pre umiestnenie pultu (`world.type()`, loď, FU stanica, holding); C0.4 poloha lode hráča na klientovi (`celestial.currentSystem` alebo ekvivalent v pane); C0.5 pridať/odobrať člena posádky hráča zo skriptu mimo `scripts/companions/player.lua` (správa `recruits.offerRecruit`, `dismissCompanion`).
 
 ---
 
 ## 22. Engine (návrh riadkov pre `docs/engine-fork.md` sekciu 3; doc sa tu needituje)
 
-Najvyššie použité číslo v `docs/` je F43 (`trading-company.md`). P0–P2 **nepotrebujú** novú zmenu enginu: stav je v mod storage (F34 pre veľkú rezervu), správy cez universe host (F2), zrkadlo F4, mapa F14, osobný boj je JSON instance world + stagehand (ako eskorta), autor operácie C0.2/F41.
+Pri prvom písaní bolo najvyššie číslo F43 (`trading-company.md`); tento doc pridal F44–F46. Medzitým: F47–F48 `docs/terraforming.md`, F49–F51 `docs/convoy-escort-b.md`. **Ťažba (rev. 25) čísluje od F52.** P0–P2 ani M-A/M-B **nepotrebujú** novú zmenu enginu: stav je v mod storage (F34 pre veľkú rezervu), správy cez universe host (F2), zrkadlo F4, mapa F14, osobný boj je JSON instance world + stagehand (ako eskorta), autor operácie C0.2/F41.
 
 | # | Funkcia | Prečo Lua nestačí | Náročnosť (odhad) | Upstream | Fáza |
 |---|---|---|---|---|---|
 | F44 | Pohyblivý objekt systému s cieľom a menovkou: `universe.systemMoveObject(systemLocation, uuid, targetOrbitOrPos, speed)`, `parameters.displayName` a farebný index pre ikonu v navigácii (rozšírenie F25) | F25 vie objekt iba vytvoriť a zmazať; lode flotily na ceste a stretnutie „pri Kepler“ by mali letieť k cieľu a niesť meno lode a farbu firmy | M | možno (s F25) | P3, voliteľné (kozmetika a vstup priletením) |
 | F45 | Vlastník stanice v hlavičke okna obchodníka: `interactData.stationOwner = { label, color, emblemImage }` (vedľa F1 `sellPrices`/`priceReason`) | MerchantPane je natívny C++; hráč má na stanici firmy vidieť, že je „naša“, nielen v cenovom riadku | S | možno | P3, voliteľné |
 | F46 | Lua API posádky hráča: `player.crewMembers()`, `player.removeCrewMember(uuid) -> json`, `player.addCrewMember(json)` (iba vlastná loď, s limitom `crewSize`) | vanilla posádka žije v `storage.recruits` skriptu `scripts/companions/player.lua`; vyslanie člena za dôstojníka a návrat potrebuje bezpečný presun bez duplikácie | S–M | možno | **iba ak sonda C0.5 zlyhá**, P3 |
+| F52 (rev. 25) | Dotaz na svety systému z universe skriptu: `universe.systemWorlds(systemLocation) -> [{ world, type, size, biome }]` (čítanie celestial databázy na serveri) | ložisko plošiny (asteroidové pole, plynný obor, rudné planéty) má určiť host deterministicky; dnes `celestial.*` existuje iba na klientovi, preto fallback = klient pošle súpis pri nákupe (trust-based, prvý zápis vyhráva, 25.5.1) | S | možno | M-C, voliteľné |
+| F53 (rev. 25) | Trvalý objekt systému s vlastníkom: `universe.systemSpawnObject(system, type, { permanent = true, uuid, displayName, colorIndex })` + odstránenie (rozšírenie F25/F49 o perzistenciu v `SystemWorld` storage) a `warpAction` do instancie plošiny | plošina má byť v navigácii systému stále (meno, farba firmy), vstup priletením pre živú obranu; F25/F49 sú dočasné objekty s `lifeTime` | M | možno (s F25) | M-C, voliteľné (kozmetika a vstup) |
+| doplnok F17 (bez čísla) | `powerGrid.networkInfo(entityId)` vráti aj `fuel_reserve_j` (palivo v generátoroch siete prepočítané na J), `avg_draw_w` a `uptime_pct` za posledné okno | výroba základne bez dozoru má trvať, kým by sieť reálne mala palivo (25.3); FU sieť to sama nepočíta | S (nad F17 počítadlom paliva G3) | s F17 | M-A, voliteľné (bez neho strop 3 dni) |
 
-Test riadkov: F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy letiaca v systéme; F45 vizuálna kontrola hlavičky na stanici firmy a jej absencia inde; F46 gtest serializácie člena posádky (odobrať → pridať = rovnaký seed, meno, uniforma) a in-game: vyslať člena, reštart, odvolať, člen je späť práve raz.
+**Zamietnuté pri návrhu ťažby:** udržiavať sektory základne načítané bez hráča (chunk keep-alive), aby FU stroje bežali naozaj. Porušuje strop výkonu (stovky objektov FU bežia každý tick), v co-ope by zaťažilo hostiteľa za každú základňu; abstraktný odhad z nameraného výkonu (25.3) dá ten istý herný efekt za O(1) denne.
+
+Test riadkov: F52 gtest dotazu (súpis svetov systému sa zhoduje s klientskym `celestial.children`) + in-game nákup plošiny ukáže rovnaké ložisko u hosťa aj hostiteľa; F53 gtest perzistencie objektu cez reštart servera a odstránenia + in-game plošina viditeľná v navigácii po reštarte, prílet warpne do instancie; doplnok F17 gtest rezervy paliva (2 generátory s palivom, známy odber → `fuel_reserve_j` ± 1 %). F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy letiaca v systéme; F45 vizuálna kontrola hlavičky na stanici firmy a jej absencia inde; F46 gtest serializácie člena posádky (odobrať → pridať = rovnaký seed, meno, uniforma) a in-game: vyslať člena, reštart, odvolať, člen je späť práve raz.
 
 ---
 
@@ -1026,14 +1076,14 @@ Test riadkov: F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy 
 | 2 | Zdroje a sily vplyvu (obchod +0,1 %/1 000 px, zmluva 75 % vplyvu vydavateľa, zanedbanie −1 %/deň po 5 dňoch)? | áno ako štart; cieľ: prvé prevzatie po ~4–6 večeroch aktívnej skupinky, kalibrovať simuláciou (test 24.1 bod 4) a playtestom |
 | 3 | Prahy prevzatia 50 % + náskok 5 % 2 dni, strata pod 40 % alebo predbehnutie 3 dni, upevnenie 5 dní? | áno; firma má vyšší prah než sféra NPC (40 %), hysteréza 10 p. b. |
 | 4 | Clo 0–20 %, polovica do ceny dovozu, −2× váha konvojov, 25 % hodnoty konvoja do fondu; členovia bez výnimky? | áno; clo je trhová cena, nie osobný poplatok, preto bez výnimky (nič netreba overovať na klientovi) |
-| 5 | Ceny a údržba lodí (14–60k px, 80–450 px/deň, posádka 8 px/deň, dôstojník 5 000 px)? | áno ako prvý návrh (odhad); kalibrovať tak, aby malá firma platila ~500 px/h a dominantná ~7 500 px/h pri príjme ~14 000 px/h |
+| 5 | Ceny a údržba lodí (rev. 25: nákladná 14 000 / 70, hliadkovač 16 000 / 90, fregata 28 000 / 180, krížnik 72 000 / 550 px/deň, posádka 10 px/deň, dôstojník 5 000 px)? | áno ako prvý návrh (odhad); kalibrovať tak, aby malá firma platila ~520 px/h za dve lode a dominantná ~8 300 px/h, pri príjme dominantnej firmy s ťažbou ~27 000 px/h hrubo (25.12) |
 | 6 | Majú lode stáť aj materiál (FU tyče), nie iba pixely? | P2 iba pixely s cenou podľa ceny kovov na lodenici; P3 voliteľná zľava za dodaný materiál zo skladu firmy |
 | 7 | Posádka: abstraktná najímaná na staniciach, alebo z reálnych vanilla/FU členov posádky? | abstraktná (9.4) + abstraktní dôstojníci s rolami vanilly; vyslanie reálneho člena posádky až P3 po sonde C0.5 (F46 iba ak zlyhá) |
 | 8 | Kto smie dávať rozkazy a robiť politiku (vojna, clo, pakty)? | rozkazy každý člen; politika každý člen s dvojitým potvrdením a oznámením, prepínač firmy `politics_by = founder` pre skupiny, ktoré chcú |
 | 9 | Strata lode: zničenie hneď pri `lost`, alebo poškodenie? | `lost` = −70 stavu; zničenie až pri stave 0 (loď, ktorá už bola poškodená); vráti sa 10 % ceny; strop 1 strata lode za deň |
 | 10 | „Pripojiť sa“ odkiaľkoľvek, alebo iba blízko stretnutia? | do `neighbour_distance` (2) od systému stretnutia alebo z pultu na stanici firmy v tom istom kvadrante; okno do najbližšieho denného kroku |
 | 11 | Výsledok osobného boja nahradí hod (aj prehra = strata)? | áno, rovnako ako eskorta: výhra ≥ 50 integrity bez strát, výhra < 50 poškodenie, prehra strata; karta to povie vopred |
-| 12 | Limity flotily 2/3/5/8/12/15 podľa úrovne, nadbytok do zálohy? | áno; záloha namiesto mazania (no silent loss) |
+| 12 | Limity flotily 2/3/5/8/12/15 podľa úrovne, nadbytok do zálohy? | áno, rev. 25 ako **sloty** (nákladná loď 0,5); záloha namiesto mazania (no silent loss) |
 | 13 | Riziko aj počas presunu lode k cieľu rozkazu? | nie v P2 (čitateľnosť, menej hodov); presun je čas, nie riziko. Prehodnotiť s combatom |
 | 14 | Vojna NPC s firmou oddelene od FIS `at_war_with` (jedna vojna NPC–NPC + jedna s firmou)? | áno, `co_war` v stave mocnosti; frakcia vo FIS vojne nezačne vojnu s firmou (C5: „nebojuje na dvoch frontoch“), ale môže blokovať a najímať gangy |
 | 15 | Tvrdý strop počtu vlastnených staníc? | nie; správa staníc rastie +5 % za každú nad 8 a frakcie sa proti rozpínavosti spájajú (krivda, aliancie nepriateľov) |
@@ -1041,6 +1091,26 @@ Test riadkov: F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy 
 | 17 | Najatý gang (C7): ukázať objednávateľa hneď? | áno akciu frakcie (panel frakcie a Deník: „Apex najíma gang proti firme“, transparentná AI); identitu gangu podľa intelu gangu |
 | 18 | Verzie: P0–P2 v1.0, P3 v1.0+/v2.0? | áno; P2 je plná hra bez osobného boja, P3 sa viaže na eskortu B a combat |
 | 19 | Číslo feature v roadmape a úprava vety „Nie je to RTS. Hráč má jednu loď, nie flotilu“ (`roadmap.md` riadok 24)? | feature **34 Player Power**; vetu zmeniť na „Nie je to RTS: flotila firmy dostáva rozkazy z veliteľského pultu, výsledky počíta galaxia“ |
+
+**Nové otázky k ťažbe (rev. 25):**
+
+| # | Otázka | Návrh |
+|---|---|---|
+| 20 | Počíta sa ťažba do moci P? | áno: základňa 1 / 2, plošina 2 / 3, spolu strop 10; neutrálna osada, nečinná a zabraná plošina 0 (7.3, 25.7) |
+| 21 | Prahy úrovní: Regionálna 18 → 20, Dominantná 32 → 40, Hegemón 50 → 60; Koncern 8 ostáva? | áno; samotná ťažba dovedie najviac ku Koncernu, vyššie úrovne chcú územie |
+| 22 | Limit flotily v slotoch s nákladnou loďou za 0,5? | áno; logistika nesmie vytlačiť bojové lode, ktoré plošiny chránia; počty z rozhodnutia autora (2–3 / 10–15) platia pre bojové lode |
+| 23 | Má základňa vyrábať aj bez hráča na svete? | áno, abstraktne: 40 % nameraného výkonu, najviac 7 dní od poslednej návštevy (s F17 kratšie podľa paliva, bez F17 3 dni); iba pixely, ponuka a vplyv, nikdy itemy |
+| 24 | Musí byť základňa na holdingu (listina `sb2_colony_charter`)? | áno; v režime „neutrálna osada“ dáva peniaze a ponuku, ale nie vplyv ani P a nie je terčom nájazdov (opt-in ostáva) |
+| 25 | Výkup rudy 0,25 × FU cena × `M_ore` (obchodník 0,2)? | áno; o štvrtinu lepšie ako obchodník, aby sa oplatilo napojiť stroje, a stále bez slučky „kúp a vlož“ (nákup ~1,0×) |
+| 26 | Plošina 45 000 px, údržba ~450 px/deň, výroba 6 000 px hodnoty/deň pri bežnom ložisku (návratnosť ~48 dní bežné, ~27 bohaté, vrátane nákladnej lode)? | áno ako odhad; cieľ návratnosti 7–12 večerov skupinky, chudobné ložisko sa zámerne neoplatí; kalibrovať playtestom |
+| 27 | Strop plošín podľa úrovne 0/1/2/3/4/6? | áno; Spolok iba základne, plošina od Firmy s územím |
+| 28 | Vyťažiteľné ložisko a presun plošiny? | áno: zásoba ložiska ~120 dní bežnej výroby, pod 20 % výroba klesá, presun 10 % ceny a 3 dni |
+| 29 | Zabratie plošiny vo vojne: strata, alebo návrat pri mieri? | zabraná plošina nevyrába pre firmu; vráti sa automaticky pri mieri (podmienka každej mierovej ponuky); po 20 dňoch zabratia ťaží pre frakciu (ponuka v jej staniciach), nikdy nezmizne bez udalosti |
+| 30 | Koncesia frakcii (10 % z predaja ťažby v jej sfére) namiesto krivdy? | áno; voľba na plošine/základni, zruší krivdu ťažby a dá frakcii malý vplyv; čitateľný obchod „platím za pokoj“ |
+| 31 | Výpalné gangu z plošiny v jeho území (8 % × sila gangu)? | áno, ako ponuka s voľbou Zaplatiť / Odmietnuť (vzor výpalného z `gang-networks.md`); odmietnutie = vstup nepriateľstva nájazdu na plošinu |
+| 32 | Odvoz skutočných FU itemov rudy z plošiny do skladu firmy? | až M-C a iba výslovnou voľbou (`depot`), so stropom za deň; v M-B iba predaj a ponuka (abstraktné, nič nevzniká v inventári) |
+| 33 | Zberač plynov na plynných obroch (kategória `fuel`) a kvapalné ložiská cez F19? | M-C, voliteľné; ten istý model plošiny s inou kategóriou |
+| 34 | Riadok 113 roadmapy „Ťažobné plošiny a vlastná stanica (v2.0)“? | ťažobné plošiny a základne presunúť do v1.0 ako súčasť 34 Player Power; vlastná obchodná stanica ostáva v2.0 |
 
 ---
 
@@ -1057,14 +1127,14 @@ Test riadkov: F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy 
 7. Embargo rudy pre F: konvoje rudy do staníc F sa neplánujú; huta F pod prahom dostupnosti dostane `chain_cause = power_embargo`; prebytok doma má doplnkový dôvod.
 8. Príjem: Fenrir (tier 4, co 0,55) 630 + 300 − 240 = 690; blokovaná × 0,5 bez cla; 9. stanica zvýši správu o 5 %; nezaplatená správa → `unpaid_garrison`, pool nikdy záporný.
 9. Kvadranty: mriežka 8 × 8, 2 stanice s podielom 0,64 → vlastníctvo; 0,49 dva dni → strata; bonus príjmu 1,10.
-10. Moc: P = Σ tier + 4 × kvadranty; úrovne a hysteréza 0,85; pokles úrovne presunie najnovšie lode do zálohy, nič sa nezmaže.
+10. Moc (rev. 25): P = Σ tier + 4 × kvadranty + min(10, P ťažby); prahy 0 / 1 / 8 / 20 / 40 / 60; príklad 7.3 (19 + základňa 1 = 20 → Regionálna); ťažba 16 bodov sa oreže na 10; úrovne a hysteréza 0,85; pokles úrovne presunie najnovšie lode do zálohy a plošiny nad stropom do `idle`, nič sa nezmaže; sloty: 6 nákladných = 3 sloty, 15 trupov z 9.3 = 12 slotov.
 11. Krivda: prevzatie +0,30, decay −0,02, dar −0,05 za správnu cenu, strop −0,15/deň.
 12. C-pravidlá: poradie C1, C2, C5, C6, C7, C4, C3, C8, C9; slabá frakcia (ratio 0,4) s krivdou 0,9 nedostane vojnu ani blokádu, dostane C7 (s gangom) alebo C3; silná s 0,8 a ratio 0,7 → C5; frakcia vo FIS vojne nedostane C5; strop 2 nové akcie za deň; clo trvá do krivdy < 0,25.
 13. C4: Floran vo vojne s Apex, Apex blokuje firmu (krivda 0,64) → ponuka aliancie Floranom s krivdou < 0,3 a reputáciou ≥ Neutrálny; prijatie → S × 1,25 v sfére Floranov; predaj strategického tovaru Apexu → koniec aliancie, krivda +0,3.
 14. Rozkaz – príklad 10.2: zdroje 25 / 12 / 15 % → `p_enc` 0,4397; S 10,60 vs 9,58 → `p_win` 0,584; šance 74 / 17 / 9 (zaokrúhlené), súčet presne 1; Blokáda `p_enc = 1`; bez zdroja `ok = 1`.
 15. Determinizmus: rovnaký seed, rozkaz a deň → rovnaký výsledok; dvojfázový deň dáva rovnaké celkové rozdelenie (Monte Carlo 10 000 seedov ± 1 p. b.).
 16. Poškodenie a posádka: `damaged` −25 všetkým, `lost` −70 najslabšej; stav 0 → `wrecked`, `salvage` 10 %; straty posádky 10 % / 40 %, medik polovica; strop 1 strata lode za deň (druhá → `damaged`).
-17. Údržba: malá firma 250 px/deň, dominantná 3 720 px/deň (príklad 9.3); nedostatok poolu → `unpaid_days`, dezercia 25 % od 3. dňa, loď pod minimom `idle`.
+17. Údržba (rev. 25): malá firma 260 px/deň, dominantná 4 140 px/deň (príklad 9.3); nedostatok poolu → `unpaid_days`, dezercia 25 % od 3. dňa, loď pod minimom `idle`.
 18. Lodenica: cena s `M_refined_metal` 1,27 → × 1,081; Nepriateľ vlastník +15 %, Úhlavný odmietne; vojna s firmou `refused_war`; úroveň pod `min_tier` → `tier`; limit → `cap`.
 19. `orderIssue` so zmenou šancí > 2 p. b. → `odds_changed` s novým náhľadom, rozkaz nevznikne; loď v inom rozkaze → `ship_busy`.
 20. Stretnutie: `engagementJoin` mimo vzdialenosti → `too_far`; < 600 s → `too_late`; výsledok `won` 60 → `ok`, `won` 40 → `damaged`, `failed` → `lost`; dedupe `result_id`; výsledok po uzavretí dňa ignorovaný.
@@ -1073,6 +1143,17 @@ Test riadkov: F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy 
 23. Fail-closed: poškodený `sb2_power_fleet` → mocnosť vypnutá, nič sa nezapísalo; výnimka v kroku → deň dokončený bez mocnosti.
 24. Výkon: denný krok s 200 stanicami, 10 frakciami, 15 rozkazmi < 2 ms (fake backend).
 25. i18n: všetky nové kľúče v en/sk/cs so zhodnými placeholdermi.
+26. Ťažba – config (rev. 25): neznámy FU stroj v `sb2_mining_machines.config` je iba warn (FU ho mohlo premenovať), záporná kapacita alebo `sale_ratio ≥ guard` (0,9) = chyba s názvom poľa; `richness` neznámeho ložiska = chyba.
+27. Základňa – relácia: 30 min načítaného sveta s výkupom 3 000 px hodnoty → hodnotenie `rated` 3 000/deň; relácia nad kapacitou strojov sa oreže na kapacitu a hlásenie to povie; netrackované itemy (kameň) sa nevykúpia; duplicitné `session_id` sa započíta raz; relácia z neregistrovaného claimu odmietnutá.
+28. Základňa bez dozoru: hodnotenie 6 000, 4 dni bez návštevy → 4 × 6 000 × 0,4 = 9 600 px hodnoty; 9. deň po návšteve 0 (strop 7); bez F17 od 4. dňa 0; posledná relácia v blackoute → 0 s dôvodom „základňa bez energie“; rezerva paliva F17 na 2 dni → iba 2 dni.
+29. Predaj: 6 000 px hodnoty pri `M_ore` 0,95 → 1 425 px do `pool`; koncesia 10 % → 1 283 a frakcia dostane riadok; výpalné gangu 8 % × sila 0,9 → −7,2 %.
+30. Ponuka: 6 000 px → event `co_mining_supply` 0,06 na stanicu systému (strop 0,15); zastavenie ťažby → event vyprší d+2; huta, ktorej ≥ 25 % vstupu rudy za 7 dní bola ťažba firmy, dostane `chain_cause = co_mining_stopped` s dôvodom (energia / nájazd / blokáda / vyťažené).
+31. Plošina: bežné ložisko, plná posádka, palivo → 6 000/deň; posádka na minime → × 0,6; nedostatok paliva (dostupnosť `fuel` < 0,2) → × 0,5 s dôvodom; zásoba plná (5 dní) → výroba 0 a hlásenie; nákup nad stropom úrovne → `reason = platform_cap`; ložisko pod 20 % → lineárny pokles výroby.
+32. Odvoz: 1 nákladná, zásoba 12 000 → odvoz 8 000 za deň, predaj v cieli a príchod rudy; cieľ v sfére frakcie s C8 → clo 10 %; kontakt na trase → bežné vyhodnotenie 10.2, `lost` = náklad dňa stratený.
+33. Nájazd na plošinu (abstraktne): D = moduly + Stráž (S × 0,5, strop 6) + pole × podiel prevádzky; výhra/prehra podľa `raids.md` 7.3; prehra → zásoba ukradnutá, stav −30, 2 dni bez výroby, posádka −20 %; stav 0 → `disabled`, nikdy zmazaná.
+34. Krivda ťažby: plošina vo sfére F → +0,01/deň, bohaté ložisko +0,015, strop 0,03; koncesia → 0; mimo sfér 0 (ale gang v území dá výpalné).
+35. Vojna: C2 s plošinou ako cieľom 10 dní → `seized`; mier → plošina späť `active` (zásoba 0); 20 dní zabratia → ponuka rudy pre F, firma nič.
+36. Príklad 25.12: malá firma ~1 650 px/deň čisto, dominantná ~7 150 px/deň; výkon ťažby dňa < 0,2 ms pri 6 základniach a 6 plošinách.
 
 ### 24.2 In-game (autor, fork build v `C:\Users\rasti\sb2_engine`, hra pred inštaláciou vypnutá)
 
@@ -1082,21 +1163,369 @@ Test riadkov: F44 gtest pohybu objektu po dráhe a menovky + in-game loď firmy 
 4. (3 min, P1) Clo 15 % na prevzatej stanici: u obchodníka „+7,5 % clo firmy“ na dovážaný tovar, záložka Konvoje „menej konvojov“, ďalší deň príjem v knihe; panel bývalého vlastníka ukáže krivdu a C8 → osobné clo u jeho obchodníkov.
 5. (3 min, P1) Admin „krivda Apex 0,65“ + „Ďalší deň“: Apex blokuje stanicu firmy, cena +30 % „blokáda Apex“, Územie „obliehaná“, vplyv −2 %/deň.
 6. (2 min, P1) Embargo rudy pre Apex na vlastnenej bani: o 1–2 dni apexská huta „chýba ruda na rafináciu (embargo firmy …)“.
-7. (3 min, P2) Polož pult na lodi, E: tri záložky; mimo povolených svetov hláška. Kúp nákladnú loď a hliadkovač na lodenici (cena s riadkom kovov), najmi posádku; limit 2 (Spolok) nepustí tretiu loď.
+7. (3 min, P2) Polož pult na lodi, E: tri záložky; mimo povolených svetov hláška. Kúp nákladnú loď a hliadkovač na lodenici (cena s riadkom kovov), najmi posádku; limit 2 sloty (Spolok): druhá nákladná loď prejde (1,5 + 0,5 = 2), druhý hliadkovač nie (rev. 25).
 8. (5 min, P2) Rozkaz Eskorta s náhľadom (tri čísla, riadky dôvodov); „Ďalší deň“ ×3: hlásenia, rádio, pri kontakte stretnutie; výsledok v knihe/denníku; stav a posádka sa zmenia podľa výsledku.
 9. (3 min, P2) Vyprázdni fond (admin), „Ďalší deň“ ×4: čiastočná platba, `unpaid_days`, dezercia s hlásením, žiadny záporný zostatok.
 10. (8 min, P3) Stretnutie → Pripojiť sa: warp do doku, spojenci vo farbe firmy, vlny; výhra → rozkaz `ok`; druhé stretnutie prehrať → `lost`, loď −70.
 11. (co-op, 5 min) Dvaja členovia: obaja vidia pult a hlásenia; druhý zmení rozkaz prvého → journal; hosť (nečlen) iba čítanie; dvaja v jednom stretnutí, výsledok raz.
-12. Výsledky: `python3 tools/local_dev.py results` (vplyv firmy po dňoch, prevzatia, C-akcie, rozkazy a šance vs výsledky, max čas kroku mocnosti < 2 ms, veľkosť `pw`).
+12. (M0 sonda, 30 min, pred M-A) Postav malú a strednú základňu z FU strojov (medený/železný kameňolom + drvič; titánový kameňolom + 2 extrakčné laboratóriá MKII + kvantový extraktor) s FU elektrinou, nechaj bežať 30 min (1 ekonomický deň) a zapíš hodnotu rúd na výstupe (FU `price`); výsledok kalibruje kapacity v `sb2_mining_machines.config` a odhady 25.4. Overí aj predpoklad M-P1: sieť kheAA (`kheAA_containerLink`) plní cudzí kontajner (náš claim).
+13. (5 min, M-A) Polož listinu a `sb2_mining_claim`, pripoj ho do siete kheAA: claim ukáže stroje, kapacitu, stav siete; rudy sa vykupujú, netrackovaný kameň ostane s hláškou; odíď zo sveta, „Ďalší deň“ ×2: v Územie → Ťažba „bez dozoru 40 %“, `mining_net` v knihe, na stanici systému riadok „−X % ťažba firmy“.
+14. (3 min, M-A) Vypni generátor (blackout): claim „spracovanie stojí: bez energie“, kameňolom kope ďalej; po odchode „Ďalší deň“: výroba bez dozoru 0 s dôvodom; na hute v okolí po 1–2 dňoch „chýba ruda (ťažba firmy stojí: energia)“.
+15. (5 min, M-B) Kúp plošinu na pulte v systéme s asteroidovým poľom (náhľad ložiska, ceny, údržby, krivdy), najmi posádku, rozkaz Preprava `mining` pre nákladnú loď: „Ďalší deň“ ×3: zásoba, odvoz, predaj v knihe, cena rudy v cieli klesá s dôvodom.
+16. (3 min, M-B) Admin „krivda Apex 0,65“ s plošinou vo sfére Apex: C6 blokuje plošinu (výroba 0, dôvod); Stráž plošiny dvoma loďami dva dni → blokáda padne. Admin nájazd gangu na plošinu bez Stráže → prehra, zásoba ukradnutá, hlásenie a Deník s príčinou.
+17. Výsledky: `python3 tools/local_dev.py results` (vplyv firmy po dňoch, prevzatia, C-akcie, rozkazy a šance vs výsledky, max čas kroku mocnosti < 2 ms, veľkosť `pw`; od rev. 25 aj relácie základní, hodnotenie výkonu, výroba plošín a `mining_net` po dňoch).
+
+---
+
+## 25. Ťažobné holdingy firmy (rev. 25, 2026-12-31)
+
+Všetky čísla v tejto sekcii sú **odhad na kalibráciu** (sonda M0 v 24.2 bod 12 a playtest). Ekonomický deň = 30 min hrania (`docs/economy-system.md`); „px/deň“ je teda za pol hodiny hrania skupinky.
+
+### 25.1 Ciele a princíp
+
+| Cieľ | Princíp |
+|---|---|
+| Ťažba je **skutočný** zdroj peňazí a moci firmy, nie dekorácia; malú firmu s 2–3 loďami uživí, dominantnej dá zisk nad údržbu | zmysel flotily, EVE-like ekonomika |
+| Planetárna základňa sa stavia **z FU strojov** a hráč ju vidí fungovať; mod iba meria a predáva | FU compatibility first, Transparent depth |
+| Plošina ťaží bez hráča, ale stojí posádku, palivo a ochranu; je lákavým cieľom | X4/EVE, Emergent storytelling |
+| Každý efekt ťažby na cenu, reťazec a frakciu má riadok dôvodu s menom holdingu a firmy | čitateľnosť |
+| Denný výpočet O(holdingy), žiadny sken sveta, žiadne udržiavanie chunkov | Performance < 1 ms |
+| Výroba bez hráča **nikdy** nevytvára FU itemy (iba pixely, ponuku, vplyv); itemy vznikajú len skutočnými strojmi FU alebo výslovnou voľbou v M-C | žiadna duplikácia obsahu FU |
+
+**Nie je cieľom:** nekonečný automat na peniaze. Ložiská sa vyťažia, vlastná ponuka znižuje cenu rudy v regióne, plošiny zvyšujú správu (`admin_mult`), krivdu a nepriateľstvo.
+
+### 25.2 Planetárna základňa: registrácia
+
+| Prvok | Návrh |
+|---|---|
+| Objekt | **`sb2_mining_claim`** („Ťažobná licencia firmy“): kontajner 16 slotov v štýle FU strojov (sprite 16×24, generátor v `prototypes/sprites/`), recept tier 2 z vanilla materiálov, odomknutý členom firmy |
+| Podmienka | svet je **holding** (`raids.md` 3: listina `sb2_colony_charter` do `holding_radius`), položil ho člen firmy, na svete ešte nie je iný claim, svet nie je loď hráča ani `playerstation` (vzor 12.1); inak hláška s dôvodom („Ťažba sa registruje iba na holdingu: polož listinu kolónie“) |
+| Poplatok | `claim_fee` 2 000 px z `pool` (riadok `claim_fee`); strop `max_bases` 6 (pod stropom holdingov 8) |
+| Napojenie | claim je **cieľový kontajner siete kheAA** (`kheAA_containerLink` vedľa neho, predpoklad M-P1); hráč do neho smeruje výstup kameňolomov a extraktorov (smartbox `splitter`/`comparer` FU, ak chce časť rudy pre seba) |
+| Výkup | každých 10 s (`scriptDelta` 600) claim spotrebuje itemy **sledovaných kategórií** (`ore`, voliteľne `crafting_material` a `fuel` podľa configu; tagy `sb2_economy_tags`) a pripíše ich FU hodnotu (`price` × počet) do otvorenej relácie; nesledované itemy (kameň, piesok) nechá a pri plnom kontajneri hlási „plný: netrackovaný tovar, odfiltruj ho“ |
+| Súpis strojov | pri registrácii, interakcii a raz za 30 min `world.objectQuery(claim, 60, { name = <zoznam z configu> })`: počet FU ťažobných strojov podľa typu → **kapacita** (25.4); nie je to sken sveta, ale ohraničený dotaz ako `defense_snapshot` v `raids.md` 6.1 |
+| Elektrina | claim je spotrebič F17 s odberom 5 W (trieda `production`); `powerGrid.networkInfo` dá stav siete (normál / brownout / blackout), `uptime_pct` a s doplnkom F17 rezervu paliva. Bez F17 claim stav siete nevidí a odvodí ho z toho, či za posledných 5 min prišla nejaká ruda |
+| Režim listiny | „neutrálna osada“ (`raids.md` 3): výkup, peniaze a ponuka bežia, ale holding nedáva vplyv ani P a nie je terčom nájazdov. Opt-in ostáva |
+| Vypnutie | prepínač Výkup zapnutý / vypnutý; zničenie claimu alebo listiny = odregistrovanie s udalosťou (`mining.claim_removed`), nič sa nestratí potichu |
+
+### 25.3 Meranie a výroba bez dozoru
+
+```
+relácia     = súvislý čas načítaného sveta s claimom (≥ session_min_seconds 300)
+value_rel   = Σ FU price × počet vykúpených sledovaných itemov v relácii
+norm_day    = min(capacity, value_rel × 1800 / seconds_rel)                 -- prepočet na ekonomický deň
+rated       = EMA(norm_day, alpha 0,3)                                       -- „hodnotenie výkonu“ základne
+unattended  = rated × unattended_factor (0,4) × power_ok                     -- deň bez hráča na svete
+deň d       = measured_d + unattended × (1 − loaded_seconds_d / 1800)        -- čiastočne prítomný deň sa dopočíta
+```
+
+- **Kalibrácia:** kým základňa nemá 1 800 s načítaného času, `rated = 0` a UI píše „kalibruje sa (12/30 min)“. Hodnotenie sa nikdy nezvýši bez relácie (nič sa „nevyrába“ na papieri bez dôkazu, že stroje bežia).
+- **Strop bez dozoru:** výroba bez hráča beží najviac `unattended_max_days` (7) od poslednej relácie; s doplnkom F17 najviac `fuel_reserve_j / (avg_draw_w × 1800)` dní (sieť len so solárnymi/veternými zdrojmi bez paliva má strop 7); **bez F17** najviac 3 dni. Potom „základňa bez dozoru stojí: navštív ju“.
+- **`power_ok`:** posledná relácia skončila bez blackoutu za posledných 5 min a `uptime_pct ≥ 0,8`; inak 0 s dôvodom „základňa bez energie (blackout 14:20)“. Brownout v relácii sa prejaví prirodzene nižším `norm_day` (spracovanie stálo).
+- **Kameňolom bez elektriny:** FU kameňolomy elektrinu nepoužívajú (2.1), takže výpadok siete výrobu len zníži o podiel spracovania; UI to rozlíši („kopanie beží, spracovanie stojí“).
+- **Vyťaženie:** kameňolom vyťaží svoj obdĺžnik a skončí; `norm_day` padne a EMA ho do pár relácií stiahne. Ak dve po sebe idúce relácie majú `norm_day < 0,3 × rated`, udalosť `mining.base_depleted` („Kepler IV: výťažok klesol o 70 %: kameňolom dokopal?“).
+- **Relácia sa nestratí:** claim drží `storage.unreported` (hodnota, sekundy, stav siete) a posiela ju cez prítomného hráča (vzor `raids.md` 6.1, objekt → player host → universe) s `session_id`, kým host nepotvrdí (outbox, dedupe). Itemy sú spotrebované iba raz a ich hodnota sa pripíše iba raz.
+
+### 25.4 Stroje FU, kapacita a očakávaný výnos základne
+
+`sb2_mining_machines.config` (odhad kapacity, kalibruje sonda M0; elektrina podľa FU `.object`):
+
+| FU objekt | Typ | Elektrina (FU) | Kapacita (px hodnoty rudy/deň) |
+|---|---|---|---|
+| `network_quarry` (meď) | kopanie | žiadna (drôt) | 800 |
+| `network_quarryiron` | kopanie | žiadna | 1 500 |
+| `network_quarrytitanium` | kopanie | žiadna | 3 000 |
+| `network_quarrydensinium` | kopanie | žiadna | 6 000 |
+| `network_quarryultra` | kopanie | žiadna | 6 000 (FU ho považuje za „cheat“; kapacita sa nenafukuje) |
+| `fu_woodensifter` | spracovanie | žiadna | 300 |
+| `fu_rockcrusher` | spracovanie | 30 W | 1 000 |
+| `isn_powdersifter` | spracovanie | 40 W | 1 200 |
+| `extractionlab` | spracovanie | 10 J/extrakcia | 800 |
+| `extractionlabadv` | spracovanie | 30 J/extrakcia | 1 500 |
+| `quantumextractor` | spracovanie | 60 J/extrakcia | 3 000 |
+| `isn_atmoscondenser`, `fu_liquidcondenser`, `kheAA_pump*` | plyny/kvapaliny (`fuel`, `crafting_material`) | 50 J/2 s, 15 W, – | 600 / 300 / 500 (iba ak config zapne tieto kategórie) |
+
+`capacity = min(base_value_cap (12 000), Σ kapacita strojov)`. Kapacita je strop merania (proti vkladaniu kúpenej rudy), nie sľub výnosu.
+
+**Očakávaný výnos (odhad, `sale_ratio` 0,25, `M_ore` = 1, celá ruda ide do claimu, hráč na svete ~20 % dní):**
+
+| Profil | Stroje (príklad) | Elektrina | `rated` (px hodnoty/deň) | Prítomný deň | Deň bez dozoru | **Priemer px/deň** |
+|---|---|---|---|---|---|---|
+| Malá | železný kameňolom + drvič | 30 W (solár + batéria) | 3 000 | 750 | 300 | **~390** |
+| Stredná | titánový kameňolom + 2 × extrakčné laboratórium MKII + drvič | ~90 W | 6 000 | 1 500 | 600 | **~780** |
+| Veľká | densiniový kameňolom + kvantový extraktor + 2 × MKII + triedič | ~200 W (termálny/fisný reaktor) | 10 000 | 2 500 | 1 000 | **~1 300** |
+
+Na porovnanie: tie isté rudy predané obchodníkovi dajú 0,2 × cena (o 20 % menej) a iba keď ich hráč fyzicky prenesie. Základňa sa teda oplatí hlavne tým, že **beží, keď skupinka robí niečo iné**, a že dáva vplyv a P.
+
+### 25.5 Orbitálna ťažobná plošina
+
+Plošina je **záznam v stave galaxie** ako loď flotily (nie entita, nie svet). Do M-C nemá vlastný svet ani objekt v navigácii.
+
+| Prvok | Návrh (odhad) |
+|---|---|
+| Nákup | na pulte (12.1) alebo v termináli lodenice: `platform_price` **45 000 px**, stavba 4 dni; strop plošín podľa úrovne (7.3: 0/1/2/3/4/6) |
+| Umiestnenie | systém, ktorý člen navštívil (lazy pravidlo) a je do `neighbour_distance` od známej stanice (odbyt a posádka); najviac 1 plošina firmy na systém; nie v systéme frakcie vo vojne s firmou |
+| Ložisko (25.5.1) | trieda `poor` 0,6 / `normal` 1,0 / `rich` 1,5 / `asteroid` 1,25 × `tier_mult` podľa tieru systému (0,6 / 0,8 / 1,0 / 1,2 / 1,4 / 1,6 pre tier 1–6) |
+| Výroba | `V = base_output (6 000) × richness × tier_mult × crew_factor × fuel_factor × condition_factor × depletion_factor` px hodnoty rudy/deň do **zásoby** |
+| Posádka | min 8 / plná 12, najíma sa z poolu stanice ako lode (9.4), `crew_factor` rovnaký vzorec; pod minimom plošina stojí (`idle`, dôvod) |
+| Palivo | `fuel_px` 80 × `M_fuel` stanice zásobovania (najbližšia známa stanica); dostupnosť `fuel` < 0,2 → `fuel_factor` 0,5 s dôvodom „nedostatok paliva (blokáda Apex v Kepler)“. Takto blokáda paliva siaha aj na plošiny |
+| Údržba | `platform_upkeep` 250 + posádka 12 × 10 + palivo 80 = **~450 px/deň**, × `admin_mult` (6.3) |
+| Zásoba | strop `stock_days` 5 × V (modul skladu +3 dni); plná zásoba = výroba 0 a hlásenie „Hlbina-1: sklad plný, pošli nákladnú loď“ |
+| Stav | `condition` 0–100 ako lode; nájazd −30; ≤ 0 → `disabled` (bez výroby, nikdy nezmizne); oprava `0,3 × cena × chýbajúce/100` |
+| Moduly | `turret` 12 000 px (+2 obrany, max 2), `field` 20 000 px (+3 obrany × prevádzka; vyžaduje F20 a palivo), `storage` 8 000 px (+3 dni zásoby), `drill` 25 000 px (+30 % výroby, ložisko sa míňa rýchlejšie) |
+| Ložisko sa míňa | `reserve_px = reserve_days (120) × base_output × richness × tier_mult`; pod 20 % zvyšku výroba lineárne klesá k 0; udalosť `mining.deposit_low` pri 20 % |
+| Presun | 10 % ceny, 3 dni bez výroby, zásoba ide s plošinou |
+
+#### 25.5.1 Určenie ložiska
+
+Deterministicky `sb2_prng.hash(world_seed, "deposit", system_key)` vážené súpisom svetov systému: asteroidové pole v systéme → trieda `asteroid`; inak `poor/normal/rich` s váhami 30/50/20 %, tier systému z najvyššieho tieru jeho planét. Súpis svetov vie dnes iba klient (`celestial.*`), preto ho pri prvom náhľade pošle klient (trust-based, **prvý zápis vyhráva**, ďalej pevné, vzor úkrytu gangu `gang-networks.md` 3.3). S F52 ho host prečíta sám. Ložisko je vidieť v náhľade pred nákupom („asteroidové pole, tier 4: 6 000 × 1,25 × 1,2 = 9 000 px/deň, zásoba ~120 dní“).
+
+#### 25.5.2 Očakávaný výnos plošiny (tier systému 3, plná posádka, palivo OK, `M` = 1)
+
+| Ložisko | V (px hodnoty/deň) | Predaj × 0,25 | − údržba 450 | − nákladná loď (70 + 5 × 10) | **Čisto px/deň** | Návratnosť 45 000 px |
+|---|---|---|---|---|---|---|
+| chudobné | 3 600 | 900 | 450 | 330 | **~330** | ~136 dní (neoplatí sa, iba pre vplyv/P) |
+| bežné | 6 000 | 1 500 | 1 050 | 930 | **~930** | ~48 dní (~12 večerov) |
+| asteroidové pole | 7 500 | 1 875 | 1 425 | 1 305 | **~1 300** | ~35 dní |
+| bohaté | 9 000 | 2 250 | 1 800 | 1 680 | **~1 700** | ~27 dní (~7 večerov) |
+
+Nákladná loď sa ráta celá, hoci jedna stačí aj na dve blízke plošiny (25.6).
+
+### 25.6 Ekonomika: predaj, ponuka, reťazce, zmluvy
+
+| Cesta | Pravidlo |
+|---|---|
+| **Predaj (základňa)** | denný súčet hodnoty × `sale_ratio` (0,25) × `M_ore` na **odbytovej stanici** (stanica v systéme základne, inak najbližšia známa do `neighbour_distance`; bez nej `no_market_ratio` 0,2 a bez ponuky a vplyvu) → `pool` |
+| **Odvoz a predaj (plošina)** | rozkaz `haul` s cieľom `mining` (10.1), stály: `odvoz/deň = min(zásoba, 8 000 × nákladné / max(1, 2 × travel_days))`; predaj v cieľovej stanici B × 0,25 × `M_ore(B)`; hráč volí B, náhľad ukáže „predaj v Fenrir Hub: 1 650 px/deň (ruda +10 % tam)“ – arbitráž |
+| **Ponuka rudy** | event `co_mining_supply` v hook-inboxe odbytovej/cieľovej stanice: `magnitude = min(0,15, hodnota / 1 000 × 0,01)` pre kategóriu `ore`, `expires_day = d + 2`, obnovuje sa denne (vzor cla 6.1); znamienko ako príchod konvoja (`trade-flow-v01.md` 2.1: viac ponuky = nižšia cena); dôvod `reason.co_mining` „−6 % ťažba firmy Hviezdny prach (Hlbina-1)“. Vlastná ponuka znižuje `M_ore`, a teda aj vlastný výnos: **samoregulácia** |
+| **Zastavenie** | event vyprší za 2 dni; huta (rola `refinery`), ktorej ≥ `chain_dependency` (25 %) vstupu rudy za 7 dní tvorila ťažba firmy, dostane `chain_cause = { key = "co_mining_stopped", params = { company, holding, cause } }` → „chýba ruda na rafináciu: ťažba firmy Hviezdny prach stojí (výpadok energie / nájazd Steel Snakes / blokáda Apex / ložisko vyťažené)“. Tyče a výrobky dole po prúde zdražejú cez existujúce `chain_input` (`industrial-chains.md` 5.1) |
+| **Vlastná huta** | predaj do huty vo vlastníctve firmy: × `vertical_mult` 1,15 s riadkom „vertikálna integrácia“; huta s prísunom vyrába naplno, takže páka embarga (6.2) je silnejšia |
+| **Clo frakcie** | predaj na stanici frakcie s aktívnym C8: −10 % (rovnako ako preprava firmy, 8.4) |
+| **Zmluvy** (M-C) | odvoz do stanice s otvorenou zmluvou na nedostatok `ore` sa počíta ako príspevok firmy (vplyv `contract` 4.2), ak `delivery-contracts.md` príspevok konvoja firmy podporí |
+
+Jeden denný riadok knihy `mining_net` (predaj − údržba plošín − koncesie − výpalné); rozpis po holdingoch v `sb2_power_mining.income_days`.
+
+### 25.7 Moc a vplyv
+
+- **P ťažby** (7.3): základňa `rated ≥ 1 500` → 1, `≥ 6 000` → 2; plošina `poor/normal` 2, `rich/asteroid` 3; neutrálna osada, `idle`, `disabled`, `seized` 0; spolu strop `mining_p_cap` 10.
+- **Vplyv** (4.2): `mining` +0,001 za 1 000 px hodnoty dodanej na stanicu (strop +0,006/deň), `mining_presence` +0,002 za aktívny holding v systéme stanice (strop +0,004). Firma tak môže **ťažbou dobyť banskú stanicu** pomaly, ale bez investície; pri prevzatí bane (`exports ∋ ore`) ide predaj rudy z okolia za stanicu firmy (bez cla, `power_home`).
+- Holdingy sa rátajú do `admin_mult` (6.3), takže každá plošina zdražie správu všetkého ostatného o 5 % nad 8 holdingov.
+
+### 25.8 Frakcie: krivda, koncesia, reakcie
+
+- **Sféra holdingu** = vlastník sféry stanice v systéme (alebo najbližšej do `neighbour_distance`); mimo sfér nikto. Plošina mimo sfér nemá krivdu, ale býva v medzerách, kde žijú gangy (`gang-networks.md` 3.3): voľba „frakcia, alebo gang“ je čitateľná na mape.
+- **Krivda** (8.2): základňa +0,005/deň, plošina +0,010/deň, bohaté ložisko × 1,5, konkurencia baňe frakcie v tom istom systéme +0,005, strop ťažby +0,03/deň. Pri denne decayi −0,02 **jedna plošina krivdu sama nenaženie**; prispieva k ostatným vstupom (prevzatie, clo) a od troch plošín v jednej sfére rastie aj bez nich.
+- **Koncesia:** na holdingu voľba „platiť F koncesiu“ (`royalty_pct` 10 % z predaja tohto holdingu, v `mining_net`): krivda z ťažby v tej sfére 0, frakcii external vplyv +0,001/deň na odbytovej stanici („Apex: koncesia firmy“), reputácia členov u F bez zmeny. Politické rozhodnutie podľa `politics_by` (15).
+- **Reakcie:** C2 a C6 vyberajú aj plošinu (8.3): blokovaná plošina nevyrába a odvoz z nej má zdroj `blockade`; Stráž plošiny (10.1) dva `ok` dni za sebou blokádu zruší ako pri stanici. C8 clo zasiahne predaj na staniciach F. C7 najatý gang prednostne prepadne plošinu vo svojom území (25.9).
+- **Zabratie vo vojne:** C2 drží blokádu plošiny `siege_loss_days` (10) → plošina `seized` (udalosť s = 3, P 0, výroba nie pre firmu). Pri mieri sa vráti `active` so zásobou 0 (podmienka každej mierovej ponuky, 8.4 C1); po `seized_mine_days` (20) ťaží pre F (event `co_mining_supply` s vlastníkom F na staniciach F, dôvod „ťažba Apex na zabranej plošine“). Nikdy nezmizne bez udalosti.
+
+### 25.9 Gangy, nájazdy a obrana
+
+| Hrozba | Pravidlo |
+|---|---|
+| Výpalné | plošina v území gangu: ponuka v Územie → Ponuky „Steel Snakes žiadajú 8 % × sila (93 %) = 7 % predaja Hlbina-1“ [Zaplatiť] [Odmietnuť] (vzor `gang-networks.md` 14, doplnok výpalné); zaplatenie = podiel v `mining_net`, gang +sila a stopa (intel); odmietnutie = vstup `gang_refused` (+0,30) do nepriateľstva nájazdov s útočníkom `gang:<id>` a cieľom plošina |
+| Nájazd na plošinu (M-B, abstraktne) | `raids.md` 4.2 dostane cieľ druhu `platform:<id>` s `value = V / 10 000` (strop 1); vyhodnotenie 7.3: `D = moduly turret (2 každý) + field (3 × prevádzka) + Stráž (S_fleet × 0,5, strop 6) + spojenci`; varovanie a okno ako pri holdingu |
+| Prehra | zásoba ukradnutá celá (riadok v hlásení s px), `condition −30`, 2 dni bez výroby, posádka −20 %; udalosť `mining.platform_raided` s príčinou (najatý gang C7, odmietnuté výpalné, nepriateľstvo F) |
+| Výhra | lode na Stráži +1 skúsenosť; krivda útočníka +0,02 (8.2) |
+| Živá obrana (M-C) | „Pripojiť sa“ k nájazdu na plošinu ako k stretnutiu flotily (11): instancia `sb2_enc_station` z `convoy-escort-b.md` B2; výsledok nahradí hod ako 11.3 |
+| Základňa | je holding: nájazdy podľa `raids.md` bez zmeny; ťažba iba zvýši `value(H)` o `rated / 10 000` (strop +0,5), takže bohatá základňa je lákavejšia. Pole F20 na základni je zložka Polia v `defense_snapshot` (`power-grid-pipes.md` 8.4) |
+
+### 25.10 Elektrina, palivo, potrubia
+
+- **Základňa:** elektrinu dáva hráčova FU sieť (F17). Priorita `production` znamená, že pri brownoute sa spracovanie vypne skôr ako obrana (`defense`), čo je správne poradie pre nájazd. Palivo generátorov je skutočné FU palivo; s doplnkom F17 jeho rezerva obmedzí dni bez dozoru (25.3).
+- **Plošina:** abstraktné palivo za cenu kategórie `fuel` (25.5); väzba na FU generátory nie je (plošina nie je svet).
+- **F19 (M-C):** kvapalné ložiská (ropa, palivá) cez čerpadlá kheAA alebo fluidnú sieť F19 do nádrže napojenej na claim; claim vykúpi kvapalné itemy kategórie `fuel`. Zberač plynov ako druh plošiny na plynnom obre (`fuel`) je ten istý model s inou kategóriou.
+
+### 25.11 UI a denník
+
+Pult → Územie → **Ťažba** (rovnaká záložka v termináli Firma iba na čítanie):
+
+```
+ŤAŽBA · P ťažby 5/10 · ťažba dnes +3 145 px (predaj − údržba plošín)          holdingy 3 · správa × 1,00
+Kepler IV (základňa, stredná)  hodnotenie 5 820/deň · kapacita 7 300 · sieť 96 %   bez dozoru 40 %, ešte 3 dni (palivo)   ▸
+Hlbina-1 (plošina, asteroidy)  9 000/deň · zásoba 2,1/5 dňa · posádka 12/12 · stav 88 %   odvoz Vega → Fenrir Hub   Apex: krivda +0,01/deň [Koncesia]   ▸
+Fenrir Hub: ruda −6 % „ťažba firmy (Hlbina-1)“ · Kessel huta: vstup ruda 31 % z ťažby firmy
+```
+
+Claim po E ukáže to isté pre svoju základňu plus zoznam nájdených strojov s kapacitou a dôvody („kvantový extraktor bez energie“, „kontajner plný: kameň“).
+
+Udalosti (`sb2_event_types.config`, blok `// mining`, subjekt `co`): `mining.claim_registered` / `mining.claim_removed` (1/2), `mining.base_unpowered` (2, príčina blackout), `mining.base_depleted` (2), `mining.platform_bought` (2), `mining.platform_stock_full` (1, iba hlásenie), `mining.deposit_low` (2), `mining.platform_raided` (3, príčina C7 / výpalné / nepriateľstvo), `mining.platform_seized` / `mining.platform_returned` (3/2), `mining.concession` / `mining.extortion_paid` / `mining.extortion_refused` (2). Rádio pri nájazde, zabratí a výpadku základne.
+
+### 25.12 Prepočet: malá a dominantná firma (odhad)
+
+**Malá firma (Firma s územím), deň ~60:** 1 vlastnená stanica tier 3, stredná základňa, 1 plošina na bežnom ložisku; flotila nákladná + hliadkovač + eskortná fregata (2,5 z 3 slotov).
+
+| Položka | px/deň |
+|---|---|
+| stanica tier 3 (co 0,55): 150 × 3 × 1,05 + clo ~150 − správa 180 | +440 |
+| stredná základňa (25.4) | +780 |
+| plošina bežná: 6 000 × 0,25 × `M_ore` 0,95 − údržba 450 | +975 |
+| flotila: 70 + 90 + 180 + posádka 20 × 10 | −540 |
+| **čisto** | **≈ +1 655 px/deň (≈ 3 300 px/h)** |
+
+P = 3 (stanica) + 2 (základňa ≥ 6 000) + 2 (plošina) = **7** → Firma s územím; ďalšia stanica tier ≥ 1 → Koncern. Bez ťažby by táto firma bola v mínuse (440 − 540 = −100): **ťažba je to, čo malú flotilu uživí.** Kapitál: plošina 45 000 + lode 58 000 + poplatok 2 000 ≈ 105 000 px, nakupuje sa postupne (základňa → nákladná + hliadkovač → plošina → fregata).
+
+**Dominantná mocnosť:** 8 staníc tier 4, 2 kvadranty, 3 základne (2 veľké, 1 stredná), 4 plošiny (2 bohaté, 2 bežné); flotila z 9.3 (15 trupov, 12 slotov). Holdingy 8 + 7 = 15 → `admin_mult` 1,35.
+
+| Položka | px/deň |
+|---|---|
+| stanice: 8 × (630 + clo 300 − správa 240 × 1,35) | +4 850 |
+| základne: (2 × 1 300 + 780) × `M_ore` 0,85 (vlastná ponuka znižuje cenu) | +2 870 |
+| plošiny: (2 × 2 250 + 2 × 1 500) × `M_ore` 0,8 | +6 000 |
+| údržba plošín: 4 × 450 × 1,35 | −2 430 |
+| flotila (9.3) | −4 140 |
+| **čisto v mieri** | **≈ +7 150 px/deň (≈ 14 300 px/h)** |
+| vojna s jednou silnou frakciou: 2 stanice blokované (−1 230), bohatá plošina blokovaná (−1 800), občas stratený odvoz (~−500) | **≈ +3 600** |
+| dvojfrontová vojna alebo zabratá plošina + nájazd | **≈ 0 až +1 000** |
+
+P = 32 + 8 + min(10, 6 + 10) = **50** → Dominantná (Hegemón chce 60 a 3 kvadranty). Hrubý príjem po správe staníc (pred flotilou a plošinami) ≈ 13 700 px/deň ≈ 27 400 px/h; flotila ho zje asi tretinu, plošiny ďalšiu šestinu.
+
+**Záver revízie čísel:** (1) ťažba sa počíta do P so stropom 10, (2) prahy úrovní 3–5 hore o ťažbu (20/40/60), (3) limit v slotoch s nákladnou loďou 0,5, (4) logistika lacnejšia, bojové lode o ~17–20 % drahšie v cene aj údržbe, mzda 10 px. Bez zmien by malá firma s ťažbou mala flotilu „zadarmo“ (250 px/deň pri príjme ~2 200) a dominantná firma by bola zisková o ~10 000 px/deň aj počas vojny.
+
+### 25.13 Dátový model
+
+#### Config `mod/configs/sb2_power_mining.config` (schema 1)
+
+```json
+{
+  "schema_version": 1,
+  "enabled": true,
+  "categories": ["ore"], "optional_categories": ["fuel", "crafting_material"],
+  "sale": { "sale_ratio": 0.25, "no_market_ratio": 0.20, "vertical_mult": 1.15, "guard": 0.9 },
+  "supply": { "per_1000px": 0.01, "cap": 0.15, "expires_days": 2, "chain_dependency": 0.25, "chain_window_days": 7 },
+  "base": { "claim_fee": 2000, "max_bases": 6, "query_radius": 60, "inventory_interval_s": 1800, "script_delta": 600,
+            "session_min_s": 300, "calibration_s": 1800, "ema_alpha": 0.3, "value_cap": 12000,
+            "unattended_factor": 0.4, "unattended_max_days": 7, "unattended_max_days_no_grid": 3,
+            "power_uptime_min": 0.8, "depleted_ratio": 0.3, "p_steps": [[1500, 1], [6000, 2]], "grid_draw_w": 5 },
+  "platform": { "price": 45000, "build_days": 4, "upkeep": 250, "crew": [8, 12], "fuel_px": 80,
+                "base_output": 6000, "richness": { "poor": 0.6, "normal": 1.0, "rich": 1.5, "asteroid": 1.25 },
+                "richness_weights": { "poor": 0.3, "normal": 0.5, "rich": 0.2 },
+                "tier_mult": [0.6, 0.8, 1.0, 1.2, 1.4, 1.6], "stock_days": 5, "reserve_days": 120, "decline_below": 0.2,
+                "fuel_shortage_below": 0.2, "fuel_shortage_factor": 0.5, "relocate_pct": 0.10, "relocate_days": 3,
+                "repair_pct": 0.30, "p": { "poor": 2, "normal": 2, "rich": 3, "asteroid": 3 },
+                "modules": { "turret": { "price": 12000, "defense": 2, "max": 2 }, "field": { "price": 20000, "defense": 3, "max": 1, "requires": "F20" },
+                             "storage": { "price": 8000, "stock_days": 3, "max": 1 }, "drill": { "price": 25000, "output": 0.30, "max": 1 } } },
+  "influence": { "mining_per_1000px": 0.001, "mining_cap": 0.006, "presence": 0.002, "presence_cap": 0.004 },
+  "grievance": { "base": 0.005, "platform": 0.010, "rich_mult": 1.5, "competitor": 0.005, "cap": 0.03,
+                 "royalty_pct": 0.10, "royalty_influence": 0.001 },
+  "gangs": { "extortion_pct": 0.08, "refused_hostility": 0.30 },
+  "raids": { "value_div": 10000, "guard_s_mult": 0.5, "guard_cap": 6, "stock_loss": 1.0, "condition_loss": 30,
+             "halt_days": 2, "crew_loss": 0.20, "base_value_bonus_cap": 0.5 },
+  "war": { "siege_loss_days": 10, "seized_mine_days": 20 },
+  "limits": { "state_max_bytes": 24576, "income_days": 14, "sessions_pending": 32 }
+}
+```
+
+`mod/configs/sb2_mining_machines.config` (schema 1): `{ "schema_version": 1, "machines": { "<FU objectName>": { "kind": "dig|process|fluid", "capacity": 3000, "power": "none|grid" } } }` podľa tabuľky 25.4; extension mod pridá stroj iného modu patchom `add`. Neznámy objekt FU (premenovaný) = warn raz, stroj sa nepočíta.
+
+Validácia: `sale_ratio < guard`, `richness` a `p` majú tie isté kľúče, `p_steps` rastúce, kapacity ≥ 0; chyba = ťažba vypnutá (zvyšok mocnosti beží), správa s poľom.
+
+#### Universe stav `sb2_power_mining` (schema 1)
+
+```json
+{
+  "schema_version": 1,
+  "next_seq": 5,
+  "bases": {
+    "mb_1": { "world": "CelestialWorld:…:4", "system": "kepler", "charter": "ch_2", "claim_uid": "sb2claim-…", "registered_day": 141,
+              "mode": "sell", "neutral": false, "capacity": 7300, "machines": [["network_quarrytitanium", 1], ["extractionlabadv", 2], ["fu_rockcrusher", 1]],
+              "rated": 5820, "calibrated_s": 5400, "last_session": { "id": "s_88", "day": 150, "power_ok": true, "uptime": 0.96, "fuel_days": 3.2 },
+              "market": "kepler_02", "concession": null, "status": "active" }
+  },
+  "platforms": {
+    "mp_1": { "name": "Hlbina-1", "system": "kessel_7", "deposit": { "class": "asteroid", "tier": 4, "reported_by": "9f3c…", "day": 144 },
+              "built_day": 148, "status": "active", "condition": 88, "crew": 12, "stock_px": 18900, "reserve_px": 1059000,
+              "modules": ["turret"], "market": "fenrir_hub", "concession": null, "extortion": { "gang": "g_03", "pct": 0.07 },
+              "seized_by": null, "seized_day": null, "unpaid_days": 0 }
+  },
+  "sessions_seen": ["s_86", "s_87", "s_88"],
+  "chain_share": { "kessel_refinery": { "ore": [0.31, 150] } },
+  "income_days": [ { "d": 151, "h": { "mb_1": [1455, 0], "mp_1": [2140, -450] }, "net": 3145 } ],
+  "migration_history": []
+}
+```
+
+Kľúč je samostatný (relácie základní prichádzajú často a nemajú prepisovať územie ani flotilu). Pri strope sa orezáva `income_days` a `sessions_seen` (najstaršie, dedupe okno 32), **nikdy** holdingy, zásoba ani stav.
+
+#### Aditívne polia (bez bumpu)
+
+| Kde | Pole | Účel |
+|---|---|---|
+| `known_stations[*].chain_cause[c]` | `key = "co_mining_stopped"` | 25.6 |
+| hook-inbox eventy | typ `co_mining_supply` s `holding`, `owner` | 25.6, 25.8 |
+| `sb2_raid_state` cieľ | `target = "platform:<id>"`, vstup `gang_refused` | 25.9 |
+| `sb2_gang_state` | `extortion[platform_id]` | 25.9 |
+| `sb2_power_state.stance[F].inputs` | kľúče `mining_base`, `mining_platform`, `mining_competitor` | 25.8 |
+| world storage claimu | `storage.unreported`, `storage.session`, `storage.claim_id` | 25.3 |
+
+#### Správy (protokol `v = 1`, prefix `sb2.universe.mining*` / `platform*`)
+
+| Správa | Kto → kto | Odpoveď |
+|---|---|---|
+| `miningClaimRegister { v, op_id, world, charter_id, claim_uid, machines }` | claim → prítomný člen → host | `{ ok, claim_id }` / `reason = not_member|no_charter|duplicate_world|ship_world|cap|insufficient` |
+| `miningSession { v, claim_id, session_id, seconds, value_by_cat, capacity, power = { ok, uptime, fuel_reserve_j?, avg_draw_w? } }` | claim → prítomný hráč → host | `{ ok, rated }` (dedupe `session_id`, nad kapacitou orezané a vrátené `capped = true`) |
+| `miningSetMode { v, op_id, holding_id, mode?, market?, concession? }` | člen → host | `{ ok, preview }` |
+| `platformPreview { system_key, deposit_report? }` | pult → host | `{ ok, deposit, output, price, upkeep, grievance, gang, reserve_days }` (bez zmeny stavu) |
+| `platformBuy { v, op_id, system_key, deposit_report, name? }`, `platformModule`, `platformMove`, `platformRepair`, `platformHireCrew` | člen → host | `{ ok, … }` / `reason = tier_cap|insufficient|war_zone|unknown_system|duplicate_system|crew_pool` |
+| `miningStatus {}` | pane → host | `{ ok, bases, platforms, income_days, chain_share }` |
+
+Výpalné a koncesia idú existujúcou správou `powerDiplomacy` (akcie `extortion_pay`, `extortion_refuse`, `concession_on`, `concession_off`). Haul `mining` je bežný `orderIssue` s `from = "platform:<id>"`.
+
+#### Poradie v dennom kroku (doplnok 16.7, krok 2c)
+
+1. pending relácie základní → `rated`, kalibrácia, vyťaženie; 2. deň každej základne (namerané + bez dozoru, `power_ok`, stropy dní); 3. plošiny: palivo, posádka, výroba do zásoby, ložisko; 4. rozkazy flotily (vrátane odvozu `mining` a Stráže plošín); 5. predaj, koncesie, výpalné → `mining_net`; 6. eventy `co_mining_supply` a `chain_share` → hook-inbox; 7. zdroje vplyvu `mining*` do external reportu. V 3b: krivda ťažby, P ťažby, nájazdy (vstupy, cieľ `platform`), zabratie a návrat plošín.
+
+### 25.14 Co-op
+
+| Otázka | Pravidlo |
+|---|---|
+| Kto registruje | ktorýkoľvek člen na holdingu; holding patrí firme, nie hráčovi (listina ostáva hráča, ktorý ju položil) |
+| Kto meria | ktokoľvek prítomný na svete; relácie z dvoch klientov na tom istom svete: claim beží na serveri sveta, relácia je jedna (nie per hráč) |
+| Kto kupuje plošiny a mení koncesie/výpalné | nákup a moduly každý člen (ako lode); koncesia a výpalné sú politika (`politics_by`, dvojité potvrdenie) |
+| Hosť | čítanie |
+| Offline | galaxia počíta ďalej, kým beží hostiteľ; dni bez dozoru majú strop 7 (alebo palivo) |
+| Catch-up | plošiny vyrábajú za každý deň (strop zásoby to obmedzí), základne podľa stropov 25.3; nájazdy na plošiny počas catch-upu nevznikajú (ako vojny, 20) |
+
+### 25.15 Edge cases (no silent failures)
+
+| Prípad | Správanie | Trieda |
+|---|---|---|
+| Hráč kúpi rudu a vloží ju do claimu | výkup 0,25 × cena < nákup ~1,0 × cena = strata; meranie má strop kapacity strojov, takže nafúkať `rated` sa nedá nad to, čo poctivé stroje vedia | – |
+| Ruda vybratá a vložená znova (slučka) | claim ju **spotrebuje** pri výkupe; ďalšie vloženie by bola nová ruda | – |
+| Relácia neodoslaná (pád hry, odpojenie) | `storage.unreported` sa pošle pri ďalšom načítaní; host dedupe `session_id` | – |
+| Claim mimo holdingu / druhý na svete / na lodi | registrácia odmietnutá s dôvodom; claim funguje ako obyčajný kontajner (nič nespotrebuje) | – |
+| Listina zničená alebo prepnutá na neutrálnu osadu | odregistrovanie (udalosť) / režim neutrálny: bez vplyvu a P | – |
+| Svet holdingu zmazaný alebo nedostupný | po `unattended_max_days` základňa stojí; po 30 dňoch bez relácie `status = lost_contact` s udalosťou, P 0, nič sa nemaže | P2 |
+| FU stroj premenovaný v novej verzii FU | warn raz s menom, kapacita bez neho; claim to ukáže („neznámy stroj“) | P2 |
+| Bez F17 (vanilla OSB) | stav siete z prítoku rudy, strop bez dozoru 3 dni, UI „sieť: FU režim“ | – |
+| Plošina v systéme, kde vypukne vojna frakcie s firmou | C2 cieľ; odvoz má zdroj `co_war`; bez Stráže hrozí zabratie (25.8) | – |
+| Zásoba plná, žiadna nákladná loď | výroba 0, hlásenie raz za deň (zlúčené), žiadna strata zásoby | – |
+| Pokles úrovne pod počet plošín | najnovšie plošiny `idle` (údržba 25 %, bez výroby), nič nezmizne | – |
+| Nedostatok `pool` na údržbu plošiny | čiastočná platba, `unpaid_days`; od 3. dňa dezercia posádky ako lode (9.4), pod minimom `idle` | – |
+| Ložisko určené klientom nesedí s iným klientom | prvý zápis vyhráva a je pevný (trust-based); s F52 overí host | P3 |
+| `sb2_power_mining` poškodený | fail-closed iba pre ťažbu: claimy nespotrebujú nič („ťažba je po chybe vypnutá“), zvyšok mocnosti beží | P1 |
+| Mod odstránený s claimom vo svete | vanilla správanie (objekt zmizne, itemy v ňom sa stratia ako pri každom chýbajúcom kontajneri) → `KNOWN_ISSUES.md`: pred odinštalovaním claim vyprázdniť | P2 |
+
+### 25.16 Predpoklady a sonda M0
+
+| # | Predpoklad | Ak neplatí |
+|---|---|---|
+| M-P1 | sieť kheAA plní cudzí kontajner (náš claim) cez `kheAA_containerLink` ako ktorýkoľvek iný | claim dostane vlastné `kheAA_inDataNode` parametre (iba náš objekt, FU sa nemení) |
+| M-P2 | skript kontajnera môže spotrebovať vlastné sloty (`world.containerTakeAt` / `containerConsume` na `entity.id()`) | výkup cez interakciu hráča (pomalšie, pane) |
+| M-P3 | `world.objectQuery` s filtrom `name` nájde FU stroje podľa `objectName` | súpis cez drôtové pripojenie strojov ku claimu (`object.getInputNodeIds`) |
+| M-P4 | kameňolomy FU nepoužívajú FU elektrinu (overené čítaním `scripts/kheAA/excavatorCommon.lua`: iba `transferUtil.powerLevel` drôtu) | – |
+| M0 | sonda výnosu: 30 min malá a stredná základňa (24.2 bod 12) | kapacity a odhady 25.4 sa prepíšu podľa merania pred M-A |
 
 ---
 
 ## Status
 
-- **Verzia**: v1 draft
+- **Verzia**: v1.1 draft (rev. 25: ťažobné holdingy, revízia limitov, prahov a cien lodí)
 - **Dátum**: 2026-12-31
-- **Fáza**: návrh, 19 otvorených otázok s navrhnutou odpoveďou (sekcia 23); bez kódu
-- **Cieľová release**: P0–P2 v1.0, P3 v1.0+ / v2.0
-- **Závislosti**: firma C1 (`trading-company.md`), FIS `applyExternal` + aditívne zmeny 4.1.1, zmluvy 02, `sb2_convoy_risk` (hotové), reputácia 05, reťazce 20 (I1), mapa 28 (P1, F14), Event Log + `sb2_history`, zrkadlo F4, universe host F2, F34 (rezerva úložiska); P1 voliteľne gangy 27 a nájazdy 08 A; P3 eskorta B, firma C2, pomenované sektory, F25; nové engine riadky F44–F46 (všetky voliteľné, F46 iba ak sonda C0.5 zlyhá)
-- **Súvisiace zmeny mimo tohto docu** (pri schválení alebo implementácii): `docs/roadmap.md` (nový riadok 34 Player Power, veta v sekcii „Čo mod nie je“ o RTS a jednej lodi, riadok 108 vlastné lode → odkaz sem), `docs/engine-fork.md` (F44–F46, doplní autor), `docs/influence-system.md` (kľúč `@co`, `sphereOwnerAny`, R4), `docs/trading-company.md` (nové typy riadkov knihy, `politics_by`, zrušenie firmy s flotilou, 10.2 → odkaz sem), `docs/faction-reputation.md` (zdroje `fleet_escort`, `alliance`, osobné riadky ako zoznam), `docs/raids.md` (vstupy `co_war`, `gang_hired`, obrana zo Stráže), `docs/gang-networks.md` (najatie gangu frakciou C7, patrol `ranks −1`), `docs/industrial-chains.md` (`chain_cause` embarga, lodenica), `docs/galaxy-map.md` (firma vo vrstve Frakce, vrstva 7), `docs/convoy-escort.md` (mód `fleet` directora)
+- **Fáza**: návrh, 34 otvorených otázok s navrhnutou odpoveďou (sekcia 23; 20–34 k ťažbe); bez kódu; pred M-A sonda výnosu M0 a predpoklady M-P1–M-P3
+- **Cieľová release**: P0–P2 v1.0, P3 v1.0+ / v2.0; ťažba M-A s P1 (v1.0), M-B s P2 (v1.0), M-C s P3 (v1.0+ / v2.0)
+- **Zmenené čísla v rev. 25** (všetko odhad): prahy úrovní 20 / 40 / 60 (boli 18 / 32 / 50); limit v slotoch, nákladná loď 0,5; P ťažby so stropom 10; nákladná 14 000 / 70, hliadkovač 16 000 / 90, fregata 28 000 / 180, krížnik 72 000 / 550; mzda 10 px; správa `admin_mult` ráta aj ťažobné holdingy; údržba malá 260 px/deň, dominantná 4 140 px/deň
+- **Závislosti**: firma C1 (`trading-company.md`), FIS `applyExternal` + aditívne zmeny 4.1.1, zmluvy 02, `sb2_convoy_risk` (hotové), reputácia 05, reťazce 20 (I1), mapa 28 (P1, F14), Event Log + `sb2_history`, zrkadlo F4, universe host F2, F34 (rezerva úložiska); P1 voliteľne gangy 27 a nájazdy 08 A; P3 eskorta B, firma C2, pomenované sektory, F25; nové engine riadky F44–F46 (všetky voliteľné, F46 iba ak sonda C0.5 zlyhá); ťažba: holding a listina (`raids.md` A), F17 (stav siete; doplnok rezerva paliva voliteľne), reťazce I2 (`chain_cause`), voliteľne F20 (modul poľa), F52–F53 (M-C, voliteľné)
+- **Súvisiace zmeny mimo tohto docu** (pri schválení alebo implementácii): `docs/roadmap.md` (nový riadok 34 Player Power, veta v sekcii „Čo mod nie je“ o RTS a jednej lodi, riadok 108 vlastné lode → odkaz sem), `docs/engine-fork.md` (F44–F46, doplní autor), `docs/influence-system.md` (kľúč `@co`, `sphereOwnerAny`, R4), `docs/trading-company.md` (nové typy riadkov knihy, `politics_by`, zrušenie firmy s flotilou, 10.2 → odkaz sem), `docs/faction-reputation.md` (zdroje `fleet_escort`, `alliance`, osobné riadky ako zoznam), `docs/raids.md` (vstupy `co_war`, `gang_hired`, obrana zo Stráže), `docs/gang-networks.md` (najatie gangu frakciou C7, patrol `ranks −1`), `docs/industrial-chains.md` (`chain_cause` embarga, lodenica), `docs/galaxy-map.md` (firma vo vrstve Frakce, vrstva 7), `docs/convoy-escort.md` (mód `fleet` directora); **od rev. 25 navyše:** `docs/roadmap.md` riadok 113 (ťažobné plošiny do v1.0 v rámci 34, vlastná stanica ostáva v2.0), `docs/engine-fork.md` (F52, F53, doplnok F17), `docs/raids.md` (cieľ `platform`, vstup `gang_refused`, `value(H)` zo ťažby), `docs/gang-networks.md` (výpalné z plošiny), `docs/industrial-chains.md` (`chain_cause` `co_mining_stopped`, Out of scope riadok o ťažobných plošinách), `docs/power-grid-pipes.md` (claim ako spotrebič `production`), `docs/trading-company.md` (riadky knihy `mining_net`, `claim_fee`, `platform_*`)
+- **Zistenie pri návrhu (rev. 25)**: FU kameňolomy kheAA nepoužívajú FU elektrinu (iba drôtový spínač), takže „výpadok energie zastaví ťažbu“ platí iba pre spracovanie; návrh to rozlišuje (25.3)
 - **Zistenie pri návrhu**: `docs/galaxy-map.md` sa nazýva „feature 28“, ale `docs/roadmap.md` má pod číslom 28 Power Grid; pri pridaní čísla 34 zjednotiť číslovanie
