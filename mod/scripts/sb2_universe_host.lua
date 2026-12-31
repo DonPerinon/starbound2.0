@@ -553,6 +553,21 @@ function UniverseHost:bossReport(args)
 end
 
 -- Public API (stable)
+-- Hlasenie monitora elektrickej siete (docs/power-grid-pipes.md 5.4): zapise `grid.*` do dennika.
+-- args = sb2_grid_events.check report; chyba = { ok = false, error = i18n key }.
+function UniverseHost:gridReport(args)
+  if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
+  if self.events == nil then return { ok = true, accepted = false } end
+  local r = self.events:onGridReport(args, self.core:day())
+  if r.ok and r.accepted and r.n ~= nil then
+    sb2_storage.flush(self.env.inner)
+    self.core:flush()  -- vola aj flush dennika
+    self.mirror_dirty = true
+  end
+  return r
+end
+
+-- Public API (stable)
 -- Smrt bossa z world skriptu (hook entityDeath, docs/bosses.md 12): prevedie payload na report a zapise
 -- `boss.defeated` rovnakou cestou ako summon report (dedupe cez report_id = unique id entity / world+entity+cas).
 -- Typ musi byt v registri bossov (config sa nacita pri prvom pouziti; chybny = error v logu, odpoved chyba).
@@ -815,6 +830,7 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.eventLogReset then return self:eventLogReset(args) end
     if name == M.bossReport then return self:bossReport(args) end
     if name == M.bossDeath then return self:bossDeath(args) end
+    if name == M.gridReport then return self:gridReport(args) end
     if name == M.bountyReport then return self:bountyReport(args) end
     if name == M.bountyOffers then return self:bountyOffers() end
     if name == M.advanceDay then return self:advanceDay(args) end

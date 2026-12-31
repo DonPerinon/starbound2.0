@@ -317,6 +317,13 @@ Dáta panelu idú cez `powerGrid.networkInfo` na serveri a správu objektu (vzor
 
 Recepty a ceny v pásme FU tierov (vision.md, vanilla-like obsah).
 
+### 4.11 Implementácia monitora (PR `claude/grid-monitor`) a odchýlky
+
+- `sb2_grid_monitor` je v sieti uzol `probe`; panel ukazuje stav s dôvodom, výrobu a spotrebu, batérie s výdržou, spálené palivo od načítania, poradie vypínania, posledné zmeny a mení triedu a poradie spotrebiča (`powerGrid.setClass`).
+- Denník: píšu iba siete s monitorom (holdingy z `docs/raids.md` ešte neexistujú), namiesto `holding` je parameter `system`. `cause` je iba `no_supply` / `shortfall` (engine nevie rozlíšiť palivo, vypnutý generátor a noc). Výpadok sa zapíše po 60 s, brownout po 30 s, obnova po 30 s v poriadku a iba po blackoute; limity sú v `mod/configs/sb2_grid_monitor.config` a platia na svet.
+- Čas udalostí v paneli je relatívny voči najnovšej zmene: `networkInfo.events[].time` je čas od načítania sveta a Lua ho nemá s čím porovnať (engine by mal doplniť `now`).
+- Odložené: ističe (engine F17 ich nemá, treba C++), `sb2_grid_priority_switch` (logický výstup), cena paliva a odhad „palivo vydrží“, záložka v termináli holdingu, P-A prehľad kheAA, typ `grid.breaker_trip`.
+
 ---
 
 ## 5. Väzba na ekonomiku

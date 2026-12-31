@@ -1,0 +1,48 @@
+{
+  "pane": "mod/objects/sb2_grid_monitor/sb2_grid_monitor_pane.config",
+  "lang": "mod/configs/lang/{lang}.config",
+  "common": ["background", "windowtitle", "close", "stateLabel", "reasonLabel"],
+  "commonTexts": {"title": "@grid.title"},
+  "scenarios": [
+    {
+      "name": "grid_brownout",
+      "visible": ["supplyLabel", "batteryLabel", "fuelLabel", "orderHeader", "consumers", "eventsHeader", "eventsLabel",
+        "selLabel", "class_life", "class_defense", "class_production", "class_farming", "class_comfort", "orderEarlier", "orderLater"],
+      "title": "@grid.title",
+      "subtitle": "@grid.subtitle",
+      "texts": {
+        "stateLabel": ["^orange;", "@grid.state.brownout", "^reset;"],
+        "reasonLabel": {"key": "grid.reason.brownout", "args": [2, 140]},
+        "supplyLabel": {"key": "grid.supply", "args": [420, 1520, 12, 40]},
+        "batteryLabel": {"key": "grid.battery", "args": [61, 12400, 20300, {"key": "grid.time.h", "args": [1, 34]}]},
+        "fuelLabel": {"key": "grid.fuel", "args": ["40x Coal, 6x Uranium Rod, 12x Liquid Mech Fuel"]},
+        "orderHeader": "@grid.order.header",
+        "eventsHeader": "@grid.events.header",
+        "eventsLabel": {"sep": "\n", "join": [
+          ["^orange;", "@grid.state.brownout", "^reset; ", {"key": "grid.event.detail", "args": [2, 140, "@grid.event.latest"]}],
+          ["^yellow;", "@grid.state.on_battery", "^reset; ", {"key": "grid.event.detail", "args": [0, 0, {"key": "grid.event.before", "args": [{"key": "grid.time.m", "args": [34]}]}]}],
+          ["^green;", "@grid.state.ok", "^reset; ", {"key": "grid.event.detail", "args": [0, 0, {"key": "grid.event.before", "args": [{"key": "grid.time.h", "args": [1, 12]}]}]}],
+          ["^red;", "@grid.state.blackout", "^reset; ", {"key": "grid.event.detail", "args": [40, 1520, {"key": "grid.event.before", "args": [{"key": "grid.time.h", "args": [2, 5]}]}]}],
+          ["^gray;", "@grid.state.partial", "^reset; ", {"key": "grid.event.detail", "args": [0, 0, {"key": "grid.event.before", "args": [{"key": "grid.time.h", "args": [3, 40]}]}]}]
+        ]},
+        "selLabel": {"key": "grid.select.machine", "args": ["Atmospheric Regulator"]},
+        "class_life": "@grid.class.life", "class_defense": "@grid.class.defense", "class_production": "@grid.class.production",
+        "class_farming": "@grid.class.farming", "class_comfort": "@grid.class.comfort",
+        "orderEarlier": "@grid.button.earlier", "orderLater": "@grid.button.later"
+      },
+      "lists": {"consumers.list": [
+        {"name": "Radio Station", "class": "@grid.class.comfort", "watts": "50 W", "note": ["^red;", {"key": "grid.row.off", "args": [50]}, "^reset;"]},
+        {"name": "Advanced Hydroponics Tr..", "class": "@grid.class.farming", "watts": "4 W", "note": {"key": "grid.row.after", "args": [50]}},
+        {"name": "Manufacturing Station", "class": ["@grid.class.production", " +12"], "watts": "1400 W", "note": {"key": "grid.row.after", "args": [1540]}},
+        {"name": "Atmospheric Regulator", "class": "@grid.class.life", "watts": "220 W", "note": "@grid.row.idle"}
+      ]},
+      "selected": {"consumers.list": 3}
+    },
+    {
+      "name": "grid_off",
+      "visible": ["statusLabel"],
+      "title": "@grid.title",
+      "texts": {"stateLabel": "@grid.state.unconnected", "reasonLabel": "@grid.off.fu_fupower_changed", "statusLabel": "@grid.error.noAnswer"}
+    }
+  ]
+}

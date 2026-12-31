@@ -21,6 +21,7 @@ local sb2_event_log = sb2_load("sb2_event_log")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_station = sb2_load("sb2_station")
 local sb2_boss_report = sb2_load("sb2_boss_report")
+local sb2_grid_events = sb2_load("sb2_grid_events")
 
 local sb2_event_emit = {}
 local Emit = {}
@@ -443,6 +444,27 @@ function Emit:onBossReport(report, coords, day)
     out.n = n
   end)
   if not self.log:isEnabled() then return { ok = true, accepted = false } end
+  return out
+end
+
+-- Public API (stable)
+-- Hlasenie monitora siete (sb2.universe.gridReport). Vrati { ok, accepted, n? }; accepted = false pri
+-- vypnutom denniku alebo ked ho zahodil limiter; neplatne hlasenie = { ok = false, error }.
+function Emit:onGridReport(report, day)
+  if not sb2_grid_events.check(report) then return { ok = false, error = sb2_event_emit.ERR_BAD_REQUEST } end
+  if not self.log:isEnabled() then return { ok = true, accepted = false } end
+  local out = { ok = true, accepted = false }
+  _guard(self, "onGridReport", function(s)
+    if s.grid_limiter == nil then s.grid_limiter = sb2_grid_events.newLimiter(sb2_grid_events.loadConfig()) end
+    s.log:setDay(day)
+    if not s.grid_limiter:allow(report, day) then return end
+    local draft = sb2_grid_events.buildDraft(report, day)
+    local key = "grid:" .. report.world_id
+    if report.kind == "restored" then draft.c = _causes(s.log:cause(key, day)) end
+    out.n = s.log:append(draft)
+    out.accepted = out.n ~= nil
+    if report.kind == "blackout" then s.log:note(key, out.n, day) end
+  end)
   return out
 end
 
