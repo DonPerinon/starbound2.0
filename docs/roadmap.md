@@ -89,7 +89,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 
 | Nápad | Feature | Verzia | Poznámka |
 |---|---|---|---|
-| Zmluvy na dodávky (stanica v nedostatku vypíše zákazku, dopad na cenu aj frakciu) | 02 Dynamic Contract Board | v0.5 | top 1 |
+| Zmluvy na dodávky (stanica v nedostatku vypíše zákazku, dopad na cenu aj frakciu) | 02 Dynamic Contract Board | v0.5 | top 1, návrh `docs/delivery-contracts.md` |
 | Reputácia u frakcie s čitateľným dôvodom (zľavy, clo, odmietnutie) | 05 Faction Standing & Perks | v0.5 | top 2 |
 | Graf ceny v termináli s udalosťami na osi | 04 Price History Ticker | v0.5 | top 3 |
 | Informácie ako tovar, ceny vzdialených staníc zastarávajú | 22 Market Intel Beacons | v0.5 | |
