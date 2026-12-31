@@ -5,7 +5,9 @@
 --   vklad:  consuming -> sending -> (prijaty: prec) | (konecne odmietnuty: refund -> pixely spat -> prec)
 --   vyber:  requested -> (prijaty: approved -> pixely do penazenky -> prec) | (konecne odmietnuty: prec)
 -- Zmena zaznamu a pohyb pixelov su vzdy v tom istom volani (ulozia sa do suboru hraca spolu). Pixely sa nikdy
--- nepripisu nad strop penazenky: zaznam pocka. F42 (vynutene ulozenie, env.player.saveToDisk) sa pouzije, ak je.
+-- nepripisu nad strop penazenky: zaznam pocka. F42 (vynutene ulozenie, env.player.saveToDisk) sa pouzije, ak je:
+-- po pohybe pixelov sa subor hraca zapise a zaznam dostane save_wait, takze ziadost odide hostovi az po
+-- SAVE_SETTLE_SECONDS (throttle enginu je max 2 s), z ktorehokolvek kontextu (pane aj player skript).
 -- Engine API iba cez env.
 -- Used by: sb2_company_pane, sb2_company_player, testy
 -- Performance: step() cita property iba ked je co robit, inak raz za IDLE_SECONDS
@@ -30,6 +32,8 @@ Client.__index = Client
 
 sb2_company_client.PROPERTY = "sb2_company_player"
 local IDLE_SECONDS = 5
+-- F42: engine zapise subor hraca najneskor ~2 s po player.saveToDisk() (throttle); posielame az potom
+sb2_company_client.SAVE_SETTLE_SECONDS = 2.5
 
 function sb2_company_client.new(env)
   sb2_util.require(type(env) == "table" and type(env.player) == "table" and type(env.send) == "function"
@@ -64,11 +68,21 @@ local function _index(st, op_id)
   return nil
 end
 
+-- Internal: F42 vynutene ulozenie suboru hraca. true = engine zapis naplanoval (do ~2 s).
 local function _flushPlayer(self)
-  if type(self.env.player.saveToDisk) == "function" then
-    local ok, err = pcall(self.env.player.saveToDisk)
-    if not ok then _log(self, "forced player save failed: " .. tostring(err), "warn") end
+  if type(self.env.player.saveToDisk) ~= "function" then return false end
+  local ok, res = pcall(self.env.player.saveToDisk)
+  if not ok then
+    _log(self, "forced player save failed: " .. tostring(res), "warn")
+    return false
   end
+  return res == true
+end
+
+-- Internal: zaznam ulozeny s save_wait sa posle az po ulozeni suboru hraca (oba konteksty cakaju od prveho videnia)
+local function _settle(self, op_id)
+  self.due[op_id] = self.now + sb2_company_client.SAVE_SETTLE_SECONDS
+  self.next_check = math.min(self.next_check, self.due[op_id])
 end
 
 -- Public API (stable): pocet nevybavenych operacii
@@ -102,10 +116,12 @@ function Client:deposit(account, amount, who)
     _save(self, st)
     return false, "no_pixels"
   end
-  st.outbox[_index(st, op_id)].state = "sending"
+  local e = st.outbox[_index(st, op_id)]
+  e.state = "sending"
+  e.save_wait = type(self.env.player.saveToDisk) == "function" or nil
   _save(self, st)
-  _flushPlayer(self)
   self.next_check = self.now
+  if e.save_wait and _flushPlayer(self) then _settle(self, op_id) end
   return true
 end
 
@@ -118,11 +134,13 @@ function Client:withdraw(account, amount, who)
     if st.outbox[i].kind == "withdraw" then incoming = incoming + st.outbox[i].amount end
   end
   if (self.env.player.currency("money") or 0) + incoming + amount > max then return false, "wallet_cap" end
-  st.outbox[#st.outbox + 1] = { op_id = self.env.make_id(who.uuid), kind = "withdraw", account = account,
-    amount = amount, who = who, state = "requested", tries = 0 }
+  local op_id = self.env.make_id(who.uuid)
+  st.outbox[#st.outbox + 1] = { op_id = op_id, kind = "withdraw", account = account,
+    amount = amount, who = who, state = "requested", tries = 0,
+    save_wait = type(self.env.player.saveToDisk) == "function" or nil }
   _save(self, st)
-  _flushPlayer(self)
   self.next_check = self.now
+  if _flushPlayer(self) then _settle(self, op_id) end
   return true
 end
 
@@ -204,7 +222,9 @@ function Client:step(dt)
   if st == nil then return nil end
   for i = 1, #st.outbox do
     local e = st.outbox[i]
-    if (self.due[e.op_id] or 0) <= self.now then
+    if e.save_wait and self.due[e.op_id] == nil and (e.state == "sending" or e.state == "requested") then
+      _settle(self, e.op_id)  -- iny kontext zaznam vytvoril: pockaj, kym engine zapise subor hraca
+    elseif (self.due[e.op_id] or 0) <= self.now then
       if e.state == "approved" or e.state == "refund" then return _pay(self, st, i) end
       if e.state == "consuming" then  -- prerusene medzi pohybom a zapisom: posle sa s oznacenim v knihe
         e.state, e.uncertain = "sending", true
@@ -216,6 +236,8 @@ function Client:step(dt)
         uncertain = e.uncertain, wallet = wallet, player = e.who })
       if promise ~= nil then self.inflight = { promise = promise, op_id = e.op_id } end
       return nil
+    else
+      self.next_check = math.min(self.next_check, self.due[e.op_id])  -- cakajuci zaznam (F42 / retry) sa nezmeska
     end
   end
   return nil

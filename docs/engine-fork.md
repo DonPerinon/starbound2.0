@@ -67,7 +67,7 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F37 | `root.assetJson` so subpath bez výnimky (nil) | `docs/industrial-chains.md` 10 | S | voliteľné |
 | F38 | Natívna hlboká kópia JSON (`sb.jsonCopy`) | `docs/galactic-almanac.md` | S | iba ak meranie A0 ukáže kópiu > 2 ms |
 | F41 | Overený odosielateľ universe správy: handler dostane `clientId` (`universe.uuidForClient`) | `docs/trading-company.md` | S | odporúčané pre pokladnicu firmy |
-| F42 | `player.save()`: vynútené uloženie súboru hráča z Lua (throttle) | `docs/trading-company.md` 4.6 | S | odporúčané pre sklady firmy |
+| F42 | `player.saveToDisk()`: vynútené uloženie súboru hráča z Lua (max jedno za 2 s, volania sa zlúčia na koniec okna; `player.save()` iba vracia JSON) | `docs/trading-company.md` 4.6 | S | fork PR `sb2/f42-player-save` (gtest `Sb2SaveThrottleTest`); mod napojený (firma, zmluvy, colnica, `save_wait` + 2,5 s pred odoslaním hostovi); čaká merge a in-game test: vklad, kill procesu do 1 s, po reštarte outbox aj peňaženka konzistentné |
 | F43 | Značka skupiny pri mene hráča (nameplate, chat prefix) | `docs/trading-company.md` | S–M | voliteľné, v1.0+ |
 | F44 | Pohyblivý objekt systému s cieľom, menovkou a farbou (flotila na mape) | `docs/player-power.md` 22 | M | voliteľné |
 | F45 | Vlastník stanice v hlavičke okna obchodníka (`interactData.stationOwner`) | `docs/player-power.md` 22 | S | voliteľné |

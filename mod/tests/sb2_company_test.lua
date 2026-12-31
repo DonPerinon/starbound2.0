@@ -318,6 +318,30 @@ t.check(last_row.ref == "cl-crash" and last_row.f[1] == "uncertain", "interrupte
 props[client_mod.PROPERTY] = "garbage"
 cl = newClient()
 t.check(not cl:deposit("pool", 1, G) and props[client_mod.PROPERTY] == "garbage", "unreadable property is left alone")
+-- F42: s player.saveToDisk ziadost odide hostovi az po zapise suboru hraca (aj z druheho kontextu)
+props[client_mod.PROPERTY] = nil
+do
+  local saves = 0
+  player.saveToDisk = function() saves = saves + 1; return true end
+  local before = h.state.balances.pool
+  local c1, c2 = newClient(), newClient()
+  money = 1000
+  t.check(c1:deposit("pool", 100, G) and saves == 1 and money == 900, "F42: deposit forces a save")
+  t.check(props[client_mod.PROPERTY].outbox[1].save_wait == true, "F42: record waits for the save")
+  c1:step(1); c2:step(1); c2:step(1)
+  t.check(h.state.balances.pool == before, "F42: nothing sent before the save settles")
+  c1:step(1); c1:step(1); c1:step(0)
+  t.check(h.state.balances.pool == before + 100 and #props[client_mod.PROPERTY].outbox == 0, "F42: sent after the settle")
+  local m0 = money
+  t.check(c1:withdraw("pool", 50, G) and saves == 2, "F42: withdrawal request forces a save")
+  c1:step(1)
+  t.check(h.state.balances.pool == before + 100, "F42: withdrawal waits for the save")
+  for _ = 1, 4 do c1:step(1) end
+  t.check(money == m0 + 50 and saves == 3 and h.state.balances.pool == before + 50, "F42: payout is saved too")
+  player.saveToDisk = function() return false end
+  t.check(newClient():deposit("pool", 10, G), "F42: unscheduled save still deposits")
+  player.saveToDisk = nil
+end
 
 -- ---- pohlad a texty ----
 for _, lang in ipairs({ "en", "sk", "cs" }) do
