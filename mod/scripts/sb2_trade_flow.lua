@@ -28,6 +28,7 @@ local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_storage = sb2_load("sb2_storage")
 local sb2_migrations = sb2_load("sb2_migrations")
 local sb2_station = sb2_load("sb2_station")
+local sb2_supply = sb2_load("sb2_supply")
 
 local sb2_trade_flow = {}
 
@@ -272,7 +273,7 @@ function sb2_trade_flow.registerStation(universe, station_id, info)
 end
 
 -- Public API (stable)
--- Snapshot dopytu (2.5): priemer supply_demand per kategoria z zivého market state.
+-- Snapshot dostupnosti (2.5): availability per kategoria z zivého market state (1.0 = normal, < 1 = nedostatok).
 -- Scheduler cita iba tento snapshot, nikdy zivy stav. Stanica musi byt zaregistrovana.
 function sb2_trade_flow.recordSnapshot(universe, market_state, day)
   local snapshot = sb2_trade_flow.computeSnapshot(market_state)
@@ -281,19 +282,18 @@ function sb2_trade_flow.recordSnapshot(universe, market_state, day)
 end
 
 -- Public API (stable)
--- Cista cast snapshotu (world strana): priemer supply_demand per kategoria.
+-- Cista cast snapshotu (world strana): availability kazdej kategorie, ktorej itemy stanica sleduje
+-- (sb2_supply.marketLevel; bez signalu 1.0). Cenovy multiplikator supply_demand sa tu NEcita.
 function sb2_trade_flow.computeSnapshot(market_state)
-  local sums, counts = {}, {}
+  local cfg = sb2_supply.config()
+  local snapshot = {}
   for _, name in ipairs(sb2_util.sortedKeys(market_state.items)) do
     local item = market_state.items[name]
     local category = item.params and item.params.category
-    if category then
-      sums[category] = (sums[category] or 0) + (item.local_modifiers.supply_demand or 1.0)
-      counts[category] = (counts[category] or 0) + 1
+    if category and snapshot[category] == nil then
+      snapshot[category] = sb2_supply.marketLevel(market_state, category, cfg)
     end
   end
-  local snapshot = {}
-  for category, sum in pairs(sums) do snapshot[category] = sum / counts[category] end
   return snapshot
 end
 
@@ -653,7 +653,8 @@ function sb2_trade_flow.assignExports(world_seed, station_id, categories, count)
     pool[i] = categories[i]
   end
   table.sort(pool)
-  local prng = sb2_prng.new(sb2_prng.hash(world_seed, "exports", station_id))
+  -- zahriaty PRNG: bez neho susedne id davali takmer rovnake exporty (cela galaxia vyvazala food, KI-030)
+  local prng = _mixedPrng(sb2_prng.hash(world_seed, "exports", station_id))
   local n = math.min(math.floor(count), #pool)
   for i = 1, n do
     local j = prng:nextInt(i, #pool)

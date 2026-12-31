@@ -64,6 +64,8 @@ Grep 2026-12-31 v `fu_unpacked` (`contract`, `deliver`, `supply` v questoch, obj
 
 ### 2.3 Prečo zmluvy nestavajú na `market.shortage` (zistenie pri návrhu)
 
+**Aktualizácia 2026-12-31:** KI-021 je opravené. Signál má jeden význam (`availability`, `docs/economy-system.md` 2.5), hýbe sa spotrebou, konvojmi, blokádami a obchodmi hráča a `market.shortage` aj hlad vo FIS v simulácii vznikajú. Text nižšie popisuje stav pred opravou. Pred implementáciou zmlúv treba rozhodnúť, či `shortage_relief` ostane na cenovom indexe (3.2, funguje aj tak; index nedostatok zahŕňa cez `M_local`) alebo prejde na `availability`, a či dodávka zmluvy zvýši aj `availability` (5.3 dnes hovorí, že nie).
+
 - `local_modifiers.supply_demand` sa v živom kóde **nikdy nemení**: `newItem` ho nastaví na 1.0, `_decayItem` ho ťahá k 1.0; obchod hráča mení iba `player_pressure` (`sb2_market_state.applyTransaction`), konvoj iba `regional_modifiers_cached.trade_flow`. Pohyb vzniká len v testoch a v Seed demo.
 - `category_snapshot` (priemer `supply_demand`) je preto v hre ≈ 1.0 a `market.shortage` (prah `< 0.35`) ani `market.surplus` (`> 1.65`) v reálnej hre nevzniknú. To isté platí pre FIS hunger: `food_availability = 1.0 / 2.0 = 0.5`, hunger 0.5 je pod `hunger_threshold` 0.6, takže R3 sa z hladu nespustí.
 - Navyše je polarita nejasná: v cenovom vzorci (`sb2_pricing`) je `supply_demand > 1` **drahšie** (nedostatok), kým denník, trade flow (`demand = 1 − supply_demand`) a FIS ho čítajú ako **dostupnosť** (nízke = nedostatok).

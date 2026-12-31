@@ -108,7 +108,10 @@ function sb2_pricing.topReasons(item_state, cfg)
     end
   end
   for label, value in pairs(item_state.local_modifiers or {}) do
-    add(label, (value - 1.0) * 100)
+    -- supply_demand is a price multiplier: > 1 = station is short of goods, < 1 = has too many
+    local shown = label
+    if label == "supply_demand" then shown = value > 1 and "shortage" or "surplus" end
+    add(shown, (value - 1.0) * 100)
   end
   for label, value in pairs(item_state.global_modifiers_cached or {}) do
     add(label, (value - 1.0) * 100)

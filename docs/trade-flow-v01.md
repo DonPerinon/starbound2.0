@@ -59,7 +59,7 @@ Pre každý deň `D`:
 1. **Kandidáti zdrojov**: známe stanice s neprázdnym `exports` (kategórie, ktoré stanica produkuje; pozri 2.5).
 2. **Kandidáti cieľov** pre zdroj `s` a kategóriu `c`: stanice `d ≠ s`, ktoré `c` neexportujú, so vzdialenosťou `dist(s, d) ≤ max_route_distance`. Vzdialenosť = Čebyšev v celestial súradniciach `known_stations[*].world_coords` (X, Y), rovnako ako `neighbour_distance` vo FIS.
 3. **Skóre trasy** `score(s, d, c) = demand(d, c) - 0.5 * dist(s, d) / max_route_distance + tie`, kde
-   - `demand(d, c)` = `1 - mean(local_modifiers.supply_demand)` pre itemy kategórie `c` na `d` podľa **posledného známeho** snapshotu (`known_stations[d].category_snapshot`, pozri 2.5); neznáma stanica má `demand = 0.5`,
+   - `demand(d, c)` = `1 - availability(d, c)` zo snapshotu `known_stations[d].category_snapshot` (`docs/economy-system.md` 2.5: 1.0 = normál, < 1 = nedostatok); neznáma stanica má `demand = 0.5`,
    - `tie = sb2_prng.hash(world_seed, s, d, D) % 1000 / 100000` (iba rozbitie remíz, max 0.01).
 4. Zoradiť všetky trasy podľa `score` zostupne, potom `source_station`, `dest_station` vzostupne (determinizmus). Vybrať prvých `max_departures_per_day` (default 2), pričom jedna stanica môže byť v jeden deň zdrojom najviac raz a cieľom najviac raz.
 5. Pre vybranú trasu vytvoriť konvoj: `depart_day = D`, `arrive_day = D + travel_days`, `travel_days = 1 + floor(dist / distance_per_day)` (default `distance_per_day = 1` → susedný sektor 2 dni), `magnitude = base_magnitude * clamp(0.5 + demand, 0.5, 1.5)` (default `base_magnitude = 0.12`, teda 0.06 … 0.18).
@@ -110,7 +110,7 @@ Globálny strop drží universe stav ohraničený (bez neho ≈ 1,4 MB pri 200 s
 `known_stations[*]` dostane dve aditívne polia (bez migrácie):
 
 - `exports`: zoznam kategórií, ktoré stanica produkuje. v0.1 zdroj: pri prvom otvorení obchodníka (merchant hook, Q3) sa vezmú kategórie itemov v jeho inventári a export je kategória s najväčším počtom itemov; ak je remíza, všetky remízové. Fallback pre stanice bez hooku: parameter `sb2_exports` na `sb2_market` objekte (admin nastaví), inak prázdne (stanica je iba cieľ).
-- `category_snapshot`: `{ "ore": 0.85, "food": 1.3 }` – priemer `supply_demand` per kategória z posledného načítania stavu stanice, plus `snapshot_day`. Scheduler nikdy nečíta živý stav, iba snapshot. Toto je zároveň presne „stav z poslednej návštevy“ pre feature 22 Intel Beacons.
+- `category_snapshot`: `{ "ore": 1.3, "food": 0.4 }` – dostupnosť per kategória (`docs/economy-system.md` 2.5); universe ju posúva každý deň pre všetky stanice, doručenie ju doplní o obchody hráča. `snapshot_day` je deň posledného doručenia. Scheduler nikdy nečíta živý stav, iba snapshot.
 
 ### 2.6 Blokáda (väzba na FIS, read-only)
 
@@ -135,7 +135,7 @@ Scheduler nie je samostatný proces: beží v `sb2_economy_day.universeDay` (jed
 
 ```
 dist(s, d)      = max(|s.x - d.x|, |s.y - d.y|)
-demand(d, c)    = 1 - mean_i(supply_demand[d][i] for i in category c)   -- zo snapshotu; bez snapshotu 0.5
+demand(d, c)    = 1 - availability[d][c]   -- zo snapshotu; bez snapshotu 0.5
 score(s, d, c)  = demand(d, c) - 0.5 * dist(s, d) / max_route_distance + hash(seed, s, d, D) % 1000 / 100000
 travel_days     = 1 + floor(dist(s, d) / distance_per_day)
 magnitude       = base_magnitude * clamp(0.5 + demand(d, c), 0.5, 1.5)

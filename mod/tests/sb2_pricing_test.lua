@@ -54,7 +54,7 @@ t.check(sb2_pricing.decay(1.5, 1.0, 0.85, 0) == 1.5, "zero days is a no-op")
 -- 5.3 top reasons: 3 najvacsie podla |delta|, deterministicke poradie
 local reasons = sb2_pricing.topReasons(item, cfg)
 t.check(#reasons == 3, "top reasons limited to 3")
-t.check(reasons[1].label == "supply_demand" and reasons[1].delta_pct == 42, "largest reason first (+42 supply_demand)")
+t.check(reasons[1].label == "shortage" and reasons[1].delta_pct == 42, "largest reason first (+42 shortage)")
 t.check(reasons[2].label == "regional_blockade_apex" and reasons[2].delta_pct == 30, "second reason +30 blockade")
 t.check(reasons[3].label == "station_specialization" and reasons[3].delta_pct == 20, "third reason +20 specialization")
 local quiet = sb2_pricing.topReasons({ base_price = 5, local_modifiers = { supply_demand = 1.0 }, regional_modifiers_cached = {}, global_modifiers_cached = {}, player_pressure = 0 }, cfg)

@@ -31,6 +31,7 @@ local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_faction_rules = sb2_load("sb2_faction_rules")
 local sb2_trade_flow = sb2_load("sb2_trade_flow")
 local sb2_economy_clock = sb2_load("sb2_economy_clock")
+local sb2_supply = sb2_load("sb2_supply")
 
 local sb2_economy_day = {}
 
@@ -81,6 +82,7 @@ function sb2_economy_day.buildContext(overrides)
     factions = sb2_config.load(sb2_economy_day.FACTIONS_CONFIG_PATH),
     -- prahy `result.notable` (Galaxy Event Log, docs/event-log.md): pocita ich krok stanice
     notable_cfg = sb2_config.load("/configs/sb2_event_log.config").thresholds,
+    supply_cfg = sb2_supply.config(),
   }
   for k, v in pairs(overrides or {}) do ctx[k] = v end
   sb2_economy_day.validateContext(ctx)
@@ -92,6 +94,7 @@ function sb2_economy_day.validateContext(ctx)
   sb2_util.require(type(ctx) == "table", "ctx must be a table")
   sb2_economy_day.validateConfig(ctx.day_cfg)
   sb2_trade_flow.validateConfig(ctx.tfcfg)
+  sb2_supply.validateConfig(ctx.supply_cfg)
   sb2_util.require(type(ctx.ecfg) == "table" and type(ctx.ecfg.inactivity_threshold_days) == "number",
     "ctx.ecfg (economy config) required")
   sb2_util.require(type(ctx.factions) == "table" and type(ctx.factions.factions) == "table",
@@ -269,6 +272,8 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
   for d = first, target_day do
     local made, delayed = sb2_trade_flow.scheduleDay(universe, d, tfctx)
     result.convoys = result.convoys + #made
+    -- dostupnost kazdej znamej stanice (aj nenacitanej): spotreba, vyroba, konvoje, blokady (KI-021)
+    sb2_supply.universeDay(universe, faction_state, d, ctx)
     local first_event_seq = faction_state.next_event_seq or 1
     local fctx = _factionContext(universe, faction_state, d, ctx)
     -- (2) bounty efekty pred FIS (iba pocita CO sa ma stat, faction_state meni vyhradne FIS); chyba bounty ekonomiku nezastavi
@@ -409,7 +414,7 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
     trade_events = _convoyReasons(universe, _eventsByEid(universe.station_inbox[station_id], trade_eids)),
     hook_events = _eventsByEid(universe.station_event_inbox[station_id], hook_eids),
-    faction_mods = mods, ack_outbound = universe.outbound_acked[station_id] or 0, resumed = pend ~= nil,
+    faction_mods = mods, supply = rec.availability and sb2_util.deepCopy(rec.availability) or nil, ack_outbound = universe.outbound_acked[station_id] or 0, resumed = pend ~= nil,
   }
 end
 
@@ -485,6 +490,7 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   local before = (ctx.notable_cfg ~= nil and not duplicate and market_state.day_index < day)
     and _priceSnapshot(market_state) or nil
   out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed)
+  sb2_supply.setBase(market_state, delivery.supply)  -- hodnota, nie prirastok: opakovanie je neskodne
   if not duplicate then
     for i = 1, #trade do sb2_market_state.queueEvent(market_state, trade[i]) end
     if #trade > 0 then sb2_market_state.applyPendingEvents(market_state, day) end
@@ -501,6 +507,7 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   end
   out.outbound_events = sb2_market_state.pendingOutbound(market_state, delivery.ack_outbound or 0)
   out.snapshot = sb2_trade_flow.computeSnapshot(market_state)
+  out.player_stock = sb2_supply.playerStock(market_state)
   if before ~= nil then
     local notable = _notable(market_state, before, ctx.notable_cfg)
     if #notable > 0 then out.notable = notable end
@@ -589,6 +596,7 @@ function sb2_economy_day.commitDelivery(universe, station_id, delivery_id, resul
     universe.pending_deliveries[station_id] = nil
   end
   sb2_trade_flow.applySnapshot(universe, station_id, result.snapshot, result.day)
+  if type(result.player_stock) == "table" then rec.player_stock = sb2_util.deepCopy(result.player_stock) end
   if result.turnover ~= nil then rec.turnover = result.turnover end  -- obrat posledneho aktivneho dna pre FIS
   local routed = 0
   if #(result.outbound_events or {}) > 0 then

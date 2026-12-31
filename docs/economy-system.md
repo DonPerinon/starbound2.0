@@ -94,6 +94,27 @@ Konvoje pre v0.1 generuje jednoduchý scheduler (mimo scope tohto doc, pôjde do
 
 Frakčná AI je v v0.1 **read-only** vzhľadom na economy state. Číta agregované metriky (napr. `faction_food_availability`) a aplikuje 1–2 rules (napr. `hunger > threshold → faction_aggression += 1`). Nepíše do `sb2_market_state`. Plný feedback loop (AI → economy → AI) je odložený na v0.5.
 
+### 2.5 Dostupnosť (`availability`): nedostatok a prebytok
+
+Jeden signál na stanicu a ekonomickú kategóriu: **1.0 = normál, < 1 = nedostatok, > 1 = prebytok** (`sb2_supply`, config `mod/configs/sb2_supply.config`, schema 1). Rovnaký význam čítajú snapshot (`category_snapshot`), trade flow (`demand = 1 − availability`), denník (`market.shortage` < 0,35, `market.surplus` > 1,65) a FIS (`food_availability = availability / 2`). Uložené pole `local_modifiers.supply_demand` je iba **cenový multiplikátor** odvodený zo signálu (> 1 = drahšie = nedostatok): `clamp(1 + price_slope × (1 − availability), price_min_factor, price_max_factor)`. UI dôvod ceny je `reason.shortage` / `reason.surplus`.
+
+**Kto signál posúva** (universe host, raz za ekonomický deň, pre **každú** známu stanicu vrátane nenačítaných, v `universeDay` po scheduleri a pred FIS):
+
+| Zdroj | Efekt (default) |
+|---|---|
+| mean reversion | `a = 1 + (a − 1) × recovery_factor` (0,9) |
+| kategória, ktorú stanica exportuje | `+ production` (0,08; food 0,04) |
+| ostatné kategórie | `− consumption` (0,06; food 0,12; medicine, fuel 0,08) |
+| blokáda inej frakcie v systéme stanice | ďalších `− blockade_drain` (0,05) pre dovoz |
+| príchod / odchod konvoja | `+ 0,25` / `− 0,10`, násobené `magnitude / base_magnitude` (blokovaný konvoj má polovicu a mešká) |
+| medze | `0,1 … 1,9` |
+
+**Obchody hráča.** Kúpa znižuje, predaj zvyšuje: `0,15 × množstvo / daily_turnover_baseline`, najviac 0,25 za obchod a ±0,6 spolu na kategóriu. Do signálu sa počíta hneď, do ceny až od ďalšieho dňa: dnešný cenový efekt obchodu je `player_pressure` (vynuluje sa na konci dňa), takže obchod sa nikdy neocení dvakrát. Posun slabne faktorom `recovery_factor` za deň.
+
+**Uloženie** (aditívne polia, bez migrácie; chýbajúce = 1.0): universe `known_stations[*].availability`, `player_stock`, `supply_day`; market stav `supply[kategória] = { base, player, today }`. Základ ide k stanici v doručení (`delivery.supply`, nastaví hodnotu, preto je opakovanie neškodné), hráčov posun späť vo výsledku (`result.player_stock`). Obchody na stanici sa do universe dostanú až pri ďalšom doručení tej stanice.
+
+Konvoj má popri sklade aj pôvodný krátky cenový impulz `regional_modifiers_cached.trade_flow` (2.3).
+
 ## 3. Konkrétne formuly
 
 ### 3.1 Notácia

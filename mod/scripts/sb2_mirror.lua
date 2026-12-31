@@ -89,7 +89,7 @@ local function _isInt(v) return type(v) == "number" and v == math.floor(v) and v
 
 -- Public API (stable)
 -- Ploska mapa kluc -> hodnota zo serverovho universe + faction stavu. Kopie (server si ju smie
--- ponechat). Ceny stanic: `s/<id>.p` = priemer supply_demand per kategoria (snapshot z doruceni).
+-- ponechat). Ceny stanic: `s/<id>.p` = availability per kategoria (1.0 = normal, < 1 = nedostatok; denny krok a dorucenia).
 -- Volitelny treti argument `event_log` (sb2_event_log instancia): pridava `l/<n>` (poslednych mirror_tail
 -- zaznamov s mirror = true) a `lm` = { last, disabled } (docs/event-log.md 6.2).
 function sb2_mirror.collect(universe, faction, event_log)

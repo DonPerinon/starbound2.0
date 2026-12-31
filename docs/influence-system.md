@@ -75,7 +75,7 @@ Poradie vyhodnotenia je R1, R2, **R4, R3**, R5, R6 (čísla pravidiel ostávajú
 
 Definície:
 
-- `hunger` = `1 - faction_food_availability`, kde `faction_food_availability` je priemer `local_modifiers.supply_demand` pre itemy kategórie `food` cez stanice v sfére frakcie, prevrátený do 0…1 (supply_demand 0.5 = veľký nedostatok → hunger 0.75; 1.0 → 0.5; 1.5 → 0.25). Presný prevod: `availability = clamp(supply_demand / 2, 0, 1)`. Frakcia bez staníc má `hunger = 0`.
+- `hunger` = `1 - faction_food_availability`, kde `faction_food_availability` je priemer dostupnosti potravín (`availability`, `docs/economy-system.md` 2.5: 1.0 = normál, < 1 = nedostatok) cez stanice v sfére frakcie, prevedený do 0…1: `availability / 2` (0.5 → hunger 0.75; 1.0 → 0.5; 1.5 → 0.25). Frakcia bez staníc má `hunger = 0`.
 - `target` pre R4 = stanica s najvyšším `daily_turnover` (súčet) medzi stanicami, kde má **iná** frakcia sféru a ktorá je v tom istom alebo susednom systéme ako niektorá stanica agresora. Ak žiadna, R4 neplatí.
 - `BLOCKADE(target)` vytvorí `faction_event` typu `blockade` s `expires_day = day + blockade_days` (default 14) a `regional_key = system(target)`. Ak obeť (frakcia so sférou nad `target`) má `influence ≥ sphere_threshold`, vzniká **vojna**: obe strany dostanú `at_war_with`.
 - `PEACE` zruší blokády oboch strán, `at_war_with = nil`, `aggression = 0`, `war_days = 0`.
@@ -120,8 +120,8 @@ if total > 1.0: influence[station][f] = influence[station][f] / total  (pre vše
 ### 3.2 Hunger
 
 ```
-availability(f) = mean over stations s in sphere(f), items i with category food:
-                  clamp(market_state[s].items[i].local_modifiers.supply_demand / 2, 0, 1)
+availability(f) = mean over stations s in sphere(f):
+                  clamp(known_stations[s].category_snapshot.food / 2, 0, 1)   -- economy-system.md 2.5
 hunger(f) = 1 - availability(f)      -- frakcia bez staníc alebo bez food itemov: hunger = 0
 ```
 

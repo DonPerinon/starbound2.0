@@ -21,6 +21,7 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_pricing = sb2_load("sb2_pricing")
 local sb2_prng = sb2_load("sb2_prng")
 local sb2_migrations = sb2_load("sb2_migrations")
+local sb2_supply = sb2_load("sb2_supply")
 
 local sb2_market_state = {}
 
@@ -75,6 +76,7 @@ function sb2_market_state.validate(state)
   local pt = state.player_trades
   sb2_util.require(pt == nil or (type(pt) == "table" and type(pt.day) == "number" and type(pt.ids) == "table"
     and type(pt.units) == "table"), "validate: player_trades must be { day, ids, units }")
+  sb2_supply.validateMarket(state.supply)  -- availability signal (KI-021), additive field
   return true
 end
 
@@ -127,6 +129,12 @@ function sb2_market_state.recomputeItem(state, item_name, cfg, context)
     for label, value in pairs(context.global) do
       item.global_modifiers_cached[label] = value
     end
+  end
+  -- availability -> price multiplier (economy-system.md 2.5); without a signal the stored value stays
+  if state.supply ~= nil and state.supply[item.params.category] ~= nil then
+    local scfg = sb2_supply.config()
+    item.local_modifiers.supply_demand = sb2_supply.priceFactor(
+      sb2_supply.pricedLevel(state, item.params.category, scfg), scfg)
   end
   local result = sb2_pricing.computePrice(item, cfg)
   item.last_final_price = result.final_price
@@ -188,6 +196,10 @@ function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cf
   local pressure, delta, share = sb2_pricing.applyPlayerPressure(item.player_pressure, volume, baseline, is_sell, cfg)
   item.player_pressure = pressure
   state.daily_turnover[item_name] = (state.daily_turnover[item_name] or 0) + volume
+  -- stock effect: signal moves now, price only from the next day (today's price effect = pressure)
+  if item.params.category ~= nil then
+    sb2_supply.applyTrade(state, item.params.category, volume, baseline, is_sell, sb2_supply.config())
+  end
 
   local extreme = nil
   if share > cfg.extreme_share_threshold then
@@ -366,6 +378,7 @@ function sb2_market_state.dayTick(state, cfg, world_seed)
     _resetPlayer(item)
     _decayItem(item, state.day_index, 1, cfg)
   end
+  if state.supply ~= nil then sb2_supply.rollDay(state, 1, sb2_supply.config()) end
   _applyJitter(state, world_seed, cfg)
   sb2_market_state.applyPendingEvents(state, state.day_index)
   sb2_market_state.recomputeAll(state, cfg)
@@ -394,6 +407,7 @@ function sb2_market_state.advanceTo(state, target_day, cfg, world_seed)
     _resetPlayer(item)
     _decayItem(item, state.day_index, elapsed, cfg)
   end
+  if state.supply ~= nil then sb2_supply.rollDay(state, elapsed, sb2_supply.config()) end
   _applyJitter(state, world_seed, cfg)
   sb2_market_state.applyPendingEvents(state, state.day_index)
   sb2_market_state.recomputeAll(state, cfg)

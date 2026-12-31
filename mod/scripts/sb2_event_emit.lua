@@ -96,6 +96,39 @@ local function _blockadeStart(self, fs, fid, ev, a, d)
   return n
 end
 
+-- Internal: kategorie snapshotu -> shortage/surplus udalosti s hysterezou
+local function _supply(self, sid, snapshot, d)
+  local L, th = self.log, self.cfg.thresholds
+  for _, cat in ipairs(sb2_util.sortedKeys(snapshot)) do
+    local v = snapshot[cat]
+    if type(v) == "number" and v == v then
+      local flag = L:flag(sid, cat)
+      local key = "st:" .. sid .. ":" .. cat
+      local kind, newflag = nil, flag
+      if flag == nil then
+        if v < th.shortage_low then kind, newflag = "market.shortage", "low"
+        elseif v > th.surplus_high then kind, newflag = "market.surplus", "high" end
+      elseif flag == "low" and v > th.shortage_end then kind, newflag = "market.shortage_end", nil
+      elseif flag == "high" and v < th.surplus_end then kind, newflag = "market.surplus_end", nil end
+      if kind ~= nil then
+        local causes = {}
+        if kind == "market.shortage" or kind == "market.surplus" then
+          for _, suffix in ipairs({ "press", "blk", "delay" }) do
+            local c = L:cause("st:" .. sid .. ":" .. suffix, d)
+            if c then causes[#causes + 1] = c end
+          end
+        else
+          causes = _causes(L:cause(key, d))
+        end
+        local n = L:append({ t = kind, d = d, c = causes,
+          p = { category = _short(cat), station = _short(sid), value = _round2(v) } })
+        if newflag ~= nil then L:note(key, n, d) else L:clearCause(key) end
+        L:setFlag(sid, cat, newflag)
+      end
+    end
+  end
+end
+
 -- Internal: jeden simulovany den (sink z sb2_economy_day.universeDay)
 local function _day(self, info)
   local L, d = self.log, info.day
@@ -121,6 +154,10 @@ local function _day(self, info)
     local first = created[1]
     L:append({ t = "trade.day_summary", d = d, p = { arrivals = arrivals, convoys = #created,
       top_route = _short(string.sub(first.source_station, 1, 30) .. ">" .. string.sub(first.dest_station, 1, 30)) } })
+  end
+  -- 1b) nedostatok / prebytok vsetkych stanic s dennym signalom (aj nenacitanych), pred FIS kvoli pricinam
+  for _, rec in ipairs(info.universe and info.universe.known_stations or {}) do
+    if rec.availability ~= nil then _supply(self, rec.station_id, rec.category_snapshot, d) end
   end
   -- 2) FIS akcie v poradi frakcii
   local fs = info.faction_state
@@ -203,39 +240,6 @@ local function _reason(label)
   local head = label:match("^(%a+)_")
   if head == "blockade" or head == "war" then return head end
   return _short(label)
-end
-
--- Internal: kategorie snapshotu -> shortage/surplus udalosti s hysterezou
-local function _supply(self, sid, snapshot, d)
-  local L, th = self.log, self.cfg.thresholds
-  for _, cat in ipairs(sb2_util.sortedKeys(snapshot)) do
-    local v = snapshot[cat]
-    if type(v) == "number" and v == v then
-      local flag = L:flag(sid, cat)
-      local key = "st:" .. sid .. ":" .. cat
-      local kind, newflag = nil, flag
-      if flag == nil then
-        if v < th.shortage_low then kind, newflag = "market.shortage", "low"
-        elseif v > th.surplus_high then kind, newflag = "market.surplus", "high" end
-      elseif flag == "low" and v > th.shortage_end then kind, newflag = "market.shortage_end", nil
-      elseif flag == "high" and v < th.surplus_end then kind, newflag = "market.surplus_end", nil end
-      if kind ~= nil then
-        local causes = {}
-        if kind == "market.shortage" or kind == "market.surplus" then
-          for _, suffix in ipairs({ "press", "blk", "delay" }) do
-            local c = L:cause("st:" .. sid .. ":" .. suffix, d)
-            if c then causes[#causes + 1] = c end
-          end
-        else
-          causes = _causes(L:cause(key, d))
-        end
-        local n = L:append({ t = kind, d = d, c = causes,
-          p = { category = _short(cat), station = _short(sid), value = _round2(v) } })
-        if newflag ~= nil then L:note(key, n, d) else L:clearCause(key) end
-        L:setFlag(sid, cat, newflag)
-      end
-    end
-  end
 end
 
 -- Internal: `result.notable` od agenta stanice (max max_notable polozek, tolerantne: zla polozka sa preskoci)
