@@ -1,0 +1,29 @@
+{
+  "objectName" : "sb2_grid_monitor",
+  "colonyTags" : ["electronic"],
+  "rarity" : "Uncommon",
+  "category" : "wire",
+  "price" : 400,
+  "printable" : false,
+  "description" : "Wire it into a power network: supply, demand, batteries and which machines switch off first.",
+  "shortdescription" : "SB2 Grid Monitor",
+  "race" : "generic",
+  "objectType" : "object",
+  "health" : 2.0,
+  "interactive" : true,
+  "scripts" : ["/objects/sb2_grid_monitor/sb2_grid_monitor.lua"],
+  "scriptDelta" : 60,
+  "interactAction" : "ScriptPane",
+  "interactData" : "/objects/sb2_grid_monitor/sb2_grid_monitor_pane.config",
+  "inventoryIcon" : "sb2_grid_monitor_icon.png",
+  "inputNodes" : [ [-1, 0] ],
+  "outputNodes" : [ [0, 0] ],
+  "orientations" : [
+    {
+      "image" : "sb2_grid_monitor.png",
+      "imagePosition" : [-8, 0],
+      "spaceScan" : 0.1,
+      "anchors" : ["background"]
+    }
+  ]
+}

@@ -74,6 +74,9 @@ sb2_host_protocol.UMSG = {
   --   players = {meno}, player_count } (world skript sb2_world_deaths, hook entityDeath F12; sb2_boss_death.check)
   --   -> { ok = true, accepted, duplicate?, n? } | { ok = false, error }
   bossDeath = "sb2.universe.bossDeath",
+  -- monitor elektrickej siete (objekt sb2_grid_monitor, sb2_grid_events.check): gridReport { v = 1, kind =
+  -- brownout|blackout|restored, world_id, at, deficit_w?, shed?, cause?, minutes? } -> { ok, accepted, n? }
+  gridReport = "sb2.universe.gridReport",
   -- Bounty Integration (docs/bounty-integration.md 3.4): bountyReport { report } -> { ok, result = accepted|duplicate|rejected,
   -- effect?, reason? } | { ok = false, error }; bountyOffers {} -> { ok, day, offers, recent, stats } | { ok = false, error }
   bountyReport = "sb2.universe.bountyReport",
