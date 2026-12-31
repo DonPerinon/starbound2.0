@@ -28,6 +28,8 @@ require("/scripts/sb2_fu_check.lua")
 require("/scripts/sb2_faction_state.lua")
 require("/scripts/sb2_faction_view.lua")
 require("/scripts/sb2_faction_panel.lua")
+require("/scripts/sb2_rep_config.lua")
+require("/scripts/sb2_rep_view.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_convoy_view.lua")
 require("/scripts/sb2_eventlog_view.lua")
@@ -54,6 +56,15 @@ local show_font_check = false
 local current_view = "market"  -- "market" | "factions" | "convoys" | "log"
 local fac_data = nil        -- posledne data z sb2_market.getFactions (alebo nil)
 local fac_lines = {}        -- riadky listu z sb2_faction_panel.toLines
+-- Internal: uuid tohto hraca alebo nil
+local function ownUuid()
+  local ok, uuid = pcall(function() return player.uniqueId() end)
+  if ok then return uuid end
+  return nil
+end
+
+-- reputacia (docs/faction-reputation.md 7.1): vlastny promise, nezavisly od `pending`
+local rep = { promise = nil, reply = nil, cfg = nil, faction = nil }
 local fac_configs = nil     -- { fcfg, vcfg } nacitane lazy pri prvom otvoreni Factions
 local T = nil             -- sb2_i18n.t (skratka)
 local MSG = nil           -- sb2_host_protocol.MSG
@@ -183,7 +194,22 @@ local function rerouteToUniverse(kind, reply)
   return true
 end
 
+-- Internal: standing hracov z universe hostu (bez neho / vypnuta reputacia = sekcia sa neukaze)
+local function requestReputation()
+  if rep.promise ~= nil or type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then return end
+  local ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.reputation, {})
+  if ok then rep.promise = promise end
+end
+
+-- Internal: admin tlacidla +-100 iba na zalozke frakcii s vybranym riadkom reputacie
+local function updateRepButtons()
+  local show = is_admin and current_view == "factions" and rep.faction ~= nil
+  pcall(widget.setVisible, "repPlus", show)
+  pcall(widget.setVisible, "repMinus", show)
+end
+
 local function requestFactions()
+  requestReputation()
   -- najprv zrkadlo (lokalna cache, okamzite); potom host (realny stav); ak nebezi alebo nema
   -- stanice, objekt (demo z Seed demo)
   pending = world.sendEntityMessage(player.id(), MSG.mirror, {})
@@ -212,8 +238,19 @@ local function renderFactions()
   end
   local r = sb2_faction_view.build(fac_data.state, fac_data.stations, fac_data.day,
     fac_configs.fcfg, fac_configs.vcfg, T)
+  local rep_rows = {}
+  if rep.reply ~= nil then
+    local rok, res = pcall(function()
+      rep.cfg = rep.cfg or sb2_rep_config.load()
+      return sb2_rep_view.rows({ cfg = rep.cfg, translate = T, uuid = ownUuid(), day = rep.reply.day,
+        entries = rep.reply.entries, factions = sb2_util.sortedKeys(fac_configs.fcfg.factions),
+        faction_name = function(id) return faction_labels[id] or tostring(id) end })
+    end)
+    if rok then rep_rows = res else log("reputation view failed: " .. tostring(res)) end
+  end
   -- bez riadkov hlavicky: sekcia je farebny stitok vlavo (list ma pevnu vysku riadku), pocty su v patke
   fac_lines = sb2_faction_panel.toRows(r, T)
+  for i = #rep_rows, 1, -1 do table.insert(fac_lines, 1, rep_rows[i]) end
   for i = 1, #fac_lines do
     local l = fac_lines[i]
     local item = widget.addListItem("facArea.facList")
@@ -442,6 +479,8 @@ local function applyLanguage()
   setText("seedButton", T("market.seedDemo"))
   setText("conPostTest", T("contract.postTest"))
   setText("advanceDayButton", T("market.advanceDay"))
+  setText("repPlus", T("rep.panel.adminPlus"))
+  setText("repMinus", T("rep.panel.adminMinus"))
   setText("convHdrId", T("convoy.col.id"))
   setText("convHdrRoute", T("convoy.col.route"))
   setText("convHdrCargo", T("convoy.col.cargo"))
@@ -904,6 +943,8 @@ applyViewVisibility = function()
   widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
   widget.setVisible("advanceDayButton", is_admin and current_view == "market")
   widget.setVisible("conPostTest", is_admin and current_view == "contracts")
+  rep.faction = nil
+  updateRepButtons()
   widget.setVisible("conHandIn", false)  -- ukaze ho az detail vybranej zmluvy
   widget.setVisible("logOlder", current_view == "log" and log_state.more and not log_state.hidden and not boss_state.on)
 end
@@ -956,7 +997,7 @@ end
 
 requestContracts = function()
   contracts.panel.error_key = nil
-  if sendContracts("contracts", sb2_host_protocol.UMSG.contracts, {}) then
+  if sendContracts("contracts", sb2_host_protocol.UMSG.contracts, { uuid = ownUuid() }) then
     setText("statusLabel", T("market.loading"))
   else
     contracts.panel.error_key = "contract.error.unavailable"
@@ -1023,8 +1064,38 @@ function init()
   requestBreakdown()
 end
 
+-- Internal: odpoved sb2.universe.reputation -> prekresli zalozku frakcii
+local function stepReputation()
+  if rep.promise == nil or not rep.promise:finished() then return end
+  local p = rep.promise
+  rep.promise = nil
+  local reply = p:succeeded() and p:result() or nil
+  if type(reply) == "table" and reply.ok == true and type(reply.entries) == "table" then
+    rep.reply = reply
+    if current_view == "factions" and fac_data ~= nil then safeRenderFactions() end
+  elseif type(reply) ~= "table" then
+    log("reputation request failed: " .. tostring(p:error()))
+  end
+end
+
+-- Internal: admin +-100 pre vybranu frakciu (server overi, ze je to admin)
+local function repAdmin(delta)
+  if not is_admin or rep.faction == nil or type(universe) ~= "table"
+      or type(universe.sendServerUniverseMessage) ~= "function" then return end
+  local uuid = ownUuid()
+  if uuid == nil then return end
+  local name = nil
+  pcall(function() name = world.entityName(player.id()) end)
+  local ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.repAdmin,
+    { v = 1, uuid = uuid, uuids = { uuid }, name = name, faction = rep.faction, delta = delta })
+  if ok and promise ~= nil then requestReputation() end
+end
+function repPlus() repAdmin(100) end
+function repMinus() repAdmin(-100) end
+
 function update(dt)
   stepContracts(dt)
+  stepReputation()
   if pending == nil then
     if queued_fn ~= nil then
       local fn = queued_fn
@@ -1258,6 +1329,12 @@ function facSelected()
   local index = tonumber(widget.getData("facArea.facList." .. selected))
   local line = index and fac_lines[index] or nil
   if line == nil then return end
+  rep.faction = line.faction
+  updateRepButtons()
+  if line.detail ~= nil then
+    setText("reasonLabel", line.detail)
+    return
+  end
   setText("reasonLabel", line.reason and (line.text .. "\n" .. line.reason) or line.text)
 end
 

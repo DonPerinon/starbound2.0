@@ -164,7 +164,7 @@ fu.assertPresent = function() return true end
 
 -- moduly se registruju ako globaly; require("/scripts/x.lua") v panelu ma byt no-op
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
-  "sb2_faction_view", "sb2_faction_panel", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view",
+  "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_eventlog_view",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
   "sb2_contract_panel" }) do
   require(m)
@@ -305,6 +305,8 @@ t.check(visible.convArea == false and visible.convEmpty == true and texts.convEm
   "pane: unavailable convoys are a centred note, not a list row under the column header")
 mirror_ok = true
 
+-- reputacia (zalozka frakcii) si medzitym poslala svoj request; test dennika zacina s prazdnym zaznamom
+for i = #universe_log, 1, -1 do universe_log[i] = nil end
 tabLog()
 pump()
 t.check(visible.logArea == true and visible.convArea == false, "pane: Deník tab switches widgets")

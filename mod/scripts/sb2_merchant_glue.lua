@@ -35,6 +35,7 @@ local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_merchant_hook = sb2_load("sb2_merchant_hook")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_trade_report = sb2_load("sb2_trade_report")
+local sb2_rep_config = sb2_load("sb2_rep_config")
 
 local sb2_merchant_glue = {}
 
@@ -56,7 +57,9 @@ Provider.__index = Provider
 --         auto = sb2_auto_station requester (volitelne; bez neho sa stanica nezaklada automaticky),
 --         obchod (volitelne, bez nich onTrade nic nerobi): trade_cfg (sb2_trade_report config), tracked(name) -> bool,
 --         entity_id() -> number, next_seq() -> int (monotonne per entita), world_time() -> number,
---         send_agent(message, args) -> promise|nil }
+--         send_agent(message, args) -> promise|nil
+--         reputacia (volitelne, bez nich ziadny efekt): rep_cfg (sb2_reputation config), player_uuid(source_id) -> uuid|nil,
+--         item_info(name) -> { category, tags } | nil, buy_factor (default buyFactor enginu) }
 function sb2_merchant_glue.new(env)
   sb2_util.require(type(env) == "table", "merchant glue: env required")
   sb2_merchant_hook.validateConfig(env.cfg)
@@ -183,11 +186,97 @@ local function _requestStation(self, kind, name, source_id)
   if not ok then _logOnce(self, "auto_error", "automatic station request failed: " .. tostring(err), "error") end
 end
 
+-- Internal: strategicky predmet podla configu (kategoria z economy tags alebo item tag)
+local function _isStrategic(self, name)
+  local rc = self.env.rep_cfg
+  if type(self.env.item_info) ~= "function" then return false end
+  local info = self.env.item_info(name)
+  if info == nil then return false end
+  for i = 1, #rc.strategic.categories do
+    if info.category == rc.strategic.categories[i] then return true end
+  end
+  for _, tag in ipairs(info.tags or {}) do
+    for i = 1, #rc.strategic.item_tags do
+      if tag == rc.strategic.item_tags[i] then return true end
+    end
+  end
+  return false
+end
+
+-- Internal: tag predmetu pre rep_lines TradeReportu (iba zoznam z configu)
+local function _repTag(self, name)
+  local rc = self.env.rep_cfg
+  local info = type(rc) == "table" and type(self.env.item_info) == "function" and self.env.item_info(name) or nil
+  for _, tag in ipairs(info and info.tags or {}) do
+    for i = 1, #rc.strategic.item_tags do
+      if tag == rc.strategic.item_tags[i] then return tag end
+    end
+  end
+  return nil
+end
+
+-- Internal: urovne hraca u vlastnika stanice (market_state.rep_tiers z dorucenia) -> efekty.
+-- Predpoklad P1 (docs/faction-reputation.md 6.1): world.entityUniqueId(source_id) = uuid hraca; bez neho ziadny efekt.
+local function _standing(self, source_id)
+  local env = self.env
+  local state = self.cache and self.cache.state
+  local tiers = state and state.rep_tiers or nil
+  if type(env.rep_cfg) ~= "table" or env.rep_cfg.enabled ~= true or type(tiers) ~= "table" or tiers.owner == nil
+      or type(env.player_uuid) ~= "function" then
+    return nil
+  end
+  local ok, uuid = false, nil
+  if source_id ~= nil then ok, uuid = pcall(env.player_uuid, source_id) end
+  if not ok or type(uuid) ~= "string" or uuid == "" then
+    _logOnce(self, "rep_uuid", "cannot get the player uuid on this server (" .. tostring(uuid)
+      .. "), merchants ignore reputation", "warn")
+    return nil
+  end
+  local tier = tiers.by_uuid and tiers.by_uuid[uuid] or sb2_rep_config.tierFor(env.rep_cfg, env.rep_cfg.scale.start)
+  local e = sb2_rep_config.effects(env.rep_cfg, tier)
+  e.tier, e.owner = tier, tiers.owner
+  return e
+end
+
+-- Internal: nazov frakcie v jazyku `i18n` (kluc faction.<id>, inak id)
+local function _factionName(i18n, id)
+  local key = "faction." .. id
+  local text = i18n.t(key)
+  if text == key then return id end
+  return text
+end
+
+-- Internal: efekt reputacie na zdekorovany config -> config, popup|nil (obchod sa neotvori)
+local function _reputation(self, trading, lang, source_id, snap)
+  local e = _standing(self, source_id)
+  if e == nil or (e.price == 0 and not e.refuse_all and not e.refuse_strategic) then return trading, nil end
+  local i18n = self.i18n
+  i18n.load(lang or i18n.resolveLanguage(nil))
+  local faction, tier = _factionName(i18n, e.owner), i18n.t("rep.tier." .. e.tier)
+  if e.refuse_all then return trading, { message = i18n.t("rep.refused.all", faction, tier) } end
+  local reason = nil
+  if e.price ~= 0 then
+    local pct = sb2_util.round(e.price * 100)
+    local key = e.price > 0 and "reason.reputation_tariff" or "reason.reputation"
+    local color = e.price > 0 and self.env.cfg.color_price_up or self.env.cfg.color_price_down
+    reason = color .. i18n.t(key, pct, tier, faction) .. self.env.cfg.color_reset
+  end
+  local out, stats = sb2_merchant_hook.applyReputation(trading, { price = e.price, reason = reason,
+    hide_strategic = e.refuse_strategic, is_strategic = function(n) return _isStrategic(self, n) end,
+    unit_price = self.env.unit_price, tracked = self.env.tracked, buy_factor = self.env.buy_factor,
+    sell_factor = self.env.cfg.default_sell_factor, max_sell_ratio = self.env.rep_cfg.effects.max_sell_ratio,
+    warn = function(n) _logOnce(self, "rep_sell:" .. n, "reputation sell price of " .. n .. " cut to the buy limit", "warn") end })
+  if stats.empty then return trading, { message = i18n.t("rep.refused.strategic", faction, tier) } end
+  return out, nil
+end
+
 -- Public API (stable)
 -- Zdekoruje config obchodnika. Nikdy nehodi chybu; pri problemoch vrati ten isty `trading`.
 -- kind = "npc" | "object", name = npcType / objectName (pre log), source_id = entity id hraca.
+-- Druha navratova hodnota: nil alebo { message } = reputacia obchod odmieta (volajuci ukaze popup).
 function Provider:decorate(trading, kind, name, source_id)
   if not self.env.cfg.enabled or type(trading) ~= "table" then return trading end
+  local refusal = nil
   local ok, result, stats = pcall(function()
     if #self.trade_pending > 0 then self:pumpTrades() end
     local lang = _language(self, source_id)
@@ -201,6 +290,12 @@ function Provider:decorate(trading, kind, name, source_id)
     local out, st = sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price,
       hidden = hidden })
     local open = state and sb2_market_state.openContracts(state, state.day_index) or 0
+    local rok, priced, popup = pcall(_reputation, self, out, lang, source_id, snap)
+    if not rok then
+      _logOnce(self, "rep_error", "reputation effect failed, merchant keeps the economy prices: " .. tostring(priced), "error")
+    else
+      out, refusal = priced, popup
+    end
     return sb2_merchant_hook.withContractButton(out, open, snap.contracts_caption), st
   end)
   if not ok then
@@ -215,7 +310,7 @@ function Provider:decorate(trading, kind, name, source_id)
     self.env.log("[SB2_MERCHANT] " .. tostring(kind) .. " " .. tostring(name) .. ": " .. stats.priced .. " entries repriced ("
       .. stats.reasons .. " with reason), " .. stats.sell .. " sell prices", "info")
   end
-  return result
+  return result, refusal
 end
 
 -- Public API (stable): odpoved na STATION_MESSAGE; { ok, station_id } | { ok = false }
@@ -316,7 +411,9 @@ function Provider:onTrade(kind, summary)
     if type(wid) ~= "string" or wid == "" then return nil, "no_world_id" end
     local r, w, truncated = sb2_trade_report.build(kind, summary, { world_id = wid, entity_id = env.entity_id(),
       seq = env.next_seq(), station_id = sb2_station.resolveStationId(nil, wid), at = env.world_time(),
-      tracked = env.tracked, unit_price = env.unit_price, max_lines = tcfg.max_lines })
+      tracked = env.tracked, unit_price = env.unit_price, max_lines = tcfg.max_lines,
+      rep_tag = function(name) return _repTag(self, name) end,
+      max_rep_lines = env.rep_cfg and env.rep_cfg.strategic.max_rep_lines or 0 })
     if r == nil then return nil, w end
     if truncated and truncated > 0 then
       env.log("[SB2_TRADE] warning: report " .. r.report_id .. " had more than " .. tcfg.max_lines
@@ -384,8 +481,30 @@ function sb2_merchant_glue.engineProvider()
       engineLog("[SB2_TRADE] error: trade config invalid, player trades are not counted: " .. tostring(trade_cfg), "error")
       trade_cfg = nil
     end
+    -- reputacia: chybny config vypne iba jej efekty (hlasne)
+    local rok, rep_cfg = pcall(sb2_rep_config.load)
+    if not rok then
+      engineLog("[SB2_REP] error: reputation config invalid, merchants ignore reputation: " .. tostring(rep_cfg), "error")
+      rep_cfg = nil
+    end
+    local mok, mcfg = pcall(root.assetJson, "/merchant.config")
+    local info_cache, tag_rows = {}, nil
     local tracked_set = nil
     return sb2_merchant_glue.new({
+      rep_cfg = rep_cfg,
+      buy_factor = mok and type(mcfg) == "table" and mcfg.defaultBuyFactor or 1,
+      player_uuid = function(source_id) return world.entityUniqueId(source_id) end,
+      item_info = function(name)
+        local cached = info_cache[name]
+        if cached == nil then
+          if tag_rows == nil then tag_rows = sb2_config.load(sb2_merchant_glue.TAGS_CONFIG_PATH).item_overrides or {} end
+          local ok3, cfg = pcall(root.itemConfig, name)
+          local tags = ok3 and type(cfg) == "table" and type(cfg.config) == "table" and cfg.config.itemTags or nil
+          cached = { category = tag_rows[name] and tag_rows[name].category or nil, tags = type(tags) == "table" and tags or {} }
+          info_cache[name] = cached
+        end
+        return cached
+      end,
       auto = auto,
       trade_cfg = trade_cfg,
       tracked = function(name)

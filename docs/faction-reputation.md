@@ -599,8 +599,24 @@ Test riadkov: F23 gtest na zostavenie eventu + in-game zabitie mierumilovného N
 
 - **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
-- **Fáza**: Design (v0.5 rez + náčrt v0.5+ až v2.0+), bez kódu
-- **Cieľová release**: v0.5, po in-game teste zmlúv na dodávky (02) a hlavnej slučky (brzda z `CLAUDE.md`)
+- **Fáza**: jadro v0.5 implementované (`sb2_rep_*.lua`, `sb2_reputation.config`, test `mod/tests/sb2_reputation_test.lua`), čaká na test v hre
+- **Cieľová release**: v0.5
+- **Odložené**: zdroj `npc_kill` (4.4, F23), pokuta (6.4, `repFine*`, `event.rep.fine_paid`), clá a embargá, ponuka na hráča, nájazdy, `perk_stock`, exkluzívne zmluvy
+- **P1**: v zdroji forku `world.entityUniqueId` hráča vracia uuid (`Player::setUniqueId(uuid.hex())`, aj zo sieťových dát); overiť v hre. Bez uuid obchodník reputáciu ignoruje (jeden warn)
+
+### Odchýlky od návrhu (implementácia v0.5)
+
+1. Výkup strategického tovaru pri Nepriateľovi sa **neodmieta**: okno obchodníka nevie odmietnuť predaj (bez `sellPrices` by platila predvolená FU cena). Skryje sa iba ponuka, výkup sledovaného tovaru má horší kurz.
+2. Výkupný násobok platí iba pre položky s vlastnou výkupnou cenou (DPS / obchodník / sledovaný ponúkaný tovar). Ostatné (napr. generované zbrane) ostávajú na cene enginu.
+3. Nová správa `sb2.universe.repHello { v, uuid, name, race }` (hráčsky skript po zistení universe hostu): odtiaľ je rasa pre štart domovskej frakcie (+100).
+4. `repTrade` je fire-and-forget (`universe.sendOwnUniverseMessage` zo sveta stanice), bez fronty a opakovania; nesie aj `kind`. Obchod na svete bez market stavu sa nepočíta.
+5. `bounty_contract` sa zaradí do fronty pri prijatí reportu (uuid z `report.player`), nie z `bounty_effects`; aplikuje sa v najbližšom dennom kroku, aj keby sa efekt zákazky potom zrušil.
+6. Parametre `rep.tier_changed` sa volajú `actor, bloc, level, now, prev, reason` (denník dosadzuje parametre v abecednom poradí).
+7. Obchodník odmieta popupom (`ShowPopup`) aj pri NPC; rádio správa nie je.
+8. Terminál berie dáta zo `sb2.universe.reputation` (`{ ok, day, entries = { ["r/<uuid>"] } }`), nie zo zrkadla; zrkadlo `r/<uuid>` sa publikuje. Detail ukazuje 2 posledné zmeny, pri zmluve je iba „> Denník #n“ (bez preklik). Admin ±100 obchádza stropy aj podiel skupiny.
+9. `contractDeliver` odpoveď má `payout_bonus`, nemá `bonus_tier`. Karta zmluvy píše bonus a body za riadok vydavateľa.
+10. Stav navyše: `queue` (zmeny pre denný krok), `helped`; denné stropy sú oddelené podľa znamienka. Meranie času kroku a súhrn v `local_dev.py results` nie sú.
+
 - **Závislosti**: FIS (sféry, vojny, blokády), TradeReport + F13, zmluvy (`contrib_uuid`), bounty (frakčné zákazky), F12 (v0.5+), universe host (F2), zrkadlo (F4), Event Log, merchant hook + F1; voliteľne F23/F24 (sekcia 10)
 - **Predpoklady na overenie v hre**: P1 `world.entityUniqueId(args.sourceId)` vráti uuid hráča v interakcii obchodníka na serveri; P2 obchodník (NPC aj objekt) vie namiesto obchodu vrátiť popup / rádio správu
 - **Súvisiace docs**: `docs/roadmap.md` (05, top 2), `docs/influence-system.md`, `docs/economy-system.md`, `docs/player-trade-loop.md`, `docs/delivery-contracts.md`, `docs/bounty-integration.md`, `docs/bosses.md`, `docs/raids.md`, `docs/gang-networks.md`, `docs/event-log.md`, `docs/coop-mirror.md`, `docs/terminal-ui.md`, `docs/engine-fork.md`, `docs/planned-features-analysis.md`

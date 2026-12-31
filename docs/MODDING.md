@@ -346,6 +346,25 @@ A new template is a JSON patch (`add /templates/<id>`) plus the key `contract.ti
 
 With the sb2 engine (fork F15) a merchant of a station with open contracts gets a window button: the merchant hook adds `scriptPaneButton = { caption, pane, count }` to the interact data, pointing at `/interface/scripted/sb2_contracts/sb2_contracts.config`. If your merchant already sets `scriptPaneButton`, yours is kept and no contracts button is added.
 
+### `/configs/sb2_reputation.config` (player faction reputation, Provisional)
+
+`schema_version` must be `1`. The file is validated when the universe host starts (and by merchants); a mistake names the field and turns reputation off, the rest of the economy keeps running.
+
+| Field | Meaning |
+|---|---|
+| `enabled` | master switch |
+| `scale` | `min`, `max`, `start`, `start_home_race` (added once for the faction of the player's race) |
+| `tiers` | sorted, contiguous `{ id, min, max }` covering the scale; names are `rep.tier.<id>` in the language packs |
+| `tier_hysteresis`, `tier_gain_mult` | margin before a tier is lost; multiplier of positive changes per tier |
+| `decay` | `grace_days`, `positive_pct`, `negative_pct`, `min_step` (per economy day, never across 0) |
+| `party`, `daily_positive_cap` | share given to other active players; cap of positive points per faction and day |
+| `sources.<id>` | pixels per point, points, daily caps and `ceiling` of `trade`, `strategic_sale`, `blockade_run`, `contract` (`by_template`), `bounty_contract`, `amnesty`; unknown ids are ignored |
+| `strategic` | economy `categories` and item `item_tags` that count as strategic goods |
+| `effects` | `price` (buy surcharge per tier, sell moves the opposite way), `max_sell_ratio`, `refuse_all`, `refuse_strategic`, `contract_claim_min_tier`, `contract_bonus` |
+| `limits` | history per player, dedupe ring, trade ledger keys, players, state size |
+
+State lives in the universe mod storage key `sb2_reputation_state`; a damaged or unknown state disables reputation and is never overwritten.
+
 ## 4. Quick map: what to patch for common goals
 
 | Goal | Patch |

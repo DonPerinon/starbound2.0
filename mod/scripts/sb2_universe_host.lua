@@ -51,6 +51,8 @@ local sb2_bounty_host = sb2_load("sb2_bounty_host")
 local sb2_bounty_config = sb2_load("sb2_bounty_config")
 local sb2_contract_host = sb2_load("sb2_contract_host")
 local sb2_contract_config = sb2_load("sb2_contract_config")
+local sb2_rep_host = sb2_load("sb2_rep_host")
+local sb2_rep_config = sb2_load("sb2_rep_config")
 local sb2_diag = sb2_load("sb2_diag")
 local sb2_i18n = sb2_load("sb2_i18n")
 
@@ -170,13 +172,23 @@ local function _mirrorBroadcast(self, messages, allow_reset)
   return delivered or 0
 end
 
+-- Internal: aditivne zrkadlove zaznamy zmluv (k/<id>) a reputacie (r/<uuid>)
+local function _mirrorExtra(self, core)
+  local extra = self.contracts and self.contracts:mirrorEntries(core.universe, core:day()) or nil
+  if self.reputation ~= nil then
+    extra = extra or {}
+    for k, v in pairs(self.reputation:mirrorEntries()) do extra[k] = v end
+  end
+  return extra
+end
+
 -- Internal: prestavba entries z aktualneho stavu a publish; broadcast zmien (volaj iba pri dirty)
 local function _mirrorPublish(self)
   local core = self.core
   self.mirror_dirty = false
   self.mirror_wait = self.env.cfg.mirror_throttle_seconds
   local entries = sb2_mirror.collect(core.universe, core.faction, self.events and self.events.log or nil,
-    self.contracts and self.contracts:mirrorEntries(core.universe, core:day()) or nil)
+    _mirrorExtra(self, core))
   local messages = self.mirror:publish(entries)
   if #messages == 0 then return end
   local n = _mirrorBroadcast(self, messages, true)
@@ -234,7 +246,7 @@ local function _mirrorStart(self)
   self.mirror = sb2_mirror.newServer({ epoch = "e" .. tostring(self.env.clock()), max_bytes = cfg.mirror_max_bytes,
     max_delta_parts = cfg.mirror_max_delta_parts, max_full_parts = cfg.mirror_max_full_parts, log = self.env.log })
   self.mirror:baseline(sb2_mirror.collect(self.core.universe, self.core.faction, self.events and self.events.log or nil,
-    self.contracts and self.contracts:mirrorEntries(self.core.universe, self.core:day()) or nil))
+    _mirrorExtra(self, self.core)))
   self.mirror_dirty, self.mirror_wait = false, 0
   for id in pairs(self.clients) do
     if _mirrorRegisterClient(self, id) then _mirrorSendFull(self, id) end
@@ -278,6 +290,22 @@ local function _start(self)
       end
     elseif not cok then
       _log(self, "[SB2_UNIVERSE] error: delivery contracts disabled, setup failed: " .. tostring(contracts), "error")
+    end
+  end
+  -- Reputacia (docs/faction-reputation.md): chyba ju iba vypne (ekonomika ide dalej)
+  core.ctx.reputation, self.reputation = nil, nil
+  if type(self.env.make_reputation) == "function" then
+    local rok, rep = pcall(self.env.make_reputation, function() return self.events and self.events.log or nil end,
+      function() return self.contracts end)
+    if rok and rep ~= nil then
+      if rep:init() then
+        self.reputation = rep
+        core.ctx.reputation = rep
+        if self.contracts ~= nil then self.contracts.env.reputation = rep end
+        if self.bounty ~= nil then self.bounty.env.reputation = rep end
+      end
+    elseif not rok then
+      _log(self, "[SB2_UNIVERSE] error: reputation disabled, setup failed: " .. tostring(rep), "error")
     end
   end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
@@ -365,7 +393,8 @@ function UniverseHost:update(dt)
   end
   local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
   local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
-  if core.last_save ~= saved_before or bounty_saved or contracts_saved then sb2_storage.flush(self.env.inner) end
+  local rep_saved = self.reputation ~= nil and self.reputation:save(core:day())
+  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved then sb2_storage.flush(self.env.inner) end
   if self.mirror ~= nil then
     -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
     if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
@@ -385,6 +414,7 @@ function UniverseHost:uninit()
     self.core:flush()
     if self.bounty ~= nil then self.bounty:save(self.core:day()) end
     if self.contracts ~= nil then self.contracts:save(self.core:day()) end
+    if self.reputation ~= nil then self.reputation:save(self.core:day()) end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -567,6 +597,34 @@ local function _contractsChanged(self, flush_core)
 end
 
 -- Public API (stable)
+-- Reputacia (docs/faction-reputation.md 8). Bez nej (vypnuta, poskodeny stav) = chyba s i18n klucom.
+function UniverseHost:reputationMessage(name, args)
+  local M = sb2_host_protocol.UMSG
+  if self.state ~= "running" or self.reputation == nil then
+    return { ok = false, error = sb2_rep_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  local core, h = self.core, self.reputation
+  if name == M.reputation then return h:view(core:day()) end
+  local r
+  if name == M.repHello then
+    r = h:hello(core.universe, core.faction, core:day(), args)
+  elseif name == M.repTrade then
+    r = h:trade(core.universe, core.faction, core:day(), args)
+  else
+    if type(self.env.is_admin_uuid) ~= "function" or not self.env.is_admin_uuid(args.uuids) then
+      _log(self, "[SB2_UNIVERSE] warning: reputation change refused, sender is not a connected admin client", "warn")
+      return { ok = false, reason = "not_admin" }
+    end
+    r = h:admin(core.universe, core.faction, core:day(), args)
+  end
+  if h:save(core:day()) then sb2_storage.flush(self.env.inner) end
+  if h.changed then
+    h.changed = false
+    self.mirror_dirty = true
+  end
+  return r
+end
+
 -- Zmluvy na dodavky (docs/delivery-contracts.md 9.3). Bez nich (vypnute, poskodeny stav) = chyba s i18n klucom.
 function UniverseHost:contractMessage(name, args)
   local M = sb2_host_protocol.UMSG
@@ -574,7 +632,7 @@ function UniverseHost:contractMessage(name, args)
     return { ok = false, error = sb2_contract_host.ERR_UNAVAILABLE, reason = "disabled" }
   end
   local core, h = self.core, self.contracts
-  if name == M.contracts then return h:listReply(core.universe, core:day()) end
+  if name == M.contracts then return h:listReply(core.universe, core:day(), args) end
   if name == M.contractClaim then
     local r = h:claim(args)
     if r.ok then _contractsChanged(self, false) end
@@ -653,6 +711,7 @@ function UniverseHost:advanceDayChecked()
   sb2_storage.flush(self.env.inner)
   if self.bounty ~= nil and self.bounty:save(after) then sb2_storage.flush(self.env.inner) end
   if self.contracts ~= nil and self.contracts:save(after) then sb2_storage.flush(self.env.inner) end
+  if self.reputation ~= nil and self.reputation:save(after) then sb2_storage.flush(self.env.inner) end
   _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
     since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
   self.mirror_dirty, self.mirror_wait = true, 0
@@ -762,6 +821,9 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.contracts or name == M.contractClaim or name == M.contractRelease or name == M.contractDeliver
         or name == M.contractPost then
       return self:contractMessage(name, args)
+    end
+    if name == M.repHello or name == M.repTrade or name == M.reputation or name == M.repAdmin then
+      return self:reputationMessage(name, args)
     end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
@@ -918,6 +980,10 @@ local function engineInit()
             if ok2 and type(icfg) == "table" and type(icfg.config) == "table" then return icfg.config.price end
             return nil
           end })
+      end,
+      make_reputation = function(get_log, get_contracts)
+        return sb2_rep_host.new({ inner = inner, cfg = sb2_rep_config.load(), factions = ctx.factions, tags = ctx.tags,
+          log = engineLog, get_log = get_log, contracts = get_contracts })
       end,
       write_export = type(universe.writeExport) == "function" and function(name, text)
         local path, err = universe.writeExport(name, text)

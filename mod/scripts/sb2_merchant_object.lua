@@ -69,7 +69,9 @@ function onInteraction(args)
     if type(object) == "table" and type(object.name) == "function" then name = object.name() end
     if sb2_merchant_hook.isExcluded(provider.env.cfg.objects.exclude_names, name) then return nil end
     local source = type(args) == "table" and args.sourceId or nil
-    return { action[1], provider:decorate(action[2], "object", name, source) }
+    local trading, refusal = provider:decorate(action[2], "object", name, source)
+    if refusal ~= nil then return { "ShowPopup", refusal } end
+    return { action[1], trading }
   end)
   if not ok then
     sb.logError((("[SB2_MERCHANT] object hook failed, opening FU config: " .. tostring(result)):gsub("%%", "%%%%")))
