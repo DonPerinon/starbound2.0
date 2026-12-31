@@ -101,6 +101,15 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Vlastný sklad / pobočka, NPC predáva za hráča | 03 Player Trade Post | v1.0 | |
 | Spoločná firma co-op skupiny (pokladnica, sklady, zmluvy, kto čo zarobil) | 24 Trading Company | v1.0 | |
 | Diplomatické udalosti s voľbou hráča | 17 Diplomatic Envoy | v1.0 | |
+| Klebety na staniciach: NPC hovoria, čo sa deje v okolí (z denníka) | 23 Sector Chronicle | v0.5 | nápad autora 2026-12-31, malé, nad denníkom |
+| Eskorta konvojov: zákazka doprevadiť konvoj, prepad zdraží tovar | 31 Convoy Escort | v0.5 | nápad autora 2026-12-31, nad konvojmi a zmluvami |
+| Pašovanie a čierny trh: zakázaný tovar, colné kontroly frakcií, blokáda ako príležitosť, čierny trh ovládaný gangom | 32 Smuggling & Black Market | v1.0 | nápad autora 2026-12-31, väzba na 12 clá, 27 gangy |
+| Obchodné trasy vlastnými loďami medzi kolóniami a stanicami | 24 Trading Company / 03 | v1.0 | nápad autora 2026-12-31 |
+| Orbitálne udalosti: SOS signály, vraky s časovým limitom, anomálie ako zákazky a záznamy v denníku | 33 Orbital Events | v1.0 | nápad autora 2026-12-31 |
+| Reštaurácia nad varením FU: NPC kolónie a stanice kupujú jedlá FU, dopyt podľa ekonomiky | 13 Colony Demand (rozšírenie) | v1.0 | nadstavba, varenie ostáva FU |
+| Zajatie živého cieľa bounty (väzenie na stanici, vyššia odmena; zachytenie cez FU) | 25 Bounty (v2) | v1.0+ | nadstavba, nie nové zbrane |
+| Arény a preteky ako udalosti gangov/frakcií so stávkami | 27 / 17 | v2.0 | obsah navyše |
+| Ťažobné plošiny a vlastná stanica | 20 Industrial Chains / nové | v2.0 | |
 | Mapa galaxie s vrstvami (frakcie, konflikty, obchod, ceny) | nová feature, `docs/galaxy-map.md` | v1.0 | veľký cieľ, engine F14+ |
 | Pomenované sektory (vesmír rozdelený na pomenované oblasti, napr. „Apexské pohraničí“, každá s vlastnými frakciami, cenami a nebezpečenstvom; správa pri vstupe; na mape ako územia) | nová feature, stavia na regiónoch vplyvu (FIS), mape galaxie (28) a denníku | v1.0 | dátová vrstva modu, bez zmeny enginu; náhrada za „viac galaxií“, ktoré engine nepozná a neodporúčame ich (2026-12-31) |
 
