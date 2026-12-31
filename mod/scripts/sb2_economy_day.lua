@@ -234,6 +234,7 @@ local function _factionContext(universe, faction_state, day, ctx)
   local stations, presence = {}, {}
   local face = ctx.day_cfg.food_category
   local fids = sb2_util.sortedKeys(faction_state.factions)
+  local shares = sb2_trade_flow.presenceByStation(universe, day, ctx.tfcfg)
   for i = 1, #universe.known_stations do
     local rec = universe.known_stations[i]
     local st = { turnover = rec.turnover or 0 }
@@ -248,9 +249,10 @@ local function _factionContext(universe, faction_state, day, ctx)
     end
     stations[rec.station_id] = st
     local row = nil
+    local share = shares[rec.station_id] or {}
+    sb2_budget.tick()
     for f = 1, #fids do
-      sb2_budget.tick()
-      local p = sb2_trade_flow.tradePresence(universe, fids[f], rec.station_id, day, ctx.tfcfg)
+      local p = share[fids[f]] or 0
       if p > 0 then
         row = row or {}
         row[fids[f]] = p

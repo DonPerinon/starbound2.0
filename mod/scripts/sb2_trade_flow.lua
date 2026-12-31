@@ -352,8 +352,10 @@ end
 
 -- Internal: kandidati itemov kategorie (zoradene podla mena): export_items zdroja,
 -- inak item_overrides z tags configu. Vrati zoznam mien (bez vyberu).
-local function _candidateItems(rec, category, ctx)
+local function _candidateItems(rec, category, ctx, by_category)
   local list = rec.export_items and rec.export_items[category]
+  local from_tags = not (type(list) == "table" and #list > 0)
+  if from_tags and by_category[category] then return by_category[category] end  -- volajuci zoznam nemeni
   local names = {}
   if type(list) == "table" and #list > 0 then
     for i = 1, #list do names[i] = list[i] end
@@ -363,6 +365,7 @@ local function _candidateItems(rec, category, ctx)
     end
   end
   table.sort(names)
+  if from_tags then by_category[category] = names end
   return names
 end
 
@@ -518,7 +521,7 @@ local function _buildRoutes(universe, day, ctx)
   local stations = {}
   for i = 1, #universe.known_stations do stations[#stations + 1] = universe.known_stations[i] end
   table.sort(stations, function(a, b) return a.station_id < b.station_id end)
-  local routes = {}
+  local routes, tag_candidates = {}, {}
   for _, src in ipairs(stations) do
     local exports = {}
     for _, c in ipairs(src.exports or {}) do
@@ -527,7 +530,7 @@ local function _buildRoutes(universe, day, ctx)
     table.sort(exports)
     for _, category in ipairs(exports) do
       sb2_budget.tick()
-      local candidates = _candidateItems(src, category, ctx)
+      local candidates = _candidateItems(src, category, ctx, tag_candidates)
       if #candidates == 0 then
         _log(ctx, "info: " .. src.station_id .. " exports " .. category .. " but no items known, skipped")
       else
@@ -895,6 +898,31 @@ function sb2_trade_flow.tradePresence(universe, faction_id, station_id, day, cfg
     end
   end
   return mine / math.max(1, total)
+end
+
+-- Public API (stable)
+-- To iste co tradePresence pre vsetky stanice a frakcie jednym prechodom konvojov (denny krok:
+-- tradePresence po dvojiciach je O(stanice x frakcie x konvoje)).
+-- Vrati { [station_id] = { [faction_id] = podiel } }, len nenulove podiely.
+function sb2_trade_flow.presenceByStation(universe, day, cfg)
+  _ensure(universe)
+  local total, out = {}, {}
+  for i = 1, #universe.trade_flows do
+    local c = universe.trade_flows[i]
+    if c.status ~= "lost" and c.arrive_day <= day and c.arrive_day > day - cfg.presence_window_days then
+      local sid = c.dest_station
+      total[sid] = (total[sid] or 0) + 1
+      if c.faction ~= nil then
+        local row = out[sid]
+        if row == nil then row = {}; out[sid] = row end
+        row[c.faction] = (row[c.faction] or 0) + 1
+      end
+    end
+  end
+  for sid, row in pairs(out) do
+    for faction_id, mine in pairs(row) do row[faction_id] = mine / total[sid] end
+  end
+  return out
 end
 
 -- Migracia universe v1 -> v2: inbox eventy dostanu eid (poradie: sorted stanice, index),

@@ -203,6 +203,19 @@ t.approx(tf.tradePresence(u, "apex", "B", 103, tfcfg), 1.0, 1e-9, "trade_presenc
 t.approx(tf.tradePresence(u, "floran", "B", 103, tfcfg), 0.0, 1e-9, "other faction has zero presence")
 t.approx(tf.tradePresence(u, "apex", "B", 102, tfcfg), 0.0, 1e-9, "not arrived yet = no presence")
 t.approx(tf.tradePresence(u, "apex", "B", 108, tfcfg), 0.0, 1e-9, "presence window is 5 days")
+do  -- presenceByStation (denny krok) = tradePresence po dvojiciach
+  local same = true
+  for day = 100, 109 do
+    local shares = tf.presenceByStation(u, day, tfcfg)
+    for _, faction in ipairs({ "apex", "floran" }) do
+      for _, sid in ipairs({ "A", "B" }) do
+        local share = (shares[sid] or {})[faction] or 0
+        same = same and share == tf.tradePresence(u, faction, sid, day, tfcfg)
+      end
+    end
+  end
+  t.check(same, "presenceByStation equals tradePresence for every station, faction and day")
+end
 u.trade_flows[1].arrive_day = 103
 tf.refreshConvoys(u, 110, tfcfg)
 t.check(#u.trade_flows == 1 and u.trade_flows[1].status == "arrived", "arrived convoy kept within retention")
