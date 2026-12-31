@@ -136,3 +136,14 @@ Riešenie by bola širšia šablóna tooltipu alebo kratšie názvy; čaká na i
 Neprekladateľné JSON patchom: názov vzácnosti v popise predmetu („Uncommon“, „Rare“…) skladá
 engine (`source/frontend/StarItemTooltip.cpp:87`, `RarityNames.getRight(item->rarity()).titleCase()`
 z `source/game/StarGameTypes.cpp:52`), nie asset; preklad vyžaduje zmenu v engine forku.
+
+## Korektúra popisov objektov FU (2027-01-01)
+
+Otvorené voľby z korektúry `description` / `*Description` priečinkov `themed`, `doorprops`,
+`proppack`, `walldecor`, `food`, `flowerpots`, `produce`, `vanity` a `novakid`:
+
+| EN | Teraz | Voľba / návrh |
+|---|---|---|
+| Weathered (názvy nábytku a prken) | Zvětralá postel / židle / prkna… | „zvětralý“ znie ako skala alebo vyčpaný nápoj; návrh „Omšelý“ alebo „Ošoupaný“ (zmeniť všetky naraz) |
+| Avians (množné číslo) | v tabuľke sa mieša „Aviani“, „Aviáni“ a „Avianové“ | zvoliť jeden tvar (návrh „Aviani“, je najčastejší) a doplniť do glosára |
+| Avesmingo Swirl / Diadia Chunk (príchute zmrzliny v popisoch) | Avesmingový vír / Diodiové kousky | preložené; alternatíva nechať anglické názvy príchutí |
