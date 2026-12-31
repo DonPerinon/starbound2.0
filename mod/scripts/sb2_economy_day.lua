@@ -22,6 +22,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_storage = sb2_load("sb2_storage")
@@ -156,7 +157,8 @@ end
 -- Internal: ctx pre sb2_trade_flow
 local function _tfCtx(ctx, faction_state)
   return { cfg = ctx.tfcfg, tags = ctx.tags, factions = ctx.factions,
-    faction_state = faction_state, log = ctx.log, risk_cfg = ctx.escort_cfg, gang_sources = ctx.gang_sources }
+    faction_state = faction_state, log = ctx.log, risk_cfg = ctx.escort_cfg, gang_sources = ctx.gang_sources,
+    forecast = ctx.forecast }
 end
 
 -- Public API (stable)
@@ -247,6 +249,7 @@ local function _factionContext(universe, faction_state, day, ctx)
     stations[rec.station_id] = st
     local row = nil
     for f = 1, #fids do
+      sb2_budget.tick()
       local p = sb2_trade_flow.tradePresence(universe, fids[f], rec.station_id, day, ctx.tfcfg)
       if p > 0 then
         row = row or {}
@@ -322,6 +325,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     result.lost = result.lost + #lost
     -- dostupnost kazdej znamej stanice (aj nenacitanej): spotreba, vyroba, konvoje, blokady (KI-021)
     sb2_supply.universeDay(universe, faction_state, d, ctx)
+    sb2_budget.tick()
     local first_event_seq = faction_state.next_event_seq or 1
     local fctx = _factionContext(universe, faction_state, d, ctx)
     -- (2) bounty efekty pred FIS (iba pocita CO sa ma stat, faction_state meni vyhradne FIS); chyba bounty ekonomiku nezastavi
@@ -340,6 +344,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       if pok then external = _mergeExternal(external, pres)
       else _log(ctx, "error: player power step (before factions) failed on day " .. d .. ": " .. tostring(pres)) end
     end
+    sb2_budget.tick()
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
@@ -381,6 +386,7 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       if not sok then _log(ctx, "error: event sink failed on day " .. d .. ": " .. tostring(serr)) end
     end
     -- globalny strop inboxov (m4 doc 2.2): jednou za den, zahodene sa pocitaju a loguju
+    sb2_budget.tick()
     result.inbox_dropped = result.inbox_dropped
       + sb2_trade_flow.enforceInboxCap(universe, ctx.day_cfg.max_inbox_total, { log = ctx.log, day = d })
     result.ran = result.ran + 1
@@ -582,7 +588,8 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   -- industrial chains: yesterday's input factors, read BEFORE the day advances (one day of lag per step)
   local chains = ctx.chains or sb2_chains.runtime()
   local chain_prev = market_state.day_index < day and sb2_chains.snapshot(market_state, chains, ctx.ecfg) or nil
-  out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed)
+  out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed,
+    ctx.jitter == false and { jitter = false } or nil)
   if delivery.chain ~= nil then
     -- value, not increment: a repeated delivery is harmless
     market_state.chain_station = sb2_util.deepCopy(delivery.chain)

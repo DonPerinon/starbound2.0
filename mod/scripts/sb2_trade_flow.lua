@@ -20,6 +20,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_prng = sb2_load("sb2_prng")
@@ -311,6 +312,7 @@ function sb2_trade_flow.computeSnapshot(market_state)
   local cfg = sb2_supply.config()
   local snapshot = {}
   for _, name in ipairs(sb2_util.sortedKeys(market_state.items)) do
+    sb2_budget.tick()
     local item = market_state.items[name]
     local category = item.params and item.params.category
     if category and snapshot[category] == nil then
@@ -524,6 +526,7 @@ local function _buildRoutes(universe, day, ctx)
     end
     table.sort(exports)
     for _, category in ipairs(exports) do
+      sb2_budget.tick()
       local candidates = _candidateItems(src, category, ctx)
       if #candidates == 0 then
         _log(ctx, "info: " .. src.station_id .. " exports " .. category .. " but no items known, skipped")
@@ -543,6 +546,7 @@ local function _buildRoutes(universe, day, ctx)
         end)
         for i = 1, math.min(#targets, cfg.max_targets_per_source) do
           local dst, dist = targets[i].rec, targets[i].dist
+          sb2_budget.tick()
           local demand = _demand(dst, category)
           local items = _selectItems(universe, candidates, src.station_id, dst.station_id, category, day, ctx)
           -- remiza: sucin dvoch nezavislych (rozne poradie vstupov) zahriatych vystupov je nelinearny,
@@ -656,10 +660,19 @@ function sb2_trade_flow.resolveArrivals(universe, day, ctx)
   local active = sb2_convoy_risk.active(ctx.risk_cfg)
   local lost, logged_off = {}, false
   for i = 1, #due do
+    sb2_budget.tick()
     local c = due[i]
     local names = sb2_util.sortedKeys(c.items)
     local done = false
-    if not active then
+    if active and ctx.forecast ~= nil then
+      -- predpoved (docs/galactic-almanac.md 3.2): ziadny hod; konvoj "dorazi" a riziko sa iba zaznamena
+      local ok, p, by = pcall(sb2_convoy_risk.odds, universe, c, c.arrive_day, ctx)
+      if ok and p > 0 then
+        local u = ctx.forecast.uncertain
+        u[#u + 1] = { convoy_id = c.id, day = c.arrive_day, p = p, src = by and by.k or nil,
+          loss_magnitude = sb2_convoy_risk.lossMagnitude(ctx.risk_cfg, c.magnitude) }
+      end
+    elseif not active then
       if not logged_off then
         _log(ctx, "info: convoy losses are off, deferred convoys arrive without a roll")
         logged_off = true
@@ -731,6 +744,7 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
   end
   local limit = math.min(sb2_trade_flow.departureLimit(#universe.known_stations, ctx.cfg), room)
   local routes = _buildRoutes(universe, day, ctx)
+  sb2_budget.tick()
   local used_src, used_dst = {}, {}
   for i = 1, #routes do
     if #created >= limit then break end
@@ -738,6 +752,7 @@ function sb2_trade_flow.scheduleDay(universe, day, ctx)
     local sid, did = r.src.station_id, r.dst.station_id
     if not used_src[sid] and not used_dst[did] then
       used_src[sid], used_dst[did] = true, true
+      sb2_budget.tick()
       local convoy = _createConvoy(universe, r, day, ctx)
       created[#created + 1] = convoy
       if convoy.blocked_by then delayed[#delayed + 1] = convoy end

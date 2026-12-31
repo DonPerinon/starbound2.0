@@ -17,6 +17,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_pricing = sb2_load("sb2_pricing")
@@ -347,6 +348,7 @@ function sb2_chains.snapshot(state, chains, ecfg)
   local tags = sb2_config.load(sb2_chains.TAGS_PATH)
   local out = {}
   for name, edge in pairs(chains.data.edges) do
+    sb2_budget.tick()
     if state.items[name] ~= nil then
       for i = 1, #edge["in"] do
         local input = edge["in"][i][1]
@@ -414,13 +416,17 @@ function sb2_chains.apply(state, chains, ecfg, prev, recompute)
     if depth[a] ~= depth[b] then return depth[a] < depth[b] end
     return a < b
   end)
-  for name in pairs(dirty) do recompute(name) end
+  for name in pairs(dirty) do
+    sb2_budget.tick()
+    recompute(name)
+  end
   if #order == 0 then return 0 end
   local rules = chains.rules
   local tags = sb2_config.load(sb2_chains.TAGS_PATH)
   local exports = state.chain_station and state.chain_station.exports
   local applied = 0
   for i = 1, #order do
+    sb2_budget.tick()
     local name = order[i]
     local edge, item = edges[name], state.items[name]
     local sum, main, main_size = 0, nil, 0

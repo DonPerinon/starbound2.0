@@ -540,10 +540,22 @@ Fáza A je užitočná aj bez B: hráč vidí konvoje, nedostatky a politiku tri
 
 ## Status
 
-- **Verzia**: v0 (draft, 15 otvorených otázok s navrhnutými odpoveďami)
+- **Verzia**: v1 (otázky 1-15 prijaté 2026-12-31)
 - **Dátum**: 2026-12-31
-- **Fáza**: návrh, bez kódu
-- **Cieľová release**: v0.5 (A0, A, B), v0.5+ (C), v1.0 (D)
-- **Závislosti**: universe host F2, trade flow (vrátane odloženého príchodu), `sb2_supply`, FIS, `sb2_convoy_risk` (eskorta fáza A), price history (graf), terminál; voliteľne zrkadlo F4 (obmedzený výhľad), industrial chains (20), F15, klebety (23), intel (22), F38
-- **Predpoklady na overenie v hre**: P1 cena kópie universe stavu a jedného tieňového dňa na reálnom save (A0); P2 veľkosť odpovede `getForecastInputs` cez entity message (~40 KB) prejde bez orezania; P3 nová záložka sa zmestí do riadku záložiek vedľa Obnoviť/Jazyk
-- **Súvisiace docs**: `docs/roadmap.md` (15), `docs/planned-features-analysis.md`, `docs/economy-system.md`, `docs/trade-flow-v01.md`, `docs/influence-system.md`, `docs/convoy-escort.md`, `docs/delivery-contracts.md`, `docs/price-history.md`, `docs/industrial-chains.md`, `docs/terminal-ui.md`, `docs/coop-mirror.md`, `docs/engine-fork.md`
+- **Fáza**: A a B implementované (tieňový job, `UMSG.almanac`, záložka Výhľad, ceny s pásmom); in-game test zatiaľ neprebehol
+
+### Odchýlky implementácie
+
+- 3.3 / 6.5: namiesto novej `projectItem` klient púšťa skutočný `sb2_economy_day.stationStepWorld` na kópii market stavu, jeden deň za frame, s `ctx.jitter = false` a bez udalostí denníka. Parita s reálnym krokom je tým daná; test ju overuje.
+- Validácia configu je v `sb2_almanac` (bez samostatného modulu). Prahy nedostatku a prebytku sa čítajú z event log a contracts configu.
+- Záložka má id `tabAlmanac`, popisky `tabs.almanac`. Prepínače Graf / Územie / + Test sa presunuli do hlavičky okna, aby sa zmestila šiesta záložka.
+- Výkon (7): tieňový job beží ako coroutine krájaná cez `sb2_budget` (`slice_ms`, predvolene 1 ms; bez `os.clock` strop `slice_units`), jeden rez na tik hosta; `sb2_budget.tick()` je v živom kroku no-op. Cenová projekcia na klientovi sa krája rovnako, zoznam sa plní po 20 riadkov. Zmena stavu počas kopírovania job reštartuje (najviac 3x), skutočný deň ho zahodí. F38 netreba.
+- Istota je slovom v zátvorke na konci riadku, bez vlastnej farby.
+
+### Odložené
+
+- 8.2 predĺženie grafu v Trhu o 3 dni (stred, pásmo, značky).
+- Otázka 12: obmedzený výhľad zo zrkadla bez universe hosta (teraz iba prázdny stav s vysvetlením).
+- Preklik z riadku konvoja na záložku Konvoje a kartu eskorty; riadok o plnom plánovači.
+- Fázy C a D. Kroky firmy (Player Power) sa v tieni nesimulujú (`ctx.power = nil`), upozorňuje na to pätička.
+- Gang zdržanie konvoja; runtime kontrolný súčet tieňa (izoláciu stráži test).

@@ -62,6 +62,7 @@ local sb2_company_host = sb2_load("sb2_company_host")
 local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_power_host = sb2_load("sb2_power_host")
 local sb2_power_config = sb2_load("sb2_power_config")
+local sb2_almanac_service = sb2_load("sb2_almanac_service")
 
 local sb2_universe_host = {}
 
@@ -360,6 +361,13 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: player power disabled, setup failed: " .. tostring(power), "error")
     end
   end
+  -- Galakticky almanach (docs/galactic-almanac.md): iba citanie, chyba ho iba vypne
+  self.almanac = nil
+  local aok, almanac = pcall(sb2_almanac_service.new, { log = self.env.log, now = self.env.clock,
+    clock = (type(os) == "table" and type(os.clock) == "function") and os.clock or nil,
+    contracts = function() return self.contracts end })
+  if aok then self.almanac = almanac
+  else _log(self, "[SB2_UNIVERSE] error: almanac disabled, setup failed: " .. tostring(almanac), "error") end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
@@ -455,6 +463,7 @@ function UniverseHost:update(dt)
   end
   -- firma: praca iba pri novom dni (pozvanky, lehoty byvalych clenov); zapis si riesi sama
   if self.company ~= nil then self.company:tick(core:day()) end
+  if self.almanac ~= nil then self.almanac:tick(core) end
   if self.mirror ~= nil then
     -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
     if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
@@ -930,6 +939,7 @@ function UniverseHost:diagStatus()
     if cok then ev.count = n end
     info.events = ev
   end
+  if self.almanac ~= nil then info.almanac = self.almanac:diagInfo() end
   return info
 end
 
@@ -981,9 +991,26 @@ function UniverseHost:diag(args)
   return reply
 end
 
+-- Internal: spravy, ktore menia stav, z ktoreho sa pocita predpoved (almanach si ju pri dalsej poziadavke prepocita)
+local function _almanacDirty(name, reply)
+  local M = sb2_host_protocol.UMSG
+  if type(reply) ~= "table" or reply.ok ~= true then return false end
+  if name == M.register then return reply.new == true end
+  if name == M.relayCommit then return reply.committed == true end
+  return name == M.bountyReport or name == M.contractDeliver or name == M.contractPost or name == M.powerInvest
+    or name == M.repAdmin
+end
+
 -- Public API (stable)
 -- Dispatcher sprav (UMSG). Chyba v handleri sa vrati ako { ok = false } (server nespadne).
 function UniverseHost:handleMessage(name, args, caller_id)
+  local reply = self:dispatchMessage(name, args, caller_id)
+  if self.almanac ~= nil and _almanacDirty(name, reply) then self.almanac:bump() end
+  return reply
+end
+
+-- Internal: jedna sprava (chyby zachytene)
+function UniverseHost:dispatchMessage(name, args, caller_id)
   local M = sb2_host_protocol.UMSG
   args = args or {}
   local ok, reply = pcall(function()
@@ -1019,6 +1046,10 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if company_message ~= nil then return self:companyMessage(company_message, args, caller_id) end
     if name == M.powerStatus or name == M.powerInvest then return self:powerMessage(name, args, caller_id) end
     if name == M.factions then return self.core:factionsView() end
+    if name == M.almanac then
+      if self.state ~= "running" or self.almanac == nil then return { ok = false, reason = "disabled" } end
+      return self.almanac:request(self.core, args)
+    end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
       local r = self.core:relayCommit(args)

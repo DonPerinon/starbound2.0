@@ -17,6 +17,7 @@ local function sb2_load(name)
   return _G[name]
 end
 
+local sb2_budget = sb2_load("sb2_budget")
 local sb2_util = sb2_load("sb2_util")
 local sb2_pricing = sb2_load("sb2_pricing")
 local sb2_prng = sb2_load("sb2_prng")
@@ -172,6 +173,7 @@ end
 function sb2_market_state.recomputeAll(state, cfg, context)
   local names = sb2_util.sortedKeys(state.items)
   for i = 1, #names do
+    sb2_budget.tick()
     sb2_market_state.recomputeItem(state, names[i], cfg, context)
   end
 end
@@ -179,6 +181,7 @@ end
 -- Public API (stable)
 -- Zapise aktualne ceny ako cenu dna state.day_index do historie (upsert, docs/price-history.md 1).
 function sb2_market_state.recordHistory(state)
+  sb2_budget.tick()
   local prices = {}
   for name, item in pairs(state.items) do prices[name] = item.last_final_price end
   sb2_price_history.record(state.history, state.day_index, prices)
@@ -416,6 +419,7 @@ end
 function sb2_market_state.applyPendingEvents(state, day)
   local remaining = {}
   for i = 1, #state.pending_events do
+    sb2_budget.tick()
     local event = state.pending_events[i]
     if event.day <= day then
       _applyEvent(state, event)
@@ -466,10 +470,20 @@ local function _applyJitter(state, world_seed, cfg)
   return chosen
 end
 
+-- Internal: jitter dna; opts.jitter == false (predpoved, docs/galactic-almanac.md 3.3) = vsetky 0 bez hodu
+local function _jitterStep(state, world_seed, cfg, opts)
+  if opts ~= nil and opts.jitter == false then
+    for _, item in pairs(state.items) do item.jitter = 0.0 end
+  else
+    _applyJitter(state, world_seed, cfg)
+  end
+end
+
 -- Public API (stable)
 -- Jeden sb2_economy_day tick (2.1): day_index +1, reset denneho obratu a
 -- hracskeho tlaku, decay, jitter, pending events, recompute.
-function sb2_market_state.dayTick(state, cfg, world_seed)
+-- opts (volitelne): { jitter = false } iba pre predpoved.
+function sb2_market_state.dayTick(state, cfg, world_seed, opts)
   state.day_index = state.day_index + 1
   local names = sb2_util.sortedKeys(state.items)
   for i = 1, #names do
@@ -479,9 +493,10 @@ function sb2_market_state.dayTick(state, cfg, world_seed)
     item.player_pressure = 0.0
     _resetPlayer(item)
     _decayItem(item, state.day_index, 1, cfg)
+    sb2_budget.tick()
   end
   if state.supply ~= nil then sb2_supply.rollDay(state, 1, sb2_supply.config()) end
-  _applyJitter(state, world_seed, cfg)
+  _jitterStep(state, world_seed, cfg, opts)
   sb2_market_state.applyPendingEvents(state, state.day_index)
   sb2_market_state.recomputeAll(state, cfg)
   sb2_market_state.recordHistory(state)
@@ -490,12 +505,12 @@ end
 -- Public API (stable)
 -- Catch-up po neaktivite (6.1): do inactivity_threshold_days tikaj po dnoch,
 -- nad prah aplikuj decay v jednom batchi. Vrati pocet dobehnutych dni.
-function sb2_market_state.advanceTo(state, target_day, cfg, world_seed)
+function sb2_market_state.advanceTo(state, target_day, cfg, world_seed, opts)
   local elapsed = target_day - state.day_index
   if elapsed <= 0 then return 0 end
   if elapsed <= cfg.inactivity_threshold_days then
     for _ = 1, elapsed do
-      sb2_market_state.dayTick(state, cfg, world_seed)
+      sb2_market_state.dayTick(state, cfg, world_seed, opts)
     end
     return elapsed
   end
@@ -509,9 +524,10 @@ function sb2_market_state.advanceTo(state, target_day, cfg, world_seed)
     item.player_pressure = 0.0
     _resetPlayer(item)
     _decayItem(item, state.day_index, elapsed, cfg)
+    sb2_budget.tick()
   end
   if state.supply ~= nil then sb2_supply.rollDay(state, elapsed, sb2_supply.config()) end
-  _applyJitter(state, world_seed, cfg)
+  _jitterStep(state, world_seed, cfg, opts)
   sb2_market_state.applyPendingEvents(state, state.day_index)
   sb2_market_state.recomputeAll(state, cfg)
   sb2_market_state.recordHistory(state)
