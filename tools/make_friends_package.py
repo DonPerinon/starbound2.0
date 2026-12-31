@@ -539,7 +539,9 @@ def stage_mods(stage_dir):
     data = [n for n in os.listdir(os.path.join(fu_cs, "sb2_fu_cs_strings")) if n.startswith("translations")]
     if not data:
         fail("table build wrote no sb2_fu_cs_strings/translations*.json")
-    leftover = [os.path.join(b, n) for b, _, ns in os.walk(fu_cs) for n in ns if n.endswith(".patch")]
+    # hand-maintained patches that belong to the onLoad variant too (engine strings, docs: mod_fu_cs/README.md)
+    HAND_PATCHES = {"sb2_strings.config.patch"}
+    leftover = [os.path.join(b, n) for b, _, ns in os.walk(fu_cs) for n in ns if n.endswith(".patch") and n not in HAND_PATCHES]
     if leftover:
         fail("table build left %d .patch files (e.g. %s); the package must be the onLoad variant"
              % (len(leftover), leftover[0]))
