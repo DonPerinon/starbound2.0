@@ -136,6 +136,7 @@ Každý netriviálny systém má design doc v `docs/` skôr ako vznikne Lua kód
 - `docs/trade-flow-v01.md` – sub-design NPC konvojov: scheduler, inbox pre nenačítané svety, znamienko
 - `docs/fu-translation-cs.md` – companion mod s českým prekladom FU: workflow, fázy T0–T3
 - `docs/local-testing.md` – in-game testy M0/M3 a extrakcia FU cez `tools/local_dev.py`
+- `docs/diagnostics.md` – chat príkaz `/sb2` (status, station, price, trades, day, export) a export kroniky (fork F9)
 - `docs/bounty-integration.md` – feature 25: vanilla/FU bounty ako udalosti galaxie, frakčné zákazky na nástenke (v0.5), wanted ciele (v1.0), ciele s pamäťou (v2.0+)
 - `docs/event-log.md` – Galaxy Event Log (`sb2_event_log`, v0.5 jadro pre 02, 18, 23, 25): append-only denník udalostí s príčinami, rozpočet 256 KiB v mod storage, mirror tail, i18n kľúče
 - `docs/MODDING.md` – API pre tretie strany (v0.5+)

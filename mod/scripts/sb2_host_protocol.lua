@@ -78,6 +78,19 @@ sb2_host_protocol.UMSG = {
   -- | { ok = false, reason = not_admin|host_<state> }; jeden ekonomicky den hned, rovnaka cesta ako planovany krok
   advanceDay = "sb2.universe.advanceDay",
 }
+
+-- Lokalne spravy universe hosta (iba zo serverovych skriptov, handler odmietne spravu od klienta). Nie su v UMSG,
+-- lebo UMSG handlery su dostupne aj klientom (sendServerUniverseMessage).
+-- diag { sub = status|day|export, lang, admin } -> string (hotova odpoved /sb2 z command processora, sb2_commands)
+sb2_host_protocol.LOCAL_UMSG = {
+  diag = "sb2.universe.diag",
+}
+
+-- Spravy world skriptov (universe.sendWorldMessage na svet hraca). diag { sub = station|price|trades, item?, n?, lang }
+-- -> string (sb2_world_diag)
+sb2_host_protocol.WMSG = {
+  diag = "sb2.world.diag",
+}
 -- Co-op zrkadlenie (F4, sb2_mirror): server -> klient cez universe.broadcast / sendToClient.
 -- Prefix `sb2.mirror.` (aby sa nezrazili s vstavanymi spravami hraca); sprava nema odpoved.
 --   full   { v, epoch, seq, kind="full", day, part, parts, more, set = {kluc = hodnota}, truncated? }

@@ -2,5 +2,9 @@
   [
     { "op": "test", "path": "/scriptContexts" },
     { "op": "add", "path": "/scriptContexts/sb2_universe", "value": ["/scripts/sb2_universe_main.lua"] }
+  ],
+  [
+    { "op": "test", "path": "/commandProcessorScripts" },
+    { "op": "add", "path": "/commandProcessorScripts/-", "value": "/scripts/sb2_commands.lua" }
   ]
 ]

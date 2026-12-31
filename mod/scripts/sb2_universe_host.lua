@@ -21,6 +21,8 @@
 -- Galaxy Event Log (docs/event-log.md): host je jediny zapisovatel; env.make_events(universe_uid) -> emitter|nil
 -- (engine glue ho sklada nad vlastnym 4 MiB storage mod_history alebo nad spolocnym). Sprava
 -- sb2.universe.eventLog cita dennik, sb2.universe.eventLogReset (admin) ho zalohuje a zacne novy.
+-- Diagnostika `/sb2` (docs/diagnostics.md): lokalna sprava sb2.universe.diag z command processora (sb2_commands)
+-- vracia hotovy text (status, day, export); export kroniky ide cez universe.writeExport (fork F9).
 -- Used by: OpenStarbound UniverseServer (init/update/uninit/acceptConnection/doDisconnection)
 -- Performance: update() bez prace = jedno os.time() a porovnanie; ziadny prechod stanic per tick
 -- Lua 5.1 striktne.
@@ -47,6 +49,8 @@ local sb2_boss_registry = sb2_load("sb2_boss_registry")
 local sb2_boss_death = sb2_load("sb2_boss_death")
 local sb2_bounty_host = sb2_load("sb2_bounty_host")
 local sb2_bounty_config = sb2_load("sb2_bounty_config")
+local sb2_diag = sb2_load("sb2_diag")
+local sb2_i18n = sb2_load("sb2_i18n")
 
 local sb2_universe_host = {}
 
@@ -106,7 +110,8 @@ local function _log(self, msg, level) self.env.log(msg, level) end
 --         nad inner, ctx = sb2_economy_day context, cfg = sb2_host_protocol config,
 --         log(msg, level), make_seed(), make_uid(), clock() -> sekundy (os.time), set_update_delta(n)|nil,
 --         await_migration = bool (bez stavu cakaj cfg.migration_grace_seconds na migraciu),
---         is_admin_uuid(uuids) -> bool (kto smie migrovat; bez neho sa migracia odmietne) }
+--         is_admin_uuid(uuids) -> bool (kto smie migrovat; bez neho sa migracia odmietne),
+--         write_export(name, text) -> path | nil, err (universe.writeExport, fork F9; bez neho /sb2 export hlasi nepodporu) }
 function sb2_universe_host.new(env)
   sb2_util.require(type(env) == "table", "universe host: env required")
   for _, name in ipairs({ "inner", "backend", "ctx", "cfg" }) do
@@ -559,6 +564,12 @@ function UniverseHost:advanceDay(args)
     _log(self, "[SB2_UNIVERSE] warning: advance day refused, sender is not a connected admin client", "warn")
     return { ok = false, reason = "not_admin" }
   end
+  return self:advanceDayChecked()
+end
+
+-- Internal: jeden den po overeni admina (advanceDay z terminalu, /sb2 day z command processora)
+function UniverseHost:advanceDayChecked()
+  if self.state ~= "running" then return { ok = false, reason = "host_" .. tostring(self.state) } end
   local before, after = self.core:advanceDay()
   if before == nil then
     _log(self, "[SB2_UNIVERSE] error: admin advance day failed: " .. tostring(after), "error")
@@ -572,6 +583,85 @@ function UniverseHost:advanceDay(args)
     since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
   self.mirror_dirty, self.mirror_wait = true, 0
   return { ok = true, day_before = before, day = after }
+end
+
+-- Internal: preklad pre odpoved /sb2 v jazyku volajuceho (nepodporovany = default jazyk)
+local function _diagTranslate(lang)
+  sb2_i18n.load(type(lang) == "string" and lang or nil)
+  return sb2_i18n.t
+end
+
+-- Public API (stable)
+-- Data pre /sb2 status (vsetky casti volitelne: host bez stavu ma iba host_state).
+function UniverseHost:diagStatus()
+  local info = { host_state = self.state, clients = self.client_count }
+  local u = self.core.universe
+  if u ~= nil then
+    info.day, info.backend, info.uid = self.core:day(), u.backend, u.universe_id
+    info.stations = type(u.known_stations) == "table" and #u.known_stations or nil
+  end
+  if type(self.env.inner.usage) == "function" then
+    local ok, usage = pcall(self.env.inner.usage)
+    if ok and type(usage) == "table" then info.storage = usage end
+  end
+  if self.events ~= nil and self.events.log ~= nil then
+    local L = self.events.log
+    local ev = { state = L.state, reason = L.reason, mode = L.mode, count = 0 }
+    local ok, st = pcall(function() return L:stats() end)
+    if ok and type(st) == "table" then ev.bytes = st.bytes end
+    local cok, n = pcall(function() return L:count() end)
+    if cok then ev.count = n end
+    info.events = ev
+  end
+  return info
+end
+
+-- Public API (stable)
+-- Cely dennik do textoveho suboru (universe.writeExport, fork F9). Vrati hotovy text odpovede.
+function UniverseHost:diagExport(T, lang)
+  if self.state ~= "running" then return T("diag.error.noHost", tostring(self.state)) end
+  if self.events == nil or self.events.log == nil or not self.events.log:isEnabled() then return T("diag.export.noLog") end
+  if type(self.env.write_export) ~= "function" then return T("diag.export.unsupported") end
+  local L = self.events.log
+  local records, info = sb2_diag.collectRecords(function(filter) return L:query(filter) end, L.cfg.query_max, 100000)
+  local resolvers = { lang = function(key) return T(key) end }
+  local function formatArgs(rec) return sb2_event_log.formatArgs(L.types, rec, resolvers) end
+  local day = self.core:day()
+  local uid = self.core.universe.universe_id
+  local text = sb2_diag.exportText(records, { uid = uid, log_uid = L:logUid(), day = day, lang = lang,
+    damaged = info.damaged, truncated = info.truncated }, T, formatArgs)
+  local ok, path, err = pcall(self.env.write_export, sb2_diag.exportName(uid, day), text)
+  if not ok then path, err = nil, path end
+  if path ~= nil then
+    _log(self, "[SB2_UNIVERSE] chronicle exported: " .. #records .. " records, " .. #text .. " bytes -> " .. tostring(path), "info")
+  else
+    _log(self, "[SB2_UNIVERSE] error: chronicle export failed: " .. tostring(err), "error")
+  end
+  return sb2_diag.exportReply(path, err, #records, T)
+end
+
+-- Public API (stable)
+-- Lokalna sprava sb2.universe.diag z command processora (sb2_commands; admin overil command processor cez
+-- CommandProcessor.adminCheck, sprava je iba lokalna). args = { sub = status|day|export, lang, admin }.
+-- Vrati vzdy string (odpoved do chatu); chyba sa nikdy nepropaguje do servera.
+function UniverseHost:diag(args)
+  args = type(args) == "table" and args or {}
+  local lang = args.lang
+  local okT, T = pcall(_diagTranslate, lang)
+  if not okT then return "sb2 diag: language packs failed to load: " .. tostring(T) end
+  local ok, reply = pcall(function()
+    local sub = args.sub
+    if sub == "status" then return sb2_diag.status(self:diagStatus(), T) end
+    if sb2_diag.ADMIN[sub] and args.admin ~= true then return T("diag.error.notAdmin", tostring(sub)) end
+    if sub == "day" then return sb2_diag.dayReply(self:advanceDayChecked(), T) end
+    if sub == "export" then return self:diagExport(T, sb2_i18n.getLanguage()) end
+    return T("diag.error.unknownSub", tostring(sub))
+  end)
+  if not ok then
+    _log(self, "[SB2_UNIVERSE] /sb2 " .. tostring(args.sub) .. " failed: " .. tostring(reply), "error")
+    return "sb2 diag error: " .. tostring(reply)
+  end
+  return reply
 end
 
 -- Public API (stable)
@@ -655,6 +745,12 @@ local function engineSetHandlers()
       return { ok = false, reason = "host_failed" }
     end)
   end
+  -- /sb2 z command processora: iba lokalne spravy (klient ju poslat nemoze, admin overil command processor)
+  message.setHandler(sb2_host_protocol.LOCAL_UMSG.diag, function(_, is_local, args)
+    if is_local ~= true then return "sb2 diag: local message only" end
+    if instance ~= nil then return instance:diag(args) end
+    return "sb2 diag: economy host failed to start this session, see starbound.log"
+  end)
 end
 
 -- Internal: F4 sietove API (OpenStarbound); nil = bez zrkadla (vanilla / stary engine)
@@ -734,6 +830,10 @@ local function engineInit()
         local bcfg = sb2_bounty_config.load()
         return sb2_bounty_host.new({ inner = inner, cfg = bcfg, fcfg = ctx.factions, log = engineLog, get_log = get_log })
       end,
+      write_export = type(universe.writeExport) == "function" and function(name, text)
+        local path, err = universe.writeExport(name, text)
+        return path, err
+      end or nil,
       make_seed = function() return sb.makeUuid() end,
       make_uid = function() return string.sub(sb.makeUuid(), 1, cfg.universe_id_length) end,
       clock = function()

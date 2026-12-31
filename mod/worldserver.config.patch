@@ -1,6 +1,7 @@
 [
   [
     { "op": "test", "path": "/scriptContexts" },
-    { "op": "add", "path": "/scriptContexts/sb2_world_deaths", "value": ["/scripts/sb2_world_deaths_main.lua"] }
+    { "op": "add", "path": "/scriptContexts/sb2_world_deaths", "value": ["/scripts/sb2_world_deaths_main.lua"] },
+    { "op": "add", "path": "/scriptContexts/sb2_world_diag", "value": ["/scripts/sb2_world_diag_main.lua"] }
   ]
 ]
