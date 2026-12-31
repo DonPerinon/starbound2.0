@@ -6,5 +6,13 @@
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_ironbeacon" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_inactiverobot" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_decoyprincess" } },
-  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_grid_monitor" } }
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_grid_monitor" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_t1" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_t2" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_t3" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_fluid_tank" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_port" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_outlet" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_valve" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_field_generator" } }
 ]
