@@ -3,3 +3,4 @@ __pycache__/
 mod_fu_cs/**/*.patch
 mod_fu_cs/.generated_by_sb2_fu_i18n
 dist/
+!mod_fu_cs/sb2_strings.config.patch

@@ -104,3 +104,10 @@ po pixeloch (rovnaké farby, čiarka nad É v svetlom pruhu). Prepisuje vanilla 
 iná hodnota = varovanie v logu a angličtina. Zmena platí po reštarte hry. Na našom forku je v Options menu tlačidlo
 „Jazyk“/„Language“ (pane `interface/sb2_fu_cs_language/`, ručne udržiavaný, `build_patches.py` ho nemaže). Patch build
 nastavenie ignoruje. Podrobnosti: `docs/fu-translation-cs.md` 9.2.
+
+## Ručne udržiavané: texty z enginu forku (`sb2_strings.config.patch`)
+
+Engine forku (OpenStarbound PR #8) berie 25 textov, ktoré boli napevno v C++ (rarita v tooltipe, 1/2-ruční,
+chyby pripojenia, záložky...), z `/sb2_strings.config`. Český preklad je v `sb2_strings.config.patch` (RFC 6902
+`replace`, zástupné značky `<slots>`, `<page>` atď. ostávajú). Na engine bez tejto zmeny sa patch ticho preskočí,
+lebo cieľový súbor neexistuje. Nie je generovaný, `build_patches.py` ho nemaže.
