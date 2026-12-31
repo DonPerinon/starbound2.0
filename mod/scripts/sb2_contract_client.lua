@@ -92,7 +92,7 @@ local function _onClaim(self, p)
   st.outbox[#st.outbox + 1] = { claim_id = p.claim_id, contract_id = p.contract.id, item = p.contract.item,
     granted = r.granted, unit_reward = r.unit_reward, who = p.who, tries = 0 }
   _save(self, st)
-  local ok, consumed = pcall(self.env.player.consumeItem, { name = p.contract.item, count = r.granted }, false, true)
+  local ok, consumed = pcall(self.env.player.consumeItem, { name = p.contract.item, count = r.granted }, false, false)  -- exactMatch=false
   if not ok or not consumed then
     table.remove(st.outbox, _index(st, p.claim_id))
     _save(self, st)

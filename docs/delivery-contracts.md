@@ -562,7 +562,7 @@ Kód: `mod/configs/sb2_contracts.config`, `mod/scripts/sb2_contract_{config,stat
 | 8 | `contract.why` klik otvorí Deník | nie je | menší rez |
 | 9 | okamžité relay hello po dodaní (4.3 krok 12) | nie je, cena sa prejaví pri ďalšom hello (do 30 s) | menší rez |
 | 10 | `contractQuote` | nie je | otázka 2: stačí skrytie itemu |
-| 11 | dedupe `claim_id` + `report_id`, kruh 512 | dedupe podľa `claim_id` (report_id = uuid:claim_id, teda to isté), kruh 256 s výplatou | strop 64 KiB |
+| 11 | dedupe `claim_id` + `report_id`, kruh 512 | dedupe podľa `claim_id` (report_id = uuid:claim_id, teda to isté), kruh 256 s výplatou; navyše každá zmluva drží `delivered` (claim_id → výplata, max `limits.delivered_per_contract` = 64 vrátane aktívnych claimov, potom `nothing_left`), maže sa so zmluvou | strop 64 KiB; neskorý retry po pretočení kruhu sa nezaúčtuje druhýkrát |
 | 12 | obchodník item vždy skryje | ak by ponuka ostala prázdna, neskryje nič | engine nemusí zniesť prázdny zoznam |
 
 Stanica sa po vypísaní alebo dokončení zmluvy dozvie nový `contract_watch` cez `known_stations[].contract_rev` / `contract_ack` (doručenie aj bez inbox eventov).

@@ -38,7 +38,7 @@ function sb2_contract_config.validate(cfg)
   sb2_util.require(type(cfg) == "table" and cfg.schema_version == 1, "contracts config: schema_version must be 1")
   sb2_util.require(type(cfg.enabled) == "boolean", "contracts config: 'enabled' must be a boolean")
   local limits = _obj(cfg, "limits", "")
-  for _, n in ipairs({ "max_open_total", "max_open_per_station", "state_max_bytes", "delivered_ring" }) do
+  for _, n in ipairs({ "max_open_total", "max_open_per_station", "state_max_bytes", "delivered_ring", "delivered_per_contract" }) do
     _num(limits, n, 1, "limits.")
   end
   _num(limits, "cooldown_days", 0, "limits.")

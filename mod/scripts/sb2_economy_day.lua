@@ -451,7 +451,8 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     if wok then contracts_open = watch else _log(ctx, "error: contract watch failed for " .. station_id .. ": " .. tostring(watch)) end
   end
   return {
-    contracts_open = contracts_open, contract_rev = contracts_open ~= nil and rec.contract_rev or nil,
+    -- contract_rev ide vzdy (aj pri vypnutych zmluvach bez zoznamu), inak by ack nedobehol a host dorucoval dokola
+    contracts_open = contracts_open, contract_rev = rec.contract_rev,
     delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
     trade_events = _convoyReasons(universe, _eventsByEid(universe.station_inbox[station_id], trade_eids)),
     hook_events = _eventsByEid(universe.station_event_inbox[station_id], hook_eids),
@@ -541,8 +542,8 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   if delivery.contracts_open ~= nil then
     -- hodnota, nie prirastok: opakovane dorucenie je neskodne
     out.watch_changed = sb2_market_state.setContractWatch(market_state, delivery.contracts_open) or nil
-    out.contract_rev = delivery.contract_rev
   end
+  out.contract_rev = delivery.contract_rev
   local mods = delivery.faction_mods or {}
   for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
   sb2_market_state.applyPendingEvents(market_state, day)

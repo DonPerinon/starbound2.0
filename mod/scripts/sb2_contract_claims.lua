@@ -35,9 +35,15 @@ local function _player(p)
   return { name = name, uuid = uuid }
 end
 
+-- Vrati { payout, contract_id? }: globalny kruh, potom zoznamy zmluv (prezije pretocenie kruhu)
 local function _delivered(state, claim_id)
   for i = #state.delivered_ring, 1, -1 do
-    if state.delivered_ring[i].id == claim_id then return state.delivered_ring[i] end
+    if state.delivered_ring[i].id == claim_id then return { payout = state.delivered_ring[i].payout } end
+  end
+  for contract_id, c in pairs(state.contracts) do
+    if c.delivered ~= nil and c.delivered[claim_id] ~= nil then
+      return { payout = c.delivered[claim_id], contract_id = contract_id }
+    end
   end
   return nil
 end
@@ -74,6 +80,12 @@ function sb2_contract_claims.claim(state, cfg, args, now)
     if cl.uuid == player.uuid then mine = mine + 1 end
   end
   if mine >= cfg.claims.max_open_per_player then return { ok = false, reason = "claim_limit" } end
+  -- kazdy claim musi mat miesto v zozname dorucenych zmluvy (inak by sa dedupe po pretoceni kruhu stratil)
+  local slots = sb2_util.count(c.delivered or {})
+  for _, cl in pairs(state.claims) do
+    if cl.contract_id == c.id then slots = slots + 1 end
+  end
+  if slots >= cfg.limits.delivered_per_contract then return { ok = false, reason = "nothing_left" } end
   local free = c.remaining - sb2_contract_state.reserved(state, c.id)
   local granted = math.floor(math.min(args.count, free, cfg.claims.max_units_per_claim))
   if granted < 1 then return { ok = false, reason = "nothing_left" } end
@@ -102,7 +114,9 @@ function sb2_contract_claims.deliver(state, cfg, args, day)
   local c = state.contracts[args.contract_id]
   local done = _delivered(state, args.claim_id)
   if done ~= nil then
-    return { ok = true, result = "duplicate", payout = done.payout, remaining = c and c.remaining or 0 }
+    -- nic sa nezauctuje; vyplata sa iba zopakuje (klient plati raz podla outboxu, odpoved sa mohla stratit)
+    local dc = done.contract_id and state.contracts[done.contract_id] or c
+    return { ok = true, result = "duplicate", payout = done.payout, remaining = dc and dc.remaining or 0 }
   end
   local claim = state.claims[args.claim_id]
   local count = claim and claim.granted or math.min(args.count, cfg.claims.max_units_per_claim)
@@ -117,6 +131,8 @@ function sb2_contract_claims.deliver(state, cfg, args, day)
   state.stats.paid_total = state.stats.paid_total + payout
   local info = { contract = c, count = count, player = player.name, payout = payout }
   if c == nil then return { ok = true, result = "accepted", payout = payout, remaining = 0 }, info end
+  c.delivered = c.delivered or {}
+  if sb2_util.count(c.delivered) < cfg.limits.delivered_per_contract then c.delivered[args.claim_id] = payout end
   c.overfill = c.overfill + math.max(0, count - math.max(0, c.remaining))
   c.remaining = math.max(0, c.remaining - count)
   c.contributions[player.name] = (c.contributions[player.name] or 0) + count
