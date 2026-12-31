@@ -349,6 +349,15 @@ function sb2_market_state.hiddenItems(state, day)
   return out
 end
 
+-- Public API (stable): pocet otvorenych (neexpirovanych) zmluv stanice podla contract_watch
+function sb2_market_state.openContracts(state, day)
+  local n = 0
+  for i = 1, #(state.contract_watch or {}) do
+    if day < state.contract_watch[i].expires_day then n = n + 1 end
+  end
+  return n
+end
+
 -- Public API (stable)
 -- Aplikuje vsetky pending events s day <= day a odstrani ich.
 function sb2_market_state.applyPendingEvents(state, day)

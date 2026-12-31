@@ -26,6 +26,8 @@ local sb2_merchant_hook = {}
 
 sb2_merchant_hook.CONFIG_PATH = "/configs/sb2_merchants.config"
 sb2_merchant_hook.OPEN_ACTION = "OpenMerchantInterface"
+-- pane tlacidla zmluv v okne obchodnika (fork F15, interactData.scriptPaneButton)
+sb2_merchant_hook.CONTRACTS_PANE = "/interface/scripted/sb2_contracts/sb2_contracts.config"
 
 local STRING_FIELDS = { "reason_line_format", "color_price_up", "color_price_down", "color_header", "color_reset" }
 
@@ -233,6 +235,25 @@ end
 -- Pomocne: je to merchant akcia? (action = { "OpenMerchantInterface", config })
 function sb2_merchant_hook.isMerchantAction(action)
   return type(action) == "table" and action[1] == sb2_merchant_hook.OPEN_ACTION and type(action[2]) == "table"
+end
+
+-- Public API (stable)
+-- Tlacidlo "Zmluvy (N)" v okne obchodnika (fork F15; iny engine kluc ignoruje). count > 0 prida
+-- scriptPaneButton, inak sa odstrani nase (stare) tlacidlo. Cudzie tlacidlo ineho modu ostava.
+-- Nikdy nemeni vstupnu tabulku (pri zmene vrati plytku kopiu).
+function sb2_merchant_hook.withContractButton(trading, count, caption)
+  local old = trading.scriptPaneButton
+  local ours = type(old) == "table" and old.pane == sb2_merchant_hook.CONTRACTS_PANE
+  if old ~= nil and not ours then return trading end
+  local button = nil
+  if count > 0 and type(caption) == "string" and caption ~= "" then
+    button = { caption = caption, pane = sb2_merchant_hook.CONTRACTS_PANE, count = count }
+  end
+  if button == nil and old == nil then return trading end
+  local out = {}
+  for k, v in pairs(trading) do out[k] = v end
+  out.scriptPaneButton = button
+  return out
 end
 
 _G["sb2_merchant_hook"] = sb2_merchant_hook
