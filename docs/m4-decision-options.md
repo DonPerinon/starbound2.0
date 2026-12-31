@@ -341,6 +341,8 @@ Limity v co-ope (trust-based, eventual consistency):
 
 ---
 
+**Doplnok 2026-12-31 (engine F34).** Na forku je limit mod storage nastaviteľný (predvolene 32 MiB na mod), zápis je atomický mimo herného vlákna a využitie dáva `root.modStorageUsage`. Backend S-D preto berie limit z `root.modStorageLimit` (inak 4 MiB), využitie z enginu (bez skenu všetkých hodnôt), soft limit je 90 % limitu a `flush()` sa pri stave nad 4 MiB preskakuje. Denník udalostí sa pri limite od 16 MiB presunie do hlavného storage, pozri `docs/event-log.md` 5.5.
+
 ## 3. Ceny (Q3)
 
 ### 3.0 Spoločné pre oba varianty

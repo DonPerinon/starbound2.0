@@ -95,7 +95,17 @@ function sb2_eventlog_view.parseReply(reply)
       sub = type(r.sub) == "table" and r.sub or nil }   -- sub: subjekty (hraci "pl:<meno>"), cita prehlad bossov
   end
   return { disabled = reply.disabled == true, total = tonumber(reply.total) or #records, records = records,
-    compacted = reply.compacted == true }
+    compacted = reply.compacted == true, storage = type(reply.storage) == "table" and reply.storage or nil }
+end
+
+-- Public API (stable)
+-- Text vyuzitia uloziska pre paticku ("" ak host udaj neposlal). storage = { bytes, limit }.
+function sb2_eventlog_view.storageText(storage, T)
+  if type(storage) ~= "table" or type(storage.bytes) ~= "number" or type(storage.limit) ~= "number"
+    or storage.limit <= 0 then return "" end
+  local function mb(v) return string.format("%.1f", v / 1048576) end
+  return T("eventlog.storage", mb(storage.bytes), mb(storage.limit),
+    tostring(math.floor(storage.bytes / storage.limit * 100 + 0.5)))
 end
 
 -- Internal: parametre v poradi: pole = ako je, mapa = podla zoradenych klucov (deterministicky)

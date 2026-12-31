@@ -211,6 +211,31 @@ Pravidlá:
 - **Denník ustupuje ako prvý**: keď celkový odhad mod storage prekročí `mod_storage_soft_limit_bytes`, denník zníži `hot_segments` na polovicu a skompaktuje sa, warn do logu. Ekonomika nikdy nesmie zlyhať na 4 MiB kvôli denníku.
 - S-B fallback (player property): `log_max_bytes = 128 KiB`, `hot_segments = 10`.
 
+### 5.5 Veľký mod storage (engine F34): jedno úložisko, presun, orezávanie
+
+**Detekcia.** `limit = root.modStorageLimit and root.modStorageLimit() or 4 MiB` (`sb2_storage.modStorageLimit`). „Veľký“ = API existuje a `limit >= main.min_storage_bytes` (16 MiB, `sb2_event_log.config`). Bez toho platí všetko z 5.0 až 5.4 (delenie `own` / `shared`).
+
+**Veľký režim (`main`).** Denník je v hlavnom mod storage pod pôvodnými kľúčmi: hot ring 200 segmentov po 50 záznamov, kronika po 100, strop `log_max_bytes` 8 MiB (najviac polovica limitu), kronika 6 MiB. Kľúče ostávajú stredne veľké (~10 až 20 KB), takže zápis stojí iba vlastný kľúč. Prvý prístup (parsovanie celého súboru) prebehne pri štarte servera. `flush()` sa pri stave nad 4 MiB preskakuje (`flushModStorage` by serializoval všetko na vlákne servera), engine zapíše atomicky sám do ~2 s; jediný vynútený zápis je po presune. Známa cena: filtrovaný dopyt bez zhôd musí prejsť aj celú kroniku (iba pri otvorenom paneli).
+
+**Jednorazový presun** (`sb2_history_storage`, pri štarte universe hosta):
+
+1. Záznam `sb2/universe/history_migration` (`schema_version`, `state` = `copying` | `done`).
+2. Kontrola miesta (využitie + 2 × denník <= 90 % limitu).
+3. Ak záznam ešte nie je: prípadný starý zdieľaný denník v hlavnom storage sa odloží do `history_stale__*`.
+4. `state = copying`, záloha všetkých kľúčov zdroja do `history_backup__*`.
+5. Kópia 1:1 pod pôvodné kľúče (manifest posledný), každý zápis overený spätným čítaním s odtlačkom.
+6. `state = done`, jeden vynútený zápis na disk, riadok v logu `[SB2] event log: moved ...`.
+
+**Bezpečnosť.** Kľúče denníka v zdroji (`sb2_history`) sa nikdy neprepisujú ani nemažú (zapíše sa iba dočasný probe kľúč) a zdroj platí, kým záznam nie je `done`. Engine zapisuje vždy celý snímok súboru cez `.new` a premenovanie, takže na disku je po páde konzistentný prefix zápisov: `done` tam nemôže byť bez kópií. Opakovanie po páde prepíše tie isté kľúče (žiadne duplicity, nič sa nestratí). Zlyhanie presunu = hlasný error a v tejto session sa použije staré úložisko.
+
+**Staré dáta po presune.** `storage/modstorage/starbound-2%2E0%2D...history.json` sa už neotvára ani nemaže; je to zmrazená záloha pre ručný návrat. Mod `sb2_history` ostáva v balíku (potrebný na presun u ostatných); vyhodiť sa dá až v neskoršom vydaní. Zálohy `history_backup__*` a `history_stale__*` sa tiež nemažú automaticky.
+
+**Návrat nie je podporovaný.** Po `done` na engine bez API alebo s limitom pod 16 MiB sa denník iba vypne (nič neprepíše, ekonomika beží). Staršia verzia modu alebo upstream engine (4 MiB na mod) môže s presunutým denníkom naraziť na limit; pred návratom treba obnoviť zálohu celého priečinka `storage`.
+
+**Orezávanie.** Keď využitie prekročí 90 % limitu (`trim_above`), pred zápisom denníka sa zahodia najstaršie záznamy (najprv kronika, potom kompakcia hot ringu, ostanú aspoň 2 segmenty) tak, aby sa kleslo na 85 %. Do Denníka pribudne `system.history_trimmed` (najviac raz za deň), do logu warn.
+
+**Zobrazenie.** `/sb2 status` ukazuje využitie voči skutočnému limitu, pätička Denníka „Úložisko: X z Y MB (Z %)“.
+
 ---
 
 ## 6. Read API a co-op

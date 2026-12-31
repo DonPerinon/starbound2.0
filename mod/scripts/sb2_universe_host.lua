@@ -44,6 +44,7 @@ local sb2_host_core = sb2_load("sb2_host_core")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_mirror = sb2_load("sb2_mirror")
 local sb2_event_log = sb2_load("sb2_event_log")
+local sb2_history_storage = sb2_load("sb2_history_storage")
 local sb2_event_emit = sb2_load("sb2_event_emit")
 local sb2_boss_registry = sb2_load("sb2_boss_registry")
 local sb2_boss_death = sb2_load("sb2_boss_death")
@@ -533,7 +534,13 @@ end
 function UniverseHost:eventLogReply(args)
   if self.state ~= "running" then return { ok = false, error = sb2_event_emit.ERR_UNAVAILABLE } end
   if self.events == nil then return { ok = true, disabled = true, total = 0, records = {} } end
-  return self.events:reply(args)
+  local r = self.events:reply(args)
+  -- vyuzitie mod storage pre paticku Denika (usage je lacne, hodnotu drzi engine / backend)
+  if r.ok == true and type(self.env.inner.usage) == "function" then
+    local ok, u = pcall(self.env.inner.usage)
+    if ok and type(u) == "table" then r.storage = { bytes = u.bytes, limit = u.hard } end
+  end
+  return r
 end
 
 -- Public API (stable)
@@ -915,27 +922,34 @@ local function engineMainKeys()
   return v
 end
 
--- Internal: backend denniku. Preferovane vlastne 4 MiB (mod starbound-2.0-history, subor
--- sb2_history_store.lua); ak mod chyba alebo probe ukaze spolocny kontajner, namespace v hlavnom storage
--- s malym stropom. Vrati backend, mode ("own"/"shared"), limity, pressure fn|nil.
-local function engineHistory(inner, ecfg)
+-- Internal: zdroj pre starsi dennik (vlastne 4 MiB, mod starbound-2.0-history, subor
+-- sb2_history_store.lua); nil ak mod chyba alebo probe ukaze spolocny kontajner.
+local function engineHistorySource(ecfg)
   local okm, store = pcall(sb2_load, "sb2_history_store")
-  if okm and type(store) == "table" and store.available() then
-    local sep, why = store.probeSeparate(engineMainKeys)
-    if sep then
-      engineLog("[SB2_UNIVERSE] event log storage: OWN 4 MiB (mod starbound-2.0-history, probe: separate from the main mod storage)", "info")
-      local backend = sb2_storage.newModStorageBackend({ api = store.api(),
-        marker = sb2_universe_host.newConfigMarker(nil, sb2_universe_host.HISTORY_MARKER_CONFIG_KEY), log = engineLog,
-        soft_limit_bytes = ecfg.own.soft_limit_bytes })
-      return backend, "own", ecfg.own, nil
-    end
-    engineLog("[SB2_UNIVERSE] warning: event log storage: mod starbound-2.0-history is loaded but its storage is not separate ("
-      .. tostring(why) .. "), using the main mod storage with a small cap (KI-017)", "warn")
-  else
-    engineLog("[SB2_UNIVERSE] event log storage: mod starbound-2.0-history is not installed, using the main mod storage "
-      .. "with a small cap (install the mod sb2_history for the own 4 MiB, KI-017)", "info")
+  if not (okm and type(store) == "table" and store.available()) then
+    engineLog("[SB2_UNIVERSE] event log: mod starbound-2.0-history is not installed", "info")
+    return nil
   end
-  return inner, "shared", ecfg.shared, function() local u = inner.usage(); return u.bytes > u.soft end
+  local sep, why = store.probeSeparate(engineMainKeys)
+  if not sep then
+    engineLog("[SB2_UNIVERSE] warning: event log: mod starbound-2.0-history is loaded but its storage is not separate ("
+      .. tostring(why) .. ")", "warn")
+    return nil
+  end
+  return sb2_storage.newModStorageBackend({ api = store.api(),
+    marker = sb2_universe_host.newConfigMarker(nil, sb2_universe_host.HISTORY_MARKER_CONFIG_KEY), log = engineLog,
+    soft_limit_bytes = ecfg.own.soft_limit_bytes })
+end
+
+-- Internal: kam ide dennik (hlavne storage s migraciou, alebo doterajsie delenie), viz sb2_history_storage
+local function engineHistory(inner, ecfg)
+  local limit, has_api = sb2_storage.modStorageLimit()
+  return sb2_history_storage.select({ inner = inner, ecfg = ecfg, limit = limit, has_api = has_api, log = engineLog,
+    open_source = function() return engineHistorySource(ecfg) end,
+    source_marker = function()
+      local v = root.getConfiguration(sb2_universe_host.HISTORY_MARKER_CONFIG_KEY)
+      return v
+    end })
 end
 
 local function engineInit()
@@ -960,12 +974,13 @@ local function engineInit()
       ctx = ctx, cfg = cfg, auto_cfg = auto_cfg, log = engineLog,
       make_events = function(uid)
         local ecfg = sb2_event_log.loadConfig()
-        local backend, mode, limits, pressure = engineHistory(inner, ecfg)
-        local elog = sb2_event_log.new({ backend = backend, types = sb2_event_log.loadTypes(), cfg = ecfg,
-          limits = limits, mode = mode, log = engineLog })
+        local sel = engineHistory(inner, ecfg)
+        local elog = sb2_event_log.new({ backend = sel.backend, types = sb2_event_log.loadTypes(), cfg = ecfg,
+          limits = sel.limits, mode = sel.mode, log = engineLog })
         elog:open(uid)  -- zlyhanie = disabled (hlasny error); emitter ostava, panel dostane disabled = true
         return sb2_event_emit.new({ log = elog, cfg = ecfg, factions = ctx.factions, tfcfg = ctx.tfcfg,
-          food_category = ctx.day_cfg.food_category, pressure = pressure, chain_rules = ctx.chain_rules })
+          food_category = ctx.day_cfg.food_category, pressure = sel.pressure, trim = sel.trim,
+          trim_keep = ecfg.main.trim_keep_segments, chain_rules = ctx.chain_rules })
       end,
       make_bounty = function(get_log)
         local bcfg = sb2_bounty_config.load()

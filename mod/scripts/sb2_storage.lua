@@ -388,7 +388,7 @@ function sb2_storage.newSectionedBackend(inner, layout)
 
   function backend.keys() return inner.keys and inner.keys() or {} end
   -- zapis na disk hned, ak to podklad vie (mod_storage); inak no-op
-  function backend.flush() if type(inner.flush) == "function" then inner.flush() end end
+  function backend.flush(force) if type(inner.flush) == "function" then inner.flush(force) end end
   return backend
 end
 
@@ -403,14 +403,17 @@ end
 -- (prototypes/results/q1d_osb_api.md). Pravidla, ktore backend vynucuje:
 --  * binding `root.*ModStorage` sa vola VYHRADNE z lokalnej funkcie v tomto subore: engine
 --    urcuje mod podla priameho volajuceho (`pcall(root.setModStorage, ...)` by zlyhalo);
---  * limit 4 MiB za cely mod (kazdy kluc: len(json) + len(key) + 4): odhad pred zapisom,
---    varovanie nad soft limitom, nad hard limitom P0 error (nic sa nezapise);
+--  * limit za cely mod (kazdy kluc: len(json) + len(key) + 4): na forku `root.modStorageLimit`
+--    (F34, predvolene 32 MiB) a `root.modStorageUsage`, inak 4 MiB a vlastny odhad; varovanie nad
+--    soft limitom, nad hard limitom P0 error (nic sa nezapise);
+--  * na forku s velkym stavom (>= 4 MiB) sa flush() preskakuje: flushModStorage serializuje vsetko
+--    na volajucom vlakne, engine aj tak zapise atomicky do ~2 s (flush(true) = vynuteny zapis);
 --  * prazdne uloziste NIE JE novy vesmir (poskodeny subor sa nacita ako prazdny): nezavisly
 --    marker v S-B ulozisku; nezhoda = P0 a backend odmieta zapisovat aj citat;
 --  * zapis iba na serveri (klientsky zapis v co-ope pristane na stroji klienta).
 -- Kluce: `sb2/universe/<kluc>` a `sb2/station/<station_id>` (market stav).
 
-local MOD_STORAGE_HARD_LIMIT = 4194304   -- 4 MiB, engine konstanta (StarModStorage.hpp)
+local MOD_STORAGE_HARD_LIMIT = 4194304   -- 4 MiB: upstream OSB, ak engine nevie povedat limit
 local MOD_STORAGE_SOFT_DEFAULT = 3145728 -- 3 MiB, prepisatelne cez sb2_host.config
 local MOD_STORAGE_KEY_OVERHEAD = 4
 local UNIVERSE_PREFIX = "sb2/universe/"
@@ -451,6 +454,29 @@ local function _msSet(key, value) root.setModStorage(key, value) end
 local function _msKeys() local v = root.modStorageKeys(); return v end
 local function _msFlush()
   if type(root.flushModStorage) == "function" then root.flushModStorage() end
+end
+
+local function _msLimit() local v = root.modStorageLimit(); return v end
+local function _msUsage() local v = root.modStorageUsage(); return v end
+
+-- Public API (stable)
+-- Limit mod storage volajuceho modu: (bajty, has_api). Bez `root.modStorageLimit` (upstream OSB,
+-- testy) plati 4 MiB a has_api = false.
+function sb2_storage.modStorageLimit()
+  if type(root) == "table" and type(root.modStorageLimit) == "function" then
+    local v = _msLimit()
+    sb2_util.require(type(v) == "number" and v > 0, "mod_storage: root.modStorageLimit returned " .. tostring(v))
+    return v, true
+  end
+  return MOD_STORAGE_HARD_LIMIT, false
+end
+
+-- Internal: engine binding pre hlavny mod; limit/usage iba ak ich engine ma (fork F34)
+local function _engineApi()
+  local api = { get = _msGet, set = _msSet, keys = _msKeys, flush = _msFlush }
+  if type(root.modStorageLimit) == "function" then api.limit = _msLimit end
+  if type(root.modStorageUsage) == "function" then api.usage = _msUsage end
+  return api
 end
 
 -- Public API (stable)
@@ -502,7 +528,7 @@ end
 -- Public API (stable)
 -- opts = { marker = <marker>|false (povinne; false = vedome bez ochrany), log = fn(msg, level),
 --          soft_limit_bytes = number, hard_limit_bytes = number, allow_client = bool,
---          api = { get, set, keys, flush } (iba testy) }
+--          api = { get, set, keys, flush, limit?, usage? } (testy, mod_history) }
 -- Rozhranie ako ostatne backendy: load/save/delete/keys + flush(). Hodnoty musia byt tabulky.
 function sb2_storage.newModStorageBackend(opts)
   opts = opts or {}
@@ -512,12 +538,23 @@ function sb2_storage.newModStorageBackend(opts)
   local kind = sb2_storage.contextKind()
   sb2_util.require(opts.allow_client or kind == "universe" or kind == "server",
     "mod_storage backend: writes are allowed only in server/universe scripts (context: " .. kind .. ")")
+  local api = opts.api or _engineApi()
+  local hard = opts.hard_limit_bytes
   local soft = opts.soft_limit_bytes or MOD_STORAGE_SOFT_DEFAULT
-  local hard = opts.hard_limit_bytes or MOD_STORAGE_HARD_LIMIT
+  if hard == nil then
+    hard = MOD_STORAGE_HARD_LIMIT
+    if api.limit ~= nil then
+      local ok, v = pcall(function() return api.limit() end)
+      sb2_util.require(ok and type(v) == "number" and v > 0, "P0: mod storage limit failed: " .. tostring(v))
+      hard = v
+      -- config soft limit je pre 4 MiB; pri inom limite enginu sa meni s nim
+      if hard > MOD_STORAGE_HARD_LIMIT then soft = math.floor(hard * 0.9) else soft = math.min(soft, hard) end
+    end
+  end
   sb2_util.require(type(soft) == "number" and type(hard) == "number" and soft > 0 and soft <= hard,
     "mod_storage backend: soft limit must be > 0 and <= hard limit")
   local log = opts.log or function() end
-  local api = opts.api or { get = _msGet, set = _msSet, keys = _msKeys, flush = _msFlush }
+  local measured = api.usage ~= nil  -- engine pocita vyuzitie sam: ziadny sken vsetkych hodnot
 
   local backend = { name = "mod_storage" }
   local marker = opts.marker or nil
@@ -539,6 +576,12 @@ function sb2_storage.newModStorageBackend(opts)
     return UNIVERSE_PREFIX .. key
   end
 
+  -- Internal: aktualne vyuzitie (engine, inak vlastny odhad)
+  local function used()
+    if measured then return call("usage", api.usage) end
+    return total
+  end
+
   local function ownKeys()
     local out = {}
     for _, k in ipairs(call("keys", api.keys) or {}) do
@@ -553,8 +596,9 @@ function sb2_storage.newModStorageBackend(opts)
   local function ensureReady()
     if locked then error(locked, 0) end
     if scanned then return end
+    -- prvy pristup: engine nacita cely subor modu (pri 32 MiB ~2 s), preto pri starte servera
     local all = call("keys", api.keys) or {}
-    for _, k in ipairs(all) do
+    for _, k in ipairs(measured and {} or all) do
       local size = _jsonSize(call("get", api.get, k)) + #k + MOD_STORAGE_KEY_OVERHEAD
       sizes[k] = size
       total = total + size
@@ -589,7 +633,13 @@ function sb2_storage.newModStorageBackend(opts)
     ensureReady()
     local skey = mapKey(key)
     local new_size = _jsonSize(value) + #skey + MOD_STORAGE_KEY_OVERHEAD
-    local projected = total - (sizes[skey] or 0) + new_size
+    local current = used()
+    -- s enginom sa stara velkost kluca zistuje iba blizko limitu (kopia hodnoty)
+    if measured and sizes[skey] == nil and current + new_size > soft then
+      local old = call("get", api.get, skey)
+      sizes[skey] = old ~= nil and (_jsonSize(old) + #skey + MOD_STORAGE_KEY_OVERHEAD) or 0
+    end
+    local projected = current - (sizes[skey] or 0) + new_size
     sb2_util.require(projected <= hard, string.format(
       "P0: mod storage would exceed %d bytes (estimated %d after writing '%s', %d bytes); nothing written. "
       .. "Trim history/inbox or raise the limit in the engine fork", hard, projected, key, new_size))
@@ -625,14 +675,17 @@ function sb2_storage.newModStorageBackend(opts)
   end
 
   -- Zapise na disk hned (inak ~2 s oneskorenie); volat po dennom kroku. No-op bez API.
-  function backend.flush()
-    if api.flush then call("flush", api.flush) end
+  -- S velkym stavom (engine pocita vyuzitie a je >= 4 MiB) sa preskoci, pokial nie je force.
+  function backend.flush(force)
+    if not api.flush then return end
+    if not force and measured and used() >= MOD_STORAGE_HARD_LIMIT then return end
+    call("flush", api.flush)
   end
 
-  -- Odhad vyuzitia pre diagnostiku: { bytes, hard, soft }
+  -- Vyuzitie pre diagnostiku: { bytes, hard, soft } (bytes: engine, inak odhad)
   function backend.usage()
     ensureReady()
-    return { bytes = total, hard = hard, soft = soft }
+    return { bytes = used(), hard = hard, soft = soft }
   end
 
   -- Vedome zahodi zamok/marker (hrac chce novy vesmir po poskodenom subore). Internal.
@@ -646,8 +699,8 @@ end
 
 -- Public API (stable)
 -- Zavola flush() backendu, ak ho ma (mod_storage). Volat po dennom kroku.
-function sb2_storage.flush(backend)
-  if type(backend) == "table" and type(backend.flush) == "function" then backend.flush() end
+function sb2_storage.flush(backend, force)
+  if type(backend) == "table" and type(backend.flush) == "function" then backend.flush(force) end
 end
 
 -- Public API (stable)
