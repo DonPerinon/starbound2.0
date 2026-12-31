@@ -20,7 +20,7 @@ end
 
 local s = fresh()
 t.check(ms.validate(s) == true, "fresh state validates")
-t.check(s.schema_version == 2 and s.day_index == 145, "schema v2, day index kept")
+t.check(s.schema_version == 3 and s.day_index == 145, "schema v3, day index kept")
 t.check(s.items.liquidwater.params.daily_turnover_baseline == 600, "item carries its params")
 t.check(s.items.liquidwater.last_final_price == 5, "fresh item price equals base")
 t.expectError(function() ms.ensureItem(s, "newitem", nil, {}) end, "base_price", "ensureItem without base errors")
@@ -159,7 +159,7 @@ local old = fresh()
 old.schema_version = 1
 old.pending_events = { { type = "regional_event", label = "old_block", magnitude = 0.3, day = 146 }, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.1, day = 146 } }
 local res = mig.migrate(ms.STATE_TYPE, old, ms.SCHEMA_VERSION, { backup = function() return true end })
-t.check(res.migrated and res.state.schema_version == 2 and res.state.pending_events[1].categories[1] == "*", "v1 -> v2 migration adds categories {*}")
+t.check(res.migrated and res.state.schema_version == 3 and res.state.pending_events[1].categories[1] == "*", "v1 -> v3 migration adds categories {*}")
 t.check(res.state.pending_events[2].categories == nil and old.pending_events[1].categories == nil, "migration leaves trade_flow alone and input untouched")
 ms.validate(res.state)
 ms.dayTick(res.state, cfg, "seedC")

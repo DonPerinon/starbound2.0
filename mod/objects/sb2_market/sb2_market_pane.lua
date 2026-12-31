@@ -37,6 +37,7 @@ require("/scripts/sb2_contract_config.lua")
 require("/scripts/sb2_contract_view.lua")
 require("/scripts/sb2_contract_client.lua")
 require("/scripts/sb2_contract_panel.lua")
+require("/scripts/sb2_price_graph_panel.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -84,6 +85,7 @@ local boss_state = { on = false, sort = "count", collect = nil, view = nil, load
 local contracts = { panel = nil, sold_out = {} }
 local item_catalog = nil      -- sb2_contract_panel.newItemCatalog (nazvy a ikony itemov)
 local requestContracts, safeRenderContracts  -- forward declarations
+local graph = nil             -- graf historie ceny (sb2_price_graph_panel, docs/price-history.md)
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 local STATUS_WIDTH = 80      -- znakov v riadku stavu (patka okna ma jeden riadok, dlhsie id stanic sa skratia)
 -- Prazdne stavy: scroll area s prazdnym listom sa skryje a namiesto nej sa ukaze poznamka (label z
@@ -346,6 +348,7 @@ local function render()
   setButtonState("changedToggle", changed_only, ui.toggleImages, ui.toggleActiveImages)
   setButtonState("breakdownToggle", breakdown_on, ui.toggleImages, ui.toggleActiveImages)
   setDetail(nil)
+  graph:select(nil)
   setText("reasonLabel", T("market.selectHint") .. (host_line and ("  |  " .. host_line) or ""))
 end
 
@@ -374,6 +377,7 @@ local function onBreakdown(result)
   if current_view == "convoys" then queued_fn = requestConvoysMirror end  -- po breakdowne (stanica, dopad) zrkadlo konvojov
   if result.ok ~= true then
     all_rows = {}
+    graph:setData(nil, result.station_id, all_rows)
     market_empty_key = result.reason == "no_state" and "market.noState" or "market.error"
     render()
     if result.reason == "no_state" then
@@ -390,6 +394,7 @@ local function onBreakdown(result)
   contracts.sold_out = type(result.sold_out) == "table" and result.sold_out or {}
   market_empty_key = "market.empty"
   auto_refresh_in = nil
+  graph:setData(result.history, result.station_id, all_rows)
   render()
   if not register_sent then registerWithHost(result.station_id, result.info) end
   -- stanica a den su v titulku okna; patka nesie iba to, co inde nie je
@@ -440,6 +445,7 @@ local function applyLanguage()
   setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
   setText("refreshButton", T("market.refresh"))
   setText("seedButton", T("market.seedDemo"))
+  setText("graphToggle", T("graph.button"))
   setText("conPostTest", T("contract.postTest"))
   setText("advanceDayButton", T("market.advanceDay"))
   setText("convHdrId", T("convoy.col.id"))
@@ -906,6 +912,7 @@ applyViewVisibility = function()
   widget.setVisible("conPostTest", is_admin and current_view == "contracts")
   widget.setVisible("conHandIn", false)  -- ukaze ho az detail vybranej zmluvy
   widget.setVisible("logOlder", current_view == "log" and log_state.more and not log_state.hidden and not boss_state.on)
+  graph:applyView(current_view == "market")
 end
 
 -- Internal: naplni zalozku po prepnuti (cache hned, data lazy)
@@ -1000,6 +1007,14 @@ function init()
   metrics = sb2_market_view.newMetrics(ui.textMetrics)
   sb2_i18n.load(nil)   -- player property sb2_language -> default z sb2_i18n.config
   item_catalog = sb2_contract_panel.newItemCatalog(ui, log)
+  graph = sb2_price_graph_panel.new({ T = T, ui = ui, metrics = metrics, log = log,
+    canvas = function() return widget.bindCanvas("priceGraph") end,
+    set_visible = function(name, on) pcall(widget.setVisible, name, on) end,
+    send = function(args)
+      if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then return nil end
+      return universe.sendServerUniverseMessage(ui.eventLogMessage, args)
+    end,
+    faction_name = function(id) return faction_labels[id] or tostring(id) end })
   applyLanguage()
 
   pcall(function() is_admin = player.isAdmin() end)
@@ -1025,6 +1040,7 @@ end
 
 function update(dt)
   stepContracts(dt)
+  graph:step()
   if pending == nil then
     if queued_fn ~= nil then
       local fn = queued_fn
@@ -1210,6 +1226,12 @@ function toggleBreakdown()
   render()
 end
 
+-- Prepinac Graf (Trh): graf historie ceny vybraneho riadku namiesto dovodov (docs/price-history.md)
+function toggleGraph()
+  local on = graph:toggle()
+  setButtonState("graphToggle", on, ui.filterImages, ui.filterActiveImages)
+end
+
 function cycleLanguage()
   sb2_i18n.setLanguage(sb2_i18n.nextLanguage())
   applyLanguage()
@@ -1294,4 +1316,5 @@ function rowSelected()
   if #reasons == 0 then lines[1] = { pct = "", text = T("market.noReasons") } end
   setText("reasonLabel", "")
   setDetail(sb2_market_view.fitText(title, ui.detailTitlePx, metrics), lines)
+  graph:select(row.item)
 end

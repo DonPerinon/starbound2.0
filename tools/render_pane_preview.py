@@ -11,6 +11,8 @@ What it draws:
   title       icon at paneIconOffset, title / subtitle at paneTitleOffset / paneSubTitleOffset
   image       file at position
   label       hobo.ttf at fontSize (default 8), color, hAnchor / vAnchor, wrapWidth, ^color; codes
+  canvas      draw commands from the scenario ("canvas": { "widget": list | "file.json" next to the
+              scenario file }), local canvas coords y-up: {kind: rect|line|text, ...} as sb2_price_graph emits
   button      base image (or a scenario override) with the caption centred
   scrollArea  children; a list gets sample rows from the scenario (memberSize, spacing, selected/
               unselected BG, listTemplate cells incl. "centered" images and a row "scale"
@@ -498,6 +500,37 @@ class PaneRenderer:
                 draw.text((px, py), s, font=font, fill=tuple(col[:3]) + (255,), anchor="la")
                 px += font.getlength(s)
 
+    def draw_canvas(self, canvas, draw, name, w, ops):
+        """canvas widget: replay draw commands (gui_x = rect left + x, gui_y = rect bottom + y)."""
+        x0, y0, x1, y1 = w["rect"]
+        layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+
+        def px(point):
+            return self.to_px(x0 + point[0], y0 + point[1])
+
+        for op in ops:
+            color = tuple(op["color"])
+            if op["kind"] == "rect":
+                r = op["rect"]
+                (ax, ay), (bx, by) = px((r[0], r[1])), px((r[2], r[3]))
+                d.rectangle([ax, by, bx - 1, ay - 1], fill=color)
+            elif op["kind"] == "line":
+                d.line([px(op["from"]), px(op["to"])], fill=color, width=max(1, int(op.get("width", 1) * SCALE)))
+            elif op["kind"] == "text":
+                size = op.get("size", 8)
+                anchor = {"left": "l", "mid": "m", "right": "r"}[op.get("h", "left")] + \
+                         {"bottom": "d", "mid": "m", "top": "a"}[op.get("v", "bottom")]
+                font = self.fonts.get(size)
+                tx, ty = op["position"]
+                left = tx - {"l": 0, "m": 0.5, "r": 1}[anchor[0]] * self.fonts.width(op["text"], size)
+                if left < 0 or left + self.fonts.width(op["text"], size) > x1 - x0:
+                    self.warn("canvas %s: text '%s' leaves the canvas" % (name, op["text"]))
+                d.text(px((tx, ty)), op["text"], font=font, fill=color, anchor=anchor)
+            else:
+                raise ValueError("canvas %s: unknown op %r" % (name, op["kind"]))
+        canvas.alpha_composite(layer)
+
     # --- scenario ---
     def config_list(self, path):
         """["sb2", "viewWidgets", "log"] -> that list in the pane config (data-driven view widgets)."""
@@ -567,6 +600,13 @@ class PaneRenderer:
                 boxes.append(box)
             elif t == "button":
                 boxes.append(self.draw_button(canvas, draw, name, w, texts, images))
+            elif t == "canvas":
+                ops = scenario.get("canvas", {}).get(name)
+                if ops is None:
+                    continue
+                self.draw_canvas(canvas, draw, name, w, ops)
+                x0, y0, x1, y1 = w["rect"]
+                boxes.append(Box(name, "image", x0, y0, x1, y1))
             elif t == "scrollArea":
                 boxes.append(self.draw_scroll_area(canvas, name, w, lists, selected, texts))
             else:
@@ -801,6 +841,9 @@ def run(scenario_path, lang="cs", out_dir=None, sheet_path=None, vanilla=DEFAULT
     results, shots = {}, []
     for sc in spec.get("scenarios", []):
         texts = Texts(strings, metrics)
+        for name, ops in sc.get("canvas", {}).items():
+            if isinstance(ops, str):    # file next to the scenario file
+                sc["canvas"][name] = load_json(os.path.join(os.path.dirname(os.path.abspath(scenario_path)), ops))
         r = PaneRenderer(pane_cfg, assets, fonts, texts)
         im = r.render(sc, spec.get("common", []), spec.get("commonTexts"), spec.get("commonImages"))
         for key in sorted(set(texts.missing)):
