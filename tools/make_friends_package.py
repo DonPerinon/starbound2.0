@@ -496,7 +496,7 @@ def generated_files(version, server=True):
 # ---------------------------------------------------------------- side effects
 
 def git(repo, *args):
-    res = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
+    res = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.returncode != 0:
         fail("git %s in %s failed: %s" % (" ".join(args), repo, res.stderr.strip()))
     return res.stdout.strip()
@@ -504,8 +504,8 @@ def git(repo, *args):
 
 def run(cmd, cwd=REPO):
     print("$", " ".join(cmd))
-    res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-    tail = "\n".join((res.stdout + res.stderr).strip().splitlines()[-3:])
+    res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    tail = "\n".join(((res.stdout or "") + (res.stderr or "")).strip().splitlines()[-3:])
     if tail:
         print("  " + tail.replace("\n", "\n  "))
     if res.returncode != 0:
@@ -556,7 +556,10 @@ def build_opensb_pak(fork_repo, fork_ref, engine_dir, work_dir):
     tar = os.path.join(work_dir, "opensb.tar")
     git(fork_repo, "archive", "--format=tar", "-o", tar, fork_ref, "assets/opensb", "scripts/packing.config")
     with tarfile.open(tar) as t:
-        t.extractall(src)
+        if hasattr(tarfile, "data_filter"):
+            t.extractall(src, filter="data")
+        else:
+            t.extractall(src)
     out = os.path.join(work_dir, "opensb.pak")
     run([packer, "-c", os.path.join(src, "scripts", "packing.config"), os.path.join(src, "assets", "opensb"), out],
         cwd=work_dir)
