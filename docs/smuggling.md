@@ -901,9 +901,20 @@ Ak by v1.0 bola veľká, **strih**: A + B je samostatne hrateľná slučka (kúp
 
 - **Verzia**: v1 (otázky rozhodnuté 2026-12-31)
 - **Dátum**: 2026-12-31
-- **Fáza**: Design, bez kódu
+- **Fáza**: fáza A „Colnica“ implementovaná (2026-12-31), čaká na in-game test; B–E bez kódu
 - **Feature**: 32 Smuggling & Black Market
 - **Cieľová release**: v1.0 (fázy A–C), v1.0+ (D s 19/06/combatom), v2.0 (E)
 - **Závislosti**: reputácia 05 (úrovne, zdroje, `rep_tiers`), hook príchodu `on_station` (23 G1), gangy 27 (fáza B), zmluvy 02 (fáza C), FIS (sféry, vojny, blokády), Event Log, universe host F2, zrkadlo F4, F1, F12, F15; voliteľne F31–F33, 19, 06, 12
 - **Predpoklady na overenie v hre**: P1 `hasCountOfItem` / `itemsWithTag` vidia kurzor, akčnú lištu, vybavenie a ruky; P2 `player.interact("OpenMerchantInterface", …)` zo ScriptPane otvorí natívne okno s `sellPrices` (F1); P3 vanilla stráže stanice sa nepridajú k boju colník vs. hráč (alebo sa pridajú na stranu colníkov, nie proti nim); P4 obchod cez okno otvorené `player.interact` vytvorí TradeReport (inak čierny trh cestou B); P5 FU pool `humansmuggler` sa dá načítať `root.assetJson("/npcs/merchantpools.config")`
 - **Dotknuté docy (spresnenia, zatiaľ nezmenené)**: `docs/faction-reputation.md` (zdroje 10.2, `rep_lines` tag `contraband`), `docs/gang-networks.md` (dôvera gangu, korupcia, zásielky, väzba na `smugglers` archetyp), `docs/delivery-contracts.md` (`kind = "smuggle"`, riziko na karte `blockade_relief`), `docs/bounty-integration.md` 8 (`wanted` zo smugglingu ako vstup pre 19), `docs/event-log.md` (typy `customs.*`, `smuggling.*`), `docs/station-gossip.md` (šablóny), `docs/engine-fork.md` (F31–F33), `docs/roadmap.md` (riadok 32 → odkaz na tento doc)
+
+### Implementačné poznámky k fáze A
+
+- Informácie o colnici (11.1) sú v samostatnom paneli `sb2_customs_info` (tlačidlo „Colnica“ v termináli), nie v záložkách Trh / Frakcie; prepínač rádia (11.2) je tam tiež.
+- Notorieta vyhasína lenivo pri čítaní, denný krok a `ctx.smuggling.afterFaction` netreba.
+- Zabitie colníka hlási skript colníka hráčovi (nie F12 / `sb2_world_deaths`).
+- Jeden NPC typ `sb2_customs_officer` (rasa podľa `home_races` frakcie), nie typ per frakcia.
+- Otvorená kontrola sa drží aj v player property `sb2_customs_open` (player skript sa pri warpe zakladá nanovo). Stratená odpoveď hosta (hráč okno nevidel) sa nepočíta ako útek.
+- Sken posiela kandidátov zo všetkých zoznamov, platné pravidlá filtruje host; strop riadkov 64 (`limits.max_manifest_rows`).
+- Mimo fázy A ostáva: blokádny bod a `blockade_cargo`, `marked`, `wanted`, korupcia gangu (člen rizika je pripravený), Peacekeeper colnica.
+- F31 (`player.inventoryItems`) a F33 (`npc.setHostileTo`) sa použijú, ak ich engine má; F32 nemá definované API, náhrada je znovuotvorenie okna a pokuta za chýbajúci tovar.

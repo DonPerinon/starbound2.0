@@ -529,6 +529,7 @@ local function applyLanguage()
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
   setText("refreshButton", T("market.refresh"))
+  setText("customsButton", T("smug.info.button"))
   setText("seedButton", T("market.seedDemo"))
   setText("graphToggle", T("graph.button"))
   setText("conPostTest", T("contract.postTest"))
@@ -1090,6 +1091,17 @@ function tabFactions() switchTab("factions") end
 function tabConvoys() switchTab("convoys") end
 function tabLog() switchTab("log") end
 function tabContracts() switchTab("contracts") end
+
+-- Colnica (docs/smuggling.md 11.1): samostatny panel, aby sa zalozky terminalu nemenili
+function openCustoms()
+  local ok, err = pcall(function()
+    local cfg = root.assetJson("/interface/scripted/sb2_customs_info/sb2_customs_info.config")
+    cfg.sb2StationId = my_station_id
+    if type(player.interact) ~= "function" then error("player.interact is not available on this engine") end
+    player.interact("ScriptPane", cfg, player.id())
+  end)
+  if not ok then log("cannot open the customs panel: " .. tostring(err)) end
+end
 
 -- ---------------------------------------------------------------------------------------------
 -- Zalozka ZAKAZKY: `sb2.universe.contracts` + odovzdanie (docs/delivery-contracts.md 4)

@@ -37,6 +37,8 @@ local sb2_market_view = sb2_load("sb2_market_view")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_trade_report = sb2_load("sb2_trade_report")
 local sb2_rep_config = sb2_load("sb2_rep_config")
+local sb2_contraband = sb2_load("sb2_contraband")
+local sb2_customs_world = sb2_load("sb2_customs_world")
 
 local sb2_merchant_glue = {}
 
@@ -214,6 +216,12 @@ end
 
 -- Internal: tag predmetu pre rep_lines TradeReportu (iba zoznam z configu)
 local function _repTag(self, name)
+  -- pasovanie: predaj statickeho kontrabandu stanice sa hlasi ako "contraband" (docs/smuggling.md 8.2)
+  if self.env.is_contraband ~= nil then
+    local state = self.cache and self.cache.state
+    local owner = state and state.rep_tiers and state.rep_tiers.owner or nil
+    if owner ~= nil and self.env.is_contraband(owner, name) then return "contraband" end
+  end
   local rc = self.env.rep_cfg
   local info = type(rc) == "table" and type(self.env.item_info) == "function" and self.env.item_info(name) or nil
   for _, tag in ipairs(info and info.tags or {}) do
@@ -279,6 +287,20 @@ local function _reputation(self, trading, lang, source_id, snap)
   return out, nil
 end
 
+-- Internal: zakaz obchodu po odmietnutej / opustenej colnej kontrole (world property, docs/smuggling.md 4.6)
+local function _customsBan(self, lang, source_id)
+  local env = self.env
+  local state = self.cache and self.cache.state
+  if state == nil or type(env.player_uuid) ~= "function" or source_id == nil then return nil end
+  local bans = env.get_property(sb2_customs_world.BAN_PROPERTY)
+  if type(bans) ~= "table" then return nil end
+  local ok, uuid = pcall(env.player_uuid, source_id)
+  local ban = ok and sb2_customs_world.banFor(bans, uuid, state.day_index) or nil
+  if ban == nil then return nil end
+  self.i18n.load(lang or self.i18n.resolveLanguage(nil))
+  return { message = self.i18n.t("smug.banned", _factionName(self.i18n, ban.faction), ban.until_day) }
+end
+
 -- Public API (stable)
 -- Zdekoruje config obchodnika. Nikdy nehodi chybu; pri problemoch vrati ten isty `trading`.
 -- kind = "npc" | "object", name = npcType / objectName (pre log), source_id = entity id hraca.
@@ -292,6 +314,13 @@ function Provider:decorate(trading, kind, name, source_id)
     local snap = _snapshot(self, lang)
     if snap == nil then
       _requestStation(self, kind, name, source_id)
+      return trading, nil
+    end
+    local bok, banned = pcall(_customsBan, self, lang, source_id)
+    if not bok then
+      _logOnce(self, "ban_error", "customs ban check failed, merchant opens: " .. tostring(banned), "error")
+    elseif banned ~= nil then
+      refusal = banned
       return trading, nil
     end
     local state = self.cache and self.cache.state
@@ -496,11 +525,28 @@ function sb2_merchant_glue.engineProvider()
       engineLog("[SB2_REP] error: reputation config invalid, merchants ignore reputation: " .. tostring(rep_cfg), "error")
       rep_cfg = nil
     end
+    -- pasovanie: chybny config iba vypne hlasenie legalneho predaja kontrabandu
+    local is_contraband = nil
+    local cok, ccfg = pcall(sb2_contraband.load)
+    if cok then
+      local rules_by_owner = {}
+      is_contraband = function(owner, name)
+        local rules = rules_by_owner[owner]
+        if rules == nil then
+          rules = sb2_contraband.listFor(ccfg, owner, {})
+          rules_by_owner[owner] = rules
+        end
+        return sb2_contraband.match(rules, { k = "item", name = name }) ~= nil
+      end
+    else
+      engineLog("[SB2_SMUGGLING] error: contraband config invalid, merchants do not report contraband: " .. tostring(ccfg), "error")
+    end
     local mok, mcfg = pcall(root.assetJson, "/merchant.config")
     local info_cache, tag_rows = {}, nil
     local tracked_set = nil
     return sb2_merchant_glue.new({
       rep_cfg = rep_cfg,
+      is_contraband = is_contraband,
       buy_factor = mok and type(mcfg) == "table" and mcfg.defaultBuyFactor or 1,
       player_uuid = function(source_id) return world.entityUniqueId(source_id) end,
       item_info = function(name)

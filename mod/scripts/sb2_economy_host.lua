@@ -43,6 +43,10 @@ local sb2_boss_report = sb2_load("sb2_boss_report")
 local sb2_gossip = sb2_load("sb2_gossip")
 local sb2_visit_summary = sb2_load("sb2_visit_summary")
 local sb2_event_log = sb2_load("sb2_event_log")
+local sb2_contraband = sb2_load("sb2_contraband")
+local sb2_customs_client = sb2_load("sb2_customs_client")
+local sb2_config = sb2_load("sb2_config")
+local sb2_i18n = sb2_load("sb2_i18n")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
@@ -57,6 +61,7 @@ local probe, migrate_promise = nil, nil
 local mirror_client = nil -- sb2_mirror klient (iba keby cfg.mirror_enabled); aktivny az v standby
 local mirror_promise = nil
 local visit_summary = nil -- sb2_visit_summary ("od poslednej navstevy"); iba standby (dennik ma len universe host)
+local customs = nil       -- sb2_customs_client (colna kontrola, iba standby: verdikt dava universe host)
 local boss_outbox, boss_promise = nil, nil  -- reporty o zabitych bossoch -> sb2.universe.bossReport (docs/bosses.md 11.4)
 
 local function log(msg, level)
@@ -226,6 +231,31 @@ local function setupVisitSummary()
   })
 end
 
+-- Internal: colna kontrola (docs/smuggling.md). Chyba configu iba vypne pasovanie.
+local function setupCustoms()
+  local ccfg, scfg = sb2_contraband.load()
+  if not scfg.enabled then return end
+  local function T(key, ...)
+    sb2_i18n.load(sb2_i18n.resolveLanguage(nil))  -- hrac mohol prepnut jazyk v terminali
+    return sb2_i18n.t(key, ...)
+  end
+  customs = sb2_customs_client.new(sb2_customs_client.engineEnv(ccfg, scfg,
+    sb2_config.load("/configs/sb2_economy_tags.config"), T, log))
+  local function handler(fn)
+    return function(_, is_local, args)
+      if customs == nil then return { closed = true } end
+      local ok, res = pcall(fn, args, is_local)
+      if ok then return res end
+      log("[SB2_SMUGGLING] message failed: " .. tostring(res), "error")
+      return { closed = true }
+    end
+  end
+  message.setHandler("sb2.customs.state", handler(function(_, is_local) return is_local and customs:paneState() or nil end))
+  message.setHandler("sb2.customs.choose", handler(function(choice, is_local) return is_local and customs:choose(choice) or nil end))
+  -- od colnika (NPC na serveri), preto nie iba lokalne
+  message.setHandler("sb2.customs.officerKilled", handler(function(args) customs:officerKilled(args) end))
+end
+
 -- Internal
 local function enterStandby(status)
   mode = "standby"
@@ -234,8 +264,17 @@ local function enterStandby(status)
     visit_summary = nil
     log("[SB2_GOSSIP] disabled: " .. tostring(verr), "error")
   end
+  local cuok, cuerr = pcall(setupCustoms)
+  if not cuok then
+    customs = nil
+    log("[SB2_SMUGGLING] customs disabled on this client: " .. tostring(cuerr), "error")
+  end
   relay = sb2_agent_relay.new({ cfg = cfg, log = log, on_station = function(station_id, day, world_key)
     if visit_summary ~= nil then visit_summary:arrive(station_id, day, world_key) end
+    if customs ~= nil then
+      local ok, err = pcall(customs.arrive, customs, station_id, world_key)
+      if not ok then log("[SB2_SMUGGLING] arrival failed: " .. tostring(err), "warn") end
+    end
   end })
   log("[SB2] host: universe host active (since " .. tostring(status.since) .. ", day " .. tostring(status.day)
     .. ", backend " .. tostring(status.backend) .. ", state " .. tostring(status.host_state)
@@ -303,6 +342,13 @@ local function standbyStep(dt)
     if not sok then
       visit_summary = nil
       log("[SB2_GOSSIP] disabled: summary step failed: " .. tostring(serr), "warn")
+    end
+  end
+  if customs ~= nil then
+    local cok, cerr = pcall(customs.step, customs, dt, key)
+    if not cok then
+      customs = nil
+      log("[SB2_SMUGGLING] customs disabled this session: " .. tostring(cerr), "error")
     end
   end
   local req = relay:poll(dt, key)

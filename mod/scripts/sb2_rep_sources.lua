@@ -100,8 +100,10 @@ function sb2_rep_sources.trade(state, msg, day, env, ctx, out)
     if ctx.strategic_item(lines[i].item) then strategic = strategic + sell end
   end
   for i = 1, #rep_lines do  -- nesledovane strategicke predmety (zbrane): iba strategic_sale
-    local _, sell = account(rep_lines[i].item, rep_lines[i].total)
-    strategic = strategic + sell
+    if rep_lines[i].tag ~= "contraband" then  -- kontraband riesi sb2_smuggling_host (contraband_sale)
+      local _, sell = account(rep_lines[i].item, rep_lines[i].total)
+      strategic = strategic + sell
+    end
   end
   local owner = ctx.owner
   if owner == nil then return "accepted" end

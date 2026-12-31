@@ -53,6 +53,8 @@ local sb2_contract_host = sb2_load("sb2_contract_host")
 local sb2_contract_config = sb2_load("sb2_contract_config")
 local sb2_rep_host = sb2_load("sb2_rep_host")
 local sb2_rep_config = sb2_load("sb2_rep_config")
+local sb2_smuggling_host = sb2_load("sb2_smuggling_host")
+local sb2_contraband = sb2_load("sb2_contraband")
 local sb2_diag = sb2_load("sb2_diag")
 local sb2_i18n = sb2_load("sb2_i18n")
 
@@ -178,6 +180,10 @@ local function _mirrorExtra(self, core)
   if self.reputation ~= nil then
     extra = extra or {}
     for k, v in pairs(self.reputation:mirrorEntries()) do extra[k] = v end
+  end
+  if self.smuggling ~= nil then
+    extra = extra or {}
+    for k, v in pairs(self.smuggling:mirrorEntries(core:day())) do extra[k] = v end
   end
   return extra
 end
@@ -308,6 +314,17 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: reputation disabled, setup failed: " .. tostring(rep), "error")
     end
   end
+  -- Pasovanie (docs/smuggling.md): chyba ho iba vypne (ekonomika ide dalej); po reputacii, lebo ju cita
+  self.smuggling = nil
+  if type(self.env.make_smuggling) == "function" then
+    local sok, smug = pcall(self.env.make_smuggling, function() return self.events and self.events.log or nil end,
+      function() return self.reputation end)
+    if sok and smug ~= nil then
+      if smug:init() then self.smuggling = smug end
+    elseif not sok then
+      _log(self, "[SB2_UNIVERSE] error: smuggling disabled, setup failed: " .. tostring(smug), "error")
+    end
+  end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
     core.universe.clock_source = sb2_universe_host.CONTEXT
     core.dirty.core = true
@@ -394,7 +411,10 @@ function UniverseHost:update(dt)
   local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
   local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
   local rep_saved = self.reputation ~= nil and self.reputation:save(core:day())
-  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved then sb2_storage.flush(self.env.inner) end
+  local smug_saved = self.smuggling ~= nil and self.smuggling:save()
+  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved then
+    sb2_storage.flush(self.env.inner)
+  end
   if self.mirror ~= nil then
     -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
     if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
@@ -415,6 +435,7 @@ function UniverseHost:uninit()
     if self.bounty ~= nil then self.bounty:save(self.core:day()) end
     if self.contracts ~= nil then self.contracts:save(self.core:day()) end
     if self.reputation ~= nil then self.reputation:save(self.core:day()) end
+    if self.smuggling ~= nil then self.smuggling:save() end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -606,6 +627,10 @@ function UniverseHost:reputationMessage(name, args)
   local core, h = self.core, self.reputation
   if name == M.reputation then return h:view(core:day()) end
   local r
+  if name == M.repTrade and self.smuggling ~= nil then
+    self.smuggling:trade(core.universe, core.faction, core:day(), args)
+    if self.smuggling:save() then sb2_storage.flush(self.env.inner) end
+  end
   if name == M.repHello then
     r = h:hello(core.universe, core.faction, core:day(), args)
   elseif name == M.repTrade then
@@ -620,6 +645,32 @@ function UniverseHost:reputationMessage(name, args)
   if h:save(core:day()) then sb2_storage.flush(self.env.inner) end
   if h.changed then
     h.changed = false
+    self.mirror_dirty = true
+  end
+  return r
+end
+
+-- Pasovanie (docs/smuggling.md 13.5). Bez neho (vypnute, poskodeny stav) = chyba s i18n klucom.
+function UniverseHost:smugglingMessage(name, args)
+  local M = sb2_host_protocol.UMSG
+  if self.state ~= "running" or self.smuggling == nil then
+    return { ok = false, error = sb2_smuggling_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  local core, h = self.core, self.smuggling
+  local method = ({ [M.customsArrival] = "arrival", [M.customsResolve] = "resolve", [M.customsDone] = "done",
+    [M.customsOfficerKill] = "officerKill", [M.customsRisk] = "risk", [M.customsAdmin] = "admin" })[name]
+  if name == M.customsAdmin and (type(self.env.is_admin_uuid) ~= "function" or not self.env.is_admin_uuid(args.uuids)) then
+    _log(self, "[SB2_UNIVERSE] warning: customs test switch refused, sender is not a connected admin client", "warn")
+    return { ok = false, reason = "not_admin" }
+  end
+  local r = h[method](h, core.universe, core.faction, core:day(), args)
+  local saved = h:save()
+  local rep = self.reputation
+  if rep ~= nil and rep:save(core:day()) then saved = true end
+  if saved then sb2_storage.flush(self.env.inner) end
+  if h.changed or (rep ~= nil and rep.changed) then
+    h.changed = false
+    if rep ~= nil then rep.changed = false end
     self.mirror_dirty = true
   end
   return r
@@ -825,6 +876,10 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.repHello or name == M.repTrade or name == M.reputation or name == M.repAdmin then
       return self:reputationMessage(name, args)
     end
+    if name == M.customsArrival or name == M.customsResolve or name == M.customsDone or name == M.customsOfficerKill
+        or name == M.customsRisk or name == M.customsAdmin then
+      return self:smugglingMessage(name, args)
+    end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
@@ -984,6 +1039,11 @@ local function engineInit()
       make_reputation = function(get_log, get_contracts)
         return sb2_rep_host.new({ inner = inner, cfg = sb2_rep_config.load(), factions = ctx.factions, tags = ctx.tags,
           log = engineLog, get_log = get_log, contracts = get_contracts })
+      end,
+      make_smuggling = function(get_log, get_reputation)
+        local ccfg, scfg = sb2_contraband.load()
+        return sb2_smuggling_host.new({ inner = inner, ccfg = ccfg, scfg = scfg, factions = ctx.factions,
+          log = engineLog, get_log = get_log, reputation = get_reputation, clock = function() return os.time() end })
       end,
       write_export = type(universe.writeExport) == "function" and function(name, text)
         local path, err = universe.writeExport(name, text)

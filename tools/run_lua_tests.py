@@ -14,7 +14,9 @@ def load_configs(runtime):
     configs = {}
     for path in glob.glob("mod/configs/**/*.config", recursive=True):
         with open(path, encoding="utf-8") as fh:
-            configs["/" + os.path.relpath(path, "mod").replace(os.sep, "/")] = json.load(fh)
+            # the game accepts whole-line // comments in JSON configs (sb2_grid.config has them)
+            text = "".join(line for line in fh if not line.lstrip().startswith("//"))
+            configs["/" + os.path.relpath(path, "mod").replace(os.sep, "/")] = json.loads(text)
     # pane configs (widget layout + "sb2" section) so the pane glue test can load them
     for path in glob.glob("mod/objects/**/*_pane.config", recursive=True) + glob.glob("mod/interface/scripted/**/*.config", recursive=True):
         with open(path, encoding="utf-8") as fh:

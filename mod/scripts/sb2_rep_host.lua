@@ -195,6 +195,20 @@ function Host:queueBounty(report_id, uuid, offer, day)
   end)
 end
 
+-- Public API (stable): zmena z ineho systemu (pasovanie, docs/smuggling.md 10.2); denny strop zdroja z configu.
+-- change = { uuid, name, faction, src, delta, st? }. Vrati skutocne pripisanu hodnotu.
+function Host:external(universe, fs, day, change)
+  if not self:isEnabled() then return 0 end
+  local src = self.cfg.sources[change.src]
+  sb2_util.require(type(src) == "table", "reputation: unknown source " .. tostring(change.src))
+  self.fs = fs
+  local out = sb2_rep_rules.newOut()
+  local applied = sb2_rep_rules.apply(self.state, { uuid = change.uuid, name = change.name, faction = change.faction,
+    src = change.src, delta = change.delta, cap = src.daily_cap, st = change.st }, day, self.rules, out)
+  _finish(self, out, universe, fs, day)
+  return applied
+end
+
 -- Public API (stable): admin +-N (test); args = { v, uuid, name, faction, delta }
 function Host:admin(universe, fs, day, args)
   return _guard(self, "admin change", function()

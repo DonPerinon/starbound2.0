@@ -57,6 +57,13 @@ sb2_host_protocol.UMSG = {
   repTrade = "sb2.universe.repTrade",        -- agent stanice: obchod hraca
   reputation = "sb2.universe.reputation",    -- terminal: standing hracov
   repAdmin = "sb2.universe.repAdmin",        -- admin +-100 (test)
+  -- Pasovanie (docs/smuggling.md 13.5), viz sb2_smuggling_host
+  customsArrival = "sb2.universe.customsArrival",
+  customsResolve = "sb2.universe.customsResolve",
+  customsDone = "sb2.universe.customsDone",
+  customsOfficerKill = "sb2.universe.customsOfficerKill",
+  customsRisk = "sb2.universe.customsRisk",
+  customsAdmin = "sb2.universe.customsAdmin",
   status = "sb2.universe.status",
   register = "sb2.universe.register",
   factions = "sb2.universe.getFactions",

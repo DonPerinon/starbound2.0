@@ -28,6 +28,7 @@ local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_station_agent = sb2_load("sb2_station_agent")
 local sb2_fu_check = sb2_load("sb2_fu_check")
 local sb2_trade_report = sb2_load("sb2_trade_report")
+local sb2_customs_world = sb2_load("sb2_customs_world")
 
 local sb2_agent_stagehand = {}
 
@@ -114,6 +115,7 @@ function init()
   message.setHandler(sb2_host_protocol.MSG.hello, function(_, _, args) return _handle("hello", args) end)
   message.setHandler(sb2_host_protocol.MSG.deliver, function(_, _, args) return _handle("deliver", args) end)
   message.setHandler(sb2_host_protocol.MSG.trade, function(_, _, args) return _handle("trade", args) end)
+  sb2_customs_world.install()  -- colnica: zakaz obchodu a colnici (docs/smuggling.md 4.6)
   _log("automatic station agent ready on this world")
 end
 

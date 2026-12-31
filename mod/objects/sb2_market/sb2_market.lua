@@ -22,6 +22,7 @@ require("/scripts/sb2_economy_day.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_station_agent.lua")
 require("/scripts/sb2_trade_report.lua")
+require("/scripts/sb2_customs_world.lua")
 
 local ECONOMY_CONFIG = "/configs/sb2_economy.config"
 local TAGS_CONFIG = "/configs/sb2_economy_tags.config"
@@ -281,6 +282,7 @@ function init()
   message.setHandler(sb2_host_protocol.MSG.hello, function(_, _, args) return handleAgent("hello", args) end)
   message.setHandler(sb2_host_protocol.MSG.deliver, function(_, _, args) return handleAgent("deliver", args) end)
   message.setHandler(sb2_host_protocol.MSG.trade, function(_, _, args) return handleAgent("trade", args) end)
+  sb2_customs_world.install()  -- colnica: zakaz obchodu a colnici (docs/smuggling.md 4.6)
   message.setHandler("sb2_market.getBreakdown", function(_, _, args) return handleGetBreakdown(args) end)
   message.setHandler("sb2_market.getFactions", function() return handleGetFactions() end)
   message.setHandler("sb2_market.seedDemo", function() return handleSeedDemo() end)

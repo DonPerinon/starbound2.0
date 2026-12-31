@@ -37,7 +37,7 @@ sb = { logInfo = function(m) logs[#logs + 1] = "info: " .. m end, logWarn = func
   makeUuid = function() seq = seq + 1; return string.format("abcdef%010d", seq) end }
 local props = {}
 player = { getProperty = function(k) return deepCopy(props[k]) end, setProperty = function(k, v) props[k] = deepCopy(v) end,
-  worldId = function() return "world_w1" end, uniqueId = function() return "uuid-host" end }
+  worldId = function() return "world_w1" end, ownShipWorldId = function() return "ship_w" end, uniqueId = function() return "uuid-host" end }
 local handlers = {}
 message = { setHandler = function(name, fn) handlers[name] = fn end }
 local function newPromise(ok, value)
@@ -118,6 +118,8 @@ local mk = handlers[MSG.mirrorKeys]("x", true, { prefixes = { "c/" } })
 t.check(type(mk) == "table" and mk.ok == false, "standby: mirrorKeys without a snapshot is not ok (" .. tostring(mk and mk.reason) .. ")")
 tickN(10)
 t.check(#server_calls >= 2, "standby: relay talks to the universe host (status requested)")
+t.check(type(handlers["sb2.customs.state"]) == "function" and not logged("customs disabled"),
+  "standby: customs client set up and survives ticks")
 t.check(entity_calls[1] ~= nil and entity_calls[1].message == MSG.hello and entity_calls[1].target == cfg.agent_unique_id,
   "standby: relay says hello to the station agent")
 -- suhrn pri prichode: relayHello potvrdi stanicu -> po summary.delay jeden request na dennik
