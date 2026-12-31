@@ -1,6 +1,6 @@
 # Vrstvy mapy galaxie v navigačnej konzole – Design Document (feature 28)
 
-Stav: **fáza P0 implementovaná** (2026-12-31, strana modu), v hre neoverená. Engine F14 sa robí vo forku paralelne. Podrobnosti v sekcii Status.
+Stav: **fázy P0 a P1 implementované** (2026-12-31, strana modu), v hre neoverené. Engine F14 sa robí vo forku paralelne. Podrobnosti v sekcii Status.
 
 Súvisiace: `docs/influence-system.md` (sféry, blokády, vojny, kontrakt `sb2_faction_status`), `docs/trade-flow-v01.md` (konvoje, exporty, `category_snapshot`), `docs/coop-mirror.md` (F4, kľúče zrkadla), `docs/event-log.md` (denník, príčiny), `docs/gang-networks.md` (územia gangov, intel), `docs/engine-fork.md` (F5, nový riadok F14). Mockup: `prototypes/visual-mockup/render_galaxy_map.py` → `out_real/sb2_mockup_sheet_5.png`.
 
@@ -351,3 +351,15 @@ Odchýlky od návrhu:
 4. Tooltip systému s riadkami SB2 (1.2) nie je v P0; `summary[system_key]` je pripravený pre P1. Tlačidlá majú tooltip s názvom a stavom.
 5. **Otvorené pre F14**: vrstva `z = "under"` leží pod celým okamžitým kreslením, teda aj pod `renderBackground` (nebula, priemerná alfa ~20 %). Územie bude jemne prefarbené. Poradie zo sekcie 2.9 (pozadie → územie) by potrebovalo v F14 napr. kreslenie vrstvy na danom mieste poradia.
 6. „Seed demo“ terminálu (10.3 bod 2) mapu nenaplní: demo stav žije v objekte, mapa číta hosta ekonomiky (skutočné registrované stanice).
+
+### P1 (tooltip systému), 2026-12-31
+
+- `mod/scripts/sb2_map_tooltip.lua` (čistý modul): riadky držiteľ a podiel, blokády (dni, vplyv na ceny), vojny (vplyv na ceny), nedostatok na známych staniciach, počet staníc a vek dát; panel `tooltiptop.png` + `tooltiprows.png` (generátor `prototypes/sprites/draw_map_tooltip.py`).
+- Nedostatok číta overlay cez `sb2.host.mirrorKeys {"s/"}`, iba zo zrkadla; na ceste host/universe sa riadok neukáže. Prah `shortage_level` (0.5, ako zmluvy).
+- Dôvody cien v tooltipe sú iba frakčné efekty (`sb2_faction_economy.config`); reťazcové a ostatné dôvody zrkadlo nenesie.
+- Odchýlky: panel je širší (176 px) než vanilla (128 px); `tooltip_max_rows` je 5 (návrh 4), dlhé riadky sa zalomia; riadky bez farebných štvorčekov, farbí sa text. Prekrývajúce sa štítky sa odsúvajú nadol.
+- Zarovnanie územia: transformácia vrstiev aj fallback sedia s `View:uToScreen` (najviac 1 px, test). Súradnice staníc sú `celestial.currentSystem().location`, rovnaké ako `system.location` konzoly. Ak v hre územie nesedí, treba screenshot.
+
+### Požiadavka na engine (F14): poradie vrstvy
+
+`z = "under"` kreslí vrstvu pod všetkými okamžitými kresbami framu, teda aj pod pozadím konzoly (`View:renderBackground`, nebula s priemernou alfou ~20 %), ktoré ju prefarbí. Poradie z 2.9 (pozadie → územie → hviezdy) treba v engine: **`canvas:drawLayer(name)`**, ktoré vloží retained vrstvu do zoznamu okamžitých kresieb na mieste volania (vrstva sa potom nekreslí v `under`/`over` prechode). Overlay by ho volal v obale `View.renderStars`; bez funkcie ostáva dnešné správanie. Mod to neobchádza druhým canvasom.

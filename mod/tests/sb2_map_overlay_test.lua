@@ -48,6 +48,7 @@ local function open(opts)
   if not opts.no_view then
     View = { canvas = canvas, universeCamera = { position = { 2, 2 }, scale = 3 }, drawStars = true, stars = {},
       scale = function() return 3 end,
+      toUniverse = function(_, p) return p end, mousePosition = function() return { 0, 0 } end,
       renderStars = function() env.orig.stars = env.orig.stars + 1 end,
       render = function(self, dt)
         env.orig.render = env.orig.render + 1
@@ -57,7 +58,8 @@ local function open(opts)
   end
   init = function() env.orig.init = env.orig.init + 1 end
   update = function(dt) env.orig.update = env.orig.update + 1; if View then View:render(dt) end end
-  createTooltip = function() env.orig.tooltip = env.orig.tooltip + 1; return "vanilla" end
+  createTooltip = function() env.orig.tooltip = env.orig.tooltip + 1; return env.tip or "vanilla" end
+  closestSystemInRange = function() return env.hover end
   config = { getParameter = function(k) if k == "sb2Map" then return "/configs/sb2_map.config" end end }
   widget = { getSize = function() return { 394, 321 } end, setVisible = function(n, v) env.visible[n] = v end,
     setButtonImages = function(n, i) env.images[n] = i end, getChildAt = function() return env.child end }
@@ -127,6 +129,40 @@ t.check(#e.rects > 0 and e.images.sb2LayerFactions.base:find("factions_off", 1, 
 sb2MapToggleConflicts()
 e.frame(1)
 t.check(#e.rects == 0, "both off: nothing drawn")
+
+-- tooltip hviezdy: riadky SB2 a nedostatok zo zrkadla
+local function starTip()
+  return { background = { fileBody = "x" }, name = { position = { 64, 3 } }, type = { position = { 4, 21 } },
+    explored = { position = { 124, 21 } } }
+end
+local tip_replies = {
+  [proto.MSG.mirror] = replies[proto.MSG.mirror],
+  [proto.MSG.mirrorKeys] = function(args)
+    if args.prefixes[1] == "s/" then
+      return { ok = true, economy_day = 3, entries = { ["s/demo_apex_hub"] = { d = 3, p = { ore = 0.2 } } } }
+    end
+    return { ok = true, seq = seq, entries = {} }
+  end,
+}
+e = open({ replies = tip_replies })
+e.frame(3)
+e.child = ".consoleScreenCanvas"
+e.hover, e.tip = { location = { 1, 1, 1 } }, starTip()
+local shown = createTooltip({ 0, 0 })
+local values = {}
+for k, v in pairs(shown) do if k:find("sb2_row", 1, true) == 1 then values[#values + 1] = v.value end end
+local all = table.concat(values, " | ")
+t.check(#values >= 2 and all:find("Shortage", 1, true) ~= nil and shown.name.position[2] > 3,
+  "system tooltip: SB2 rows with a shortage from the mirror (" .. all .. ")")
+e.hover = { location = { 900, 900, 1 } }
+t.check(createTooltip({ 0, 0 }) == e.tip, "system tooltip: unknown system stays vanilla")
+e.hover = { location = { 1, 1, 1 } }
+View.drawStars = false
+t.check(createTooltip({ 0, 0 }) == e.tip, "system tooltip: only in the universe view")
+View.drawStars = true
+closestSystemInRange = function() error("boom") end
+t.check(createTooltip({ 0, 0 }) == e.tip and logged("system tooltip failed") == 1,
+  "system tooltip: an error keeps the vanilla tooltip")
 
 -- 2) F14: vrstvy v engine, ziadne drawRect, transform iba pri pohybe
 e = open({ f14 = true, replies = replies })

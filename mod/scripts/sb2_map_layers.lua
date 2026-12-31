@@ -33,6 +33,8 @@ sb2_map_layers.LIMITS = { palette = 64, cells = 262144, borders = 1024, rings = 
 local RING_RADIUS = 13          -- interface px (ako vyberovy kruh konzoly)
 local RING_DASH = { 3, 2 }
 local LABEL_OFFSET = { 14, 8 }
+local LABEL_HEIGHT = 12          -- interface px jedneho jednoriadkoveho stitku
+local _spreadLabels
 
 local floor, ceil, abs, max, min = math.floor, math.ceil, math.abs, math.max, math.min
 
@@ -52,7 +54,8 @@ function sb2_map_layers.validateConfig(cfg)
   sb2_util.require(type(cfg) == "table" and cfg.schema_version == sb2_map_layers.CONFIG_SCHEMA_VERSION,
     "sb2_map.config: schema_version must be " .. sb2_map_layers.CONFIG_SCHEMA_VERSION)
   for _, k in ipairs({ "cell_units", "territory_radius_units", "poll_seconds", "request_refresh_seconds",
-    "rebuild_seconds", "fallback_max_calls", "stale_days" }) do
+    "rebuild_seconds", "fallback_max_calls", "stale_days", "shortage_level", "tooltip_max_rows",
+    "tooltip_max_shortages", "tooltip_row_chars" }) do
     sb2_util.require(_isNumber(cfg[k]) and cfg[k] > 0, "sb2_map.config: " .. k .. " must be a number > 0")
   end
   for _, k in ipairs({ "contested_margin", "contested_min", "fill_brightness", "edge_brightness" }) do
@@ -168,14 +171,17 @@ local function _systems(view, fcfg, stats)
     end
   end
   local shares = sb2_faction_view.systemShares(view.state, placed, fcfg)
-  local at = {}
+  local at, ids = {}, {}
   for i = 1, #placed do
     local c = placed[i].world_coords
-    at[placed[i].system_key or sb2_station.systemKey(c)] = { c[1], c[2] }
+    local key = placed[i].system_key or sb2_station.systemKey(c)
+    at[key] = { c[1], c[2] }
+    ids[key] = ids[key] or {}
+    table.insert(ids[key], placed[i].station_id)
   end
   local list = {}
   for _, key in ipairs(sb2_util.sortedKeys(shares)) do
-    list[#list + 1] = { key = key, x = at[key][1], y = at[key][2], shares = shares[key].shares }
+    list[#list + 1] = { key = key, x = at[key][1], y = at[key][2], shares = shares[key].shares, station_ids = ids[key] }
   end
   return list, at
 end
@@ -386,6 +392,30 @@ local function _inWindow(at, window, margin)
     and at[2] >= window[2] - margin and at[2] <= window[4] + margin
 end
 
+-- Internal: jednoduche odsuvanie stitkov (rozhodnutie 11.8): kto by prekryl skorsi stitok, ide nizsie.
+-- Sirka je odhad zo znakov (engine meranie textu tu nie je).
+function _spreadLabels(labels, scale)
+  local placed = {}
+  for i = 1, #labels do
+    local l = labels[i]
+    local x = l.at[1] * scale + l.offset[1]
+    local y = l.at[2] * scale + l.offset[2]
+    local w = 5 * #l.lines[1][1]
+    local moved = true
+    while moved do
+      moved = false
+      for _, p in ipairs(placed) do
+        if x < p.x + p.w and p.x < x + w and abs(y - p.y) < LABEL_HEIGHT then
+          y = p.y - LABEL_HEIGHT
+          moved = true
+        end
+      end
+    end
+    l.offset[2] = floor(y - l.at[2] * scale + 0.5)
+    placed[#placed + 1] = { x = x, y = y, w = w }
+  end
+end
+
 -- Public API (stable od P1)
 -- view: { state = sb2_faction_state, stations = { {station_id, world_coords} }, day }.
 -- player_state: rezervovane pre vrstvu Moje stopy (P3), zatial nepouzite.
@@ -413,7 +443,8 @@ function sb2_map_layers.build(view, player_state, config, opts)
   for i = 1, #systems do
     local s = systems[i]
     local c = sb2_map_layers.classify(s.shares, fcfg.thresholds.sphere_threshold, config)
-    local entry = { owner = c.owner, contested = c.contested, shares = {}, blockades = {} }
+    local entry = { owner = c.owner, contested = c.contested, shares = {}, blockades = {},
+      station_ids = s.station_ids }
     for _, id in ipairs({ c.first, c.second }) do
       entry.shares[#entry.shares + 1] = { faction = id, pct = sb2_util.round(100 * s.shares[id]) }
     end
@@ -440,7 +471,8 @@ function sb2_map_layers.build(view, player_state, config, opts)
   end
   local war_color = color("war", colors.war)
 
-  local wars = show_conflicts and _wars(state, fcfg) or {}
+  local all_wars = _wars(state, fcfg)
+  local wars = show_conflicts and all_wars or {}
   local grid = nil
   if show_factions or #wars > 0 then grid = _grid(claims, window, config) end
 
@@ -542,9 +574,10 @@ function sb2_map_layers.build(view, player_state, config, opts)
       local ev = events[i]
       if sb2_faction_state.isActive(state, ev.faction, fcfg) then
         local days = ev.expires_day - today
-        if summary[ev.regional_key] then
-          table.insert(summary[ev.regional_key].blockades, { faction = ev.faction, days = days })
-        end
+        -- aj system bez znamej stanice ma tooltip s blokadou
+        summary[ev.regional_key] = summary[ev.regional_key]
+          or { contested = false, shares = {}, blockades = {}, station_ids = {} }
+        table.insert(summary[ev.regional_key].blockades, { faction = ev.faction, days = days })
         local at = positions[ev.regional_key] or _keyPosition(ev.regional_key)
         if at and _inWindow(at, window, margin) then
           rings[#rings + 1] = { at = { at[1], at[2] }, r = RING_RADIUS, color = war_color, outline = outline,
@@ -571,6 +604,7 @@ function sb2_map_layers.build(view, player_state, config, opts)
   if #labels > sb2_map_layers.LIMITS.labels then
     stats.labels_hidden, labels = #labels, {}
   end
+  _spreadLabels(labels, opts.scale)
   stats.rings, stats.labels = #rings, #labels
 
   if #rings > 0 then
@@ -584,7 +618,7 @@ function sb2_map_layers.build(view, player_state, config, opts)
       spec = { v = 1, z = "over", palette = palette, transform = { scale = opts.scale }, labels = labels } }
   end
   stats.ms = clock and (clock() - t0) * 1000 or nil
-  return { layers = layers, fallback = { segments = segments, colors = palette }, summary = summary, stats = stats }
+  return { layers = layers, fallback = { segments = segments, colors = palette }, summary = summary, wars = all_wars, stats = stats }
 end
 
 _G["sb2_map_layers"] = sb2_map_layers
