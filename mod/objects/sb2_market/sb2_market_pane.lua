@@ -33,6 +33,9 @@ require("/scripts/sb2_convoy_view.lua")
 require("/scripts/sb2_eventlog_view.lua")
 require("/scripts/sb2_boss_registry.lua")
 require("/scripts/sb2_boss_overview_view.lua")
+require("/scripts/sb2_contract_config.lua")
+require("/scripts/sb2_contract_view.lua")
+require("/scripts/sb2_contract_client.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -76,6 +79,9 @@ local log_state = { known = {}, filter = "all", show_convoys = false, hidden = f
 -- Prehled bossu (prepinac v zalozke Denik): zber stran `boss.defeated` (collect), hotovy pohlad (view), zoradenie
 local boss_state = { on = false, sort = "count", collect = nil, view = nil, loaded = false, registry = nil,
   registry_error = false }
+-- Zalozka Zakazky (docs/delivery-contracts.md 4): data zo servera, odovzdanie cez sb2_contract_client
+local contracts = { list = nil, day = 0, rows = {}, selected = nil, error_key = nil, client = nil, sold_out = {} }
+local requestContracts, safeRenderContracts  -- forward declarations
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 local STATUS_WIDTH = 80      -- znakov v riadku stavu (patka okna ma jeden riadok, dlhsie id stanic sa skratia)
 -- Prazdne stavy: scroll area s prazdnym listom sa skryje a namiesto nej sa ukaze poznamka (label z
@@ -167,6 +173,7 @@ end
 local function requestCurrent()
   if current_view == "factions" then requestFactions()
   elseif current_view == "log" then requestLogFirst()
+  elseif current_view == "contracts" then requestContracts()
   else requestBreakdown() end   -- market; convoys (zrkadlo nasleduje po breakdowne)
 end
 
@@ -326,7 +333,8 @@ local function render()
     shown_reasons[i] = reasons
     local cells = sb2_market_view.marketCells(row, { translate = T, metrics = metrics, colors = ui.colors,
       thousands = thousands, name = itemName(row.item), name_px = ui.itemPx,
-      reason_text = reasons[1] and reasons[1].text or nil, reason_px = ui.reasonPx })
+      reason_text = contracts.sold_out[row.item] and T("market.sold_out_contract")
+        or (reasons[1] and reasons[1].text or nil), reason_px = ui.reasonPx })
     local used = {}
     for c = 1, #active do
       used[active[c].cell] = true
@@ -391,6 +399,7 @@ local function onBreakdown(result)
     return
   end
   all_rows = result.rows or {}
+  contracts.sold_out = type(result.sold_out) == "table" and result.sold_out or {}
   market_empty_key = "market.empty"
   auto_refresh_in = nil
   render()
@@ -437,11 +446,13 @@ local function applyLanguage()
   setText("formulaLabel", (current_view == "convoys" and T("convoy.note"))
     or (current_view == "log" and T("eventlog.footer"))
     or (current_view == "factions" and T("factionpanel.note"))
+    or (current_view == "contracts" and T("contract.note"))
     or marketNote())
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
   setText("refreshButton", T("market.refresh"))
   setText("seedButton", T("market.seedDemo"))
+  setText("conPostTest", T("contract.postTest"))
   setText("advanceDayButton", T("market.advanceDay"))
   setText("convHdrId", T("convoy.col.id"))
   setText("convHdrRoute", T("convoy.col.route"))
@@ -903,6 +914,8 @@ applyViewVisibility = function()
   end
   widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
   widget.setVisible("advanceDayButton", is_admin and current_view == "market")
+  widget.setVisible("conPostTest", is_admin and current_view == "contracts")
+  widget.setVisible("conHandIn", false)  -- ukaze ho az detail vybranej zmluvy
   widget.setVisible("logOlder", current_view == "log" and log_state.more and not log_state.hidden and not boss_state.on)
 end
 
@@ -913,6 +926,9 @@ local function enterView()
     requestBreakdown()
   elseif current_view == "factions" then
     requestFactions()
+  elseif current_view == "contracts" then
+    safeRenderContracts()
+    requestContracts()
   elseif current_view == "convoys" then
     safeRenderConvoys()
     requestBreakdown()   -- stanica + dopad na ceny; po odpovedi (onBreakdown) nasleduje zrkadlo konvojov
@@ -933,6 +949,206 @@ function tabMarket() switchTab("market") end
 function tabFactions() switchTab("factions") end
 function tabConvoys() switchTab("convoys") end
 function tabLog() switchTab("log") end
+function tabContracts() switchTab("contracts") end
+
+-- ---------------------------------------------------------------------------------------------
+-- Zalozka ZAKAZKY: `sb2.universe.contracts` + odovzdanie (docs/delivery-contracts.md 4)
+-- ---------------------------------------------------------------------------------------------
+-- Internal: request na universe host; false = bez universe API
+local function sendContracts(kind, msg, args)
+  local ok, promise = false, nil
+  if type(universe) == "table" and type(universe.sendServerUniverseMessage) == "function" then
+    ok, promise = pcall(universe.sendServerUniverseMessage, msg, args)
+  end
+  if not ok or promise == nil then
+    contracts.error_key = "contract.error.unavailable"
+    return false
+  end
+  pending, pending_kind = promise, kind
+  return true
+end
+
+requestContracts = function()
+  contracts.error_key = nil
+  if sendContracts("contracts", sb2_host_protocol.UMSG.contracts, {}) then
+    setText("statusLabel", T("market.loading"))
+  else
+    safeRenderContracts()
+  end
+end
+
+-- Internal: kolko kusov moze hrac odovzdat (0 = nic / ina stanica / uzavreta)
+local function handInCount(c)
+  if c == nil or c.status ~= "open" or c.station_id ~= my_station_id or contracts.client == nil then return 0 end
+  local ok, have = pcall(player.hasCountOfItem, { name = c.item, count = 1 }, true)
+  if not ok or type(have) ~= "number" then return 0 end
+  return math.max(0, math.min(have, c.remaining - (c.reserved or 0), contracts.client.env.cfg.claims.max_units_per_claim))
+end
+
+local function factionName(id) return faction_labels[id] or tostring(id) end
+
+local function whyText(why)
+  local p = why.params or {}
+  local category = p.category and T("event.category." .. p.category) or ""
+  if why.key == "contract.why.shortage" then return T(why.key, category, p.pct or 0) end
+  if why.key == "contract.why.shortage_blockade" then return T(why.key, factionName(p.faction), category, p.pct or 0) end
+  if why.key == "contract.why.blockade" then return T(why.key, factionName(p.faction), p.since or 0) end
+  return T(why.key)
+end
+
+local function stationName(c) return sb2_eventlog_view.truncate(tostring(c.station_name or c.station_id), ui.stationWidth) end
+
+-- Internal: detail vybranej zmluvy + tlacidlo odovzdania
+local function renderContractDetail()
+  local c = contracts.selected and contracts.rows[contracts.selected] or nil
+  local count = handInCount(c)
+  pcall(widget.setVisible, "conHandIn", current_view == "contracts" and count > 0)
+  if count > 0 then setText("conHandIn", T("contract.handIn", count)) end
+  if c == nil then
+    setText("conDetail", T("contract.selectHint"))
+    return
+  end
+  local lines = { whyText(c.why) }
+  lines[#lines + 1] = c.issuer and T("contract.card.issuer", factionName(c.issuer)) or T("contract.card.neutral")
+  if c.status == "open" then
+    local p = sb2_contract_view.predict(c, count > 0 and count or c.remaining)
+    lines[#lines + 1] = T("contract.card.effect", count > 0 and count or c.remaining, p.price_pct, p.days)
+      .. (c.issuer and T("contract.card.influence", factionName(c.issuer), tostring(p.influence_pct)) or "")
+  end
+  if c.convoys and c.convoys[1] then
+    lines[#lines + 1] = T("contract.card.convoy", c.convoys[1].count, c.convoys[1].day)
+  elseif c.status == "open" and c.station_id ~= my_station_id then
+    lines[#lines + 1] = T("contract.card.elsewhere", stationName(c))
+  end
+  local names = sb2_util.sortedKeys(c.contributions or {})
+  if #names > 0 then
+    for i = 1, #names do names[i] = names[i] .. " " .. c.contributions[names[i]] end
+    lines[#lines + 1] = T("contract.card.delivered", table.concat(names, ", "))
+  end
+  local out = {}
+  for i = 1, math.min(#lines, 5) do out[i] = sb2_market_view.fitText(lines[i], ui.conDetailPx, metrics) end
+  setText("conDetail", table.concat(out, "\n"))
+end
+
+local function renderContracts()
+  widget.clearListItems("conArea.conList")
+  contracts.rows = {}
+  pcall(widget.setVisible, "conHandIn", false)
+  if contracts.list == nil then
+    local note = contracts.error_key and T(contracts.error_key) or T("market.loading")
+    setEmpty("conArea", note)
+    setText("conDetail", "")
+    setText("statusLabel", note)
+    return
+  end
+  -- stanica tohto terminalu prva, potom poradie servera (otvorene podla terminu)
+  local rows, rest = {}, {}
+  for _, c in ipairs(contracts.list) do
+    local t = c.station_id == my_station_id and rows or rest
+    t[#t + 1] = c
+  end
+  for i = 1, #rest do rows[#rows + 1] = rest[i] end
+  local open, closed = 0, 0
+  for i = 1, #rows do
+    local c = rows[i]
+    local base = "conArea.conList." .. widget.addListItem("conArea.conList")
+    widget.setData(base, i)
+    local state
+    if c.status == "open" then
+      open = open + 1
+      state = T("contract.card.time", sb2_contract_view.playTime(c.seconds_left or 0))
+    else
+      closed = closed + 1
+      state = T("contract.status." .. c.status)
+    end
+    local over = c.ref_price > 0 and sb2_util.round((c.unit_reward / c.ref_price - 1) * 100) or 0
+    local title = T("contract.card.title", stationName(c), itemName(c.item), c.quantity, c.remaining)
+    widget.setText(base .. ".title", sb2_market_view.fitText(title, ui.conTextPx, metrics))
+    widget.setText(base .. ".sub", sb2_market_view.fitText(
+      T("contract.card.sub", c.unit_reward, over, c.ref_price, state), ui.conTextPx, metrics))
+    local icon, scale = itemIcon(c.item)
+    widget.setImage(base .. ".icon", icon)
+    if scale then widget.setImageScale(base .. ".icon", scale) end
+  end
+  contracts.rows = rows
+  setEmpty("conArea", #rows == 0 and T("contract.empty") or nil)
+  contracts.selected = nil
+  renderContractDetail()
+  setText("statusLabel", T("contract.statusLine", contracts.day, open, closed))
+end
+
+safeRenderContracts = function()
+  local ok, err = pcall(renderContracts)
+  if not ok then
+    log("contract view failed: " .. tostring(err))
+    setText("statusLabel", T("market.error"))
+  end
+end
+
+local function onContracts(reply)
+  if type(reply) == "table" and reply.ok == true and type(reply.contracts) == "table" then
+    contracts.list, contracts.day, contracts.error_key = reply.contracts, reply.day or 0, nil
+  else
+    contracts.list = nil
+    contracts.error_key = type(reply) == "table" and reply.error or "contract.error.unavailable"
+  end
+  if current_view == "contracts" then safeRenderContracts() end
+end
+
+function conSelected()
+  local selected = widget.getListSelected("conArea.conList")
+  if selected == nil then return end
+  contracts.selected = tonumber(widget.getData("conArea.conList." .. selected))
+  local ok, err = pcall(renderContractDetail)
+  if not ok then log("contract detail failed: " .. tostring(err)) end
+end
+
+function conHandIn()
+  local c = contracts.selected and contracts.rows[contracts.selected] or nil
+  local count = handInCount(c)
+  if count < 1 then return end
+  local who = { name = "?", uuid = "?" }
+  pcall(function() who.uuid = player.uniqueId(); who.name = world.entityName(player.id()) or "?" end)
+  local ok, started, why = pcall(contracts.client.handIn, contracts.client, c, my_station_id, count, who)
+  if not ok then
+    log("hand-in failed: " .. tostring(started))
+    setText("statusLabel", T("market.error"))
+  elseif not started then
+    setText("statusLabel", T("contract.error." .. tostring(why)))
+  else
+    setText("statusLabel", T("market.loading"))
+  end
+end
+
+function conPostTest()
+  if pending ~= nil then return end
+  local uuids = {}
+  pcall(function() uuids[1] = player.uniqueId() end)
+  if sendContracts("contractpost", sb2_host_protocol.UMSG.contractPost, { uuids = uuids, station_id = my_station_id }) then
+    setText("statusLabel", T("market.loading"))
+  else
+    setText("statusLabel", T("contract.error.unavailable"))
+  end
+end
+
+-- Internal: krok odovzdania (vlastny promise, nezavisly od `pending`)
+local function stepContracts(dt)
+  if contracts.client == nil then return end
+  local ok, ev = pcall(contracts.client.step, contracts.client, dt)
+  if not ok then
+    log("contract hand-in step failed, off for this pane: " .. tostring(ev))
+    contracts.client = nil
+    return
+  end
+  if ev == nil then return end
+  if ev.type == "consumed" then setText("statusLabel", T("contract.consumed", ev.count))
+  elseif ev.type == "refused" then setText("statusLabel", T("contract.error." .. tostring(ev.reason)))
+  elseif ev.type == "retry" then setText("statusLabel", T("contract.retry"))
+  elseif ev.type == "paid" then
+    setText("statusLabel", T("contract.paid", ev.payout))
+    if current_view == "contracts" and pending == nil then queued_fn = requestContracts end
+  end
+end
 
 function init()
   sb2_fu_check.assertPresent() -- tvrda zavislost na FU, viz sb2_fu_check.lua
@@ -952,10 +1168,16 @@ function init()
   setEmpty("scrollArea", T("market.loading"))   -- trh este nema riadky: poznamka namiesto prazdneho listu
   applyViewVisibility()
 
+  local cok, cres = pcall(function()
+    return sb2_contract_client.new(sb2_contract_client.engineEnv(sb2_contract_config.load()))
+  end)
+  if cok then contracts.client = cres else log("contract hand-in disabled: " .. tostring(cres)) end
+
   requestBreakdown()
 end
 
 function update(dt)
+  stepContracts(dt)
   if pending == nil then
     if queued_fn ~= nil then
       local fn = queued_fn
@@ -976,7 +1198,11 @@ function update(dt)
   local promise, kind = pending, pending_kind
   pending, pending_kind = nil, nil
   if not promise:succeeded() then
-    if kind == "convmirror" then
+    if kind == "contracts" or kind == "contractpost" then
+      log("contract request failed: " .. tostring(promise:error()))
+      onContracts({ ok = false, error = "contract.error.unavailable" })
+      return
+    elseif kind == "convmirror" then
       convoy_mirror, convoy_checked = nil, true   -- host nema zrkadlo (vanilla / stary engine)
       log("convoy mirror request failed: " .. tostring(promise:error()))
       if current_view == "convoys" then safeRenderConvoys() end
@@ -1017,6 +1243,18 @@ function update(dt)
     end
     setText("statusLabel", T("market.error"))
     log("entity message failed: " .. tostring(promise:error()))
+    return
+  end
+  if kind == "contracts" then
+    onContracts(promise:result())
+    return
+  elseif kind == "contractpost" then
+    local r = promise:result()
+    if type(r) == "table" and r.ok == true then
+      requestContracts()
+    else
+      setText("statusLabel", T("contract.error." .. tostring(type(r) == "table" and r.reason or "unavailable")))
+    end
     return
   end
   if kind == "convmirror" then
@@ -1132,6 +1370,7 @@ function cycleLanguage()
   if current_view == "factions" then safeRenderFactions() end
   if current_view == "convoys" then safeRenderConvoys() end
   if current_view == "log" then safeRenderLog() end
+  if current_view == "contracts" then safeRenderContracts() end
 end
 
 function refresh()

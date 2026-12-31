@@ -49,6 +49,8 @@ local sb2_boss_registry = sb2_load("sb2_boss_registry")
 local sb2_boss_death = sb2_load("sb2_boss_death")
 local sb2_bounty_host = sb2_load("sb2_bounty_host")
 local sb2_bounty_config = sb2_load("sb2_bounty_config")
+local sb2_contract_host = sb2_load("sb2_contract_host")
+local sb2_contract_config = sb2_load("sb2_contract_config")
 local sb2_diag = sb2_load("sb2_diag")
 local sb2_i18n = sb2_load("sb2_i18n")
 
@@ -173,7 +175,8 @@ local function _mirrorPublish(self)
   local core = self.core
   self.mirror_dirty = false
   self.mirror_wait = self.env.cfg.mirror_throttle_seconds
-  local entries = sb2_mirror.collect(core.universe, core.faction, self.events and self.events.log or nil)
+  local entries = sb2_mirror.collect(core.universe, core.faction, self.events and self.events.log or nil,
+    self.contracts and self.contracts:mirrorEntries(core.universe, core:day()) or nil)
   local messages = self.mirror:publish(entries)
   if #messages == 0 then return end
   local n = _mirrorBroadcast(self, messages, true)
@@ -230,7 +233,8 @@ local function _mirrorStart(self)
   local cfg = self.env.cfg
   self.mirror = sb2_mirror.newServer({ epoch = "e" .. tostring(self.env.clock()), max_bytes = cfg.mirror_max_bytes,
     max_delta_parts = cfg.mirror_max_delta_parts, max_full_parts = cfg.mirror_max_full_parts, log = self.env.log })
-  self.mirror:baseline(sb2_mirror.collect(self.core.universe, self.core.faction, self.events and self.events.log or nil))
+  self.mirror:baseline(sb2_mirror.collect(self.core.universe, self.core.faction, self.events and self.events.log or nil,
+    self.contracts and self.contracts:mirrorEntries(self.core.universe, self.core:day()) or nil))
   self.mirror_dirty, self.mirror_wait = false, 0
   for id in pairs(self.clients) do
     if _mirrorRegisterClient(self, id) then _mirrorSendFull(self, id) end
@@ -261,6 +265,19 @@ local function _start(self)
       end
     elseif not bok then
       _log(self, "[SB2_UNIVERSE] error: bounty integration disabled, setup failed: " .. tostring(bounty), "error")
+    end
+  end
+  -- Zmluvy na dodavky (docs/delivery-contracts.md): chyba ich iba vypne (ekonomika ide dalej)
+  core.ctx.contracts = nil
+  if type(self.env.make_contracts) == "function" then
+    local cok, contracts = pcall(self.env.make_contracts, function() return self.events and self.events.log or nil end)
+    if cok and contracts ~= nil then
+      if contracts:init() then
+        self.contracts = contracts
+        core.ctx.contracts = contracts
+      end
+    elseif not cok then
+      _log(self, "[SB2_UNIVERSE] error: delivery contracts disabled, setup failed: " .. tostring(contracts), "error")
     end
   end
   if core.universe.clock_source ~= sb2_universe_host.CONTEXT then
@@ -347,7 +364,8 @@ function UniverseHost:update(dt)
     return
   end
   local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
-  if core.last_save ~= saved_before or bounty_saved then sb2_storage.flush(self.env.inner) end
+  local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
+  if core.last_save ~= saved_before or bounty_saved or contracts_saved then sb2_storage.flush(self.env.inner) end
   if self.mirror ~= nil then
     -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
     if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
@@ -366,6 +384,7 @@ function UniverseHost:uninit()
   if self.state == "running" then
     self.core:flush()
     if self.bounty ~= nil then self.bounty:save(self.core:day()) end
+    if self.contracts ~= nil then self.contracts:save(self.core:day()) end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -540,6 +559,58 @@ function UniverseHost:bountyOffers()
   return self.bounty:offersReply(self.core.universe, self.core:day())
 end
 
+-- Internal: ulozi stav zmluv (a ekonomiku ak treba) po zmene zo spravy
+local function _contractsChanged(self, flush_core)
+  if self.contracts:save(self.core:day()) then sb2_storage.flush(self.env.inner) end
+  if flush_core then self.core:flush() end
+  self.mirror_dirty = true
+end
+
+-- Public API (stable)
+-- Zmluvy na dodavky (docs/delivery-contracts.md 9.3). Bez nich (vypnute, poskodeny stav) = chyba s i18n klucom.
+function UniverseHost:contractMessage(name, args)
+  local M = sb2_host_protocol.UMSG
+  if self.state ~= "running" or self.contracts == nil then
+    return { ok = false, error = sb2_contract_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  local core, h = self.core, self.contracts
+  if name == M.contracts then return h:listReply(core.universe, core:day()) end
+  if name == M.contractClaim then
+    local r = h:claim(args)
+    if r.ok then _contractsChanged(self, false) end
+    return r
+  end
+  if name == M.contractRelease then
+    local r = h:release(args)
+    if r.ok then _contractsChanged(self, false) end
+    return r
+  end
+  if name == M.contractDeliver then
+    local r, effect = h:deliver(core.universe, args, core:day())
+    if r.ok and r.result == "accepted" then
+      if effect ~= nil and effect.event ~= nil then
+        sb2_economy_day.addHookEvent(core.universe, effect.station_id, effect.event, core.ctx)
+        core.dirty.inbox, core.dirty.stations = true, true
+      end
+      _contractsChanged(self, true)
+    end
+    return r
+  end
+  if name == M.contractPost then
+    if type(self.env.is_admin_uuid) ~= "function" or not self.env.is_admin_uuid(args.uuids) then
+      _log(self, "[SB2_UNIVERSE] warning: test contract refused, sender is not a connected admin client", "warn")
+      return { ok = false, reason = "not_admin" }
+    end
+    local r = h:postTest(core.universe, core.faction, args.station_id, core:day())
+    if r.ok then
+      core.dirty.stations = true
+      _contractsChanged(self, true)
+    end
+    return r
+  end
+  return { ok = false, reason = "unknown_message" }
+end
+
 -- Public API (stable)
 -- Admin reset dennika (so zalohou). args = { uuids } ako pri migracii; ostatni dostanu `not_admin`.
 function UniverseHost:eventLogReset(args)
@@ -581,6 +652,7 @@ function UniverseHost:advanceDayChecked()
   _log(self, "[SB2_UNIVERSE] admin advance day " .. before .. " -> " .. after, "info")
   sb2_storage.flush(self.env.inner)
   if self.bounty ~= nil and self.bounty:save(after) then sb2_storage.flush(self.env.inner) end
+  if self.contracts ~= nil and self.contracts:save(after) then sb2_storage.flush(self.env.inner) end
   _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
     since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
   self.mirror_dirty, self.mirror_wait = true, 0
@@ -687,6 +759,10 @@ function UniverseHost:handleMessage(name, args, caller_id)
     if name == M.bountyReport then return self:bountyReport(args) end
     if name == M.bountyOffers then return self:bountyOffers() end
     if name == M.advanceDay then return self:advanceDay(args) end
+    if name == M.contracts or name == M.contractClaim or name == M.contractRelease or name == M.contractDeliver
+        or name == M.contractPost then
+      return self:contractMessage(name, args)
+    end
     if name == M.factions then return self.core:factionsView() end
     if name == M.relayHello then return self.core:relayHello(args.reply) end
     if name == M.relayCommit then
@@ -832,6 +908,16 @@ local function engineInit()
       make_bounty = function(get_log)
         local bcfg = sb2_bounty_config.load()
         return sb2_bounty_host.new({ inner = inner, cfg = bcfg, fcfg = ctx.factions, log = engineLog, get_log = get_log })
+      end,
+      make_contracts = function(get_log)
+        return sb2_contract_host.new({ inner = inner, cfg = sb2_contract_config.load(), tags = ctx.tags,
+          factions = ctx.factions, supply_cfg = ctx.supply_cfg, day_seconds = ctx.ecfg.tick_realtime_seconds,
+          log = engineLog, get_log = get_log, clock = function() return os.time() end,
+          base_price = function(name)
+            local ok2, icfg = pcall(root.itemConfig, name)
+            if ok2 and type(icfg) == "table" and type(icfg.config) == "table" then return icfg.config.price end
+            return nil
+          end })
       end,
       write_export = type(universe.writeExport) == "function" and function(name, text)
         local path, err = universe.writeExport(name, text)

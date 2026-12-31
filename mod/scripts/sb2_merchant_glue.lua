@@ -193,11 +193,18 @@ function Provider:decorate(trading, kind, name, source_id)
       _requestStation(self, kind, name, source_id)
       return trading, nil
     end
-    return sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price })
+    local state = self.cache and self.cache.state
+    local hidden = state and sb2_market_state.hiddenItems(state, state.day_index) or nil
+    return sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price,
+      hidden = hidden })
   end)
   if not ok then
     _logOnce(self, "decorate_error", "decorate failed, opening the merchant with unmodified FU config: " .. tostring(result), "error")
     return trading
+  end
+  if stats ~= nil and (stats.hidden or 0) > 0 then
+    self.env.log("[SB2_MERCHANT] " .. tostring(kind) .. " " .. tostring(name) .. ": " .. stats.hidden
+      .. " item(s) hidden, sold out (delivery contract)", "info")
   end
   if stats ~= nil and (stats.priced > 0 or stats.sell > 0) then
     self.env.log("[SB2_MERCHANT] " .. tostring(kind) .. " " .. tostring(name) .. ": " .. stats.priced .. " entries repriced ("

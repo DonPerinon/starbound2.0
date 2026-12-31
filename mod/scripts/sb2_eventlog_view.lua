@@ -28,7 +28,7 @@ sb2_eventlog_view.MAX_CHAIN_NODES = 8   -- retaz pricin: najviac tolko uzlov (oc
 sb2_eventlog_view.MAX_CHAIN_DEPTH = 4
 
 -- domena (cast typu pred prvou bodkou) -> skupina filtra
-local DOMAIN_GROUP = { market = "market", station = "market", faction = "factions", bounty = "bounty",
+local DOMAIN_GROUP = { market = "market", station = "market", contract = "market", faction = "factions", bounty = "bounty",
   convoy = "convoys", trade = "convoys" }
 
 -- Public API (stable)

@@ -77,6 +77,15 @@ sb2_host_protocol.UMSG = {
   -- admin tlacidlo "Dalsi den" v terminali (docs/player-trade-loop.md 4.4): advanceDay { uuids } -> { ok, day_before, day }
   -- | { ok = false, reason = not_admin|host_<state> }; jeden ekonomicky den hned, rovnaka cesta ako planovany krok
   advanceDay = "sb2.universe.advanceDay",
+  -- Zmluvy na dodavky (docs/delivery-contracts.md 9.3): contracts {} -> { ok, day, contracts }; contractClaim
+  -- { v, contract_id, station_id, count, player, claim_id } -> { ok, granted, unit_reward } | { ok = false, reason };
+  -- contractRelease { v, claim_id }; contractDeliver { v, claim_id, report_id, contract_id, count, unit_reward, player }
+  -- -> { ok, result = accepted|duplicate, payout, remaining }; contractPost { uuids, station_id } (iba admin)
+  contracts = "sb2.universe.contracts",
+  contractClaim = "sb2.universe.contractClaim",
+  contractRelease = "sb2.universe.contractRelease",
+  contractDeliver = "sb2.universe.contractDeliver",
+  contractPost = "sb2.universe.contractPost",
 }
 
 -- Lokalne spravy universe hosta (iba zo serverovych skriptov, handler odmietne spravu od klienta). Nie su v UMSG,

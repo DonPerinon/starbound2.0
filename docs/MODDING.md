@@ -331,6 +331,19 @@ Key prefixes in use: `market.*`, `reason.*` (price reason labels; a modifier lab
 `dependencies[]` with `id`, `any_of_assets` (non-empty), `hint`. You may `add` an entry if your extension needs SB2 to
 refuse to start without some other mod, but prefer your own check; do not remove FU's entry.
 
+### `/configs/sb2_contracts.config` (delivery contracts)
+
+`schema_version` must be `1`; the file is validated when the universe host starts, a mistake names the field, turns contracts off and leaves the rest of the economy running.
+
+| Field | Meaning |
+|---|---|
+| `limits` | open contracts per galaxy / station, cooldown days, state size cap, retention, dedupe ring |
+| `claims` | reservation time (seconds), limits per player / claim, client retry intervals, outbox size |
+| `templates.<id>` | `enabled`, `priority`, `trigger`, `categories`, `quantity`, `reward`, `duration_days`, `effects`, `hide_at_station_merchants`, `severity` |
+| `trigger.type` | `shortage` (`max_level`: availability at or below it), `blockade` (`min_event_days`), `war` (reserved, cannot be enabled) |
+
+A new template is a JSON patch (`add /templates/<id>`) plus the key `contract.title.<id>` in your language packs. Items come from `sb2_economy_tags.config` `item_overrides`; the reward is the FU item price times a factor, capped by `reward.max_base_multiple`.
+
 ## 4. Quick map: what to patch for common goals
 
 | Goal | Patch |

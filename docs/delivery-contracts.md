@@ -543,11 +543,34 @@ FU a vanilla questy, `merchant.lua`, ceny a recepty FU, nástenka bounty, `sb2_b
 
 ---
 
+## 16. Implementácia v0.5 (2026-12-31) a odchýlky od návrhu
+
+Kód: `mod/configs/sb2_contracts.config`, `mod/scripts/sb2_contract_{config,state,board,claims,view,host,client,player}.lua`, záložka Zakázky v `sb2_market`, testy `mod/tests/sb2_contract_test.lua`. Bez zmeny enginu.
+
+| # | Návrh | Implementované | Dôvod |
+|---|---|---|---|
+| 1 | trigger `price_index` nad novými poľami `category_price` / `category_reason` (3.1, 3.2) | trigger `shortage`: availability `category_snapshot[c] <= max_level` (default 0,5); polia indexu nevznikli | KI-021 je opravené (`economy-system.md` 2.5), availability je jediný signál nedostatku. 0,5 preto, že bežný dovoz bez konvojov sa ustáli okolo 0,55 (potraviny 0,15) |
+| 2 | `limits.max_snapshot_age_days` | zrušené; stačí, že stanica už dostala doručenie (`snapshot_day`) | availability počíta universe strana každý deň |
+| 3 | `pi` = cenový index | `pi = priceFactor(level)` zo `sb2_supply`, pri blokáde navyše × (1 + `blockade_price_modifier`) | dôsledok bodu 1; `ref_price` je odhad ceny, nie cena z konkrétneho trhu |
+| 4 | `why.key` `blockade_price`, `convoy_departure`, `price_high` | `shortage`, `shortage_blockade`, `blockade`, `test` | dôsledok bodu 1 |
+| 5 | pane `sb2_contracts` + tlačidlo v okne obchodníka (F15) | iba záložka terminálu `sb2_market`; odovzdanie na stanici, kde terminál stojí | F15 je samostatná úloha |
+| 6 | zoradenie podľa vzdialenosti, filter „iba táto stanica“, posuvník počtu | stanica terminálu prvá, potom podľa termínu; odovzdáva sa maximum, čo hráč má | menší rez |
+| 7 | zrkadlo `k/` ako zdroj zoznamu | kľúče `k/<id>` sa publikujú, záložka číta `sb2.universe.contracts` | plné dáta (dôvod, efekty, konvoje) bez druhej cesty |
+| 8 | `contract.why` klik otvorí Deník | nie je | menší rez |
+| 9 | okamžité relay hello po dodaní (4.3 krok 12) | nie je, cena sa prejaví pri ďalšom hello (do 30 s) | menší rez |
+| 10 | `contractQuote` | nie je | otázka 2: stačí skrytie itemu |
+| 11 | dedupe `claim_id` + `report_id`, kruh 512 | dedupe podľa `claim_id` (report_id = uuid:claim_id, teda to isté), kruh 256 s výplatou | strop 64 KiB |
+| 12 | obchodník item vždy skryje | ak by ponuka ostala prázdna, neskryje nič | engine nemusí zniesť prázdny zoznam |
+
+Stanica sa po vypísaní alebo dokončení zmluvy dozvie nový `contract_watch` cez `known_stations[].contract_rev` / `contract_ack` (doručenie aj bez inbox eventov).
+
+Neoverené v hre: `root.itemConfig` v universe skriptovom kontexte (bez FU ceny sa zmluva nevypíše a log to povie), `player.hasCountOfItem` / `consumeItem` z ScriptPane.
+
 ## Status
 
 - **Verzia**: v1, otázky rozhodnuté (2026-12-31)
 - **Dátum**: 2026-12-31
-- **Fáza**: Design (v0.5 rez, náčrt v0.5+ až v2.0+), bez kódu
+- **Fáza**: v0.5 jadro implementované (sekcia 16), čaká na in-game test; v0.5+ až v2.0+ iba náčrt
 - **Cieľová release**: v0.5, po overení hlavnej slučky v hre (brzda z `CLAUDE.md`)
 - **Závislosti**: universe host (F2), zrkadlo (F4), Event Log, hook-inbox DPS, FIS `applyExternal`, merchant hook, **nová engine zmena F15** (tlačidlo modu v okne obchodníka)
 - **Súvisiace docs**: `docs/roadmap.md` (02), `docs/economy-system.md`, `docs/trade-flow-v01.md`, `docs/player-trade-loop.md`, `docs/auto-stations.md`, `docs/event-log.md`, `docs/bounty-integration.md`, `docs/influence-system.md`, `docs/coop-mirror.md`, `docs/engine-fork.md`, `docs/planned-features-analysis.md` (02, 05, 18)

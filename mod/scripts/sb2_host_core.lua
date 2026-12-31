@@ -292,6 +292,9 @@ local function _wantsDeliveryFor(self, a)
   if a == nil or not a.known or not a.state_ok or self.blocked[a.station_id] then return false end
   local sid, u = a.station_id, self.universe
   if not a.has_state or a.market_day == nil or a.market_day < self:day() then return true end
+  -- zmenil sa zoznam otvorenych zmluv stanice (skrytie itemu u obchodnikov)
+  local rec = _findStation(self, sid)
+  if rec ~= nil and (rec.contract_rev or 0) > (rec.contract_ack or 0) then return true end
   if u.pending_deliveries[sid] ~= nil then return true end
   return #(u.station_inbox[sid] or {}) > 0 or #(u.station_event_inbox[sid] or {}) > 0
 end

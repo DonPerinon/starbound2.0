@@ -157,6 +157,22 @@ function sb2_merchant_hook.decorate(trading, snapshot, opts)
     return out
   end
 
+  -- zmluva na dodavku: item otvorenej zmluvy obchodnici stanice nepredavaju ("vypredane"); ak by ostala
+  -- ponuka prazdna, necha sa povodna (prazdny zoznam by engine nemusel zniest)
+  if opts.hidden ~= nil and next(opts.hidden) ~= nil and type(trading.items) == "table" then
+    local keep = {}
+    for i = 1, #trading.items do
+      local entry = trading.items[i]
+      local name = type(entry) == "table" and _entryItem(entry) or nil
+      if name == nil or not opts.hidden[name] then keep[#keep + 1] = entry end
+    end
+    if #keep > 0 and #keep < #trading.items then
+      stats.hidden = #trading.items - #keep
+      ensure().items = keep
+      trading = out
+    end
+  end
+
   if type(trading.items) == "table" then
     local new_items = nil
     for i = 1, #trading.items do
