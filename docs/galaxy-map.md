@@ -323,6 +323,8 @@ Bresenham koncové body a čiarkovanie 4/2, midpoint kruh a dash 3/2, šachovnic
 
 ## 11. Otvorené otázky pre autora (s návrhom odpovede)
 
+**Rozhodnuté 2026-12-31:** autor prijal všetkých 8 navrhnutých odpovedí nižšie. Platia ako zadanie pre implementáciu (až po zrušení brzdy, `CLAUDE.md`).
+
 1. **Predvolené vrstvy?** Návrh: Frakce + Konflikty zapnuté, ostatné vypnuté; voľba sa pamätá per hráč.
 2. **Frakcie a konflikty bez hmly vojny?** Návrh: áno, sú verejné; hmla iba pre trh (vek dát) a gangy (intel). Zodpovedá transparent depth.
 3. **F5 (samostatné okno mapy sektora) ešte treba?** Návrh: nie pre v1.0; F14 + konzola pokryje mapu. F5 ponechať v tabuľke ako „odložené“.
@@ -336,4 +338,4 @@ Bresenham koncové body a čiarkovanie 4/2, midpoint kruh a dash 3/2, šachovnic
 
 - **Verzia**: v1 návrh
 - **Dátum**: 2026-12-31
-- **Stav**: design + mockup (`prototypes/visual-mockup/render_galaxy_map.py`, sheet 5); žiadny kód modu ani enginu. Čaká na rozhodnutie autora (sekcia 11) a na in-game overenie M5–M8 a F4.
+- **Stav**: design + mockup (`prototypes/visual-mockup/render_galaxy_map.py`, sheet 5); žiadny kód modu ani enginu. Otázky v sekcii 11 rozhodnuté (2026-12-31, navrhnuté odpovede prijaté). Čaká na in-game overenie M5–M8 a F4 (brzda).
