@@ -181,6 +181,7 @@ There is no market config file yet. What exists:
 | `thresholds.blockade_threshold` | int | Aggression at which a faction looks for a blockade target (R4). |
 | `thresholds.aggression_cap` | int | Aggression never rises above this. |
 | `thresholds.max_war_days` | int | War ends after this many days (R1). |
+| `thresholds.peace_cooldown_days` | int, optional | Truce after a peace: no new aggression (R3) and no new war against that faction. |
 | `thresholds.blockade_days` | int | Blockade duration. |
 | `thresholds.neighbour_distance` | num | Chebyshev X/Y distance counted as "neighbouring system". |
 | `thresholds.population_penalty_after_days` | int | Blockade age after which the sphere owner loses influence. |
@@ -265,7 +266,9 @@ Validated by `sb2_trade_flow.validateConfig`: `schema_version` must be `1`, and 
 
 | Field | Min | Meaning |
 |---|---|---|
-| `max_departures_per_day` | 1 | New convoys per economy day (galaxy-wide). |
+| `max_departures_per_day` | 1 | Base number of new convoys per economy day (galaxy-wide). |
+| `stations_per_departure` | 1 | Optional: one departure per this many known stations (rounded up), never below the base. |
+| `max_departures_cap` | base | Upper bound of the scaled departures; required together with `stations_per_departure`. |
 | `max_route_distance` | 0 | Max Chebyshev X/Y distance of a route; stations without coordinates count as exactly this far. |
 | `max_targets_per_source` | 1 | Candidate destinations per (source, category). |
 | `distance_per_day` | 0.0001 | Travel speed; `arrive = depart + 1 + floor(dist / distance_per_day)`. |
@@ -273,7 +276,7 @@ Validated by `sb2_trade_flow.validateConfig`: `schema_version` must be `1`, and 
 | `blockade_delay_days` | 0 | Extra days if a foreign blockade sits on source or destination system. |
 | `blockade_magnitude_factor` | 0 | Magnitude multiplier for a blockaded convoy. |
 | `retention_days` | 0 | How long arrived convoys stay in state. |
-| `max_active_convoys` | 1 | Hard cap on convoys in state. |
+| `max_active_convoys` | 1 | Hard cap on convoys en route (arrived history does not count). |
 | `max_inbox_per_station` | 1 | Pending events for an unloaded station; oldest dropped (logged). |
 | `items_per_convoy` | 1 | Items a convoy carries (also the cap for the `item_overrides` fallback). |
 | `presence_window_days` | 1 | Window for a faction's trade presence (feeds influence). |
@@ -339,7 +342,7 @@ refuse to start without some other mod, but prefer your own check; do not remove
 | More aggressive factions | `sb2_factions.config` `thresholds.hunger_threshold`, `blockade_threshold` |
 | Stronger blockades | `sb2_factions.config` `effects.blockade_price_modifier` **and** `sb2_faction_economy.config` `effects.blockade.magnitude` |
 | Blockade only affects some goods | `sb2_faction_economy.config` `effects.blockade.categories` |
-| More convoys | `sb2_trade_flow.config` `max_departures_per_day`, `max_active_convoys` |
+| More convoys | `sb2_trade_flow.config` `stations_per_departure`, `max_departures_cap`, `max_active_convoys` |
 
 ## 5. schema_version and migrations
 

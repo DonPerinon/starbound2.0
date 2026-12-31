@@ -126,7 +126,7 @@ function sb2_event_log.validateConfig(cfg)
   sb2_util.require(cfg.query_max <= 100, "event log config: query_max must be <= 100")
   sb2_util.require(type(cfg.thresholds) == "table", "event log config: thresholds required")
   for _, name in ipairs({ "price_shock_pct", "player_pressure_pct", "shortage_low", "shortage_end",
-    "surplus_high", "surplus_end", "max_notable" }) do
+    "surplus_high", "surplus_end", "max_notable", "supply_individual_max" }) do
     sb2_util.require(_isFinite(cfg.thresholds[name]) and cfg.thresholds[name] > 0,
       "event log config: thresholds." .. name .. " must be a positive number")
   end

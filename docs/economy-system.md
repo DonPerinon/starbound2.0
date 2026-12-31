@@ -102,16 +102,18 @@ Jeden signál na stanicu a ekonomickú kategóriu: **1.0 = normál, < 1 = nedost
 
 | Zdroj | Efekt (default) |
 |---|---|
-| mean reversion | `a = 1 + (a − 1) × recovery_factor` (0,9) |
-| kategória, ktorú stanica exportuje | `+ production` (0,08; food 0,04) |
-| ostatné kategórie | `− consumption` (0,06; food 0,12; medicine, fuel 0,08) |
+| mean reversion | `a = 1 + (a − 1) × recovery_factor` (0,8) |
+| kategória, ktorú stanica exportuje | `+ production` (0,14; food 0,08) |
+| ostatné kategórie | `− consumption` (0,09; food 0,17) |
 | blokáda inej frakcie v systéme stanice | ďalších `− blockade_drain` (0,05) pre dovoz |
 | príchod / odchod konvoja | `+ 0,25` / `− 0,10`, násobené `magnitude / base_magnitude` (blokovaný konvoj má polovicu a mešká) |
 | medze | `0,1 … 1,9` |
 
-**Obchody hráča.** Kúpa znižuje, predaj zvyšuje: `0,15 × množstvo / daily_turnover_baseline`, najviac 0,25 za obchod a ±0,6 spolu na kategóriu. Do signálu sa počíta hneď, do ceny až od ďalšieho dňa: dnešný cenový efekt obchodu je `player_pressure` (vynuluje sa na konci dňa), takže obchod sa nikdy neocení dvakrát. Posun slabne faktorom `recovery_factor` za deň.
+**Obchody hráča.** Kúpa znižuje, predaj zvyšuje: `0,15 × množstvo / daily_turnover_baseline`, najviac 0,25 za obchod a ±0,6 spolu na kategóriu. `daily_turnover_baseline` je obrat **kategórie** (`category_defaults`), nie predmetu: vzácny predmet nepohne celou kategóriou. Do signálu sa počíta hneď, do ceny až od ďalšieho dňa: dnešný cenový efekt obchodu je `player_pressure` (vynuluje sa na konci dňa), takže obchod sa nikdy neocení dvakrát. Posun slabne faktorom `recovery_factor` za deň.
 
 **Uloženie** (aditívne polia, bez migrácie; chýbajúce = 1.0): universe `known_stations[*].availability`, `player_stock`, `supply_day`; market stav `supply[kategória] = { base, player, today }`. Základ ide k stanici v doručení (`delivery.supply`, nastaví hodnotu, preto je opakovanie neškodné), hráčov posun späť vo výsledku (`result.player_stock`). Obchody na stanici sa do universe dostanú až pri ďalšom doručení tej stanice.
+
+**Ladenie (KI-031).** Ustálená medzera = denný tok / (1 − `recovery_factor`). Bez konvojov sa dovoz jedla usadí na 0,15 (pod 0,35 asi po týždni), ostatný dovoz na 0,55 (pod 0,35 iba pri blokáde). Kapacita konvojov rastie so stanicami: `max(max_departures_per_day, min(max_departures_cap, ceil(stanice / stations_per_departure)))` odchodov denne; `max_active_convoys` počíta iba konvoje na ceste. Po mieri platí primerie `peace_cooldown_days` (`sb2_factions.config`): frakcia nezvyšuje agresiu a nikto jej nevyhlási vojnu (blokáda bez vojny áno). V denníku ide nad `supply_individual_max` staníc s rovnakou zmenou jeden súhrnný záznam `market.*_wide`. Simulácia 60 dní, 10 galaxií: pod 0,35 je 3–5 % dvojíc stanica×kategória (predtým 38–47 %), stráži to `mod/tests/sb2_balance_test.lua`.
 
 Konvoj má popri sklade aj pôvodný krátky cenový impulz `regional_modifiers_cached.trade_flow` (2.3).
 

@@ -198,7 +198,10 @@ function sb2_market_state.applyTransaction(state, item_name, volume, is_sell, cf
   state.daily_turnover[item_name] = (state.daily_turnover[item_name] or 0) + volume
   -- stock effect: signal moves now, price only from the next day (today's price effect = pressure)
   if item.params.category ~= nil then
-    sb2_supply.applyTrade(state, item.params.category, volume, baseline, is_sell, sb2_supply.config())
+    -- the signal is per category: normalise by the CATEGORY turnover, not the item's own (a rare item
+    -- must not move the whole category), KI-031
+    sb2_supply.applyTrade(state, item.params.category, volume,
+      sb2_supply.categoryBaseline(item.params.category, baseline), is_sell, sb2_supply.config())
   end
 
   local extreme = nil

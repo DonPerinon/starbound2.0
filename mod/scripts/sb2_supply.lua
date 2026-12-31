@@ -73,6 +73,19 @@ function sb2_supply.config()
   return cfg
 end
 
+sb2_supply.TAGS_PATH = "/configs/sb2_economy_tags.config"
+
+-- Public API (stable): daily turnover of a whole category (economy tags category_defaults). A category
+-- without defaults is not simulated by the universe; then the caller's item baseline is used.
+function sb2_supply.categoryBaseline(category, item_baseline)
+  local tags = sb2_config.load(sb2_supply.TAGS_PATH)
+  local def = tags.category_defaults[category]
+  if def == nil then return item_baseline end
+  sb2_util.require(type(def.daily_turnover_baseline) == "number" and def.daily_turnover_baseline > 0,
+    "economy tags: category_defaults." .. tostring(category) .. ".daily_turnover_baseline must be > 0")
+  return def.daily_turnover_baseline
+end
+
 -- Public API (stable): base + player offset, bounded
 function sb2_supply.level(base, offset, cfg)
   return sb2_util.clamp((base or 1.0) + (offset or 0), cfg.min_availability, cfg.max_availability)

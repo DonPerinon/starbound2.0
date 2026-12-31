@@ -217,8 +217,9 @@ for d = 1, 40 do
   if r.inbox_total > c56.day_cfg.max_inbox_total then inbox_over = d end
 end
 t.check(inbox_over == nil, "inbox total stays within the global cap every day")
-t.check(max_dep > 0 and max_dep <= c56.tfcfg.max_departures_per_day, "convoys per day capped (" .. max_dep .. " <= " .. c56.tfcfg.max_departures_per_day .. ")")
-t.check(#u56.trade_flows <= c56.tfcfg.max_active_convoys, "stored convoys within max_active_convoys (" .. #u56.trade_flows .. ")")
+local dep_limit = tf.departureLimit(56, c56.tfcfg)
+t.check(max_dep > 0 and max_dep <= dep_limit, "convoys per day capped (" .. max_dep .. " <= " .. dep_limit .. ")")
+t.check(max_active <= c56.tfcfg.max_active_convoys, "convoys en route within max_active_convoys (" .. max_active .. ")")
 for sid, list in pairs(u56.station_inbox) do
   if #list > c56.tfcfg.max_inbox_per_station then t.check(false, "inbox of " .. sid .. " over per-station cap") end
 end
@@ -226,7 +227,7 @@ end
 local flows_bytes = storage.estimateJsonSize(u56.trade_flows)
 local inbox_bytes = storage.estimateJsonSize(u56.station_inbox) + storage.estimateJsonSize(u56.station_event_inbox)
 print(string.format("INFO  56 stations, 40 days: flows %d B (%d convoys), inbox %d B", flows_bytes, #u56.trade_flows, inbox_bytes))
-t.check(flows_bytes <= 20000, "convoy state stays small (<= 20 KB), got " .. flows_bytes)
+t.check(flows_bytes <= 40000, "convoy state stays small (<= 40 KB), got " .. flows_bytes)
 t.check(inbox_bytes <= 400000, "inbox state stays bounded (<= 400 KB), got " .. inbox_bytes)
 local sample = u56.trade_flows[1]
 t.check(sample ~= nil and sample.items ~= nil and util.count(sample.items) <= c56.tfcfg.items_per_convoy, "convoy carries at most items_per_convoy items")
