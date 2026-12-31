@@ -72,7 +72,7 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F44 | Pohyblivý objekt systému s cieľom, menovkou a farbou (flotila na mape) | `docs/player-power.md` 22 | M | voliteľné |
 | F45 | Vlastník stanice v hlavičke okna obchodníka (`interactData.stationOwner`) | `docs/player-power.md` 22 | S | voliteľné |
 | F46 | Lua API posádky hráča: `player.crewMembers/removeCrewMember/addCrewMember` | `docs/player-power.md` 22 | S–M | iba ak sonda C0.5 zlyhá |
-| F47 | Úprava prostredia sveta za behu: nebezpečenstvá, `airless`, počasie z biómu, zrkadlo do celestial DB | `docs/terraforming.md` 16 | S–M | plánované (T1) |
+| F47 | Úprava prostredia sveta za behu: nebezpečenstvá, `airless`, počasie z biómu, zrkadlo do celestial DB | `docs/terraforming.md` 16 | S–M | vo forku (PR OpenStarbound#20), mod ho používa od T1; čaká in-game test |
 | F48 | Lenivá premena kvapalín a materiálov po sektoroch, s rozpočtom a preskočením hráčskych dlaždíc | `docs/terraforming.md` 16 | M | plánované (T2/T3) |
 | F49 | Odstránenie dočasného objektu systému z Lua a jeho životnosť pri spawne | `docs/convoy-escort-b.md` 12 | S | voliteľné |
 | F50 | Neznámy typ objektu systému sa pri načítaní preskočí s logom namiesto pádu | `docs/convoy-escort-b.md` 12 | S | odporúčané, ak sonda S8 ukáže pád |

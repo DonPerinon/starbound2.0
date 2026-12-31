@@ -27,8 +27,8 @@ sb2_diag.SCHEMA_VERSION = 1
 sb2_diag.COMMAND = "sb2"
 -- kde sa podprikaz vybavuje: local = command processor, universe = universe host, world = svet hraca
 sb2_diag.ROUTE = { help = "local", lang = "local", status = "universe", day = "universe", export = "universe",
-  station = "world", price = "world", trades = "world", gossipprobe = "world" }
-sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true }
+  station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world" }
+sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true }
 sb2_diag.TOP_CHANGES = 5        -- /sb2 station: kolko najvacsich zmien cien
 sb2_diag.MAX_REASONS = 3        -- dovody na riadok
 sb2_diag.DEFAULT_TRADES = 10    -- /sb2 trades bez N
@@ -74,6 +74,9 @@ function sb2_diag.parse(args)
       if not _isInt(n) or n < 1 then return nil, "diag.error.badCount", tostring(args[2]) end
       out.n = math.min(n, sb2_diag.MAX_TRADES)
     end
+  elseif sub == "tf" then
+    out.action = type(args[2]) == "string" and string.lower(args[2]) or "status"
+    if out.action ~= "status" and out.action ~= "day" and out.action ~= "revert" then return nil, "diag.tf.usage", nil end
   elseif sub == "lang" then
     if type(args[2]) == "string" then out.lang = string.lower(args[2]) end
   end
@@ -91,6 +94,7 @@ function sb2_diag.help(T, is_admin)
     lines[#lines + 1] = "  " .. T("diag.help.day")
     lines[#lines + 1] = "  " .. T("diag.help.export")
     lines[#lines + 1] = "  " .. T("diag.help.gossipprobe")
+    lines[#lines + 1] = "  " .. T("diag.help.tf")
   end
   return table.concat(lines, "\n")
 end

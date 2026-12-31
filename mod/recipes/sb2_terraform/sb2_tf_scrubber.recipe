@@ -1,0 +1,29 @@
+{
+  "input": [
+    {
+      "item": "durasteelbar",
+      "count": 10
+    },
+    {
+      "item": "siliconboard",
+      "count": 4
+    },
+    {
+      "item": "copperbar",
+      "count": 10
+    },
+    {
+      "item": "fu_carbon",
+      "count": 10
+    }
+  ],
+  "duration": 5,
+  "output": {
+    "item": "sb2_tf_scrubber",
+    "count": 1
+  },
+  "groups": [
+    "craftinganvil3",
+    "all"
+  ]
+}

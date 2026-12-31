@@ -1,0 +1,44 @@
+{
+  "objectName": "sb2_terraform_core",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Rare",
+  "category": "wire",
+  "price": 8000,
+  "printable": false,
+  "description": "Runs a long stabilisation project of this planet. Needs engine sb2, grid power and processors nearby.",
+  "shortdescription": "SB2 Terraforming Core",
+  "race": "generic",
+  "objectType": "object",
+  "health": 3.0,
+  "inventoryIcon": "/objects/sb2_terraform/sb2_terraform_core_icon.png",
+  "orientations": [
+    {
+      "image": "/objects/sb2_terraform/sb2_terraform_core.png",
+      "imagePosition": [
+        -12,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "inputNodes": [
+    [
+      0,
+      0
+    ]
+  ],
+  "powertype": "input",
+  "isn_requiredPower": 50,
+  "scriptDelta": 60,
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": "/objects/sb2_terraform/sb2_terraform_core_pane.config",
+  "scripts": [
+    "/objects/sb2_terraform/sb2_terraform_core.lua"
+  ]
+}

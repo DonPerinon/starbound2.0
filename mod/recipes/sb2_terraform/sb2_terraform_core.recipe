@@ -1,0 +1,29 @@
+{
+  "input": [
+    {
+      "item": "durasteelbar",
+      "count": 20
+    },
+    {
+      "item": "siliconboard",
+      "count": 10
+    },
+    {
+      "item": "titaniumbar",
+      "count": 10
+    },
+    {
+      "item": "glass",
+      "count": 10
+    }
+  ],
+  "duration": 5,
+  "output": {
+    "item": "sb2_terraform_core",
+    "count": 1
+  },
+  "groups": [
+    "craftinganvil3",
+    "all"
+  ]
+}

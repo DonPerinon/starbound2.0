@@ -1,0 +1,515 @@
+{
+ "pane": "mod/objects/sb2_terraform/sb2_terraform_core_pane.config",
+ "lang": "mod/configs/lang/{lang}.config",
+ "common": [
+  "background",
+  "windowtitle",
+  "close"
+ ],
+ "scenarios": [
+  {
+   "name": "new_en",
+   "title": "Terraforming core",
+   "subtitle": "Stabilisation project",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_main"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_main": "Start"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Status^reset;"
+     },
+     {
+      "text": "No project. Start stabilises this planet.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "running_en",
+   "title": "Terraforming core",
+   "subtitle": "Stabilisation project",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_cancel",
+    "btn_day",
+    "btn_main",
+    "btn_revert"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_cancel": "Cancel",
+    "btn_day": "Day now",
+    "btn_main": "Pause",
+    "btn_revert": "Restore"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Status^reset;"
+     },
+     {
+      "text": "^green;Running^reset;"
+     },
+     {
+      "text": "Sigma Draconis IV a: day 2, habitability 5%^reset;"
+     },
+     {
+      "text": "^orange;Habitability 5% (held back by: Atmosphere)^reset;"
+     },
+     {
+      "text": "^gray;Owner: Rasti^reset;"
+     },
+     {
+      "text": "This day: 900 of 1800 s, core powered 100%^reset;"
+     },
+     {
+      "text": "^cyan;Planet axes^reset;"
+     },
+     {
+      "text": "Atmosphere: 3 (goal at least 60)^reset;"
+     },
+     {
+      "text": "Temperature: 2 (goal -0.5 to 0.5)^reset;"
+     },
+     {
+      "text": "Toxicity: 0 (goal at most 10)^reset;"
+     },
+     {
+      "text": "^red;Hazard: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hazard: Vacuum^reset;"
+     },
+     {
+      "text": "^red;Air: none (airless)^reset;"
+     },
+     {
+      "text": "^gray;Moderate Heat (Resist: Fire) turns into Mild Heat^reset;"
+     },
+     {
+      "text": "^gray;  (Resist: Fire) below 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Last day^reset;"
+     },
+     {
+      "text": "Atmosphere +3 = 1 unit(s), supplied 75%^reset;"
+     },
+     {
+      "text": "^orange;limited by input: Oxygen 30 of 40^reset;"
+     },
+     {
+      "text": "^cyan;Processors^reset;"
+     },
+     {
+      "text": "Atmosphere processor: powered 78%^reset;"
+     },
+     {
+      "text": "^orange;Oxygen: 5 of 40 per day^reset;"
+     },
+     {
+      "text": "^green;Nitrogen: 60 of 40 per day^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "done_en",
+   "title": "Terraforming core",
+   "subtitle": "Stabilisation project",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_revert"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_revert": "Restore"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Status^reset;"
+     },
+     {
+      "text": "^green;Completed: the planet is stabilised^reset;"
+     },
+     {
+      "text": "Sigma Draconis IV a: day 1, habitability 100%^reset;"
+     },
+     {
+      "text": "^gray;Owner: Rasti^reset;"
+     },
+     {
+      "text": "^cyan;Planet axes^reset;"
+     },
+     {
+      "text": "Atmosphere: 60 (goal at least 60)^reset;"
+     },
+     {
+      "text": "Temperature: 0.4 (goal -0.5 to 0.5)^reset;"
+     },
+     {
+      "text": "Toxicity: 0 (goal at most 10)^reset;"
+     },
+     {
+      "text": "^green;No planetary hazards^reset;"
+     },
+     {
+      "text": "^green;Air: breathable^reset;"
+     },
+     {
+      "text": "^cyan;Last day^reset;"
+     },
+     {
+      "text": "Settling day counted: 1^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "new_sk",
+   "title": "Jadro terraformácie",
+   "subtitle": "Projekt ustálenia",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_main"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_main": "Spustiť"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Stav^reset;"
+     },
+     {
+      "text": "Žiadny projekt. Spustiť ustáli túto planétu.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "running_sk",
+   "title": "Jadro terraformácie",
+   "subtitle": "Projekt ustálenia",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_cancel",
+    "btn_day",
+    "btn_main",
+    "btn_revert"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_cancel": "Zrušiť",
+    "btn_day": "Deň teraz",
+    "btn_main": "Pauza",
+    "btn_revert": "Obnoviť"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Stav^reset;"
+     },
+     {
+      "text": "^green;Beží^reset;"
+     },
+     {
+      "text": "Sigma Draconis IV a: deň 2, obývateľnosť 5 %^reset;"
+     },
+     {
+      "text": "^orange;Obývateľnosť 5 % (brzdí: Atmosféra)^reset;"
+     },
+     {
+      "text": "^gray;Vlastník: Rasti^reset;"
+     },
+     {
+      "text": "Tento deň: 900 z 1800 s, jadro napájané 100 %^reset;"
+     },
+     {
+      "text": "^cyan;Osi planéty^reset;"
+     },
+     {
+      "text": "Atmosféra: 3 (cieľ aspoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 2 (cieľ -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamorenie: 0 (cieľ najviac 10)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Vacuum^reset;"
+     },
+     {
+      "text": "^red;Vzduch: žiadny (vákuum)^reset;"
+     },
+     {
+      "text": "^gray;Moderate Heat (Resist: Fire) sa zmení na Mild Heat^reset;"
+     },
+     {
+      "text": "^gray;  (Resist: Fire) pod 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Posledný deň^reset;"
+     },
+     {
+      "text": "Atmosféra +3 = 1 ks, plnenie 75 %^reset;"
+     },
+     {
+      "text": "^orange;brzdí vstup: Oxygen 30 z 40^reset;"
+     },
+     {
+      "text": "^cyan;Procesory^reset;"
+     },
+     {
+      "text": "Procesor atmosféry: napájanie 78 %^reset;"
+     },
+     {
+      "text": "^orange;Oxygen: 5 z 40 na deň^reset;"
+     },
+     {
+      "text": "^green;Nitrogen: 60 z 40 na deň^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "done_sk",
+   "title": "Jadro terraformácie",
+   "subtitle": "Projekt ustálenia",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_revert"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_revert": "Obnoviť"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Stav^reset;"
+     },
+     {
+      "text": "^green;Hotovo: planéta je ustálená^reset;"
+     },
+     {
+      "text": "Sigma Draconis IV a: deň 1, obývateľnosť 100 %^reset;"
+     },
+     {
+      "text": "^gray;Vlastník: Rasti^reset;"
+     },
+     {
+      "text": "^cyan;Osi planéty^reset;"
+     },
+     {
+      "text": "Atmosféra: 60 (cieľ aspoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 0.4 (cieľ -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamorenie: 0 (cieľ najviac 10)^reset;"
+     },
+     {
+      "text": "^green;Žiadne hrozby planéty^reset;"
+     },
+     {
+      "text": "^green;Vzduch: dýchateľný^reset;"
+     },
+     {
+      "text": "^cyan;Posledný deň^reset;"
+     },
+     {
+      "text": "Započítaný deň ustaľovania: 1^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "new_cs",
+   "title": "Jádro terraformace",
+   "subtitle": "Projekt ustálení",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_main"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_main": "Spustit"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Stav^reset;"
+     },
+     {
+      "text": "Žádný projekt. Spustit ustálí tuto planetu.^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "running_cs",
+   "title": "Jádro terraformace",
+   "subtitle": "Projekt ustálení",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_cancel",
+    "btn_day",
+    "btn_main",
+    "btn_revert"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_cancel": "Zrušit",
+    "btn_day": "Den teď",
+    "btn_main": "Pauza",
+    "btn_revert": "Obnovit"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Stav^reset;"
+     },
+     {
+      "text": "^green;Běží^reset;"
+     },
+     {
+      "text": "Sigma Draconis IV a: den 2, obyvatelnost 5 %^reset;"
+     },
+     {
+      "text": "^orange;Obyvatelnost 5 % (brzdí: Atmosféra)^reset;"
+     },
+     {
+      "text": "^gray;Vlastník: Rasti^reset;"
+     },
+     {
+      "text": "Tento den: 900 z 1800 s, jádro napájeno 100 %^reset;"
+     },
+     {
+      "text": "^cyan;Osy planety^reset;"
+     },
+     {
+      "text": "Atmosféra: 3 (cíl alespoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 2 (cíl -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamoření: 0 (cíl nejvýše 10)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Moderate Heat (Resist: Fire)^reset;"
+     },
+     {
+      "text": "^red;Hrozba: Vacuum^reset;"
+     },
+     {
+      "text": "^red;Vzduch: žádný (vakuum)^reset;"
+     },
+     {
+      "text": "^gray;Moderate Heat (Resist: Fire) se změní na Mild Heat^reset;"
+     },
+     {
+      "text": "^gray;  (Resist: Fire) pod 1.5^reset;"
+     },
+     {
+      "text": "^cyan;Poslední den^reset;"
+     },
+     {
+      "text": "Atmosféra +3 = 1 ks, plnění 75 %^reset;"
+     },
+     {
+      "text": "^orange;brzdí vstup: Oxygen 30 z 40^reset;"
+     },
+     {
+      "text": "^cyan;Procesory^reset;"
+     },
+     {
+      "text": "Procesor atmosféry: napájení 78 %^reset;"
+     },
+     {
+      "text": "^orange;Oxygen: 5 z 40 na den^reset;"
+     },
+     {
+      "text": "^green;Nitrogen: 60 z 40 na den^reset;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "done_cs",
+   "title": "Jádro terraformace",
+   "subtitle": "Projekt ustálení",
+   "visible": [
+    "planetLabel",
+    "report",
+    "btn_revert"
+   ],
+   "texts": {
+    "planetLabel": "Sigma Draconis IV a",
+    "btn_revert": "Obnovit"
+   },
+   "lists": {
+    "report.list": [
+     {
+      "text": "^cyan;Stav^reset;"
+     },
+     {
+      "text": "^green;Hotovo: planeta je ustálená^reset;"
+     },
+     {
+      "text": "Sigma Draconis IV a: den 1, obyvatelnost 100 %^reset;"
+     },
+     {
+      "text": "^gray;Vlastník: Rasti^reset;"
+     },
+     {
+      "text": "^cyan;Osy planety^reset;"
+     },
+     {
+      "text": "Atmosféra: 60 (cíl alespoň 60)^reset;"
+     },
+     {
+      "text": "Teplota: 0.4 (cíl -0.5 až 0.5)^reset;"
+     },
+     {
+      "text": "Zamoření: 0 (cíl nejvýše 10)^reset;"
+     },
+     {
+      "text": "^green;Žádné hrozby planety^reset;"
+     },
+     {
+      "text": "^green;Vzduch: dýchatelný^reset;"
+     },
+     {
+      "text": "^cyan;Poslední den^reset;"
+     },
+     {
+      "text": "Započítaný den ustalování: 1^reset;"
+     }
+    ]
+   }
+  }
+ ]
+}

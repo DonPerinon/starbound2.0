@@ -16,5 +16,9 @@
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_pipe_outlet" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_valve" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_field_generator" } },
-  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_scanner" } }
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_scanner" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_terraform_core" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_atmo_processor" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_scrubber" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_thermal" } }
 ]

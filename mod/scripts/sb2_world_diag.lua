@@ -73,6 +73,12 @@ function sb2_world_diag.handle(env, args)
     if env.log then env.log("[SB2_GOSSIP] probe: FAILED " .. tostring(text), "error") end
     return T("diag.gossipprobe.failed", tostring(text))
   end
+  if args.sub == "tf" then
+    local tok, text = pcall(function() return sb2_load("sb2_tf_admin").run(env.tf or {}, args.action, T) end)
+    if tok then return text end
+    if env.log then env.log("[SB2_TF] /sb2 tf failed: " .. tostring(text), "error") end
+    return T("tf.core.error.internal")
+  end
   local ok, reply = pcall(function()
     local state, a, b = sb2_world_diag.loadState(env)
     if state == nil then return sb2_diag.worldProblem(a, b, T) end
@@ -98,6 +104,7 @@ end
 local function engineEnv()
   local c = _configs()
   return {
+    tf = { world = world },
     probe = {
       players = function() local list = world.players(); return list end,
       position = function(id) local p = world.entityPosition(id); return p end,

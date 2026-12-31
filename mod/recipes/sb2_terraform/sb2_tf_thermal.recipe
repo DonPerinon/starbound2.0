@@ -1,0 +1,29 @@
+{
+  "input": [
+    {
+      "item": "durasteelbar",
+      "count": 14
+    },
+    {
+      "item": "siliconboard",
+      "count": 6
+    },
+    {
+      "item": "copperbar",
+      "count": 10
+    },
+    {
+      "item": "liquidnitrogenitem",
+      "count": 10
+    }
+  ],
+  "duration": 5,
+  "output": {
+    "item": "sb2_tf_thermal",
+    "count": 1
+  },
+  "groups": [
+    "craftinganvil3",
+    "all"
+  ]
+}

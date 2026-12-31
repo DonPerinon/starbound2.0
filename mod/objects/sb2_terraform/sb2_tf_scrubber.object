@@ -1,0 +1,44 @@
+{
+  "objectName": "sb2_tf_scrubber",
+  "colonyTags": [
+    "electronic"
+  ],
+  "rarity": "Rare",
+  "category": "wire",
+  "price": 5000,
+  "printable": false,
+  "description": "Removes poison and radiation for a terraforming project. Feed it filter material. 400 W.",
+  "shortdescription": "SB2 Atmosphere Scrubber",
+  "race": "generic",
+  "objectType": "container",
+  "health": 3.0,
+  "inventoryIcon": "/objects/sb2_terraform/sb2_tf_scrubber_icon.png",
+  "orientations": [
+    {
+      "image": "/objects/sb2_terraform/sb2_tf_scrubber.png",
+      "imagePosition": [
+        -12,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "inputNodes": [
+    [
+      0,
+      0
+    ]
+  ],
+  "powertype": "input",
+  "isn_requiredPower": 400,
+  "scriptDelta": 60,
+  "slotCount": 16,
+  "uiConfig": "/interface/chests/chest<slots>.config",
+  "sb2_tfProcessor": "scrubber",
+  "scripts": [
+    "/objects/sb2_terraform/sb2_tf_processor.lua"
+  ]
+}

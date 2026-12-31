@@ -22,6 +22,7 @@ local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_station = sb2_load("sb2_station")
 local sb2_boss_report = sb2_load("sb2_boss_report")
 local sb2_grid_events = sb2_load("sb2_grid_events")
+local sb2_tf_events = sb2_load("sb2_tf_events")
 
 local sb2_event_emit = {}
 local Emit = {}
@@ -466,6 +467,20 @@ function Emit:onGridReport(report, day)
     out.n = s.log:append(draft)
     out.accepted = out.n ~= nil
     if report.kind == "blackout" then s.log:note(key, out.n, day) end
+  end)
+  return out
+end
+
+-- Public API (stable)
+-- Terraforming core report (sb2.universe.terraformReport). The core already caps the events per day.
+function Emit:onTerraformReport(report, day)
+  if not sb2_tf_events.check(report) then return { ok = false, error = sb2_event_emit.ERR_BAD_REQUEST } end
+  if not self.log:isEnabled() then return { ok = true, accepted = false } end
+  local out = { ok = true, accepted = false }
+  _guard(self, "onTerraformReport", function(s)
+    s.log:setDay(day)
+    out.n = s.log:append(sb2_tf_events.buildDraft(report, day))
+    out.accepted = out.n ~= nil
   end)
   return out
 end

@@ -614,3 +614,16 @@ Hotové: `tools/gen_terraform.py`, `sb2_terraform.config`, `sb2_terraform_effect
 - Premena ponúka iba cieľové biómy bez hrozieb a so vzduchom; všetky majú cieľ z príkladu `arboreal` (`goals.convert`, výnimky `target_overrides`).
 - Rozsah teploty je −4 až +4 (rebrík chladu ide po `ffbiomecold4`); rodiny `cold0`, `jungle`, `desert`, vanilla heat/cold/radiation majú vlastné rebríky, aby nikdy nepribudol efekt, ktorý planéta nemala.
 - `excluded_planet_types` namiesto `allowed_planet_types`; vrstva v navigačnej konzole (prieskum bez letu) a denníková udalosť nie sú súčasťou T0.
+
+## Stav implementácie T1 (ustálenie)
+
+Hotové: jadro `sb2_terraform_core` s panelom, procesory `sb2_tf_atmo_processor`, `sb2_tf_scrubber`, `sb2_tf_thermal` (kontajnery so slotmi, napájanie cez FU `power` / F17), čisté moduly `sb2_tf_project` (deň, rebríky, vstupy, ustaľovanie), `sb2_tf_engine` (F47, obnova), `sb2_tf_events`, `/sb2 tf status|day|revert`, udalosti `terraform.*` v denníku. Stav: world property `sb2_tf` (`{ v = 1, project, env_original }`), `sb2_tf_active` pre procesory.
+
+Odchýlky od návrhu:
+
+- Holding (`sb2_colony_charter`, `raids.md`) ešte neexistuje: stredom a vlastníkom je jadro (vlastník = kto projekt spustil, dosah `holding_radius` od jadra).
+- Zo slotov sa berie `min(má, treba × napájaný podiel dňa)`, nie celá denná dávka pri výpadku energie.
+- Jadro bez energie zastaví postup aj odpočet ustaľovania (podiel dňa s napájaným jadrom ohraničuje procesory).
+- Počasie: po prvom zoslabnutí pool biómu `barren` (jasno), po dokončení `forest` (`hyd ≥ 40`) alebo `barren`, nie `desert` (FU púštne počasie má vlastné búrky).
+- Nie je v T1: universe zrkadlo `sb2_terraform_state`, strop `max_active_projects`, vrstva mapy, denný účet z trhu, dopyt kolónie (10.1), zálohy (T1 nič nevratné nerobí).
+- Premena na iný bióm ostáva v T3, jadro ponúka iba ustálenie.

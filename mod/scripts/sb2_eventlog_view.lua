@@ -29,7 +29,7 @@ sb2_eventlog_view.MAX_CHAIN_DEPTH = 4
 
 -- domena (cast typu pred prvou bodkou) -> skupina filtra
 local DOMAIN_GROUP = { market = "market", station = "market", contract = "market", faction = "factions", bounty = "bounty",
-  convoy = "convoys", trade = "convoys", rep = "factions", grid = "grid",
+  convoy = "convoys", trade = "convoys", rep = "factions", grid = "grid", terraform = "terraform",
   customs = "factions" }
 
 -- Public API (stable)

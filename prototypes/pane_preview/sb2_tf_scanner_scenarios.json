@@ -142,7 +142,10 @@
       "text": "^gray;Survey only: nothing on the planet is changed.^reset;"
      },
      {
-      "text": "^gray;The core and processors cannot be built yet.^reset;"
+      "text": "^gray;Start the project at a Terraforming Core (with^reset;"
+     },
+     {
+      "text": "^gray;  processors around it).^reset;"
      }
     ]
    }
@@ -313,7 +316,10 @@
       "text": "^gray;Survey only: nothing on the planet is changed.^reset;"
      },
      {
-      "text": "^gray;The core and processors cannot be built yet.^reset;"
+      "text": "^gray;Start the project at a Terraforming Core (with^reset;"
+     },
+     {
+      "text": "^gray;  processors around it).^reset;"
      }
     ]
    }
@@ -564,7 +570,10 @@
       "text": "^gray;Iba prieskum: na planéte sa nič nemení.^reset;"
      },
      {
-      "text": "^gray;Jadro a procesory sa zatiaľ nedajú postaviť.^reset;"
+      "text": "^gray;Projekt sa spúšťa v jadre terraformácie (s procesormi^reset;"
+     },
+     {
+      "text": "^gray;  okolo).^reset;"
      }
     ]
    }
@@ -735,7 +744,10 @@
       "text": "^gray;Iba prieskum: na planéte sa nič nemení.^reset;"
      },
      {
-      "text": "^gray;Jadro a procesory sa zatiaľ nedajú postaviť.^reset;"
+      "text": "^gray;Projekt sa spúšťa v jadre terraformácie (s procesormi^reset;"
+     },
+     {
+      "text": "^gray;  okolo).^reset;"
      }
     ]
    }
@@ -986,7 +998,10 @@
       "text": "^gray;Jen průzkum: na planetě se nic nemění.^reset;"
      },
      {
-      "text": "^gray;Jádro a procesory zatím nelze postavit.^reset;"
+      "text": "^gray;Projekt se spouští v jádru terraformace (s procesory^reset;"
+     },
+     {
+      "text": "^gray;  kolem).^reset;"
      }
     ]
    }
@@ -1157,7 +1172,10 @@
       "text": "^gray;Jen průzkum: na planetě se nic nemění.^reset;"
      },
      {
-      "text": "^gray;Jádro a procesory zatím nelze postavit.^reset;"
+      "text": "^gray;Projekt se spouští v jádru terraformace (s procesory^reset;"
+     },
+     {
+      "text": "^gray;  kolem).^reset;"
      }
     ]
    }

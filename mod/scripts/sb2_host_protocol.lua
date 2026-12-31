@@ -84,6 +84,8 @@ sb2_host_protocol.UMSG = {
   -- monitor elektrickej siete (objekt sb2_grid_monitor, sb2_grid_events.check): gridReport { v = 1, kind =
   -- brownout|blackout|restored, world_id, at, deficit_w?, shed?, cause?, minutes? } -> { ok, accepted, n? }
   gridReport = "sb2.universe.gridReport",
+  -- terraforming core (sb2_tf_events.check): terraformReport { v = 1, kind, world_id, planet, from?, to? }
+  terraformReport = "sb2.universe.terraformReport",
   -- Bounty Integration (docs/bounty-integration.md 3.4): bountyReport { report } -> { ok, result = accepted|duplicate|rejected,
   -- effect?, reason? } | { ok = false, error }; bountyOffers {} -> { ok, day, offers, recent, stats } | { ok = false, error }
   bountyReport = "sb2.universe.bountyReport",
