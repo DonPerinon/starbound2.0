@@ -5,5 +5,8 @@
   "author": "DonPerinon",
   "version": "0.0.1",
   "includes": ["FrackinUniverse", "Arcana", "Elithian_Races_Mod"],
-  "priority": 9990
+  "priority": 9990,
+  "scripts": {
+    "postLoad": ["/scripts/assets/sb2_fu_cs_onload.lua"]
+  }
 }

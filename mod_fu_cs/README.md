@@ -96,3 +96,11 @@ vanilla Starbound ich ignoruje. Po update FU spusti `--write` znova a commitni z
 `interface/crafting/new.png` je kópia vanilla odznaku „NEW“ (32×9) s nápisom „NOVÉ“, prekreslená
 po pixeloch (rovnaké farby, čiarka nad É v svetlom pruhu). Prepisuje vanilla obrázok celý; FU ho nemá.
 
+
+## Voľba jazyka (iba OpenStarbound, `table` build)
+
+`scripts/assets/sb2_fu_cs_onload.lua` číta kľúč `sb2Language` zo `storage/starbound.config`: nenastavený alebo `"cs"` =
+čeština, `"en"` = angličtina (nič sa nepoužije, `ui.config` a `zb/researchTree/sb2_fu_cs_strings.config` sa vyprázdnia),
+iná hodnota = varovanie v logu a angličtina. Zmena platí po reštarte hry. Na našom forku je v Options menu tlačidlo
+„Jazyk“/„Language“ (pane `interface/sb2_fu_cs_language/`, ručne udržiavaný, `build_patches.py` ho nemaže). Patch build
+nastavenie ignoruje. Podrobnosti: `docs/fu-translation-cs.md` 9.2.
