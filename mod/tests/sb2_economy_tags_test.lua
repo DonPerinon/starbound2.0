@@ -43,7 +43,9 @@ for name, ov in pairs(tc.item_overrides) do
   per_cat[ov.category] = (per_cat[ov.category] or 0) + 1
 end
 for _, cat in ipairs(tc.tracked_fu_tags) do
-  t.check((per_cat[cat] or 0) >= 10, "category '" .. cat .. "' has at least 10 commodities")
+  -- crafting_material starts with 4 items (industrial chains I1); the rest comes with phase I2
+  local min = cat == "crafting_material" and 4 or 10
+  t.check((per_cat[cat] or 0) >= min, "category '" .. cat .. "' has at least " .. min .. " commodities")
 end
 t.check(tags.resolveCategory("ironbar", {}, tc) == "refined_metal", "listed item resolves without FU tags")
 t.check(tags.getItemParams("ironbar", "refined_metal", tc, cfg).daily_turnover_baseline > 0, "listed item params resolve")

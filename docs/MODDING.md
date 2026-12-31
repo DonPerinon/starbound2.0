@@ -331,6 +331,22 @@ Key prefixes in use: `market.*`, `reason.*` (price reason labels; a modifier lab
 `dependencies[]` with `id`, `any_of_assets` (non-empty), `hint`. You may `add` an entry if your extension needs SB2 to
 refuse to start without some other mod, but prefer your own check; do not remove FU's entry.
 
+### 3.12 Industrial chains: `sb2_chains_rules.config` and `sb2_chains.config` (Provisional)
+
+A price change of an input travels to the product of the FU recipe on the same station
+(`docs/industrial-chains.md`).
+
+- `sb2_chains_rules.config` (schema 1, hand-written, patch it): `enabled`, `pass_through.default` and
+  `pass_through.role.<role>.<category>` (each < 1), `chain_bounds`, `category_chains[] {out, in, draw}` (production
+  of `out` needs and consumes `in`), `supply {low, full, floor}` (production is at `floor` below availability `low`,
+  full from `full` on), `roles.<name>.when_exports` + `role_order`, `anti_exploit.guard`, `events`
+  (`cut_threshold`, `end_threshold`, `chain_events_per_day`), `sentinel_drift_threshold`, `generator.*`.
+  A bad value or an unknown category is a load error.
+- `sb2_chains.config` (schema 1) is **generated** by `tools/gen_chains.py --fu <dir> --vanilla <dir>` from the
+  items of `sb2_economy_tags.config` and the FU/vanilla recipes. Do not edit it. An extension that tracks new items
+  (or ships new recipes) has to regenerate it; `--check` fails when it is stale. If more than 20 % of its 20
+  sentinel recipes differ from the running game, chains switch off and the terminal says so.
+
 ### `/configs/sb2_contracts.config` (delivery contracts)
 
 `schema_version` must be `1`; the file is validated when the universe host starts, a mistake names the field, turns contracts off and leaves the rest of the economy running.
@@ -375,6 +391,7 @@ State lives in the universe mod storage key `sb2_reputation_state`; a damaged or
 | New faction | `sb2_factions.config` `/factions/<id>` + lang `faction.<id>` in en/sk/cs (new universes only, section 8) |
 | More aggressive factions | `sb2_factions.config` `thresholds.hunger_threshold`, `blockade_threshold` |
 | Stronger blockades | `sb2_factions.config` `effects.blockade_price_modifier` **and** `sb2_faction_economy.config` `effects.blockade.magnitude` |
+| Weaker or no price chains | `sb2_chains_rules.config` `pass_through`, `chain_bounds`, `enabled` |
 | Blockade only affects some goods | `sb2_faction_economy.config` `effects.blockade.categories` |
 | More convoys | `sb2_trade_flow.config` `stations_per_departure`, `max_departures_cap`, `max_active_convoys` |
 

@@ -23,6 +23,7 @@ local _G = _G or _ENV
 require("/scripts/sb2_util.lua")
 require("/scripts/sb2_config.lua")
 require("/scripts/sb2_market_view.lua")
+require("/scripts/sb2_chains.lua")
 require("/scripts/sb2_i18n.lua")
 require("/scripts/sb2_fu_check.lua")
 require("/scripts/sb2_faction_state.lua")
@@ -50,6 +51,8 @@ local all_rows = {}
 local shown_rows = {}
 local filter_category = "all"
 local changed_only = false
+-- Reťazec (industrial chains): prepinac detailu, data zo sb2_chains.config, stav stanice z breakdownu
+local chain = { on = false, data = nil, info = nil, row = nil, note = nil }
 local breakdown_on = false   -- Trh: prepinac Rozpis (nasobitele ceny), stav iba pre toto otvorenie panelu
 local shown_reasons = {}     -- dovody zobrazenych riadkov trhu (sb2_market_view.detailReasons), pre detail
 local metrics = nil          -- metrika fontu (sb2_market_view.newMetrics z ui.textMetrics): orezanie / zalomenie podla px
@@ -348,6 +351,44 @@ local function setDetail(title, lines)
   end
 end
 
+-- Internal: generated chain data (client asset); nil when the station runs without chains or on a
+-- different version than this client (co-op, design 8.3)
+local function chainData(reply)
+  chain.note = nil
+  if type(reply) ~= "table" or reply.status == "disabled" then return nil end
+  if reply.status == "drift" then chain.note = "chain.disabled" return nil end
+  if reply.status == "broken" then chain.note = "chain.broken" return nil end
+  local ok, data = pcall(sb2_config.load, sb2_chains.DATA_PATH)
+  if not ok or not pcall(sb2_chains.validateData, data) then
+    chain.note = "chain.broken"
+    log("chain data unusable: " .. tostring(data))
+    return nil
+  end
+  if reply.fingerprint ~= nil and reply.fingerprint ~= data.fu_fingerprint then return nil end
+  return data
+end
+
+-- Internal: lines of the chain block for one row ({} = no chain)
+local function chainLines(row)
+  if chain.data == nil then return {} end
+  local rows = {}
+  for i = 1, #all_rows do rows[all_rows[i].item] = all_rows[i] end
+  local th = T("num.thousands")
+  local ok, lines = pcall(sb2_chains.blockLines, row.item, rows, chain.data, chain.info, {
+    translate = T, max = ui.detailRows, name = itemName,
+    int = function(n) return sb2_market_view.formatInt(n, th) end,
+    percent = function(n) return sb2_market_view.formatPct(n, T) end,
+    reason = function(r)
+      local reasons = sb2_market_view.detailReasons(r, reason_labels, faction_labels, T, itemName)
+      return reasons[1] and reasons[1].text or nil
+    end })
+  if not ok then
+    log("chain block failed: " .. tostring(lines))
+    return {}
+  end
+  return lines
+end
+
 local function render()
   shown_rows = sb2_market_view.filterRows(all_rows, filter_category, changed_only)
   shown_reasons = {}
@@ -359,7 +400,7 @@ local function render()
     local item = widget.addListItem("scrollArea.rowList")
     local base = "scrollArea.rowList." .. item
     widget.setData(base, i)
-    local reasons = sb2_market_view.detailReasons(row, reason_labels, faction_labels, T)
+    local reasons = sb2_market_view.detailReasons(row, reason_labels, faction_labels, T, itemName)
     shown_reasons[i] = reasons
     local cells = sb2_market_view.marketCells(row, { translate = T, metrics = metrics, colors = ui.colors,
       thousands = thousands, name = itemName(row.item), name_px = ui.itemPx,
@@ -388,6 +429,8 @@ local function render()
   setButtonState("changedToggle", changed_only, ui.toggleImages, ui.toggleActiveImages)
   setButtonState("breakdownToggle", breakdown_on, ui.toggleImages, ui.toggleActiveImages)
   setDetail(nil)
+  chain.row = nil
+  widget.setVisible("chainToggle", false)
   graph:select(nil)
   setText("reasonLabel", T("market.selectHint") .. (host_line and ("  |  " .. host_line) or ""))
 end
@@ -431,6 +474,7 @@ local function onBreakdown(result)
     return
   end
   all_rows = result.rows or {}
+  chain.data, chain.info = chainData(result.chains), result.chains or {}
   contracts.sold_out = type(result.sold_out) == "table" and result.sold_out or {}
   market_empty_key = "market.empty"
   auto_refresh_in = nil
@@ -439,6 +483,7 @@ local function onBreakdown(result)
   if not register_sent then registerWithHost(result.station_id, result.info) end
   -- stanica a den su v titulku okna; patka nesie iba to, co inde nie je
   local status = T("market.statusLine", result.last_recompute_day, #all_rows)
+  if chain.note ~= nil then status = status .. "  |  " .. T(chain.note) end
   if show_font_check then
     -- po Seed demo: diakritika aktivneho jazyka, overi ci ju vanilla font vykresli
     show_font_check = false
@@ -1000,6 +1045,7 @@ applyViewVisibility = function()
   widget.setVisible("seedButton", is_admin and (current_view == "market" or current_view == "factions"))
   widget.setVisible("advanceDayButton", is_admin and current_view == "market")
   widget.setVisible("conPostTest", is_admin and current_view == "contracts")
+  if current_view == "market" and (chain.row == nil or graph.on) then widget.setVisible("chainToggle", false) end
   rep.faction = nil
   updateRepButtons()
   widget.setVisible("conHandIn", false)  -- ukaze ho az detail vybranej zmluvy
@@ -1351,6 +1397,7 @@ end
 -- Prepinac Graf (Trh): graf historie ceny vybraneho riadku namiesto dovodov (docs/price-history.md)
 function toggleGraph()
   local on = graph:toggle()
+  widget.setVisible("chainToggle", not on and chain.row ~= nil)
   setButtonState("graphToggle", on, ui.filterImages, ui.filterActiveImages)
 end
 
@@ -1426,7 +1473,7 @@ function rowSelected()
   if row == nil then return end
   -- detail: hlavicka (nazov, cena, zaklad, zmena) + jeden riadok na dovod, percento v stlpci vpravo zarovnane;
   -- hracsky tlak je zluceny do dovodov s menom hraca (docs/player-trade-loop.md 4.3, KI-018)
-  local reasons = shown_reasons[index] or sb2_market_view.detailReasons(row, reason_labels, faction_labels, T)
+  local reasons = shown_reasons[index] or sb2_market_view.detailReasons(row, reason_labels, faction_labels, T, itemName)
   local th = T("num.thousands")
   local change = (row.base and row.base > 0) and ((row.final - row.base) / row.base * 100) or 0
   local title = T("market.detailHeader", sb2_market_view.fitText(itemName(row.item), ui.itemPx, metrics),
@@ -1442,7 +1489,28 @@ function rowSelected()
   end
   if #reasons > n then lines[n] = { pct = "", text = ui.colors.flat .. T("market.moreReasons", #reasons - shown) .. "^reset;" } end
   if #reasons == 0 then lines[1] = { pct = "", text = T("market.noReasons") } end
+  -- industrial chains: the toggle shows the recipe chain instead of the reasons
+  local block = chainLines(row)
+  local title_px = #block > 0 and ui.chainTitlePx or ui.detailTitlePx
+  if chain.on and #block > 0 then
+    lines = {}
+    for k = 1, math.min(#block, n) do
+      local b = block[k]
+      lines[k] = { pct = b.pct and sb2_market_view.colorize(sb2_market_view.formatPct(b.pct, T, true),
+          sb2_util.round(b.pct), ui.colors) or "",
+        text = sb2_market_view.fitText(b.text, ui.detailTextPx, metrics) }
+    end
+  end
+  chain.row = #block > 0 and index or nil
+  widget.setVisible("chainToggle", #block > 0 and not graph.on)
+  setText("chainToggle", chain.on and T("chain.toggleBack") or T("chain.toggle"))
   setText("reasonLabel", "")
-  setDetail(sb2_market_view.fitText(title, ui.detailTitlePx, metrics), lines)
+  setDetail(sb2_market_view.fitText(title, title_px, metrics), lines)
   graph:select(row.item)
+end
+
+function toggleChain()
+  if chain.row == nil then return end
+  chain.on = not chain.on
+  rowSelected()
 end

@@ -77,6 +77,7 @@ local function _reasonsFor(item)
     local r = sb2_util.deepCopy(src[i])
     local ev = item.event_reasons and item.event_reasons[r.label]
     if ev ~= nil then r.reason = ev end
+    if r.label == "chain_input" and item.chain_reason ~= nil then r.chain = sb2_util.deepCopy(item.chain_reason) end
     out[i] = r
   end
   return out
@@ -104,7 +105,7 @@ function sb2_merchant_hook.buildSnapshot(state, opts)
       local lines = {}
       local reasons = _reasonsFor(item)
       if cfg.max_reason_lines > 0 and #reasons > 0 then
-        local texts = sb2_market_view.reasonLines(reasons, opts.labels, cfg.reason_line_format, opts.suffix_labels, opts.translate)
+        local texts = sb2_market_view.reasonLines(reasons, opts.labels, cfg.reason_line_format, opts.suffix_labels, opts.translate, opts.item_name)
         for j = 1, math.min(#texts, cfg.max_reason_lines) do
           local color = reasons[j].delta_pct >= 0 and cfg.color_price_up or cfg.color_price_down
           lines[#lines + 1] = color .. texts[j] .. cfg.color_reset

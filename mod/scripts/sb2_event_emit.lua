@@ -34,7 +34,8 @@ sb2_event_emit.ERR_NOT_ADMIN = "event.error.not_admin"
 -- Public API (stable)
 -- opts = { log = sb2_event_log instance (po open), cfg = sb2_event_log config, factions = factions
 --          config (ctx.factions), tfcfg = trade flow config, food_category = string,
---          pressure = fn()->bool|nil (spolocne storage: true = blizi sa k limitu) }
+--          pressure = fn()->bool|nil (spolocne storage: true = blizi sa k limitu),
+--          chain_rules = sb2_chains rules|nil (udalosti market.chain_shortage) }
 function sb2_event_emit.new(opts)
   sb2_util.require(type(opts) == "table" and type(opts.log) == "table", "event emit: log required")
   sb2_util.require(type(opts.cfg) == "table" and type(opts.cfg.thresholds) == "table", "event emit: cfg required")
@@ -42,7 +43,8 @@ function sb2_event_emit.new(opts)
   sb2_util.require(type(opts.tfcfg) == "table" and type(opts.tfcfg.blockade_delay_days) == "number",
     "event emit: trade flow config required")
   return setmetatable({ log = opts.log, cfg = opts.cfg, factions = opts.factions, tfcfg = opts.tfcfg,
-    food = opts.food_category or "food", pressure = opts.pressure, last_shrink_day = -1 }, Emit)
+    food = opts.food_category or "food", pressure = opts.pressure, last_shrink_day = -1,
+    chain = opts.chain_rules }, Emit)
 end
 
 -- Internal: pcall okolo emittera; vyjimka vypne dennik, nikdy nepusti chybu do ekonomiky
@@ -188,6 +190,78 @@ local function _supply(self, rows, d)
   end
 end
 
+-- Internal: industrial chains: production cut of an exported category starts / ends (hysteresis flag
+-- "chain:<category>"). More changes than chain.chain_events_per_day = one summary per category.
+local function _chainShortages(self, stations, d)
+  local rules, L = self.chain, self.log
+  if rules == nil then return end
+  local groups = { start = {}, stop = {} }
+  local total = { start = 0, stop = 0 }
+  local out_of = {}
+  for i = 1, #rules.category_chains do out_of[rules.category_chains[i]["out"]] = true end
+  local cats = sb2_util.sortedKeys(out_of)
+  for i = 1, #stations do
+    local rec = stations[i]
+    for k = 1, #cats do
+      local cat = cats[k]
+      local ratio = (rec.chain_cut and rec.chain_cut[cat]) or 1
+      local flag = L:flag(rec.station_id, "chain:" .. cat)
+      local side = nil
+      if flag == nil and ratio < rules.events.cut_threshold then side = "start"
+      elseif flag ~= nil and ratio >= rules.events.end_threshold then side = "stop" end
+      if side ~= nil then
+        local list = groups[side][cat]
+        if list == nil then list = {}; groups[side][cat] = list end
+        list[#list + 1] = { sid = rec.station_id, cat = cat, cause = rec.chain_cause and rec.chain_cause[cat] or nil }
+        total[side] = total[side] + 1
+      end
+    end
+  end
+  local function written(list, n, start)
+    if n == nil then return end
+    for i = 1, #list do
+      local key = "st:" .. list[i].sid .. ":chain:" .. list[i].cat
+      if start then L:note(key, n, d) else L:clearCause(key) end
+      L:setFlag(list[i].sid, "chain:" .. list[i].cat, start and "low" or nil)
+    end
+  end
+  for _, side in ipairs({ "start", "stop" }) do
+    local start = side == "start"
+    local kind = start and "market.chain_shortage" or "market.chain_shortage_end"
+    local single = total[side] <= rules.events.chain_events_per_day
+    for _, cat in ipairs(sb2_util.sortedKeys(groups[side])) do
+      local list = groups[side][cat]
+      local first = list[1]
+      local causes = {}
+      if start then
+        causes = _causes(L:cause("st:" .. first.sid .. ":" .. (first.cause and first.cause["in"] or ""), d),
+          L:cause("st:" .. first.sid .. ":blk", d))
+      else
+        causes = _causes(L:cause("st:" .. first.sid .. ":chain:" .. cat, d))
+      end
+      local function params(e)
+        local p = { cat = _short(cat), station = _short(e.sid) }
+        if start then
+          p.in_cat = _short(e.cause and e.cause["in"] or "?")
+          p.cause = e.cause and e.cause.kind or "use"
+        end
+        return p
+      end
+      if single then
+        for i = 1, #list do
+          local n = L:append({ t = kind, d = d, c = i == 1 and causes or {}, p = params(list[i]) })
+          written({ list[i] }, n, start)
+        end
+      else
+        local p = params(first)
+        p.count = #list
+        local n = L:append({ t = kind .. "_wide", d = d, c = causes, p = p, sub = { "st:" .. _short(first.sid) } })
+        written(list, n, start)
+      end
+    end
+  end
+end
+
 -- Internal: jeden simulovany den (sink z sb2_economy_day.universeDay)
 local function _day(self, info)
   local L, d = self.log, info.day
@@ -233,6 +307,7 @@ local function _day(self, info)
     if rec.availability ~= nil then rows[#rows + 1] = { sid = rec.station_id, snapshot = rec.category_snapshot } end
   end
   _supply(self, rows, d)
+  _chainShortages(self, info.universe and info.universe.known_stations or {}, d)
   -- 2) FIS akcie v poradi frakcii
   local fs = info.faction_state
   local first_seq = info.first_event_seq or 1

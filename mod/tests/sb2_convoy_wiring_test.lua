@@ -228,7 +228,8 @@ local flows_bytes = storage.estimateJsonSize(u56.trade_flows)
 local inbox_bytes = storage.estimateJsonSize(u56.station_inbox) + storage.estimateJsonSize(u56.station_event_inbox)
 print(string.format("INFO  56 stations, 40 days: flows %d B (%d convoys), inbox %d B", flows_bytes, #u56.trade_flows, inbox_bytes))
 t.check(flows_bytes <= 40000, "convoy state stays small (<= 40 KB), got " .. flows_bytes)
-t.check(inbox_bytes <= 400000, "inbox state stays bounded (<= 400 KB), got " .. inbox_bytes)
+-- 410 KB since the 7th category (crafting_material) lengthens some inbox entries
+t.check(inbox_bytes <= 410000, "inbox state stays bounded (<= 410 KB), got " .. inbox_bytes)
 local sample = u56.trade_flows[1]
 t.check(sample ~= nil and sample.items ~= nil and util.count(sample.items) <= c56.tfcfg.items_per_convoy, "convoy carries at most items_per_convoy items")
 

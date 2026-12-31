@@ -143,6 +143,11 @@ class FileList(unittest.TestCase):
             arcs = [a for _, a in mfp.mod_files(d, "mods/m")]
             self.assertEqual(arcs, ["mods/m/_metadata", "mods/m/scripts/a.lua"])
 
+    def test_generated_chain_config_is_packaged(self):
+        arcs = [a for _, a in mfp.mod_files(os.path.join(mfp.REPO, "mod"), "mods/sb2")]
+        for name in ("sb2_chains.config", "sb2_chains_rules.config"):
+            self.assertIn("mods/sb2/configs/" + name, arcs)
+
     def test_mod_set_has_no_prototypes(self):
         self.assertEqual(set(mfp.MODS), {"sb2", "sb2_history", "sb2_fu_cs"})
         self.assertFalse(any("prototypes" in v for v in mfp.MODS.values()))

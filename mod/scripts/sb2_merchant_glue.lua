@@ -33,6 +33,7 @@ local sb2_market_state = sb2_load("sb2_market_state")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_merchant_hook = sb2_load("sb2_merchant_hook")
+local sb2_market_view = sb2_load("sb2_market_view")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_trade_report = sb2_load("sb2_trade_report")
 local sb2_rep_config = sb2_load("sb2_rep_config")
@@ -44,6 +45,14 @@ sb2_merchant_glue.LANGUAGE_MESSAGE = "sb2.merchant.language"
 sb2_merchant_glue.STATION_MESSAGE = "sb2.merchant.station"
 sb2_merchant_glue.WORLD_ID_PROPERTY = "sb2_world_id"  -- rovnaky kluc ako objects/sb2_market (read-only tu)
 sb2_merchant_glue.TAGS_CONFIG_PATH = "/configs/sb2_economy_tags.config"  -- sledovane predmety = item_overrides
+
+-- Internal: display name of an input item for chain reasons; the id when the game cannot tell
+local function _itemName(id)
+  if type(root) ~= "table" or type(root.itemConfig) ~= "function" then return id end
+  local ok, cfg = pcall(root.itemConfig, id)
+  local name = ok and type(cfg) == "table" and type(cfg.config) == "table" and cfg.config.shortdescription or nil
+  return sb2_market_view.cleanName(name, id)
+end
 -- engine spravy MerchantPane (source/frontend/StarMerchantInterface.cpp) -> druh obchodu z pohladu hraca
 sb2_merchant_glue.TRADE_MESSAGES = { onBuy = "buy", onSell = "sell" }
 
@@ -134,7 +143,7 @@ local function _snapshot(self, lang)
     local i18n = self.i18n
     i18n.load(lang)
     snap = sb2_merchant_hook.buildSnapshot(c.state, { cfg = self.env.cfg, labels = i18n.section("reason"),
-      suffix_labels = i18n.section("faction"), translate = i18n.t })
+      suffix_labels = i18n.section("faction"), translate = i18n.t, item_name = _itemName })
     snap.contracts_caption = i18n.t("merchant.contracts_button")
     c.snaps[lang] = snap
     if self.last_day ~= c.state.day_index or self.last_station ~= c.station_id then

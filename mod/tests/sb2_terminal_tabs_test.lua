@@ -173,7 +173,7 @@ for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "s
   "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_prng", "sb2_convoy_risk", "sb2_eventlog_view", "sb2_gossip_visits",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
   "sb2_contract_panel",
-  "sb2_price_graph_panel" }) do
+  "sb2_price_graph_panel", "sb2_chains" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end

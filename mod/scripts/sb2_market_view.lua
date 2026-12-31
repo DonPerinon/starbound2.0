@@ -148,8 +148,18 @@ end
 
 -- Internal: text jedneho dovodu (label lookup, dynamicky sufix, reason z eventu); spolocne pre
 -- reasonLines a detailReasons
-local function reasonText(reason, labels, suffix_labels, translate)
+local function reasonText(reason, labels, suffix_labels, translate, item_name)
   local text = nil
+  if reason.chain ~= nil then
+    -- industrial chains: "input: <item> <its change> (<root cause of the input>)"
+    sb2_util.require(type(translate) == "function", "reasonLines: chain reason needs translate function")
+    local c = reason.chain
+    local name = item_name and item_name(c.input) or c.input
+    local pct = sb2_market_view.formatPct(c.pct, translate, true)
+    if c.cause == nil then return translate("chain.reason", name, pct) end
+    local cause = reasonText({ label = c.cause.label, reason = c.cause.reason }, labels, suffix_labels, translate)
+    return translate("chain.reasonCause", name, pct, cause)
+  end
   if reason.reason ~= nil then
     sb2_util.require(type(translate) == "function", "reasonLines: reason for '" .. tostring(reason.label) .. "' needs translate function")
     text = sb2_faction_economy.formatReason(reason.reason, translate)
@@ -181,14 +191,14 @@ end
 -- translate (volitelne, sb2_i18n.t): ak riadok nesie `reason` ({key, params}, z eventu),
 -- text sa zlozi cez sb2_faction_economy.formatReason (napr. vojna Apex-Floran, KI-007);
 -- inak plati label lookup vyssie. `reason` bez `translate` = error (no silent fallback).
-function sb2_market_view.reasonLines(top_reasons, labels, line_fmt, suffix_labels, translate)
+function sb2_market_view.reasonLines(top_reasons, labels, line_fmt, suffix_labels, translate, item_name)
   line_fmt = line_fmt or "%+d%% %s"
   suffix_labels = suffix_labels or {}
   local lines = {}
   for i = 1, #(top_reasons or {}) do
     local reason = top_reasons[i]
     -- label moze mat dynamicky suffix (blockade_apex): reasonText skusi prefix pred poslednym '_'
-    local text = reasonText(reason, labels, suffix_labels, translate)
+    local text = reasonText(reason, labels, suffix_labels, translate, item_name)
     lines[#lines + 1] = string.format(line_fmt, reason.delta_pct, text)
   end
   return lines
@@ -336,7 +346,7 @@ end
 -- Hracsky tlak je jeden riadok: dovod `player_pressure` dostane meno hraca ("Hracsky tlak (Gamma)",
 -- kluc market.pressureReason); ak v top dovodoch nie je, ale riadok tlak ma (p_pressure), prida sa.
 -- translate = sb2_i18n.t (povinne).
-function sb2_market_view.detailReasons(row, labels, suffix_labels, translate)
+function sb2_market_view.detailReasons(row, labels, suffix_labels, translate, item_name)
   sb2_util.require(type(translate) == "function", "detailReasons: translate function required")
   suffix_labels = suffix_labels or {}
   local out, has_pressure = {}, false
@@ -349,7 +359,7 @@ function sb2_market_view.detailReasons(row, labels, suffix_labels, translate)
       has_pressure = true
       text = who and translate("market.pressureReason", who) or reasonText(r, labels, suffix_labels, translate)
     else
-      text = reasonText(r, labels, suffix_labels, translate)
+      text = reasonText(r, labels, suffix_labels, translate, item_name)
     end
     out[#out + 1] = { delta_pct = r.delta_pct, text = text, order = i }
   end

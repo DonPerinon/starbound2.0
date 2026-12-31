@@ -177,7 +177,7 @@ end
 
 -- ------------------------------------------------------------------ universe side
 
--- Internal: is the station inside an active blockade of another faction?
+-- Internal: faction of an active foreign blockade around the station, or false
 local function _blockaded(rec, faction_state, day, factions)
   if faction_state == nil then return false end
   local key = rec.system_key
@@ -190,21 +190,55 @@ local function _blockaded(rec, faction_state, day, factions)
   for i = 1, #events do
     local ev = events[i]
     if ev.faction ~= owner and (ev.target_station == rec.station_id or (key ~= nil and ev.regional_key == key)) then
-      return true
+      return ev.faction or true
     end
   end
   return false
 end
 
+-- Internal: industrial chains (docs/industrial-chains.md 5.4). Production of an exported category is cut
+-- when the station is short of its input (yesterday's level = one day of lag) and consumes a little of it.
+-- Returns ratio[category] (cut only), draws[input], cause[category].
+local function _chainCut(rec, exports, chain_rules, blockaded, departed)
+  local ratio, draws, cause = {}, {}, {}
+  if chain_rules == nil or not chain_rules.enabled then return ratio, draws, cause end
+  local low, full, floor = chain_rules.supply.low, chain_rules.supply.full, chain_rules.supply.floor
+  local rows = {}
+  for i = 1, #chain_rules.category_chains do
+    local row = chain_rules.category_chains[i]
+    if exports[row["out"]] then
+      local have = rec.availability[row["in"]] or 1.0
+      local r = floor + (1 - floor) * sb2_util.clamp((have - low) / (full - low), 0, 1)
+      rows[#rows + 1] = row
+      if r < (ratio[row["out"]] or 1) then
+        ratio[row["out"]] = r
+        local c = { ["in"] = row["in"], kind = "use" }
+        if blockaded then
+          c.kind = "blockade"
+          if type(blockaded) == "string" then c.faction = blockaded end
+        elseif departed[row["in"]] then
+          c.kind = "convoy"
+        end
+        cause[row["out"]] = c
+      end
+    end
+  end
+  for i = 1, #rows do
+    local row = rows[i]
+    draws[row["in"]] = (draws[row["in"]] or 0) + row.draw * (ratio[row["out"]] or 1)
+  end
+  return ratio, draws, cause
+end
+
 -- Public API (stable)
 -- One economic day of one station. `flows` = universe.trade_flows; convoys count once
 -- (arrive_day / depart_day in (rec.supply_day, day]). Idempotent per day.
-function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_magnitude, cfg)
+function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_magnitude, cfg, chain_rules)
   if rec.supply_day ~= nil and rec.supply_day >= day then return false end
   local since = rec.supply_day or (day - 1)
   local exports = {}
   for i = 1, #(rec.exports or {}) do exports[rec.exports[i]] = true end
-  local convoy = {}
+  local convoy, departed = {}, {}
   for i = 1, #(flows or {}) do
     local c = flows[i]
     local scale = (base_magnitude > 0) and ((c.magnitude or base_magnitude) / base_magnitude) or 1
@@ -213,21 +247,25 @@ function sb2_supply.stepStation(rec, categories, day, flows, blockaded, base_mag
     end
     if c.source_station == rec.station_id and c.depart_day > since and c.depart_day <= day then
       convoy[c.category] = (convoy[c.category] or 0) - cfg.convoy_departure_cost * scale
+      departed[c.category] = true
     end
   end
   rec.availability = rec.availability or {}
   rec.category_snapshot = rec.category_snapshot or {}
+  local ratio, draws, cause = _chainCut(rec, exports, chain_rules, blockaded, departed)
+  rec.chain_cut = next(ratio) ~= nil and ratio or nil
+  rec.chain_cause = next(cause) ~= nil and cause or nil
   for i = 1, #categories do
     local category = categories[i]
     local row = cfg.categories[category]
     local a = 1 + ((rec.availability[category] or 1.0) - 1) * cfg.recovery_factor
     if exports[category] then
-      a = a + (row and row.production or cfg.default_production)
+      a = a + (row and row.production or cfg.default_production) * (ratio[category] or 1)
     else
       a = a - (row and row.consumption or cfg.default_consumption)
       if blockaded then a = a - cfg.blockade_drain end
     end
-    a = sb2_util.clamp(a + (convoy[category] or 0), cfg.min_availability, cfg.max_availability)
+    a = sb2_util.clamp(a + (convoy[category] or 0) - (draws[category] or 0), cfg.min_availability, cfg.max_availability)
     rec.availability[category] = a
     local offset = rec.player_stock and rec.player_stock[category]
     if offset ~= nil then
@@ -247,7 +285,7 @@ function sb2_supply.universeDay(universe, faction_state, day, ctx)
   for i = 1, #universe.known_stations do
     local rec = universe.known_stations[i]
     sb2_supply.stepStation(rec, categories, day, universe.trade_flows,
-      _blockaded(rec, faction_state, day, ctx.factions), ctx.tfcfg.base_magnitude, ctx.supply_cfg)
+      _blockaded(rec, faction_state, day, ctx.factions), ctx.tfcfg.base_magnitude, ctx.supply_cfg, ctx.chain_rules)
   end
 end
 

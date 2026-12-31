@@ -1,6 +1,6 @@
 # Výrobné reťazce (`sb2_chains`) – Design Document (feature 20 Industrial Chains, v0.5)
 
-> **Stav:** v1 návrh (2026-12-31), nič neimplementované. Nápad z roadmapy („Výroba FU v trhu (ruda → tyč → zbroj)“, `docs/roadmap.md` sekcia 2 v0.5) a analýzy (`docs/planned-features-analysis.md` riadok 20). Obsahuje aj odpoveď na otázku autora „pridať ďalšie rudy?“ (sekcia 3).
+> **Stav:** fázy I0 a I1 implementované (2026-12-31, sekcia 14); I2 a I3 čakajú. In-game neoverené. Nápad z roadmapy („Výroba FU v trhu (ruda → tyč → zbroj)“, `docs/roadmap.md` sekcia 2 v0.5) a analýzy (`docs/planned-features-analysis.md` riadok 20). Obsahuje aj odpoveď na otázku autora „pridať ďalšie rudy?“ (sekcia 3).
 
 Ekonomika číta recepty FU (iba číta, nikdy ich nemení) a posúva cenové zmeny po reťazci **ruda → tyč → komponent → hotový výrobok**. Keď blokáda Apexov zdraží titánovú rudu, titánová tyč na tej istej stanici o deň neskôr zdražie o polovicu toho, a hrudník T3 o ďalší deň o polovicu z toho. Každý krok má čitateľný dôvod: „+15 % vstup: titánová ruda +30 % (blokáda Apex)“. Huty a továrne (role staníc odvodené z `exports`) spotrebúvajú medziprodukty; keď im chýba ruda, vyrobia menej tyčí a nedostatok sa šíri ďalej („chýba ruda na rafináciu (blokáda Apex)“). Hráč tak vidí, kde sa oplatí rudu spracovať a predať tyče namiesto surovín.
 
@@ -106,6 +106,22 @@ Dôsledok: **nepočítame absolútnu cenu výrobku zo vstupov** (stroj by stál 
 - Medzery v pároch: sledujeme `plutoniumore`, `prisiliteore`, `nocxiumore`, ale nie ich tyče (`plutoniumrod`, `prisilitestar`, `nocxiumbar`); sledujeme `fuprocessor` a `aichip`, ale nie ich vstupy `protocitebar` a `morphiteore`; zbroj potrebuje `leather`, `silk`, `fabric`, ktoré nesledujeme vôbec.
 
 ---
+
+### 2.6 Merania I0 (2026-12-31, `tools/gen_chains.py`, celá správa `prototypes/results/industrial_chains_i0.md`)
+
+| Meranie | Hodnota |
+|---|---|
+| recepty FU / vanilla; vynechané za pixely / refinery | 7 216 / 1 257; 1 546 / 149 |
+| výstupy s kanonickým receptom | 6 652 |
+| sledované položky s hranou (zo 134) | 48 |
+| hĺbka hrán za behu (iba sledované vstupy = dni oneskorenia) | 1: 32, 2: 13, 3: 3 |
+| hĺbka v celom grafe receptov | až 19 (transmutácie a stroje); za behu sa neprejaví |
+| odvodené uzly (strop 3 000, hĺbka ≤ 3, cena ≥ 5 px) | 678 |
+| cykly (z toho so sledovanou položkou v správe) | 65 |
+| hrany so `safe_ratio` < 1,2 | 8 (`battery`, `smallbattery`, `biofuelcannister`, `biofuelcannisteradv`, `graphene`, `nuclearcore`, `precursorbattery`, `syntheticmaterial`) |
+| veľkosť `sb2_chains.config` | ~104 KB |
+
+Limity návrhu nie sú prekročené. **Oprava 2.1 a 5.5:** oblúková aj vysoká pec spotrebujú **2 rudy na 1 tyč** (`fu_furnace_common.lua`, `count = 2`), nie 1 : 1; navyše dávajú iba vedľajšie produkty. Riadok „Spracovanie tu“ preto porovnáva iba kanonický recept, samostatný riadok stroja by bol rovnaký. Cena `root.assetJson` so subpath sa v hre nemerala (odvodené uzly sa za behu začnú čítať až v I3).
 
 ## 3. Treba pridať ďalšie rudy? (odpoveď na otázku autora)
 
@@ -640,6 +656,15 @@ Neskôr (v1.0+) môže reťazec bežať v natívnej simulácii F6 spolu s denný
 
 ## 14. Stav
 
-- **Fáza** (2026-12-31): návrh v1, nič neimplementované; čaká na odpovede autora (sekcia 13) a fázu I0 (generátor a meranie).
-- **Závislosti**: DPS jadro a dostupnosť (hotové), merchant hook a F1 (hotové v PR, in-game neoverené), price history v3 (hotové), denník (hotový). Pred I2 treba re-balans KI-031.
-- **Súvisiace zmeny mimo tohto docu** (pri implementácii): `docs/commodities.md` (nové položky a kategória), `docs/economy-system.md` 2.2 (nový lokálny modifikátor `chain_input`) a 2.5 (výroba závislá od vstupu), `docs/engine-fork.md` (F35–F37, doplní autor), `KNOWN_ISSUES.md` (ak sentinely v hre hlásia drift).
+- **I0 hotové** (2026-12-31): `tools/gen_chains.py` + `tools/test_gen_chains.py`, merania v 2.6.
+- **I1 hotové v kóde** (2026-12-31), in-game neoverené: `sb2_chains` (modifikátory `chain_input` a `chain_cap`, roly, odtlačok), rez výroby v `sb2_supply` (5.4), udalosti `market.chain_shortage(_end)(_wide)`, +10 položiek a kategória `crafting_material`, v termináli prepínač „Reťazec / Dôvody“ v detaile Trhu.
+- **Odchýlky od návrhu:**
+  1. Rozsah I1 zahŕňa aj roly, rez výroby, udalosti a kategóriu `crafting_material` (v sekcii 11 boli v I2).
+  2. `category_chains` bez riadku `crafting_material ← food`: odber jedla v simulácii zvyšoval hlad frakcií a straty konvojov.
+  3. `draw` 0,01 / 0,008 / 0,004 / 0,004 (návrh 0,05 / 0,04 / 0,02 / 0,02): zotavenie dostupnosti násobí ustálený odber 5×. Nový parameter `supply.full` 0,55, `supply.low` 0,25 (návrh: plná výroba iba pri 1,0 znamenal rez na 30–50 % dní staníc).
+  4. Strop: `M_o ≤ M_in_w × max(1, safe_ratio × guard)` (návrh `max(1, safe_ratio) × guard` by pri tesných receptoch orezával aj neutrálnu cenu).
+  5. Suroviny (kategória `ore`) nikdy nemajú vstupy (`generator.raw_categories`), inak by cykly strojov zrušili hrany ruda → tyč.
+  6. Blok Reťazec nie je pod dôvodmi, ale za prepínačom (v detaile nie je miesto na oboje); odvodený hotový výrobok v ňom zatiaľ nie je (I3).
+  7. Texty dôvodu vstupu sú v kľúčoch `chain.reason` / `chain.reasonCause`; `reason.chain_input` je iba krátky názov.
+- **Balans** (`sb2_balance_test.lua`, 4 galaxie × 60 dní, 8 a 30 staníc): podiel dvojíc stanica × kategória pod 0,35 priemer 4,2 % / 3,5 %, najhoršie 8,9 % / 4,3 % (pred zmenou 3,1 % / 3,75 %, najhoršie 10,4 % / 5,0 %); rez výroby pod 50 % na 8,6 % / 4,5 % dní staníc; straty konvojov 7,9 % / 8,0 % (pred zmenou 3,3 % / 7,4 %, hranica testu 8 % je tesná).
+- **Ďalej:** I2 (materializácia podľa roly, zvyšných ~51 položiek, tlačidlo filtra), I3 (odvodené uzly v merchant hooku). `KI-031`: hranicu 5 % zo sekcie 5.4 nespĺňala ani ekonomika pred reťazcami, test drží 20 %.

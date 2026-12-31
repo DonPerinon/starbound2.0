@@ -68,7 +68,7 @@ DPS neprepočítava každú cenu každý tick. Cena sa prepočíta v jednom z tr
 
 Cena pre konkrétny item v konkrétnom markete sa skladá z reťazca modifikátorov, kategorizovaných do troch vrstiev:
 
-1. **Local layer** (per-market) – `local_supply_demand_ratio`, `daily_player_pressure`, `station_specialization_bonus`.
+1. **Local layer** (per-market) – `local_supply_demand_ratio`, `daily_player_pressure`, `station_specialization_bonus`, `chain_input` a `chain_cap` (výrobné reťazce: zmena ceny vstupu receptu FU na tej istej stanici s útlmom a jednodenným oneskorením, strop proti zneužitiu; `docs/industrial-chains.md` 5.1, 8.4).
 2. **Regional layer** (per-system / per-region) – `trade_flow_modifier` (z abstraktných konvojov), `regional_event_modifier` (blokáda, vojna v systéme).
 3. **Global layer** (universe-level) – `faction_global_modifier` (napr. Floran globálny hladomor), `seasonal_modifier` (rezervované pre v0.5+).
 
@@ -97,6 +97,8 @@ Frakčná AI je v v0.1 **read-only** vzhľadom na economy state. Číta agregova
 ### 2.5 Dostupnosť (`availability`): nedostatok a prebytok
 
 Jeden signál na stanicu a ekonomickú kategóriu: **1.0 = normál, < 1 = nedostatok, > 1 = prebytok** (`sb2_supply`, config `mod/configs/sb2_supply.config`, schema 1). Rovnaký význam čítajú snapshot (`category_snapshot`), trade flow (`demand = 1 − availability`), denník (`market.shortage` < 0,35, `market.surplus` > 1,65) a FIS (`food_availability = availability / 2`). Uložené pole `local_modifiers.supply_demand` je iba **cenový multiplikátor** odvodený zo signálu (> 1 = drahšie = nedostatok): `clamp(1 + price_slope × (1 − availability), price_min_factor, price_max_factor)`. UI dôvod ceny je `reason.shortage` / `reason.surplus`.
+
+**Výroba závislá od vstupu (od 2026-12-31, `docs/industrial-chains.md` 5.4):** stanica, ktorá exportuje kategóriu s kategóriovým vstupom (`sb2_chains_rules.config` `category_chains`), vyrobí pri nedostatku vstupu menej (najmenej `floor`) a časť vstupu spotrebuje (`draw`).
 
 **Kto signál posúva** (universe host, raz za ekonomický deň, pre **každú** známu stanicu vrátane nenačítaných, v `universeDay` po scheduleri a pred FIS):
 
