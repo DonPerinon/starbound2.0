@@ -36,7 +36,7 @@ local previous_init = init
 function init(...)
   -- hracov obchod -> trh stanice (docs/player-trade-loop.md 4.1); chyba iba zaloguje, objekt ide dalej
   local tok, terr = pcall(sb2_merchant_glue.engineInstallTrade)
-  if not tok then sb.logError("[SB2_TRADE] object: trade handlers failed to install: " .. tostring(terr)) end
+  if not tok then sb.logError((("[SB2_TRADE] object: trade handlers failed to install: " .. tostring(terr)):gsub("%%", "%%%%"))) end
   if type(previous_init) == "function" then return previous_init(...) end
 end
 
@@ -56,7 +56,7 @@ function onInteraction(args)
   if action == nil then
     local ok, base = pcall(baseAction)
     if not ok then
-      sb.logError("[SB2_MERCHANT] object: cannot read interactData, opening FU config: " .. tostring(base))
+      sb.logError((("[SB2_MERCHANT] object: cannot read interactData, opening FU config: " .. tostring(base)):gsub("%%", "%%%%")))
       return nil
     end
     action = base
@@ -72,7 +72,7 @@ function onInteraction(args)
     return { action[1], provider:decorate(action[2], "object", name, source) }
   end)
   if not ok then
-    sb.logError("[SB2_MERCHANT] object hook failed, opening FU config: " .. tostring(result))
+    sb.logError((("[SB2_MERCHANT] object hook failed, opening FU config: " .. tostring(result)):gsub("%%", "%%%%")))
     return action
   end
   return result or action

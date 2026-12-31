@@ -31,7 +31,7 @@ function init()
     sb2_bounty_client.init()
     sb2_bounty_client.scan(true)
   end)
-  if not sok then sb.logWarn("[SB2_BOUNTY] board: early scan failed: " .. tostring(serr)) end
+  if not sok then sb.logWarn((("[SB2_BOUNTY] board: early scan failed: " .. tostring(serr)):gsub("%%", "%%%%"))) end
   if sb2_orig_init then sb2_orig_init() end
   local ok, err = pcall(function()
     sb2_i18n.load(nil)
@@ -40,7 +40,7 @@ function init()
       sb2_board.promise = universe.sendServerUniverseMessage(sb2_host_protocol.UMSG.bountyOffers)
     end
   end)
-  if not ok then sb.logWarn("[SB2_BOUNTY] board: button setup failed: " .. tostring(err)) end
+  if not ok then sb.logWarn((("[SB2_BOUNTY] board: button setup failed: " .. tostring(err)):gsub("%%", "%%%%"))) end
 end
 
 function update(dt)
@@ -52,7 +52,7 @@ function update(dt)
       local r = p:succeeded() and p:result() or nil
       if type(r) == "table" and r.ok == true then _setCaption(#r.offers) end
     end)
-    if not ok then sb.logWarn("[SB2_BOUNTY] board: offers reply failed: " .. tostring(err)) end
+    if not ok then sb.logWarn((("[SB2_BOUNTY] board: offers reply failed: " .. tostring(err)):gsub("%%", "%%%%"))) end
   end
 end
 
@@ -63,5 +63,5 @@ function sb2OpenContracts()
     if type(player.interact) ~= "function" then error("player.interact is not available") end
     player.interact("ScriptPane", "/interface/scripted/sb2_bounty_contracts/sb2_bounty_contracts.config", pane.sourceEntity())
   end)
-  if not ok then sb.logWarn("[SB2_BOUNTY] board: cannot open the contracts pane: " .. tostring(err)) end
+  if not ok then sb.logWarn((("[SB2_BOUNTY] board: cannot open the contracts pane: " .. tostring(err)):gsub("%%", "%%%%"))) end
 end

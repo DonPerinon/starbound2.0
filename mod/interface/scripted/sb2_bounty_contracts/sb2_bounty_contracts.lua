@@ -157,7 +157,7 @@ function init()
   ui.cfg = config.getParameter("sb2")
   local ok, cfg = pcall(sb2_bounty_config.load)
   if not ok then
-    sb.logError("[SB2_BOUNTY] pane: bounty config invalid: " .. tostring(cfg))
+    sb.logError((("[SB2_BOUNTY] pane: bounty config invalid: " .. tostring(cfg)):gsub("%%", "%%%%")))
     _status(T("bounty.error.unavailable"))
     return
   end
@@ -192,7 +192,7 @@ function update(dt)
   if ui.gen ~= nil then
     local ok, done, err = coroutine.resume(ui.gen.co)
     if not ok then
-      sb.logError("[SB2_BOUNTY] pane: contract build failed: " .. tostring(done))
+      sb.logError((("[SB2_BOUNTY] pane: contract build failed: " .. tostring(done)):gsub("%%", "%%%%")))
       ui.gen = nil
       _status(T("bounty.pane.failed"))
       _render()
@@ -207,7 +207,7 @@ function update(dt)
         player.startQuest(arc, player.serverUuid())
       end)
       if sok then _status(T("bounty.pane.started")) else
-        sb.logError("[SB2_BOUNTY] pane: cannot start the contract quest: " .. tostring(serr))
+        sb.logError((("[SB2_BOUNTY] pane: cannot start the contract quest: " .. tostring(serr)):gsub("%%", "%%%%")))
         _status(T("bounty.pane.failed"))
       end
       _render()

@@ -77,7 +77,7 @@ function sb2_fu_check.assertPresent(existsFn, cfg)
       parts[i] = m.id .. (m.hint ~= "" and (" (" .. m.hint .. ")") or "")
     end
     local msg = "[SB2] FATAL: missing hard dependency: " .. table.concat(parts, "; ")
-    if type(sb) == "table" and type(sb.logError) == "function" then sb.logError(msg) end
+    if type(sb) == "table" and type(sb.logError) == "function" then sb.logError(((msg):gsub("%%", "%%%%"))) end
     error(msg)
   end
   checked = true

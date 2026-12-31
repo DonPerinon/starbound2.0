@@ -24,7 +24,7 @@ local sb2_boss_marker = {}
 function init()
   local ok, cfg = pcall(sb2_boss_config.load)
   if not ok then
-    sb.logError("[SB2_BOSS] marker: sb2_bosses.config invalid, marker cannot be removed remotely: " .. tostring(cfg))
+    sb.logError((("[SB2_BOSS] marker: sb2_bosses.config invalid, marker cannot be removed remotely: " .. tostring(cfg)):gsub("%%", "%%%%")))
     return
   end
   message.setHandler(cfg.encounter.marker_die_message, function()

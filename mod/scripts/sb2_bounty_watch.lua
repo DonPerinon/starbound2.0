@@ -37,10 +37,10 @@ end
 function init()
   local ok, res = pcall(sb2_bounty_client.init)
   if not ok then
-    sb.logError("[SB2_BOUNTY] watcher init failed: " .. tostring(res))
+    sb.logError((("[SB2_BOUNTY] watcher init failed: " .. tostring(res)):gsub("%%", "%%%%")))
     return
   end
-  if res then sb.logInfo("[SB2_BOUNTY] watcher running") else sb.logInfo("[SB2_BOUNTY] watcher off: " .. tostring(sb2_bounty_client.disabledReason())) end
+  if res then sb.logInfo((("[SB2_BOUNTY] watcher running"):gsub("%%", "%%%%"))) else sb.logInfo((("[SB2_BOUNTY] watcher off: " .. tostring(sb2_bounty_client.disabledReason())):gsub("%%", "%%%%"))) end
 end
 
 -- Engine callback
@@ -51,7 +51,7 @@ function update(dt)
   local sok, serr = pcall(sb2_bounty_client.sendStep, dt, _notifyAlreadyResolved)
   if not sok then
     failures = failures + 1
-    sb.logWarn("[SB2_BOUNTY] send step failed: " .. tostring(serr))
+    sb.logWarn((("[SB2_BOUNTY] send step failed: " .. tostring(serr)):gsub("%%", "%%%%")))
   end
   acc = acc + dt
   if acc < cfg.watch.poll_interval_seconds then return end
@@ -59,10 +59,10 @@ function update(dt)
   local ok, err = pcall(sb2_bounty_client.scan)
   if not ok then
     failures = failures + 1
-    sb.logWarn("[SB2_BOUNTY] scan failed: " .. tostring(err))
+    sb.logWarn((("[SB2_BOUNTY] scan failed: " .. tostring(err)):gsub("%%", "%%%%")))
   end
   if failures >= MAX_FAILURES then
-    sb.logError("[SB2_BOUNTY] watcher switched off for this session after " .. failures .. " failures")
+    sb.logError((("[SB2_BOUNTY] watcher switched off for this session after " .. failures .. " failures"):gsub("%%", "%%%%")))
     sb2_bounty_client.reset()
     cfg = nil
     failures = 0

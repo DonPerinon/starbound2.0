@@ -37,7 +37,7 @@ end
 function sb2_merchant_npc.install()
   if type(interact) ~= "function" then
     if type(sb) == "table" and type(sb.logWarn) == "function" then
-      sb.logWarn("[SB2_MERCHANT] npc: global interact() not found, merchant hook not installed")
+      sb.logWarn((("[SB2_MERCHANT] npc: global interact() not found, merchant hook not installed"):gsub("%%", "%%%%")))
     end
     return false
   end
@@ -45,7 +45,7 @@ function sb2_merchant_npc.install()
   sb2_merchant_npc.installed = true
   -- hracov obchod -> trh stanice (docs/player-trade-loop.md 4.1); chyba iba zaloguje, obchodnik ide dalej
   local tok, terr = pcall(sb2_merchant_glue.engineInstallTrade)
-  if not tok then sb.logError("[SB2_TRADE] npc: trade handlers failed to install: " .. tostring(terr)) end
+  if not tok then sb.logError((("[SB2_TRADE] npc: trade handlers failed to install: " .. tostring(terr)):gsub("%%", "%%%%"))) end
   local original = interact
   function interact(args)
     local action = original(args)
@@ -59,7 +59,7 @@ function sb2_merchant_npc.install()
           action = { action[1], provider:decorate(action[2], "npc", npc_type, source) }
         end
       end)
-      if not ok then sb.logError("[SB2_MERCHANT] npc hook failed, opening FU config: " .. tostring(err)) end
+      if not ok then sb.logError((("[SB2_MERCHANT] npc hook failed, opening FU config: " .. tostring(err)):gsub("%%", "%%%%"))) end
     end
     return action
   end

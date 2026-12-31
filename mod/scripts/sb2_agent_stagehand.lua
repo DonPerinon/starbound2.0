@@ -36,9 +36,9 @@ local host_cfg, day_ctx, trade_cfg = nil, nil, nil
 
 -- Internal
 local function _log(msg, level)
-  if level == "error" then sb.logError("[SB2_AGENT] " .. msg)
-  elseif level == "warn" then sb.logWarn("[SB2_AGENT] " .. msg)
-  else sb.logInfo("[SB2_AGENT] " .. msg) end
+  if level == "error" then sb.logError((("[SB2_AGENT] " .. msg):gsub("%%", "%%%%")))
+  elseif level == "warn" then sb.logWarn((("[SB2_AGENT] " .. msg):gsub("%%", "%%%%")))
+  else sb.logInfo((("[SB2_AGENT] " .. msg):gsub("%%", "%%%%"))) end
 end
 
 -- Internal: id sveta ako v sb2_market (world.id() iba OSB; inak generovane id vo world property)

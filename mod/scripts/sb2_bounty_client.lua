@@ -41,9 +41,9 @@ local next_check = 0        -- cas (s), do ktoreho sendStep property vobec necit
 -- Internal
 local function _log(msg, level)
   if type(sb) ~= "table" then return end
-  if level == "error" and sb.logError then sb.logError("[SB2_BOUNTY] " .. msg)
-  elseif level == "warn" and sb.logWarn then sb.logWarn("[SB2_BOUNTY] " .. msg)
-  elseif sb.logInfo then sb.logInfo("[SB2_BOUNTY] " .. msg) end
+  if level == "error" and sb.logError then sb.logError((("[SB2_BOUNTY] " .. msg):gsub("%%", "%%%%")))
+  elseif level == "warn" and sb.logWarn then sb.logWarn((("[SB2_BOUNTY] " .. msg):gsub("%%", "%%%%")))
+  elseif sb.logInfo then sb.logInfo((("[SB2_BOUNTY] " .. msg):gsub("%%", "%%%%"))) end
 end
 
 -- Internal: vanilla assety, na ktorych integracia stoji (docs 7: chybajuce = jasna sprava, nespusti sa)

@@ -29,8 +29,8 @@ local current = nil     -- { args, promise, stage = "host"|"universe", t }
 -- Internal
 local function _log(msg, level)
   if type(sb) ~= "table" then return end
-  if level == "warn" and type(sb.logWarn) == "function" then sb.logWarn("[SB2_AUTO_STATION] " .. msg)
-  elseif type(sb.logInfo) == "function" then sb.logInfo("[SB2_AUTO_STATION] " .. msg) end
+  if level == "warn" and type(sb.logWarn) == "function" then sb.logWarn((("[SB2_AUTO_STATION] " .. msg):gsub("%%", "%%%%")))
+  elseif type(sb.logInfo) == "function" then sb.logInfo((("[SB2_AUTO_STATION] " .. msg):gsub("%%", "%%%%"))) end
 end
 
 -- Internal: svetove suradnice systemu (ako pane terminalu), nil ak API nie je

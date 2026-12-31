@@ -43,9 +43,9 @@ local despawning = false  -- boss sa odstranuje (monsterdespawn = health 0 = smr
 
 -- Internal
 local function _log(msg, level)
-  if level == "error" then sb.logError("[SB2_BOSS] " .. msg)
-  elseif level == "warn" then sb.logWarn("[SB2_BOSS] " .. msg)
-  else sb.logInfo("[SB2_BOSS] " .. msg) end
+  if level == "error" then sb.logError((("[SB2_BOSS] " .. msg):gsub("%%", "%%%%")))
+  elseif level == "warn" then sb.logWarn((("[SB2_BOSS] " .. msg):gsub("%%", "%%%%")))
+  else sb.logInfo((("[SB2_BOSS] " .. msg):gsub("%%", "%%%%"))) end
 end
 
 -- Internal: hraci v kruhu (entity ids)

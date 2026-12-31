@@ -38,9 +38,9 @@ local FALLBACK_CFG = { limits = { language_wait_seconds = 3 }, messages = { radi
 
 -- Internal
 local function _log(msg, level)
-  if level == "error" then sb.logError("[SB2_BOSS] " .. msg)
-  elseif level == "warn" then sb.logWarn("[SB2_BOSS] " .. msg)
-  else sb.logInfo("[SB2_BOSS] " .. msg) end
+  if level == "error" then sb.logError((("[SB2_BOSS] " .. msg):gsub("%%", "%%%%")))
+  elseif level == "warn" then sb.logWarn((("[SB2_BOSS] " .. msg):gsub("%%", "%%%%")))
+  else sb.logInfo((("[SB2_BOSS] " .. msg):gsub("%%", "%%%%"))) end
 end
 
 -- Internal: stabilne id sveta (world.id() ma iba OpenStarbound; inak generovane id vo world property, ako sb2_market)

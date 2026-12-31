@@ -32,7 +32,7 @@ local warned = {}         -- kluc -> true (warn iba raz)
 
 local function warn(msg)
   if type(sb) == "table" and sb.logWarn then
-    sb.logWarn("[SB2_I18N] " .. msg)
+    sb.logWarn((("[SB2_I18N] " .. msg):gsub("%%", "%%%%")))
   end
 end
 

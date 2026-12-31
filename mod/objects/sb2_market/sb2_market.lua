@@ -27,9 +27,9 @@ local TAGS_CONFIG = "/configs/sb2_economy_tags.config"
 local FACTIONS_CONFIG = "/configs/sb2_factions.config"
 
 local function log(msg, level)
-  if level == "error" then sb.logError("[SB2_MARKET] " .. msg)
-  elseif level == "warn" then sb.logWarn("[SB2_MARKET] " .. msg)
-  else sb.logInfo("[SB2_MARKET] " .. msg) end
+  if level == "error" then sb.logError((("[SB2_MARKET] " .. msg):gsub("%%", "%%%%")))
+  elseif level == "warn" then sb.logWarn((("[SB2_MARKET] " .. msg):gsub("%%", "%%%%")))
+  else sb.logInfo((("[SB2_MARKET] " .. msg):gsub("%%", "%%%%"))) end
 end
 
 local host_cfg = nil      -- sb2_host.config (lazy, cache)
@@ -230,13 +230,27 @@ function init()
   -- id berieme iba ak ho nema iny entity (stagehand z sb2_auto_station alebo iny terminal). Inak ostane
   -- terminal iba UI nad tym istym trhom (world property), agentom je ten druhy entity.
   local uid = _hostCfg().agent_unique_id
-  local holder = 0
-  if type(world.loadUniqueEntity) == "function" then
-    local lok, eid = pcall(world.loadUniqueEntity, uid)
-    if lok and type(eid) == "number" then holder = eid end
+  -- POZOR: ziadne world.loadUniqueEntity v init. Init bezi pocas nacitania sektora a loadUniqueEntity by
+  -- nacital sektor druheho drzitela, ktoreho init zase nacita tento (LuaRecursionLimitReached v hre 2026-12-31).
+  -- findUniqueEntity na serveri iba pozrie do indexu ulozenych entit, nic nenacitava.
+  local own = nil
+  if type(object.uniqueId) == "function" then
+    local ook, cur = pcall(object.uniqueId)
+    if ook then own = cur end
   end
-  if holder ~= 0 and holder ~= entity.id() then
-    log("station agent id already held by entity " .. tostring(holder) .. ", terminal stays UI-only", "info")
+  local held = false
+  if own ~= uid and type(world.findUniqueEntity) == "function" then
+    local fok, promise = pcall(world.findUniqueEntity, uid)
+    if fok and promise ~= nil then
+      local dok, done = pcall(promise.finished, promise)
+      local sok, good = pcall(promise.succeeded, promise)
+      held = dok and done and sok and good and true or false
+    end
+  end
+  if own == uid then
+    -- id prisiel z ulozeneho sveta, ponechat
+  elseif held then
+    log("station agent id already held by another entity, terminal stays UI-only", "info")
   else
     local uok, uerr = pcall(object.setUniqueId, uid)
     if not uok then log("setUniqueId failed: " .. tostring(uerr), "warn") end

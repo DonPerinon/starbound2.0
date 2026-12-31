@@ -56,9 +56,9 @@ local mirror_promise = nil
 local boss_outbox, boss_promise = nil, nil  -- reporty o zabitych bossoch -> sb2.universe.bossReport (docs/bosses.md 11.4)
 
 local function log(msg, level)
-  if level == "error" then sb.logError(msg)
-  elseif level == "warn" then sb.logWarn(msg)
-  else sb.logInfo(msg) end
+  if level == "error" then sb.logError(((msg):gsub("%%", "%%%%")))
+  elseif level == "warn" then sb.logWarn(((msg):gsub("%%", "%%%%")))
+  else sb.logInfo(((msg):gsub("%%", "%%%%"))) end
 end
 
 -- Internal: identita aktualneho sveta (zmena = novy hello)

@@ -85,7 +85,7 @@ local view_shown = {}       -- widgety aktualnej zalozky / rezimu (z applyViewVi
 local market_empty_key = "market.loading"  -- poznamka prazdneho trhu (loading / noState / error)
 
 local function log(msg)
-  sb.logInfo("[SB2_MARKET_PANE] " .. msg)
+  sb.logInfo((("[SB2_MARKET_PANE] " .. msg):gsub("%%", "%%%%")))
 end
 
 local function setText(name, text)

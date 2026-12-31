@@ -40,11 +40,11 @@ function update(dt)
     sb2_bounty_client.init()
     local status = sb2_bounty_client.queueContract(params.offer_id, quest.questId())
     if status == nil then
-      sb.logWarn("[SB2_BOUNTY] contract " .. params.offer_id .. " paid, but the report could not be queued: " .. tostring(sb2_bounty_client.disabledReason()))
+      sb.logWarn((("[SB2_BOUNTY] contract " .. params.offer_id .. " paid, but the report could not be queued: " .. tostring(sb2_bounty_client.disabledReason())):gsub("%%", "%%%%")))
     end
     sb2_i18n.load(nil)
     _say(sb2_i18n.t("bounty.quest.paid", money, credits))
   end)
-  if not ok then sb.logError("[SB2_BOUNTY] contract payout failed: " .. tostring(err)) end
+  if not ok then sb.logError((("[SB2_BOUNTY] contract payout failed: " .. tostring(err)):gsub("%%", "%%%%"))) end
   quest.complete()
 end
