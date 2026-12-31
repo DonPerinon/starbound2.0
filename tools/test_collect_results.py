@@ -238,6 +238,36 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(r2.returncode, 0, r2.stderr)
         self.assertEqual(len([n for n in os.listdir(out) if n.endswith(".json")]), 2)
 
+    def test_q1d_osb_mod_storage(self):
+        tag = "[SB2_TEST_Q1D] "
+        full = [info(tag + m) for m in [
+            "AVAILABLE: yes", "STAGE 0 on world world_a", "WRITE: PASS (marker world=world_a)",
+            "1024 KB -> write: OK | read: OK | integrity: PASS",
+            "4200 KB -> write: FAIL (would exceed) | read: N/A | integrity: N/A",
+            "LIMIT: between 4090 KB and 4200 KB (last ok 4090 KB, first fail 4200 KB)",
+            "AVAILABLE: yes", "SCOPE: SHARED (marker from world world_a read on world world_b)",
+            "AVAILABLE: yes", "RESTART_DETECTED: yes",
+            "RELOAD: CONFIRMED (marker present, 1 MB value intact)", "CLEANUP: removed=4 failed=0"]]
+        st = steps_by_id(analyze(full, self.tmp))
+        for sid in ("q1d.available", "q1d.write", "q1d.limit", "q1d.scope", "q1d.reload", "q1d.cleanup"):
+            self.assertEqual(st[sid]["status"], "PASS", "%s: %s" % (sid, st[sid]["finding"]))
+        self.assertIn("4090", st["q1d.limit"]["finding"])
+
+        st = steps_by_id(analyze([info(tag + "AVAILABLE: no (vanilla engine, root.setModStorage missing)")], self.tmp))
+        self.assertEqual(st["q1d.available"]["status"], "NEEDS REVIEW")
+        self.assertNotIn("q1d.scope", st)
+
+        st = steps_by_id(analyze([info(tag + m) for m in [
+            "AVAILABLE: yes", "WRITE: PASS", "LIMIT: between 100 KB and 512 KB (last ok 100 KB, first fail 512 KB)",
+            "SCOPE: NOT_SHARED (marker missing on world world_b)", "RESTART_DETECTED: probably not",
+            "RELOAD: CONFIRMED (marker present, 1 MB value intact)"]], self.tmp))
+        self.assertEqual(st["q1d.limit"]["status"], "FAIL")
+        self.assertEqual(st["q1d.scope"]["status"], "FAIL")
+        self.assertEqual(st["q1d.reload"]["status"], "NEEDS REVIEW")
+        self.assertEqual(st["q1d.cleanup"]["status"], "NOT RUN")
+
+        st = steps_by_id(analyze([info(tag + "AVAILABLE: yes"), info(tag + "RELOAD: LOST (marker missing, 1 MB value missing or changed)")], self.tmp))
+        self.assertEqual(st["q1d.reload"]["status"], "FAIL")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -10,6 +10,7 @@ local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011)
 local MODULES = {
   sb2TestWorldProperty = "/scripts/sb2_test_world_property.lua",
   sb2TestAtomicWrite = "/scripts/sb2_test_atomic_write.lua",
+  sb2TestModStorage = "/scripts/sb2_test_mod_storage.lua",
 }
 
 local function run(tbl_name, fn_name)

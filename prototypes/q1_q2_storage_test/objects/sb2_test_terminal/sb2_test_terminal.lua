@@ -146,3 +146,10 @@ function button8()
   sb.logInfo("[SB2_TERMINAL] button8: cleanup done. " .. summary)
   _setStatus("Status: Cleanup done. " .. summary)
 end
+
+-- PUBLIC CALLBACK: Q1d – OpenStarbound mod storage (3 stages: world A, world B, after restart)
+function button9()
+  _setStatus("Status: Q1d OSB mod storage...")
+  local result = _callGlobal("sb2TestModStorage", "runQ1d")
+  _setStatus("Status: Q1d step sent -> " .. result .. " (next step in log)")
+end
