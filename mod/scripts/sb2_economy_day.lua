@@ -32,6 +32,7 @@ local sb2_faction_rules = sb2_load("sb2_faction_rules")
 local sb2_trade_flow = sb2_load("sb2_trade_flow")
 local sb2_economy_clock = sb2_load("sb2_economy_clock")
 local sb2_supply = sb2_load("sb2_supply")
+local sb2_chains = sb2_load("sb2_chains")
 local sb2_convoy_risk = sb2_load("sb2_convoy_risk")
 
 local sb2_economy_day = {}
@@ -84,6 +85,8 @@ function sb2_economy_day.buildContext(overrides)
     -- prahy `result.notable` (Galaxy Event Log, docs/event-log.md): pocita ich krok stanice
     notable_cfg = sb2_config.load("/configs/sb2_event_log.config").thresholds,
     supply_cfg = sb2_supply.config(),
+    -- design rules of industrial chains (universe side: production cut; a bad file is an error)
+    chain_rules = sb2_chains.rules(),
   }
   for k, v in pairs(overrides or {}) do ctx[k] = v end
   -- chybny sb2_escort.config vypne riziko aj straty (hlasna chyba), ekonomika bezi dalej
@@ -485,6 +488,9 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     trade_events = _convoyReasons(universe, _eventsByEid(universe.station_inbox[station_id], trade_eids)),
     hook_events = _eventsByEid(universe.station_event_inbox[station_id], hook_eids),
     faction_mods = mods, supply = rec.availability and sb2_util.deepCopy(rec.availability) or nil, ack_outbound = universe.outbound_acked[station_id] or 0, resumed = pend ~= nil,
+    chain = { exports = rec.exports and sb2_util.deepCopy(rec.exports) or nil,
+      cut = rec.chain_cut and sb2_util.deepCopy(rec.chain_cut) or nil,
+      cause = rec.chain_cause and sb2_util.deepCopy(rec.chain_cause) or nil },
   }
 end
 
@@ -559,7 +565,14 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   if market_state.day_index < day then out.turnover = _turnover(market_state) end
   local before = (ctx.notable_cfg ~= nil and not duplicate and market_state.day_index < day)
     and _priceSnapshot(market_state) or nil
+  -- industrial chains: yesterday's input factors, read BEFORE the day advances (one day of lag per step)
+  local chains = ctx.chains or sb2_chains.runtime()
+  local chain_prev = market_state.day_index < day and sb2_chains.snapshot(market_state, chains, ctx.ecfg) or nil
   out.days_advanced = sb2_market_state.advanceTo(market_state, day, ctx.ecfg, delivery.world_seed)
+  if delivery.chain ~= nil then
+    -- value, not increment: a repeated delivery is harmless
+    market_state.chain_station = sb2_util.deepCopy(delivery.chain)
+  end
   sb2_supply.setBase(market_state, delivery.supply)  -- hodnota, nie prirastok: opakovanie je neskodne
   if not duplicate then
     for i = 1, #trade do sb2_market_state.queueEvent(market_state, trade[i]) end
@@ -579,6 +592,12 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
   sb2_market_state.applyPendingEvents(market_state, day)
   sb2_market_state.recomputeAll(market_state, ctx.ecfg)
+  local function recompute(name) sb2_market_state.recomputeItem(market_state, name, ctx.ecfg) end
+  if chain_prev ~= nil then
+    sb2_chains.apply(market_state, chains, ctx.ecfg, chain_prev, recompute)
+  elseif not chains.active then
+    for _, name in ipairs(sb2_chains.clear(market_state)) do recompute(name) end
+  end
   sb2_market_state.recordHistory(market_state)
   if delivery.delivery_id ~= nil and not duplicate then
     local pruned = sb2_market_state.markDelivered(market_state, delivery.delivery_id, ctx.day_cfg.delivered_ids_max)

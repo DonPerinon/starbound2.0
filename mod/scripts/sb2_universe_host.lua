@@ -965,7 +965,7 @@ local function engineInit()
           limits = limits, mode = mode, log = engineLog })
         elog:open(uid)  -- zlyhanie = disabled (hlasny error); emitter ostava, panel dostane disabled = true
         return sb2_event_emit.new({ log = elog, cfg = ecfg, factions = ctx.factions, tfcfg = ctx.tfcfg,
-          food_category = ctx.day_cfg.food_category, pressure = pressure })
+          food_category = ctx.day_cfg.food_category, pressure = pressure, chain_rules = ctx.chain_rules })
       end,
       make_bounty = function(get_log)
         local bcfg = sb2_bounty_config.load()

@@ -1,5 +1,7 @@
 # Sledované komodity (v0.1 rozšírenie)
 
+Stav: 2026-12-31: výrobné reťazce I1 (`docs/industrial-chains.md` 3.5) pridali 10 položiek (spolu 134) a kategóriu `crafting_material` (kategória s `ref_price` 40; kým nepríde I2, má iba 4 položky). Nové: `protociteore`, `morphiteore` (ore); `protocitebar`, `plutoniumrod`, `prisilitestar`, `nocxiumbar` (refined_metal); `leather`, `silk`, `fabric`, `lead` (crafting_material). Uložené trhy stanice dostanú nové položky pri najbližšej dodávke (`sb2_station_agent.ensureTracked`), uložené `exports` sa nemenia.
+
 Stav: 2026-12-13. Rozširuje `item_overrides` v `mod/configs/sb2_economy_tags.config` z 3 na 124 položiek (design: `docs/economy-system.md` 4.3, kalibrácia baseline 4.3 "Kalibrácia"). Žiadna nová kategória, žiadna zmena FU cien.
 
 ## 1. Ako to vzniká
@@ -23,12 +25,13 @@ Explicitné baseline: `liquidwater` 600 (pôvodná hodnota), `coalore` 300, `liq
 
 | Kategória | Počet | Obsah |
 |---|---|---|
-| ore | 25 | rudy a minerály (železo..solarium, urán, plutónium, prisilit, nocxium, diamant, FU soli, uhlík) + legacy `corefragment` |
-| refined_metal | 17 | pláty/tyče (meď..durasteel), rafinované aegisalt/ferozium/violium, solariumstar, uránová tyč, morphit, grafén, kremík, plast, sklo |
+| ore | 27 | rudy a minerály (železo..solarium, urán, plutónium, prisilit, nocxium, diamant, FU soli, uhlík) + legacy `corefragment` |
+| refined_metal | 21 | pláty/tyče (meď..durasteel), rafinované aegisalt/ferozium/violium, solariumstar, uránová tyč, morphit, grafén, kremík, plast, sklo |
 | fuel | 15 | kvapalné palivá a oleje, tuhé palivo, mech palivo, biofuel, katalyzátor, vodík, hélium-3, radiény |
 | food | 28 | voda, mlieko, vajcia, chlieb, obilniny, zelenina, ovocie, surové mäso, nápoje |
 | medicine | 13 | obväzy, medkity 1-3, stimy, masť, antidotum, nanowrap, spray na popáleniny |
 | advanced_component | 26 | batérie, čipy, procesory, cievky, jadrá (power/nuclear/particle/plasma/hydrogen), precursor diely |
+| crafting_material | 4 | koža, hodváb, látka, olovo (filter v termináli nemá vlastné tlačidlo, sú pod „všetko“) |
 
 Stavebné materiály (kamenné bloky, drevo): vynechané, `.matitem` bloky majú cenu 0 a design nemá pre ne kategóriu. Sklo a plast idú ako `refined_metal` (rafinovaný priemyselný materiál); samostatná kategória by potrebovala schválenie architekta. Ďalšie jedlo (hotové jedlá, ovocie) je vynechané kvôli veľkosti stavu (sekcia 4).
 

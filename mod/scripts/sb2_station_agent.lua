@@ -69,6 +69,24 @@ function sb2_station_agent.newStationState(env, day)
   return state
 end
 
+-- Public API (stable): items tracked since the state was created (new commodities) are added with their
+-- defaults; nothing existing is touched. Returns the number of added items.
+function sb2_station_agent.ensureTracked(env, state)
+  local ctx, added = env.ctx, 0
+  local names = sb2_util.sortedKeys(ctx.tags.item_overrides)
+  for i = 1, #names do
+    local name = names[i]
+    if state.items[name] == nil then
+      local params = sb2_economy_tags.getItemParams(name, ctx.tags.item_overrides[name].category, ctx.tags, ctx.ecfg)
+      local base = env.base_price and env.base_price(name) or nil
+      if type(base) ~= "number" or base <= 0 then base = env.hcfg.agent_default_base_price end
+      sb2_market_state.ensureItem(state, name, base, params)
+      added = added + 1
+    end
+  end
+  return added
+end
+
 -- Public API (stable)
 -- Sprava sb2.agent.hello. Odpoved { ok, protocol, station_id, uid, has_state, state_ok, market_day, detail }.
 function sb2_station_agent.handleHello(env, args)
@@ -106,6 +124,10 @@ function sb2_station_agent.handleDeliver(env, args)
     if not bok then return { ok = false, reason = "step_failed", detail = "bootstrap: " .. tostring(built) } end
     state, bootstrapped = built, true
     _log(env, "market state created at day " .. args.day .. " (" .. sb2_util.count(state.items) .. " items)")
+  else
+    local aok, added = pcall(sb2_station_agent.ensureTracked, env, state)
+    if not aok then return { ok = false, reason = "step_failed", detail = "new items: " .. tostring(added) } end
+    if added > 0 then _log(env, added .. " newly tracked items added to the market") end
   end
   local sok, result = pcall(sb2_economy_day.stationStepWorld, state, args.delivery, args.day, env.ctx)
   if not sok then

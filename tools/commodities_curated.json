@@ -7,7 +7,8 @@
       "fuel": 10,
       "refined_metal": 40,
       "medicine": 60,
-      "advanced_component": 100
+      "advanced_component": 100,
+      "crafting_material": 40
     },
     "price_exponent": 0.5,
     "min_multiplier": 0.05,
@@ -21,12 +22,13 @@
     }
   },
   "categories": {
-    "ore": ["coalore", "copperore", "ironore", "silverore", "goldore", "tungstenore", "titaniumore", "durasteelore", "aegisaltore", "feroziumore", "violiumore", "solariumore", "uraniumore", "plutoniumore", "prisiliteore", "siviteore", "corefragmentore", "nocxiumore", "diamond", "fu_salt", "fu_carbon", "thanatite", "rekite", "kespar"],
-    "refined_metal": ["copperbar", "ironbar", "silverbar", "goldbar", "tungstenbar", "titaniumbar", "durasteelbar", "refinedaegisalt", "refinedferozium", "refinedviolium", "solariumstar", "uraniumrod", "morphitebar", "graphene", "ff_silicon", "ff_plastic", "glass"],
+    "ore": ["coalore", "copperore", "ironore", "silverore", "goldore", "tungstenore", "titaniumore", "durasteelore", "aegisaltore", "feroziumore", "violiumore", "solariumore", "uraniumore", "plutoniumore", "prisiliteore", "siviteore", "corefragmentore", "nocxiumore", "diamond", "fu_salt", "fu_carbon", "thanatite", "rekite", "kespar", "protociteore", "morphiteore"],
+    "refined_metal": ["copperbar", "ironbar", "silverbar", "goldbar", "tungstenbar", "titaniumbar", "durasteelbar", "refinedaegisalt", "refinedferozium", "refinedviolium", "solariumstar", "uraniumrod", "morphitebar", "graphene", "ff_silicon", "ff_plastic", "glass", "protocitebar", "plutoniumrod", "prisilitestar", "nocxiumbar"],
     "fuel": ["liquidfuel", "liquidoil", "solidfuel", "liquidmechfuel", "unrefinedliquidmechfuel", "biofuelcannister", "biofuelcannisteradv", "fuelcatalyst", "fu_hydrogen", "helium3gasliquid", "pureerchius", "uraniumradien", "plutoniumradien", "thoriumradien", "neptuniumradien"],
     "food": ["liquidwater", "liquidmilk", "bottledwater", "milk", "egg", "cheese", "chocolate", "sugar", "bread", "cannedfood", "soda", "wheat", "rice", "corn", "potato", "tomato", "carrot", "banana", "pineapple", "cocoa", "coffeebeans", "chili", "rawfish", "rawpoultry", "rawribmeat", "rawham", "alienmeat", "tofu"],
     "medicine": ["bandage", "medkit", "medkit2", "medkit3", "salve", "antidote", "bluestim", "greenstim", "redstim", "burnspray", "nanowrap", "bottledhealingwater", "fuhoneysilkbandage"],
-    "advanced_component": ["battery", "smallbattery", "processor", "advcircuit", "cpu", "aichip", "circuitboard", "microchip", "electromagnet", "coil", "cog", "siliconboard", "syntheticmaterial", "phasematter", "teleportercore", "powercore", "nuclearcore", "particlecore", "fuplasmacore", "hydrogencore", "fuprocessor", "funanofibre", "reactormagnet", "magneticshielding", "precursorbattery", "precursorcore"]
+    "advanced_component": ["battery", "smallbattery", "processor", "advcircuit", "cpu", "aichip", "circuitboard", "microchip", "electromagnet", "coil", "cog", "siliconboard", "syntheticmaterial", "phasematter", "teleportercore", "powercore", "nuclearcore", "particlecore", "fuplasmacore", "hydrogencore", "fuprocessor", "funanofibre", "reactormagnet", "magneticshielding", "precursorbattery", "precursorcore"],
+    "crafting_material": ["leather", "silk", "fabric", "lead"]
   },
   "overrides": {
     "liquidwater": {

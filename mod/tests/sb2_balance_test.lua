@@ -26,7 +26,8 @@ local function newLog(cfg)
   local log = elog.new({ backend = mem, types = types, cfg = cfg, limits = util.deepCopy(cfg.own), mode = "own",
     log = function() end, strict = true })
   log:open("u1")
-  return log, emit.new({ log = log, cfg = cfg, factions = ctx.factions, tfcfg = ctx.tfcfg, food_category = "food" })
+  return log, emit.new({ log = log, cfg = cfg, factions = ctx.factions, tfcfg = ctx.tfcfg, food_category = "food",
+    chain_rules = ctx.chain_rules })
 end
 
 local function count(log, kind)
@@ -47,8 +48,14 @@ local function simulate(seed, n)
       exports = tf.assignExports(seed, id, cats, ctx.tfcfg.export_categories_per_station) }, ctx)
   end
   local log, emitter = newLog(ecfg)
+  local chain_events_written, append = 0, log.append
+  log.append = function(self, draft, force)
+    local n = append(self, draft, force)
+    if n ~= nil and string.find(draft.t, "^market%.chain_shortage") then chain_events_written = chain_events_written + 1 end
+    return n
+  end
   local c = ed.buildContext({ event_sink = function(info) emitter:onDay(info) end })
-  local out = { low = {}, longest_peace = 0, lost = 0, risky = 0, convoys = 0, max_day = 0, unexplained = 0, max_p = 0 }
+  local out = { low = {}, longest_peace = 0, lost = 0, risky = 0, cuts = 0, station_days = 0, convoys = 0, max_day = 0, unexplained = 0, max_p = 0 }
   local seen = {}
   local run = {}
   for d = 1, 60 do
@@ -70,6 +77,13 @@ local function simulate(seed, n)
       end
     end
     out.lost = out.lost + today
+    -- industrial chains: share of station-days with a production cut below the event threshold
+    for _, rec in ipairs(universe.known_stations) do
+      out.station_days = out.station_days + 1
+      for _, ratio in pairs(rec.chain_cut or {}) do
+        if ratio < ctx.chain_rules.events.cut_threshold then out.cuts = out.cuts + 1 break end
+      end
+    end
     out.max_day = math.max(out.max_day, today)
     for _, a in pairs(r.actions) do if a.war and not out.war_day then out.war_day = d end end
     for fid, f in pairs(factions.factions) do
@@ -91,22 +105,28 @@ local function simulate(seed, n)
     end
   end
   out.dropped = log.m.stats.dropped_cap
+  out.chain_events = chain_events_written
   return out
 end
 
 for _, n in ipairs({ 8, 30 }) do
   local wars, lows, worst, dropped, peace = 0, 0, 0, 0, 0
   local lost, risky, convoys, max_day, unexplained, max_p = 0, 0, 0, 0, 0, 0
+  local cuts, station_days, chain_events = 0, 0, 0
   for i = 1, 4 do
     local s = simulate("seed" .. (i * 7919), n)
     if s.war_day and s.war_day <= 10 then wars = wars + 1 end
     lows = lows + s.low[30] + s.low[60]
+    cuts, station_days, chain_events = cuts + s.cuts, station_days + s.station_days, chain_events + s.chain_events
     worst = math.max(worst, s.low[30], s.low[60])
     dropped = dropped + s.dropped
     peace = math.max(peace, s.longest_peace)
     lost, risky, convoys = lost + s.lost, risky + s.risky, convoys + s.convoys
     max_day, unexplained, max_p = math.max(max_day, s.max_day), unexplained + s.unexplained, math.max(max_p, s.max_p)
   end
+  print(string.format("INFO  %d stations: shortage share day 30/60 mean %.1f %%, worst %.1f %%; production cut (< 50 %%) on %.1f %% of station-days, chain events written %d",
+    n, lows / 8, worst, 100 * cuts / station_days, chain_events))
+  t.check(cuts < 0.15 * station_days, n .. " stations: chain production cuts stay the exception")
   t.check(worst < 20, n .. " stations: day 30/60 shortage share under 20 % in every galaxy (worst " .. worst .. ")")
   t.check(lows > 0, n .. " stations: shortages still exist in the steady state")
   t.check(wars >= 3, n .. " stations: war within 10 days in " .. wars .. "/4 galaxies")

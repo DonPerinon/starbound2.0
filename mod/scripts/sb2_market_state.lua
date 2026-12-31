@@ -87,6 +87,19 @@ function sb2_market_state.validate(state)
   local pt = state.player_trades
   sb2_util.require(pt == nil or (type(pt) == "table" and type(pt.day) == "number" and type(pt.ids) == "table"
     and type(pt.units) == "table"), "validate: player_trades must be { day, ids, units }")
+  -- industrial chains (docs/industrial-chains.md 7.3): additive fields, missing = none, wrong type = error
+  for name, item in pairs(state.items) do
+    local m, c = item.local_modifiers, item.chain_reason
+    sb2_util.require(m.chain_input == nil or type(m.chain_input) == "number", "validate: item " .. name .. " chain_input must be a number")
+    sb2_util.require(m.chain_cap == nil or type(m.chain_cap) == "number", "validate: item " .. name .. " chain_cap must be a number")
+    sb2_util.require(c == nil or (type(c) == "table" and type(c.input) == "string" and type(c.pct) == "number"
+      and (c.cause == nil or (type(c.cause) == "table" and type(c.cause.label) == "string"))),
+      "validate: item " .. name .. " chain_reason must be { input, pct, cause }")
+  end
+  local cs = state.chain_station
+  sb2_util.require(cs == nil or (type(cs) == "table" and (cs.exports == nil or type(cs.exports) == "table")
+    and (cs.cut == nil or type(cs.cut) == "table") and (cs.cause == nil or type(cs.cause) == "table")),
+    "validate: chain_station must be { exports, cut, cause }")
   sb2_price_history.validate(state.history)
   sb2_supply.validateMarket(state.supply)  -- availability signal (KI-021), additive field
   return true
@@ -513,6 +526,7 @@ local function _reasonsWithText(item)
     local r = sb2_util.deepCopy(src[i])
     local ev = item.event_reasons and item.event_reasons[r.label]
     if ev ~= nil then r.reason = ev end
+    if r.label == "chain_input" and item.chain_reason ~= nil then r.chain = sb2_util.deepCopy(item.chain_reason) end
     out[i] = r
   end
   return out

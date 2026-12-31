@@ -12,6 +12,7 @@ require("/scripts/sb2_station.lua")
 require("/scripts/sb2_storage.lua")
 require("/scripts/sb2_migrations.lua")
 require("/scripts/sb2_economy_tags.lua")
+require("/scripts/sb2_chains.lua")
 require("/scripts/sb2_market_state.lua")
 require("/scripts/sb2_fu_check.lua")
 require("/scripts/sb2_faction_state.lua")
@@ -87,8 +88,13 @@ local function handleGetBreakdown()
         info = config.getParameter("sb2_station_info") }
     end
     sb2_market_state.validate(state)
+    local chains = sb2_chains.runtime()
+    local cs = state.chain_station
     return {
       ok = true,
+      -- industrial chains: the pane draws the block itself from the rows and sb2_chains.config
+      chains = { status = chains.status, role = cs and sb2_chains.producerRole(cs.exports, chains.rules) or nil,
+        cut = cs and cs.cut or nil, cause = cs and cs.cause or nil, fingerprint = chains.data and chains.data.fu_fingerprint or nil },
       station_id = station_id,
       info = config.getParameter("sb2_station_info"),
       day_index = state.day_index,
@@ -161,7 +167,15 @@ local function handleSeedDemo()
     sb2_market_state.queueEvent(state, { type = "regional_event", label = "blockade_apex", magnitude = 0.30, categories = { "*" }, day = 2, expires_day = 9 })
     sb2_market_state.queueEvent(state, { type = "trade_flow_arrival", item = "titaniumbar", magnitude = 0.12, day = 2 })
     sb2_market_state.dayTick(state, cfg, _worldId())
+    -- industrial chains: one day of lag, so the ore blockade of day 2 reaches the bars with day 3
+    local chains = sb2_chains.runtime()
+    local prev = sb2_chains.snapshot(state, chains, cfg)
     sb2_market_state.dayTick(state, cfg, _worldId())
+    if prev ~= nil then
+      state.chain_station = { exports = config.getParameter("sb2_station_info") and config.getParameter("sb2_station_info").exports or nil }
+      sb2_chains.apply(state, chains, cfg, prev, function(name) sb2_market_state.recomputeItem(state, name, cfg) end)
+      sb2_market_state.recordHistory(state)
+    end
     if state.items.liquidwater then
       sb2_market_state.applyTransaction(state, "liquidwater", 150, true, cfg)
     end
