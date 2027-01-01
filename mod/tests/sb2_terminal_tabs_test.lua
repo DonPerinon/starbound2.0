@@ -621,9 +621,33 @@ do
   almAll()
   for _ = 1, 10 do update(1) end
   t.check(#(lists["almArea.almList"] or {}) == n, "pane: the list is filled in batches and ends complete")
+  -- zalozka Sektor (docs/named-sectors.md 9.2): karta z odpovede universe hostu
+  local mem = {}
+  local host = require("sb2_sector_host").new({ inner = { load = function(k) return mem[k] end,
+      save = function(k, v) mem[k] = v end }, cfg = require("sb2_sector_config").load(),
+    names = require("sb2_sector_config").loadNames(), factions = ctx.factions,
+    risk_cfg = require("sb2_sector_rules").riskConfig(require("sb2_convoy_risk").loadConfig()), log = function() end })
+  host:init(u, f, 8)
+  universe.sendServerUniverseMessage = function(msg, args)
+    if msg == proto.UMSG.sectorInfo then return promise(true, host:info(u, f, args)) end
+    return promise(false, "unhandled")
+  end
+  tabSector()
+  for _ = 1, 5 do update(1) end
+  local sec = #(lists["secArea.secList"] or {})
+  t.check(visible.secArea == true and visible.almArea == false and sec >= 4,
+    "pane: Sector tab shows the sector card (" .. sec .. " rows)")
+  player.getProperty = function(k, d) if prop[k] ~= nil then return prop[k] end return d end
+  selected["secArea.secList"] = "it1"
+  secSelected()
+  t.check(texts.formulaLabel == T("sector.footer") and #texts.reasonLabel > 0, "pane: sector footer and row detail")
+  sectorRadioToggle()
+  t.check(texts.sectorRadio == T("sector.radioToggle.off"), "pane: sector radio switch")
+  sectorRadioToggle()
   tabMarket()
   pump()
-  t.check(visible.almArea == false and visible.scrollArea == true, "pane: back on the market tab")
+  t.check(visible.almArea == false and visible.secArea == false and visible.scrollArea == true,
+    "pane: back on the market tab")
   t.check(#bad_widgets == 0, "pane: Outlook uses only widgets from the config (" .. table.concat(bad_widgets, ",") .. ")")
   for _, name in ipairs(pane_cfg.scriptWidgetCallbacks) do
     t.check(name == "close" or type(_G[name]) == "function", "pane: callback " .. name .. " is a global function")

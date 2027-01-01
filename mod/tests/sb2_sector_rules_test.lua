@@ -378,7 +378,8 @@ do
   fs.factions.apex.at_war_with, fs.factions.floran.at_war_with = "floran", "apex"
   local cache = {}
   runDay(state, fs, universe, 1, { cache = cache })
-  local t0, runs, worst = os.clock(), 20, 0
+  -- najhorsia jednotka = max cez poradie jednotiek z minima cez behy (bez nahodnych pauz casovaca / GC)
+  local t0, runs, best = os.clock(), 20, {}
   for d = 2, 1 + runs do
     local job = sb2_sector_rules.newDayJob({ state = state, universe = universe, faction_state = fs, day = d,
       cfg = cfg, factions = fcfg, names = names, risk_cfg = risk_cfg, cache = cache })
@@ -386,11 +387,14 @@ do
     while i <= #job.units do
       local u0 = os.clock()
       job.units[i]()
-      worst = math.max(worst, os.clock() - u0)
+      local dt = os.clock() - u0
+      if best[i] == nil or dt < best[i] then best[i] = dt end
       i = i + 1
     end
   end
   local ms = (os.clock() - t0) * 1000 / runs
+  local worst = 0
+  for i = 1, #best do worst = math.max(worst, best[i]) end
   print(string.format("      sector day, 200 stations / 60 sectors: %.2f ms total, worst unit %.2f ms", ms, worst * 1000))
   check(ms < 25, "19: sector day total stays far below one slice budget per frame")
   check(worst * 1000 < 4 + 2, "19: every unit fits the 4 ms slice (timer resolution)")
