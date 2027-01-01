@@ -10,7 +10,8 @@ Everything is driven from the repository checkout:
   python3 tools/local_dev.py install-fu-cs [--final]   # only the translation (rebuild patches, link mod_fu_cs/)
   python3 tools/local_dev.py uninstall                 # remove everything this tool installed
   python3 tools/local_dev.py log [--all]               # print [SB2...] lines from starbound.log
-  python3 tools/local_dev.py results [--log <file>] [--out <dir>] [--force]   # log -> prototypes/results/m0_m3_results.md/.json
+  python3 tools/local_dev.py results [--log <file>] [--since <time>|all] [--json] [--out <dir>] [--force]
+                                                       # checklist blocks PASS/FAIL/NOT RUN + M0/M3 -> prototypes/results/
   python3 tools/local_dev.py unpack-fu [<out_dir>]     # asset_unpacker on FU contents.pak
   python3 tools/local_dev.py extract-fu [<out_dir>]    # run fu_i18n extractor on unpacked FU
   python3 tools/local_dev.py unpack-vanilla [<out_dir>]   # asset_unpacker on assets/packed.pak
@@ -959,19 +960,57 @@ def write_results(rep, out_dir, force=False, now=None):
     return md, js
 
 
+def fork_log_path():
+    """Log of the sb2 engine fork: $SB2_ENGINE_DIR/logs/starbound.log, else ~/sb2_engine/logs/starbound.log."""
+    base = os.environ.get("SB2_ENGINE_DIR") or os.path.join(os.path.expanduser("~"), "sb2_engine")
+    return os.path.join(base, "logs", "starbound.log")
+
+
+def results_log_path(args):
+    """--log, else the fork log when it exists, else <Steam Starbound>/storage/starbound.log."""
+    if args.log:
+        return os.path.abspath(args.log)
+    fork = fork_log_path()
+    if os.path.isfile(fork) and not args.starbound:
+        return fork
+    return log_path(paths(args))
+
+
 def cmd_results(args):
-    lp = os.path.abspath(args.log) if args.log else log_path(paths(args))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -I / safe_path does not add it
+    import checklist_results as cr
+    lp = results_log_path(args)
     if not os.path.isfile(lp):
         sys.exit("Log not found: %s (start the game once, or pass --log <path>)" % lp)
+    since = None
+    if args.since:
+        try:
+            since = cr.parse_since(args.since)
+        except ValueError as e:
+            sys.exit(str(e))
+    use_all = bool(args.since) and since is None
     files = rotated_logs(lp)
-    recs, sources = load_log_records(files)
+    sessions = cr.select_sessions(cr.session_times(files), since, use_all)
+    if args.since:   # M0/M3 over the same sessions; without --since it reads every rotated log as before
+        files = [s["path"] for s in sessions]
+    recs, sources = load_log_records(files) if files else ([], [])
     if not recs:
         sys.exit("No SB2 lines in %s (checked %d file(s)). The mods were not loaded or did not run; "
                  "check `python tools/local_dev.py install` and `log --all | tail -200`." % (lp, len(files)))
+    check = cr.evaluate(cr.load_records([s["path"] for s in reversed(sessions)]), sessions)
     rep = analyze_records(recs, sources)
     md, js = write_results(rep, os.path.abspath(args.out or os.path.join(REPO, "prototypes", "results")), args.force)
     c = rep["summary"]
-    print("PASS %d | FAIL %d | NOT RUN %d | NEEDS REVIEW %d | SB2 errors %d" %
+    if args.json:
+        out = {"schema_version": 1, "log": lp, "checklist": check,
+               "m0_m3": {"summary": c, "sb2_errors": len(rep["errors"]), "written": [md, js]}}
+        sys.stdout.write(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+        return
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
+    print("Log: %s" % lp)
+    print(cr.render_text(check))
+    print("M0/M3 prototype tests: PASS %d | FAIL %d | NOT RUN %d | NEEDS REVIEW %d | SB2 errors %d" %
           (c[ST_PASS], c[ST_FAIL], c[ST_NOT_RUN], c[ST_REVIEW], len(rep["errors"])))
     for g in rep["groups"]:
         for s in g["steps"]:
@@ -991,8 +1030,12 @@ def main():
     p.add_argument("--final", action="store_true", help="only entries with status done (no drafts)"); p.set_defaults(fn=cmd_install_fu_cs)
     sub.add_parser("uninstall").set_defaults(fn=cmd_uninstall)
     p = sub.add_parser("log"); p.add_argument("--all", action="store_true"); p.set_defaults(fn=cmd_log)
-    p = sub.add_parser("results", help="parse starbound.log(.N) into prototypes/results/m0_m3_results.md/.json")
-    p.add_argument("--log", help="log file to parse (default: <starbound>/storage/starbound.log; rotated .1..N are read too)")
+    p = sub.add_parser("results", help="evaluate the in-game checklist blocks and M0/M3 tests from starbound.log(.N)")
+    p.add_argument("--log", help="log file (default: ~/sb2_engine/logs/starbound.log of the fork if it exists, "
+                   "else <starbound>/storage/starbound.log); rotated .1..N are found next to it")
+    p.add_argument("--since", help="sessions that ended at/after this time: 'YYYY-MM-DD HH:MM', 'HH:MM' or 'all' "
+                   "(default: checklist = newest session, M0/M3 = every rotated log)")
+    p.add_argument("--json", action="store_true", help="print the checklist + M0/M3 summary as JSON instead of text")
     p.add_argument("--out", help="output dir (default prototypes/results)")
     p.add_argument("--force", action="store_true", help="overwrite existing results (default: add a timestamp suffix)")
     p.set_defaults(fn=cmd_results)
