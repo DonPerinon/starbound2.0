@@ -360,6 +360,8 @@ local function _start(self)
       if power:init() then
         self.power = power
         core.ctx.power = power
+        -- pad medzi commitom dna a ulozenim stavu mocnosti: uz uplatnene upravy sa nezopakuju
+        if power:reconcile(core.faction) and power:save() then sb2_storage.flush(self.env.inner) end
       end
     elseif not pok then
       _log(self, "[SB2_UNIVERSE] error: player power disabled, setup failed: " .. tostring(power), "error")
@@ -1031,6 +1033,9 @@ end
 function UniverseHost:diagPower(args, T)
   if self.state ~= "running" then return T("diag.error.noHost", tostring(self.state)) end
   if self.power == nil then return T("power.error.disabled") end
+  -- prikaz cita aj uklada stav sily: rozrobeny den (medzi beforeFaction a afterFaction) najprv dokoncit,
+  -- inak by sa ulozil stav uprostred dna
+  if not _finishDayNow(self, "power command") then return T("diag.error.noHost", tostring(self.state)) end
   local core = self.core
   local r = self.power:command(core.universe, core.faction, core:day(), { uuid = args.uuid, admin = args.admin == true,
     words = args.words, name = args.name, clock = type(self.env.clock) == "function" and self.env.clock() or 0 })

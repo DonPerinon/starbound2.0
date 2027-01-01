@@ -289,15 +289,15 @@ do
   bk.save(pstate.KEY, old)
   local p = newPower({ inner = bk, api = api, company = company })
   local backup = bk.load(pstate.backupKey(2))
-  t.check(p:isEnabled() and p.state.schema_version == 3, "v2 state migrated to v3")
+  t.check(p:isEnabled() and p.state.schema_version == pstate.SCHEMA_VERSION, "v2 state migrated to the current schema")
   t.check(backup ~= nil and backup.schema_version == 2 and backup.stations.st1.owned_since == 3,
     "backup of the v2 state saved under " .. pstate.backupKey(2))
   t.check(p.state.stations.st1.owner == "co_1" and p.state.stations.st1.tariff == 0 and p.state.stations.st2.owner == nil,
     "owned station gets the owner record and tariff 0")
   t.check(type(p.state.stance) == "table" and type(p.state.offers) == "table" and p.state.next_offer_seq == 1,
     "new tables added")
-  t.check(logged("state migrated from schema 2 to 3"), "migration logged")
-  t.check(p:save() and bk.load(pstate.KEY).schema_version == 3 and pstate.validate(bk.load(pstate.KEY)), "migrated state saved")
+  t.check(logged("state migrated from schema 2 to " .. pstate.SCHEMA_VERSION), "migration logged")
+  t.check(p:save() and bk.load(pstate.KEY).schema_version == pstate.SCHEMA_VERSION and pstate.validate(bk.load(pstate.KEY)), "migrated state saved")
   -- poskodena zaloha = migracia sa nespusti, host sa vypne (no silent corruption)
   local bad = storage.newMemoryBackend()
   bad.save(pstate.KEY, util.deepCopy(old))
@@ -310,7 +310,7 @@ do
   local b1 = storage.newMemoryBackend()
   b1.save(pstate.KEY, v1)
   local p1 = newPower({ inner = b1, api = api, company = company })
-  t.check(p1.state.schema_version == 3 and b1.load(pstate.backupKey(1)) ~= nil, "v1 migrated with a v1 backup")
+  t.check(p1.state.schema_version == pstate.SCHEMA_VERSION and b1.load(pstate.backupKey(1)) ~= nil, "v1 migrated with a v1 backup")
   local u1, f1 = world()
   p1:status(u1, f1, 1, { uuid = "uA" })
   t.check(p1.state.company_id == "co_1" and p1.state.stations.st1.owner == "co_1", "owner set when the company id is adopted")
@@ -507,5 +507,106 @@ end
 t.check(same(s1, s2) and same(fa, fb) and b1 == b2, "same seed and inputs: identical power state, factions and fund")
 t.check(s1.stance.floran ~= nil and s1.stance.floran.last_rule ~= nil, "rules evaluated for the aggrieved faction ("
   .. tostring(s1.stance.floran and s1.stance.floran.last_rule) .. ")")
+
+-- 10) review 5: admin id po restarte, pad medzi commitom dna a ulozenim stavu mocnosti, migracia v3 -> v4
+do
+  -- v3 -> v4 so zalohou
+  local api3, co3 = fakeCompany()
+  local old = pstate.new("co_1")
+  old.schema_version, old.admin_seq = 3, nil
+  local bk3 = storage.newMemoryBackend()
+  bk3.save(pstate.KEY, old)
+  local p3 = newPower({ inner = bk3, api = api3, company = co3 })
+  t.check(p3:isEnabled() and p3.state.schema_version == 4 and p3.state.admin_seq == 0 and p3.state.before_day == nil
+    and bk3.load(pstate.backupKey(3)) ~= nil and bk3.load(pstate.backupKey(3)).schema_version == 3,
+    "v3 state migrated to v4 (admin_seq 0, before_day unknown) with a v3 backup")
+  local bad = pstate.new("co_1"); bad.admin_seq = "x"
+  t.expectError(function() pstate.validate(bad) end, "admin_seq", "admin_seq must be a number")
+
+  -- admin prikaz po restarte v ten isty den: id sa neopakuje (FIS dedupe by ho zahodil)
+  local a, co = fakeCompany()
+  local bk = storage.newMemoryBackend()
+  local uu, ff = world()
+  local p = newPower({ inner = bk, api = a, company = co })
+  p:status(uu, ff, 1, { uuid = "uA", station_id = "st2" })
+  local r1 = p:command(uu, ff, 1, { uuid = "uA", admin = true, words = { "influence", "40" } })
+  t.check(r1.key == "power.cmd.influence" and p:save(), "admin influence before the restart")
+  local q = newPower({ inner = bk, api = a, company = co })
+  local r2 = q:command(uu, ff, 1, { uuid = "uA", admin = true, words = { "influence", "30" } })
+  t.check(r2.key == "power.cmd.influence" and math.abs(ff.influence.st2[CO] - 0.30) < 0.01,
+    "the first admin command after a restart on the same day is applied (id " .. tostring(q.state.admin_seq) .. ")")
+  -- ak by sa id predsa zopakovalo, odpoved je chyba, nie uspech
+  q.state.admin_seq = 0
+  local before = ff.influence.st2[CO]
+  local r3 = q:command(uu, ff, 1, { uuid = "uA", admin = true, words = { "influence", "70" } })
+  t.check(r3.key == "power.cmd.duplicate" and ff.influence.st2[CO] == before and logged("was already applied"),
+    "a deduplicated admin report replies with an error and changes nothing")
+
+  -- pad po ulozeni faction state, pred ulozenim stavu mocnosti
+  local function run(crash)
+    local ac, cc2 = fakeCompany()
+    local store = storage.newMemoryBackend()
+    local pw = newPower({ inner = store, api = ac, company = cc2, rep_ok = function() return true end })
+    local cx = ed.buildContext({ log = log })
+    cx.power = pw
+    local u2, f2 = world()
+    ed.universeDay(u2, f2, 1, cx)
+    pw:status(u2, f2, 1, { uuid = "uA", station_id = "st2" })
+    pw:command(u2, f2, 1, { uuid = "uA", admin = true, words = { "take" } })
+    local victim = nil
+    for _, fid in ipairs(util.sortedKeys(f2.influence.st2)) do if fid ~= CO and victim == nil then victim = fid end end
+    pw.state.pending_external[#pw.state.pending_external + 1] = { kind = "delta", faction = victim, station_id = "st2",
+      delta = -0.2 }
+    pw.dirty = true
+    pw:save()
+    ed.universeDay(u2, f2, 2, cx)  -- spotrebuje pending_external, faction state "ulozeny" s dnom 2
+    if not crash then pw:save() end
+    local pr = newPower({ inner = store, api = ac, company = cc2, rep_ok = function() return true end })
+    local dropped = pr:reconcile(f2)
+    local seen = nil
+    local real = pr.beforeFaction
+    pr.beforeFaction = function(self, d, uni, fs)
+      local ext = real(self, d, uni, fs)
+      seen = 0
+      for _, rep in ipairs(ext and ext.reports or {}) do
+        for _, dl in ipairs(rep.influence_deltas or {}) do
+          if dl.faction == victim and dl.station_id == "st2" and dl.delta == -0.2 then seen = seen + 1 end
+        end
+      end
+      return ext
+    end
+    cx.power = pr
+    ed.universeDay(u2, f2, 3, cx)
+    return dropped, seen, pr
+  end
+  local d_ok, seen_ok, p_ok = run(false)
+  local d_crash, seen_crash, p_crash = run(true)
+  t.check(d_ok == false and seen_ok == 0 and p_ok.state.before_day == 3, "no crash: nothing to reconcile")
+  t.check(d_crash == true and seen_crash == 0 and logged("were already applied by the factions and are dropped"),
+    "crash window: yesterday's pending adjustments are dropped, not applied twice")
+  t.check(p_crash.state.before_day == 3, "before_day follows the day step")
+end
+
+-- 11) obliehanie: dve blokady, prva (podla id) od frakcie v mieri, druha od frakcie vo vojne s firmou
+do
+  local a, co = fakeCompany()
+  local pw = newPower({ api = a, company = co, rep_ok = function() return true end })
+  local cx = ed.buildContext({ log = log })
+  cx.power = pw
+  local u2, f2 = world()
+  ed.universeDay(u2, f2, 1, cx)
+  pw:status(u2, f2, 1, { uuid = "uA", station_id = "st2" })
+  pw:command(u2, f2, 1, { uuid = "uA", admin = true, words = { "take" } })
+  pw:command(u2, f2, 1, { uuid = "uA", admin = true, words = { "react", "apex", "war" } })
+  t.check(pw.state.stance.apex and pw.state.stance.apex.war ~= nil and (pw.state.stance.floran == nil
+    or pw.state.stance.floran.war == nil), "apex at war with the company, floran not")
+  fstate.addEvent(f2, { type = "blockade", faction = "floran", target_station = "st2", started_day = 1, expires_day = 99 })
+  fstate.addEvent(f2, { type = "blockade", faction = "apex", target_station = "st2", started_day = 1, expires_day = 99 })
+  ed.universeDay(u2, f2, 2, cx)
+  ed.universeDay(u2, f2, 3, cx)
+  t.check(pw.state.stations.st2.owned_since ~= nil and pw.state.stations.st2.siege_days == 2,
+    "siege counts a blockader at war even when an earlier blockade is by a faction at peace (siege days "
+    .. tostring(pw.state.stations.st2.siege_days) .. ")")
+end
 
 t.finish()

@@ -106,8 +106,8 @@ function sb2_asl_probe_player.runDungeons(env, cfg)
     local okn, name = pcall(env.planetName, c)
     name = okn and name or "?"
     if p == nil then
-      _line(env, results, "INFO", string.format("planet %s (%s) current=%s params=none (gas giant, asteroid field or not delivered in %ds)",
-        tostring(name), key, tostring(key == cur_key), dc.params_wait_seconds))
+      _line(env, results, "INFO", string.format("planet %s (%s) current=%s params=none (gas giant, asteroid field or not delivered in %ss)",
+        tostring(name), key, tostring(key == cur_key), tostring(dc.params_wait_seconds)))
     else
       n_params = n_params + 1
       local all, hits, layers = sb2_site_survey.candidates(p, sc.catalog, sc.catalog_prefixes)

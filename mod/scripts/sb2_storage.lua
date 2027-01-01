@@ -133,6 +133,8 @@ end
 -- Performance: cold path; fingerprint serializuje sekciu (preto dirty hint).
 
 local MANIFEST_FLAG = "sb2_sectioned"
+-- po tolkych overenych nacitaniach noveho layoutu sa zaloha stareho (`<key>_bak_layout<v>`) zmaze
+sb2_storage.LAYOUT_BACKUP_KEEP_LOADS = 3
 
 -- Internal: pole po round tripe = kluce (cisla alebo cislice po nacitani) su presne 1..n.
 -- Engine (StarLua.cpp tableToJsonContainer) uklada ako pole iba tabulku bez string klucov s max klucom == pocet;
@@ -397,6 +399,30 @@ function sb2_storage.newSectionedBackend(inner, layout)
     end
   end
 
+  -- Internal: zaloha starsieho layoutu (`<key>_bak_layout<v>`) sa zmaze az po LAYOUT_BACKUP_KEEP_LOADS uspesnych
+  -- (overenych) nacitaniach noveho layoutu; pocitadlo nesie sama zaloha. Zlyhanie = zaloha ostava.
+  local function retireBackups(key, lay, m)
+    if m.layout_version ~= lay.layout_version then return end
+    local log = type(inner.log) == "function" and inner.log or function() end
+    for v = 1, lay.layout_version - 1 do
+      local bak = key .. "_bak_layout" .. v
+      local rec = inner.load(bak)
+      if type(rec) == "table" then
+        local n = (type(rec.ok_loads) == "number" and rec.ok_loads or 0) + 1
+        if n >= sb2_storage.LAYOUT_BACKUP_KEEP_LOADS then
+          inner.delete(bak)
+          log("[SB2] storage: layout " .. v .. " backup '" .. bak .. "' removed after " .. n
+            .. " verified loads of layout " .. lay.layout_version, "info")
+        else
+          rec.ok_loads = n
+          inner.save(bak, rec)
+        end
+      elseif rec ~= nil then
+        log("[SB2] storage: warning: layout backup '" .. bak .. "' is malformed, kept", "warn")
+      end
+    end
+  end
+
   function backend.load(key)
     local lay = layouts[key]
     if lay == nil then return inner.load(key) end
@@ -420,6 +446,10 @@ function sb2_storage.newSectionedBackend(inner, layout)
       end
     end
     pcall(dropAborted, key, lay, m)  -- zlyhane upratovanie nesmie zabranit nacitaniu overeneho stavu
+    local rok, rerr = pcall(retireBackups, key, lay, m)
+    if not rok and type(inner.log) == "function" then
+      inner.log("[SB2] storage: warning: layout backup bookkeeping failed, backup kept: " .. tostring(rerr), "warn")
+    end
     return state
   end
 
@@ -721,7 +751,7 @@ function sb2_storage.newModStorageBackend(opts)
   local log = opts.log or function() end
   local measured = api.usage ~= nil  -- engine pocita vyuzitie sam: ziadny sken vsetkych hodnot
 
-  local backend = { name = "mod_storage" }
+  local backend = { name = "mod_storage", log = log }
   local marker = opts.marker or nil
   local sizes, total, scanned, locked, warned = {}, 0, false, nil, false
 

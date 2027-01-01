@@ -260,7 +260,8 @@ local function _valid(args) return type(args) == "table" and args.v == PROTOCOL 
 -- Public API (stable)
 -- sb2.universe.customsArrival { v, uuid, name, arrival_id, station_id, manifest = { { k, name, count, unit, tags, cat } } }
 -- seen = arrival_id okna, ktore hrac videl (iba potom sa odchod z neho rata ako utek)
--- -> { ok, result = none|clean|found|decided, station, faction, p, lines, inspection?, outcome?, ban_until?, fled? }
+-- -> { ok, result = none|clean|found|decided|permit, station, faction, p, lines, inspection?, outcome?, ban_until?, fled?,
+--      permit? + day? (result permit: frakcia priepisu a den servera) }
 function Host:arrival(universe, fs, day, args)
   return _guard(self, "arrival", function()
     if not _valid(args) or type(args.arrival_id) ~= "string" or args.arrival_id == "" or #args.arrival_id > 96
@@ -309,7 +310,7 @@ function Host:arrival(universe, fs, day, args)
       return reply
     end
     if ctx.permit ~= nil then
-      reply.result, reply.permit = "permit", ctx.permit
+      reply.result, reply.permit, reply.day = "permit", ctx.permit, day  -- klient podla dna vyberie platny priepis
       _log(self, _short(p.name) .. " passed the blockade with a transit permit of " .. ctx.permit)
       return reply
     end
