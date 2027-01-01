@@ -103,6 +103,8 @@ sb2_host_protocol.UMSG = {
   orderCancel = "sb2.universe.orderCancel",
   register = "sb2.universe.register",
   factions = "sb2.universe.getFactions",
+  -- orbitalne udalosti (docs/orbital-events.md 11.4): orbitalList {} -> { ok, day, events = karty } | { ok = false, reason }
+  orbitalList = "sb2.universe.orbitalList",
   relayHello = "sb2.universe.relayHello",
   relayCommit = "sb2.universe.relayCommit",
   migrate = "sb2.universe.migrate",

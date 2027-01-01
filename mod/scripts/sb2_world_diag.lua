@@ -79,6 +79,12 @@ function sb2_world_diag.handle(env, args)
     if env.log then env.log("[SB2_ESCORT_PROBE] /sb2 escortprobe failed: " .. tostring(text), "error") end
     return T("diag.escortprobe.failed", tostring(text))
   end
+  if args.sub == "oe" then
+    local ook, text = pcall(function() return sb2_load("sb2_oe_probe").start(env.oe or {}, args, T) end)
+    if ook then return text end
+    if env.log then env.log("[SB2_OE_PROBE] /sb2 oe probe failed: " .. tostring(text), "error") end
+    return T("diag.oeprobe.failed", tostring(text))
+  end
   if args.sub == "probe" then
     local pok, text = pcall(function() return sb2_load("sb2_asl_probe").start(env.asl or {}, args, T) end)
     if pok then return text end
@@ -199,6 +205,7 @@ local function engineEnv()
   local c = _configs()
   return {
     asl = aslEnv(),
+    oe = sb2_load("sb2_oe_probe").engineEnv(),
     tf = { world = world },
     escort = {
       players = function() local list = world.players(); return list end,
@@ -256,11 +263,19 @@ end
 
 function sb2_world_diag.update(dt)
   if journal_cleanup ~= nil then _cleanupStep(dt) end
+  local oe = _G["sb2_oe_probe"]
+  if oe ~= nil and oe.active() then oe.update(dt) end
   local probe = _G["sb2_asl_probe"]
   if probe == nil or not probe.active() then asl_env = nil return end
   if asl_env == nil then asl_env = aslEnv() end
   local ok, err = pcall(probe.update, asl_env, dt)
   if not ok then sb.logError("[SB2_ASL_PROBE] update failed: %s", tostring(err)) probe._reset() end
+end
+
+-- Public API (stable): koniec sveta pocas sondy O-S1 vrati vzduch a gravitaciu
+function sb2_world_diag.uninit()
+  local oe = _G["sb2_oe_probe"]
+  if oe ~= nil and oe.active() then oe.abort("world unload") end
 end
 
 -- Public API (stable)

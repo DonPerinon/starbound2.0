@@ -64,6 +64,7 @@ local sb2_power_host = sb2_load("sb2_power_host")
 local sb2_power_config = sb2_load("sb2_power_config")
 local sb2_assault_host = sb2_load("sb2_assault_host")
 local sb2_almanac_service = sb2_load("sb2_almanac_service")
+local sb2_orbital_host = sb2_load("sb2_orbital_host")
 
 local sb2_universe_host = {}
 
@@ -196,6 +197,10 @@ local function _mirrorExtra(self, core)
   if self.power ~= nil then  -- P2: radio flotily (kluc fr)
     extra = extra or {}
     for k, v in pairs(self.power:fleetMirror()) do extra[k] = v end
+  end
+  if self.orbital ~= nil then  -- orbitalne udalosti (kluc oe/<id>)
+    extra = extra or {}
+    for k, v in pairs(self.orbital:mirrorEntries(core.universe.clock_seconds or 0)) do extra[k] = v end
   end
   return extra
 end
@@ -386,6 +391,19 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: station assault disabled, setup failed: " .. tostring(asl), "error")
     end
   end
+  -- Orbitalne udalosti (docs/orbital-events.md O0): chyba ich iba vypne (ekonomika ide dalej)
+  core.ctx.orbital, self.orbital = nil, nil
+  if type(self.env.make_orbital) == "function" then
+    local ook, orbital = pcall(self.env.make_orbital, function() return self.events and self.events.log or nil end)
+    if ook and orbital ~= nil then
+      if orbital:init() then
+        self.orbital = orbital
+        core.ctx.orbital = orbital
+      end
+    elseif not ook then
+      _log(self, "[SB2_UNIVERSE] error: orbital events disabled, setup failed: " .. tostring(orbital), "error")
+    end
+  end
   -- Galakticky almanach (docs/galactic-almanac.md): iba citanie, chyba ho iba vypne
   self.almanac = nil
   local aok, almanac = pcall(sb2_almanac_service.new, { log = self.env.log, now = self.env.clock,
@@ -429,6 +447,10 @@ local function _persist(self, saved_before)
   local smug_saved = self.smuggling ~= nil and self.smuggling:save()
   local power_saved = self.power ~= nil and self.power:save()
   power_saved = (self.assault ~= nil and self.assault:save()) or power_saved
+  if self.orbital ~= nil then
+    self.orbital:flushEvents()
+    power_saved = self.orbital:save() or power_saved
+  end
   if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
     sb2_storage.flush(self.env.inner)
   end
@@ -564,6 +586,7 @@ function UniverseHost:uninit()
     if self.smuggling ~= nil then self.smuggling:save() end
     if self.power ~= nil then self.power:save() end
     if self.assault ~= nil then self.assault:save() end
+    if self.orbital ~= nil then self.orbital:flushEvents(); self.orbital:save() end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -1147,6 +1170,20 @@ function UniverseHost:diagPower(args, T)
   return T(r.key, (table.unpack or unpack)(r.params or {}))
 end
 
+-- Public API (stable): `/sb2 oe list|spawn|expire|auto` (docs/orbital-events.md O0, admin). args = { words }
+function UniverseHost:diagOrbital(args, T)
+  if self.state ~= "running" then return T("diag.error.noHost", tostring(self.state)) end
+  if self.orbital == nil then return T("oe.cmd.disabled", "-") end
+  if not _finishDayNow(self, "orbital command") then return T("diag.error.noHost", tostring(self.state)) end
+  local core = self.core
+  local r = self.orbital:command(core.universe, core.faction, core:day(),
+    { words = args.words, clock = core.universe.clock_seconds or 0 }, T)
+  self.orbital:flushEvents()
+  if self.orbital:save() then sb2_storage.flush(self.env.inner) end
+  self.mirror_dirty = true
+  return r
+end
+
 -- Public API (stable)
 -- Lokalna sprava sb2.universe.diag z command processora (sb2_commands; admin overil command processor cez
 -- CommandProcessor.adminCheck, sprava je iba lokalna). args = { sub = status|day|export, lang, admin }.
@@ -1163,6 +1200,7 @@ function UniverseHost:diag(args)
     if sub == "day" then return sb2_diag.dayReply(self:advanceDayChecked(), T) end
     if sub == "power" then return self:diagPower(args, T) end
     if sub == "assault" then return self:diagAssault(args, T) end
+    if sub == "oe" then return self:diagOrbital(args, T) end
     if sub == "export" then
       if self.state == "running" then _finishDayNow(self, "export") end  -- dennik iba s celymi dnami
       return self:diagExport(T, sb2_i18n.getLanguage())
@@ -1197,6 +1235,7 @@ end
 -- Spravy pocas rozrobeneho dna (docs/performance-baseline.md "Oprava sekani: navrh" B). Vsetko, co tu
 -- nie je, den najprv dokonci.
 local DAY_READ_ONLY = { status = true, mirrorResync = true, eventLog = true, assaultReport = true,
+  orbitalList = true,  -- iba citanie kariet
   advanceDay = true }  -- overi admina, potom dokonci sam
 -- automaticke spravy, ktore odosielatel po { ok = false } zopakuje: nic sa nezmeni
 local DAY_BUSY = { relayHello = true, repTrade = true }
@@ -1255,6 +1294,10 @@ function UniverseHost:dispatchMessage(name, args, caller_id)
       return self:assaultMessage(name, args, caller_id)
     end
     if name == M.factions then return self.core:factionsView() end
+    if name == M.orbitalList then
+      if self.state ~= "running" or self.orbital == nil then return { ok = false, reason = "disabled" } end
+      return { ok = true, day = self.core:day(), events = self.orbital:cards(self.core.universe.clock_seconds or 0) }
+    end
     if name == M.almanac then
       if self.state ~= "running" or self.almanac == nil then return { ok = false, reason = "disabled" } end
       return self.almanac:request(self.core, args)
@@ -1459,6 +1502,14 @@ local function engineInit()
           end,
           rep_ok = sb2_power_host.repOkFrom(get_reputation),
           load_fleet_cfg = function() return sb2_load("sb2_config").load("/configs/sb2_fleet.config") end })
+      end,
+      make_orbital = function(get_log)
+        return sb2_orbital_host.new({ inner = inner, factions = ctx.factions, log = engineLog, get_log = get_log,
+          day_seconds = ctx.ecfg.tick_realtime_seconds,
+          item_exists = function(name)
+            local ok2, icfg = pcall(root.itemConfig, name)
+            return ok2 and icfg ~= nil
+          end })
       end,
       make_assault = function(get_log, get_power, get_reputation, get_company)
         local has = function(n) return type(universe[n]) == "function" end
