@@ -173,7 +173,17 @@ local function _adapters(self, universe, fs, day, args, sources, cards)
       end
     end
   end
-  for _, src in ipairs({ "escort", "orbital", "arena" }) do
+  local orbital = sources.orbital
+  list.orbital = orbital and function()
+    sb2_util.require(orbital:isEnabled(), "orbital events off")
+    local names = {}
+    for _, rec in ipairs(universe.known_stations or {}) do names[rec.station_id] = rec.display_name end
+    local found = orbital:cards(universe.clock_seconds or 0) -- prazdne, kym je auto_spawn vypnuty
+    for i = 1, #found do
+      cards[#cards + 1] = sb2_job_envelope.fromOrbital(found[i], names[found[i].station_id])
+    end
+  end
+  for _, src in ipairs({ "escort", "arena" }) do
     local provider = sources[src]
     if provider ~= nil then
       list[src] = function()

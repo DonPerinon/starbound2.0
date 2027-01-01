@@ -241,6 +241,27 @@ end
 t.check(paid == 140 and sent[2] == "sb2.universe.jobReport", "survey is reported automatically and paid once")
 t.check(props.sb2_job_player.done.jb_0009 == true, "tracking quest is told the job is done")
 
+-- orbitalne udalosti: prazdny zoznam, karta, vypnuty modul
+do
+  local cards_now, on = {}, true
+  local orbital = { isEnabled = function() return on end, cards = function() return cards_now end }
+  local ho = makeHost(storage.newMemoryBackend(), { orbital = orbital })
+  t.check(ho:init(), "job host with orbital")
+  local uo, fo = world({ { "b", 0, 1 } })
+  local function list() return ho:list(uo, fo, 1, { giver = "terminal", station_id = "b" }) end
+  local r = list()
+  t.check(r.ok and #r.cards == 0 and #r.unavailable == 0, "empty orbital list is fine")
+  cards_now = { { id = "oe_0001", kind = "rescue_convoy", system_key = "0:0:0", station_id = "b", cause = "fuel_shortage",
+    due_in = 600, survivors = 5, survivors_later = 3 }, { id = "oe_0002", kind = "anomaly", subtype = "ion_storm",
+    system_key = "1:1:0", cause = "anomaly", due_in = 900 } }
+  r = list()
+  t.check(#r.cards == 2 and r.cards[1].src == "orbital" and envelope.check(r.cards[2]), "orbital cards on the board")
+  local onames = { cause = function(v) return v end }
+  t.check(panel_m.line(i18n.t, onames, r.cards[1].unattended[1]):find("5") ~= nil, "survivors shown")
+  on = false
+  t.check(list().unavailable[1] == "orbital", "disabled orbital module is reported")
+end
+
 -- universe host: spravy nastenky, denny krok, reputacia zdroja `job`, zrkadlo
 do
   local uh, proto = require("sb2_universe_host"), require("sb2_host_protocol")

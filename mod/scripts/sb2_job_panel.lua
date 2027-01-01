@@ -179,7 +179,7 @@ end
 local function _names(self)
   local env, T = self.env, self.env.T
   return { faction = env.faction_name, category = function(id) return T("event.category." .. id) end,
-    item = env.items.name, station = function(v) return v end }
+    item = env.items.name, station = function(v) return v end, cause = function(id) return T("oe.cause." .. id) end }
 end
 
 local function _lines(self, list)
@@ -210,6 +210,7 @@ local function _reward(self, c)
     local p = self.rewards[c.ref]
     return p and T("job.reward.bounty", p.money, p.credits or 0) or T("job.reward.unknown")
   end
+  if r.preview == "none" then return T("job.reward.none") end
   if r.unit then return T("job.reward.unit", r.px) end
   return T("job.reward.total", r.px or 0)
 end
@@ -269,7 +270,9 @@ local function _renderDetail(self)
   if _accepted(self, c) then competition[#competition + 1] = T("job.comp.you") end
   if c.src == "contract" and c.contract.rep_blocked then competition[#competition + 1] = T("contract.error.standing") end
   if #competition > 0 then blocks[#blocks + 1] = T("job.card.competition", table.concat(competition, "; ")) end
-  blocks[#blocks + 1] = table.concat({ _reward(self, c), _payer(self, c), _time(self, c) }, "  |  ")
+  local footer = c.src == "orbital" and { _reward(self, c), _time(self, c) }
+    or { _reward(self, c), _payer(self, c), _time(self, c) }
+  blocks[#blocks + 1] = table.concat(footer, "  |  ")
   -- kazdy blok dostane aspon jeden riadok; co sa nezmesti, skrati sa na konci bloku
   local out = {}
   for i = 1, #blocks do

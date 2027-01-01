@@ -2,8 +2,8 @@
 -- Nastenka zakaziek: adaptery zdrojov do spolocnej obalky karty (docs/quests-bosses-arenas.md 3.1). Obalka je
 -- view model, neuklada sa; zdroje si nechavaju vlastny stav a protokol. Riadky Prec / Po splneni / Bez zasahu su
 -- { key = i18n kluc, args = { cislo | text | { t = faction|category|item|station, v = id } } }, sklada ich
--- klient (sb2_job_text) v jazyku hraca. Cisty modul.
--- Novy zdroj (eskorta, orbitalne udalosti, arena): host dostane objekt s metodou `jobCards(universe, day)`,
+-- klient (sb2_job_panel.line) v jazyku hraca. Cisty modul.
+-- Novy zdroj (eskorta, arena): host dostane objekt s metodou `jobCards(universe, day)`,
 -- ktora vrati hotove obalky (overi ich `sb2_job_envelope.check`).
 -- Used by: sb2_job_host, testy
 -- Performance: cold path (otvorenie nastenky), O(karty + stanice)
@@ -161,6 +161,21 @@ function sb2_job_envelope.fromJob(j, kind, day, log_uid)
     exec = kind.exec, why = why, effects = effects, unattended = { _line("job.na." .. j.kind) },
     competition = competition, reward = { px = j.reward_px, paid_by = j.issuer and "issuer" or "neutral" },
     expires_day = j.expires_day, status = sb2_job_state.isLive(j) and j.status or "closed" })
+end
+
+-- Public API (stable): c = karta sb2_orbital_host:cards(clock) (docs/orbital-events.md, Status). Iba na citanie:
+-- sceny este nie su, takze karta nema akciu ani odmenu. station_name = meno znamej stanice | nil.
+function sb2_job_envelope.fromOrbital(c, station_name)
+  local left = c.survivors ~= nil and "rescue" or (c.nodes_left ~= nil and "wreck" or "anomaly")
+  local unattended
+  if left == "rescue" then unattended = _line("job.na.oe_rescue", c.survivors, c.survivors_later)
+  elseif left == "wreck" then unattended = _line("job.na.oe_wreck", c.nodes_left, c.nodes_total)
+  else unattended = _line("job.na.oe_anomaly") end
+  return _card("orbital", c.id, { kind = c.kind, station_id = c.station_id or ("system:" .. tostring(c.system_key)),
+    station_name = station_name or c.system_key, system_key = c.system_key, issuer = c.owner, tags = { "other" },
+    accept = "open", why = _line("job.why.orbital", { t = "cause", v = c.cause }, c.system_key),
+    effects = { _line("job.fx.oe_no_scene") }, unattended = { unattended }, reward = { preview = "none" },
+    seconds_left = c.due_in, status = "open" })
 end
 
 -- Internal: patri karta k davatelovi?
