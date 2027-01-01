@@ -66,6 +66,11 @@ PASS_LOG = HEADER + [
     L("12:12:50", "Info", "[SB2_ASL_PROBE] PC-P2 PASS npc=77 type=villageguard team friendly:0 -> enemy:1 held=4/4 restored=true"),
     L("12:12:55", "Info", "[SB2_ASL_PROBE] PC-P3 PASS dungeon=3 (9 of 9 nearby NPCs) race=avian guards=4 civil=5"),
     L("12:12:56", "Info", "[SB2_ASL_PROBE] S-A6 PENDING needs F64 (world.setEntitiesDormant in this engine: no)"),
+    L("12:12:58", "Info", "[SB2_FLEET] running, 0 ship(s), 0 order(s)"),
+    L("12:13:00", "Info", "[SB2_FLEET] bought escort sh_1 (Vigilant) at st1 for 28000 px"),
+    L("12:13:01", "Info", "[SB2_FLEET] order or_1 escort issued by Stuk (ok 74 / damaged 17 / lost 9 %, start day 6)"),
+    L("12:13:02", "Info", "[SB2_FLEET] day 6: order or_1 escort -> ok (calm, ok 74 / damaged 17 / lost 9 %)"),
+    L("12:13:02", "Info", "[SB2_FLEET] day 6: fleet upkeep 280 px"),
     L("12:13:00", "Error", "Could not apply patch from file /x.patch in source: 'OtherMod'"),
     L("12:13:01", "Warn", "Root: something unrelated"),
 ]
@@ -90,6 +95,8 @@ FAIL_LOG = HEADER + [
     L("12:07:21", "Warn", "[SB2_POWER] warning: tariff income of day 4 (50 px) not booked: insufficient"),
     L("12:08:00", "Info", "[SB2_ASL_PROBE] S-A5 PASS verdict=station reason=- point=agent"),
     L("12:08:10", "Warn", "[SB2_ASL_PROBE] PC-P2 FAIL npc=7 type=villageguard held=0/4 restored=true (held<samples = behavior resets the team -> F69)"),
+    L("12:09:00", "Info", "[SB2_FLEET] bought patrol sh_2 (Kestrel) at st1 for 16000 px"),
+    L("12:09:10", "Error", "[SB2_FLEET] P2 fleet disabled this session: day step (before factions) failed on day 7: boom"),
 ]
 
 
@@ -119,7 +126,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_table_is_complete_and_valid(self):
         ids = [b["id"] for b in cr.BLOCKS]
-        self.assertEqual(ids, [str(i) for i in range(1, 24)])
+        self.assertEqual(ids, [str(i) for i in range(1, 25)])
         for b in cr.BLOCKS:
             self.assertIn(b["judge"], ("log", "partial", "manual"))
             for key in ("ran", "pass", "fail", "info"):
@@ -130,7 +137,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_pass(self):
         st = status(self.rep(PASS_LOG))
-        for bid in ("Q", "1", "2", "4", "5", "6", "7", "11", "12", "14", "15", "18", "19", "20", "22", "23"):
+        for bid in ("Q", "1", "2", "4", "5", "6", "7", "11", "12", "14", "15", "18", "19", "20", "22", "23", "24"):
             self.assertEqual(st[bid], "PASS", bid)
         for bid in ("3", "8", "9", "10", "13", "16", "17", "21"):
             self.assertEqual(st[bid], "MANUAL", bid)
@@ -146,7 +153,7 @@ class ChecklistTest(unittest.TestCase):
     def test_fail(self):
         rep = self.rep(FAIL_LOG)
         st = status(rep)
-        for bid in ("Q", "1", "2", "4", "6", "11", "12", "16", "18", "19", "20", "22", "23"):
+        for bid in ("Q", "1", "2", "4", "6", "11", "12", "16", "18", "19", "20", "22", "23", "24"):
             self.assertEqual(st[bid], "FAIL", bid)
         self.assertEqual(st["17"], "MANUAL")          # survey errors belong to the scanner (16)
         self.assertEqual(st["5"], "NOT RUN")
@@ -162,7 +169,7 @@ class ChecklistTest(unittest.TestCase):
                                        L("12:00:40", "Info", "[SB2_GOSSIP] probe: NO_NPC within 10")]))
         self.assertEqual(st["2"], "PARTIAL")
         self.assertEqual(st["11"], "PARTIAL")
-        for bid in ("1", "4", "5", "6", "7", "12", "14", "15", "18", "19", "20", "22", "23"):
+        for bid in ("1", "4", "5", "6", "7", "12", "14", "15", "18", "19", "20", "22", "23", "24"):
             self.assertEqual(st[bid], "NOT RUN", bid)
         self.assertEqual(st["Q"], "PARTIAL")
         empty = status(self.rep(HEADER))

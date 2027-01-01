@@ -1,0 +1,561 @@
+{
+  "pane": "mod/objects/sb2_command_console/sb2_command_console_pane.config",
+  "lang": "mod/configs/lang/{lang}.config",
+  "textMetrics": [
+    "sb2",
+    "textMetrics"
+  ],
+  "common": [
+    "background",
+    "windowtitle",
+    "close",
+    "tabFleet",
+    "tabOrders",
+    "tabReports",
+    "headLabel",
+    "statusLabel"
+  ],
+  "commonTexts": {
+    "tabFleet": "@console.tab.fleet",
+    "tabOrders": "@console.tab.orders",
+    "tabReports": "@console.tab.reports",
+    "headLabel": {
+      "key": "fleet.head.line",
+      "args": [
+        184250,
+        "3",
+        5,
+        "@power.tier.concern",
+        [
+          "Korvex Refinery ",
+          "@fleet.head.shipyard"
+        ]
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "name": "console_fleet",
+      "visibleFrom": [
+        [
+          "sb2",
+          "views",
+          "fleet"
+        ]
+      ],
+      "title": "@console.title",
+      "subtitle": "@console.subtitle",
+      "images": {
+        "tabFleet": "/objects/sb2_market/sb2_btn_toggle_active.png",
+        "buy_escort": "/objects/sb2_market/sb2_btn_toggle_active.png"
+      },
+      "texts": {
+        "hName": "@console.col.hName",
+        "hType": "@console.col.hType",
+        "hState": "@console.col.hState",
+        "hCond": "@console.col.hCond",
+        "hCrew": "@console.col.hCrew",
+        "detailLabel": {
+          "sep": "\n",
+          "join": [
+            {
+              "key": "fleet.detail.ship",
+              "args": [
+                "Vigilant",
+                "@fleet.type.escort",
+                "Korvex Refinery",
+                "3.8",
+                1,
+                4
+              ]
+            },
+            {
+              "key": "fleet.detail.upkeep",
+              "args": [
+                320,
+                10,
+                6,
+                10
+              ]
+            },
+            {
+              "key": "fleet.detail.officer",
+              "args": [
+                "Mara Venn",
+                "@fleet.officer.captain"
+              ]
+            },
+            {
+              "key": "fleet.detail.order",
+              "args": [
+                "@fleet.order.escort",
+                "Korvex Refinery > Halden Yards"
+              ]
+            }
+          ]
+        },
+        "btnRepair": "@console.btn.repair",
+        "btnCrew": "@console.btn.crew",
+        "btnReserve": "@console.btn.reserve",
+        "btnSell": "@console.btn.sell",
+        "offLabel": "@console.officer.header",
+        "off_soldier": "@fleet.officer.soldier",
+        "off_engineer": "@fleet.officer.engineer",
+        "off_mechanic": "@fleet.officer.mechanic",
+        "off_medic": "@fleet.officer.medic",
+        "off_captain": "@fleet.officer.captain",
+        "buyHeader": {
+          "key": "console.buy.header",
+          "args": [
+            "Korvex Refinery"
+          ]
+        },
+        "buy_freighter": "@fleet.type_btn.freighter",
+        "buy_patrol": "@fleet.type_btn.patrol",
+        "buy_escort": "@fleet.type_btn.escort",
+        "buy_heavy": "@fleet.type_btn.heavy",
+        "btnBuy": "@console.btn.buy",
+        "buyLabel": [
+          {
+            "key": "fleet.buy.line",
+            "args": [
+              "@fleet.type.escort",
+              30520,
+              180,
+              6,
+              10,
+              "3.0"
+            ]
+          },
+          " ",
+          {
+            "key": "fleet.buy.metal",
+            "args": [
+              "+9"
+            ]
+          }
+        ],
+        "statusLabel": {
+          "key": "console.done.buy",
+          "args": [
+            "Vigilant",
+            30520,
+            7
+          ]
+        }
+      },
+      "lists": {
+        "ships.list": [
+          {
+            "name": "Vigilant",
+            "type": "@fleet.type.escort",
+            "state": "@fleet.order.escort",
+            "cond": "^green;100 %^reset;",
+            "crew": "10/10"
+          },
+          {
+            "name": "Kestrel",
+            "type": "@fleet.type.patrol",
+            "state": "@fleet.state.idle",
+            "cond": "^yellow;75 %^reset;",
+            "crew": "5/5"
+          },
+          {
+            "name": "Longhaul",
+            "type": "@fleet.type.freighter",
+            "state": {
+              "key": "fleet.state.repair",
+              "args": [
+                12
+              ]
+            },
+            "cond": "^orange;45 %^reset;",
+            "crew": "4/5"
+          },
+          {
+            "name": "Bastion",
+            "type": "@fleet.type.heavy",
+            "state": "@fleet.state.reserve",
+            "cond": "^green;100 %^reset;",
+            "crew": "^orange;11/20^reset;"
+          },
+          {
+            "name": "Wayfarer",
+            "type": "@fleet.type.freighter",
+            "state": {
+              "key": "fleet.state.building",
+              "args": [
+                9
+              ]
+            },
+            "cond": "^green;100 %^reset;",
+            "crew": "3/5"
+          }
+        ]
+      },
+      "selected": {
+        "ships.list": 0
+      }
+    },
+    {
+      "name": "console_orders",
+      "visibleFrom": [
+        [
+          "sb2",
+          "views",
+          "orders"
+        ]
+      ],
+      "hide": [
+        "btnCargo"
+      ],
+      "title": "@console.title",
+      "subtitle": "@console.subtitle",
+      "images": {
+        "tabOrders": "/objects/sb2_market/sb2_btn_toggle_active.png",
+        "ot_escort": "/objects/sb2_market/sb2_btn_cat_active.png"
+      },
+      "texts": {
+        "ot_escort": "@fleet.order.escort",
+        "ot_patrol": "@fleet.order.patrol",
+        "ot_haul": "@fleet.order.haul",
+        "ot_guard": "@fleet.order.guard",
+        "ot_blockade": "@fleet.order.blockade",
+        "ot_return": "@fleet.order.return",
+        "pickHeader": "@console.order.ships",
+        "stationHeader": "@console.order.stations",
+        "btnFrom": "@console.btn.from",
+        "btnTo": "@console.btn.to",
+        "btnCargo": "@console.btn.cargo",
+        "btnDaysMinus": "-",
+        "btnDaysPlus": "+",
+        "daysLabel": {
+          "key": "console.order.days",
+          "args": [
+            3
+          ]
+        },
+        "routeLabel": {
+          "key": "console.order.route",
+          "args": [
+            "Korvex Refinery",
+            "Halden Yards"
+          ]
+        },
+        "previewLabel": {
+          "sep": "\n",
+          "join": [
+            {
+              "key": "fleet.odds.line",
+              "args": [
+                74,
+                17,
+                9
+              ]
+            },
+            {
+              "key": "fleet.odds.contact",
+              "args": [
+                44,
+                "10.6",
+                "9.6",
+                58
+              ]
+            },
+            {
+              "key": "fleet.odds.sources",
+              "args": [
+                {
+                  "sep": ", ",
+                  "join": [
+                    [
+                      "^yellow;",
+                      {
+                        "key": "fleet.src.gang",
+                        "args": [
+                          "@power.gang.steel_snakes",
+                          25,
+                          "7.6"
+                        ]
+                      },
+                      "^reset;"
+                    ],
+                    {
+                      "key": "fleet.src.war",
+                      "args": [
+                        "@faction.apex",
+                        12,
+                        "4.0"
+                      ]
+                    },
+                    {
+                      "key": "fleet.src.blockade",
+                      "args": [
+                        "@faction.floran",
+                        15,
+                        "4.0"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "fleet.odds.time",
+              "args": [
+                1,
+                6,
+                8,
+                600
+              ]
+            }
+          ]
+        },
+        "btnPreview": "@console.btn.preview",
+        "btnIssue": "@console.btn.issue",
+        "btnCancel": "@console.btn.cancel",
+        "statusLabel": "@fleet.error.odds_changed"
+      },
+      "lists": {
+        "picks.list": [
+          {
+            "mark": "^green;x^reset;",
+            "name": "Vigilant",
+            "cond": "100 %"
+          },
+          {
+            "mark": "^green;x^reset;",
+            "name": "Kestrel",
+            "cond": "75 %"
+          },
+          {
+            "mark": "",
+            "name": "Longhaul",
+            "cond": "@fleet.order.haul"
+          }
+        ],
+        "stations.list": [
+          {
+            "name": "^green;Korvex Refinery^reset;",
+            "dist": "0"
+          },
+          {
+            "name": "Halden Yards",
+            "dist": "4"
+          },
+          {
+            "name": "Outpost Teliar Prime",
+            "dist": "7"
+          },
+          {
+            "name": "Sable Drift",
+            "dist": "12"
+          }
+        ],
+        "active.list": [
+          {
+            "label": {
+              "fit": "Eskorta Korvex Refinery > Hal",
+              "px": 184
+            },
+            "status": {
+              "fit": [
+                "@fleet.result.ok",
+                " ",
+                {
+                  "key": "fleet.ostate.until",
+                  "args": [
+                    8
+                  ]
+                }
+              ],
+              "px": 82
+            },
+            "odds": {
+              "key": "fleet.odds.short",
+              "args": [
+                74,
+                17,
+                9
+              ]
+            }
+          },
+          {
+            "label": {
+              "fit": "Přeprava Korvex > Sable Drift",
+              "px": 184
+            },
+            "status": {
+              "fit": {
+                "key": "fleet.ostate.travel",
+                "args": [
+                  6
+                ]
+              },
+              "px": 82
+            },
+            "odds": {
+              "key": "fleet.odds.short",
+              "args": [
+                100,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "selected": {
+        "stations.list": 1,
+        "active.list": 0
+      }
+    },
+    {
+      "name": "console_reports",
+      "visibleFrom": [
+        [
+          "sb2",
+          "views",
+          "reports"
+        ]
+      ],
+      "title": "@console.title",
+      "subtitle": "@console.subtitle",
+      "images": {
+        "tabReports": "/objects/sb2_market/sb2_btn_toggle_active.png"
+      },
+      "texts": {
+        "reportDetail": [
+          {
+            "key": "fleet.report.day",
+            "args": [
+              7
+            ]
+          },
+          ": ",
+          {
+            "key": "fleet.report.contact_ok",
+            "args": [
+              "@fleet.order.escort",
+              "Korvex Refinery > Halden Yards",
+              "@power.gang.steel_snakes",
+              58
+            ]
+          }
+        ]
+      },
+      "lists": {
+        "reports.list": [
+          {
+            "day": {
+              "key": "fleet.report.day",
+              "args": [
+                7
+              ]
+            },
+            "text": [
+              "^yellow;",
+              {
+                "fit": {
+                  "key": "fleet.report.contact_ok",
+                  "args": [
+                    "@fleet.order.escort",
+                    "Korvex > Halden",
+                    "@power.gang.steel_snakes",
+                    58
+                  ]
+                },
+                "px": 284
+              },
+              "^reset;"
+            ]
+          },
+          {
+            "day": {
+              "key": "fleet.report.day",
+              "args": [
+                7
+              ]
+            },
+            "text": {
+              "fit": {
+                "key": "fleet.report.haul",
+                "args": [
+                  "Korvex",
+                  "Sable Drift",
+                  "@market.cat.ore",
+                  6
+                ]
+              },
+              "px": 284
+            }
+          },
+          {
+            "day": {
+              "key": "fleet.report.day",
+              "args": [
+                6
+              ]
+            },
+            "text": [
+              "^red;",
+              {
+                "fit": {
+                  "key": "fleet.report.deserted",
+                  "args": [
+                    "Bastion",
+                    3,
+                    3
+                  ]
+                },
+                "px": 284
+              },
+              "^reset;"
+            ]
+          },
+          {
+            "day": {
+              "key": "fleet.report.day",
+              "args": [
+                6
+              ]
+            },
+            "text": {
+              "fit": {
+                "key": "fleet.report.calm",
+                "args": [
+                  "@fleet.order.patrol",
+                  "q_1_0"
+                ]
+              },
+              "px": 284
+            }
+          },
+          {
+            "day": {
+              "key": "fleet.report.day",
+              "args": [
+                5
+              ]
+            },
+            "text": {
+              "fit": {
+                "key": "fleet.report.bought",
+                "args": [
+                  "Vigilant",
+                  "@fleet.type.escort",
+                  "Korvex Refinery",
+                  7
+                ]
+              },
+              "px": 284
+            }
+          }
+        ]
+      },
+      "selected": {
+        "reports.list": 0
+      }
+    }
+  ]
+}

@@ -192,6 +192,10 @@ local function _mirrorExtra(self, core)
     extra = extra or {}
     for k, v in pairs(self.smuggling:mirrorEntries(core:day())) do extra[k] = v end
   end
+  if self.power ~= nil then  -- P2: radio flotily (kluc fr)
+    extra = extra or {}
+    for k, v in pairs(self.power:fleetMirror()) do extra[k] = v end
+  end
   return extra
 end
 
@@ -758,6 +762,11 @@ local function _contractsChanged(self, flush_core)
   self.mirror_dirty = true
 end
 
+-- P2 flotila: sprava -> druh pre sb2_fleet_host:message
+local FLEET_MSG = { [sb2_host_protocol.UMSG.fleetList] = "list", [sb2_host_protocol.UMSG.fleetBuy] = "buy",
+  [sb2_host_protocol.UMSG.fleetShip] = "ship", [sb2_host_protocol.UMSG.orderPreview] = "preview",
+  [sb2_host_protocol.UMSG.orderIssue] = "issue", [sb2_host_protocol.UMSG.orderCancel] = "cancel" }
+
 -- Public API (stable)
 -- Mocnost hracov (docs/player-power.md 16.8, P0): powerStatus / powerInvest. Autor zo spojenia, ak ho engine pozna.
 function UniverseHost:powerMessage(name, args, caller_id)
@@ -779,6 +788,9 @@ function UniverseHost:powerMessage(name, args, caller_id)
     r = h:policy(core.universe, core.faction, core:day(), args)
   elseif name == sb2_host_protocol.UMSG.powerDiplomacy then
     r = h:diplomacy(core.universe, core.faction, core:day(), args)
+  elseif FLEET_MSG[name] ~= nil then
+    r = h:fleetMessage(FLEET_MSG[name], core.universe, core.faction, core:day(), args)
+    if r.ok and FLEET_MSG[name] ~= "list" and FLEET_MSG[name] ~= "preview" then self.mirror_dirty = true end
   else
     r = h:status(core.universe, core.faction, core:day(), args)
   end
@@ -1144,7 +1156,8 @@ function UniverseHost:dispatchMessage(name, args, caller_id)
     end
     local company_message = name:match("^sb2%.universe%.(company%a+)$")
     if company_message ~= nil then return self:companyMessage(company_message, args, caller_id) end
-    if name == M.powerStatus or name == M.powerInvest or name == M.powerPolicy or name == M.powerDiplomacy then
+    if name == M.powerStatus or name == M.powerInvest or name == M.powerPolicy or name == M.powerDiplomacy
+        or FLEET_MSG[name] ~= nil then
       return self:powerMessage(name, args, caller_id)
     end
     if name == M.factions then return self.core:factionsView() end
@@ -1350,7 +1363,8 @@ local function engineInit()
             if ok2 and type(icfg) == "table" and type(icfg.config) == "table" then return icfg.config.price end
             return nil
           end,
-          rep_ok = sb2_power_host.repOkFrom(get_reputation) })
+          rep_ok = sb2_power_host.repOkFrom(get_reputation),
+          load_fleet_cfg = function() return sb2_load("sb2_config").load("/configs/sb2_fleet.config") end })
       end,
       uuid_for_client = admin_api and function(id) local u = universe.uuidForClient(id); return u end or nil,
       write_export = type(universe.writeExport) == "function" and function(name, text)

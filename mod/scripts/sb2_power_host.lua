@@ -115,6 +115,7 @@ function Host:init()
   end
   self.state = res
   _log(self, "running")
+  self:fleetInit()
   return true
 end
 
@@ -347,6 +348,7 @@ function Host:beforeFaction(day, universe, fs)
   local out = sb2_power_influence.sources(self.cfg, { day = day, known = known, co = shares, owned = owned,
     unpaid = unpaid, last_src = last_src, trade = state.today.trade, contracts = contracts,
     escort = state.today.escort, invest = invest, besieged = besieged, raided = state.today.raided or {} })
+  local fleet_deltas = self:fleetBefore(day, universe, fs, co, out, last_src)  -- P2 flotila (krok 2c)
   for sid, d in pairs(last_src) do _station(self, sid).last_src = d end
   state.today = sb2_power_state.newToday()
   -- den, ktory spotreboval `today` a `pending_external` (ulozi sa s nimi; reconcile po pade, schema 4)
@@ -361,6 +363,7 @@ function Host:beforeFaction(day, universe, fs)
     end
     if best ~= nil and best[1] == "contract" and causes ~= nil then causes_by[sid] = causes[sid] end
   end
+  for _, d in ipairs(fleet_deltas) do deltas[#deltas + 1] = d end
   self.day_log = { day = day, src = out, causes = causes_by }
   -- odlozene nasledky reakcii frakcii z predosleho dna (blokady, ukoncenia, ustup, pad obliehanim): FIS ich zapise
   local report = { id = "power:" .. tostring(id) .. ":" .. day, power = true, influence_deltas = deltas }
@@ -746,7 +749,8 @@ local function _actionsDay(self, w, day, seed)
       if a.start <= day and a.expires > day then
         if a.type == "raid" then
           local so = self.state.stations[a.station]
-          if so ~= nil and so.owned_since ~= nil and sb2_power_rules.raidRoll(self.cfg, seed, fid, a.station, day) then
+          if so ~= nil and so.owned_since ~= nil and sb2_power_rules.raidRoll(self.cfg, seed, fid, a.station, day)
+              and not self:fleetRaidBlocked(a.station, w.stations[a.station] and w.stations[a.station].q, day, fid, a.gang) then
             self.state.today.raided[a.station] = true
             mult[a.station] = r.raid_income_mult
             _coEvent(self, "faction.co_raid", day, fid, { gang = a.gang, station = a.station }, 2)
@@ -952,6 +956,7 @@ local function _day(self, day, universe, fs)
     while #state.income_days > self.cfg.limits.income_days do table.remove(state.income_days, 1) end
   end
   local events = _tariffEvents(self, known, day)
+  for _, e in ipairs(self:fleetAfter(day, universe, fs, co)) do events[#events + 1] = e end  -- P2 flotila (krok 3b)
   self.dirty = true
   if #events == 0 then return nil end
   return events
@@ -1360,6 +1365,7 @@ function Host:command(universe, fs, day, args)
   local known = _known(universe)
   local member = type(args.uuid) == "string" and co.api.isMember(co.state, args.uuid)
   local here = _currentStation(self, args.uuid, known)
+  if sub == "fleet" then return self:fleetCommand(universe, fs, day, args, co) end
   if sub == "status" then
     local owned, stance = {}, {}
     for _, sid in ipairs(sb2_util.sortedKeys(self.state.stations)) do
@@ -1461,6 +1467,7 @@ end
 
 -- Public API (stable): zapise stav ak sa zmenil; true = zapisane
 function Host:save()
+  if self.fleet_host ~= nil then self.fleet_host:save() end  -- P2: vlastny kluc, vlastna chyba
   if not self:isEnabled() or not self.dirty then return false end
   local ok, err = pcall(function()
     local size = sb2_power_state.trim(self.state, self.cfg)
@@ -1475,6 +1482,141 @@ function Host:save()
   self.dirty = false
   return true
 end
+
+-- ---------------------------------------------------------------------------------------------
+-- P2 flotila (docs/player-power.md 9, 10): modul sb2_fleet_host, env.fleet_cfg = sb2_fleet.config alebo
+-- env.load_fleet_cfg = fn() -> config (bez nich flotila nie je). Chyba flotily vypne iba flotilu (vlastny stav, vlastny kluc), mocnost bezi dalej.
+-- ---------------------------------------------------------------------------------------------
+
+-- Internal: vytvori a nacita flotilu (volane z init)
+function Host:fleetInit()
+  if self.env.fleet_cfg == nil and type(self.env.load_fleet_cfg) ~= "function" then return false end
+  local ok, res = pcall(function()
+    local mod = sb2_load("sb2_fleet_host")
+    local cfg = self.env.fleet_cfg or self.env.load_fleet_cfg()
+    local fleet = mod.new({ inner = self.env.inner, cfg = cfg, power_cfg = self.cfg,
+      factions = self.env.factions, log = self.env.log, power = self, chain_rules = self.env.chain_rules,
+      categories = self.env.categories, risk_cfg = self.env.fleet_risk_cfg })
+    fleet:init()
+    return fleet
+  end)
+  if not ok then
+    self.env.log("[SB2_FLEET] P2 fleet not available: " .. tostring(res), "error")
+    return false
+  end
+  self.fleet_host = res
+  return true
+end
+
+-- Public API (stable): flotila (sb2_fleet_host) alebo nil; pre utok na stanicu (A1) a trade flow (kryt eskortou)
+function Host:fleet()
+  local f = self.fleet_host
+  if f ~= nil and f:isEnabled() then return f end
+  return nil
+end
+
+-- Public API (stable): konvoj na trase aktivnej Eskorty flotily neprepadne (volane z trade flow, iba citanie)
+function Host:fleetEscortCover(convoy, day)
+  local f = self:fleet()
+  return f ~= nil and f:escortCover(convoy, day) or false
+end
+
+-- Internal: krok 2c flotily; vrati delty vplyvu NPC frakcii (blokada) pre dnesny report
+function Host:fleetBefore(day, universe, fs, co, out, last_src)
+  local f = self:fleet()
+  if f == nil then return {} end
+  local ok, res = pcall(f.beforeFaction, f, day, universe, fs, co, out, last_src)
+  if not ok then
+    f:fail("day step (before factions) failed on day " .. day .. ": " .. tostring(res))
+    return {}
+  end
+  return res or {}
+end
+
+-- Internal: krok 3b flotily (zaloha, udrzba, dezercia); vrati cenove eventy
+function Host:fleetAfter(day, universe, fs, co)
+  local f = self:fleet()
+  if f == nil then return {} end
+  local ok, res = pcall(f.afterFaction, f, day, universe, fs, co)
+  if not ok then
+    f:fail("day step (after factions) failed on day " .. day .. ": " .. tostring(res))
+    return {}
+  end
+  return res or {}
+end
+
+-- Internal: napad najateho gangu zastaveny flotilou (Straz na stanici / Hliadka v kvadrante)
+function Host:fleetRaidBlocked(station_id, quadrant, day, fid, gang)
+  local f = self:fleet()
+  if f == nil or not f:raidBlocked(station_id, quadrant, day) then return false end
+  _log(self, "day " .. day .. ": raid of gang " .. tostring(gang) .. " hired by " .. tostring(fid) .. " on " .. station_id
+    .. " stopped by the company fleet")
+  return true
+end
+
+-- Public API (stable): sprava pultu (sb2_universe_host); kind = list|buy|ship|preview|issue|cancel
+function Host:fleetMessage(kind, universe, fs, day, args)
+  local f = self:fleet()
+  if f == nil then return { ok = false, reason = "disabled" } end
+  local co = _active(self)
+  if co ~= nil then self.company_name = _short(co.api.name(co.state)) end
+  local ok, res = pcall(f.message, f, kind, universe, fs, day, args, co)
+  if not ok then
+    self.env.log("[SB2_FLEET] error: message " .. tostring(kind) .. " failed: " .. tostring(res), "error")
+    return { ok = false, reason = "failed" }
+  end
+  return res
+end
+
+-- Internal: `/sb2 power fleet ...`
+function Host:fleetCommand(universe, fs, day, args, co)
+  local f = self:fleet()
+  if f == nil then return { key = "fleet.cmd.disabled" } end
+  return f:command(universe, fs, day, args, co)
+end
+
+-- Public API (stable): zrkadlo radia flotily (kluc `fr`)
+function Host:fleetMirror()
+  local f = self:fleet()
+  if f == nil then return {} end
+  return f:mirrorEntries()
+end
+
+-- Internal (pre flotilu): dennik
+function Host:fleetEmit(draft, severity) return _emit(self, draft, severity) end
+
+-- Internal (pre flotilu): krivda frakcie voci firme (blokada flotilou, porazeni utocnici)
+function Host:fleetGrievance(fid, day, key, value)
+  if fid == nil or fid == CO then return 0 end
+  self.dirty = true
+  return sb2_power_rules.addGrievance(self.cfg, _stance(self, fid), day, key, value)
+end
+
+-- Internal (pre flotilu): firma vyhlasi vojnu frakcii rozkazom Blokada (9.5: potvrdenie v pulte)
+function Host:fleetDeclareWar(fid, day, station_id)
+  local st = _stance(self, fid)
+  if st.war ~= nil then return false end
+  _betray(self, fid, st, day)
+  st.war = { since = day }
+  self.dirty = true
+  _log(self, "day " .. day .. ": the company declared war on " .. fid .. " (fleet blockade of " .. tostring(station_id) .. ")")
+  return true
+end
+
+-- Internal (pre flotilu): Straz prelomila blokadu frakcie na vlastnej stanici (FIS ju ukonci dalsi den)
+function Host:fleetEndBlockade(fid, station_id)
+  _queue(self, { kind = "end_blockade", faction = fid, station_id = station_id, cause = "fleet_guard" })
+  self.dirty = true
+end
+
+-- Internal (pre flotilu): delta vplyvu do dalsieho dna (admin vyhodnotenie mimo dna)
+function Host:fleetQueueDelta(station_id, faction, delta)
+  _queue(self, { kind = "delta", faction = faction, station_id = station_id, delta = delta })
+  self.dirty = true
+end
+
+-- Internal (pre flotilu): perzistentne poradove cislo admin prikazu
+function Host:fleetAdminSeq() return _nextAdminSeq(self) end
 
 _G["sb2_power_host"] = sb2_power_host
 return sb2_power_host

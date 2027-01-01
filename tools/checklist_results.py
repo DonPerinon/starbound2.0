@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-23 + quick test) from starbound.log.
+"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-24 + quick test) from starbound.log.
 
 Used by `python tools/local_dev.py results`. Pure functions, no game needed; tested by
 tools/test_checklist_results.py on small fixture logs.
@@ -212,6 +212,19 @@ BLOCKS = [
      "info": [r"\[SB2_ASL_PROBE\] summary ", r"\[SB2_ASL_PROBE\] S-A5 INFO (verdict|timing)", r"\[SB2_ASL_PROBE\] PC-P3-field ",
               r"\[SB2_ASL_PROBE\] \S+ PENDING ", r"\[SB2_ASL_PROBE\] CAPS ", r"\[SB2_ASL_PROBE\] PC-P2 cleanup: "],
      "manual": "debug marks (/debug) of the anchors lie in corridors, not in the dock or in vacuum; guard turned hostile for a few s"},
+    {"id": "24", "title": "Player power P2: company fleet and command console", "judge": "partial",
+     "ran": [r"\[SB2_FLEET\] (bought |order or_\d+ |admin: |day \d+: )"],
+     "pass": [{"re": r"\[SB2_FLEET\] bought \S+ sh_\d+ ", "what": "bought <type> sh_N at <station>"},
+              {"re": r"\[SB2_FLEET\] order or_\d+ \S+ issued by ", "what": "order or_N <type> issued by <player>"},
+              {"re": r"\[SB2_FLEET\] day \d+: order or_\d+ \S+ -> (ok|damaged|lost) ", "what": "day N: order or_N <type> -> <result>"},
+              {"re": r"\[SB2_FLEET\] day \d+: fleet upkeep \d+ px", "what": "day N: fleet upkeep N px"}],
+     "fail": [r"\[SB2_FLEET\] P2 fleet disabled this session", r"\[SB2_FLEET\] P2 fleet not available",
+              r"\[SB2_FLEET\] error:", r"\[Error\] \[SB2_FLEET\]", r"\[SB2_FLEET\] warning: fleet upkeep",
+              r"\[SB2_FLEET\] warning: salvage"],
+     "info": [r"\[SB2_FLEET\] day \d+: ship \S+ .*wrecked", r"\[SB2_FLEET\] day \d+: \d+ crew deserted",
+              r"\[SB2_FLEET\] day \d+: guard at ", r"\[SB2_FLEET\] day \d+: ship \S+ moved to the reserve",
+              r"\[SB2_POWER\] day \d+: raid of gang .* stopped by the company fleet", r"\[SB2_FLEET\] admin: "],
+     "manual": "Velitelsky pult: tabs Flotila / Rozkazy / Hlaseni, odds with reasons, radio report; Kniha rows 'udrzba flotily'"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

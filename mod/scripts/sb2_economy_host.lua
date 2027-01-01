@@ -47,6 +47,7 @@ local sb2_contraband = sb2_load("sb2_contraband")
 local sb2_customs_client = sb2_load("sb2_customs_client")
 local sb2_config = sb2_load("sb2_config")
 local sb2_i18n = sb2_load("sb2_i18n")
+local sb2_fleet_radio = sb2_load("sb2_fleet_radio")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
@@ -62,6 +63,7 @@ local mirror_client = nil -- sb2_mirror klient (iba keby cfg.mirror_enabled); ak
 local mirror_promise = nil
 local visit_summary = nil -- sb2_visit_summary ("od poslednej navstevy"); iba standby (dennik ma len universe host)
 local customs = nil       -- sb2_customs_client (colna kontrola, iba standby: verdikt dava universe host)
+local fleet_radio = nil   -- sb2_fleet_radio (P2 hlasenia flotily zo zrkadla `fr`, iba standby)
 local boss_outbox, boss_promise = nil, nil  -- reporty o zabitych bossoch -> sb2.universe.bossReport (docs/bosses.md 11.4)
 
 local function log(msg, level)
@@ -264,6 +266,18 @@ local function enterStandby(status)
     visit_summary = nil
     log("[SB2_GOSSIP] disabled: " .. tostring(verr), "error")
   end
+  local fok, fres = pcall(sb2_fleet_radio.new, {
+    mirror_entry = function(key) return mirror_client ~= nil and mirror_client.entries[key] or nil end,
+    uuid = function() local ok, u = pcall(player.uniqueId); return ok and u or nil end,
+    radio = function(payload) player.radioMessage(payload) end,
+    T = function(key, ...)
+      sb2_i18n.load(sb2_i18n.resolveLanguage(nil))
+      return sb2_i18n.t(key, ...)
+    end,
+    get_property = function(key) local v = player.getProperty(key); return v end,
+    set_property = function(key, value) player.setProperty(key, value) end })
+  fleet_radio = fok and fres or nil
+  if not fok then log("[SB2_FLEET] radio disabled: " .. tostring(fres), "error") end
   local cuok, cuerr = pcall(setupCustoms)
   if not cuok then
     customs = nil
@@ -342,6 +356,13 @@ local function standbyStep(dt)
     if not sok then
       visit_summary = nil
       log("[SB2_GOSSIP] disabled: summary step failed: " .. tostring(serr), "warn")
+    end
+  end
+  if fleet_radio ~= nil then
+    local rok, rerr = pcall(fleet_radio.step, fleet_radio, dt)
+    if not rok then
+      fleet_radio = nil
+      log("[SB2_FLEET] radio disabled this session: " .. tostring(rerr), "warn")
     end
   end
   if customs ~= nil then

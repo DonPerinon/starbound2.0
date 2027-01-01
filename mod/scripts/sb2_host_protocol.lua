@@ -77,6 +77,16 @@ sb2_host_protocol.UMSG = {
   -- powerDiplomacy { v, op_id, uuid, offer_id, action = accept|decline } -> { ok, kind, faction } | { ok = false, reason }
   powerPolicy = "sb2.universe.powerPolicy",
   powerDiplomacy = "sb2.universe.powerDiplomacy",
+  -- P2 flotila (sb2_fleet_host, pult sb2_command_console): fleetList { v, uuid, world_id?, system? } -> prehlad;
+  -- fleetBuy { v, op_id, uuid, type, world_id?, system? }; fleetShip { v, op_id, uuid, ship_id, action, count?, role? };
+  -- orderPreview { v, uuid, type, ships, from?, to?, target?, days?, category? } -> sance a dovody;
+  -- orderIssue { ... + op_id, odds, confirm_war? }; orderCancel { v, op_id, uuid, order_id }
+  fleetList = "sb2.universe.fleetList",
+  fleetBuy = "sb2.universe.fleetBuy",
+  fleetShip = "sb2.universe.fleetShip",
+  orderPreview = "sb2.universe.orderPreview",
+  orderIssue = "sb2.universe.orderIssue",
+  orderCancel = "sb2.universe.orderCancel",
   register = "sb2.universe.register",
   factions = "sb2.universe.getFactions",
   relayHello = "sb2.universe.relayHello",
