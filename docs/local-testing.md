@@ -55,8 +55,12 @@ tvar merchant hooku, kde beží day tick. Viď `docs/economy-system.md` 6.5 a Q3
 Po teste (hra ukončená) namiesto ručného prepisu:
 
 ```
-python3 tools/local_dev.py results [--log <súbor>] [--out <priečinok>] [--force]
+python3 tools/local_dev.py results [--log <súbor>] [--since <čas>|all] [--json] [--out <priečinok>] [--force]
 ```
+
+Bez `--log` číta log forku `~/sb2_engine/logs/starbound.log` (alebo `$SB2_ENGINE_DIR/logs`), ak existuje, inak
+Steam `storage/starbound.log`. Najprv vypíše **bloky checklistu** `docs/in-game-test-checklist.md` (viď
+„Vyhodnotenie“ tam), potom M0/M3 nižšie.
 
 Prečíta `starbound.log` aj rotované `starbound.log.1..N` (od najstaršieho), vyberie riadky
 `[SB2_TEST_Q1]`, `[SB2_TEST_Q1_XW]`, `[SB2_TEST_Q2]`, `[SB2_TEST_Q3]`, `[SB2_TERMINAL]`,

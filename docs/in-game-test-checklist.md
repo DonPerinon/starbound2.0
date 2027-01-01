@@ -349,3 +349,16 @@ Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). 
 (`python3 tools/local_dev.py results` vypíše aj počty riadkov podľa značky). Sledujem značky `[SB2]`,
 `[SB2_UNIVERSE]`, `[SB2_COMPANY]`, `[SB2_POWER]`, `[SB2_ALMANAC]`, `[SB2_CONTRACTS]`, `[SB2_SMUGGLING]`, `[SB2_REP]`,
 `[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
+
+## Vyhodnotenie
+
+`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–21 stav z logu forku:
+**PASS** (všetky kontrolné riadky bloku sú v logu, žiadna chyba), **FAIL** (riadok chyby bloku), **PARTIAL**
+(blok bežal, chýbajú riadky, vypíše ktoré), **NOT RUN** (žiadna stopa), **MANUAL** (log blok nevie rozhodnúť,
+kontroluje iba chybové riadky: 3, 8, 9, 10, 13, 16, 17, 21). Aj PASS pri blokoch s obrazovkou znamená iba
+časť z logu, screenshot ostáva. Pri každom bloku sú 1–2 rozhodujúce riadky, na konci SB2 `[Error]`/`[Warn]`
+zoskupené s počtom a jeden súčet chýb iných modov. Predvolene iba posledné sedenie (`starbound.log`);
+`--since 08:30`, `--since "2027-01-01 08:30"` alebo `--since all` pridá staršie `starbound.log.N`
+(dátum sedenia je odhad z času zmeny súboru). `--json` pre strojový výstup. Vzory sú v jednej tabuľke
+`BLOCKS` v `tools/checklist_results.py`; nový blok checklistu = nový riadok tam a v teste
+`tools/test_checklist_results.py`.
