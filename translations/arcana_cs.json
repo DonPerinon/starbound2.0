@@ -36,7 +36,7 @@
    "status": "draft"
   },
   "/cinematics/arcana/arcana_seeker_desertstart/arcana_seeker_desertstart.cinematic|/panels/1/text": {
-   "cs": "Á! Ty jsi jistě ten Hledač, který byl poslán pro vyzvednutí. Já jsem ^orange;Flint^reset;, tvůj průvodce na cestě před námi.",
+   "cs": "Á! Ty jsi jistě ten Hledač, kterého poslali na vyzvednutí. Já jsem ^orange;Flint^reset;, tvůj průvodce na cestě před námi.",
    "en": "Ah! You must be the Seeker sent for the retrival. I'm ^orange;Flint^reset;, your guide for the trip ahead.",
    "status": "draft"
   },
@@ -211,7 +211,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_boss/arcana_codex_aeonTimepiece.codex|/contentPages/0": {
-   "cs": "Aby zachránili vesmír před katastrofou, kterou sami způsobili, shromáždili staří Hodináři všechny své zdroje do výroby svého posledního a největšího vynálezu a oběti. V této věčné stázi je Aeon Timepiece vším, co zbylo z dávno ztracené historie.",
+   "cs": "Aby zachránili vesmír před katastrofou, kterou sami způsobili, shromáždili staří Hodináři všechny své zdroje do stavby svého posledního a největšího vynálezu, své oběti. V této věčné stázi je Aeon Timepiece vším, co zbylo z dávno ztracené historie.",
    "en": "To preserve the universe from the calamity they've created themselves, the old Clockmakers gathered all of their resources into the makings of their last and greatest invention and sacrifice. Within this eternal stasis, the Aeon Timepiece is all that remains of the long lost history.",
    "status": "draft"
   },
@@ -291,7 +291,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_boss/arcana_codex_mageKing.codex|/contentPages/1": {
-   "cs": "Ačkoli jejich původní tělo bylo ztraceno ve válce proti strojům, Vallenovi ledoví klony dál vládnou rytířům svých přeludných hradů a věčně čekají na božské rozkazy Highmindu.",
+   "cs": "Ačkoli jeho původní tělo bylo ztraceno ve válce proti strojům, Vallenovy ledové klony dál vládnou rytířům svých přeludných hradů a věčně čekají na božské rozkazy Highmindu.",
    "en": "Though their original body was lost in the war against the machines, Vallen's icy clones continues to govern the knights of their mirage castles, eternally waiting for the Highmind's divine orders.",
    "status": "draft"
   },
@@ -341,7 +341,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_boss/arcana_codex_terminusReaper.codex|/description": {
-   "cs": "Krátký záznam o Žnecovi.",
+   "cs": "Krátký záznam o Ženci.",
    "en": "A short entry about the Harvester.",
    "status": "draft"
   },
@@ -431,7 +431,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_exousia/arcana_codex_exousia_1.codex|/contentPages/0": {
-   "cs": "Exousia je známá jako obrovská autoritářská říše pod vládou císaře Lvího srdce, Zelheima. Říše je rozdělena do čtyř hlavních mocností: Panovníka, Císařské armády, Císařské policie a Církve Dunamis. Ačkoli je Říše s většinou ostatních frakcí v míru, mnozí při obchodování s Exousijci stále zachovávají zvýšenou opatrnost ze strachu z obrovské vojenské moci Říše.",
+   "cs": "Exousia je známá jako obrovská autoritářská říše pod vládou císaře Zelheima Lví srdce. Říše je rozdělena do čtyř hlavních mocenských složek: Panovníka, Císařské armády, Císařské policie a Církve Dunamis. Ačkoli je Říše s většinou ostatních frakcí v míru, mnozí při obchodování s Exousijci stále zachovávají zvýšenou opatrnost ze strachu z obrovské vojenské moci Říše.",
    "en": "Exousia is known for being an enormous authoritarian empire under the rule of the Lionheart Emperor, Zelheim. The Empire is divided into four major powers, the Sovereign, the Imperial Army, the Imperial Police, and the Church of Dunamis. While the Empire is at peace with most other factions, many still take increased caution when conducting business with Exousians out of fear of the Empire's massive military power.",
    "status": "draft"
   },
@@ -481,7 +481,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_gilten/arcana_codex_3.codex|/contentPages/0": {
-   "cs": "^orange;Kolektiv Aurea^reset; je dlouho známý jako univerzální řád střežící artefakty, který založili Gilteni. V jeho čele stojí ^orange;Konstruktér^reset;, který dohlíží na uchování artefaktů i na vývoj gilteňské technologie.",
+   "cs": "^orange;Kolektiv Aurea^reset; je dlouho známý jako univerzální řád střežící artefakty, který založili Gilteni. V jeho čele stojí ^orange;Konstruktér^reset;, který dohlíží na uchování artefaktů i na vývoj giltenské technologie.",
    "en": "The ^orange;Aurea Collective^reset; is long known as an universal artifact safekeeping order, founded by the Gilten. At its head is the ^orange;Artificer^reset;, who oversees preservation of artifacts as well as the development of Gilten technology.",
    "status": "draft"
   },
@@ -506,32 +506,32 @@
    "status": "draft"
   },
   "/codex/arcana_codex_gilten/arcana_codex_gilten_1.codex|/description": {
-   "cs": "Kniha zachycující gilteňské dějiny.",
+   "cs": "Kniha zachycující giltenské dějiny.",
    "en": "A book documenting Gilten history.",
    "status": "draft"
   },
   "/codex/arcana_codex_gilten/arcana_codex_gilten_1.codex|/title": {
-   "cs": "Gilteňské dějiny ^#dfcf4e;I^reset;",
+   "cs": "Giltenské dějiny ^#dfcf4e;I^reset;",
    "en": "Gilten History ^#dfcf4e;I^reset;",
    "status": "draft"
   },
   "/codex/arcana_codex_gilten/arcana_codex_gilten_2.codex|/contentPages/0": {
-   "cs": "Lux Aureo, běžněji zvané ^orange;Světlo^reset;, vede všechny Gilteny svou září. První Svatý, Omnitueno, přinesl zjevení celé rase Gilteňů a stal se první nádobou Světla jako Ochranný božský drak.",
+   "cs": "Lux Aureo, běžněji zvané ^orange;Světlo^reset;, vede všechny Gilteny svou září. První Svatý, Omnitueno, přinesl zjevení celé rase Giltenů a stal se první nádobou Světla jako Ochranný božský drak.",
    "en": "Lux Aureo, or more commonly referred to as the ^orange;Light^reset;, guides all of the Gilten through its radiance. The first Saint, Omnitueno, brought revelation to all of the Gilten race, and became the first vessel of the Light as the Patron Divine Dragon.",
    "status": "draft"
   },
   "/codex/arcana_codex_gilten/arcana_codex_gilten_2.codex|/description": {
-   "cs": "Kniha zachycující gilteňské dějiny.",
+   "cs": "Kniha zachycující giltenské dějiny.",
    "en": "A book documenting Gilten history.",
    "status": "draft"
   },
   "/codex/arcana_codex_gilten/arcana_codex_gilten_2.codex|/title": {
-   "cs": "Gilteňské dějiny ^#dfcf4e;II^reset;",
+   "cs": "Giltenské dějiny ^#dfcf4e;II^reset;",
    "en": "Gilten History ^#dfcf4e;II^reset;",
    "status": "draft"
   },
   "/codex/arcana_codex_guide/arcana_codex_guide_1.codex|/contentPages/0": {
-   "cs": "\n^yellow;Arcana^reset; - Začínáme\n\nVítej v Arcaně! Tento mod přidává velké množství planet a předmětů a většina z nich je určena pro pozdní fázi hry. Abys mohl začít svou cestu jako mág, budeš si nejprve muset vyrobit ^orange;kouzelnický stůl^reset; u vynálezcova stolu nebo ručně. Pro zahájení hlavního postupu pak můžeš cestovat k Arkánním hvězdám a na arkánních planetách hledat ^orange;Arcaniovou rudu^reset;.\n",
+   "cs": "\n^yellow;Arcana^reset; - Začínáme\n\nVítej v Arcaně! Tento mod přidává velké množství planet a předmětů a většina z nich je určena pro pozdní fázi hry. Abys mohl začít svou cestu jako mág, budeš si nejprve muset vyrobit ^orange;kouzelníkův stůl^reset; u vynálezcova stolu nebo ručně. Pro zahájení hlavního postupu pak můžeš cestovat k Arkánním hvězdám a na arkánních planetách hledat ^orange;Arcaniovou rudu^reset;.\n",
    "en": "\n^yellow;Arcana^reset; - Getting Started\n\nWelcome to Arcana! This mod adds a large quantity of planets and items, and most are made for late-game gameplay. To start your journey as a mage, you will first need to craft a ^orange;magician's table^reset; at an inventor's table or by hand. To start the main progression, you can then travel to Arcane Stars and find ^orange;Arcanium Ore^reset; from Arcane planets.\n",
    "status": "draft"
   },
@@ -576,7 +576,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_havencrest/arcana_codex_havencrest_1.codex|/contentPages/0": {
-   "cs": "Kdysi dávno žili předkové Arcanianů ve městě z oblaků, obklopeni konstrukty, které vytvořili Prastarí.",
+   "cs": "Kdysi dávno žili předkové Arcanianů ve městě z oblaků, obklopeni konstrukty, které vytvořili Prastaří.",
    "en": "Long ago, ancestors of the Arcanians dwelled in a city of clouds, surrounded by constructs created by the ancients.",
    "status": "draft"
   },
@@ -676,7 +676,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_horizon/arcana_codex_horizon_2.codex|/description": {
-   "cs": "Dokument vysvětlující motiv Horizonu při pokusu probudit The World Horizon.",
+   "cs": "Dokument vysvětlující proč se Horizon snaží probudit The World Horizon.",
    "en": "A document explaining the Horizon's motive for trying to awaken the World Horizon.",
    "status": "draft"
   },
@@ -766,7 +766,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_3.codex|/contentPages/0": {
-   "cs": "^orange;Urban Edge: Moderní bydlení^reset;\nPřipraven proměnit své obydlí v útulný domov? S Urban Edge to zvládneš! Našim posláním je dát tvému domovu nádech moderního stylu a pohodlné atmosféry. Pojďme se podívat, čím se stáváme tvým oblíbeným obchodem s nábytkem.\n\n^#8a9855;Moderní elegance^reset;\nPředstav si to: elegantní design, špičkové materiály a dokonalé geometrické rozvržení. Naše kolekce Moderní elegance je pro ty, kdo se chtějí vyjádřit prostřednictvím minimalismu.",
+   "cs": "^orange;Urban Edge: Moderní bydlení^reset;\nPřipraven proměnit své obydlí v útulný domov? S Urban Edge to zvládneš! Naším posláním je dát tvému domovu nádech moderního stylu a pohodlné atmosféry. Pojďme se podívat, proč jsme tím pravým obchodem s nábytkem právě pro tebe.\n\n^#8a9855;Moderní elegance^reset;\nPředstav si to: elegantní design, špičkové materiály a dokonalé geometrické rozvržení. Naše kolekce Moderní elegance je pro ty, kdo se chtějí vyjádřit prostřednictvím minimalismu.",
    "en": "^orange;Urban Edge: Modern Living^reset;\nReady to turn your living space into a cozy haven? Urban Edge has got you covered! We're all about giving your home that touch of modern flair and comfy vibes. Let's dive into what makes us your go-to furnishing haven.\n\n^#8a9855;Modern Elegance^reset;\nPicture this: sleek designs, top-notch materials, and perfect geometric layouts. Our Modern Elegance collection is for those who want to express themselves through minimalism.",
    "status": "draft"
   },
@@ -821,7 +821,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_misc/arcana_codex_misc_6.codex|/contentPages/1": {
-   "cs": "Internet, také známý jako IPN neboli Interplanetární síť, je v systémech Koalice zásadní službou. Zatímco komunikace mezi různými IPN na vzdálených planetách je nákladná a jejich údržba a aktualizace nesmírně zdlouhavé, nedávný vývoj warpových technologií tento proces pomohl urychlit a vedl i ke stavbě prvního datového trezoru Koalice.",
+   "cs": "Internet, také známý jako IPN neboli Interplanetární síť, je v systémech Koalice zásadní službou. Ačkoli je komunikace mezi různými IPN na vzdálených planetách nákladná a její údržba a aktualizace nesmírně zdlouhavé, nedávný vývoj warpových technologií tento proces pomohl urychlit a vedl i ke stavbě prvního datového trezoru Koalice.",
    "en": "The Internet, also knowns as the IPN or Interplanetary Network, is an essential service within Coalition systems. Whilst communication between different IPNs between distant planets is costly and exceedingly time consuming to maintain and update, recent development of warp technologies have helped to accelerate this process, as well as leading to the construction of the first Coalition data-vault.",
    "status": "draft"
   },
@@ -836,7 +836,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_mission/arcana_codex_desertstart1.codex|/contentPages/0": {
-   "cs": "\n^blue;[---]^reset;: Takže... opravdu to tu chceš prostě nechat?\n\n^#893EC5;[---]^reset;: Hele, něco tu přece musím nechat! Však víš, pro příští generaci a tak.\n\n^blue;[---]^reset;: A ty sis vybral zrovna tohle? Ze všeho?\n\n^#893EC5;[---]^reset;: Ále no tak. Mnohem působivějších věcí máme zpátky na lodi.\n",
+   "cs": "\n^blue;[---]^reset;: Takže... opravdu to tu chceš prostě nechat?\n\n^#893EC5;[---]^reset;: Hele, něco tu přece musím nechat! Však víš, pro příští generaci a tak.\n\n^blue;[---]^reset;: A ty sis vybral zrovna tohle? Ze všeho?\n\n^#893EC5;[---]^reset;: Ále no tak. Na lodi máme mnohem působivější věci.\n",
    "en": "\n^blue;[---]^reset;: So... are you really going to just leave it here?\n\n^#893EC5;[---]^reset;: Hey, I have to leave behind something! You know, for the next generation and whatnots.\n\n^blue;[---]^reset;: And that's what you've picked? Out of everything?\n\n^#893EC5;[---]^reset;: Oh c'mon. We have way more impressive stuff back at the ship.\n",
    "status": "draft"
   },
@@ -881,7 +881,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_monarch/arcana_codex_monarch_2.codex|/contentPages/1": {
-   "cs": "„Zapomenutá světla spravedlnosti a soudu byla znovu probuzena,“ řekl Bezbarvý svědkům. Obrněná postava poté zmizela a už ji nikdo neviděl déle než stovky let. ",
+   "cs": "\"Zapomenutá světla spravedlnosti a soudu byla znovu probuzena,\" řekl Bezbarvý svědkům. Obrněná postava poté zmizela a už ji nikdo neviděl déle než stovky let. ",
    "en": "'The forgotten lights of justice and judgement have been awoken once more', the Colorless said to the witnesses. The armored figure then disappeared, and no one has seen him in more than hundreds of years. ",
    "status": "draft"
   },
@@ -921,7 +921,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_steelblades/arcana_codex_steelblades_2.codex|/contentPages/1": {
-   "cs": "Když jsem byl na pokraji ukončení svého nesmyslného života, objevil se on. „Připoj se ke mně,“ řekl. Tím mi dal bezpečí a mnohem víc. Kdyby nebylo jeho, nikdy bych nenašel svůj smysl. Proto budu následovat Rytíře, svého zachránce, až do posledního dechu.",
+   "cs": "Když jsem byl na pokraji ukončení svého nesmyslného života, objevil se on. \"Připoj se ke mně,\" řekl. Tím mi dal bezpečí a mnohem víc. Kdyby nebylo jeho, nikdy bych nenašel svůj smysl. Proto budu následovat Rytíře, svého zachránce, až do posledního dechu.",
    "en": "When I was on the brink of ending my meaningless life, he appeared. 'Join me', he said. With that, I was given safety and much more. If it weren't for him, I would have never found my purpose. That is why I will follow the Knight, my savior, till my dying breath.",
    "status": "draft"
   },
@@ -936,7 +936,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_viridescent/arcana_codex_viridescent_1.codex|/contentPages/0": {
-   "cs": "Viridescentní planety jsou zářivě zelené, strašlivě jedovaté planety plné řek kyselého ichoru. Zůstaly tam sice zbytky civilizace, ale tyto planety jsou už dlouho neobyvatelné a většina druhů se na ně neodváží vkročit. Rostlinný život tu lze najít jen vzácně, ale většina rostlin se vyvinula tak, že jsou při dotyku smrtící, a několik vybraných získalo pozemskou pohyblivost či dokonce schopnost létat.",
+   "cs": "Viridescentní planety jsou zářivě zelené, strašlivě jedovaté planety plné řek kyselého ichoru. Zůstaly tam sice zbytky civilizace, ale tyto planety jsou už dlouho neobyvatelné a většina druhů se na ně neodváží vkročit. Rostlinný život tu lze najít jen vzácně, ale většina rostlin se vyvinula tak, že jsou při dotyku smrtící, a několik vybraných získalo schopnost pohybovat se po zemi, či dokonce létat.",
    "en": "Viridescent planets are vibrantly green, horrifically toxic planets filled with rivers of acidic ichor. Some remains of civilization still linger, but these planets have been inhospitable for a long time, with most species not daring to set foot on them. Plant life can be found rarely, but most of them have evolved to be lethal on touch, with a select few evolving terrestrial mobility or even flight capabilities.",
    "status": "draft"
   },
@@ -1311,7 +1311,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_anvil/arcana_crafting_anvil_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniová kovadlina",
+   "cs": " Kovadlina z arcania",
    "en": " Arcanium Anvil",
    "status": "draft"
   },
@@ -1461,7 +1461,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_anvil/arcana_exousia_crafting_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Zbrojnice Exousie",
+   "cs": " Zbrojnice Exousia",
    "en": " Exousia Armory",
    "status": "draft"
   },
@@ -1501,12 +1501,12 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/lblSubtitle/value": {
-   "cs": " ^orange;Výroba základního gilteňského vybavení.^reset;",
+   "cs": " ^orange;Výroba základního giltenského vybavení.^reset;",
    "en": " ^orange;Basic Gilten equipment crafting.^reset;",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_1.config|/paneLayout/lblTitle/value": {
-   "cs": " Stůl Následovníka",
+   "cs": " Stůl následovníka",
    "en": " Follower's Table",
    "status": "draft"
   },
@@ -1546,12 +1546,12 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_2.config|/paneLayout/lblSubtitle/value": {
-   "cs": " ^orange;Výroba pokročilého gilteňského vybavení.^reset;",
+   "cs": " ^orange;Výroba pokročilého giltenského vybavení.^reset;",
    "en": " ^orange;Advanced Gilten equipment crafting.^reset;",
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/arcana_crafting_aurea_1_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Apoštolův stůl",
+   "cs": " Stůl apoštola",
    "en": " Apostle's Table",
    "status": "draft"
   },
@@ -1571,7 +1571,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_aurea_1/specialarmor.config|/paneLayout/lblTitle/value": {
-   "cs": " Kovadlina pro úpravu zbroje",
+   "cs": " Kovadlina na úpravu zbroje",
    "en": " Armor Altering Anvil",
    "status": "draft"
   },
@@ -1596,7 +1596,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_2.config|/paneLayout/lblButton3/value": {
-   "cs": "Vanilkové vaření",
+   "cs": "Klasické vaření",
    "en": "Vanilla Cooking",
    "status": "draft"
   },
@@ -1651,7 +1651,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/lblButton3/value": {
-   "cs": "Vanilkové vaření",
+   "cs": "Klasické vaření",
    "en": "Vanilla Cooking",
    "status": "draft"
   },
@@ -1681,7 +1681,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_3.config|/paneLayout/lblTitle/value": {
-   "cs": " Poháněná kuchyňská stanice",
+   "cs": " Napájená kuchyňská stanice",
    "en": " Powered Cooking Station",
    "status": "draft"
   },
@@ -1706,7 +1706,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_cookingStation/arcana_crafting_cookingStation_4.config|/paneLayout/lblButton3/value": {
-   "cs": "Vanilkové vaření",
+   "cs": "Klasické vaření",
    "en": "Vanilla Cooking",
    "status": "draft"
   },
@@ -1796,7 +1796,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniový extraktor esence",
+   "cs": " Extraktor esence z arcania",
    "en": " Arcanium Essence Extractor",
    "status": "draft"
   },
@@ -1826,7 +1826,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_essenceExtractor/arcana_crafting_essenceExtractor_4.config|/paneLayout/lblTitle/value": {
-   "cs": " Zlacený extraktor esence",
+   "cs": " Pozlacený extraktor esence",
    "en": " Gilded Essence Extractor",
    "status": "draft"
   },
@@ -1861,7 +1861,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniová pec",
+   "cs": " Pec z arcania",
    "en": " Arcanium Furnace",
    "status": "draft"
   },
@@ -1931,7 +1931,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_furnace/arcana_crafting_furnace_4.config|/paneLayout/lblTitle/value": {
-   "cs": " Zlatá tavicí pec",
+   "cs": " Zlatavá tavicí pec",
    "en": " Auric Smelter",
    "status": "draft"
   },
@@ -1976,7 +1976,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_1.config|/paneLayout/lblTitle/value": {
-   "cs": " Kouzelnický stůl",
+   "cs": " Kouzelníkův stůl",
    "en": " Magician's Table",
    "status": "draft"
   },
@@ -2066,7 +2066,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_main/arcana_crafting_main_3.config|/paneLayout/lblTitle/value": {
-   "cs": " Kyberneticův stůl",
+   "cs": " Kyberneticistův stůl",
    "en": " Cyberneticist's Table",
    "status": "draft"
   },
@@ -2166,7 +2166,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_3.config|/paneLayout/lblTitle/value": {
-   "cs": " Základní tech stanice",
+   "cs": " Základní technologická stanice",
    "en": " Basic Tech Station",
    "status": "draft"
   },
@@ -2221,7 +2221,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_techStation/arcana_crafting_techStation_4.config|/paneLayout/lblTitle/value": {
-   "cs": " Pokročilá tech stanice",
+   "cs": " Pokročilá technologická stanice",
    "en": " Advanced Tech Station",
    "status": "draft"
   },
@@ -2236,7 +2236,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_trading/contribhats.config|/paneLayout/lblTitle/value": {
-   "cs": " Kloboukárna",
+   "cs": " Obchod s klobouky",
    "en": " Hat Shop",
    "status": "draft"
   },
@@ -2286,7 +2286,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/lblButton2/value": {
-   "cs": "Vanilkové bloky",
+   "cs": "Klasické bloky",
    "en": "Vanilla Blocks",
    "status": "draft"
   },
@@ -2311,7 +2311,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniová pracovna",
+   "cs": " Pracovní stanice z arcania",
    "en": " Arcanium Workstation",
    "status": "draft"
   },
@@ -2341,7 +2341,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/lblButton2/value": {
-   "cs": "Vanilkové bloky",
+   "cs": "Klasické bloky",
    "en": "Vanilla Blocks",
    "status": "draft"
   },
@@ -2366,7 +2366,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_3.config|/paneLayout/lblTitle/value": {
-   "cs": " Moderní pracovna",
+   "cs": " Moderní pracovní stanice",
    "en": " Modern Workstation",
    "status": "draft"
   },
@@ -2396,7 +2396,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/lblButton2/value": {
-   "cs": "Vanilkové bloky",
+   "cs": "Klasické bloky",
    "en": "Vanilla Blocks",
    "status": "draft"
   },
@@ -2421,7 +2421,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_crafting_workbench_4.config|/paneLayout/lblTitle/value": {
-   "cs": " Aurelská pracovna",
+   "cs": " Aureliánská pracovní stanice",
    "en": " Aurelian Workstation",
    "status": "draft"
   },
@@ -2451,7 +2451,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/arcana_exousia_crafting_1.config|/paneLayout/lblTitle/value": {
-   "cs": " Pracovna Exousie",
+   "cs": " Dílna Exousia",
    "en": " Exousia Workstation",
    "status": "draft"
   },
@@ -2596,7 +2596,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniová pracovna",
+   "cs": " Pracovní stanice z arcania",
    "en": " Arcanium Workstation",
    "status": "draft"
   },
@@ -2646,7 +2646,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_crafting_workbench_4.config|/paneLayout/lblTitle/value": {
-   "cs": " Aurelská pracovna",
+   "cs": " Aureliánská pracovní stanice",
    "en": " Aurelian Workstation",
    "status": "draft"
   },
@@ -2671,7 +2671,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/misc/arcana_exousia_crafting_1.config|/paneLayout/lblTitle/value": {
-   "cs": " Pracovna Exousie",
+   "cs": " Dílna Exousia",
    "en": " Exousia Workstation",
    "status": "draft"
   },
@@ -2711,7 +2711,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_crafting_workbench/orion.config|/paneLayout/lblTitle/value": {
-   "cs": " Výrobní stůl Orionu",
+   "cs": " Výrobní stůl Orion",
    "en": " Orion Crafting Table",
    "status": "draft"
   },
@@ -2801,7 +2801,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_spectwing/arcana_spectwing_1.config|/paneLayout/lblTitle/value": {
-   "cs": " Duchokámen",
+   "cs": " Soulstone",
    "en": " Soulstone",
    "status": "draft"
   },
@@ -2851,7 +2851,7 @@
    "status": "draft"
   },
   "/interface/arcana/arcana_spectwing/arcana_spectwing_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Duchokámen",
+   "cs": " Soulstone",
    "en": " Soulstone",
    "status": "draft"
   },
@@ -2931,7 +2931,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_bag/2.config|/gui/title/value": {
-   "cs": "^#ff0,shadow;Úložiště esence",
+   "cs": "^#ff0,shadow;Úložiště esencí",
    "en": "^#ff0,shadow;Essence Storage",
    "status": "draft"
   },
@@ -2976,7 +2976,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_factoryBook.config|/gui/windowtitle/title": {
-   "cs": "Příručka továrny",
+   "cs": "Tovární příručka",
    "en": "Factory Handbook",
    "status": "draft"
   },
@@ -3016,12 +3016,12 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_guideBook.config|/gui/tutorialPane/children/tutorialArea/children/label_0/value": {
-   "cs": "Vítej v Arcaně! Toto je stručný průvodce začátkem s obsahem tohoto modu a postupem Arcany prvními třemi novými hvězdami.",
+   "cs": "Vítej v Arcaně! Toto je stručný průvodce, jak začít s obsahem tohoto modu a jak v Arcaně postupovat prvními třemi novými hvězdami.",
    "en": "Welcome to Arcana! This is a brief guide to getting started with this mod's content, as well as Arcana's progression through the first three of Arcana's new stars.",
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_guideBook.config|/gui/tutorialPane/children/tutorialArea/children/label_1/value": {
-   "cs": "Abys zahájil své dobrodružství, budeš si nejprve muset vyrobit ^orange;Kouzelnický stůl^reset; u vynálezcova stolu nebo ručně. Až si obstaráš dostatečné vybavení, můžeš cestovat k ^orange;Arkánním hvězdám^reset; a najít Arcaniovou rudu, nový nerost 6. stupně používaný v raných receptech Arcany.",
+   "cs": "Abys zahájil své dobrodružství, budeš si nejprve muset vyrobit ^orange;Kouzelníkův stůl^reset; u vynálezcova stolu nebo ručně. Až si obstaráš dostatečné vybavení, můžeš cestovat k ^orange;Arkánním hvězdám^reset; a najít Arcaniovou rudu, nový nerost 6. stupně používaný v raných receptech Arcany.",
    "en": "To start your adventure, you will first need to craft a ^orange;Magician's Table^reset; at an inventor's table or by hand. When you've gathered adequate equipment, you can travel to ^orange;Arcane Stars^reset; and find Arcanium Ore, a new Tier 6 mineral used for early Arcana crafting recipes.",
    "status": "draft"
   },
@@ -3036,7 +3036,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_books/arcana_guideBook.config|/gui/tutorialPane/children/tutorialArea/children/label_4/value": {
-   "cs": "Tvůj průzkum Osvětlené hvězdy tě zavede k novým rudám a bossům 7. stupně. Jejich poražení na planetách ^#ab0927;Animus^reset; nebo ^#63864f;Evoaquatic^reset; ti umožní postoupit dál.",
+   "cs": "Tvůj průzkum Osvětlené hvězdy tě zavede k novým rudám a bossům 7. stupně. Když některého z nich porazíš na planetách ^#ab0927;Animus^reset; nebo ^#63864f;Evoaquatic^reset;, můžeš postoupit dál.",
    "en": "Your exploration to the Illuminated Star will lead you to new ores and the Tier 7 Bosses. Defeating either in ^#ab0927;Animus^reset; or ^#63864f;Evoaquatic^reset; planets will allow you to progress further.",
    "status": "draft"
   },
@@ -3081,12 +3081,12 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_books/bosses.config|/bosses/0/description": {
-   "cs": "Setkáš se s ním v Glitchském ledovém hradě na planetách tundry.",
+   "cs": "Setkáš se s ním v glitchském ledovém hradě na planetách tundry.",
    "en": "Encountered in the Glitch Ice Castle, on Tundra planets.",
    "status": "draft"
   },
   "/interface/scripted/arcana_books/bosses.config|/bosses/1/description": {
-   "cs": "Setkáš se s ním v Glitchské sopečné kovárně na sopečných planetách.",
+   "cs": "Setkáš se s ním v glitchské sopečné kovárně na sopečných planetách.",
    "en": "Encountered in the Glitch Volcanic Forge, on Volcanic planets.",
    "status": "draft"
   },
@@ -3226,12 +3226,12 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_relics/arcana_relics.config|/gui/lblInfo/value": {
-   "cs": "^shadow;^orange;Relikvie^reset;\nRelikvie jsou nositelné předměty, které lze najít v podzemních setkáních Arcany. Chceš-li relikvii nasadit, vlož ji do jednoho z dostupných slotů.",
+   "cs": "^shadow;^orange;Relikvie^reset;\nRelikvie jsou nositelné předměty, které lze najít v podzemních nálezištích Arcany. Chceš-li relikvii nasadit, vlož ji do jednoho z dostupných slotů.",
    "en": "^shadow;^orange;Relics^reset;\nRelics are wearables that can be found in Arcana underground encounters. To equip a relic, drop it in one of the avaliable slots.",
    "status": "draft"
   },
   "/interface/scripted/arcana_relics/info.config|/gui/lblInfo/value": {
-   "cs": "^orange;Relikvie^reset;\nRelikvie lze najít ve vzácných podzemních setkáních Arcany. Chceš-li relikvii aktivovat, vlož ji do jednoho z dostupných slotů.",
+   "cs": "^orange;Relikvie^reset;\nRelikvie lze najít ve vzácných podzemních nálezištích Arcany. Chceš-li relikvii aktivovat, vlož ji do jednoho z dostupných slotů.",
    "en": "^orange;Relics^reset;\nRelics can be found in rare Arcana underground encounters. To activate a relic, drop it in one of the avaliable slots.",
    "status": "draft"
   },
@@ -3276,7 +3276,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_updates/arcana_updates_gui.config|/gui/sampleScrollArea/children/tabLabel_4/value": {
-   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magidřevo a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek rané Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nZe Solar Guardiana nyní vždy padají 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
+   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraně, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Trojitý úder.\nPřidána Corrodiová dýka, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchiový hlasatel. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Syntetické vlákno nebo Nanotkaninu. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nKovadlina elementalisty přejmenována na Základní kovadlinu.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na obvody Behest.\nSlipstream Composites přejmenovány na Syntetické vlákno a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magidřevo a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v technologické stanici.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nÚlomky Renatine a Sceantine už nelze získat.\nEsence Intima, Vile Essence, Esence Aeon, Fluorescenční majáky, Herbs a Články Regulus už nelze získat.\nTechnologická stanice nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 holosiových ingotů, 1 baterie a 6 arcaniových ingotů a lze ji vyrobit na počáteční úrovni Kouzelníkova stolu.\nElysijské čepele, Květinový štít a Ariokovaný štít přidány do vzácných pokladových tabulek rané Arcany.\nSmlouva krejčího přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Esence Aeon, ale místo toho 12x List Aeon. (1 List Aeon je potřeba na výrobu 1 Ingotu Nullatus nebo 1 Znaku Aeon, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunární insignie. (1 je potřeba na výrobu 1 Ingotu Nullatus nebo 1 Znaku Lunar.)\nZe Slunečního strážce nyní vždy padají 4 Sluneční medailony a 24 Slunečních esencí.\nSníženo základní poškození Corrodiové měsíční čepele z 37,4 na 36,4.\nCorrodiový glejv nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Tanta Hangetsu z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
    "en": "Added a new playable race, the ^orange;Spectwing^reset;.\n\nThe Spectwings are a race of winged insectoids, brought into physical form by cosmic rifts known as the Abyss. As natural abyssborn predators, they bear sharp claws, sturdy carapaces, as well as dazzling wings to attract prey.\n\nAdded ^orange;Scythes^reset;, a new weapon type that has lifesteal or inflicts certain unique statuses, but has a weaker damage output compared to other weapons.\n\nAdded a new environment, the ^orange;Abyssal Woods^reset;, replacing the main biome in Desolate planets.\nAdded a new village, the ^orange;Spectwing Nest^reset;, found primarily in Abyssal Woods or Illuminated planets.\n\n\nAdditions:\n\nAdded the following tenant types:\nLuye Heishe (Luye Tag)\nSeeker (Aurea Tag)\nArcanian Starfarer (Astral Tag)\nArcanian Mage (Runic Tag)\n\nAdded the following farmables:\nFluxroot (Superstorm Expanse, Neon Sea, Viridescent)\nTidenut (Shining Sea, Azure Sea)\nVirusac (Viridescent, Evoaquatic)\nBloody Gem (Animus)\nJungle Mango (Verdant)\nTatalot (Desolate, Nightmist)\nShellfruit (Bamboo Forest, Arcane Forest, various undergrounds)\n\nAdded the following factory machines:\n^orange;Refinery^reset;: An industrial machine for turning substances into refined materials and compounds, useful for producing fuel cells, synthweaves and plastic.\n^orange;Fuel Generator^reset;: A standard generator, useful for powering a large quantity of factory machines. Requires refined fuel cells to run.\n\nAdded Winter Feast foods! A big thanks to the contributors!\nAdded the Hall of Champions, a small area displaying statues of event contest winners within Lighthaven.\nAdded the Triple Decking Slam.\nAdded Corrodium Dagger, a weapon that inflicts Acidic Burning, which deals Poison damage based on target's maximum health (30 ~ 200 Poison damage per second).\nAdded new colors to the paint station.\nAdded new Titancorp crates.\nAdded a new boss theme, The Living Shadows, by Doranarasi\nAdded a new biome theme, Decline Region, by Doranarasi\n\n\nChanges:\n\nUpdated sprite and adjusted some attacks and the arena for the Dheral, and its in-game name is changed to the Erchius Herald. Its base health is increased from 1600 to 2100.\nSeveral armor sets now require either Synthweave or Nanoweave to craft. These can be found from dungeons or manufactured in Arcana's refinery.\nUpdated sprites for various tiles and crafting items.\nUpdated sprites for various furniture crafting stations & Exousia bookcase.\nUpdated descriptions for some essences.\nIncreased amount of tech cards crafted in recipes, from 4 to 6.\nRenamed Elementalist's Anvil to Basic Anvil.\nRenamed Orion Tech cards to Optimized Tech Cards.\nRenamed Behest Dongles to Behest Circuits.\nRenamed Slipstream Composites to Synthweave, and changed some of its corresponding recipes.\nVerrostin tech cards are no longer obtainable. Recipes instead use optimized tech cards or verrostin components.\nReduced tile mining time for Magiwood and Kuromatsu themed tiles.\nReduced costs for crafting wired objects and EPP augments in the Tech Station.\nChanged attack combo and sprite for Tenebrosity.\nChanged rarity of most Luye furniture from rare to common.\nRenamed Illuminated Stars to Pale Stars.\nRenamed Desolate planets to Abyssal Woods. Desolate is now a sub-biome.\nRenatine Fragments and Sceantine are no longer obtainable.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs and Regulus Cells are no longer obtainable.\nTech Station now requires 4 Copper Components, 1 Battery and 8 Silver Bars to craft instead of 4 Holosium Bars, 1 Battery and 6 Arcanium Bars, and can be crafted at the starting tier of the Magician's Table.\nAdded Elysian Blades, Floral Shield and Arioforged Shield to early-game Arcana rare treasure pools.\nAdded Tailor Contract to the recruitment board's default contracts.\nAdded a teleporter to the Lighthaven training room.\nAdded an info text to the relics menu.\n\nReduced Aeon Timepiece's base health from 9100 to 9000. It no longer drops Aeon Essence, and instead drops 12 Aeon Leaf. (1 Aeon Leaf is required to craft 1 Nullatus Bar or 1 Aeon Sigil, 3 are needed to craft the Aeon Armor Set.)\nEvolapis and Cosmo Nemesis will now always drop 24 of their respective boss drops, as opposed of 16~22. (21 is required for their respective armor sets, and more for their themed weapons.)\nDheral will now always drop 4 Lunar Insignia. (1 is required to craft 1 Nullatus Bar or 1 Lunar Sigil.)\nSolar Guardian will now always drop 4 Solar Medallion and 24 Solar Essence.\nReduced base damage for Corrodium Moon Blade from 37.4 to 36.4.\nCorrodium Glaive now inflicts Acidic Burning when a critical hit is triggered.\nIncreased base damage for Hangetsu Tanto from 30.6 to 34.2.\nIncresed enhanced state damage for Luxiant from 120 to 136.",
    "status": "draft"
   },
@@ -3291,7 +3291,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_upgrade/arcana_upgrade.config|/gui/btnUpgrade/caption": {
-   "cs": "Vylepšení",
+   "cs": "Vylepšit",
    "en": "Upgrade",
    "status": "draft"
   },
@@ -3326,7 +3326,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_upgrade/arcana_upgrade.config|/gui/windowtitle/title": {
-   "cs": "^#ffffff; ^orange;¤^reset; Vylepšit kovadlinu^reset;",
+   "cs": "^#ffffff; ^orange;¤^reset; Vylepšovací kovadlina^reset;",
    "en": "^#ffffff; ^orange;¤^reset; Upgrade Anvil^reset;",
    "status": "draft"
   },
@@ -3371,7 +3371,7 @@
    "status": "draft"
   },
   "/interface/scripted/itemBlacklist/itemBlacklist.config|/gui/windowtitle/title": {
-   "cs": "Auto-mazání",
+   "cs": "Automatický koš",
    "en": "Auto Trash",
    "status": "draft"
   },
@@ -3836,7 +3836,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_anvil_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniová kovadlina",
+   "cs": " Kovadlina z arcania",
    "en": " Arcanium Anvil",
    "status": "draft"
   },
@@ -3951,7 +3951,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_vendor_5.config|/paneLayout/lblTitle/value": {
-   "cs": " Směnárna esencí",
+   "cs": " Směnárna esence",
    "en": " Essence Exchange",
    "status": "draft"
   },
@@ -4021,7 +4021,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/arcana_crafting_workbench_2.config|/paneLayout/lblTitle/value": {
-   "cs": " Arcaniová pracovna",
+   "cs": " Pracovní stanice z arcania",
    "en": " Arcanium Workstation",
    "status": "draft"
   },
@@ -4071,7 +4071,7 @@
    "status": "draft"
   },
   "/interface/windowconfig/arcana_luye_crafting_1.config|/paneLayout/lblTitle/value": {
-   "cs": "Vařič čaje Luye",
+   "cs": "Čajový automat Luye",
    "en": " Luye Tea Brewer",
    "status": "draft"
   },
@@ -4121,12 +4121,12 @@
    "status": "draft"
   },
   "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/windowtitle/subtitle": {
-   "cs": " ^#b9b5b2;Chutné svačinky",
+   "cs": " ^#b9b5b2;Chutné svačiny",
    "en": " ^#b9b5b2;Tasty Snacks",
    "status": "draft"
   },
   "/interface/windowconfig/arcana_vendor_brown.config|/paneLayout/windowtitle/title": {
-   "cs": " Automat",
+   "cs": " Prodejní automat",
    "en": " Vending Machine",
    "status": "draft"
   },
@@ -4561,7 +4561,7 @@
    "status": "draft"
   },
   "/items/active/arcana_spells/ice/frostLance/frostLance.activeitem|/description": {
-   "cs": "Vystřelí pronikavou ledovou píku. ^green;Způsobuje 1 stupeň Třesavky a zvyšuje poškození.^reset;",
+   "cs": "Vystřelí pronikavou ledovou píku. ^green;Způsobuje 1 stupeň Mrazení a zvyšuje poškození.^reset;",
    "en": "Fires a piercing ice lance. ^green;Inflicts 1 stack of Shivery and deals more damage.^reset;",
    "status": "draft"
   },
@@ -4621,7 +4621,7 @@
    "status": "draft"
   },
   "/items/active/arcana_spells/ice/icySlash/icySlash.activeitem|/description": {
-   "cs": "Přivolá ledovou čepel, která rozetne tvé nepřátele. ^green;Způsobuje 1 stupeň Třesavky, určeno pro boj zblízka.^reset;",
+   "cs": "Přivolá ledovou čepel, která rozetne tvé nepřátele. ^green;Způsobuje 1 stupeň Mrazení, určeno pro boj zblízka.^reset;",
    "en": "Summons an icy blade to cut through your enemies. ^green;Inflicts 1 stack of Shivery, designed for close combat.^reset;",
    "status": "draft"
   },
@@ -4636,12 +4636,12 @@
    "status": "draft"
   },
   "/items/active/arcana_spells/ice/shiveringShot/shiveringShot.activeitem|/description": {
-   "cs": "Vystřelí zvláštní ledovou kulku. ^green;Způsobuje 1 stupeň Třesavky. Při 6 stupních Třesavky nepřítel utrží bonusové ledové poškození a spustí Osamění.^reset;",
+   "cs": "Vystřelí zvláštní ledovou kulku. ^green;Způsobuje 1 stupeň Mrazení. Při 6 stupních Mrazení nepřítel utrží bonusové ledové poškození a spustí Osamění.^reset;",
    "en": "Shoots a special ice bullet. ^green;Inflicts 1 stack of Shivery. At 6 stacks of Shivery, the enemy recieves bonus ice damage and triggers Solitude.^reset;",
    "status": "draft"
   },
   "/items/active/arcana_spells/ice/shiveringShot/shiveringShot.activeitem|/shortdescription": {
-   "cs": "^#1276e5;< ^reset;Třesavý výstřel^#1276e5; >^reset;",
+   "cs": "^#1276e5;< ^reset;Mrazivý výstřel^#1276e5; >^reset;",
    "en": "^#1276e5;< ^reset;Shivering Shot^#1276e5; >^reset;",
    "status": "draft"
   },
@@ -4736,7 +4736,7 @@
    "status": "draft"
   },
   "/items/active/shields/arcana_shield_suppressionShield.activeitem|/description": {
-   "cs": "Standardní potlačovací štít exousianských policistů.",
+   "cs": "Standardní potlačovací štít exousijských policistů.",
    "en": "A standard supression shield for Exousian police officers.",
    "status": "draft"
   },
@@ -4846,7 +4846,7 @@
    "status": "draft"
   },
   "/items/active/unsorted/laserminer/arcana_laserminer_energizedMiningLaser.activeitem|/description": {
-   "cs": "Vylepšený těžební laser vyrobený z elektrolitů.",
+   "cs": "Vylepšený těžební laser vyrobený z Electrolitů.",
    "en": "An enhanced mining laser tool built with Electrolites.",
    "status": "draft"
   },
@@ -4986,12 +4986,12 @@
    "status": "draft"
   },
   "/items/active/weapons/aeon_weapons/aeon_shortbow_1/aeon_shortbow_1.activeitem|/shortdescription": {
-   "cs": "Eónový dlouhý luk",
+   "cs": "Dlouhý luk Aeonu",
    "en": "Aeon Longbow",
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_axe_1/animus_axe_1.activeitem|/description": {
-   "cs": "Sekera vykovaná z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
+   "cs": "Sekera vykovaná z kusu Anima a arcania. ^green;Způsobuje Vypálení duše, které časem působí skutečné poškození.^reset;",
    "en": "An axe forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5006,7 +5006,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_bow_1/animus_bow_1.activeitem|/description": {
-   "cs": "Luk vykovaný z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
+   "cs": "Luk vykovaný z kusu Anima a arcania. ^green;Způsobuje Vypálení duše, které časem působí skutečné poškození.^reset;",
    "en": "A bow forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5021,7 +5021,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_broadsword_1/animus_broadsword_1.activeitem|/description": {
-   "cs": "Meč vykovaný z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
+   "cs": "Meč vykovaný z kusu Anima a arcania. ^green;Způsobuje Vypálení duše, které časem působí skutečné poškození.^reset;",
    "en": "A sword forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5031,7 +5031,7 @@
    "status": "draft"
   },
   "/items/active/weapons/animus_weapons/animus_spear_1/animus_spear_1.activeitem|/description": {
-   "cs": "Kopí vykované z kusu Anima a arcania. ^green;Způsobuje Spálení duše, které časem působí skutečné poškození.^reset;",
+   "cs": "Kopí vykované z kusu Anima a arcania. ^green;Způsobuje Vypálení duše, které časem působí skutečné poškození.^reset;",
    "en": "An spear forged from Anima Chunk and Arcanium. ^green;Inflicts Soulburn, dealing true damage over time.^reset;",
    "status": "draft"
   },
@@ -5401,7 +5401,7 @@
    "status": "draft"
   },
   "/items/active/weapons/aurea_weapons/aurea_bow_2/aurea_bow_2.activeitem|/description": {
-   "cs": "Gilteňský luk prosycený světlem.",
+   "cs": "Giltenský luk prosycený světlem.",
    "en": "A light-infused Gilten bow.",
    "status": "draft"
   },
@@ -5666,7 +5666,7 @@
    "status": "draft"
   },
   "/items/active/weapons/azure_weapons/azure_pistol_basic/azure_pistol_basic.activeitem|/description": {
-   "cs": "Prototyp pistole používaný posádkou arcanských lodí.",
+   "cs": "Prototyp pistole používaný posádkou arcanianských lodí.",
    "en": "A prototype pistol used by Arcanian ship crew.",
    "status": "draft"
   },
@@ -5696,7 +5696,7 @@
    "status": "draft"
   },
   "/items/active/weapons/azure_weapons/azure_sniperRifle_basic/azure_sniperRifle_basic.activeitem|/description": {
-   "cs": "Rezavá odstřelovací puška používaná posádkou arcanských lodí.",
+   "cs": "Rezavá odstřelovací puška používaná posádkou arcanianských lodí.",
    "en": "A rusty sniper rifle used by Arcanian ship crew.",
    "status": "draft"
   },
@@ -5891,7 +5891,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_assaultRifle_1/exousia_imperialArmy_1_assaultRifle_1.activeitem|/description": {
-   "cs": "Standardní útočná puška exousianských Frontliners.",
+   "cs": "Standardní útočná puška exousijských Frontliners.",
    "en": "A standard assault rifle used by Exousian Frontliners.",
    "status": "draft"
   },
@@ -5901,7 +5901,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_assaultRifle_2/exousia_imperialArmy_1_assaultRifle_2.activeitem|/description": {
-   "cs": "Prototyp útočné pušky elitních exousianských Frontliners.",
+   "cs": "Prototyp útočné pušky elitních exousijských Frontliners.",
    "en": "A prototype assault rifle used by elite Exousian Frontliners.",
    "status": "draft"
   },
@@ -5911,7 +5911,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_broadsword_1/exousia_imperialArmy_1_broadsword_1.activeitem|/description": {
-   "cs": "Standardní plazmová čepel exousianských Frontliners.",
+   "cs": "Standardní plazmová čepel exousijských Frontliners.",
    "en": "A standard plasma blade wielded by Exousian Frontliners.",
    "status": "draft"
   },
@@ -5921,7 +5921,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_broadsword_2/exousia_imperialArmy_1_broadsword_2.activeitem|/description": {
-   "cs": "Velká plazmová čepel elit a velitelů exousianské fronty.",
+   "cs": "Velká plazmová čepel elit a velitelů exousijské fronty.",
    "en": "A large plasma blade wielded by Exousian frontine elites and commanders.",
    "status": "draft"
   },
@@ -5931,7 +5931,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_pistol_1/exousia_imperialArmy_1_pistol_1.activeitem|/description": {
-   "cs": "Standardní pistole exousianských Frontliners.",
+   "cs": "Standardní pistole exousijských Frontliners.",
    "en": "A standard pistol used by Exousian Frontliners.",
    "status": "draft"
   },
@@ -5941,7 +5941,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_shotgun_1/exousia_imperialArmy_1_shotgun_1.activeitem|/description": {
-   "cs": "Standardní brokovnice exousianských Frontliners.",
+   "cs": "Standardní brokovnice exousijských Frontliners.",
    "en": "A standard shotgun used by Exousian Frontliners.",
    "status": "draft"
   },
@@ -5951,7 +5951,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_1/exousia_imperialArmy_1_sniperRifle_1/exousia_imperialArmy_1_sniperRifle_1.activeitem|/description": {
-   "cs": "Standardní odstřelovací puška exousianských Frontliners.",
+   "cs": "Standardní odstřelovací puška exousijských Frontliners.",
    "en": "A standard sniper rifle used by Exousian Frontliners.",
    "status": "draft"
   },
@@ -5961,7 +5961,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_2/exousia_imperialArmy_2_battleaxe_1/exousia_imperialArmy_2_battleaxe_1.activeitem|/description": {
-   "cs": "Standardní válečná sekera exousianských Nashornů.",
+   "cs": "Standardní válečná sekera exousijských Nashornů.",
    "en": "A standard battleaxe used by Exousian Nashorns.",
    "status": "draft"
   },
@@ -5976,7 +5976,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_2/exousia_imperialArmy_2_broadsword_1/exousia_imperialArmy_2_broadsword_1.activeitem|/description": {
-   "cs": "Tuto čepel uživí jen válka. ^green;Způsobuje Krvelačnost.^reset; ^red;-40% max. zdraví při držení.^reset;",
+   "cs": "Tuto čepel uživí jen válka. ^green;Způsobuje Krvavost.^reset; ^red;-40% max. HP při držení.^reset;",
    "en": "Only war can sustain this blade's thirst. ^green;Inflicts Sanguine.^reset; ^red;-40% Max HP while holding.^reset;",
    "status": "draft"
   },
@@ -5986,7 +5986,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_2/exousia_imperialArmy_2_grenadeLauncher_1/exousia_imperialArmy_2_grenadeLauncher_1.activeitem|/description": {
-   "cs": "Standardní zápalný granátomet exousianských Nashornů.",
+   "cs": "Standardní zápalný granátomet exousijských Nashornů.",
    "en": "A standard incendiary grenade launcher used by Exousian Nashorns.",
    "status": "draft"
   },
@@ -5996,7 +5996,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_2/exousia_imperialArmy_2_pistol_1/exousia_imperialArmy_2_pistol_1.activeitem|/description": {
-   "cs": "Upravená pistole exousianských Nashornů s dobrým odhozením.",
+   "cs": "Upravená pistole exousijských Nashornů s dobrým odhozením.",
    "en": "A modified pistol used by Exousian Nashorns, has good knockback.",
    "status": "draft"
   },
@@ -6006,7 +6006,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_3/exousia_imperialArmy_3_katana_1/exousia_imperialArmy_3_katana_1.activeitem|/description": {
-   "cs": "Zvláštní katana vydávaná exousianským Nordwolfům.",
+   "cs": "Zvláštní katana vydávaná exousijským Nordwolfům.",
    "en": "A special katana issued to Exousian Nordwolves.",
    "status": "draft"
   },
@@ -6021,7 +6021,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_3/exousia_imperialArmy_3_katana_1_npc/exousia_imperialArmy_3_katana_1.activeitem|/description": {
-   "cs": "Zvláštní katana vydávaná exousianským Nordwolfům.",
+   "cs": "Zvláštní katana vydávaná exousijským Nordwolfům.",
    "en": "A special katana issued to Exousian Nordwolves.",
    "status": "draft"
   },
@@ -6036,7 +6036,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_3/exousia_imperialArmy_3_lance_1/exousia_imperialArmy_3_lance_1.activeitem|/description": {
-   "cs": "Standardní píka pro boj zblízka vydávaná exousianským Nordwolfům.",
+   "cs": "Standardní píka pro boj zblízka vydávaná exousijským Nordwolfům.",
    "en": "A standard close combat lance issued to Exousian Nordwolves.",
    "status": "draft"
   },
@@ -6051,7 +6051,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_3/exousia_imperialArmy_3_sniperRifle_1/exousia_imperialArmy_3_sniperRifle_1.activeitem|/description": {
-   "cs": "Odstřelovací puška s tlumičem vydávaná exousianským Nordwolfům.",
+   "cs": "Odstřelovací puška s tlumičem vydávaná exousijským Nordwolfům.",
    "en": "A silenced sniper rifle issued to Exousian Nordwolves.",
    "status": "draft"
   },
@@ -6061,7 +6061,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_imperialArmy_3/exousia_imperialArmy_3_sniperRifle_2/exousia_imperialArmy_3_sniperRifle_2.activeitem|/description": {
-   "cs": "Vylepšená odstřelovací puška exousianských Nordwolfů, používaná jen při zvláštních operacích.",
+   "cs": "Vylepšená odstřelovací puška exousijských Nordwolfů, používaná jen při zvláštních operacích.",
    "en": "An enhanced sniper rifle issued to Exousian Nordwolves, used only in special operations.",
    "status": "draft"
   },
@@ -6081,7 +6081,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_police/exousia_police_assaultRifle_1/exousia_police_assaultRifle_1.activeitem|/description": {
-   "cs": "Přesná plazmová puška exousianských policejních jednotek. Spotřebuje více energie.",
+   "cs": "Přesná plazmová puška exousijských policejních jednotek. Spotřebuje více energie.",
    "en": "A precision plasma rifle used by Exousian policing units. Consumes more energy.",
    "status": "draft"
   },
@@ -6091,7 +6091,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_police/exousia_police_blastRifle_1/exousia_police_blastRifle_1.activeitem|/description": {
-   "cs": "Nabíjecí plazmová puška exousianských policejních jednotek. Lze ji nabít pro větší palebnou sílu.",
+   "cs": "Nabíjecí plazmová puška exousijských policejních jednotek. Lze ji nabít pro větší palebnou sílu.",
    "en": "A plasma charge rifle used by Exousian policing units. Can be charged for more firepower.",
    "status": "draft"
   },
@@ -6101,7 +6101,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_police/exousia_police_pistol_1/exousia_police_pistol_1.activeitem|/description": {
-   "cs": "Standardní plazmová pistole exousianských policejních jednotek.",
+   "cs": "Standardní plazmová pistole exousijských policejních jednotek.",
    "en": "A standard plasma pistol used by Exousian policing units.",
    "status": "draft"
   },
@@ -6111,7 +6111,7 @@
    "status": "draft"
   },
   "/items/active/weapons/exousia_weapons/exousia_police/exousia_police_shotgun_1/exousia_police_shotgun_1.activeitem|/description": {
-   "cs": "Plazmová brokovnice exousianských policejních jednotek. Spotřebuje více energie.",
+   "cs": "Plazmová brokovnice exousijských policejních jednotek. Spotřebuje více energie.",
    "en": "A plasma shotgun used by Exousian policing units. Consumes more energy.",
    "status": "draft"
   },
@@ -6371,7 +6371,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_assaultRifle_1/horizon_assaultRifle_1.activeitem|/description": {
-   "cs": "Temná puška vyrobená z nekroia.",
+   "cs": "Temná puška vyrobená z necroia.",
    "en": "A dark rifle made from necroium.",
    "status": "draft"
   },
@@ -6381,7 +6381,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_assaultRifle_2/horizon_assaultRifle_2.activeitem|/description": {
-   "cs": "Temná puška, která střílí kulky z nekroia.",
+   "cs": "Temná puška, která střílí kulky z necroia.",
    "en": "A dark rifle, shoots necroium-made bullets.",
    "status": "draft"
   },
@@ -6411,7 +6411,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_broadsword_1/horizon_broadsword_1.activeitem|/description": {
-   "cs": "Temný široký meč vykovaný z nekroia. ^green;Houževnatost: +20% poškození při 50% zdraví nebo méně.^reset;",
+   "cs": "Temný široký meč vykovaný z necroia. ^green;Houževnatost: +20% poškození při 50% zdraví nebo méně.^reset;",
    "en": "A dark broadsword forged from Necroium. ^green;Tenacity: +20% Damage while at 50% health or less.^reset;",
    "status": "draft"
   },
@@ -6436,7 +6436,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_hammer_1/horizon_hammer_1.activeitem|/description": {
-   "cs": "Kladivo z nekroiových ingotů.",
+   "cs": "Kladivo z necroiových ingotů.",
    "en": "A hammer made from necroium ingots.",
    "status": "draft"
   },
@@ -6456,7 +6456,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_lance_1/horizon_lance_1.activeitem|/description": {
-   "cs": "Probodávací píka vykovaná z nekroia.",
+   "cs": "Probodávací píka vykovaná z necroia.",
    "en": "A skewering pike forged from necroium.",
    "status": "draft"
   },
@@ -6501,7 +6501,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_shotgun_1/horizon_shotgun_1.activeitem|/description": {
-   "cs": "Brokovnice, která střílí dávky z nekroia.",
+   "cs": "Brokovnice, která střílí dávky z necroia.",
    "en": "A shotgun that fires necroium burst shots.",
    "status": "draft"
   },
@@ -6521,7 +6521,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_sniperRifle_1/horizon_sniperRifle_1.activeitem|/description": {
-   "cs": "Temná puška vyrobená z nekroia.",
+   "cs": "Temná puška vyrobená z necroia.",
    "en": "A dark rifle made from necroium.",
    "status": "draft"
   },
@@ -6611,7 +6611,7 @@
    "status": "draft"
   },
   "/items/active/weapons/luye_weapons/luye_dagger_1/luye_dagger_1.activeitem|/description": {
-   "cs": "Malá dýka pro zkušené zabijáky vyrobená z aegisaltu a korrodia. ^green;Způsobuje leptavé hoření.^reset;",
+   "cs": "Malá dýka pro zkušené zabijáky vyrobená z aegisaltu a corrodia. ^green;Způsobuje kyselé hoření.^reset;",
    "en": "A small dagger for experienced assassins, crafted from aegistalt and corrodium. ^green;Inflicts Acidic Burning.^reset;",
    "status": "draft"
   },
@@ -6636,7 +6636,7 @@
    "status": "draft"
   },
   "/items/active/weapons/luye_weapons/luye_glaive_1/luye_glaive_1.activeitem|/description": {
-   "cs": "Glejv vyrobený z aegisaltu a korrodia.",
+   "cs": "Glejv vyrobený z aegisaltu a corrodia.",
    "en": "A glaive crafted from aegistalt and corrodium.",
    "status": "draft"
   },
@@ -6651,7 +6651,7 @@
    "status": "draft"
   },
   "/items/active/weapons/luye_weapons/luye_moonBlade_1/luye_moonBlade_1.activeitem|/description": {
-   "cs": "Měsíční čepel vyrobená z aegisaltu a korrodia.",
+   "cs": "Měsíční čepel vyrobená z aegisaltu a corrodia.",
    "en": "A moon-blade crafted from aegistalt and corrodium.",
    "status": "draft"
   },
@@ -6746,7 +6746,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/broadsword/arcana_azure_travelingslash/arcana_azure_travelingslash.weaponability|/ability/name": {
-   "cs": "Cestovní sek",
+   "cs": "Letící sek Arcana",
    "en": "Arcana Travelingslash",
    "status": "draft"
   },
@@ -6771,7 +6771,7 @@
    "status": "draft"
   },
   "/items/active/weapons/melee/abilities/broadsword/flipcut/flipcut.weaponability|/ability/name": {
-   "cs": "Flip sek",
+   "cs": "Sek se saltem",
    "en": "FlipCut",
    "status": "draft"
   },
@@ -6961,7 +6961,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/baltazar/arcana_baltazar.activeitem|/description": {
-   "cs": "Elektrická čepel stvořená pro arcanské technomanty.",
+   "cs": "Elektrická čepel stvořená pro arcanianské technomanty.",
    "en": "An electric blade made for the arcanian Technomancers.",
    "status": "draft"
   },
@@ -7126,7 +7126,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/guidance/arcana_guidance.activeitem|/description": {
-   "cs": "Prastará hůl, kterou kdysi třímali Hvězdopravci, dodnes plně funkční.",
+   "cs": "Prastará hůl, kterou kdysi třímali Starstrideři, dodnes plně funkční.",
    "en": "An ancient staff formerly wielded by the Starstriders, still fully functional to this day.",
    "status": "draft"
   },
@@ -7436,7 +7436,7 @@
    "status": "draft"
   },
   "/items/active/weapons/misc_weapons/shinycalibur/shinycalibur.activeitem|/description": {
-   "cs": "Tento legendární meč vyšel ze skály.",
+   "cs": "Tento legendární meč byl vytažen z kamene.",
    "en": "This legend sword came out of a rock.",
    "status": "draft"
   },
@@ -7581,7 +7581,7 @@
    "status": "draft"
   },
   "/items/active/weapons/racial/spectwing/axe_4/arcana_spectwing_axe_4.activeitem|/description": {
-   "cs": "Pevná sekera noci. ^orange;Při kritickém zásahu:^reset; způsobí ^red;Přítmí^reset; (-10% odol. proti fyzickému poškození a Propasti, a dalších -10%, má-li živelný stav).",
+   "cs": "Pevná sekera noci. ^orange;Při kritickém zásahu:^reset; způsobí ^red;Chmuru^reset; (-10% odol. proti fyzickému poškození a Propasti, a dalších -10%, má-li živelný stav).",
    "en": "A sturdy axe of the night. ^orange;On Crit:^reset; Inflict ^red;Gloom^reset; (-10% Physical and Abyss Res, and an additional -10% if they have an elemental status).",
    "status": "draft"
   },
@@ -7646,7 +7646,7 @@
    "status": "draft"
   },
   "/items/active/weapons/racial/spectwing/scythe_2/arcana_spectwing_scythe_2.activeitem|/description": {
-   "cs": "Leptavá kosa vázaná na lesy. ^orange;Při kritickém zásahu:^reset; způsobí ^red;Zakletí^reset; (-10% poškození, po vypršení způsobí náhodný živelný stav).",
+   "cs": "Leptavá kosa vázaná na lesy. ^orange;Při kritickém zásahu:^reset; způsobí ^red;Uhranutí^reset; (-10% poškození, po vypršení způsobí náhodný živelný stav).",
    "en": "A corrosive scythe, bound to the woods. ^orange;On Crit:^reset; Inflict ^red;Hexed^reset; (-10% Damage, inflict a random elemental status when expiring).",
    "status": "draft"
   },
@@ -7706,7 +7706,7 @@
    "status": "draft"
   },
   "/items/active/weapons/racial/spectwing/spear_4/arcana_spectwing_spear_4.activeitem|/description": {
-   "cs": "Pevné kopí noci. ^orange;Při kritickém zásahu:^reset; způsobí ^red;Přítmí^reset; (-10% odol. proti fyzickému poškození a Propasti, a dalších -10%, má-li živelný stav).",
+   "cs": "Pevné kopí noci. ^orange;Při kritickém zásahu:^reset; způsobí ^red;Chmuru^reset; (-10% odol. proti fyzickému poškození a Propasti, a dalších -10%, má-li živelný stav).",
    "en": "A sturdy spear of the night. ^orange;On Crit:^reset; Inflict ^red;Gloom^reset; (-10% Physical and Abyss Res, and an additional -10% if they have an elemental status).",
    "status": "draft"
   },
@@ -8551,7 +8551,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_butler/arcana_armor_butler.chest|/shortdescription": {
-   "cs": "Komornický frak",
+   "cs": "Komorníkův smoking",
    "en": "Butler Tux",
    "status": "draft"
   },
@@ -9466,7 +9466,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_arcaneEPP/arcana_back_arcaneEPP.back|/description": {
-   "cs": "Tento EPP poskytuje dostatek kyslíku a imunitu vůči Vysávání energie. Užitečné na některých planetách ^orange;Arkánské hvězdy^reset;.",
+   "cs": "Tento EPP poskytuje dostatek kyslíku a imunitu vůči Vysávání energie. Užitečné na některých planetách ^orange;Arkánní hvězdy^reset;.",
    "en": "This EPP provides ample oxygen and Energy Drain immunity. Useful on certain ^orange;Arcane Star^reset; planets.",
    "status": "draft"
   },
@@ -9546,7 +9546,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_illuminatedEPP/arcana_back_illuminatedEPP.back|/description": {
-   "cs": "Toto vylepšení EPP uděluje imunitu vůči Záření. Užitečné na planetách ^orange;Bledé hvězdy^reset;.",
+   "cs": "Toto vylepšení EPP uděluje imunitu vůči Záři. Užitečné na planetách ^orange;Bledé hvězdy^reset;.",
    "en": "This EPP upgrade grants immunity to Radiance. Useful on ^orange;Pale Star^reset; planets.",
    "status": "draft"
   },
@@ -9636,7 +9636,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_superstormEPP/arcana_back_superstormEPP.back|/description": {
-   "cs": "Toto vylepšení EPP navíc k předchozím výhodám poskytuje imunitu vůči Přebuzení. Užitečné na planetách ^orange;Hvězdy supervichřice^reset;.",
+   "cs": "Toto vylepšení EPP navíc k předchozím výhodám poskytuje imunitu vůči Přebití. Užitečné na planetách ^orange;Hvězdy supervichřice^reset;.",
    "en": "This EPP upgrade also provides Supercharged immunity on top of previous benefits. Useful on ^orange;Superstorm Star^reset; planets.",
    "status": "draft"
   },
@@ -9656,7 +9656,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_tripolarEPP/arcana_back_tripolarEPP.back|/description": {
-   "cs": "Toto vylepšení EPP navíc k předchozím výhodám poskytuje imunitu vůči Kataklyzmatu. Užitečné na planetách ^orange;Trojpólové a Přeludné hvězdy^reset;.",
+   "cs": "Toto vylepšení EPP navíc k předchozím výhodám poskytuje imunitu vůči Kataklyzmatu. Užitečné na planetách ^orange;Tripolární a Přeludné hvězdy^reset;.",
    "en": "This EPP upgrade provides Cataclysm immunity on top of previous benefits. Useful on ^orange;Tripolar and Mirage Star^reset; planets.",
    "status": "draft"
   },
@@ -9991,7 +9991,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_fakearcanianears/arcana_head_fakearcanianears.head|/shortdescription": {
-   "cs": "Falešné arcanské uši",
+   "cs": "Falešné arcanianské uši",
    "en": "Fake Arcanian Ears",
    "status": "draft"
   },
@@ -10001,7 +10001,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_fakegiltenhorns/arcana_head_fakegiltenhorns.head|/shortdescription": {
-   "cs": "Falešné gilteňské rohy",
+   "cs": "Falešné giltenské rohy",
    "en": "Fake Gilten Horns",
    "status": "draft"
   },
@@ -10011,7 +10011,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_cosmetics/contributors/arcana_head_giltenbeanie/arcana_head_giltenbeanie.head|/shortdescription": {
-   "cs": "Gilteňská čepice",
+   "cs": "Giltenská čepice",
    "en": "Gilten Beanie",
    "status": "draft"
   },
@@ -11626,7 +11626,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.chest|/description": {
-   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% krit. poškození^reset;.",
+   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému hoření^reset; a ^green;+10% krit. poškození^reset;.",
    "en": "A light armor crafted from corrodium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+5% Poison RES^reset;, ^green;Poisoned and Acidic Burning Immunity^reset;, and ^green;+10% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -11636,7 +11636,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.head|/description": {
-   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% krit. poškození^reset;.",
+   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému hoření^reset; a ^green;+10% krit. poškození^reset;.",
    "en": "A light armor crafted from corrodium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+5% Poison RES^reset;, ^green;Poisoned and Acidic Burning Immunity^reset;, and ^green;+10% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -11646,7 +11646,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.legs|/description": {
-   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% krit. poškození^reset;.",
+   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému hoření^reset; a ^green;+10% krit. poškození^reset;.",
    "en": "A light armor crafted from corrodium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+5% Poison RES^reset;, ^green;Poisoned and Acidic Burning Immunity^reset;, and ^green;+10% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -11926,7 +11926,7 @@
    "status": "draft"
   },
   "/items/armors/spectwing/revenant/arcana_revenant.chest|/description": {
-   "cs": "Krunýř prosycený violiem, na ochranu před monstrozitami. \n\n^orange;Bonus sady:^reset; \n^green;+4 zdraví při aktivaci Lifesteal.^reset;",
+   "cs": "Krunýř prosycený violiem, na ochranu před monstrozitami. \n\n^orange;Bonus sady:^reset; \n^green;+4 zdraví při aktivaci Kradení života.^reset;",
    "en": "A violium-infused carapace piece, for protection against monstrocities. \n\n^orange;Set Bonus:^reset; \n^green;+4 Health when activating Lifesteal.^reset;",
    "status": "draft"
   },
@@ -11936,7 +11936,7 @@
    "status": "draft"
   },
   "/items/armors/spectwing/revenant/arcana_revenant.head|/description": {
-   "cs": "Krunýř prosycený violiem, na ochranu před monstrozitami. \n\n^orange;Bonus sady:^reset; \n^green;+4 zdraví při aktivaci Lifesteal.^reset;",
+   "cs": "Krunýř prosycený violiem, na ochranu před monstrozitami. \n\n^orange;Bonus sady:^reset; \n^green;+4 zdraví při aktivaci Kradení života.^reset;",
    "en": "A violium-infused carapace piece, for protection against monstrocities. \n\n^orange;Set Bonus:^reset; \n^green;+4 Health when activating Lifesteal.^reset;",
    "status": "draft"
   },
@@ -11946,7 +11946,7 @@
    "status": "draft"
   },
   "/items/armors/spectwing/revenant/arcana_revenant.legs|/description": {
-   "cs": "Krunýř prosycený violiem, na ochranu před monstrozitami. \n\n^orange;Bonus sady:^reset; \n^green;+4 zdraví při aktivaci Lifesteal.^reset;",
+   "cs": "Krunýř prosycený violiem, na ochranu před monstrozitami. \n\n^orange;Bonus sady:^reset; \n^green;+4 zdraví při aktivaci Kradení života.^reset;",
    "en": "A violium-infused carapace piece, for protection against monstrocities. \n\n^orange;Set Bonus:^reset; \n^green;+4 Health when activating Lifesteal.^reset;",
    "status": "draft"
   },
@@ -12266,7 +12266,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_radiance.augment|/description": {
-   "cs": "^green;Dává imunitu vůči Záření. Hodí se jako náhrada Pale EPP.^reset;",
+   "cs": "^green;Dává imunitu vůči Záři. Hodí se jako náhrada Pale EPP.^reset;",
    "en": "^green;Grants Radiance immunity. Useful as an Pale EPP replacement.^reset;",
    "status": "draft"
   },
@@ -12296,7 +12296,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_ruinous.augment|/description": {
-   "cs": "^green;Dává imunitu vůči Kataklyzmatu a Zkáze. Hodí se k brodění zkázonosnou vodou.^reset;",
+   "cs": "^green;Dává imunitu vůči Kataklyzmatu a Zhoubě. Hodí se k brodění zkázonosnou vodou.^reset;",
    "en": "^green;Grants Cataclysm & Ruinous immunity. Useful for navigating through ruinous water.^reset;",
    "status": "draft"
   },
@@ -12311,7 +12311,7 @@
    "status": "draft"
   },
   "/items/augments/back/arcana_augment_supercharged.augment|/description": {
-   "cs": "^green;Dává imunitu vůči Přebuzení. Hodí se jako náhrada Superstorm EPP.^reset;",
+   "cs": "^green;Dává imunitu vůči Přebití. Hodí se jako náhrada Superstorm EPP.^reset;",
    "en": "^green;Grants Supercharged immunity. Useful as a Superstorm EPP replacement.^reset;",
    "status": "draft"
   },
@@ -12751,7 +12751,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_bossdrops/arcana_misc_avoliteCore.item|/description": {
-   "cs": "Strojní jádro vykované z avolitu, padá z Kluex Avatar.",
+   "cs": "Strojní jádro vykované z avolitu, padá z Avatara Kluexe.",
    "en": "A machine core forged with avolite, dropped from the Kluex Avatar.",
    "status": "draft"
   },
@@ -12816,7 +12816,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_currency/arcana_currency_credit.item|/shortdescription": {
-   "cs": "Autoři",
+   "cs": "Kredity",
    "en": "Credits",
    "status": "draft"
   },
@@ -13121,12 +13121,12 @@
    "status": "draft"
   },
   "/items/generic/arcana_essence/arcana_essence_tripolarEssence.item|/description": {
-   "cs": "Ztuhlá esence třípólových hvězd.",
+   "cs": "Ztuhlá esence tripolárních hvězd.",
    "en": "A solidified essence of the tripolar stars.",
    "status": "draft"
   },
   "/items/generic/arcana_essence/arcana_essence_tripolarEssence.item|/shortdescription": {
-   "cs": "^green;[Základ]^reset; Třípólová esence",
+   "cs": "^green;[Základ]^reset; Tripolární esence",
    "en": "^green;[Base]^reset; Tripolar Essence",
    "status": "draft"
   },
@@ -13141,7 +13141,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_essence/arcana_essence_vileEssence.item|/description": {
-   "cs": "Ztuhlá esence cerulových duchů.",
+   "cs": "Ztuhlá esence blankytných duchů.",
    "en": "A solidified essence of the cerulean spirits.",
    "status": "draft"
   },
@@ -13401,7 +13401,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/arcana_food_atlantisRipple.consumable|/description": {
-   "cs": "Azurově cerulový borůvkový nápoj připomínající oceánské vlny. ^green;Dává rychlejší plavání na 360 s.^reset;",
+   "cs": "Azurově blankytný borůvkový nápoj připomínající oceánské vlny. ^green;Dává rychlejší plavání na 360 s.^reset;",
    "en": "An azure cerulean blueberry drink reminiscent of the ocean waves. ^green;Grants swim boost for 360s.^reset;",
    "status": "draft"
   },
@@ -13521,7 +13521,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/arcana_food_rushsoda.consumable|/description": {
-   "cs": "Plechovka Rush, ideální k nabití do dalšího dne.",
+   "cs": "Plechovka Rush, ideální na dobití energie na celý den.",
    "en": "A can of Rush, perfect for fueling your day.",
    "status": "draft"
   },
@@ -13541,7 +13541,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/arcana_food_viridescentTea.consumable|/description": {
-   "cs": "Jedovatý zelený čaj z viridescentní kyseliny. ^green;dává mírné zrychlení běhu a skoku na 240 s a způsobuje kyselé žhnutí.^reset;",
+   "cs": "Jedovatý zelený čaj z viridescentní kyseliny. ^green;dává mírné zrychlení běhu a skoku na 240 s a způsobuje kyselé hoření.^reset;",
    "en": "Toxic green tea made with viridescent acid. ^green;gives a minor run and jump boost for 240s and inflicts acidic burning.^reset;",
    "status": "draft"
   },
@@ -13651,7 +13651,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/pestilenttoast.consumable|/description": {
-   "cs": "Proč by sis to, ve jménu Kultivátora, dával do pusy? ^orange;[Shroomie]^reset;\n\n^green;+Imunita vůči kyselému žhnutí^reset; 5 min.\n^green;+Imunita vůči kyselému tavení^reset; 5 min.\n^green;+20% maximální energie^reset; 10 min.\n^red;+Otrava^reset; 10 s.^reset;",
+   "cs": "Proč by sis to, ve jménu Kultivátora, dával do pusy? ^orange;[Shroomie]^reset;\n\n^green;+Imunita vůči kyselému hoření^reset; 5 min.\n^green;+Imunita vůči kyselému tavení^reset; 5 min.\n^green;+20% maximální energie^reset; 10 min.\n^red;+Otrava^reset; 10 s.^reset;",
    "en": "Why in the Cultivators name would you put this in your mouth? ^orange;[Shroomie]^reset;\n\n^green;+Acidic Burn Immunity^reset; 5 min.\n^green;+Acidic Melting Immunity^reset; 5 min.\n^green;+20% Max Energy^reset; 10 min.\n^red;+Poisoned^reset; 10 sec.^reset;",
    "status": "draft"
   },
@@ -13676,7 +13676,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/sanguinesmoothie.consumable|/shortdescription": {
-   "cs": "Sanguine smoothie",
+   "cs": "Krvavé smoothie",
    "en": "Sanguine Smoothie",
    "status": "draft"
   },
@@ -13741,7 +13741,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_food/contrib/waterofbeast.consumable|/description": {
-   "cs": "Plechovka sportovního nápoje, který vypadá velmi nebezpečně... a silně. ^orange;[Kumochan]^reset;\n\n^green;+20% maximální energie^reset; 3 min.\n^green;+Rychlost běhu^reset; 3 min.\n^green;+Zvýšení skoku^reset; 3 min.\n^reset;+Každý další nápoj dává ^green;+20% poškození,^reset; ale ^red;snižuje maximální zdraví o 20 %.^reset;",
+   "cs": "Plechovka sportovního nápoje, který vypadá velmi nebezpečně... a mocně. ^orange;[Kumochan]^reset;\n\n^green;+20% maximální energie^reset; 3 min.\n^green;+Rychlost běhu^reset; 3 min.\n^green;+Zvýšení skoku^reset; 3 min.\n^reset;+Každý další nápoj dává ^green;+20% poškození,^reset; ale ^red;snižuje maximální zdraví o 20 %.^reset;",
    "en": "A can of sports drink that looks very dangerous...and powerful. ^orange;[Kumochan]^reset;\n\n^green;+20% Max Energy^reset; 3 min.\n^green;+Run Boost^reset; 3 min.\n^green;+Jump Boost^reset; 3 min.\n^reset;+Each additional drink grants ^green;+20% Damage,^reset; but ^red;reduces 20% Max Health.^reset;",
    "status": "draft"
   },
@@ -13771,12 +13771,12 @@
    "status": "draft"
   },
   "/items/generic/arcana_keys/arcana_key_verdantKey.item|/description": {
-   "cs": "Speciální klíč, který otevře Zelené dveře.",
+   "cs": "Speciální klíč, který otevře Svěží dveře.",
    "en": "A special key that can open Verdant Doors.",
    "status": "draft"
   },
   "/items/generic/arcana_keys/arcana_key_verdantKey.item|/shortdescription": {
-   "cs": "Zelený klíč",
+   "cs": "Svěží klíč",
    "en": "Verdant Key",
    "status": "draft"
   },
@@ -13921,7 +13921,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_ceruleanComponent.item|/description": {
-   "cs": "Vysoce kvalitní drátová součástka, slabě zářící cerulovým světlem.",
+   "cs": "Vysoce kvalitní drátová součástka, slabě zářící blankytným světlem.",
    "en": "A piece of high-end wired component, emiting a faint cerulean glow.",
    "status": "draft"
   },
@@ -13976,7 +13976,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_debrisChunk.item|/shortdescription": {
-   "cs": "Hromada trosek",
+   "cs": "Kus trosek",
    "en": "Debris Chunk",
    "status": "draft"
   },
@@ -14631,7 +14631,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_ores/arcana_ore_rawDiathrylium.item|/description": {
-   "cs": "Surový diathryl nalézaný na planetách Timeless. Lze ho použít k tavení.",
+   "cs": "Surové diathrylium nalézané na planetách Timeless. Lze ho použít k tavení.",
    "en": "Raw diathrylium found in Timeless planets. Can be used for smelting.",
    "status": "draft"
   },
@@ -14756,7 +14756,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_sigils/arcana_sigils_poisonSigil.item|/shortdescription": {
-   "cs": "Znak Poison, ^#92c33e;Venetox^reset;",
+   "cs": "Znak jedu, ^#92c33e;Venetox^reset;",
    "en": "Poison Sigil, ^#92c33e;Venetox^reset;",
    "status": "draft"
   },
@@ -14881,7 +14881,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_cinderWalkers.activeitem|/description": {
-   "cs": "Pasivně dává +5% maximálního zdraví, útoku a rychlosti běhu. Dvojitým stiskem ^green;[A]^white; nebo ^green;[D] ^white;provedeš dash. ^orange;[Použij k získání tohoto techu!]^reset;",
+   "cs": "Pasivně dává +5% max. HP, útoku a rychlosti běhu. Dvojitým stiskem ^green;[A]^white; nebo ^green;[D] ^white;provedeš dash. ^orange;[Použij k získání tohoto techu!]^reset;",
    "en": "Passively grants +5% max HP, ATK and run speed. Double tap ^green;[A]^white; or ^green;[D] ^white;to dash. ^orange;[Use to gain this tech!]^reset;",
    "status": "draft"
   },
@@ -14911,7 +14911,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_jungleVest.activeitem|/description": {
-   "cs": "Pasivně dává +10% maximálního zdraví a +5% odol. proti jedu. ^orange;[Použij k získání nového druhu techu!]^reset;",
+   "cs": "Pasivně dává +10% max. HP a +5% odol. proti jedu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +10% max HP and +5% poison RES. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -14921,7 +14921,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_nobleWalkers.activeitem|/description": {
-   "cs": "Pasivně dává +20% maximálního zdraví a -30% rychlosti běhu. ^orange;[Použij k získání nového druhu techu!]^reset;",
+   "cs": "Pasivně dává +20% max. HP a -30% rychlosti běhu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +20% max HP and -30% run speed. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -14991,7 +14991,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_tech/arcana_tech_tundraVest.activeitem|/description": {
-   "cs": "Pasivně dává +10% maximálního zdraví a +5% odol. proti ledu. ^orange;[Použij k získání nového druhu techu!]^reset;",
+   "cs": "Pasivně dává +10% max. HP a +5% odol. proti ledu. ^orange;[Použij k získání nového druhu techu!]^reset;",
    "en": "Passively grants +10% max HP and +5% ice RES. ^orange;[Use to gain a new type of tech!]^reset;",
    "status": "draft"
   },
@@ -15071,7 +15071,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_chargeflowPotion.consumable|/description": {
-   "cs": "Lektvar rušící přebytečnou energii vyzařovanou hvězdami supervichřice.\n^green;+10% odol. proti elektřině a ochrana proti Přebuzení na 2 minuty.^reset;",
+   "cs": "Lektvar rušící přebytečnou energii vyzařovanou hvězdami supervichřice.\n^green;+10% odol. proti elektřině a ochrana proti Přebití na 2 minuty.^reset;",
    "en": "A potion for negating the overflowing energy discharged by the Superstorm Stars.\n^green;+10% Electric RES and Supercharged prot. for 2 minutes.^reset;",
    "status": "draft"
   },
@@ -15101,7 +15101,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_magiksensePotion.consumable|/description": {
-   "cs": "Lektvar pro splynutí s cizí energií přítomnou v arkánních hvězdách.\n^green;+20% maximální energie a ochrana proti Vysávání energie na 2 minuty.^reset;",
+   "cs": "Lektvar pro splynutí s mimozemskou energií přítomnou v arkánních hvězdách.\n^green;+20% maximální energie a ochrana proti Arkánnímu vysátí na 2 minuty.^reset;",
    "en": "A potion for immersing with the alien energy present in Arcane Stars.\n^green;+20% Max Energy and Arcane Drain prot. for 2 minutes.^reset;",
    "status": "draft"
   },
@@ -15151,7 +15151,7 @@
    "status": "draft"
   },
   "/items/generic/other/arcana_voidphasePotion.consumable|/description": {
-   "cs": "Lektvar na ochranu před šířícím se Zářením na Osvětlených hvězdách.\n^green;+10% odol. proti Světlu a ochrana proti Záření na 2 minuty.^reset;",
+   "cs": "Lektvar na ochranu před šířící se Září na Osvětlených hvězdách.\n^green;+10% odol. proti Světlu a ochrana proti Záři na 2 minuty.^reset;",
    "en": "A potion for protecting against the spreading Radiance in Illuminated Stars.\n^green;+10% Light RES and Radiance prot. for 2 minutes.^reset;",
    "status": "draft"
   },
@@ -15711,7 +15711,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_runicdesert_tile_1.matitem|/description": {
-   "cs": "Blok písku. Jeho tělem slabě prosvítá modrá runa.",
+   "cs": "Blok písku. Skrz něj slabě prosvítá modrá runa.",
    "en": "A block of sand. A faint blue rune glows through its form.",
    "status": "draft"
   },
@@ -18146,7 +18146,7 @@
    "status": "draft"
   },
   "/items/materials/lunar_tile3.matitem|/description": {
-   "cs": "Tmavá dřevěná mostní dlaždice z dřeva kuromatsu.",
+   "cs": "Tmavá dřevěná mostní dlaždice ze dřeva kuromatsu.",
    "en": "A dark wooden bridge tile, made from kuromatsu wood.",
    "status": "draft"
   },
@@ -18156,7 +18156,7 @@
    "status": "draft"
   },
   "/items/materials/lunar_tile4.matitem|/description": {
-   "cs": "Tmavý trám zpracovaný z dřeva kuromatsu.",
+   "cs": "Tmavý trám zpracovaný ze dřeva kuromatsu.",
    "en": "A dark timber, prepared with kuromatsu wood.",
    "status": "draft"
   },
@@ -19036,7 +19036,7 @@
    "status": "draft"
   },
   "/items/materials/studio_tile11.matitem|/description": {
-   "cs": "Sotva sytá modrá střešní taška.",
+   "cs": "Střešní taška ve vybledlé modré barvě.",
    "en": "A barely saturated blue roofing tile.",
    "status": "draft"
   },
@@ -19601,7 +19601,7 @@
    "status": "draft"
   },
   "/items/throwables/arcana_throwable_noveltyStar.thrownitem|/shortdescription": {
-   "cs": "Super hvězda",
+   "cs": "Superhvězda",
    "en": "Super Star",
    "status": "draft"
   },
@@ -19616,7 +19616,7 @@
    "status": "draft"
   },
   "/liquids/arcana_liquid_arcaneWater.liquid|/description": {
-   "cs": "Voda posypaná arkánní magií.",
+   "cs": "Voda skropená arkánní magií.",
    "en": "Water sprinkled with arcane magic.",
    "status": "draft"
   },
@@ -19661,7 +19661,7 @@
    "status": "draft"
   },
   "/monsters/arcana_misc/arcana_monster_spiritGosmet/arcana_monster_spiritGosmet.monstertype|/description": {
-   "cs": "Tito tvorové mají éterická těla, která při ohrožení tvarují do brnění.",
+   "cs": "Tito tvorové mají éterická těla, která při ohrožení tvarují do zbroje.",
    "en": "These creatures have ethereal bodies that they mould into armour when threatened.",
    "status": "draft"
   },
@@ -20536,7 +20536,7 @@
    "status": "draft"
   },
   "/monsters/ghosts/lumoth_monarch/lumoth_monarch.monstertype|/description": {
-   "cs": "Žárovka svítí, jen dokud Lumoth mává křídly.",
+   "cs": "Baňka svítí, jen dokud Lumoth mává křídly.",
    "en": "The bulb only stays lit while the Lumoth flaps its wings.",
    "status": "draft"
   },
@@ -20626,7 +20626,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_chemlord.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/0": {
-   "cs": "Gruhaha. Dáme jim lekcesss.",
+   "cs": "Gruhaha. Dáme jim lekcisss.",
    "en": "Gruhaha. Let's teach them a lesssson.",
    "status": "draft"
   },
@@ -20661,12 +20661,12 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_inquisitor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/default/default/1": {
-   "cs": "Porazíme toho nepřítele. Neví, s kým mají tu čest.",
+   "cs": "Porazíme toho nepřítele. Neví, s kým má tu čest.",
    "en": "We will vanquish this foe. They know not who they're dealing with.",
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_inquisitor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/default/default/2": {
-   "cs": "Spatři posvátné Světlo a padni, zlý.",
+   "cs": "Spatři posvátné Světlo a padni, zlo.",
    "en": "Witness the sacred Light and be stricken down, evil.",
    "status": "draft"
   },
@@ -20676,12 +20676,12 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_inquisitor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/1": {
-   "cs": "Porazíme tohoto nepřítele. Neví, s kýmsss mají tu čest.",
+   "cs": "Porazíme tohoto nepřítele. Neví, s kýmsss má tu čest.",
    "en": "We will vanquisssh thisss foe. They know not who they're dealing with.",
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_inquisitor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/2": {
-   "cs": "Spatři posvátné Sssvětlo a padni, zlý.",
+   "cs": "Spatři posvátné Sssvětlo a padni, zlo.",
    "en": "Witnessss the sssacred Light and be ssstricken down, evil.",
    "status": "draft"
   },
@@ -20691,12 +20691,12 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_inquisitor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/1": {
-   "cs": "Sebejistě. Porazíme toho nepřítele. Neví, s kým mají tu čest.",
+   "cs": "Sebejistě. Porazíme toho nepřítele. Neví, s kým má tu čest.",
    "en": "Confident. We will vanquish this foe. They know not who they're dealing with.",
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_inquisitor.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/2": {
-   "cs": "Odhodlaně. Spatři posvátné Světlo a padni, zlý.",
+   "cs": "Odhodlaně. Spatři posvátné Světlo a padni, zlo.",
    "en": "Resolute. Witness the sacred Light and be stricken down, evil.",
    "status": "draft"
   },
@@ -20951,17 +20951,17 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_snowinfantry.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/0": {
-   "cs": "Ha! To je nic proti vánicím v Reinově. Do toho, vojáksss.",
+   "cs": "Ha! To je nic proti vánicím v Reinově. Do toho, vojákusss.",
    "en": "Ha! This is nothing compared to the blizzardsss in Reinova. Go on, sssoldier.",
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_snowinfantry.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/1": {
-   "cs": "Pozor, vojáksss. Pomůžu ti.",
+   "cs": "Pozor, vojákusss. Pomůžu ti.",
    "en": "Watch out now, sssoldier. Let me give you a hand.",
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_snowinfantry.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/2": {
-   "cs": "Nemají proti tobě šanci, vojáksss.",
+   "cs": "Nemají proti tobě šanci, vojákusss.",
    "en": "They're no match for you, sssoldier.",
    "status": "draft"
   },
@@ -20986,7 +20986,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_sunscalewarrior.npctype|/scriptConfig/dialog/crewmember/combatBenefit/default/default/1": {
-   "cs": "Nech spalující slunce, ať tě pohltí celého.",
+   "cs": "Nechť tě spalující slunce pohltí celého.",
    "en": "Allow the scorching sun to swallow you whole.",
    "status": "draft"
   },
@@ -21001,7 +21001,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_sunscalewarrior.npctype|/scriptConfig/dialog/crewmember/combatBenefit/floran/default/1": {
-   "cs": "Nech ssspalující ssslunce, ať tě pohltí celého.",
+   "cs": "Nechť tě ssspalující ssslunce pohltí celého.",
    "en": "Allow the ssscorching sssun to ssswallow you whole.",
    "status": "draft"
   },
@@ -21016,7 +21016,7 @@
    "status": "draft"
   },
   "/npcs/crew/arcana_crewmember_sunscalewarrior.npctype|/scriptConfig/dialog/crewmember/combatBenefit/glitch/default/1": {
-   "cs": "Žhavě. Nech spalující slunce, ať tě pohltí celého.",
+   "cs": "Žhavě. Nechť tě spalující slunce pohltí celého.",
    "en": "Ardent. Allow the scorching sun to swallow you whole.",
    "status": "draft"
   },
@@ -21046,7 +21046,7 @@
    "status": "draft"
   },
   "/npcs/factions/anarkyons/arcana_npc_anarkyons_elite.npctype|/scriptConfig/dialog/attack/default/default/5": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21091,7 +21091,7 @@
    "status": "draft"
   },
   "/npcs/factions/anarkyons/arcana_npc_anarkyons_goon.npctype|/scriptConfig/dialog/attack/default/default/5": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21166,7 +21166,7 @@
    "status": "draft"
   },
   "/npcs/factions/exousia/arcana_npc_exousia_wachter.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Sláva císaři Lionheartovi a Exousii!",
+   "cs": "Sláva císaři Lví srdce a Exousii!",
    "en": "Glory be to the Lionheart Emperor, and to Exousia!",
    "status": "draft"
   },
@@ -21186,12 +21186,12 @@
    "status": "draft"
   },
   "/npcs/factions/exousia/arcana_npc_exousia_wachter.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Císařská policie má být jednou z hlavních mocností Exousie, a přesto si nemůže dovolit ani vycpávky do našich zbrojí?",
+   "cs": "Císařská policie má být jednou z hlavních mocenských složek Exousie, a přesto si nemůže dovolit ani vycpávky do našich zbrojí?",
    "en": "The Imperial police is supposed to be one of Exousia's major powers and yet they can't afford any padding for our armor?",
    "status": "draft"
   },
   "/npcs/factions/exousia/arcana_npc_exousia_wachter.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Návštěvníku, pamatuj, že jsi na exousijském území. Nedělej nic, co by přinutilo Impérium ukázat svou sílu.",
+   "cs": "Návštěvníku, pamatuj, že jsi na exousijském území. Nedělej nic, co by přinutilo Říši ukázat svou sílu.",
    "en": "Visitor, remember that you are in Exousian territory. Do not do anything that would force the Empire to exert our might.",
    "status": "draft"
   },
@@ -21221,7 +21221,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_abyssEnforcer/arcana_npc_horizon_abyssEnforcer.npctype|/scriptConfig/dialog/attack/human/default/1": {
-   "cs": "Připrav se na moc Horizon!",
+   "cs": "Připrav se na moc Horizontu!",
    "en": "Prepare yourself against the might of Horizon!",
    "status": "draft"
   },
@@ -21261,7 +21261,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_cryoHoplite/arcana_npc_horizon_cryoHoplite.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21296,7 +21296,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_cryoHoplite/arcana_npc_horizon_cryomancer.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21331,7 +21331,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_erexenoFencer/arcana_npc_horizon_erexenoFencer.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21366,7 +21366,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_erexenoHunter/arcana_npc_horizon_erexenoHunter.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21396,7 +21396,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDisciple/arcana_npc_horizon_horizonDisciple.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Připrav se na moc Horizon!",
+   "cs": "Připrav se na moc Horizontu!",
    "en": "Prepare yourself against the might of Horizon!",
    "status": "draft"
   },
@@ -21431,17 +21431,17 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDiscipleLeader/arcana_npc_horizon_horizonDiscipleLeader.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Připrav se na moc Horizon!",
+   "cs": "Připrav se na moc Horizontu!",
    "en": "Prepare yourself against the might of Horizon!",
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDiscipleLeader/arcana_npc_horizon_horizonDiscipleLeader.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Rozdrťte všechno, co stojí Horizon v cestě!",
+   "cs": "Rozdrťte všechno, co stojí Horizontu v cestě!",
    "en": "Crush all that stand in the way of the Horizon!",
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDiscipleLeader/arcana_npc_horizon_horizonDiscipleLeader.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Vše je pro dobro Horizon.",
+   "cs": "Vše je pro dobro Horizontu.",
    "en": "All is for the sake of Horizon.",
    "status": "draft"
   },
@@ -21501,7 +21501,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_pyroHoplite/arcana_npc_horizon_pyroHoplite.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Okus zuřivé plameny Horizon!",
+   "cs": "Okus zuřivé plameny Horizontu!",
    "en": "Taste the Horizon's raging flames!",
    "status": "draft"
   },
@@ -21511,7 +21511,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_pyroHoplite/arcana_npc_horizon_pyroHoplite.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21546,7 +21546,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_voltabolt/arcana_npc_horizon_voltabolt.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21581,7 +21581,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_voltabolt/arcana_npc_horizon_voltaboltmission.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizon šanci.",
+   "cs": "Nemáš proti Horizontu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21716,7 +21716,7 @@
    "status": "draft"
   },
   "/npcs/factions/orion/arcana_npc_orion_sensor_hostile.npctype|/scriptConfig/dialog/attack/default/default/0": {
-   "cs": "Stůj! Bez boje mě nepřejdeš!",
+   "cs": "Stůj! Bez boje kolem mě neprojdeš!",
    "en": "Halt! You are not getting past me without a fight!",
    "status": "draft"
   },
@@ -21791,7 +21791,7 @@
    "status": "draft"
   },
   "/npcs/factions/scavengers/arcana_npc_stahlernBadlands_scavenger.npctype|/scriptConfig/dialog/attack/default/default/7": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21831,7 +21831,7 @@
    "status": "draft"
   },
   "/npcs/factions/scavengers/arcana_scavenger_demolisher.npctype|/scriptConfig/dialog/attack/default/default/8": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21871,7 +21871,7 @@
    "status": "draft"
   },
   "/npcs/factions/scavengers/arcana_scavenger_diver.npctype|/scriptConfig/dialog/attack/default/default/8": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21911,7 +21911,7 @@
    "status": "draft"
   },
   "/npcs/factions/scavengers/arcana_scavenger_elite.npctype|/scriptConfig/dialog/attack/default/default/8": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21951,7 +21951,7 @@
    "status": "draft"
   },
   "/npcs/factions/scavengers/arcana_scavenger_normal.npctype|/scriptConfig/dialog/attack/default/default/8": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -21986,12 +21986,12 @@
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisDefender.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Neviděl jsi nějaké Scavengery? Je to dost odporná banda.",
+   "cs": "Neviděl jsi nějaké Mrchožrouty? Je to dost odporná banda.",
    "en": "Have you seen any Scavengers? They're quite the nasty bunch.",
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisDefender.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Měj se na pozoru před Scavengery. Vezmou cokoli a bez váhání tě rozeberou.",
+   "cs": "Měj se na pozoru před Mrchožrouty. Vezmou cokoli a bez váhání tě rozeberou.",
    "en": "You should watch out for Scavengers. They loot for anything, and won't hesitate to take you apart.",
    "status": "draft"
   },
@@ -22031,12 +22031,12 @@
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisSharpshooter.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Neviděl jsi nějaké Scavengery? Je to dost odporná banda.",
+   "cs": "Neviděl jsi nějaké Mrchožrouty? Je to dost odporná banda.",
    "en": "Have you seen any Scavengers? They're quite the nasty bunch.",
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisSharpshooter.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Měj se na pozoru před Scavengery. Vezmou cokoli a bez váhání tě rozeberou.",
+   "cs": "Měj se na pozoru před Mrchožrouty. Vezmou cokoli a bez váhání tě rozeberou.",
    "en": "You should watch out for Scavengers. They loot for anything, and won't hesitate to take you apart.",
    "status": "draft"
   },
@@ -22216,7 +22216,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_lykoiRecruit/arcana_npc_misc_lykoiRecruit.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -22261,7 +22261,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_pirate/arcana_npc_misc_pirate.npctype|/scriptConfig/dialog/attack/default/default/5": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -22306,7 +22306,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_raider/arcana_npc_misc_raider.npctype|/scriptConfig/dialog/attack/default/default/5": {
-   "cs": "Vsadím se, že ztratíš spoustu pixelů!",
+   "cs": "Vsadím se, že z tebe vypadne spousta pixelů!",
    "en": "I bet you'll drop lots of pixels!",
    "status": "draft"
   },
@@ -22331,7 +22331,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_misc_winterFroggMerchant/arcana_npc_misc_winterFroggMerchant.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "  Rozumný obchodník s pulci",
+   "cs": "  Šetrný pulčí kramář",
    "en": "  Penny-wise polliwog peddler",
    "status": "draft"
   },
@@ -22391,7 +22391,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_mistRider/arcana_npc_mistRider.npctype|/scriptConfig/dialog/merchant/start/glitch/default/1": {
-   "cs": "Plíživě. Ozubená kola a převody dojdou jen tak daleko, mladý.",
+   "cs": "Plíživě. Ozubená kolečka zmůžou jen tolik, mladíku.",
    "en": "Furtive. Cogs and gears only go so far, young one.",
    "status": "draft"
   },
@@ -22406,7 +22406,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_mistRider/arcana_npc_mistRider.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "  Zboží Mist Rideru",
+   "cs": "  Zboží Mist Ridera",
    "en": "  Mist Rider's Wares",
    "status": "draft"
   },
@@ -22471,7 +22471,7 @@
    "status": "draft"
   },
   "/npcs/other/arcana_npc_romantic_starved/arcana_npc_romantic_starved.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Tak... hladový...",
+   "cs": "Takový... hlad...",
    "en": "So... hungry...",
    "status": "draft"
   },
@@ -22761,17 +22761,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/converse/arcanian/default/2": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/converse/arcanian/default/3": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/converse/arcanian/default/4": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -22786,17 +22786,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -22821,17 +22821,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/greeting/default/default/4": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/greeting/default/default/5": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicmage.npctype|/scriptConfig/dialog/greeting/default/default/6": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -22876,17 +22876,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicprotector.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicprotector.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicprotector.npctype|/scriptConfig/dialog/converse/default/default/6": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -22921,17 +22921,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/converse/arcanian/default/2": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/converse/arcanian/default/3": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/converse/arcanian/default/4": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -22946,17 +22946,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -22971,17 +22971,17 @@
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/greeting/default/default/2": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/greeting/default/default/3": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/races/arcanian/arcana_runicvillager.npctype|/scriptConfig/dialog/greeting/default/default/4": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -23046,7 +23046,7 @@
    "status": "draft"
   },
   "/npcs/races/gelsemis/arcana_npc_gelsemis_villager.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Vítej v našem městě, cizinče. Pokud jsi ještě nebyl, navštiv Sdružení Luye.",
+   "cs": "Vítej v našem městě, cizinče. Pokud jsi ještě nebyl, navštiv Asociaci Luye.",
    "en": "Welcome to our city, foreigner. You should visit the Luye Association if you haven't already.",
    "status": "draft"
   },
@@ -23151,7 +23151,7 @@
    "status": "draft"
   },
   "/npcs/races/spectwing/arcana_spectwingguard1.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Hlubinné moře... viděl jsi ho? Je to to, co nás spojuje.",
+   "cs": "Moře Propasti... viděl jsi ho? Je to to, co nás spojuje.",
    "en": "The Abyssal Sea... have you seen it? It is the very thing that binds us.",
    "status": "draft"
   },
@@ -23166,7 +23166,7 @@
    "status": "draft"
   },
   "/npcs/races/spectwing/arcana_spectwingguard1.npctype|/scriptConfig/dialog/greeting/default/default/1": {
-   "cs": "Zvědavý jsi druh, návštěvníku.",
+   "cs": "Zvláštní jsi tvor, návštěvníku.",
    "en": "A curious kind you are, visitor.",
    "status": "draft"
   },
@@ -23311,7 +23311,7 @@
    "status": "draft"
   },
   "/npcs/races/spectwing/arcana_spectwingguard1.npctype|/scriptConfig/dialog/greeting/default/floran/3": {
-   "cs": "Budeš skvělý salát... Kchaha, žert... nevypadáš příliš sytě, drahý.",
+   "cs": "Budeš skvělý salát... Kchaha, žert... moc bys nezasytil, drahý.",
    "en": "You will make for a delightful salad... Khaha, a jest... you don't look very filling, dear.",
    "status": "draft"
   },
@@ -23446,17 +23446,17 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_arcanianMage.npctype|/scriptConfig/dialog/converse/default/default/4": {
-   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z Kovářského cechu.",
+   "cs": "Á. Pokud tě zajímají naše zbraně, můžeš si vždy najmout kováře z cechu Kovárna.",
    "en": "Ah. If you're interested in our weapons, you can always employ the Forge Guild's blacksmiths.",
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_arcanianMage.npctype|/scriptConfig/dialog/converse/default/default/5": {
-   "cs": "Radši se drž dál od Technomancerů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
+   "cs": "Radši se drž dál od technomantů, cizinče. Naposledy jsem slyšel, že dělali dost potíží ostatním cechům.",
    "en": "You best stay clear from the Technomancers, stranger. Last I've heard, they've caused quite a trouble for the other guilds.",
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_arcanianMage.npctype|/scriptConfig/dialog/converse/default/default/6": {
-   "cs": "Díky snaze Žňového cechu máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
+   "cs": "Díky snaze cechu Sklizeň máme všelijaká výborná jídla! Jejich umění pěstování je opravdu užitečné.",
    "en": "It's thanks to the Harvest Guild's efforts that we have all sorts of delicious food! Their growth arts are really quite useful.",
    "status": "draft"
   },
@@ -23586,12 +23586,12 @@
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_seeker.npctype|/scriptConfig/dialog/converse/default/default/1": {
-   "cs": "Měl bys mě vzít na další expedici! Jsem nejlepší hledač široko daleko!",
+   "cs": "Měl bys mě vzít na další expedici! Jsem nejlepší Hledač široko daleko!",
    "en": "You should bring me to your next expedition! I'm the best seeker around!",
    "status": "draft"
   },
   "/npcs/tenants/arcana_tenant_seeker.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Cestování jako hledač má svá rizika, ale rozhodně je lepší než každý den vyplňovat papíry!.. I když reporty psát musíme..",
+   "cs": "Cestování jako Hledač má svá rizika, ale rozhodně je lepší než každý den vyplňovat papíry!.. I když hlášení psát musíme..",
    "en": "Traveling as a seeker has its risks, but it sure beats filling out paperwork everyday!.. Though, we do still need to write reports..",
    "status": "draft"
   },
@@ -23696,7 +23696,7 @@
    "status": "draft"
   },
   "/objects/arcana/abyssal/deco_2/arcana_abyssal_deco_2.object|/description": {
-   "cs": "Svazek pupenům podobné cizí hmoty visící na laně.",
+   "cs": "Svazek pupenům podobné mimozemské hmoty visící na laně.",
    "en": "A bunch of bud-like alien material hanging on a rope.",
    "status": "draft"
   },
@@ -24011,7 +24011,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeolus/trap_1/aeolus_trap_1.object|/floranDescription": {
-   "cs": "Točící se stroj nechat lodě létat.",
+   "cs": "Točivý ssstroj nosssí lodě vesmírem.",
    "en": "Ssspinny machine make ships fly.",
    "status": "draft"
   },
@@ -24596,7 +24596,7 @@
    "status": "draft"
   },
   "/objects/arcana/archaic/storage_5/arcana_archaic_storage_5.object|/description": {
-   "cs": "Starý kamenný giltenský hrob.",
+   "cs": "Stará kamenná giltenská hrobka.",
    "en": "An old stone Gilten tomb.",
    "status": "draft"
   },
@@ -25216,7 +25216,7 @@
    "status": "draft"
   },
   "/objects/arcana/astral/telescope_1/arcana_astral_telescope_1.object|/floranDescription": {
-   "cs": "Teleskopy nechají Florana dívat se zblízka na hvězdy.",
+   "cs": "Telesssskopy dovolí Floranovi dívat se zblízka na hvězdy.",
    "en": "Telessscopes let Floran look closely at the stars.",
    "status": "draft"
   },
@@ -25966,12 +25966,12 @@
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_carmine/arcana_aurea_npc_carmine.object|/chatOptions/2": {
-   "cs": "Cítím, že máš na to být skvělým bojovníkem... Rád bych se s tebou jednoho dne utkal.",
+   "cs": "Cítím, že máš na to být skvělým bojovníkem... Ráda bych se s tebou jednoho dne utkal.",
    "en": "I sense you have the makings of a great warrior... I should like to battle you someday.",
    "status": "draft"
   },
   "/objects/arcana/aurea/npc_carmine/arcana_aurea_npc_carmine.object|/chatOptions/3": {
-   "cs": "Moje rohy? To je jen jedna z mnoha výhod toho být půl-Giltenem, příteli.",
+   "cs": "Moje rohy? To je jen jedna z mnoha výhod toho, že jsem napůl Giltenka, příteli.",
    "en": "My horns? That is but one of many perks of being a half-Gilten, friend.",
    "status": "draft"
   },
@@ -26291,7 +26291,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_1.object|/floranDescription": {
-   "cs": "Floran by nosit zářící květiny... ale pak by Floran být vidět.",
+   "cs": "Floran by nosssil zářivé květinysss... ale pak by Floran byl vidět.",
    "en": "Floran would wear glowy flowersss... but then Floran would be sseen.",
    "status": "draft"
   },
@@ -26301,7 +26301,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_1.object|/humanDescription": {
-   "cs": "Rád bych takové květinové keře na zahradu, ale vypadají příliš křehce na přesazení.",
+   "cs": "Moc rád bych měl takové květinové keře na zahradě, ale vypadají příliš křehce na přesazení.",
    "en": "I'd love some of these flower bushes in my garden, but they look too delicate to transplant.",
    "status": "draft"
   },
@@ -26336,7 +26336,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_2.object|/floranDescription": {
-   "cs": "Floran by nosit zářící květiny... ale pak by Floran být vidět.",
+   "cs": "Floran by nosssil zářivé květinysss... ale pak by Floran byl vidět.",
    "en": "Floran would wear glowy flowersss... but then Floran would be sseen.",
    "status": "draft"
   },
@@ -26346,7 +26346,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_2.object|/humanDescription": {
-   "cs": "Rád bych takové květinové keře na zahradu, ale vypadají příliš křehce na přesazení.",
+   "cs": "Moc rád bych měl takové květinové keře na zahradě, ale vypadají příliš křehce na přesazení.",
    "en": "I'd love some of these flower bushes in my garden, but they look too delicate to transplant.",
    "status": "draft"
   },
@@ -26381,7 +26381,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_3.object|/floranDescription": {
-   "cs": "Floran by nosit zářící květiny... ale pak by Floran být vidět.",
+   "cs": "Floran by nosssil zářivé květinysss... ale pak by Floran byl vidět.",
    "en": "Floran would wear glowy flowersss... but then Floran would be sseen.",
    "status": "draft"
   },
@@ -26391,7 +26391,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_3.object|/humanDescription": {
-   "cs": "Rád bych takové květinové keře na zahradu, ale vypadají příliš křehce na přesazení.",
+   "cs": "Moc rád bych měl takové květinové keře na zahradě, ale vypadají příliš křehce na přesazení.",
    "en": "I'd love some of these flower bushes in my garden, but they look too delicate to transplant.",
    "status": "draft"
   },
@@ -26426,7 +26426,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_4.object|/floranDescription": {
-   "cs": "Floran by nosit zářící květiny... ale pak by Floran být vidět.",
+   "cs": "Floran by nosssil zářivé květinysss... ale pak by Floran byl vidět.",
    "en": "Floran would wear glowy flowersss... but then Floran would be sseen.",
    "status": "draft"
   },
@@ -26436,7 +26436,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_4.object|/humanDescription": {
-   "cs": "Rád bych takové květinové keře na zahradu, ale vypadají příliš křehce na přesazení.",
+   "cs": "Moc rád bych měl takové květinové keře na zahradě, ale vypadají příliš křehce na přesazení.",
    "en": "I'd love some of these flower bushes in my garden, but they look too delicate to transplant.",
    "status": "draft"
   },
@@ -26471,7 +26471,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_5.object|/floranDescription": {
-   "cs": "Floran by nosit zářící květiny... ale pak by Floran být vidět.",
+   "cs": "Floran by nosssil zářivé květinysss... ale pak by Floran byl vidět.",
    "en": "Floran would wear glowy flowersss... but then Floran would be sseen.",
    "status": "draft"
   },
@@ -26481,7 +26481,7 @@
    "status": "draft"
   },
   "/objects/arcana/biome/plant_illuminated_1/arcana_biome_plant_illuminated_5.object|/humanDescription": {
-   "cs": "Rád bych takové květinové keře na zahradu, ale vypadají příliš křehce na přesazení.",
+   "cs": "Moc rád bych měl takové květinové keře na zahradě, ale vypadají příliš křehce na přesazení.",
    "en": "I'd love some of these flower bushes in my garden, but they look too delicate to transplant.",
    "status": "draft"
   },
@@ -26656,7 +26656,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/chair_3/bleuark_chair_3.object|/shortdescription": {
-   "cs": "Stolička hvězdokolouše",
+   "cs": "Stolička Starstridera",
    "en": "Starstrider's Stool",
    "status": "draft"
   },
@@ -26686,7 +26686,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/floranDescription": {
-   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
+   "cs": "Floran používá ssstůl. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26741,7 +26741,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/upgradeStages/0/itemSpawnParameters/floranDescription": {
-   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
+   "cs": "Floran používá ssstůl. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26796,7 +26796,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/upgradeStages/1/itemSpawnParameters/floranDescription": {
-   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
+   "cs": "Floran používá ssstůl. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26851,7 +26851,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/craftingstation_1/bleuark_craftingstation_1.object|/upgradeStages/2/itemSpawnParameters/floranDescription": {
-   "cs": "Floran používá stůl sss. Dělá hezké věcisss.",
+   "cs": "Floran používá ssstůl. Dělá hezké věcisss.",
    "en": "Floran ussse table. Make nice thingss.",
    "status": "draft"
   },
@@ -26911,22 +26911,22 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_12/bleuark_deco_12.object|/description": {
-   "cs": "Nyní nefunkční součást strojního vybavení archy.",
+   "cs": "Nyní nefunkční součást mechanismu archy.",
    "en": "A now non-functional ark machinery part.",
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_12/bleuark_deco_12.object|/shortdescription": {
-   "cs": "Zapečetěný greeble Archy",
+   "cs": "Zapečetěná ozdoba Archy",
    "en": "Sealed Ark Greeble",
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_13/bleuark_deco_13.object|/description": {
-   "cs": "Nyní nefunkční součást strojního vybavení archy.",
+   "cs": "Nyní nefunkční součást mechanismu archy.",
    "en": "A now non-functional ark machinery part.",
    "status": "draft"
   },
   "/objects/arcana/bleuark/deco_13/bleuark_deco_13.object|/shortdescription": {
-   "cs": "Zapečetěný greeble Archy",
+   "cs": "Zapečetěná ozdoba Archy",
    "en": "Sealed Ark Greeble",
    "status": "draft"
   },
@@ -27086,7 +27086,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/door_2/bleuark_door_2.object|/shortdescription": {
-   "cs": "Dveře hvězdokolouše",
+   "cs": "Dveře Starstridera",
    "en": "Starstrider's Door",
    "status": "draft"
   },
@@ -27251,7 +27251,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/storage_10/bleuark_storage_10.object|/description": {
-   "cs": "Velká truhla z cizí hmoty a mořských krystalů.",
+   "cs": "Velká truhla z mimozemského hmoty a mořských krystalů.",
    "en": "A large chest made from an alien material and sea crystals.",
    "status": "draft"
   },
@@ -27306,12 +27306,12 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/storage_6/bleuark_storage_6.object|/shortdescription": {
-   "cs": "Bedna hvězdokolouše",
+   "cs": "Bedna Starstridera",
    "en": "Starstrider's Crate",
    "status": "draft"
   },
   "/objects/arcana/bleuark/storage_7/bleuark_storage_7.object|/description": {
-   "cs": "Modrá police se skřínkami dole.",
+   "cs": "Modrá police se skříňkami dole.",
    "en": "A blue shelf with cabinets at the bottom.",
    "status": "draft"
   },
@@ -27336,7 +27336,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/storage_9/bleuark_storage_9.object|/shortdescription": {
-   "cs": "Zásuvky hvězdokolouše",
+   "cs": "Zásuvky Starstridera",
    "en": "Starstrider's Drawers",
    "status": "draft"
   },
@@ -27376,7 +27376,7 @@
    "status": "draft"
   },
   "/objects/arcana/bleuark/table_4/bleuark_table_4.object|/shortdescription": {
-   "cs": "Stůl hvězdokolouše",
+   "cs": "Stůl Starstridera",
    "en": "Starstrider's Table",
    "status": "draft"
   },
@@ -27456,7 +27456,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolbookcase/arcana_carnival_apexcoolbookcase.object|/floranDescription": {
-   "cs": "Floran vyprávět příběhy u ohně.",
+   "cs": "Floran vyprávět příběhy u ohně, sss.",
    "en": "Floran tell ssstories at the campfire.",
    "status": "draft"
   },
@@ -27466,7 +27466,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolbookcase/arcana_carnival_apexcoolbookcase.object|/humanDescription": {
-   "cs": "Knihovna. Můj překladač má práci nad hlavu.",
+   "cs": "Knihovna. Můj překladač se zapotí.",
    "en": "A book case. My translator has its work cut out.",
    "status": "draft"
   },
@@ -27541,12 +27541,12 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolcomputer/arcana_carnival_apexcoolcomputer.object|/description": {
-   "cs": "Tenhle skvělý počítač vydává spoustu zvuků „bip bup bup bip“.",
+   "cs": "Tenhle skvělý počítač vydává spoustu zvuků \"bip bup bup bip\".",
    "en": "This cool computer is making a lot of 'beep boop boop beep' noises.",
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolcomputer/arcana_carnival_apexcoolcomputer.object|/floranDescription": {
-   "cs": "Floran krade technologii, aby přežil.",
+   "cs": "Floran krade technologii, aby přežil, sss.",
    "en": "Floran sssteal technology to sssurvive.",
    "status": "draft"
   },
@@ -27771,7 +27771,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcooltable/arcana_carnival_apexcooltable.object|/floranDescription": {
-   "cs": "Stůl na experimenty.",
+   "cs": "Stůl na experimentysss.",
    "en": "A table for experimentsss.",
    "status": "draft"
   },
@@ -28211,7 +28211,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/pot_1/arcana_catacomb_pot_1.object|/description": {
-   "cs": "Džbán plný popela. Možná ho můžu rozbít.",
+   "cs": "Urna plná popela. Možná ji můžu rozbít.",
    "en": "A jar full of ash. Maybe I can smash it.",
    "status": "draft"
   },
@@ -28221,7 +28221,7 @@
    "status": "draft"
   },
   "/objects/arcana/catacomb/pot_2/arcana_catacomb_pot_2.object|/description": {
-   "cs": "Džbán plný popela. Možná ho můžu rozbít.",
+   "cs": "Urna plná popela. Možná ji můžu rozbít.",
    "en": "A jar full of ash. Maybe I can smash it.",
    "status": "draft"
   },
@@ -28371,7 +28371,7 @@
    "status": "draft"
   },
   "/objects/arcana/colony/darkcolonydeed/arcana_colony_darkcolonydeed.object|/shortdescription": {
-   "cs": "^yellow;Listina temné kolonie^reset;",
+   "cs": "^yellow;Temná listina kolonie^reset;",
    "en": "^yellow;Dark Colony Deed^reset;",
    "status": "draft"
   },
@@ -28416,7 +28416,7 @@
    "status": "draft"
   },
   "/objects/arcana/colony/invisiblecolonydeed/arcana_colony_invisiblecolonydeed.object|/shortdescription": {
-   "cs": "^yellow;Listina neviditelné kolonie^reset;",
+   "cs": "^yellow;Neviditelná listina kolonie^reset;",
    "en": "^yellow;Invisible Colony Deed^reset;",
    "status": "draft"
   },
@@ -29151,7 +29151,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/bed_1/arcana_exousia_general_bed_1.object|/glitchDescription": {
-   "cs": "Sentimentální. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
+   "cs": "Sentimentálně. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
    "en": "Sentimental. A bunk bed, not dissimilar from those at the Protectorate academy.",
    "status": "draft"
   },
@@ -29196,7 +29196,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/general/bed_2/arcana_exousia_general_bed_2.object|/glitchDescription": {
-   "cs": "Sentimentální. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
+   "cs": "Sentimentálně. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
    "en": "Sentimental. A bunk bed, not dissimilar from those at the Protectorate academy.",
    "status": "draft"
   },
@@ -29436,7 +29436,7 @@
    "status": "draft"
   },
   "/objects/arcana/exousia/medical/deco_1/arcana_exousia_medical_deco_1.object|/shortdescription": {
-   "cs": "Exousijská zdravotnická obrazovka",
+   "cs": "Exousijská zdravotnická zástěna",
    "en": "Exousian Medical Screen",
    "status": "draft"
   },
@@ -31166,7 +31166,7 @@
    "status": "draft"
   },
   "/objects/arcana/gaea/deco_4/gaea_deco_4.object|/shortdescription": {
-   "cs": "Stavba ze svěžích ruin",
+   "cs": "Svěží stavba z ruin",
    "en": "Verdant Ruin Structure",
    "status": "draft"
   },
@@ -31731,7 +31731,7 @@
    "status": "draft"
   },
   "/objects/arcana/havencrest/chair_1/havencrest_chair_1.object|/description": {
-   "cs": "Židle havencrest podepřená krystalem.",
+   "cs": "Židle Havencrest podepřená krystalem.",
    "en": "A havencrest chair supported by a crystal.",
    "status": "draft"
   },
@@ -31741,7 +31741,7 @@
    "status": "draft"
   },
   "/objects/arcana/havencrest/chair_2/havencrest_chair_2.object|/description": {
-   "cs": "Malá židle havencrest podepřená krystalem.",
+   "cs": "Malá židle Havencrest podepřená krystalem.",
    "en": "A small havencrest chair supported by a crystal.",
    "status": "draft"
   },
@@ -32171,7 +32171,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/deco_7/horizon_deco_7.object|/description": {
-   "cs": "Dekorativní pec přepracovaná z pece Arcanium, kterou Horizon používá k efektivnímu tavení necroia.",
+   "cs": "Dekorativní pec přepracovaná z pece z arcania, kterou Horizon používá k efektivnímu tavení necroia.",
    "en": "A decorative furnace redesigned from an Arcanium Furnace, used by the Horizon to efficiently smelt Necroium.",
    "status": "draft"
   },
@@ -32866,7 +32866,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/door_1/arcana_lunar_door_1.object|/floranDescription": {
-   "cs": "Jednou Floran propadl takovými dveřmi.",
+   "cs": "Jednou Floran propadl dveřmi jako tyhlesss.",
    "en": "Once, Floran fall through door like thisss.",
    "status": "draft"
   },
@@ -33361,7 +33361,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/bed_1/arcana_luye_bed_1.object|/glitchDescription": {
-   "cs": "Sentimentální. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
+   "cs": "Sentimentálně. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
    "en": "Sentimental. A bunk bed, not dissimilar from those at the Protectorate academy.",
    "status": "draft"
   },
@@ -33496,7 +33496,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/deco_4/arcana_luye_deco_4.object|/shortdescription": {
-   "cs": "Vitrína se věží Luye",
+   "cs": "Vitrína s věží Luye",
    "en": "Luye Turret Display",
    "status": "draft"
   },
@@ -33566,7 +33566,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/light_1/arcana_luye_light_1.object|/floranDescription": {
-   "cs": "Lesklé světlo!",
+   "cs": "Zářivé světlo!",
    "en": "Shiny light!",
    "status": "draft"
   },
@@ -33691,7 +33691,7 @@
    "status": "draft"
   },
   "/objects/arcana/luye/storage_9/arcana_luye_storage_9.object|/floranDescription": {
-   "cs": "Možná je uvnitř jídlo.",
+   "cs": "Možná je uvnitř jídlo, sss.",
    "en": "Maybe theress food in it.",
    "status": "draft"
   },
@@ -34041,7 +34041,7 @@
    "status": "draft"
   },
   "/objects/arcana/lykoi/storage_3/arcana_lykoi_storage_3.object|/description": {
-   "cs": "Speciálně vyrobená bedna na zbraně pro střelné zbraně.",
+   "cs": "Speciálně vyrobená bedna na ukládání střelných zbraní.",
    "en": "A specially made weapon crate for storing firearms.",
    "status": "draft"
   },
@@ -34266,7 +34266,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/directionSign/arcana_misc_directionSign_2.object|/description": {
-   "cs": "Cedule „Zavřeno“.",
+   "cs": "Cedule \"Zavřeno\".",
    "en": "A closed sign.",
    "status": "draft"
   },
@@ -34311,7 +34311,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/floorSign/arcana_misc_floorSign.object|/shortdescription": {
-   "cs": "Podlažní cedule",
+   "cs": "Podlahová cedule",
    "en": "Floor Sign",
    "status": "draft"
   },
@@ -34741,7 +34741,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/machineryLight/arcana_misc_machineryLight_1.object|/shortdescription": {
-   "cs": "Žlutá LED diodka strojů",
+   "cs": "Žlutá strojní LED dioda",
    "en": "Yellow Machinery LED",
    "status": "draft"
   },
@@ -34776,7 +34776,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/metalUtilityPole/arcana_misc_metalUtilityPole.object|/description": {
-   "cs": "Kovový sloup elektrického vedení, vypadá většinou nepoškozeně.",
+   "cs": "Kovový sloup elektrického vedení, vypadá vcelku nepoškozeně.",
    "en": "A metal utility pole, it seems mostly intact.",
    "status": "draft"
   },
@@ -34786,7 +34786,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/metroBench/arcana_misc_metroBench.object|/description": {
-   "cs": "Elegantní lavička z nerezové oceli v rušné stanici metra, nabízí cestujícím chvilku oddechu uprostřed městského chaosu.",
+   "cs": "Elegantní lavička z nerezové oceli v rušné stanici metra, která nabízí cestujícím chvilku oddechu uprostřed městského chaosu.",
    "en": "A sleek, stainless steel bench in the bustling metro station, offering commuters a moment of respite amidst the urban chaos.",
    "status": "draft"
   },
@@ -35141,7 +35141,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/slidingDoor/arcana_misc_slidingDoor.object|/floranDescription": {
-   "cs": "Dveře syčí jako had.",
+   "cs": "Dveře sssyčí jako had.",
    "en": "Door hisss like sserpent.",
    "status": "draft"
   },
@@ -35226,7 +35226,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/stationLight/arcana_misc_stationLight.object|/floranDescription": {
-   "cs": "Floran nemá rád studené elektrické světlo.",
+   "cs": "Floran nemá rád ssstudené elektrické světlo.",
    "en": "Floran dissslikes cold electric light.",
    "status": "draft"
   },
@@ -35236,7 +35236,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/stationLight/arcana_misc_stationLight.object|/humanDescription": {
-   "cs": "Velké zářivkové světlo, jaké se vidí na lodích a stanicích.",
+   "cs": "Velká zářivková světla, jaká se vídají na lodích a stanicích.",
    "en": "Some big fluorescent lights, the kind seen in ships and stations.",
    "status": "draft"
   },
@@ -35846,7 +35846,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/vendingMachine/arcana_misc_vendingMachine_1.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " Automat",
+   "cs": " Prodejní automat",
    "en": " Vending Machine",
    "status": "draft"
   },
@@ -35866,7 +35866,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/vendingMachine/arcana_misc_vendingMachine_2.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " Automat",
+   "cs": " Prodejní automat",
    "en": " Vending Machine",
    "status": "draft"
   },
@@ -35886,7 +35886,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/vendingMachine/arcana_misc_vendingMachine_3.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " Automat",
+   "cs": " Prodejní automat",
    "en": " Vending Machine",
    "status": "draft"
   },
@@ -35906,7 +35906,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/vendingMachine/arcana_misc_vendingMachine_4.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " Automat",
+   "cs": " Prodejní automat",
    "en": " Vending Machine",
    "status": "draft"
   },
@@ -36066,7 +36066,7 @@
    "status": "draft"
   },
   "/objects/arcana/monarch/crafting_1/arcana_monarch_crafting_1.object|/description": {
-   "cs": "Výrobní stanice na výrobu nábytku a základního vybavení Monarch.",
+   "cs": "Výrobní stanice pro tvorbu nábytku Monarch a základní výbavy.",
    "en": "A crafting station for creating Monarch furnishing and basic equipment.",
    "status": "draft"
   },
@@ -36671,7 +36671,7 @@
    "status": "draft"
   },
   "/objects/arcana/nether/light_6/arcana_nether_light_6.object|/floranDescription": {
-   "cs": "Pochodeň straší Floran, ale Floran musssí pochodeň ovládnout.",
+   "cs": "Pochodeň ssstraší Florana, ale Floran musssí pochodeň ovládnout.",
    "en": "Torch ssscare Floran, but Floran musst masster torch.",
    "status": "draft"
   },
@@ -37066,7 +37066,7 @@
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_astralObservatory/arcana_dungeon_astralObservatory_npc_cassidy/arcana_dungeon_astralObservatory_npc_cassidy.object|/chatOptions/2": {
-   "cs": "Ale dobře.",
+   "cs": "No co.",
    "en": "Ah well.",
    "status": "draft"
   },
@@ -37136,7 +37136,7 @@
    "status": "draft"
   },
   "/objects/arcana/npcs/arcana_dungeon_zhushiPond/arcana_dungeon_zhushiPond_npc_hui/arcana_dungeon_zhushiPond_npc_hui.object|/chatOptions/3": {
-   "cs": "Ale ještě potřebuji spoustu výcviku. Nechci Mei zklamat.",
+   "cs": "Ale ještě potřebuji spoustu výcviku. Taky nechci zklamat Mei.",
    "en": "I still need a lot of training, though. I don't want to let Mei down either.",
    "status": "draft"
   },
@@ -37166,7 +37166,7 @@
    "status": "draft"
   },
   "/objects/arcana/orion/bed_1/orion_bed_1.object|/glitchDescription": {
-   "cs": "Sentimentální. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
+   "cs": "Sentimentálně. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
    "en": "Sentimental. A bunk bed, not dissimilar from those at the Protectorate academy.",
    "status": "draft"
   },
@@ -37531,7 +37531,7 @@
    "status": "draft"
   },
   "/objects/arcana/orion/deco_6/orion_deco_6.object|/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " Automat",
+   "cs": " Prodejní automat",
    "en": " Vending Machine",
    "status": "draft"
   },
@@ -38836,7 +38836,7 @@
    "status": "draft"
   },
   "/objects/arcana/runic/deco_18/arcana_runic_deco_18.object|/shortdescription": {
-   "cs": "Runový prapor hodin",
+   "cs": "Runový prapor přesýpacích hodin",
    "en": "Runic Hourglass Banner",
    "status": "draft"
   },
@@ -39091,7 +39091,7 @@
    "status": "draft"
   },
   "/objects/arcana/runic/light_1/arcana_runic_light_1.object|/description": {
-   "cs": "Plovoucí lampa z arcania, držená magií.",
+   "cs": "Vznášející se lampa z arcania, držená magií.",
    "en": "A floating arcanium lamp suspended by magic.",
    "status": "draft"
   },
@@ -39211,7 +39211,7 @@
    "status": "draft"
   },
   "/objects/arcana/runic/light_9/arcana_runic_light_9.object|/description": {
-   "cs": "Plovoucí lampa z arcania, držená magií.",
+   "cs": "Vznášející se lampa z arcania, držená magií.",
    "en": "A floating arcanium lamp suspended by magic.",
    "status": "draft"
   },
@@ -39221,12 +39221,12 @@
    "status": "draft"
   },
   "/objects/arcana/runic/npc_1/arcana_runic_npc_1.object|/chatOptions/0": {
-   "cs": "Hodně štěstí! Provedu tě komunikačním systémem, až vejdeš do chrámu.",
+   "cs": "Hodně štěstí! Až vejdeš do chrámu, budu tě navádět přes tvůj komunikační systém.",
    "en": "Best of luck! I'll guide you through your communication system as you head in the temple.",
    "status": "draft"
   },
   "/objects/arcana/runic/npc_1/arcana_runic_npc_1.object|/chatOptions/1": {
-   "cs": "Pozor na pasti. Slyšel jsem, že Chrám Lodestar je jedním z cvičišť pro budoucí Guildmastery.",
+   "cs": "Pozor na pasti. Slyšel jsem, že Chrám Lodestar je jedním z cvičišť pro budoucí cechmistry.",
    "en": "Beware of traps. I heard the Lodestar Temple is one of the trial grounds for up-and-coming Guildmasters.",
    "status": "draft"
   },
@@ -39241,7 +39241,7 @@
    "status": "draft"
   },
   "/objects/arcana/runic/npc_1/arcana_runic_npc_1alt.object|/chatOptions/0": {
-   "cs": "Vítej! Pokud jsi tu poprvé, doporučuji zajít do ^orange;Atlantis Baru^reset; na osvěžující nápoje na cestu.",
+   "cs": "Vítej! Pokud jsi tu poprvé, doporučuji zajít do ^orange;baru Atlantis^reset; na osvěžující nápoje na cestu.",
    "en": "Welcome! If this is your first time visiting, I recommend heading to the ^orange;Atlantis Bar^reset; to get some refreshing drinks for your journey.",
    "status": "draft"
   },
@@ -39801,7 +39801,7 @@
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_2/arcana_scorpio_deco_2.object|/shortdescription": {
-   "cs": "Klubové pulty",
+   "cs": "Klubové DJ pulty",
    "en": "Club Decks",
    "status": "draft"
   },
@@ -39836,17 +39836,17 @@
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/apexDescription": {
-   "cs": "Základní koupelnová kabinka.",
+   "cs": "Základní záchodová kabinka.",
    "en": "A basic bathroom stall.",
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/avianDescription": {
-   "cs": "Koupelnová kabinka.",
+   "cs": "Záchodová kabinka.",
    "en": "A bathroom stall.",
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/description": {
-   "cs": "Koupelnová kabinka. Ať se v ní nezasekneš!",
+   "cs": "Záchodová kabinka. Ať se v ní nezasekneš!",
    "en": "A bathroom stall. Don't get stuck!",
    "status": "draft"
   },
@@ -39856,7 +39856,7 @@
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/glitchDescription": {
-   "cs": "Neutrálně. Koupelnová kabinka.",
+   "cs": "Neutrálně. Záchodová kabinka.",
    "en": "Neutral. A bathroom stall.",
    "status": "draft"
   },
@@ -39866,7 +39866,7 @@
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/hylotlDescription": {
-   "cs": "Hrubá koupelnová kabinka.",
+   "cs": "Hrubá záchodová kabinka.",
    "en": "A crude bathroom stall.",
    "status": "draft"
   },
@@ -39876,7 +39876,7 @@
    "status": "draft"
   },
   "/objects/arcana/scorpio/deco_6/arcana_scorpio_deco_6.object|/shortdescription": {
-   "cs": "Koupelnová kabinka",
+   "cs": "Záchodová kabinka",
    "en": "Bathroom Stall",
    "status": "draft"
   },
@@ -40856,7 +40856,7 @@
    "status": "draft"
   },
   "/objects/arcana/studio/storage_6/arcana_studio_storage_6.object|/description": {
-   "cs": "Minimalistický dřevěný stůl.",
+   "cs": "Minimalistický dřevěný psací stůl.",
    "en": "A minimal wooden desk.",
    "status": "draft"
   },
@@ -41026,7 +41026,7 @@
    "status": "draft"
   },
   "/objects/arcana/teleporter/astralCorridor/arcana_teleporter_astralCorridor_return.object|/floranDescription": {
-   "cs": "Floran hádá, že tohle je východ.",
+   "cs": "Floran hádá, že tohle je východ, sss.",
    "en": "Floran guesses thisss is door out.",
    "status": "draft"
   },
@@ -41126,7 +41126,7 @@
    "status": "draft"
   },
   "/objects/arcana/teleporter/lunarCorridor/arcana_teleporter_lunarCorridor_return.object|/floranDescription": {
-   "cs": "Floran hádá, že tohle je východ.",
+   "cs": "Floran hádá, že tohle je východ, sss.",
    "en": "Floran guesses thisss is door out.",
    "status": "draft"
   },
@@ -41156,7 +41156,7 @@
    "status": "draft"
   },
   "/objects/arcana/teleporter/novaStation_1/arcana_teleporter_novaStation_1.object|/description": {
-   "cs": "Určený teleportér napojený na Stanici Nova. \n^red;Po rozbití se zničí.",
+   "cs": "Vyhrazený teleportér napojený na Stanici Nova. \n^red;Po rozbití se zničí.",
    "en": "A designated teleporter connected to the Nova Station. \n^red;Destroyed when broken.",
    "status": "draft"
   },
@@ -41226,7 +41226,7 @@
    "status": "draft"
   },
   "/objects/arcana/teleporter/solarCorridor/arcana_teleporter_solarCorridor_return.object|/floranDescription": {
-   "cs": "Floran hádá, že tohle je východ.",
+   "cs": "Floran hádá, že tohle je východ, sss.",
    "en": "Floran guesses thisss is door out.",
    "status": "draft"
   },
@@ -41391,7 +41391,7 @@
    "status": "draft"
   },
   "/objects/arcana/vendor/3/arcana_vendor_3.object|/chatOptions/7": {
-   "cs": "Jsem známá tím, že jsem informativní!",
+   "cs": "Jsem známá tím, že toho hodně vím!",
    "en": "I'm well known for being informative!",
    "status": "draft"
   },
@@ -41426,17 +41426,17 @@
    "status": "draft"
   },
   "/objects/arcana/vendor/4/arcana_vendor_4.object|/chatOptions/0": {
-   "cs": "Čerstvé květinyss tady!",
+   "cs": "Čerstvé květinysss tady!",
    "en": "Get fresh flowersss here!",
    "status": "draft"
   },
   "/objects/arcana/vendor/4/arcana_vendor_4.object|/chatOptions/1": {
-   "cs": "Pojď a kup nějaké květinyss!",
+   "cs": "Pojď a kup nějaké květinysss!",
    "en": "Come and buy some flowersss!",
    "status": "draft"
   },
   "/objects/arcana/vendor/4/arcana_vendor_4.object|/chatOptions/2": {
-   "cs": "Floran má semínkasss a květinyss na prodej, pojď se podívat!",
+   "cs": "Floran má semínkasss a květinysss na prodej, pojď se podívat!",
    "en": "Floran has seedsss and flowers for sssell, come look!",
    "status": "draft"
   },
@@ -41506,7 +41506,7 @@
    "status": "draft"
   },
   "/objects/arcana/vendor/7/arcana_vendor_7.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": "„Nesehnatelné“ nemám ve slovníku",
+   "cs": "\"Nesehnatelné\" nemám ve slovníku",
    "en": "'Unobtainable' isn't in my dictionary",
    "status": "draft"
   },
@@ -41626,7 +41626,7 @@
    "status": "draft"
   },
   "/objects/arcana/vendor/kucaiRestaurant/arcana_vendor_kucaiRestaurant.object|/chatOptions/1": {
-   "cs": "Doporučuji rolky s černým sezamem, pokud hledáš dobrou svačinu.",
+   "cs": "Doporučuji záviny s černým sezamem, pokud hledáš dobrou svačinu.",
    "en": "I recommend the black sesame rolls, if you're looking for a good snack.",
    "status": "draft"
   },
@@ -42516,7 +42516,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniancaptainschair/arcaniancaptainschair.object|/avianDescription": {
-   "cs": "Kapitánské křeslo. To jsem já, z tohoto křesla můžu používat lodní navigátor.",
+   "cs": "Kapitánské křeslo. To znamená, že z něj můžu používat lodní navigátor.",
    "en": "The Captain's chair. That's me I can use the ship's navigator from this chair.",
    "status": "draft"
   },
@@ -42526,7 +42526,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniancaptainschair/arcaniancaptainschair.object|/floranDescription": {
-   "cs": "Nejlepší křeslo na lodi. Floran tu může sedět, ussse navigátor a letět lodí.",
+   "cs": "Nejlepší křeslo na lodi. Floran tu může sedět, pousssívat navigátor a řídit loď",
    "en": "Best chair on ship. Floran can sit here to ussse navigator and fly ship",
    "status": "draft"
   },
@@ -42771,7 +42771,7 @@
    "status": "draft"
   },
   "/objects/ship/arcanianshiplocker/arcanianshiplocker.object|/novakidDescription": {
-   "cs": "Skříňka na cpaní věcí dovnitř.",
+   "cs": "Skříňka, kam se dávají věci.",
    "en": "A locker, for puttin' things in.",
    "status": "draft"
   },
@@ -42926,7 +42926,7 @@
    "status": "draft"
   },
   "/objects/ship/arcaniantechstationTier0/arcaniantechstationTier0.object|/avianDescription": {
-   "cs": "Po restartu této stanice bych měl mluvit se SAIL.",
+   "cs": "Po restartu této stanice bych měl být schopen mluvit se SAIL.",
    "en": "Rebooting this station should enable me to talk to SAIL.",
    "status": "draft"
   },
@@ -43596,7 +43596,7 @@
    "status": "draft"
   },
   "/objects/ship/giltentechstationTier0/giltentechstationTier0.object|/avianDescription": {
-   "cs": "Po restartu této stanice bych měl mluvit se SAIL.",
+   "cs": "Po restartu této stanice bych měl být schopen mluvit se SAIL.",
    "en": "Rebooting this station should enable me to talk to SAIL.",
    "status": "draft"
   },
@@ -43661,7 +43661,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingcaptainschair/spectwingcaptainschair.object|/avianDescription": {
-   "cs": "Kapitánské křeslo. To jsem já, z tohoto křesla můžu používat lodní navigátor.",
+   "cs": "Kapitánské křeslo. To znamená, že z něj můžu používat lodní navigátor.",
    "en": "The Captain's chair. That's me I can use the ship's navigator from this chair.",
    "status": "draft"
   },
@@ -43671,7 +43671,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingcaptainschair/spectwingcaptainschair.object|/floranDescription": {
-   "cs": "Nejlepší křeslo na lodi. Floran tu může sedět, ussse navigátor a letět lodí.",
+   "cs": "Nejlepší křeslo na lodi. Floran tu může sedět, pousssívat navigátor a řídit loď",
    "en": "Best chair on ship. Floran can sit here to ussse navigator and fly ship",
    "status": "draft"
   },
@@ -43881,7 +43881,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingshiplocker/spectwingshiplocker.object|/novakidDescription": {
-   "cs": "Skříňka na cpaní věcí dovnitř.",
+   "cs": "Skříňka, kam se dávají věci.",
    "en": "A locker, for puttin' things in.",
    "status": "draft"
   },
@@ -44036,7 +44036,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingtechstationTier0/spectwingtechstationTier0.object|/avianDescription": {
-   "cs": "Po restartu této stanice bych měl mluvit se SAIL.",
+   "cs": "Po restartu této stanice bych měl být schopen mluvit se SAIL.",
    "en": "Rebooting this station should enable me to talk to SAIL.",
    "status": "draft"
   },
@@ -44106,7 +44106,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingteleporter/spectwingteleporter.object|/novakidDescription": {
-   "cs": "Lodní teleportér. Vyzkoušíme ji.",
+   "cs": "Lodní teleportér. Vyzkoušíme ho.",
    "en": "Ship's teleporter. Let's take her for a spin",
    "status": "draft"
   },
@@ -44156,7 +44156,7 @@
    "status": "draft"
   },
   "/objects/ship/spectwingteleporterTier0/spectwingteleporterTier0.object|/novakidDescription": {
-   "cs": "Lodní teleportér. Musím ji zapnout.",
+   "cs": "Lodní teleportér. Musím ho nahodit.",
    "en": "Ship's teleporter. I need to power her up",
    "status": "draft"
   },
@@ -44216,7 +44216,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_amorous.object|/shortdescription": {
-   "cs": "Amorózní terraformer",
+   "cs": "Terraformer Amorous",
    "en": "Amorous Terraformer",
    "status": "draft"
   },
@@ -44286,7 +44286,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_blistering.object|/shortdescription": {
-   "cs": "Pálivý terraformer",
+   "cs": "Žhavý terraformer",
    "en": "Blistering Terraformer",
    "status": "draft"
   },
@@ -44336,7 +44336,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_ferocious.object|/shortdescription": {
-   "cs": "Zuřivý terraformer",
+   "cs": "Divoký terraformer",
    "en": "Ferocious Terraformer",
    "status": "draft"
   },
@@ -44451,7 +44451,7 @@
    "status": "draft"
   },
   "/objects/terraformer/arcana_terraformer_windswept.object|/description": {
-   "cs": "Přemění podnebí planety na bujnou větrem ošlehanou vysočinu.",
+   "cs": "Přemění podnebí planety na bujnou, větrem ošlehanou vysočinu.",
    "en": "Transforms a planet's climate into a lush windswept highlands.",
    "status": "draft"
   },
@@ -44536,7 +44536,7 @@
    "status": "draft"
   },
   "/objects/workshop/auto_refinery/config.config|/description": {
-   "cs": "^white;Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny. ^orange;Vyžaduje 30 kW energie. Lze zapojit k dalším strojům.^reset;",
+   "cs": "^white;Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny. ^orange;Vyžaduje 30 kW energie. Lze propojit s dalšími stroji.^reset;",
    "en": "^white;An industrial machine for turning substances into refined materials and compounds. ^orange;Requires 30kW of Power. Can be wired to other machines.^reset;",
    "status": "draft"
   },
@@ -44576,7 +44576,7 @@
    "status": "draft"
   },
   "/objects/workshop/bed_1/workshop_bed_1.object|/glitchDescription": {
-   "cs": "Sentimentální. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
+   "cs": "Sentimentálně. Palanda, nepříliš odlišná od těch v akademii Protektorátu.",
    "en": "Sentimental. A bunk bed, not dissimilar from those at the Protectorate academy.",
    "status": "draft"
   },
@@ -45456,7 +45456,7 @@
    "status": "draft"
   },
   "/objects/workshop/workshop_auto_locker/workshop_auto_locker.object|/shortdescription": {
-   "cs": "Továrenská skříňka",
+   "cs": "Tovární skříňka",
    "en": "Factory Locker",
    "status": "draft"
   },
@@ -45676,12 +45676,12 @@
    "status": "draft"
   },
   "/objects/workshop/workshop_auto_storage/workshop_auto_storage_1.object|/shortdescription": {
-   "cs": "Továrenský kontejner",
+   "cs": "Tovární kontejner",
    "en": "Factory Container",
    "status": "draft"
   },
   "/quests/arcana_quests_ankhu/arcana_quests_ankhu_1.questtemplate|/completionText": {
-   "cs": "Mám pro tebe největší vděčnost, poutníku. Obyvatelé Observatoře teď můžou v klidu odpočívat, když ti banditi zmizeli.",
+   "cs": "Máš mou nejhlubší vděčnost, poutníku. Obyvatelé Observatoře teď můžou v klidu odpočívat, když ti banditi zmizeli.",
    "en": "You have my upmost gratitude, traveller. The residents of the Observatory can now rest at peace with those bandits gone.",
    "status": "draft"
   },
@@ -45721,12 +45721,12 @@
    "status": "draft"
   },
   "/quests/arcana_quests_cassidy/arcana_quests_cassidy_1.questtemplate|/completionText": {
-   "cs": "*usrkne* Díky. Odměním tě tím, že ti neudělám v těle díru za vloupání. Láhev si klidně vezmi.",
+   "cs": "*usrkne* Díky. Odměnou ti bude, že tě za to, že jsi sem vlezl, neprostřelím. Láhev si klidně vezmi.",
    "en": "*sips* Thanks. I'll reward you by not puttin' a bullet hole in you for trespassin'. Take the bottle if you want.",
    "status": "draft"
   },
   "/quests/arcana_quests_cassidy/arcana_quests_cassidy_1.questtemplate|/text": {
-   "cs": "...Jak ses sem vůbec dostal? Ty dveře byly zamčený z nějakýho důvodu, víš? Ale když už seš tady, najdi mi ^green;lahvovou vodu^white;. Už se tu hodně otepluje.",
+   "cs": "...Jak ses sem vůbec dostal? Ty dveře byly zamčený z nějakýho důvodu, víš? Ale když už seš tady, najdi mi ^green;vodu v lahvi^white;. Začíná tu být pořádný horko.",
    "en": "...How did ya even get here? That door was locked for a reason, y'know. But since you're here, go find me a ^green;bottled water^white;, It's really heatin' up in here.",
    "status": "draft"
   },
@@ -45736,7 +45736,7 @@
    "status": "draft"
   },
   "/quests/arcana_quests_cassidy/arcana_quests_cassidy_2.questtemplate|/completionText": {
-   "cs": "*usrkne* Díky. Odměním tě tím, že ti neudělám v těle díru za vloupání. Láhev si klidně vezmi.",
+   "cs": "*usrkne* Díky. Odměnou ti bude, že tě za to, že jsi sem vlezl, neprostřelím. Láhev si klidně vezmi.",
    "en": "*sips* Thanks. I'll reward you by not puttin' a bullet hole in you for trespassin'. Take the bottle if you want.",
    "status": "draft"
   },
@@ -45831,7 +45831,7 @@
    "status": "draft"
   },
   "/quests/arcana_quests_gushenAntique/arcana_quests_gushenAntique_3.questtemplate|/text": {
-   "cs": "Tentokrát hledám nějaké ^orange;avianské relikvie^white;. Přines mi ^green;avianský modlitební oltář^white; a ^green;avianský měsíční emblém^white;, najdeš je v avianských chrámech.",
+   "cs": "Tentokrát hledám nějaké ^orange;avianské relikvie^white;. Přines mi ^green;avianský modlitební oltář^white; a ^green;avianský měsíční znak^white;, najdeš je v avianských chrámech.",
    "en": "I'm looking for some ^orange;Avian relics^white; this time. Bring me back an ^green;Avian Prayer Altar^white; and an ^green;Avian Moon Emblem^white;, you should be able to locate them in Avian Temples.",
    "status": "draft"
   },
@@ -45891,7 +45891,7 @@
    "status": "draft"
   },
   "/quests/arcana_quests_gushenAntique/arcana_quests_gushenAntique_5.questtemplate|/text": {
-   "cs": "Zatím sis vedl skvěle. Dám ti zvláštní odměnu, pokud mi najdeš i nějaké ^orange;sluneční relikvie^white;. Těžko se hledají, přines mi ^green;sluneční emitor plamenů^white; a ^green;sluneční kouřový stroj^white;.",
+   "cs": "Zatím sis vedl skvěle. Dám ti zvláštní odměnu, pokud mi najdeš i nějaké ^orange;sluneční relikvie^white;. Těžko se hledají, přines mi ^green;solární vyvrhovač plamenů^white; a ^green;solární dýmostroj^white;.",
    "en": "You've done well so far, I'll give you a special reward if you can find some ^orange;Solar relics^white; for me also. These are a bit harder to find, bring me a ^green;Solar Flame Emitter^white; and a ^green;Solar Smoke Machine^white;.",
    "status": "draft"
   },
@@ -45951,7 +45951,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_1_intro/arcana_seeker_1_intro.questtemplate|/text": {
-   "cs": "Slyšel jsem o tobě všechno, protektore. Vítej v ^orange;Lighthavenu^reset;. Jsem ^orange;Carmine^reset;, velitelka této základny. Musím s tebou probrat důležitou věc, promluv si se mnou znovu, až budeš připraven.",
+   "cs": "Slyšela jsem o tobě všechno, protektore. Vítej v ^orange;Lighthavenu^reset;. Jsem ^orange;Carmine^reset;, velitelka této základny. Musím s tebou probrat důležitou věc, promluv si se mnou znovu, až budeš připraven.",
    "en": "I've heard about all about you, Protector. Welcome to ^orange;Lighthaven^reset;. I'm ^orange;Carmine^reset;, the captain of this outpost. I have an important matter to discuss with you - talk to me again when you're ready.",
    "status": "draft"
   },
@@ -46001,7 +46001,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_1_mission/arcana_seeker_1_missionafter.questtemplate|/completionText": {
-   "cs": "Stále shromažďujeme informace o tom, kde se nachází ukradená relikvie, i o zbývajících Zázracích. Zatím si prosím nech ^orange;Atlas Hledače^reset; a využij ho na své cestě Hledače. Ozvu se ti, jakmile budeme mít nové informace.",
+   "cs": "Stále shromažďujeme informace o tom, kde se nachází ukradená relikvie, i o zbývajících Zázracích. Zatím si prosím nech ^orange;Atlas Hledačů^reset; a využij ho na své cestě Hledače. Ozvu se ti, jakmile budeme mít nové informace.",
    "en": "We are still gathering information about the stolen relic's whereabouts, as well as intel on the remaining Miracles. For now, please hold on to the ^orange;Seeker Atlas^reset;, and use it to aid your journey as a Seeker. I will contact you as soon as we have any new developments.",
    "status": "draft"
   },
@@ -46066,7 +46066,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_desertstart/arcana_seeker_desertstart_mission.questtemplate|/completionText": {
-   "cs": "Nemůžu uvěřit, že ten artefakt vzal... To je... znepokojivé, budu to muset předat ostatním cechmistrům. Prozatím si odpočiň, Hledači, než to dořeším. \n^orange;[Pokračování příště!]^reset;",
+   "cs": "Nemůžu uvěřit, že ten artefakt vzal... To je... znepokojivé, budu o tom muset zpravit ostatní cechmistry. Prozatím si odpočiň, Hledači, než to dořeším. \n^orange;[Pokračování příště!]^reset;",
    "en": "I can't believe he took the artifact... This is... troubling, I'll have to relay what happened to the other Guildmasters. Please rest for now, Seeker, until I'm able to sort things out. \n^orange;[To be continued!]^reset;",
    "status": "draft"
   },
@@ -46131,12 +46131,12 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/sideupgrade1/arcana_seeker_sideupgrade1.questtemplate|/text": {
-   "cs": "Pořád nosíš tu cvičnou pistoli?... Hm. Dej vědět, jestli ji chceš vyměnit za pořádnou, s tímhle drobečkem si z dlouhodobého hlediska nepomůžeš.",
+   "cs": "Pořád nosíš tu cvičnou pistoli?... Hm. Dej vědět, jestli ji chceš vyměnit za pořádnou, tahle věcička ti dlouhodobě k ničemu nebude.",
    "en": "You're still carrying that training pistol?... Hm. Let me know if you want to trade it in for a proper one, that little thing won't do you any good in the long run.",
    "status": "draft"
   },
   "/quests/arcana_seeker/sideupgrade1/arcana_seeker_sideupgrade1.questtemplate|/title": {
-   "cs": "^orange;Vylepšení pistole Hledače^reset;",
+   "cs": "^orange;Vylepšení pistole Hledačů^reset;",
    "en": "^orange;Seeker Pistol Upgrade^reset;",
    "status": "draft"
   },
@@ -46206,7 +46206,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_1_2/text": {
-   "cs": "Tahle dráha prověří tvoje fyzické schopnosti v Dráze pohyblivosti a poskytne ti základní výcvik Hledačů v Bojové dráze. Až budeš připraven, pokračuj do další místnosti a začni!",
+   "cs": "Tahle zkouška prověří tvoje fyzické schopnosti v Dráze pohyblivosti a poskytne ti základní výcvik Hledačů v Bojové dráze. Až budeš připraven, pokračuj do další místnosti a začni!",
    "en": "This course will test your physical skills in the Mobility Course, and provide you with basic Seeker training in the Combat Course. Once you are ready, you can proceed to the next room to start!",
    "status": "draft"
   },
@@ -46231,7 +46231,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_3_1/text": {
-   "cs": "Tím končí Dráha pohyblivosti! Baví tě ten tech? Mám pro tebe něco dalšího: ^orange;pistoli Hledače^reset;! Připravil jsem ti i terče: vyzkoušej ji v další místnosti.",
+   "cs": "Tím končí Dráha pohyblivosti! Baví tě ten tech? Mám pro tebe něco dalšího: ^orange;pistoli Hledačů^reset;! Připravila jsem ti i terče: vyzkoušej ji v další místnosti.",
    "en": "That marks the end of the Mobility Course! Enjoying the tech? I have something else for you - the ^orange;Seeker Pistol^reset;! I've prepared some targets for you as well: go ahead and test it out in the next room.",
    "status": "draft"
   },
@@ -46241,7 +46241,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_3_3/text": {
-   "cs": "Vypadá to, že si vedeš dobře! Připravil jsem pro tebe závěrečnou výzvu, buď připraven na těžký boj.",
+   "cs": "Vypadá to, že si vedeš dobře! Připravila jsem pro tebe závěrečnou výzvu, buď připraven na těžký boj.",
    "en": "Looks like you're handling this well! I've prepared a final challenge for you ahead, be ready for a tough combat.",
    "status": "draft"
   },
@@ -46251,7 +46251,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_4_2/text": {
-   "cs": "Výstupní teleportér na tebe čeká v další místnosti. Až se vrátíš, předám ti ^orange;Atlas Hledače^reset; a staneš se oficiálně Hledačem Kolektivu Aurea.",
+   "cs": "Výstupní teleportér na tebe čeká v další místnosti. Až se vrátíš, předám ti ^orange;Atlas Hledačů^reset; a staneš se oficiálně Hledačem Kolektivu Aurea.",
    "en": "The exit teleporter is waiting for you in the next room. I'll hand you the ^orange;Seeker Atlas^reset; when you return, and you will officially be a Seeker of the Aurea Collective.",
    "status": "draft"
   },
@@ -46276,7 +46276,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_5_3/text": {
-   "cs": "Hlavní východy sektoru jsou zřejmě v nouzovém uzavření. Cítím ale možnou alternativní cestu nahoře.",
+   "cs": "Hlavní východy sektoru jsou zřejmě v nouzové uzávěře. Cítím ale možnou alternativní cestu nahoře.",
    "en": "The sector's main exits appear to be under emergency lockdown. I sense a possible alternate route above, however.",
    "status": "draft"
   },
@@ -46331,7 +46331,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_dungeon_khnemnnIsland.radiomessages|/arcana_radiomessage_dungeon_khnemnnIsland_4/text": {
-   "cs": "Dobrá práce, tohle vypadá jako konec ostrova. Našel jsem ^orange;teleportér před tebou^reset;, můžeš odejít, kdykoli budeš chtít.",
+   "cs": "Dobrá práce, tohle vypadá jako konec ostrova. Zaznamenal jsem ^orange;teleportér před tebou^reset;, můžeš odejít, kdykoli budeš chtít.",
    "en": "Good job, this appears to be the end of the island. I've located a ^orange;teleporter up ahead^reset;, you can leave whenever you're ready.",
    "status": "draft"
   },
@@ -46346,17 +46346,17 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_aureolaBar/text": {
-   "cs": "Ten materiál, který jsi právě vyrobil... zdá se, že je klíčový pro mnoho našich výrobních pokroků.",
+   "cs": "Ten materiál, který jsi právě vyrobil... zdá se, že je klíčový pro mnoho našich pokroků ve výrobě.",
    "en": "That material you've just crafted... it appears to be crucial to many of our crafting advancements.",
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_empyreanKey/text": {
-   "cs": "Získal jsi přístupovou kartu Gilten! Měla by ti umožnit navštívit povrch planet Empyrean.",
+   "cs": "Získal jsi giltenskou přístupovou kartu! Měla by ti umožnit navštívit povrch planet Empyrean.",
    "en": "You've obtained a Gilten access card! This should allow you to visit the surface of Empyrean planets.",
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_enartzFragment/text": {
-   "cs": "Fascinující. Tento krystal připomíná křemen a je možná jeho variantou, ztuhlou z chemických reakcí po sopečné činnosti.",
+   "cs": "Fascinující. Tento krystal připomíná křemen a je možná jeho variantou, ztuhlou díky chemickým reakcím po sopečné činnosti.",
    "en": "Fascinating. This crystal resembles and is perhaps a variation of quartz, solified from chemical reactions after volcanic activities.",
    "status": "draft"
   },
@@ -46386,7 +46386,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_nullatusBar/text": {
-   "cs": "Nedokážu přesně analyzovat sílu ^orange;Nullatu^reset;, ale příslušná data naznačují, že je téměř nezničitelný. Pokud z něj postavíš zbroj nebo zbraň, bude to opravdu velký počin.",
+   "cs": "Nedokážu přesně analyzovat sílu ^orange;Nullatu^reset;, ale příslušná data naznačují, že je téměř nezničitelný. Pokud z něj vyrobíš zbroj nebo zbraň, bude to opravdu velký počin.",
    "en": "I'm unable to analyze the exact strength of ^orange;Nullatus^reset;, but relevant data suggests that it's nearly indestructible. Should you use it to construct an armor or weapon, it will be a great feat indeed.",
    "status": "draft"
   },
@@ -46846,7 +46846,7 @@
    "status": "draft"
   },
   "/stats/effects/arcana/debuffs/arcana_status_frightened.statuseffect|/label": {
-   "cs": "Zděšení: ^red;-10% max. zdraví, -20% útok^reset;",
+   "cs": "Zděšení: ^red;-10% max. zdraví, -20% útoku^reset;",
    "en": "Frightened: ^red;-10% Max Health, -20% Attack^reset;",
    "status": "draft"
   },
@@ -47306,7 +47306,7 @@
    "status": "draft"
   },
   "/tech/misc/arcana_tech_cinderWalkers/arcana_tech_cinderWalkers.tech|/description": {
-   "cs": "Pasivně uděluje +5% max. zdraví, útoku a rychlosti běhu. Dvakrát klepni na ^green;[A]^white; nebo ^green;[D] ^white;pro rychlý dash.",
+   "cs": "Pasivně uděluje +5% max. HP, útoku a rychlosti běhu. Dvakrát klepni na ^green;[A]^white; nebo ^green;[D] ^white;pro rychlý dash.",
    "en": "Passively grants +5% max HP, ATK and run speed. Double tap ^green;[A]^white; or ^green;[D] ^white;to quickly dash.",
    "status": "draft"
   },
@@ -47326,7 +47326,7 @@
    "status": "draft"
   },
   "/tech/misc/arcana_tech_jungleVest/arcana_tech_jungleVest.tech|/description": {
-   "cs": "Pasivně uděluje +10% max. zdraví a +5% odol. proti jedu.",
+   "cs": "Pasivně uděluje +10% max. HP a +5% odol. proti jedu.",
    "en": "Passively grants +10% max HP and +5% poison RES.",
    "status": "draft"
   },
@@ -47336,7 +47336,7 @@
    "status": "draft"
   },
   "/tech/misc/arcana_tech_nobleWalkers/arcana_tech_nobleWalkers.tech|/description": {
-   "cs": "Pasivně uděluje +20% max. zdraví a -30% rychlosti běhu.",
+   "cs": "Pasivně uděluje +20% max. HP a -30% rychlosti běhu.",
    "en": "Passively grants +20% max HP and -30% run speed.",
    "status": "draft"
   },
@@ -47346,7 +47346,7 @@
    "status": "draft"
   },
   "/tech/misc/arcana_tech_tundraVest/arcana_tech_tundraVest.tech|/description": {
-   "cs": "Pasivně uděluje +10% max. zdraví a +5% odol. proti ledu.",
+   "cs": "Pasivně uděluje +10% max. HP a +5% odol. proti ledu.",
    "en": "Passively grants +10% max HP and +5% ice RES.",
    "status": "draft"
   },
@@ -47926,7 +47926,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/runicdesert/arcana_runicdesert_tile_1.material|/description": {
-   "cs": "Blok písku. Jeho tělem slabě prosvítá modrá runa.",
+   "cs": "Blok písku. Skrz něj slabě prosvítá modrá runa.",
    "en": "A block of sand. A faint blue rune glows through its form.",
    "status": "draft"
   },
@@ -50016,7 +50016,7 @@
    "status": "draft"
   },
   "/tiles/materials/lunar/lunar_tile3.material|/description": {
-   "cs": "Tmavá dřevěná mostní dlaždice z dřeva kuromatsu.",
+   "cs": "Tmavá dřevěná mostní dlaždice ze dřeva kuromatsu.",
    "en": "A dark wooden bridge tile, made from kuromatsu wood.",
    "status": "draft"
   },
@@ -50026,7 +50026,7 @@
    "status": "draft"
   },
   "/tiles/materials/lunar/lunar_tile4.material|/description": {
-   "cs": "Tmavý trám zpracovaný z dřeva kuromatsu.",
+   "cs": "Tmavý trám zpracovaný ze dřeva kuromatsu.",
    "en": "A dark timber, prepared with kuromatsu wood.",
    "status": "draft"
   },
@@ -50906,7 +50906,7 @@
    "status": "draft"
   },
   "/tiles/materials/studio/studio_tile11.material|/description": {
-   "cs": "Sotva sytá modrá střešní taška.",
+   "cs": "Střešní taška ve vybledlé modré barvě.",
    "en": "A barely saturated blue roofing tile.",
    "status": "draft"
   },
