@@ -147,3 +147,28 @@ Otvorené voľby z korektúry `description` / `*Description` priečinkov `themed
 | Weathered (názvy nábytku a prken) | Zvětralá postel / židle / prkna… | „zvětralý“ znie ako skala alebo vyčpaný nápoj; návrh „Omšelý“ alebo „Ošoupaný“ (zmeniť všetky naraz) |
 | Avians (množné číslo) | v tabuľke sa mieša „Aviani“, „Aviáni“ a „Avianové“ | zvoliť jeden tvar (návrh „Aviani“, je najčastejší) a doplniť do glosára |
 | Avesmingo Swirl / Diadia Chunk (príchute zmrzliny v popisoch) | Avesmingový vír / Diodiové kousky | preložené; alternatíva nechať anglické názvy príchutí |
+
+## Korektúra popisov zbraní a zbroje, questov a kódexu (2027-01-01)
+
+Otvorené voľby z korektúry `description` v `items/active` a `items/armors`, priečinka `quests` a `codex`.
+
+| # | EN | Teraz | Voľba / návrh |
+|---|---|---|---|
+| 29 | Set Bonuses | „Bonusy setu“ (prevažuje) aj „Bonusy sady“ | **Bonusy sady** (glosár: Set = sada) |
+| 30 | Crit Chance / Crit Damage v zoznamoch bonusov | „Šance na krit“, „Krit. poškození“, „šance na kritický zásah“ | jeden tvar |
+| 31 | Veľké písmená v zoznamoch bonusov a imunít | „Kyslík, Plyn, % Rychlost“ aj malými | malými |
+| 32 | Alt-Fire | sekundární / alternativní / Alt. střelba | **sekundární střelba** |
+| 33 | Shield Bash / Push | Náraz štítem / Odraz štítem | Úder štítem / odhození štítem |
+| 34 | Caliginous Gas | „temný plyn“, miestami „plyn Caliginous“ | **temný plyn** |
+| 35 | Insanity vs Madness | oboje „Šílenství“ | Insanity = „Nepříčetnost“ |
+| 36 | The Lotus (bohyňa) | „Lotos“ so ženským rodom slovesa | „Bohyně Lotos“ / nechať „Lotus“ |
+| 37 | Sunborn | skloňované „Sunborne, sunbornský“ | nechať a doplniť do glosára |
+| 38 | Peglaci (genitív, prídavné meno) | „Peglaci“, „Peglaců“, „Peglacké“ | jeden tvar (glosár: nesklonné meno rasy) |
+| 39 | Greenfinger (postava) vs greenfinger (rola) | postava „Greenfinger“, rola „zelenoprst“ | nechať; glosár upresniť, že platí pre rolu |
+| 40 | Sprouting Table | klíčící / klíčicí stůl, Stůl na klíčení | **klíčicí stůl** |
+| 41 | Mech, genitív | „Mechu“ v názvoch dielov, „Mecha“ v texte | **Mecha** |
+| 42 | Tech Tablet / Tech Console | Technický tablet / Konzole techů | Tablet techů |
+| 43 | Reč Khe („mew“ = ja) | nesklonné „mňau“ | nechať / skloňovať |
+| 44 | Kevinov denník (dlhé vs krátke stránky) | dva rôzne preklady toho istého textu | zjednotiť podľa krátkych stránok |
+| 45 | `<unknown>` v precursorskom kódexe | `<unknown>` aj `<neznámé>` | **<neznámé>** (pozor, nástroj to berie ako značku) |
+| 46 | Brine Star / Letheia Facility / Penguin Highway (predpony názvov kódexu) | po anglicky | preložiť, ak sa preložia názvy dungeonov |
