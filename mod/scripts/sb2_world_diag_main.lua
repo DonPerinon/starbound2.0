@@ -1,6 +1,6 @@
 -- sb2_world_diag_main.lua
 -- Internal: vstupny skript world kontextu sb2_world_diag (worldserver.config scriptContexts, mod/worldserver.config.patch).
--- Iba zaregistruje handler spravy sb2.world.diag (/sb2 station|price|trades); update nerobi nic.
+-- Zaregistruje handler spravy sb2.world.diag (/sb2 station|price|trades|probe); update posuva iba bezucu sondu /sb2 probe.
 local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011)
 local diag = _G["sb2_world_diag"]
 if diag == nil then
@@ -9,6 +9,7 @@ if diag == nil then
 end
 
 function init() diag.init() end
+function update(dt) diag.update(dt) end
 
 -- Internal: registracia ako ostatne moduly (tools/test_no_global_G.py)
 _G["sb2_world_diag_main"] = { diag = diag }

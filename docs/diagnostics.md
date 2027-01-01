@@ -17,6 +17,7 @@ ktorý prežije mod storage (`docs/event-log.md` rozhodnutie 4, fork riadok F9 v
 | `/sb2 day` | admin | posunie ekonomiku o jeden deň (tá istá cesta ako tlačidlo „Ďalší deň“, `sb2_host_core:advanceDay`) |
 | `/sb2 export` | admin | celý denník do `<storage>/sb2_exports/chronicle_<uid>_day<deň>.txt`, odpoveď s počtom záznamov a cestou |
 | `/sb2 gossipprobe` | admin | sonda G0 (`docs/station-gossip.md`): NPC najbližšie k hráčovi na jeho svete dostane testovaciu vetu cez `npc.say`; výsledok v chate a v logu `[SB2_GOSSIP] probe:` |
+| `/sb2 probe field [here] \| site \| guard [s] \| dungeons \| caps \| stop` | admin | sondy útoku na stanicu a dobývania planét (`docs/station-assault.md` 14 S-A5/S-A2, `docs/planet-conquest.md` 18 PC-P1–PC-P3): prieskum bojiska, prieskum osady, dočasné prepnutie tímu stráže s návratom, zoznamy dungeonov planét systému z orbity, riadky enginu F64–F69; výsledok v chate (verdikt aj rádiom), debug body 60 s a log `[SB2_ASL_PROBE]`; checklist blok 23 |
 
 Texty pre hráča idú cez `sb2_i18n` (kľúče `diag.*` v en/sk/cs). Identifikátory (id stanice, predmetu,
 report id, uuid hráča) ostávajú surové, je to diagnostika.

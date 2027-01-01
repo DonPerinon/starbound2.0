@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-21 + quick test) from starbound.log.
+"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-23 + quick test) from starbound.log.
 
 Used by `python tools/local_dev.py results`. Pure functions, no game needed; tested by
 tools/test_checklist_results.py on small fixture logs.
@@ -201,6 +201,17 @@ BLOCKS = [
      "info": [r"\[SB2_POWER\] day \d+: station \S+ lost to the siege", r"\[SB2_POWER\] day \d+: quadrant",
               r"\[SB2_POWER\] state migrated from schema"],
      "manual": "Uzemie: FRAKCIA/PONUKA rows, price reason 'clo firmy', merchant row 'domovska stanica'"},
+    {"id": "23", "title": "Station assault and planet probes /sb2 probe", "judge": "partial",
+     "ran": [r"\[SB2_ASL_PROBE\]"],
+     "pass": [{"re": r"\[SB2_ASL_PROBE\] S-A5 PASS verdict=station", "what": "S-A5 PASS verdict=station (station battlefield)"},
+              {"re": r"\[SB2_ASL_PROBE\] PC-P1 PASS system ", "what": "PC-P1 PASS system ... (planet dungeon lists)"},
+              {"re": r"\[SB2_ASL_PROBE\] PC-P2 PASS npc=", "what": "PC-P2 PASS npc=... restored=true (guard team)"},
+              {"re": r"\[SB2_ASL_PROBE\] PC-P3 PASS dungeon=", "what": "PC-P3 PASS dungeon=... (settlement survey)"}],
+     "fail": [r"\[SB2_ASL_PROBE\] \S+ FAIL\b", r"\[SB2_ASL_PROBE\] /sb2 probe failed", r"\[SB2_ASL_PROBE\] update failed",
+              r"\[SB2_ASL_PROBE\] PC-P2 restore .*FAILED", r"\[SB2_ASL_PROBE\] PC-P2 cleanup on world init failed"],
+     "info": [r"\[SB2_ASL_PROBE\] summary ", r"\[SB2_ASL_PROBE\] S-A5 INFO (verdict|timing)", r"\[SB2_ASL_PROBE\] PC-P3-field ",
+              r"\[SB2_ASL_PROBE\] \S+ PENDING ", r"\[SB2_ASL_PROBE\] CAPS ", r"\[SB2_ASL_PROBE\] PC-P2 cleanup: "],
+     "manual": "debug marks (/debug) of the anchors lie in corridors, not in the dock or in vacuum; guard turned hostile for a few s"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

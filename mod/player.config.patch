@@ -6,6 +6,7 @@
   { "op": "add", "path": "/genericScriptContexts/sb2_company", "value": "/scripts/sb2_company_player.lua" },
   { "op": "add", "path": "/genericScriptContexts/sb2_content", "value": "/scripts/sb2_presence_client.lua" },
   { "op": "add", "path": "/genericScriptContexts/sb2_escort_probe", "value": "/scripts/sb2_escort_probe_player.lua" },
+  { "op": "add", "path": "/genericScriptContexts/sb2_asl_probe", "value": "/scripts/sb2_asl_probe_player.lua" },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_ironbeacon" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_inactiverobot" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_decoyprincess" } },
