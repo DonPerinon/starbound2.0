@@ -88,6 +88,7 @@ function sb2_storage.newWorldPropertyBackend()
       sb2_storage.checkSaveable(value, key)
       world.setProperty(key, value)
     end,
+    saveChecked = function(key, value) world.setProperty(key, value) end,
     delete = function(key) world.setProperty(key, nil) end,
     keys = function() return {} end  -- world API nevie vymenovat properties
   }
@@ -112,6 +113,7 @@ function sb2_storage.newPlayerPropertyBackend()
       sb2_storage.checkSaveable(value, key)
       player.setProperty(key, value)
     end,
+    saveChecked = function(key, value) player.setProperty(key, value) end,
     delete = function(key) player.setProperty(key, nil) end,
     keys = function() return {} end
   }
@@ -233,6 +235,33 @@ local function _countEntries(data)
   return n
 end
 
+-- Internal: strukturalna rovnost (porovnanie casti s naposledy zapisanou; lacnejsie nez fingerprint)
+local function _same(a, b)
+  if a == b then return true end
+  if type(a) ~= "table" or type(b) ~= "table" then return false end
+  local n = 0
+  for k, v in pairs(a) do
+    if not _same(v, b[k]) then return false end
+    n = n + 1
+  end
+  for _ in pairs(b) do n = n - 1 end
+  return n == 0
+end
+
+-- Internal: sekcia `split` (polia su mapy kluc stanice -> hodnota) rozdelena na mapu kluc -> data casti
+local function _splitData(value, fields)
+  local out = {}
+  for _, field in ipairs(fields) do
+    for key, v in pairs(value[field] or {}) do
+      sb2_util.require(type(key) == "string" and #key > 0, "sectioned: split field " .. field .. " needs string keys")
+      local data = out[key]
+      if data == nil then data = {}; out[key] = data end
+      data[field] = v
+    end
+  end
+  return out
+end
+
 -- Internal: validacia layoutu (no silent failures)
 local function _validateLayout(layout)
   sb2_util.require(type(layout) == "table" and type(layout.key) == "string" and #layout.key > 0,
@@ -251,6 +280,10 @@ local function _validateLayout(layout)
       seen[f] = name
     end
   end
+  for name in pairs(layout.split or {}) do
+    sb2_util.require(layout.sections[name] ~= nil, "sectioned layout: split names an unknown section " .. tostring(name))
+    sb2_util.require(layout.layout_version >= 2, "sectioned layout: split sections need layout_version >= 2")
+  end
   return seen
 end
 
@@ -259,14 +292,22 @@ local function _partKey(key, section, gen)
   return key .. "__" .. section .. "__g" .. gen
 end
 
+-- Internal
+local function _splitPartKey(key, section, sub, gen)
+  return key .. "__" .. section .. "__" .. sub .. "__g" .. gen
+end
+
 -- Public API (stable)
 -- Layout pre universe stav (sb2_economy_global): velke zoznamy ako samostatne sekcie,
--- zvysok (hodiny, citace, mapy) ide do core v manifeste.
+-- zvysok (hodiny, citace, mapy) ide do core v manifeste. layout_version 2: sekcia inbox ma cast na
+-- stanicu (split), navsteva jednej stanice tak neprepisuje inboxy vsetkych. Migracia z verzie 1
+-- prebehne pri prvom ulozeni, stara sekcia ostane v `<key>_bak_layout1`.
 function sb2_storage.universeLayout()
   return {
     key = "sb2_economy_global",
-    layout_version = 1,
+    layout_version = 2,
     verify_on_load = true,
+    split = { inbox = true },
     sections = {
       stations = { "known_stations" },
       flows = { "trade_flows" },
@@ -293,6 +334,16 @@ function sb2_storage.newSectionedBackend(inner, layout)
   end
   -- kind = druh podkladoveho ulozista ("mod_storage" / "playerProperty" / ...), zapisuje sa do stavu
   local backend = { name = "sectioned(" .. tostring(inner.name) .. ")", kind = inner.kind or inner.name }
+  -- cache[key][sekcia][cast] = { sum, data }: kopia toho, co je naposledy zapisane (plati iba pri zhode sum)
+  local cache = {}
+  local function cacheOf(key, name)
+    cache[key] = cache[key] or {}
+    cache[key][name] = cache[key][name] or {}
+    return cache[key][name]
+  end
+  local function write(k, v)
+    if inner.saveChecked then inner.saveChecked(k, v) else inner.save(k, v) end
+  end
 
   -- Internal: manifest z inner (nil | manifest | legacy tabulka)
   local function readRaw(key)
@@ -310,8 +361,39 @@ function sb2_storage.newSectionedBackend(inner, layout)
       "P0: " .. where .. "layout_version " .. tostring(m.layout_version) .. " newer than supported "
       .. lay.layout_version .. ", not loading")
     for name in pairs(lay.sections) do
-      sb2_util.require(type(m.sections[name]) == "table" and type(m.sections[name].gen) == "number",
+      local rec = m.sections[name]
+      sb2_util.require(type(rec) == "table" and (type(rec.gen) == "number"
+        or (lay.split ~= nil and lay.split[name] and type(rec.parts) == "table")),
         "P0: " .. where .. "manifest lacks section '" .. name .. "', not loading")
+    end
+  end
+
+  -- Internal: nacita a overi jednu cast; vrati jej data
+  local function readPart(key, lay, label, rec)
+    sb2_util.require(type(rec) == "table" and type(rec.part) == "string",
+      "P0: sectioned '" .. key .. "' section '" .. label .. "' has a malformed record, not loading")
+    local part = inner.load(rec.part)
+    local where = "P0: sectioned '" .. key .. "' section '" .. label .. "' "
+    sb2_util.require(part ~= nil, where .. "part '" .. tostring(rec.part) .. "' is missing (half-written or damaged save), not loading")
+    sb2_util.require(part.gen == rec.gen and part.n == rec.n and type(part.data) == "table",
+      where .. "does not match manifest (gen/n), not loading")
+    if lay.verify_on_load ~= false then
+      sb2_util.require(_fingerprint(part.data) == rec.sum, where .. "checksum mismatch, not loading")
+    end
+    return part.data
+  end
+
+  -- Internal: casti z prerusenych ulozeni (generacia novsia nez manifest) nikto neodkazuje
+  local function dropAborted(key, lay, m)
+    local prefixes = {}
+    for name in pairs(lay.split or {}) do prefixes[#prefixes + 1] = key .. "__" .. name .. "__" end
+    if #prefixes == 0 or inner.keys == nil then return end
+    -- iba upratovanie (universe stav cita len ten, kto ho aj pise, takze nejde o rozpisane ulozenie)
+    for _, k in ipairs(inner.keys() or {}) do
+      for i = 1, #prefixes do
+        local gen = k:sub(1, #prefixes[i]) == prefixes[i] and tonumber(k:match("__g(%d+)$")) or nil
+        if gen ~= nil and gen > m.gen then inner.delete(k) end
+      end
     end
   end
 
@@ -322,18 +404,22 @@ function sb2_storage.newSectionedBackend(inner, layout)
     if m == nil then return legacy end  -- nil = chyba stav; legacy = jeden velky kluc
     checkManifest(key, lay, m)
     local state = sb2_util.deepCopy(m.core)
+    cache[key] = nil
     for _, name in ipairs(sb2_util.sortedKeys(lay.sections)) do
       local rec = m.sections[name]
-      local part = inner.load(rec.part)
-      local where = "P0: sectioned '" .. key .. "' section '" .. name .. "' "
-      sb2_util.require(part ~= nil, where .. "part '" .. tostring(rec.part) .. "' is missing (half-written or damaged save), not loading")
-      sb2_util.require(part.gen == rec.gen and part.n == rec.n and type(part.data) == "table",
-        where .. "does not match manifest (gen/n), not loading")
-      if lay.verify_on_load ~= false then
-        sb2_util.require(_fingerprint(part.data) == rec.sum, where .. "checksum mismatch, not loading")
+      if rec.parts ~= nil then
+        local seen = cacheOf(key, name)
+        for _, field in ipairs(lay.sections[name]) do state[field] = {} end
+        for _, sub in ipairs(sb2_util.sortedKeys(rec.parts)) do
+          local data = readPart(key, lay, name .. "/" .. sub, rec.parts[sub])
+          seen[sub] = { sum = rec.parts[sub].sum, data = sb2_util.deepCopy(data) }
+          for field, value in pairs(data) do state[field][sub] = value end
+        end
+      else
+        for field, value in pairs(readPart(key, lay, name, rec)) do state[field] = value end
       end
-      for field, value in pairs(part.data) do state[field] = value end
     end
+    pcall(dropAborted, key, lay, m)  -- zlyhane upratovanie nesmie zabranit nacitaniu overeneho stavu
     return state
   end
 
@@ -341,7 +427,7 @@ function sb2_storage.newSectionedBackend(inner, layout)
     sb2_util.require(type(value) == "table", "sectioned.save: value must be table")
     sb2_storage.checkSaveable(value, key)  -- pred prvym zapisom, aby nevznikol polovicny stav
     local lay = layouts[key]
-    if lay == nil then inner.save(key, value); return end
+    if lay == nil then write(key, value); return end
     local fields = fields_of[key]
     local m, legacy = readRaw(key)
     if m ~= nil then checkManifest(key, lay, m) end
@@ -354,7 +440,64 @@ function sb2_storage.newSectionedBackend(inner, layout)
     local gen = (m and m.gen or 0) + 1
     local new_sections, old_parts, info = {}, {}, { gen = gen, written = {}, skipped = {} }
     -- 1) nove diely
+    local cached = {}  -- zmeny cache, platne az po zapise manifestu
     for _, name in ipairs(sb2_util.sortedKeys(lay.sections)) do
+     if lay.split ~= nil and lay.split[name] then
+      local old = m and m.sections[name]
+      local convert = old ~= nil and old.parts == nil
+      if convert then
+        -- layout 1 -> 2: stara sekcia sa zalohuje PRED prvym prepisom
+        local part = inner.load(old.part)
+        sb2_util.require(part ~= nil and type(part.data) == "table" and _fingerprint(part.data) == old.sum,
+          "P0: sectioned '" .. key .. "' section '" .. name .. "' cannot be backed up (missing or damaged), save aborted")
+        local bak = key .. "_bak_layout" .. m.layout_version
+        inner.save(bak, { layout_version = m.layout_version, gen = m.gen, section = name, record = old, part = part })
+        local back = inner.load(bak)
+        sb2_util.require(back ~= nil and type(back.part) == "table" and _fingerprint(back.part.data) == old.sum,
+          "sectioned: backup of section " .. name .. " failed, save aborted")
+      end
+      if old == nil or convert or dirty == nil or dirty[name] == true then
+        local subs = _splitData(value, lay.sections[name])
+        local seen, parts, next_seen = cacheOf(key, name), {}, {}
+        local old_recs = (old ~= nil and old.parts) or {}
+        local changed = false
+        for _, sub in ipairs(sb2_util.sortedKeys(subs)) do
+          local data, rec, c = subs[sub], old_recs[sub], seen[sub]
+          local sum = nil
+          local keep = false
+          if rec ~= nil and c ~= nil and c.sum == rec.sum then
+            keep = _same(c.data, data)
+          elseif rec ~= nil then
+            sum = _fingerprint(data)
+            keep = sum == rec.sum
+          end
+          if keep then
+            parts[sub] = rec
+            next_seen[sub] = (c ~= nil and c.sum == rec.sum) and c or { sum = rec.sum, data = sb2_util.deepCopy(data) }
+          else
+            sum = sum or _fingerprint(data)
+            local part = _splitPartKey(key, name, sub, gen)
+            local n = _countEntries(data)
+            write(part, { gen = gen, n = n, sum = sum, data = data })
+            parts[sub] = { gen = gen, part = part, n = n, sum = sum }
+            next_seen[sub] = { sum = sum, data = sb2_util.deepCopy(data) }
+            if rec then old_parts[#old_parts + 1] = rec.part end
+            changed = true
+          end
+        end
+        for sub, rec in pairs(old_recs) do
+          if parts[sub] == nil then old_parts[#old_parts + 1] = rec.part; changed = true end
+        end
+        if convert then old_parts[#old_parts + 1] = old.part; changed = true end
+        new_sections[name] = { parts = parts }
+        cached[name] = next_seen
+        local list = changed and info.written or info.skipped
+        list[#list + 1] = name
+      else
+        new_sections[name] = old
+        info.skipped[#info.skipped + 1] = name
+      end
+     else
       local data = {}
       for _, field in ipairs(lay.sections[name]) do data[field] = value[field] end
       local old = m and m.sections[name]
@@ -367,7 +510,7 @@ function sb2_storage.newSectionedBackend(inner, layout)
       if changed then
         sum = sum or _fingerprint(data)
         local part = _partKey(key, name, gen)
-        inner.save(part, { gen = gen, n = _countEntries(data), sum = sum, data = data })
+        write(part, { gen = gen, n = _countEntries(data), sum = sum, data = data })
         new_sections[name] = { gen = gen, part = part, n = _countEntries(data), sum = sum }
         if old then old_parts[#old_parts + 1] = old.part end
         info.written[#info.written + 1] = name
@@ -375,14 +518,16 @@ function sb2_storage.newSectionedBackend(inner, layout)
         new_sections[name] = old
         info.skipped[#info.skipped + 1] = name
       end
+     end
     end
     -- 2) manifest (posledny)
     local core = {}
     for field, v in pairs(value) do
       if not fields[field] then core[field] = v end
     end
-    inner.save(key, { [MANIFEST_FLAG] = true, layout_version = lay.layout_version, gen = gen,
+    write(key, { [MANIFEST_FLAG] = true, layout_version = lay.layout_version, gen = gen,
       schema_version = value.schema_version, core = core, sections = new_sections })
+    for name, seen in pairs(cached) do cache[key] = cache[key] or {}; cache[key][name] = seen end
     -- 3) upratanie starych dielov (az po manifeste)
     for i = 1, #old_parts do inner.delete(old_parts[i]) end
     backend.lastSave = info
@@ -395,9 +540,13 @@ function sb2_storage.newSectionedBackend(inner, layout)
     if lay == nil then inner.delete(key); return end
     local m = readRaw(key)
     inner.delete(key)  -- manifest prvy: pad potom nechava osirele diely, nie rozbity manifest
+    cache[key] = nil
     if m ~= nil then
       for _, rec in pairs(m.sections) do
         if type(rec) == "table" and rec.part then inner.delete(rec.part) end
+        if type(rec) == "table" and type(rec.parts) == "table" then
+          for _, sub in pairs(rec.parts) do inner.delete(sub.part) end
+        end
       end
     end
   end
@@ -611,6 +760,12 @@ function sb2_storage.newModStorageBackend(opts)
   -- Internal: jednorazovy sken (velkosti vsetkych kluciov modu) + kontrola markera
   local function ensureReady()
     if locked then error(locked, 0) end
+    -- engine pocita mod zo zasobnika hlavneho vlakna: z coroutine (sb2_budget) by citanie aj zapis isli
+    -- do ulozista modu, ktory coroutine spustil; hooky preto bezia cez sb2_budget.pcall na hlavnom vlakne
+    if type(coroutine) == "table" then
+      local co, main = coroutine.running()
+      if co ~= nil and main ~= true then error("mod_storage: must not be used inside a coroutine slice", 0) end
+    end
     if scanned then return end
     -- prvy pristup: engine nacita cely subor modu (pri 32 MiB ~2 s), preto pri starte servera
     local all = call("keys", api.keys) or {}
@@ -643,9 +798,9 @@ function sb2_storage.newModStorageBackend(opts)
     return sb2_storage.normalizeLoaded(value)
   end
 
-  function backend.save(key, value)
+  -- Internal: pre sekciovany backend, ktory cely stav uz skontroloval cez checkSaveable
+  function backend.saveChecked(key, value)
     sb2_util.require(type(value) == "table", "mod_storage.save: value must be table")
-    sb2_storage.checkSaveable(value, key)
     ensureReady()
     local skey = mapKey(key)
     local new_size = _jsonSize(value) + #skey + MOD_STORAGE_KEY_OVERHEAD
@@ -668,6 +823,12 @@ function sb2_storage.newModStorageBackend(opts)
     total = projected
     sizes[skey] = new_size
     if marker then marker.set({ schema_version = 1, had_state = true, backend = "mod_storage" }) end
+  end
+
+  function backend.save(key, value)
+    sb2_util.require(type(value) == "table", "mod_storage.save: value must be table")
+    sb2_storage.checkSaveable(value, key)
+    backend.saveChecked(key, value)
   end
 
   function backend.delete(key)

@@ -92,6 +92,11 @@ local function _settle(self, item, promise)
     if reply.ok ~= true then self.env.log("reputation report " .. item.msg.report_id .. " refused: bad request", "warn") end
     return true
   end
+  if type(reply) == "table" and reply.reason == "busy" then
+    -- host prave pocita ekonomicky den, nic neaplikoval: zopakovat bez minutia pokusu
+    self.due[item.msg.report_id] = self.t + sb2_rep_outbox.RETRY_SECONDS
+    return false
+  end
   local why = good and ("reply " .. tostring(type(reply) == "table" and reply.reason or reply))
     or ("message failed: " .. tostring(promise:error()))
   return _failed(self, item, why, type(reply) == "table" and reply.reason == "disabled")

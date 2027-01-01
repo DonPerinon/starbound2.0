@@ -281,12 +281,12 @@ Aktuálna schéma je **2** (`sb2_market_state.SCHEMA_VERSION`). Bump 1 → 2: `r
 
 | Fyzický kľúč | Obsah |
 |---|---|
-| `sb2_economy_global` | **manifest**: `sb2_sectioned = true`, `layout_version` (1), `gen`, `schema_version`, `core` (všetky polia mimo sekcií) a `sections` = pre každú sekciu `{ gen, part, n, sum }` |
+| `sb2_economy_global` | **manifest**: `sb2_sectioned = true`, `layout_version` (2), `gen`, `schema_version`, `core` (všetky polia mimo sekcií) a `sections` = pre každú sekciu `{ gen, part, n, sum }` |
 | `sb2_economy_global__stations__g<gen>` | `known_stations` |
 | `sb2_economy_global__flows__g<gen>` | `trade_flows` |
 | `sb2_economy_global__inbox__g<gen>` | `station_inbox`, `station_event_inbox` |
 
-Zápis: nové diely s `gen + 1` → manifest (posledný) → zmazanie starých dielov. Nezmenené sekcie sa neprepisujú (`saveSections(key, value, dirty)`, bez `dirty` rozhodne fingerprint). Load overí každý diel (existencia, `gen`, `n`, kontrolný súčet `sum`); čokoľvek nesedí = chyba P0 a **nič sa nenačíta ani neprepíše** (fail-closed, polozapísaný save sa odmietne). Je to nutné: Q2 potvrdil, že `world.setProperty` nie je atomický naprieč kľúčmi. Legacy stav (celá tabuľka v jednom kľúči) sa načíta ako celok a pri ďalšom uložení prevedie na sekcie s backupom `sb2_economy_global_bak_layout0`. `layout_version` je verzia rozloženia, nezávislá od `schema_version` obsahu.
+Zápis: nové diely s `gen + 1` → manifest (posledný) → zmazanie starých dielov. Nezmenené sekcie sa neprepisujú (`saveSections(key, value, dirty)`, bez `dirty` rozhodne fingerprint). Load overí každý diel (existencia, `gen`, `n`, kontrolný súčet `sum`); čokoľvek nesedí = chyba P0 a **nič sa nenačíta ani neprepíše** (fail-closed, polozapísaný save sa odmietne). Je to nutné: Q2 potvrdil, že `world.setProperty` nie je atomický naprieč kľúčmi. Legacy stav (celá tabuľka v jednom kľúči) sa načíta ako celok a pri ďalšom uložení prevedie na sekcie s backupom `sb2_economy_global_bak_layout0`. `layout_version` je verzia rozloženia, nezávislá od `schema_version` obsahu. Od verzie 2 je sekcia `inbox` rozdelená na diel pre každú stanicu (`<key>__inbox__<stanica>__g<gen>`, manifest: `sections.inbox.parts[stanica] = { gen, part, n, sum }`); prevod z 1 prebehne pri prvom uložení so zálohou `<key>_bak_layout1` (`docs/performance-baseline.md`, „Oprava sekaní“ C).
 
 Faction state je samostatný kľúč (`faction_state_key` v `sb2_economy_day.config`, `sb2_faction_state`, schema 1) v tom istom backende; `runClock` odmietne pokračovať, ak existuje iba jeden z dvojice.
 

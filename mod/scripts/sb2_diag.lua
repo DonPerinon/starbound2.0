@@ -118,6 +118,9 @@ function sb2_diag.status(info, T)
   if info.day ~= nil then
     lines[#lines + 1] = "  " .. T("diag.status.day", tostring(info.day), tostring(info.backend or "?"), tostring(info.uid or "?"))
   end
+  if info.catchup ~= nil then
+    lines[#lines + 1] = "  " .. T("diag.status.catchup", tostring(info.catchup))
+  end
   if info.stations ~= nil then
     lines[#lines + 1] = "  " .. T("diag.status.stations", tostring(info.stations), tostring(info.clients or "?"))
   end

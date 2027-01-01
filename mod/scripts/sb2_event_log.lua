@@ -245,7 +245,7 @@ function sb2_event_log.new(opts)
   for k, v in pairs(opts.limits) do lim[k] = v end
   return setmetatable({ backend = b, types = opts.types, cfg = opts.cfg, lim = lim, mode = opts.mode or "own",
     logf = opts.log, strict = opts.strict == true, state = "new", reason = nil, m = nil,
-    cache = {}, cache_order = {}, dirty = {}, deletes = {}, damaged = {}, pins = {}, pin_count = 0,
+    cache = {}, cache_order = {}, verified = {}, dirty = {}, deletes = {}, damaged = {}, pins = {}, pin_count = 0,
     manifest_dirty = false, hot_bytes = 0, chr_bytes = 0, drops = {}, warned = {}, day = 0,
     mc_n = nil, mc = nil, ci_count = 0, flush_retry = false }, Log)
 end
@@ -450,7 +450,11 @@ local function _events(self, key, meta)
   end
   if why == nil then
     while #seg.events > meta.count do seg.events[#seg.events] = nil end  -- zaznamy za poslednym flushom manifestu
-    if meta.sum ~= nil and sb2_storage.fingerprint(seg.events) ~= meta.sum then why = "checksum mismatch" end
+    -- kazdy segment sa overuje raz za beh procesu (po vyhodeni z cache sa uz nehashuje)
+    if meta.sum ~= nil and self.verified[key] ~= meta.sum then
+      if sb2_storage.fingerprint(seg.events) ~= meta.sum then why = "checksum mismatch"
+      else self.verified[key] = meta.sum end
+    end
   end
   if why ~= nil then
     self.damaged[key] = why
@@ -461,6 +465,38 @@ local function _events(self, key, meta)
   return seg.events
 end
 
+-- Internal: typy udalosti segmentu v manifeste (meta.types = mnozina, meta.types_n = pre kolko zaznamov
+-- plati). Ak pocet nesedi (stary dennik, zapis staršou verziou modu), zoznam sa neberie do uvahy.
+local function _typesValid(meta)
+  return type(meta.types) == "table" and meta.types_n == meta.count
+end
+
+-- Internal: pred zvysenim meta.count pri pripisani zaznamu typu t
+local function _addType(meta, t)
+  if _typesValid(meta) then
+    meta.types[t] = true
+    meta.types_n = meta.count + 1
+  end
+end
+
+-- Internal: doplni chybajuci zoznam typov z nacitanych zaznamov (zapise sa pri dalsom flushi)
+local function _indexTypes(self, meta, events)
+  if _typesValid(meta) or #events ~= meta.count then return end
+  local types = {}
+  for i = 1, #events do types[events[i].t] = true end
+  meta.types, meta.types_n = types, meta.count
+  self.manifest_dirty = true
+end
+
+-- Internal: moze segment obsahovat typ s prefixom? (bez platneho zoznamu typov: ano)
+local function _mayMatch(meta, prefix)
+  if not _typesValid(meta) then return true end
+  for t in pairs(meta.types) do
+    if t:sub(1, #prefix) == prefix then return true end
+  end
+  return false
+end
+
 -- Internal: oznaci segment na zapis pri dalsom flushi
 local function _markDirty(self, key, meta, chronicle)
   self.dirty[key] = { meta = meta, chronicle = chronicle }
@@ -469,7 +505,7 @@ end
 
 -- Internal: odstrani kluc zo storage pri dalsom flushi
 local function _scheduleDelete(self, key)
-  self.cache[key], self.dirty[key], self.damaged[key] = nil, nil, nil
+  self.cache[key], self.dirty[key], self.damaged[key], self.verified[key] = nil, nil, nil, nil
   for i = 1, #self.cache_order do
     if self.cache_order[i] == key then table.remove(self.cache_order, i); break end
   end
@@ -534,7 +570,8 @@ local function _toChronicle(self, rec, size)
         _markDirty(self, CHR_PREFIX .. meta.k, meta, true)
       end
     end
-    meta = { k = self.m.next_chr_k, first_n = rec.n, last_n = rec.n - 1, count = 0, bytes = SEG_OVERHEAD }
+    meta = { k = self.m.next_chr_k, first_n = rec.n, last_n = rec.n - 1, count = 0, bytes = SEG_OVERHEAD,
+      types = {}, types_n = 0 }
     self.m.next_chr_k = self.m.next_chr_k + 1
     chr.segments[#chr.segments + 1] = meta
     events = {}
@@ -542,6 +579,7 @@ local function _toChronicle(self, rec, size)
     self.chr_bytes = self.chr_bytes + SEG_OVERHEAD
   end
   events[#events + 1] = rec
+  _addType(meta, rec.t)
   meta.count, meta.last_n = meta.count + 1, rec.n
   meta.bytes = meta.bytes + size
   self.chr_bytes = self.chr_bytes + size
@@ -749,7 +787,8 @@ local function _write(self, rec, size)
       if old ~= nil then _seal(meta, old) end
       _markDirty(self, SEG_PREFIX .. meta.k, meta, false)
     end
-    meta = { k = self.m.next_seg_k, first_n = rec.n, last_n = rec.n - 1, count = 0, bytes = SEG_OVERHEAD }
+    meta = { k = self.m.next_seg_k, first_n = rec.n, last_n = rec.n - 1, count = 0, bytes = SEG_OVERHEAD,
+      types = {}, types_n = 0 }
     self.m.next_seg_k = self.m.next_seg_k + 1
     segs[#segs + 1] = meta
     events = {}
@@ -757,6 +796,7 @@ local function _write(self, rec, size)
     self.hot_bytes = self.hot_bytes + SEG_OVERHEAD
   end
   events[#events + 1] = rec
+  _addType(meta, rec.t)
   meta.count, meta.last_n = meta.count + 1, rec.n
   meta.sum = nil  -- otvoreny segment nema odtlacok; doplni sa pri uzavreti
   meta.bytes = meta.bytes + size
@@ -983,11 +1023,14 @@ function Log:query(filter)
     for mi = #metas, 1, -1 do
       local meta = metas[mi]
       if filter.since ~= nil and meta.last_n < filter.since then return out, info end
-      if meta.count > 0 and (filter.before == nil or meta.first_n < filter.before) then
+      if meta.count > 0 and (filter.before == nil or meta.first_n < filter.before)
+          -- segment bez hladaneho typu sa ani nenacita (poskodeny sa stale pocita)
+          and (filter.prefix == nil or self.damaged[prefix .. meta.k] or _mayMatch(meta, filter.prefix)) then
         local events = _events(self, prefix .. meta.k, meta)
         if events == nil then
           info.damaged = info.damaged + 1
         else
+          _indexTypes(self, meta, events)
           for i = #events, 1, -1 do
             local rec = events[i]
             if filter.since ~= nil and rec.n < filter.since then return out, info end
@@ -1224,6 +1267,7 @@ function Log:reset(day, universe_uid)
     return false, { error = tostring(err) }
   end
   self.cache, self.cache_order, self.dirty, self.deletes, self.damaged = {}, {}, {}, {}, {}
+  self.verified = {}
   self.drops, self.mc, self.mc_n = {}, nil, nil
   self.m = _newManifest(uid, epoch + 1)
   self.state, self.reason, self.manifest_dirty = "ok", nil, true

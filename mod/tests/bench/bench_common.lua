@@ -195,6 +195,49 @@ function B.tick()
   B.host:update()
 end
 
+-- is a day still being computed (sliced day, or catch-up days left)?
+local function dayPending()
+  local core = B.host.core
+  if core.dayInProgress ~= nil and core:dayInProgress() then return true end
+  return core:day() < math.floor(core.universe.clock_seconds / B.ctx.ecfg.tick_realtime_seconds)
+end
+
+-- run updates until the new day(s) are finished
+function B.tickDay()
+  local guard = 0
+  repeat B.tick(); guard = guard + 1 until not dayPending() or guard > 100000
+end
+
+-- like B.measure, but for work spread over several updates: reports the LONGEST single update of each
+-- run (the frame hitch), the total CPU time of all its updates and the number of updates
+function B.measureDay(group, name, n, start, opts)
+  opts = opts or {}
+  n = math.max(3, math.floor(n * scale))
+  for _, gc in ipairs(opts.gc == nil and { "stop", "run" } or { opts.gc }) do
+    collectgarbage("collect")
+    local longest, total, updates = {}, {}, 0
+    for i = 1, n do
+      if opts.prepare then opts.prepare(i) end
+      collectgarbage("collect")
+      if gc == "stop" then collectgarbage("stop") end
+      local max, sum, guard = 0, 0, 0
+      local function timed(fn)
+        local b0, t0 = B.boundary, clock()
+        fn()
+        local t = clock() - t0 - (B.boundary - b0)
+        sum, updates = sum + t, updates + 1
+        if t > max then max = t end
+      end
+      timed(start or B.tick)
+      while dayPending() and guard < 100000 do timed(B.tick); guard = guard + 1 end
+      if gc == "stop" then collectgarbage("restart") end
+      longest[#longest + 1], total[#total + 1] = max, sum
+    end
+    record(group, name .. " [longest update]", gc, longest, "updates per run: " .. math.floor(updates / n + 0.5))
+    record(group, name .. " [all updates]", gc, total)
+  end
+end
+
 function B.trade(sid, i)
   local u = B.host.core.universe
   local p = B.players[(i % 4) + 1]
@@ -248,7 +291,7 @@ function B.build(stations, warmup_days)
 
   for d = 1, warmup_days do
     B.nextDay(1)
-    B.tick()
+    B.tickDay()
     assert(B.host.state == "running", "host failed on warmup day " .. d .. ": " .. tostring(B.host.core.error))
     for i = 1, stations do
       if (i + d) % 3 == 0 then B.visit(B.station_ids[i]) end

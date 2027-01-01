@@ -149,6 +149,8 @@ function Relay:onResponse(id, ok, payload)
       else
         _finish(self, self.cfg.hello_interval_seconds)
       end
+    elseif good and payload.reason == "busy" then
+      _finish(self, self.cfg.retry_seconds)  -- server prave pocita ekonomicky den; nic sa nestalo
     else
       _retry(self, "relayHello failed (" .. tostring(good and payload.reason or payload) .. ")")
     end

@@ -9,7 +9,10 @@
 -- env = { backend (sectioned universe backend), ctx (sb2_economy_day ctx), cfg (host config),
 --         log = fn(msg, level), make_seed = fn()->string, make_uid = fn()->string,
 --         allow_create = bool (default true; false = bez stavu cakaj v stave "awaiting", viz
---         createNew / adoptMigrated: universe host tak da hracovi sancu migrovat S-B stav) }
+--         createNew / adoptMigrated: universe host tak da hracovi sancu migrovat S-B stav)
+--         slice_days = bool (denny krok po rezoch cez sb2_budget, viz docs/performance-baseline.md
+--         "Oprava sekani: navrh" B), slice_clock = fn()->sekundy|nil (os.clock; bez neho rez podla jednotiek) }
+-- Host simuluje najviac jeden ekonomicky den na jeden beh (dobehnutie po dnoch, ulozene po kazdom).
 -- Relay API (relayHello/relayCommit) obsluhuje agentov na svetoch hracov z universe kontextu:
 -- bezstavove, host drzi stav; hrac iba preposiela spravy agentovi (sb2_agent_relay).
 -- Used by: sb2_economy_host (player generic script), testy
@@ -33,6 +36,7 @@ local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_auto_station = sb2_load("sb2_auto_station")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_economy_clock = sb2_load("sb2_economy_clock")
+local sb2_budget = sb2_load("sb2_budget")
 
 local sb2_host_core = {}
 local Host = {}
@@ -50,6 +54,7 @@ local function _fail(self, msg)
   self.state = "failed"
   self.error = msg
   self.inflight = nil
+  self.day_job = nil  -- rozrobeny den po poruche sa zahodi, nic sa nezapise
   _log(self, "P0 " .. msg, "error")
 end
 
@@ -68,7 +73,8 @@ function sb2_host_core.new(env)
   return setmetatable({ env = env, cfg = env.cfg, ctx = env.ctx, backend = env.backend, auto_cfg = env.auto_cfg,
     state = "new", error = nil, allow_create = env.allow_create ~= false, now = 0, acc = 0, last_save = 0, request_seq = 0, inflight = nil,
     hello_due = 0, retry_until = 0, world_key = nil, agent = nil, blocked = {}, warned = {},
-    dirty = {}, faction_dirty = false, universe = nil, faction = nil }, Host)
+    dirty = {}, faction_dirty = false, universe = nil, faction = nil,
+    day_job = nil, catchup = 0 }, Host)
 end
 
 -- Internal: exportne kategorie pre stanicu (M7): deterministicky podla world_seed + station_id
@@ -257,6 +263,7 @@ end
 -- Zapise dirty sekcie (a faction ak je dirty); sekcie bez zmeny sa nezapisuju, manifest
 -- (hodiny) sa zapise vzdy. Po zlyhani hosta je to no-op (nikdy neprepisuje nenacitany stav).
 function Host:flush()
+  self:finishDay()  -- rozrobeny den sa nikdy neuklada
   if self.state ~= "running" then return false end
   local ok, err = pcall(function()
     sb2_trade_flow.validateUniverse(self.universe)
@@ -284,27 +291,87 @@ local function _findStation(self, station_id)
   return nil
 end
 
--- Internal: denny krok z odohraneho casu
-local function _dayStep(self, dt)
-  local ok, res = pcall(sb2_economy_day.playedStep, self.universe, self.faction, dt, self.ctx)
-  if not ok then _fail(self, "day step failed: " .. tostring(res)); return end
+-- Internal: po dokoncenom dni: log, dirty flagy, ulozenie
+local function _commitDay(self, res)
   if res.ran > 0 then
     _log(self, string.format("day %d (ran %d, skipped %d, convoys +%d, arriving %d, active %d, inbox %d, dropped %d, clock %.0f s)",
-      res.clock.day, res.ran, res.skipped, res.convoys, res.arrivals or 0, res.active_convoys or 0,
-      res.inbox_total or 0, self.universe.inbox_dropped.total, res.clock.seconds))
+      res.day, res.ran, res.skipped, res.convoys, res.arrivals or 0, res.active_convoys or 0,
+      res.inbox_total or 0, self.universe.inbox_dropped.total, self.universe.clock_seconds))
+    if res.pending > 0 and self.catchup == 0 then
+      _log(self, "catching up " .. (res.pending + res.ran) .. " days, one day at a time")
+    elseif res.pending > 0 then
+      _log(self, "catching up, " .. res.pending .. " day(s) left")
+    elseif self.catchup > 0 then
+      _log(self, "catch-up finished at day " .. res.day)
+    end
+    self.catchup = res.pending
     self.dirty.stations, self.dirty.flows, self.dirty.inbox = true, true, true
     self.faction_dirty = true
     if self:flush() then sb2_storage.flush(self.backend) end  -- mod_storage: na disk hned po dni
     if self.events ~= nil then self.events:sync() end
+  else
+    self.catchup = res.pending or 0
   end
+end
+
+-- Internal: jeden rez rozrobeneho dna; po poslednom reze sa den v DALSOM volani zapise (commit)
+local function _stepJob(self)
+  local job = self.day_job
+  -- hook denneho kroku nesmie den dokoncovat (napr. cez flush): coroutine by sa obnovila sama zo seba
+  sb2_util.require(not job.stepping, "day step is re-entrant: a day hook must not flush or finish the day")
+  if job.result ~= nil then
+    self.day_job = nil
+    _commitDay(self, job.result)
+    return
+  end
+  job.stepping = true
+  local ok, err = pcall(job.slicer.step)
+  job.stepping = false
+  if not ok then
+    self.day_job = nil
+    _fail(self, "day step failed: " .. tostring(err))
+  end
+end
+
+-- Internal: posunie hodiny o dt a ak je co simulovat, spusti den (po rezoch, alebo hned)
+local function _dayStep(self, dt)
+  local opts = { max_days = 1 }
+  local ok, clock, due = pcall(sb2_economy_day.advanceClock, self.universe, dt, self.ctx)
+  if not ok then _fail(self, "day step failed: " .. tostring(clock)); return end
+  if not due then self.catchup = 0; return end
+  local universe, faction, ctx = self.universe, self.faction, self.ctx
+  -- hodiny pozadu (nic sa nesimuluje, iba varovanie) nepotrebuju rezy
+  if not self.env.slice_days or (universe.economy_last_day ~= nil and clock.day < universe.economy_last_day) then
+    local rok, res = pcall(sb2_economy_day.universeDay, universe, faction, clock.day, ctx, opts)
+    if not rok then _fail(self, "day step failed: " .. tostring(res)); return end
+    _commitDay(self, res)
+    return
+  end
+  local job = {}
+  job.slicer = sb2_budget.new(function()
+    job.result = sb2_economy_day.universeDay(universe, faction, clock.day, ctx, opts)
+  end, { clock = self.env.slice_clock, ms = ctx.day_cfg.day_slice_budget_ms })
+  self.day_job = job
+  _stepJob(self)
+end
+
+-- Public API (stable): je rozrobeny den (stav v pamati je neuplny, nesmie sa citat na zapis ani ulozit)?
+function Host:dayInProgress()
+  return self.day_job ~= nil
+end
+
+-- Public API (stable): dokonci rozrobeny den naraz a ulozi ho. No-op bez rozrobeneho dna.
+function Host:finishDay()
+  while self.day_job ~= nil do _stepJob(self) end
 end
 
 -- Public API (stable)
 -- Admin "Dalsi den" (docs/player-trade-loop.md 4.4): posunie hodiny na zaciatok dalsieho ekonomickeho dna
--- a spusti TEN ISTY krok ako planovany den (_dayStep -> sb2_economy_day.playedStep s dt = 0). Stanice
--- dobehnu den pri dalsom doruceni (relay / player host), rovnako ako po beznom dni.
--- Vrati day_before, day_after alebo nil + dovod.
+-- a spusti TEN ISTY krok ako planovany den (_dayStep s dt = 0). Stanice dobehnu den pri dalsom doruceni
+-- (relay / player host), rovnako ako po beznom dni. Vrati day_before, den po kroku, pending (bool: den sa
+-- este pocita po rezoch) alebo nil + dovod.
 function Host:advanceDay()
+  self:finishDay()
   if self.state ~= "running" then return nil, "host_" .. tostring(self.state) end
   local ccfg = { tick_realtime_seconds = self.ctx.ecfg.tick_realtime_seconds,
     max_clock_step_seconds = self.ctx.day_cfg.max_clock_step_seconds }
@@ -316,7 +383,8 @@ function Host:advanceDay()
   self.dirty.core = true
   _dayStep(self, 0)
   if self.state ~= "running" then return nil, "host_" .. tostring(self.state) end
-  return before, self:day()
+  if self.day_job ~= nil then return before, before + 1, true end
+  return before, self:day(), false
 end
 
 -- Internal: potrebuje stanica (agent `a`) doruceni?
@@ -367,12 +435,19 @@ function Host:poll(dt, world_key)
     self.hello_due = self.now + self.cfg.hello_after_warp_seconds
     self.warned = {}
   end
-  if self.acc >= self.cfg.step_seconds then
-    local step = self.acc
-    self.acc = 0
-    _dayStep(self, step)
-    if self.state ~= "running" then return nil end
-    if self.now - self.last_save >= self.cfg.autosave_seconds then self:flush() end
+  if self.day_job ~= nil then
+    _stepJob(self)
+    if self.state ~= "running" or self.day_job ~= nil then return nil end
+  else
+    local wait = self.cfg.step_seconds
+    if self.catchup > 0 then wait = self.ctx.day_cfg.catchup_step_seconds end
+    if self.acc >= wait then
+      local step = self.acc
+      self.acc = 0
+      _dayStep(self, step)
+      if self.state ~= "running" or self.day_job ~= nil then return nil end
+      if self.now - self.last_save >= self.cfg.autosave_seconds then self:flush() end
+    end
   end
   -- world_key nil = universe host (server, bez sveta): iba denny krok, ziadny hello/deliver na agenta.
   -- Inak by sa vytvoril request, ktory nikto neposle, a kazdych 10 s by sa logoval timeout (2026-12-31).
@@ -500,6 +575,7 @@ end
 -- Relay: odpoved agenta na hello (z sveta hraca) -> { ok, deliver = bool, args }. args je
 -- payload pre sb2.agent.deliver (zmrazene doruceni je persistovane a flushnute pred odpoved).
 function Host:relayHello(reply)
+  self:finishDay()
   if self.state ~= "running" then return { ok = false, reason = "host_" .. self.state, detail = self.error } end
   local ok, valid = pcall(sb2_host_protocol.validateHelloReply, reply)
   if not ok then return { ok = false, reason = "bad_hello", detail = tostring(valid) } end
@@ -532,6 +608,7 @@ end
 -- Public API (stable)
 -- Relay: odpoved agenta na deliver { station_id, delivery_id, reply } -> { ok, committed, day }.
 function Host:relayCommit(args)
+  self:finishDay()
   if self.state ~= "running" then return { ok = false, reason = "host_" .. self.state, detail = self.error } end
   -- delivery_id moze byt nil (prve doruceni stanice bez stavu nema co zmrazit)
   if type(args) ~= "table" or type(args.station_id) ~= "string" then
@@ -558,6 +635,9 @@ end
 -- Public API (stable)
 -- Registracia stanice terminalom. Idempotentne: znama stanica sa neprepisuje. Vrati status reply (+ new).
 function Host:registerStation(args)
+  if type(args) ~= "table" or self.universe == nil or _findStation(self, args.station_id) == nil then
+    self:finishDay()  -- nova stanica meni stav; znama je iba citanie
+  end
   if self.state ~= "running" then return self:statusReply(nil) end
   local ok, err = pcall(sb2_host_protocol.validateRegisterArgs, args)
   if not ok then return { ok = false, reason = "bad_request", detail = tostring(err) } end

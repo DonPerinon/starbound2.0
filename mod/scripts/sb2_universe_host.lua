@@ -125,7 +125,8 @@ local function _log(self, msg, level) self.env.log(msg, level) end
 --         log(msg, level), make_seed(), make_uid(), clock() -> sekundy (os.time), set_update_delta(n)|nil,
 --         await_migration = bool (bez stavu cakaj cfg.migration_grace_seconds na migraciu),
 --         is_admin_uuid(uuids) -> bool (kto smie migrovat; bez neho sa migracia odmietne),
---         write_export(name, text) -> path | nil, err (universe.writeExport, fork F9; bez neho /sb2 export hlasi nepodporu) }
+--         write_export(name, text) -> path | nil, err (universe.writeExport, fork F9; bez neho /sb2 export hlasi nepodporu),
+--         slice_days = bool (denny krok po rezoch), slice_clock = fn() -> sekundy CPU | nil }
 function sb2_universe_host.new(env)
   sb2_util.require(type(env) == "table", "universe host: env required")
   for _, name in ipairs({ "inner", "backend", "ctx", "cfg" }) do
@@ -136,7 +137,7 @@ function sb2_universe_host.new(env)
   end
   local core = sb2_host_core.new({ backend = env.backend, ctx = env.ctx, cfg = env.cfg, log = env.log,
     make_seed = env.make_seed, make_uid = env.make_uid, allow_create = not env.await_migration,
-    auto_cfg = env.auto_cfg })
+    auto_cfg = env.auto_cfg, slice_days = env.slice_days, slice_clock = env.slice_clock })
   if env.net ~= nil then
     sb2_util.require(type(env.net) == "table" and type(env.net.broadcast) == "function"
       and type(env.net.sendToClient) == "function" and type(env.net.supports) == "function"
@@ -213,7 +214,8 @@ end
 
 -- Internal: dirty -> publish (volane pred full snapshotom, aby bol aktualny)
 local function _mirrorSync(self)
-  if self.mirror ~= nil and self.mirror_dirty then
+  -- pocas rozrobeneho dna sa nepublikuje; novy klient dostane posledny publikovany snapshot
+  if self.mirror ~= nil and self.mirror_dirty and not self.core:dayInProgress() then
     local ok, err = pcall(_mirrorPublish, self)
     if not ok then
       _log(self, "[SB2_UNIVERSE] error: mirror publish failed, clients will use the request path: " .. tostring(err), "error")
@@ -376,6 +378,7 @@ local function _start(self)
   end
   self.last_clock = self.env.clock()
   self.host_since = self.last_clock
+  self.persisted_day = core:day()
   self.state = "running"
   _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
     since = self.host_since, context = sb2_universe_host.CONTEXT, day = core:day() })
@@ -389,6 +392,59 @@ local function _start(self)
     self.mirror = nil
     _log(self, "[SB2_UNIVERSE] error: mirror disabled, start failed: " .. tostring(merr), "error")
   end
+end
+
+-- Internal: po kroku jadra: ulozenie subsystemov v P0 poradi a sluzobne zaznamy noveho dna.
+-- saved_before = core.last_save pred krokom. Novy den sa pozna podla self.persisted_day: pri kroku po
+-- rezoch sa core:day() zmeni uz o update skor, nez sa den ulozi.
+local function _persist(self, saved_before)
+  local core = self.core
+  local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
+  -- reputacia PRED zmluvami: zmluvy nesu `rep_done`; pad medzi zapismi nesmie reputaciu stratit
+  -- (opakovanie je bezpecne, id `contract:<id>:<uuid>` sa zapocita raz)
+  local rep_saved = self.reputation ~= nil and self.reputation:save(core:day())
+  local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
+  local smug_saved = self.smuggling ~= nil and self.smuggling:save()
+  local power_saved = self.power ~= nil and self.power:save()
+  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
+    sb2_storage.flush(self.env.inner)
+  end
+  if core:day() ~= self.persisted_day then
+    self.persisted_day = core:day()
+    self.mirror_dirty, self.mirror_wait = true, 0
+    _log(self, "[SB2_UNIVERSE] day " .. core:day(), "info")
+    _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
+      since = self.host_since, context = sb2_universe_host.CONTEXT, day = core:day() })
+  end
+end
+
+-- Internal: ako casto engine vola update. Slucka universe servera ma ~100 ms (mainWakeupInterval), delta je
+-- v jej obehoch: rozrobeny den = kazdy obeh, dobehnutie = ~1 s, inak host_update_delta (~6 s).
+local PACE_BUSY, PACE_CATCHUP = 1, 10
+local function _setPace(self, pace)
+  if not self.env.set_update_delta then return end
+  local idle = math.max(self.core.ctx.day_cfg.host_update_delta, 1)
+  local delta = pace and math.min(pace, idle) or idle
+  if delta == (self.delta or idle) then return end
+  self.delta = delta
+  self.env.set_update_delta(delta)
+end
+
+-- Internal: dokonci rozrobeny den naraz a hned ho ulozi (rovnako ako update). false = ekonomika zlyhala.
+local function _finishDayNow(self, why)
+  local core = self.core
+  if not core:dayInProgress() then return true end
+  local saved_before = core.last_save
+  core:finishDay()
+  if core.state ~= "running" then
+    self.state = "failed"
+    _log(self, "[SB2_UNIVERSE] P0 economy stopped: " .. tostring(core.error), "error")
+    return false
+  end
+  _persist(self, saved_before)
+  _setPace(self, nil)
+  _log(self, "[SB2_UNIVERSE] day " .. core:day() .. " finished early for " .. tostring(why), "info")
+  return true
 end
 
 -- Internal
@@ -445,41 +501,37 @@ function UniverseHost:update(dt)
     dt = 0
   end
   local core = self.core
-  local day_before, saved_before = core:day(), core.last_save
+  local saved_before = core.last_save
   core:poll(dt, nil)
   if core.state ~= "running" then
     self.state = "failed"
     _log(self, "[SB2_UNIVERSE] P0 economy stopped: " .. tostring(core.error), "error")
     return
   end
-  local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
-  -- reputacia PRED zmluvami: zmluvy nesu `rep_done`; pad medzi zapismi nesmie reputaciu stratit
-  -- (opakovanie je bezpecne, id `contract:<id>:<uuid>` sa zapocita raz)
-  local rep_saved = self.reputation ~= nil and self.reputation:save(core:day())
-  local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
-  local smug_saved = self.smuggling ~= nil and self.smuggling:save()
-  local power_saved = self.power ~= nil and self.power:save()
-  if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
-    sb2_storage.flush(self.env.inner)
+  if core:dayInProgress() then
+    -- rozrobeny den: nic sa neuklada, netika firma ani almanach, zrkadlo sa nepublikuje
+    _setPace(self, PACE_BUSY)
+    return
   end
+  -- hot path zrkadla: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
+  if self.mirror ~= nil and self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
+  local committed = core:day() ~= self.persisted_day
+  _persist(self, saved_before)
+  -- po rozrezanom dni idu firma a zrkadlo az do dalsieho update (nie su sucastou ulozenia dna)
+  if committed and self.env.slice_days then
+    _setPace(self, PACE_BUSY)
+    return
+  end
+  _setPace(self, core.catchup > 0 and PACE_CATCHUP or nil)
   -- firma: praca iba pri novom dni (pozvanky, lehoty byvalych clenov); zapis si riesi sama
   if self.company ~= nil then self.company:tick(core:day()) end
-  if self.almanac ~= nil then self.almanac:tick(core) end
-  if self.mirror ~= nil then
-    -- hot path: iba dekrement a porovnanie; prace je az pri zmene (den = ihned, inak throttle)
-    if self.mirror_wait > 0 then self.mirror_wait = self.mirror_wait - dt end
-    if core:day() ~= day_before then self.mirror_dirty, self.mirror_wait = true, 0 end
-    if self.mirror_dirty and self.mirror_wait <= 0 then _mirrorSync(self) end
-  end
-  if core:day() ~= day_before then
-    _log(self, "[SB2_UNIVERSE] day " .. core:day(), "info")
-    _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
-      since = self.host_since, context = sb2_universe_host.CONTEXT, day = core:day() })
-  end
+  if self.almanac ~= nil and core.catchup == 0 then self.almanac:tick(core) end
+  if self.mirror ~= nil and self.mirror_dirty and self.mirror_wait <= 0 then _mirrorSync(self) end
 end
 
 -- Public API (stable)
 function UniverseHost:uninit()
+  if self.state == "running" then _finishDayNow(self, "shutdown") end
   if self.state == "running" then
     self.core:flush()
     if self.bounty ~= nil then self.bounty:save(self.core:day()) end
@@ -893,22 +945,21 @@ end
 -- Internal: jeden den po overeni admina (advanceDay z terminalu, /sb2 day z command processora)
 function UniverseHost:advanceDayChecked()
   if self.state ~= "running" then return { ok = false, reason = "host_" .. tostring(self.state) } end
-  local before, after = self.core:advanceDay()
+  if not _finishDayNow(self, "admin advance day") then return { ok = false, reason = "host_failed" } end
+  local saved_before = self.core.last_save
+  local before, after, pending = self.core:advanceDay()
   if before == nil then
     _log(self, "[SB2_UNIVERSE] error: admin advance day failed: " .. tostring(after), "error")
     if self.core.state ~= "running" then self.state = "failed" end
     return { ok = false, reason = tostring(after) }
   end
   _log(self, "[SB2_UNIVERSE] admin advance day " .. before .. " -> " .. after, "info")
+  if pending then
+    _setPace(self, PACE_BUSY)  -- den sa dopocita v update(), tam sa aj ulozi
+    return { ok = true, day_before = before, day = after, pending = true }
+  end
   sb2_storage.flush(self.env.inner)
-  if self.bounty ~= nil and self.bounty:save(after) then sb2_storage.flush(self.env.inner) end
-  -- poradie ako v update(): reputacia pred zmluvami (rep_done)
-  if self.reputation ~= nil and self.reputation:save(after) then sb2_storage.flush(self.env.inner) end
-  if self.contracts ~= nil and self.contracts:save(after) then sb2_storage.flush(self.env.inner) end
-  if self.power ~= nil and self.power:save() then sb2_storage.flush(self.env.inner) end
-  _saveInfo(self, sb2_universe_host.HOST_ACTIVE_KEY, { schema_version = sb2_universe_host.SCHEMA_VERSION,
-    since = self.host_since, context = sb2_universe_host.CONTEXT, day = after })
-  self.mirror_dirty, self.mirror_wait = true, 0
+  _persist(self, saved_before)
   return { ok = true, day_before = before, day = after }
 end
 
@@ -941,6 +992,7 @@ function UniverseHost:diagStatus()
     info.events = ev
   end
   if self.almanac ~= nil then info.almanac = self.almanac:diagInfo() end
+  if self.core.catchup > 0 then info.catchup = self.core.catchup end
   return info
 end
 
@@ -982,7 +1034,10 @@ function UniverseHost:diag(args)
     if sub == "status" then return sb2_diag.status(self:diagStatus(), T) end
     if sb2_diag.ADMIN[sub] and args.admin ~= true then return T("diag.error.notAdmin", tostring(sub)) end
     if sub == "day" then return sb2_diag.dayReply(self:advanceDayChecked(), T) end
-    if sub == "export" then return self:diagExport(T, sb2_i18n.getLanguage()) end
+    if sub == "export" then
+      if self.state == "running" then _finishDayNow(self, "export") end  -- dennik iba s celymi dnami
+      return self:diagExport(T, sb2_i18n.getLanguage())
+    end
     return T("diag.error.unknownSub", tostring(sub))
   end)
   if not ok then
@@ -1010,11 +1065,28 @@ function UniverseHost:handleMessage(name, args, caller_id)
   return reply
 end
 
+-- Spravy pocas rozrobeneho dna (docs/performance-baseline.md "Oprava sekani: navrh" B). Vsetko, co tu
+-- nie je, den najprv dokonci.
+local DAY_READ_ONLY = { status = true, mirrorResync = true, eventLog = true,
+  advanceDay = true }  -- overi admina, potom dokonci sam
+-- automaticke spravy, ktore odosielatel po { ok = false } zopakuje: nic sa nezmeni
+local DAY_BUSY = { relayHello = true, repTrade = true }
+
 -- Internal: jedna sprava (chyby zachytene)
 function UniverseHost:dispatchMessage(name, args, caller_id)
   local M = sb2_host_protocol.UMSG
   args = args or {}
   local ok, reply = pcall(function()
+    if self.state == "running" and self.core:dayInProgress() then
+      local key = nil
+      for k, v in pairs(M) do if v == name then key = k; break end end
+      if DAY_BUSY[key] then return { ok = false, reason = "busy" } end
+      if key == "almanac" then return { ok = false, reason = "computing" } end
+      -- register znamej stanice je iba citanie; nova stanica meni stav
+      local read = DAY_READ_ONLY[key]
+        or (key == "register" and self.core:statusReply(args.station_id).registered == true)
+      if key ~= nil and not read and not _finishDayNow(self, key) then return { ok = false, reason = "host_failed" } end
+    end
     if name == M.status then return self:statusReply() end
     if name == M.migrate then return self:migrate(args) end
     if name == M.mirrorResync then return self:mirrorResync(args, caller_id) end
@@ -1257,7 +1329,9 @@ local function engineInit()
         return os.time()
       end,
       set_update_delta = (type(script) == "table" and type(script.setUpdateDelta) == "function")
-        and function(n) script.setUpdateDelta(n) end or nil })
+        and function(n) script.setUpdateDelta(n) end or nil,
+      slice_days = type(coroutine) == "table",
+      slice_clock = (type(os) == "table" and type(os.clock) == "function") and os.clock or nil })
   end)
   if not ok then
     instance = nil

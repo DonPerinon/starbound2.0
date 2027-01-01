@@ -409,3 +409,63 @@ Rozpočet: < 1 ms na tick.
 | core update(), running project (1/s) | 0.02 / 0.05 / 0.05 | 0.02 / 0.04 / 0.04 | 0.01 / 0.03 / 0.03 | 0.02 / 0.02 / 0.02 | 0.01 / 0.02 / 0.02 | 0.02 / 0.03 / 0.03 |
 | core pane model (every 2 s while open) | 0.03 / 0.12 / 0.12 | 0.03 / 0.13 / 0.13 | 0.02 / 0.15 / 0.15 | 0.01 / 0.05 / 0.05 | 0.02 / 0.06 / 0.06 | 0.02 / 0.13 / 0.13 |
 | day close (/sb2 tf day) | 0.21 / 0.26 / 0.26 | 0.23 / 0.63 / 0.63 | 0.13 / 0.23 / 0.23 | 0.07 / 0.11 / 0.11 | 0.08 / 0.13 / 0.13 | 0.10 / 0.16 / 0.16 |
+
+## Oprava sekaní: návrh
+
+Implementované (výsledky v sekcii 8). Dve fakty o engine, overené v zdrojoch forku, ktoré návrh formujú:
+
+- Universe server skripty bežia vo vlákne universe servera a jeho slučka spí `mainWakeupInterval` = 100 ms; `updateDelta` sa počíta v obehoch tejto slučky. Dlhý krok teda nezastaví tick sveta, ale zdrží správy, warpy a chat. `host_update_delta = 60` znamená update asi raz za 6 s.
+- `root.*ModStorage` určuje mod zo zásobníka **hlavného** Lua vlákna (`LuaEngine::debugInfo`). Volanie z coroutine by sa pripísalo modu, ktorý coroutine spustil: denník v móde `starbound-2.0-history` by sa čítal a písal v nesprávnom úložisku. Vo vnútri rezu sa preto mod storage nesmie volať (backend to odmietne chybou).
+
+Cieľ: žiadny jeden update universe hosta nepočíta viac ako jeden ekonomický deň a denný krok sa robí po rezoch. Správnosť a bezpečnosť savu majú prednosť pred rýchlosťou.
+
+### A. Dobehnutie: najviac jeden deň na jeden beh
+
+- `sb2_economy_day.universeDay` dostane voliteľné `opts.max_days`. Okno (`inactivity_threshold_days`) sa vyráta rovnako ako doteraz, odsimuluje sa len prvý deň okna a `economy_last_day` sa nastaví na tento deň. Výsledok nesie `pending` (počet zostávajúcich dní). Pravidlo "nové zmluvy iba v poslednom dni okna" sa riadi skutočným cieľovým dňom.
+- Host po každom dni uloží stav (poradie zápisov sa nemení). Po páde uprostred dobehnutia je na disku posledný celý deň a hodiny, ktoré ukazujú dopredu, takže sa pokračuje ďalším dňom.
+- Ďalší deň dobehnutia príde po `catchup_step_seconds` (`sb2_economy_day.config`). Do logu ide "catching up N days", `/sb2 status` ukazuje zostávajúce dni. Počas dobehnutia sa host volá asi raz za 1 s (inak raz za 6 s), takže skutočný odstup dní je `max(catchup_step_seconds, ~1 s)`.
+
+### B. Denný krok po rezoch: bez kópie stavu, s "dokončením na požiadanie"
+
+Denný krok nemení len universe a faction stav, ale aj stav bounty, zmlúv, mocnosti, reputácie, denník a pokladnicu firmy. Kópia a atomická výmena by musela kopírovať všetky tieto moduly (a ich zápisy počas kroku), to je veľký zásah do firmy a mocnosti, ktoré táto úloha nemení. Preto:
+
+- Krok beží ako coroutine (`sb2_budget`, rozpočet `day_slice_budget_ms` = 4 ms na obeh slučky 100 ms; nie je to entity tick, menší rozpočet by deň natiahol na desiatky sekúnd a takmer každá akcia hráča by ho dokončila naraz) priamo nad živým stavom. Atomickosť zvonku sa zaručí tým, že rozrobený deň **nikto neuloží a žiadna zapisujúca správa ho nevidí**.
+- Počas rozrobeného dňa host neukladá (autosave, subsystémy), netiká firma ani almanach a zrkadlo sa nepublikuje (nový klient dostane posledný publikovaný snapshot).
+- Správy počas rozrobeného dňa:
+  - čisto čítacie (`status`, `eventLog`, `mirrorResync`, `register` známej stanice): odpovedajú hneď; `almanac` vráti `computing`. `factions` deň dokončí, lebo frakčný stav môže byť uprostred pravidiel;
+  - automatické správy, ktoré odosielateľ sám zopakuje (`relayHello`, `repTrade`): `{ ok = false, reason = "busy" }`. Nič sa nezmenilo, takže sa nič nestratí ani nezdvojí (outbox reputácie dedupuje `report_id` a `busy` mu nemíňa pokus, relay začne nový cyklus);
+  - všetko ostatné (akcie hráča, admin, commit doručenia): host **najprv synchrónne dokončí deň** (vrátane uloženia v poradí reputácia, zmluvy, pašovanie) a až potom správu spracuje. Cena je jedno zaseknutie vo veľkosti zvyšku dňa v zriedkavom okne (deň trvá po rezoch pár sekúnd raz za 30 min), prínosom je, že správy netreba radiť do fronty, ktorú by pád zahodil, ani ich aplikovať dvakrát.
+- `uninit` deň dokončí a až potom uloží. Pád uprostred dňa: na disku je predchádzajúci deň, krok sa zopakuje (je deterministický). Jediné, čo sa počas kroku zapisuje hneď, je pokladnica firmy (príjem mocnosti, idempotentné cez `ref = day:<d>`); to okno existuje aj dnes, len bolo kratšie.
+- Hooky denného kroku (zmluvy, mocnosti, reputácia, bounty, denník, riziko konvojov) sa volajú cez `sb2_budget.pcall`: počas rezu si coroutine vypýta ich spustenie a vykoná ich `slicer.step()` na **hlavnom** vlákne (mod storage, Lua 5.1 bez yieldu cez `pcall`). Každý hook je nedeliteľná jednotka. Hook nesmie deň dokončiť ani volať `flush` (kontrolované chybou).
+- Admin `/sb2 day` a tlačidlo "Ďalší deň" používajú tú istú cestu; odpoveď príde hneď s `pending = true`. `/sb2 export` rozrobený deň najprv dokončí.
+- Player host (S-B) robí iba bod A; na cieľovom engine beží universe host.
+
+Zostáva nerozsekané: uloženie po dni (`core:flush` + subsystémy) v jednom update.
+
+### C. Inbox po staniciach (layout_version 2)
+
+Sekcia `inbox` sa uloží ako jedna časť na stanicu (`sb2_economy_global__inbox__<stanica>__g<gen>`), manifest drží `gen/n/sum` pre každú. Prepíšu sa len stanice, ktorých obsah sa líši od naposledy zapísaného (porovnanie s kópiou v pamäti, bez spoliehania sa na značky od volajúcich). Migrácia z `layout_version` 1 prebehne pri prvom uložení: stará sekcia sa najprv zálohuje do `sb2_economy_global_bak_layout1` (záloha ostáva natrvalo a zaberá toľko, čo stará sekcia). Staršia verzia modu layout 2 odmietne načítať (P0, nič neprepíše). `checkSaveable` beží raz za uloženie. Flushe sa nezlučujú: každý je bod trvanlivosti (zmrazené doručenie pred odoslaním, commit pred odpoveďou).
+
+### D. Denník: typy udalostí v manifeste
+
+Každý segment si v manifeste drží `types` a `types_n` (počet záznamov, pre ktorý zoznam platí). Dotaz s prefixom segment bez zhodného typu nenačíta (a teda ani nezistí jeho poškodenie; to sa ukáže pri dotaze, ktorý ho potrebuje). Chýbajúce alebo neplatné `types` (starý denník, zápis staršou verziou) = segment sa načíta ako doteraz a zoznam sa doplní. Checksum uzavretého segmentu sa overuje raz za beh procesu.
+
+## 8. Oprava sekaní: výsledky
+
+Lua 5.3 (ako engine), `--suite host --scale 0.5`, tri kolá striedavo pred / po, GC beží; medián troch mediánov / najhoršie maximum, ms. "Pred" = `claude/release-main` (5cee650) s novými bench súbormi. Pri práci rozloženej na viac updatov je uvedený **najdlhší update** behu.
+
+| Operácia | 30 st. pred | po | 100 st. pred | po |
+|---|---|---|---|---|
+| denný krok, najdlhší update | 35 / 55 | 14 / 32 | 93 / 153 | 36 / 72 |
+| `/sb2 day`, najdlhší update | 56 / 107 | 31 / 59 | 131 / 240 | 70 / 95 |
+| dobehnutie 5 dní, najdlhší update | 106 / 171 | 46 / 61 | 345 / 528 | 81 / 138 |
+| dobehnutie 5 dní, súčet všetkých updatov | 106 / 171 | 243 / 312 | 345 / 528 | 710 / 911 |
+| `relayHello` | 24 / 51 | 4,3 / 8,2 | 52 / 92 | 8,2 / 17 |
+| `relayCommit` | 27 / 58 | 8,9 / 17 | 64 / 110 | 20 / 42 |
+| denník, stránka bossov (prefix `boss.`) | 46 / 106 | 0,0 / 0,2 | 51 / 132 | 0,1 / 0,2 |
+| denník, prefix `faction.` | 12 / 41 | 1,6 / 7,2 | 37 / 110 | 5,0 / 26 |
+
+- Počet updatov na deň po rezoch: 6 pri 30, 20 pri 100 staniciach (obeh slučky 100 ms, teda asi 0,6 s a 2 s).
+- Najdlhší update je uloženie dokončeného dňa (`core:flush` a subsystémy). Samostatný profil (100 staníc, 20 zahrievacích dní): uloženie 32-43 ms, všetky rezy pod 12 ms.
+- Súčet práce pri dobehnutí je asi dvojnásobný: po každom dni sa ukladá (predtým raz za celé okno). Je to cena za obnovu po páde.
+- Overenie zhody: celé zapojenie hosta so všetkými subsystémami (12 staníc 25 dní a 30 staníc 20 dní, plus dobehnutie), rezané a synchrónne dajú rovnaké mod storage aj stavy staníc (okrem hodín), bez chýb v logu.

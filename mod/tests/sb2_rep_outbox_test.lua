@@ -19,6 +19,7 @@ local function newBox()
       if mode == "raise" then error("boom") end
       if mode == "nobinding" then return nil end
       if mode == "lost" then return promise(false) end
+      if mode == "busy" then return promise(true, { ok = false, reason = "busy" }) end
       if mode == "disabled" then return promise(true, { ok = false, reason = "disabled" }) end
       return promise(true, { ok = true, result = "accepted" })
     end })
@@ -85,5 +86,17 @@ t.check(queued() == 0 and #logs == 1, "engine without the binding: nothing queue
 mode = "lost"
 for i = 1, outbox.MAX_PENDING + 3 do box:add(msg("f" .. i)) end
 t.check(queued() == outbox.MAX_PENDING, "queue is bounded")
+
+do -- "busy" (host pocita ekonomicky den): report caka a neminie pokus
+  props.delete(outbox.PROPERTY)
+  box, mode, sent = newBox(), "busy", {}
+  box:add(msg("busy1"))
+  for _ = 1, outbox.MAX_ATTEMPTS + 3 do box:update(S); box:update(1) end
+  t.check(queued() == 1, "busy replies never drop the report")
+  mode = "ok"
+  box:update(S)
+  box:update(1)
+  t.check(queued() == 0, "the report is delivered once the host is free")
+end
 
 t.finish()

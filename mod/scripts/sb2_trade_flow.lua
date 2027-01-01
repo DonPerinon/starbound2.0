@@ -607,7 +607,7 @@ local function _createConvoy(universe, route, day, ctx)
   universe.trade_flows[#universe.trade_flows + 1] = convoy
   -- riziko sa zmrazi pri odchode (convoy-escort 3.1); prichod rizikoveho konvoja zapise az vyhodnotenie
   if sb2_convoy_risk.active(ctx.risk_cfg) then
-    local ok, risk = pcall(sb2_convoy_risk.assess, universe, convoy, day, ctx, true)
+    local ok, risk = sb2_budget.pcall(sb2_convoy_risk.assess, universe, convoy, day, ctx, true)
     if not ok then
       _log(ctx, "error: convoy risk failed on day " .. day .. " for " .. convoy.id .. ": " .. tostring(risk))
     elseif risk then
@@ -669,7 +669,7 @@ function sb2_trade_flow.resolveArrivals(universe, day, ctx)
     local done = false
     if active and ctx.forecast ~= nil then
       -- predpoved (docs/galactic-almanac.md 3.2): ziadny hod; konvoj "dorazi" a riziko sa iba zaznamena
-      local ok, p, by = pcall(sb2_convoy_risk.odds, universe, c, c.arrive_day, ctx)
+      local ok, p, by = sb2_budget.pcall(sb2_convoy_risk.odds, universe, c, c.arrive_day, ctx)
       if ok and p > 0 then
         local u = ctx.forecast.uncertain
         u[#u + 1] = { convoy_id = c.id, day = c.arrive_day, p = p, src = by and by.k or nil,
@@ -681,7 +681,7 @@ function sb2_trade_flow.resolveArrivals(universe, day, ctx)
         logged_off = true
       end
     else
-      local ok, err = pcall(function()
+      local ok, err = sb2_budget.pcall(function()
         local hit, p, by = sb2_convoy_risk.evaluate(universe, c, c.arrive_day, ctx)
         if p < c.risk.p then c.risk.now = p end
         -- denny strop strat: nad nim konvoj dorazi

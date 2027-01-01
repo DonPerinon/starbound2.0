@@ -47,7 +47,7 @@ local CONFIG_FIELDS = {
   food_availability_divisor = 0.0001, faction_event_retention_days = 0,
   max_hook_events_per_day = 1, max_hook_inbox_per_station = 1,
   max_inbox_total = 1, max_clock_step_seconds = 0.0001, host_update_delta = 1,
-  day_slice_budget_ms = 0.0001, delivered_ids_max = 1, outbound_max_neighbors = 0,
+  day_slice_budget_ms = 0.0001, catchup_step_seconds = 0.0001, delivered_ids_max = 1, outbound_max_neighbors = 0,
 }
 
 -- Internal
@@ -294,14 +294,20 @@ end
 -- Vrati { ran = pocet odsimulovanych dni, skipped = pocet preskocenych, reason = nil|"already_done"|"clock_backwards",
 --         convoys = nove konvoje, actions = FIS akcie posledneho dna,
 --         inbox_dropped = eventy zahodene globalnym stropom inboxov (aj v universe.inbox_dropped),
---         arrivals / departures / active_convoys / inbox_total = suhrn konvojov k cielovemu dnu (M7) }.
-function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
+--         arrivals / departures / active_convoys / inbox_total = suhrn konvojov k cielovemu dnu (M7),
+--         day = posledny odsimulovany den, pending = dni okna, ktore este ostavaju }.
+-- opts = { max_days = n } (volitelne): odsimuluje najviac n dni okna a economy_last_day nastavi na posledny
+-- z nich; dalsie volanie s rovnakym cielom pokracuje (host: jeden den na jeden beh).
+function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, opts)
   sb2_economy_day.validateContext(ctx)
   sb2_util.require(type(target_day) == "number" and target_day == math.floor(target_day),
     "universeDay: target_day must be an integer")
   _ensureUniverse(universe)
   sb2_faction_state.validate(faction_state)
-  local result = { ran = 0, skipped = 0, convoys = 0, actions = {}, inbox_dropped = 0 }
+  local max_days = opts ~= nil and opts.max_days or nil
+  sb2_util.require(max_days == nil or (type(max_days) == "number" and max_days >= 1 and max_days == math.floor(max_days)),
+    "universeDay: max_days must be an integer >= 1")
+  local result = { ran = 0, skipped = 0, convoys = 0, actions = {}, inbox_dropped = 0, pending = 0 }
   local last = universe.economy_last_day
   if last ~= nil and target_day <= last then
     result.reason = (target_day == last) and "already_done" or "clock_backwards"
@@ -321,7 +327,9 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
   local tfctx = _tfCtx(ctx, faction_state)
   tfctx.add_hook_event = function(station_id, ev) sb2_economy_day.addHookEvent(universe, station_id, ev, ctx) end
   result.lost = 0
-  for d = first, target_day do
+  local stop_day = target_day
+  if max_days ~= nil then stop_day = math.min(target_day, first + max_days - 1) end
+  for d = first, stop_day do
     local made, delayed, lost = sb2_trade_flow.scheduleDay(universe, d, tfctx)
     result.convoys = result.convoys + #made
     result.lost = result.lost + #lost
@@ -332,17 +340,19 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     local fctx = _factionContext(universe, faction_state, d, ctx)
     -- (2) bounty efekty pred FIS (iba pocita CO sa ma stat, faction_state meni vyhradne FIS); chyba bounty ekonomiku nezastavi
     local external = nil
+    -- kazdy hook zacina cerstvy rez (hook je nedelitelny); tienovy krok bez hookov nereze navyse
+    if ctx.bounty or ctx.contracts or ctx.power then sb2_budget.cut() end
     if ctx.bounty ~= nil then
-      local bok, bres = pcall(ctx.bounty.beforeFaction, ctx.bounty, d, universe, faction_state)
+      local bok, bres = sb2_budget.pcall(ctx.bounty.beforeFaction, ctx.bounty, d, universe, faction_state)
       if bok then external = bres else _log(ctx, "error: bounty effects step failed on day " .. d .. ": " .. tostring(bres)) end
     end
     if ctx.contracts ~= nil then
-      local cok, cres = pcall(ctx.contracts.beforeFaction, ctx.contracts, d, universe, faction_state)
+      local cok, cres = sb2_budget.pcall(ctx.contracts.beforeFaction, ctx.contracts, d, universe, faction_state)
       if cok then external = _mergeExternal(external, cres)
       else _log(ctx, "error: contract effects step failed on day " .. d .. ": " .. tostring(cres)) end
     end
     if ctx.power ~= nil then
-      local pok, pres = pcall(ctx.power.beforeFaction, ctx.power, d, universe, faction_state)
+      local pok, pres = sb2_budget.pcall(ctx.power.beforeFaction, ctx.power, d, universe, faction_state)
       if pok then external = _mergeExternal(external, pres)
       else _log(ctx, "error: player power step (before factions) failed on day " .. d .. ": " .. tostring(pres)) end
     end
@@ -350,16 +360,17 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
+    if ctx.power then sb2_budget.cut() end
     -- (3b) mocnost: prevzatie/strata, uroven, prijem; pred zmluvami (tie uz vidia nove vlastnictvo)
     if ctx.power ~= nil then
-      local pok, perr = pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state)
+      local pok, perr = sb2_budget.pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state)
       if not pok then _log(ctx, "error: player power step failed on day " .. d .. ": " .. tostring(perr)) end
     end
     -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)
     if ctx.bounty ~= nil then
-      local aok, ares = pcall(ctx.bounty.afterFaction, ctx.bounty, d, universe, faction_state, applied)
+      local aok, ares = sb2_budget.pcall(ctx.bounty.afterFaction, ctx.bounty, d, universe, faction_state, applied)
       if aok then
-        local rok, rerr = pcall(_routeHookEvents, universe, ares, ctx)
+        local rok, rerr = sb2_budget.pcall(_routeHookEvents, universe, ares, ctx)
         if not rok then _log(ctx, "error: bounty price events not routed on day " .. d .. ": " .. tostring(rerr)) end
       else
         _log(ctx, "error: bounty contracts step failed on day " .. d .. ": " .. tostring(ares))
@@ -367,24 +378,25 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
     end
     -- (5) zmluvy na dodavky: za FIS a bounty; nove zmluvy iba v poslednom dni okna
     if ctx.contracts ~= nil then
-      local cok, cres = pcall(ctx.contracts.afterFaction, ctx.contracts, d, universe, faction_state, applied,
+      local cok, cres = sb2_budget.pcall(ctx.contracts.afterFaction, ctx.contracts, d, universe, faction_state, applied,
         { last = d == target_day })
       if not cok then _log(ctx, "error: contract step failed on day " .. d .. ": " .. tostring(cres)) end
     end
     -- (6) reputacia: za zmluvami a bounty (cita uzavrete zmluvy, frontu a mier z akcii); chyba ekonomiku nezastavi
     if ctx.reputation ~= nil then
-      local rok, rerr = pcall(ctx.reputation.afterFaction, ctx.reputation, d, universe, faction_state, applied, result.actions)
+      local rok, rerr = sb2_budget.pcall(ctx.reputation.afterFaction, ctx.reputation, d, universe, faction_state, applied, result.actions)
       if not rok then _log(ctx, "error: reputation step failed on day " .. d .. ": " .. tostring(rerr)) end
     end
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
     end
+    if ctx.event_sink then sb2_budget.cut() end
     -- Event Log: akcie KAZDEHO simulovaneho dna (nie iba posledneho); chyba sinku nezastavi ekonomiku
     if ctx.event_sink then
       local info = { day = d, actions = result.actions, faction_state = faction_state, universe = universe,
         first_event_seq = first_event_seq, convoys = made, delayed = delayed, lost = lost }
       if d == first and result.skipped > 0 then info.skipped = { from = last + 1, to = first - 1 } end
-      local sok, serr = pcall(ctx.event_sink, info)
+      local sok, serr = sb2_budget.pcall(ctx.event_sink, info)
       if not sok then _log(ctx, "error: event sink failed on day " .. d .. ": " .. tostring(serr)) end
     end
     -- globalny strop inboxov (m4 doc 2.2): jednou za den, zahodene sa pocitaju a loguju
@@ -393,11 +405,12 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx)
       + sb2_trade_flow.enforceInboxCap(universe, ctx.day_cfg.max_inbox_total, { log = ctx.log, day = d })
     result.ran = result.ran + 1
   end
-  universe.economy_last_day = target_day
-  universe.current_day = target_day
-  universe.trade_flow_last_day = target_day
+  universe.economy_last_day = stop_day
+  universe.current_day = stop_day
+  universe.trade_flow_last_day = stop_day
+  result.day, result.pending = stop_day, target_day - stop_day
   -- suhrn konvojov pre jednoriadkovy log dna (M7): arriving = prave dnes, active = este na ceste
-  local sum = sb2_trade_flow.summary(universe, target_day)
+  local sum = sb2_trade_flow.summary(universe, stop_day)
   result.arrivals, result.departures, result.active_convoys = sum.arriving, sum.departing, sum.active
   result.inbox_total = sb2_trade_flow.inboxTotal(universe)
   return result
@@ -789,24 +802,31 @@ local function _clockCfg(ctx)
 end
 
 -- Public API (stable)
--- Host krok nad odohranym casom (m4 doc 2.0.3): pripocita `dt` sekund do
--- universe.clock_seconds (clamp, viz sb2_economy_clock.advance) a ak nastal novy
--- ekonomicky den, spusti universeDay. Vola sa z update hosta (~raz za sekundu);
--- v ten isty den je to len par operacii. Vrati result z universeDay (alebo no-op
--- result s reason "already_done") + result.clock = { day, seconds, applied, reason }.
--- Ukladanie (iba ak result.ran > 0) a dirty flagy robi caller.
-function sb2_economy_day.playedStep(universe, faction_state, dt, ctx)
+-- Posunie hodiny o `dt` (clamp) a povie, ci je co simulovat. Vrati clock, due.
+function sb2_economy_day.advanceClock(universe, dt, ctx)
   sb2_economy_day.validateContext(ctx)
   _ensureUniverse(universe)
   local clock = sb2_economy_clock.advance(universe, dt, _clockCfg(ctx))
   if clock.reason ~= nil then
     _log(ctx, "warning: clock dt " .. tostring(dt) .. " " .. clock.reason .. ", applied " .. clock.applied)
   end
+  return clock, universe.economy_last_day == nil or clock.day ~= universe.economy_last_day
+end
+
+-- Public API (stable)
+-- Host krok nad odohranym casom (m4 doc 2.0.3): pripocita `dt` sekund do
+-- universe.clock_seconds (clamp, viz sb2_economy_clock.advance) a ak nastal novy
+-- ekonomicky den, spusti universeDay. Vola sa z update hosta (~raz za sekundu);
+-- v ten isty den je to len par operacii. Vrati result z universeDay (alebo no-op
+-- result s reason "already_done") + result.clock = { day, seconds, applied, reason }.
+-- Ukladanie (iba ak result.ran > 0) a dirty flagy robi caller.
+function sb2_economy_day.playedStep(universe, faction_state, dt, ctx, opts)
+  local clock, due = sb2_economy_day.advanceClock(universe, dt, ctx)
   local result
-  if universe.economy_last_day ~= nil and clock.day == universe.economy_last_day then
-    result = { ran = 0, skipped = 0, convoys = 0, actions = {}, inbox_dropped = 0, reason = "already_done" }
+  if not due then
+    result = { ran = 0, skipped = 0, convoys = 0, actions = {}, inbox_dropped = 0, pending = 0, reason = "already_done" }
   else
-    result = sb2_economy_day.universeDay(universe, faction_state, clock.day, ctx)
+    result = sb2_economy_day.universeDay(universe, faction_state, clock.day, ctx, opts)
   end
   result.clock = clock
   return result

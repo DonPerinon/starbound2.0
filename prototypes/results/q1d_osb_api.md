@@ -52,6 +52,11 @@ Dôsledky pre `sb2_storage` (pre zadanie 02):
    (prvý beh Q1d zlyhal presne takto). To isté platí pre `xpcall`, `coroutine.wrap(root.x)` a podobne.
    Kandidát na opravu vo forku: preskočiť C rámce pri hľadaní volajúceho (zapísať do `docs/engine-fork.md`).
 
+7. **Nevolať binding z coroutine.** `debugInfo` číta zásobník hlavného vlákna (`m_state`), nie bežiacej
+   coroutine, takže volanie sa pripíše modu skriptu, ktorý coroutine obnovil (zistené zo zdrojov forku,
+   2027-01-01). `sb2_storage` také volanie odmietne; dlhá práca v reze si volania mimo coroutine pýta cez
+   `sb2_budget.pcall`. Kandidát na opravu vo forku spolu s bodom 6.
+
 ## 2. Ďalšie OSB API zo zadania
 
 | API | Podpis / tvar | Poznámka |

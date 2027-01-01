@@ -67,7 +67,7 @@ end
 
 -- whole day update, no instrumentation
 for _, gc in ipairs({ "stop", "run" }) do
-  B.measure("day", "host update on a new day (whole)", days, B.tick, { gc = gc, prepare = function(i)
+  B.measureDay("day", "host update on a new day", days, nil, { gc = gc, prepare = function(i)
     visitThird(i)
     B.nextDay(1)
   end })
@@ -83,7 +83,7 @@ do
     for k in pairs(acc) do acc[k] = 0 end
     collectgarbage("collect")
     collectgarbage("stop")
-    B.tick()
+    B.tickDay()
     collectgarbage("restart")
     for _, label in ipairs(order) do
       samples[label] = samples[label] or {}
@@ -94,9 +94,9 @@ do
   for _, label in ipairs(order) do B.add("phase", label, "stop", samples[label]) end
 end
 
-B.measure("day", "catch-up: 5 days in one update", N >= 100 and 5 or 10, B.tick, { prepare = function() B.nextDay(5) end })
-B.measure("day", "catch-up: 100 days away (window 5)", 4, B.tick, { prepare = function() B.nextDay(100) end })
-B.measure("day", "admin advance day (/sb2 day)", days, function()
+B.measureDay("day", "catch-up: 5 days", N >= 100 and 5 or 10, nil, { prepare = function() B.nextDay(5) end })
+B.measureDay("day", "catch-up: 100 days away (window 5)", 4, nil, { prepare = function() B.nextDay(100) end })
+B.measureDay("day", "admin advance day (/sb2 day)", days, function()
   assert(B.send("advanceDay", { uuids = { B.players[1].uuid } }).ok)
 end, { gc = "run" })
 
@@ -150,6 +150,7 @@ msg("getFactions", "factions", {})
 msg("register (known station)", "register", { station_id = sid, info = {} })
 msg("eventLog first page (limit 40)", "eventLog", { limit = 40 })
 msg("eventLog boss page (prefix)", "eventLog", { prefix = "boss.", limit = 100 })
+msg("eventLog faction page (prefix)", "eventLog", { prefix = "faction.", limit = 100 })
 msg("contracts list", "contracts", { uuid = B.players[1].uuid })
 msg("reputation view", "reputation", {})
 msg("repTrade (player trade)", "repTrade", function(i)
@@ -178,7 +179,7 @@ do
   local parts = { {}, {}, {}, {} }
   local total = math.max(8, math.floor((N >= 100 and 60 or 40) * BENCH_SCALE))
   for i = 1, total do
-    if (i - 1) % N == 0 then B.nextDay(1); B.tick() end
+    if (i - 1) % N == 0 then B.nextDay(1); B.tickDay() end
     local s = B.station_ids[(i % N) + 1]
     local env = B.agentEnv(s)
     collectgarbage("collect")
