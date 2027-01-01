@@ -124,6 +124,9 @@ function sb2_fleet_view.previewText(T, pv)
   if #src > 0 then lines[#lines + 1] = T("fleet.odds.sources", table.concat(src, ", ")) end
   lines[#lines + 1] = T("fleet.odds.time", pv.travel or 0, pv.start_day or "?", pv.end_day or "-", pv.upkeep or 0)
   if pv.war then lines[#lines + 1] = "^red;" .. T("fleet.odds.war", T("faction." .. tostring(pv.faction))) .. "^reset;" end
+  if pv.war and (pv.betray == "pact" or pv.betray == "alliance") then
+    lines[#lines + 1] = "^red;" .. T("fleet.odds.betray." .. pv.betray, T("faction." .. tostring(pv.faction))) .. "^reset;"
+  end
   return table.concat(lines, "\n")
 end
 
@@ -138,7 +141,14 @@ function sb2_fleet_view.errorText(T, r)
   if why == "too_damaged" then return T("fleet.error.too_damaged", tostring(r.ship), r.cond or 0) end
   if why == "ship_busy" then return T("fleet.error.ship_busy", tostring(r.ship or "")) end
   if why == "blockade_cap" then return T("fleet.error.blockade_cap", r.max or 0) end
-  if why == "confirm_war" then return T("fleet.error.confirm_war", T("faction." .. tostring(r.faction))) end
+  if why == "confirm_war" then
+    local text = T("fleet.error.confirm_war", T("faction." .. tostring(r.faction)))
+    if r.betray == "pact" or r.betray == "alliance" then
+      text = text .. " " .. T("fleet.odds.betray." .. r.betray, T("faction." .. tostring(r.faction)))
+    end
+    return text
+  end
+  if why == "truce" then return T("fleet.error.truce", T("faction." .. tostring(r.faction)), r.until_day or "?") end
   return T("fleet.error." .. why)
 end
 
