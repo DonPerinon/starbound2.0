@@ -497,3 +497,95 @@ Otvorené voľby z korektúry PR #72 (zvyšné priečinky objektov: ship, wired,
   **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #73 **Návrh (2027-01-01) — oprava:** „arašídové máslo“ — spisovné (5 textov vrátane Kevinovho kódexu), „burákové“ je hovorové; zmeniť názov pasce a 3 zladené popisy; dotkne sa ~4 textov.
   **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty.
+
+## Voľby z korektúr dávok 5–8, Arcany a Elithian (2027-01-01)
+
+Otvorené, nič nie je aplikované. Stačí napísať „prijmi odporúčania“ (všetky 74–105), „prijmi
+bezpečné“, alebo čísla, ktoré chceš inak. Počty sú zo štyroch tabuliek (`fu`, `vanilla`, `arcana`,
+`elithian`) po korektúre (Python, regex nad `en` / `cs`); pri nárečí a gramatike sú orientačné.
+Skupiny: **bezpečné** = jasné zjednotenie alebo oprava, **vkus** = rozhoduje autor, **v hre** =
+treba vidieť v hre.
+
+| # | Téma | Návrh | Skupina | Dotkne sa ~ |
+|---|---|---|---|---|
+| 74 | Light Frame | „Lehký rám (N)“ | bezpečné | 4 |
+| 75 | Názov augmentu vs. názov predmetu (aj slovosled „imunita“) | jeden tvar, „Imunita / Odolnost vůči…“ | bezpečné | 19 |
+| 76 | Wort | Mladina | bezpečné | 1 |
+| 77 | Electrified (štítok stavu) | Elektrizace | bezpečné | 3 |
+| 78 | Tech Card | karta techu | bezpečné | 13 |
+| 79 | Hunger Drain | úbytek sytosti | bezpečné | 14 |
+| 80 | Názvy včiel | typ po anglicky podľa glosára | vkus | 50+ |
+| 81 | `<item>` v dialógoch úloh | vety bez rodovej zhody | v hre | 47 |
+| 82 | Floran: infinitív vs. časovanie | časovať („Floran má“) | vkus | 240 |
+| 83 | Floran: sykot v slove bez „s“ | nechať vypadnúť, nič nepridávať | vkus | 5 |
+| 84 | Floran „stab“ | bodat; kde treba sykot, „ssspíchat“ | vkus | 65 |
+| 85 | Glitch Bewildered | Zmateně | bezpečné | 1 |
+| 86 | Glitch Impressed | Ohromeně | bezpečné | 25 |
+| 87 | Glitch Jealous | Žárlivě | bezpečné | 2 |
+| 88 | Glitch Interested | Se zájmem (Intrigued = Zaujatě) | vkus | 137 |
+| 89 | Glitch Informed | Informovaně | bezpečné | 23 |
+| 90 | Officer | do glosára podľa kontextu | bezpečné | 0 |
+| 91 | Thorn Fruit | Trnoplod | bezpečné | 1 |
+| 92 | The Daily Peel | Denní slupka | bezpečné | 2 |
+| 93 | Status Pod Storage Unit | Sklad stavových modulů | bezpečné | 4 |
+| 94 | Foraging Table | Sběrný stůl (ako názov predmetu) | bezpečné | 10 |
+| 95 | Burn spray | Sprej proti popáleninám (ako názov predmetu) | bezpečné | 2 |
+| 96 | Blast Door | pancéřové dveře | bezpečné | 126 |
+| 97 | Pathfinder vs. Stalker | Pathfinder = Stezkař | vkus | 22 |
+| 98 | Bolter | Bolter | bezpečné | 1 |
+| 99 | Sandcrawler, Sandspitter | písečný lezec, písečný plivač | bezpečné | 19 |
+| 100 | Pet Healer | léčebna mazlíčků | vkus | 5 |
+| 101 | Scavenger | šrotař; „mrchožrout“ iba o zvieratách | vkus | 22 |
+| 102 | Marauder vs. Raider | Marauder = plenitel | vkus | 4 |
+| 103 | Vanguard: výstavné zbrane | „… Vanguard“ ako zbraň | vkus | 5 |
+| 104 | Horizon | Horizon všade, skloňovať | vkus | 60 |
+| 105 | Timeless planets | nadčasové planety | bezpečné | 1 |
+
+- #74 **Light Frame** (bezpečné). Dnes „Světelný rám (25/50/75/100)“ (4), `mechmasscancel*.item|/shortdescription`. Predmet ruší hmotnosť mecha, „Light“ je teda ľahký, nie svetlo.
+  **Návrh (2027-01-01):** „Lehký rám (N)“. Iná možnosť: „Odlehčený rám“.
+- #75 **Názvy augmentov** (bezpečné). To isté EN má v `augment/displayName` a v `shortdescription` dva preklady (19 augmentov v `items/augments`). Príklady: Aether Immunity „Imunita vůči Aetheru“ / „Aetherová imunita“ (`environment/aether.augment`); Fire Resist I „Ohnivá odolnost I“ / „Odolnost proti ohni I“; Charm Necklace „Kouzelný“ / „Okouzlující náhrdelník“; Repulsor Field I–III „Odpudivé“ / „Repulzní pole“. Imunity so slovosledom „Imunita vůči X“ sú inak jednotné.
+  **Návrh (2027-01-01):** oba názvy rovnaké. Imunita a odolnosť v tvare „Imunita vůči X“ / „Odolnost proti X“ (glosár). Ostatné: Štít proti bio-slizu, Štít proti duchům, Skrotální ničitel, 8bitový power-up, Plachtění, Jednotka berserkra, Odpudivé pole, Kadence, Protijedová bariéra, Kluexovo kolo, Kouzelný náhrdelník, Speciál z blešího trhu, Rosolovitá hrouda.
+- #76 **Wort** (bezpečné). `starbooze/wort.item|/shortdescription` je „Wort“ (1), jeho popis a Dark Wort hovoria „mladina“ (7).
+  **Návrh (2027-01-01):** „Mladina“.
+- #77 **Electrified** (bezpečné). Štítok stavu „Zelektrizování“ (3: `electrified`, `slimeleech`, `strongelectrified`.statuseffect), popisy zbraní a zbroje „elektrizace / elektrizaci“ (50).
+  **Návrh (2027-01-01):** štítok „Elektrizace“. Iná možnosť: všade opisne „zásah elektřinou“ (~55).
+- #78 **Tech Card** (bezpečné). „tech karta“ (10, `techlabhologram.object`, Arcana „Tech karta“ v názvoch), „Techkarta / techkarty“ (3, `techcard.item|/shortdescription`), „karta techu / karty techů“ (2, `techcard.item|/description`, `techupgradegui`).
+  **Návrh (2027-01-01):** „karta techu“ (mn. č. karty techů), rovnaký vzor ako tablet techů (#42). Iná možnosť: „tech karta“.
+- #79 **Hunger Drain** (bezpečné). „Úbytek hladu“ (12, set bonusy, napr. `cannoneer.chest`), „úbytek sytosti“ (5, `genesiberry`, `fudietpill`), „hlad“ (2, `feedpackneg`, `genesifeed`). „Úbytek hladu“ znamená, že hlad slabne, teda opak.
+  **Návrh (2027-01-01):** „úbytek sytosti“.
+- #80 **Názvy včiel** (vkus). Aspoň 21 typov má pre ten istý druh anglický aj český tvar: „Řemeslná královna“ a „Řemeslný trubec“ vedľa „Mladá královna Artisan“ a „Včela Artisan“ (`bees/bees/artisan_*.item`), podobne Bumblebee, Carpenter, Harlequin, Mason, Stellar. Popisy tých istých predmetov majú „Královna Artisan“. Glosár (T1, T2) hovorí, že typ ostáva anglicky, výnimka Honey.
+  **Návrh (2027-01-01):** podľa glosára „Královna / Trubec / Včela / Mladá královna <Typ>“ pre typy, ktoré majú kráľovnú; samostatné české včely bez kráľovnej (Lesní, Měsíční…) ostávajú. Iná možnosť: preložiť všetko vrátane mladých kráľovien a upraviť glosár.
+- #81 **`<item>`** (v hre). Hra dosadí predmet ľubovoľného rodu, ale vety majú zhodu v strednom („Tady je <item>, které“) alebo mužskom rode („můj <item>… ho“), 47 z 90 textov `dialog/quest.config` a podobných.
+  **Návrh (2027-01-01):** prepísať bez zhody („Tady máš: <item>.“, „předmět <item>, který…“) a pozrieť v hre, či to znie prirodzene. Iná možnosť: nechať.
+- #82 **Floran: slovesá** (vkus). EN „Floran like…“ je raz infinitív („Floran rád počítat“, `rainbowwoodtable`), raz časovanie („Floran má rád“, `astralwood`). Orientačne ~240 viet s infinitívom (z toho ~215 vanilla) proti ~1100 časovaným; mieša sa aj v rámci jedného NPC.
+  **Návrh (2027-01-01):** časovať v 3. osobe ako v glosári („Floran chce“); lámanosť nesie sykot. Iná možnosť: infinitív všade (~1100 zmien).
+- #83 **Floran: sykot** (vkus). Keď české slovo nemá „s“, sykot raz vypadne (väčšina), raz je prilepený („prknasss“, ~680), raz pridaný zvlášť (`, sss` 121, ` sss` 82). K tomu „Floranyss / Floranůss“ s dvoma s (5, `dialog/converse.config`, floran/hylotl).
+  **Návrh (2027-01-01):** hotové nechať, nové „sss“ nepridávať; zjednotiť iba „Floranysss / Floranůsss“ na tri s. Iná možnosť: prejsť všetko na jeden spôsob (~900).
+- #84 **Floran „stab“** (vkus). „bodat / bodnout“ (~150), „sssekat“ (65 textov so „stab“, časť má v EN aj „cut / slash“, napr. `avianchef`), „píchat / spíchat“ (4, `combat.config` „Čas ssspíchat!“).
+  **Návrh (2027-01-01):** „bodat“; kde je sykot pointou, „ssspíchat“; „sekat“ iba pre cut / slash. Iná možnosť: nechať „sssekat“ kvôli zvuku.
+- #85 **Bewildered** (bezpečné). „Zmateně.“ 11, „Zaraženě.“ 1 (`sloppycabinet`). **Návrh:** Zmateně.
+- #86 **Impressed** (bezpečné). „Ohromeně.“ 272, „Uznale.“ 16, „Zaujatě.“ 6 (`apexcomfychair`), „S obdivem.“ 2, „S uznáním.“ 1. **Návrh:** Ohromeně.
+- #87 **Jealous** (bezpečné). „Žárlivě.“ 10, „Závistivě.“ 2 (`apexcooldoorshoot`). „Envious“ je 22× „Závistivě“. **Návrh:** Jealous = Žárlivě, Envious = Závistivě.
+- #88 **Interested** (vkus). „Zaujatě.“ 109, „Se zájmem.“ 7; „Intrigued“ tiež „Zaujatě.“ 117 a „Zaintrigovaně.“ 28. „Zaujatě“ sa dá čítať aj ako „predpojato“.
+  **Návrh (2027-01-01):** Interested = „Se zájmem“ (výnimka z pravidla o príslovke), Intrigued = „Zaujatě“ (~109 + 28). Iná možnosť: nechať „Zaujatě“ pre Interested (7 zmien).
+- #89 **Informed** (bezpečné). „Informovaně.“ 79, „Poučeně.“ 23 (vanilla 10, Elithian 12, Arcana 1). Tretí tvar „Informativně.“ patrí k EN „Informative.“ a je v poriadku. **Návrh:** Informovaně.
+- #90 **Officer** (bezpečné). „důstojník“ 48, „strážník“ 5 (`bounty.config`), „policista“ 5 (Arcana, Exousia). Každý sedí kontextu. **Návrh:** glosár: hodnosť = důstojník, polícia = policista / strážník (oslovenie); tabuľky bez zmeny.
+- #91 **Thorn Fruit** (bezpečné). „Trnoplod“ (`thornfruit.consumable`, dialóg), „Koš trnitých plodů“ (1, `thornfruitbasket.object|/shortdescription`). Opisné „trnité plody“ v popisoch sedí na EN „thorny fruits“. **Návrh:** „Koš trnoplodů“, Trnoplod do tabuľky plodín.
+- #92 **The Daily Peel** (bezpečné). „Denní Peel“ (2, `apexhistory2`, `apexhistory8`), „Denní slupka“ (1, `converse.config|/converse/apex/apex/12`). **Návrh:** „Denní slupka“ (priehľadná hračka, banánová šupka).
+- #93 **Status Pod** (bezpečné). Objekt je „Stavový modul“ (vanilla aj FU), ale „Status Pod Storage Unit“ je „Sklad stázových modulů“ a v popisoch „stázové moduly“ (4, `protectoratestorage1/2`). **Návrh:** „stavových modulů“. Iná možnosť: je to zámer (stázové kapsuly posádky) a nechať.
+- #94 **Foraging Table** (bezpečné). Názov objektu vanilla „Sběrný stůl“ (4), FU questy a výskum „sběračský stůl“ (10). **Návrh:** „sběrný stůl“, aby text sedel s predmetom.
+- #95 **Burn spray** (bezpečné). Predmet „Sprej proti popáleninám“, `arenaadvisor3` „proti popálení“, `floranarena3` „proti hoření“. **Návrh:** všade názov predmetu. Iná možnosť: premenovať predmet na „Sprej proti hoření“ (3).
+- #96 **Blast Door** (bezpečné). Názvy „Pancéřové dveře“ (~33), popisy Elithian „protiexplozní dveře“ (124), FU apex „Ochranné dveře“ (`apexcooldoorshoot`), Skath „protivýbuchová vrata“ (1). **Návrh:** „pancéřové dveře“ všade. Iná možnosť: „protiexplozní“ všade (~35).
+- #97 **Pathfinder / Stalker** (vkus). Oboje „Stopař“: Pathfinder (Elithian, postava festivalu, 22), Stalker (Elithian a FU zbroj a zbrane, 22). Vanilla zbroj Pathfinder je „stezkář“ (4). **Návrh:** Pathfinder = „Stezkař / stezkař“ (zjednotiť aj dĺžku s vanillou), Stalker ostáva „Stopař“. Iná možnosť: Pathfinder = „Průkopník“.
+- #98 **Bolter** (bezpečné). „Bolter“ v názvoch (5, `trink-rags`, `allianceblackmarket`), „Závora“ v dialógu (1, `allianceoutpost|/converse/aegi/generic/55`). **Návrh:** Bolter.
+- #99 **Sandcrawler, Sandspitter** (bezpečné). Po anglicky v názve príšery, figúrke, vajci a bestiári (19, `largesandcrawler.monstertype`), „písečný lezec / plivač“ v mäse, maskách a popisoch (~30). **Návrh:** preložiť všade (priehľadné zloženiny). Iná možnosť: anglické mená druhov všade.
+- #100 **Pet Healer** (vkus). „Léčitel mazlíčků“ (4: Akris, Alliance, Avikan, FU automatický), vanilla „Léčebná stanice pro mazlíčky“ (Pet Healing Station). Stroj nie je osoba. **Návrh:** Pet Healer = „Léčebna mazlíčků“, vanilla stanicu nechať.
+- #101 **Scavenger** (vkus). „šrotař“ 29 (Akkimari), „mrchožrout“ 14 (vanilla zbroj T2, Arcana, Elithian), „sběrač (šrotu)“ 8 (Avikan, posádka Arcany). **Návrh:** človek, ktorý zbiera šrot = „šrotař“; „mrchožrout“ iba zviera alebo nadávka. Iná možnosť: nechať podľa rasy.
+- #102 **Marauder / Raider** (vkus). Oboje „nájezdník“, aj vedľa seba v akkimarskej dielni („Nájezdníkova dílna“, „Nájezdníkova pracovní lavice“). **Návrh:** Marauder = „plenitel“ (4 názvy), Raider ostáva „nájezdník“.
+- #103 **Vanguard** (vkus). Zbrane majú „… Vanguard“ podľa glosára (27 názvov aj so zbrojou Avikan), mechy, drony, prapory a konzoly „Předvoje“ (36). Výstavné verzie zbraní (`avikan*display.object`, 5) majú „Předvoje“, hoci zbraň je „Vanguard“. **Návrh:** zmeniť iba tých 5 výstavných; ostatné nechať.
+- #104 **Horizon** (vkus, Arcana). Názvy a kódex „Horizon“ nesklonné (76, „učedník Horizon“, „Flotily The Horizon“), popisy „Horizont / Horizontu“ (56). **Návrh:** frakcia „Horizon“ všade, skloňovať (Horizonu), bez „The“, ako Starstrider; „Event Horizon“ ostáva „Horizont událostí“. Iná možnosť: „Horizont“ všade.
+- #105 **Timeless** (bezpečné, Arcana). „nadčasový“ v názvoch a popisoch (10), „na planetách Timeless“ 1× (`arcana_ore_rawDiathrylium.item|/description`). **Návrh:** „na nadčasových planetách“.
+
+Doplnenie k otvoreným položkám (bez nového čísla):
+- #52 / #66: s Arcanou a Elithian je dnes Observation „Pozorování.“ 240 : „Pozorně.“ 107, Statement „Věcně.“ 115 : „Konstatování.“ 89. Odporúčanie #52 (podstatné mená) platí.
+- B (Avians): dnes „Aviani“ 82, „Avianové“ 48, „Aviáni“ 23, „Aviané“ 7 textov. Vo vanille prevažuje „Aviani“ (53 : 38); „Aviani“ by znamenalo ~80 zmien, „Avianové“ ~110.
