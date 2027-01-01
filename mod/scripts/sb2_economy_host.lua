@@ -48,6 +48,8 @@ local sb2_customs_client = sb2_load("sb2_customs_client")
 local sb2_config = sb2_load("sb2_config")
 local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_fleet_radio = sb2_load("sb2_fleet_radio")
+local sb2_sector_client = sb2_load("sb2_sector_client")
+local sb2_sector_config = sb2_load("sb2_sector_config")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
@@ -64,6 +66,7 @@ local mirror_promise = nil
 local visit_summary = nil -- sb2_visit_summary ("od poslednej navstevy"); iba standby (dennik ma len universe host)
 local customs = nil       -- sb2_customs_client (colna kontrola, iba standby: verdikt dava universe host)
 local fleet_radio = nil   -- sb2_fleet_radio (P2 hlasenia flotily zo zrkadla `fr`, iba standby)
+local sector_watch = nil  -- sb2_sector_client (radio pri vstupe do sektora, docs/named-sectors.md 9.1)
 local boss_outbox, boss_promise = nil, nil  -- reporty o zabitych bossoch -> sb2.universe.bossReport (docs/bosses.md 11.4)
 
 local function log(msg, level)
@@ -258,6 +261,31 @@ local function setupCustoms()
   message.setHandler("sb2.customs.officerKilled", handler(function(args) customs:officerKilled(args) end))
 end
 
+-- Internal: radio sektorov (docs/named-sectors.md 9.1). Chyba configu iba vypne radio.
+local function setupSectors()
+  local scfg = sb2_sector_config.load()
+  if not scfg.enabled then return end
+  sector_watch = sb2_sector_client.new({
+    cfg = scfg, names = sb2_sector_config.loadNames(), log = log,
+    mirror_entry = function(key) return mirror_client ~= nil and mirror_client.entries[key] or nil end,
+    system = function()
+      local ok, sys = pcall(function() return celestial.currentSystem() end)
+      return ok and type(sys) == "table" and sys.location or nil
+    end,
+    request = function(msg, args) return universe.sendServerUniverseMessage(msg, args) end,
+    radio = function(payload) player.radioMessage(payload) end,
+    T = function(key, ...)
+      sb2_i18n.load(sb2_i18n.resolveLanguage(nil))
+      return sb2_i18n.t(key, ...)
+    end,
+    get_property = function(key) local v = player.getProperty(key); return v end,
+    set_property = function(key, value) player.setProperty(key, value) end,
+    player_name = function()
+      local ok, name = pcall(function() return world.entityName(player.id()) end)
+      return ok and name or nil
+    end })
+end
+
 -- Internal
 local function enterStandby(status)
   mode = "standby"
@@ -278,6 +306,11 @@ local function enterStandby(status)
     set_property = function(key, value) player.setProperty(key, value) end })
   fleet_radio = fok and fres or nil
   if not fok then log("[SB2_FLEET] radio disabled: " .. tostring(fres), "error") end
+  local sok, serr = pcall(setupSectors)
+  if not sok then
+    sector_watch = nil
+    log("[SB2_SECTORS] radio disabled: " .. tostring(serr), "error")
+  end
   local cuok, cuerr = pcall(setupCustoms)
   if not cuok then
     customs = nil
@@ -363,6 +396,13 @@ local function standbyStep(dt)
     if not rok then
       fleet_radio = nil
       log("[SB2_FLEET] radio disabled this session: " .. tostring(rerr), "warn")
+    end
+  end
+  if sector_watch ~= nil then
+    local wok, werr = pcall(sector_watch.step, sector_watch, dt)
+    if not wok then
+      sector_watch = nil
+      log("[SB2_SECTORS] radio disabled this session: " .. tostring(werr), "warn")
     end
   end
   if customs ~= nil then

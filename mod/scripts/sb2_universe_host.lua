@@ -65,6 +65,10 @@ local sb2_power_config = sb2_load("sb2_power_config")
 local sb2_assault_host = sb2_load("sb2_assault_host")
 local sb2_almanac_service = sb2_load("sb2_almanac_service")
 local sb2_orbital_host = sb2_load("sb2_orbital_host")
+local sb2_convoy_risk = sb2_load("sb2_convoy_risk")
+local sb2_sector_host = sb2_load("sb2_sector_host")
+local sb2_sector_config = sb2_load("sb2_sector_config")
+local sb2_sector_rules = sb2_load("sb2_sector_rules")
 
 local sb2_universe_host = {}
 
@@ -201,6 +205,10 @@ local function _mirrorExtra(self, core)
   if self.orbital ~= nil then  -- orbitalne udalosti (kluc oe/<id>)
     extra = extra or {}
     for k, v in pairs(self.orbital:mirrorEntries(core.universe.clock_seconds or 0)) do extra[k] = v end
+  end
+  if self.sectors ~= nil then
+    extra = extra or {}
+    for k, v in pairs(self.sectors:mirrorEntries()) do extra[k] = v end
   end
   return extra
 end
@@ -404,6 +412,21 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: orbital events disabled, setup failed: " .. tostring(orbital), "error")
     end
   end
+  -- Galakticke sektory (docs/named-sectors.md S0, S1): po mocnosti (tiery, kvadranty firmy); chyba ich iba vypne
+  core.ctx.sectors, self.sectors = nil, nil
+  if type(self.env.make_sectors) == "function" then
+    local sok, sec = pcall(self.env.make_sectors, function() return self.events and self.events.log or nil end,
+      function() return self.power end)
+    if sok and sec ~= nil then
+      if sec:init(core.universe, core.faction, core:day()) then
+        self.sectors = sec
+        core.ctx.sectors = sec
+        if sec:save() then sb2_storage.flush(self.env.inner) end
+      end
+    elseif not sok then
+      _log(self, "[SB2_UNIVERSE] error: galaxy sectors disabled, setup failed: " .. tostring(sec), "error")
+    end
+  end
   -- Galakticky almanach (docs/galactic-almanac.md): iba citanie, chyba ho iba vypne
   self.almanac = nil
   local aok, almanac = pcall(sb2_almanac_service.new, { log = self.env.log, now = self.env.clock,
@@ -453,6 +476,7 @@ local function _persist(self, saved_before)
     self.orbital:flushEvents()
     power_saved = self.orbital:save() or power_saved
   end
+  power_saved = (self.sectors ~= nil and self.sectors:save()) or power_saved
   if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
     sb2_storage.flush(self.env.inner)
   end
@@ -590,6 +614,7 @@ function UniverseHost:uninit()
     if self.power ~= nil then self.power:save() end
     if self.assault ~= nil then self.assault:save() end
     if self.orbital ~= nil then self.orbital:flushEvents(); self.orbital:save() end
+    if self.sectors ~= nil then self.sectors:save() end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -914,6 +939,35 @@ function UniverseHost:diagAssault(args, T)
 end
 
 -- Public API (stable)
+-- Galakticke sektory (docs/named-sectors.md 11.5). Meno objavitela zo spojenia, ak ho engine pozna.
+function UniverseHost:sectorMessage(name, args, caller_id)
+  if self.state ~= "running" or self.sectors == nil then
+    return { ok = false, error = sb2_sector_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  local core, h = self.core, self.sectors
+  if name == sb2_host_protocol.UMSG.sectorInfo then return h:info(core.universe, core.faction, args) end
+  args = sb2_util.deepCopy(type(args) == "table" and args or {})
+  if type(caller_id) == "number" and type(self.env.uuid_for_client) == "function" then
+    local okc, uuid = pcall(self.env.uuid_for_client, caller_id)
+    if okc and type(uuid) == "string" then args.uuid = uuid end
+  end
+  local r = h:enter(core.universe, core:day(), args)
+  if h:save() then
+    sb2_storage.flush(self.env.inner)
+    self.mirror_dirty = true
+  end
+  return r
+end
+
+-- Public API (stable)
+-- `/sb2 sectors [stats]` (named-sectors.md 9.6). Vrati text odpovede.
+function UniverseHost:diagSectors(args, T)
+  if self.state ~= "running" then return T("diag.error.noHost", tostring(self.state)) end
+  if self.sectors == nil then return T(sb2_sector_host.ERR_UNAVAILABLE) end
+  return self.sectors:command(self.core.universe, args, T)
+end
+
+-- Public API (stable)
 -- Reputacia (docs/faction-reputation.md 8). Bez nej (vypnuta, poskodeny stav) = chyba s i18n klucom.
 function UniverseHost:reputationMessage(name, args)
   local M = sb2_host_protocol.UMSG
@@ -1204,6 +1258,7 @@ function UniverseHost:diag(args)
     if sub == "power" then return self:diagPower(args, T) end
     if sub == "assault" then return self:diagAssault(args, T) end
     if sub == "oe" then return self:diagOrbital(args, T) end
+    if sub == "sectors" then return self:diagSectors(args, T) end
     if sub == "export" then
       if self.state == "running" then _finishDayNow(self, "export") end  -- dennik iba s celymi dnami
       return self:diagExport(T, sb2_i18n.getLanguage())
@@ -1239,7 +1294,7 @@ end
 -- nie je, den najprv dokonci.
 local DAY_READ_ONLY = { status = true, mirrorResync = true, eventLog = true, assaultReport = true,
   orbitalList = true,  -- iba citanie kariet
-  advanceDay = true }  -- overi admina, potom dokonci sam
+  advanceDay = true, sectorInfo = true }  -- advanceDay overi admina, potom dokonci sam
 -- automaticke spravy, ktore odosielatel po { ok = false } zopakuje: nic sa nezmeni
 local DAY_BUSY = { relayHello = true, repTrade = true }
 
@@ -1263,9 +1318,17 @@ function UniverseHost:dispatchMessage(name, args, caller_id)
     if name == M.mirrorResync then return self:mirrorResync(args, caller_id) end
     if name == M.register then
       local r = self.core:registerStation(args)
-      if r.new then sb2_storage.flush(self.env.inner); self.mirror_dirty = true end
+      if r.new then
+        if self.sectors ~= nil then
+          self.sectors:onStation(self.core.universe, self.core.faction, self.core:day())
+          self.sectors:save()
+        end
+        sb2_storage.flush(self.env.inner)
+        self.mirror_dirty = true
+      end
       return r
     end
+    if name == M.sectorEnter or name == M.sectorInfo then return self:sectorMessage(name, args, caller_id) end
     if name == M.eventLog then return self:eventLogReply(args) end
     if name == M.eventLogReset then return self:eventLogReset(args) end
     if name == M.bossReport then return self:bossReport(args) end
@@ -1513,6 +1576,36 @@ local function engineInit()
             local ok2, icfg = pcall(root.itemConfig, name)
             return ok2 and icfg ~= nil
           end })
+      end,
+      make_sectors = function(get_log, get_power)
+        local scfg = sb2_sector_config.load()
+        local function power_state()
+          local p = get_power()
+          return p ~= nil and p.state or nil, p
+        end
+        return sb2_sector_host.new({ inner = inner, cfg = scfg, names = sb2_sector_config.loadNames(),
+          factions = ctx.factions, risk_cfg = sb2_sector_rules.riskConfig(sb2_convoy_risk.loadConfig()),
+          log = engineLog, get_log = get_log,
+          tier_of = function(sid)
+            local st = power_state()
+            return st ~= nil and st.tiers_known and st.tiers_known[sid] or nil
+          end,
+          -- kvadranty firmy su sektory az po S2 (player-power 7.1); mriezkove q_* sa ignoruju
+          company = function()
+            local st, p = power_state()
+            local out = { sectors = {}, name = p and p.company_name or nil }
+            for q in pairs(st and st.quadrants or {}) do
+              if string.sub(q, 1, 3) == "sc_" then out.sectors[q] = true end
+            end
+            return out
+          end,
+          law = function(faction)
+            local ccfg = sb2_contraband.load()
+            local rules = sb2_contraband.listFor(ccfg, faction, {})
+            return { faction = faction, count = #rules }
+          end,
+          neighbour_limits = { neighbour = ctx.factions.thresholds.neighbour_distance,
+            route = ctx.tfcfg.max_route_distance } })
       end,
       make_assault = function(get_log, get_power, get_reputation, get_company)
         local has = function(n) return type(universe[n]) == "function" end

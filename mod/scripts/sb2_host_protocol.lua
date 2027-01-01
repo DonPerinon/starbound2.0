@@ -68,6 +68,8 @@ sb2_host_protocol.UMSG = {
   -- Galakticky almanach (docs/galactic-almanac.md 6.3): almanac { v = 1, station_id } -> { ok, day, horizon, rev,
   -- stale?, convoys, supply, politics, contracts, days, ... } | { ok = false, reason = disabled|computing|
   -- unknown_station|failed|bad_request }
+  sectorEnter = "sb2.universe.sectorEnter", -- named-sectors.md 11.5
+  sectorInfo = "sb2.universe.sectorInfo",
   almanac = "sb2.universe.almanac",
   -- Mocnost hracov (docs/player-power.md 16.8, P0): powerStatus { v, uuid, station_id?, tier? } -> { ok, dormant? | rows, color? };
   -- color = nazov farby firmy (sb2_company.config colors), volitelne: stary klient ho ignoruje a novy bez neho
