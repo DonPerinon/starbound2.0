@@ -66,6 +66,13 @@ local function _engineEnv(cfg)
   local rep_cfg = sb2_rep_config.load()
   return {
     cfg = cfg, items = sb2_content_items.load(), T = T, log = _log,
+    license_mod = sb2_config.load("/configs/sb2_smuggling.config").customs.license_mod,
+    item_text = function(name)
+      local ok, item = pcall(root.itemConfig, name)
+      if ok and type(item) == "table" then return item.config end
+      _log("no item config for " .. tostring(name), "warn")
+      return nil
+    end,
     faction_color = function(f)
       local row = sb2_config.load("/configs/sb2_factions.config").factions[f]
       return row and row.color or nil

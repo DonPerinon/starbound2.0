@@ -31,7 +31,8 @@ local Desk = {}
 Desk.__index = Desk
 
 -- Public API (stable)
--- env = { cfg (sb2_presence), items (sb2_items), T(key, ...), faction_color(f), tier_index(tier) -> int|nil,
+-- env = { cfg (sb2_presence), items (sb2_items), license_mod (customs.license_mod), item_text(name) -> {
+--   shortdescription, description }|nil, T(key, ...), faction_color(f), tier_index(tier) -> int|nil,
 --   get_property(k), set_property(k, v), uuid(), money(), pay(px) -> bool, give(descriptor), documents(id) -> docs,
 --   blueprint_known(item), give_blueprint(item), confirm(dialog) -> promise, radio(text),
 --   request_gossip(args) -> promise|nil, gossip_line(reply, args) -> text|nil, log(msg, level) }
@@ -115,6 +116,16 @@ function Desk:_medal(args)
   return nil
 end
 
+-- Internal: telo okna: popis itemu (z item configu, plati preklad FU), ucinok, cena, uroven reputacie
+local function _body(self, args, description, effect, price)
+  return self.env.T("presence.offer.body", description, effect, price, self.env.T("rep.tier." .. args.tier))
+end
+
+local function _itemText(self, name)
+  local t = self.env.item_text(name)
+  return type(t) == "table" and t or {}
+end
+
 -- Internal: jedna ponuka za interakciu: doklad, potom kniha
 function Desk:_offer(args)
   local env = self.env
@@ -125,8 +136,14 @@ function Desk:_offer(args)
     if _atLeast(self, args.tier, def.min_tier) and not self:_holds(id, args) then
       local fee = def.fee_px_by_tier[level]
       local faction = self:_faction(args.faction)
+      local effect
+      if id == sb2_content_items.LICENSE then
+        effect = env.T("presence.offer.effect." .. id, math.floor(math.abs(env.license_mod) * 100 + 0.5), def.valid_days)
+      else
+        effect = env.T("presence.offer.effect." .. id, def.valid_days)
+      end
       return { id = id, price = fee, name = env.T("item." .. id .. ".name", faction),
-        message = env.T("presence.offer." .. id, faction, def.valid_days, fee), give = function()
+        message = _body(self, args, _itemText(self, id).description or "", effect, fee), give = function()
           env.give(sb2_content_items.descriptor(env.items, id, { faction = args.faction, owner = env.uuid(),
             expires_day = args.day + def.valid_days, color = env.faction_color(args.faction),
             name = env.T("item." .. id .. ".name", faction),
@@ -137,9 +154,11 @@ function Desk:_offer(args)
   local bought = _set(self, sb2_presence_desk.BOOKS_PROPERTY)
   for _, book in ipairs(env.items.books) do
     if bought[book.item] ~= true then
-      local name = env.T("presence.book." .. book.item)
+      local text = _itemText(self, book.item)
+      local name = text.shortdescription or env.T("presence.book." .. book.item)
       return { id = book.item, price = book.price, name = name,
-        message = env.T("presence.offer.book", name, book.price), give = function()
+        message = _body(self, args, text.description or "", env.T("presence.offer.effect.book"), book.price),
+        give = function()
           env.give({ name = book.item, count = 1 })
           local now = _set(self, sb2_presence_desk.BOOKS_PROPERTY)
           now[book.item] = true
@@ -195,6 +214,7 @@ function Desk:step()
         self.env.radio(self.env.T("presence.offer.no_money", c.offer.price))
       else
         c.offer.give()
+        self.env.radio(self.env.T("presence.offer.bought", c.offer.name, c.offer.price))
       end
     end
   end

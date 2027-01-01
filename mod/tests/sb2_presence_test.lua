@@ -144,14 +144,15 @@ local function documents(id)
   return items.documents(list)
 end
 local denv = {
-  cfg = cfg, items = icfg, T = sb2_i18n.t, faction_color = function() return { 100, 200, 100 } end,
+  cfg = cfg, items = icfg, license_mod = -0.10, T = sb2_i18n.t,
+  item_text = function(name) return { shortdescription = "Name of " .. name, description = "Desc of " .. name } end, faction_color = function() return { 100, 200, 100 } end,
   tier_index = function(x) return rep.tierIndex(rcfg, x) end,
   get_property = function(k) return p.props[k] end, set_property = function(k, v) p.props[k] = v end,
   uuid = function() return "u1" end,
   pay = function(px) if p.money < px then return false end p.money = p.money - px return true end,
   give = function(d) p.given[#p.given + 1] = d end, documents = documents,
   blueprint_known = function(i) return p.blueprints[i] == true end, give_blueprint = function(i) p.blueprints[i] = true end,
-  confirm = function() p.confirms = p.confirms + 1 return promise(p.answer) end,
+  confirm = function(d) p.confirms = p.confirms + 1 p.dialog = d return promise(p.answer) end,
   radio = function() p.radios = p.radios + 1 end, request_gossip = function() return promise({}) end,
   gossip_line = function() return "gossip!" end, log = function() end,
 }
@@ -162,8 +163,14 @@ for _, tier in ipairs({ "nemesis", "hostile", "suspect" }) do ask(tier) end
 t.check(#p.given == 0 and p.confirms == 0, "no services below neutral")
 ask("neutral")
 t.check(#p.given == 0 and p.confirms == 1, "neutral: only a book is offered")
+t.check(p.dialog.subtitle == "Name of sb2_codex_trade-codex" and p.dialog.title:find("Floran", 1, true) ~= nil
+  and p.dialog.message:find("Desc of sb2_codex_trade-codex", 1, true) ~= nil
+  and p.dialog.message:find("5 px", 1, true) ~= nil
+  and p.dialog.message:find(sb2_i18n.t("rep.tier.neutral"), 1, true) ~= nil, "window shows description, price, standing")
 desk:step()
 t.check(#p.given == 1 and p.given[1].name == "sb2_codex_trade-codex" and p.money == 9995, "book bought for 5 px")
+t.check(p.radios == 1, "purchase is confirmed")
+p.radios = 0
 
 p.given, p.props, p.confirms = {}, {}, 0
 ask("honored")
@@ -173,8 +180,10 @@ ask("honored")
 t.check(p.blueprints.sb2_faction_flag == true and #p.given == 1, "then the flag blueprint, medal only once")
 local before = p.money
 ask("honored")
+t.check(p.dialog.message:find("-10", 1, true) ~= nil, "licence window shows the effect")
 desk:step()
 t.check(p.given[2].name == "sb2_trade_license" and p.money == before - 400, "licence: fee by world tier 2")
+p.radios = 0
 local doc = documents("sb2_trade_license")[1]
 t.check(doc.faction == "floran" and doc.owner == "u1" and doc.expires_day == 24, "licence parameters")
 t.check(items.valid(doc, "floran", "u1", 23) and not items.valid(doc, "floran", "u1", 24)
