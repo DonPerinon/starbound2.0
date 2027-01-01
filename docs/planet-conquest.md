@@ -710,6 +710,8 @@ Používa existujúce a navrhnuté: **F64** a **F66** (povinné pre dobytie mies
 
 Test riadkov: **F68** gtest na vygenerovanom svete s dvomi dungeonmi (mená, id a hranice sedia s `world.dungeonId` vo vnútri a mimo), existujúci svet doplní metadáta pri načítaní; in-game: prieskum osady ukáže presné meno (`name_guess = false`). **F69** gtest: tím sa zmení, NPC zraní hráča, `nil` vráti pôvodný tím, uloženie a reštart = pôvodný tím.
 
+**F68 vo forku (PR DonPerinon/OpenStarbound#27):** `world.dungeonSites()`, `world.dungeonSite(id)` a `world.dungeonSiteAt(pos)` vracajú `{ name, dungeonId, anchor, bounds, protected, source, nameGuess, complete }` (detail `docs/engine-fork.md` F68). PC0 ho používa s detekciou (`if world.dungeonSites then`): prieskum 4.3 vezme meno a hranice z `world.dungeonSiteAt(srdce)` namiesto odhadu a mriežky vzoriek; na starom svete (`source = "legacy"`, `nameGuess = true`, `complete = false`) ostáva meno odhadom a hranice sa doplnia vzorkovaním; bez F68 (iný engine) beží dnešná cesta `sb2_site_survey`.
+
 ---
 
 ## 18. Fázy
