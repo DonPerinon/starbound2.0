@@ -319,7 +319,8 @@ t.check(u.known_stations[1].power_owner == CO and f.power_owned.st1, "ownership 
 t.check(fstate.sphereOwner(f, "st1", fcfg) == nil, "no NPC sphere on the owned station")
 t.check(power.state.power_p == 1 and power.state.tier == "firm", "P 1 (tier 1 unknown world): territorial company")
 t.check(company1.balance > 1000000, "territory income credited")
-t.check(company1.book[1].kind == "territory_income" and company1.book[1].ref:sub(1, 4) == "day:", "ledger ref is the day")
+t.check(company1.book[1].kind == "territory_income" and company1.book[1].ref:match("^c:co_1:day:%d+$") ~= nil,
+  "ledger ref is company + day (a company re-founded the same day does not hit the old ref)")
 local seen = {}
 for _, r in ipairs(elog:query({ limit = 100 }).records or elog:query({ limit = 100 })) do seen[r.t] = (seen[r.t] or 0) + 1 end
 t.check(seen["power.station_taken"] == 1, "one takeover event")
@@ -468,6 +469,18 @@ do
   pr:afterFaction(2, ur, fr)
   t.check(ch:getState().balances.pool == after, "the same day is not booked twice")
   t.check(require("sb2_company_ledger").verify(ch.state.ledger, ch.state.balances), "company ledger stays consistent")
+  -- odlozeny zapis dna (sb2_economy_day: company Host:batch, potom Host:commit): riadky dna v pamati,
+  -- power:save ich zapise PRED svojim stavom (stav mocnosti ich povazuje za zauctovane)
+  local order, real_save = {}, inner_c.save
+  inner_c.save = function(k, v) order[#order + 1] = k; real_save(k, v) end
+  day = 3
+  local pool3 = ch:getState().balances.pool
+  ch:batch(pr.afterFaction, pr, 3, ur, fr)
+  t.check(ch:getState().balances.pool ~= pool3 and ch.pending and #order == 0, "day rows booked in memory, nothing written yet")
+  pr.dirty = true
+  t.check(pr:save() and order[1] == company_m.KEY and order[#order] == pstate.KEY and not ch.pending,
+    "power save writes the company rows first, then its own state")
+  inner_c.save = real_save
 end
 
 -- 7) view, texts, panel
