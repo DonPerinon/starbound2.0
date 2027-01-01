@@ -130,6 +130,9 @@ function sb2_economy_day.validateContext(ctx)
   -- Mocnost hracov (docs/player-power.md): beforeFaction -> external (vplyv @co), afterFaction po FIS
   sb2_util.require(ctx.power == nil or (type(ctx.power) == "table" and type(ctx.power.beforeFaction) == "function"
     and type(ctx.power.afterFaction) == "function"), "ctx.power needs beforeFaction and afterFaction functions")
+  -- Utok na stanicu (docs/station-assault.md 8.6): 2c a 3b po mocnosti
+  sb2_util.require(ctx.assault == nil or (type(ctx.assault) == "table" and type(ctx.assault.beforeFaction) == "function"
+    and type(ctx.assault.afterFaction) == "function"), "ctx.assault needs beforeFaction and afterFaction functions")
   -- Reputacia (docs/faction-reputation.md 8): denny krok a urovne pre dorucenia stanic
   sb2_util.require(ctx.reputation == nil or (type(ctx.reputation) == "table" and type(ctx.reputation.afterFaction) == "function"
     and type(ctx.reputation.tiersFor) == "function"), "ctx.reputation needs afterFaction and tiersFor functions")
@@ -356,6 +359,11 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
       if pok then external = _mergeExternal(external, pres)
       else _log(ctx, "error: player power step (before factions) failed on day " .. d .. ": " .. tostring(pres)) end
     end
+    if ctx.assault ~= nil then
+      local aok, ares = sb2_budget.pcall(ctx.assault.beforeFaction, ctx.assault, d, universe, faction_state)
+      if aok then external = _mergeExternal(external, ares)
+      else _log(ctx, "error: station assault step (before factions) failed on day " .. d .. ": " .. tostring(ares)) end
+    end
     sb2_budget.tick()
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
@@ -370,6 +378,16 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
         -- cenove eventy mocnosti (clo firmy, docs/player-power.md 6.1) rovnakou cestou ako bounty
         local rok, rerr = sb2_budget.pcall(_routeHookEvents, universe, pres, ctx)
         if not rok then _log(ctx, "error: player power price events not routed on day " .. d .. ": " .. tostring(rerr)) end
+      end
+    end
+    -- (3b) utok na stanicu: nepokoje, vzbura, reakcie frakcii, cenove eventy bojov a nepokojov
+    if ctx.assault ~= nil then
+      local aok, ares = sb2_budget.pcall(ctx.assault.afterFaction, ctx.assault, d, universe, faction_state)
+      if not aok then
+        _log(ctx, "error: station assault step failed on day " .. d .. ": " .. tostring(ares))
+      elseif ares ~= nil then
+        local rok, rerr = sb2_budget.pcall(_routeHookEvents, universe, ares, ctx)
+        if not rok then _log(ctx, "error: station assault price events not routed on day " .. d .. ": " .. tostring(rerr)) end
       end
     end
     -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)

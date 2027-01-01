@@ -62,6 +62,7 @@ local sb2_company_host = sb2_load("sb2_company_host")
 local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_power_host = sb2_load("sb2_power_host")
 local sb2_power_config = sb2_load("sb2_power_config")
+local sb2_assault_host = sb2_load("sb2_assault_host")
 local sb2_almanac_service = sb2_load("sb2_almanac_service")
 
 local sb2_universe_host = {}
@@ -365,6 +366,20 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: player power disabled, setup failed: " .. tostring(power), "error")
     end
   end
+  -- Utok na stanicu (docs/station-assault.md A0): po mocnosti (pouziva jej API); chyba ho iba vypne
+  core.ctx.assault, self.assault = nil, nil
+  if self.power ~= nil and type(self.env.make_assault) == "function" then
+    local aok, asl = pcall(self.env.make_assault, function() return self.events and self.events.log or nil end,
+      function() return self.power end, function() return self.reputation end, function() return self.company end)
+    if aok and asl ~= nil then
+      if asl:init() then
+        self.assault = asl
+        core.ctx.assault = asl
+      end
+    elseif not aok then
+      _log(self, "[SB2_UNIVERSE] error: station assault disabled, setup failed: " .. tostring(asl), "error")
+    end
+  end
   -- Galakticky almanach (docs/galactic-almanac.md): iba citanie, chyba ho iba vypne
   self.almanac = nil
   local aok, almanac = pcall(sb2_almanac_service.new, { log = self.env.log, now = self.env.clock,
@@ -407,6 +422,7 @@ local function _persist(self, saved_before)
   local contracts_saved = self.contracts ~= nil and self.contracts:save(core:day())
   local smug_saved = self.smuggling ~= nil and self.smuggling:save()
   local power_saved = self.power ~= nil and self.power:save()
+  power_saved = (self.assault ~= nil and self.assault:save()) or power_saved
   if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
     sb2_storage.flush(self.env.inner)
   end
@@ -526,6 +542,7 @@ function UniverseHost:update(dt)
   _setPace(self, core.catchup > 0 and PACE_CATCHUP or nil)
   -- firma: praca iba pri novom dni (pozvanky, lehoty byvalych clenov); zapis si riesi sama
   if self.company ~= nil then self.company:tick(core:day()) end
+  if self.assault ~= nil then self:assaultTick() end
   if self.almanac ~= nil and core.catchup == 0 then self.almanac:tick(core) end
   if self.mirror ~= nil and self.mirror_dirty and self.mirror_wait <= 0 then _mirrorSync(self) end
 end
@@ -540,6 +557,7 @@ function UniverseHost:uninit()
     if self.contracts ~= nil then self.contracts:save(self.core:day()) end
     if self.smuggling ~= nil then self.smuggling:save() end
     if self.power ~= nil then self.power:save() end
+    if self.assault ~= nil then self.assault:save() end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -782,6 +800,71 @@ function UniverseHost:powerMessage(name, args, caller_id)
   end
   if h:save() then sb2_storage.flush(self.env.inner) end
   return r
+end
+
+-- Public API (stable)
+-- Utok na stanicu (docs/station-assault.md 8.5). Autor a jeho svet zo spojenia; report directora pocas
+-- rozrobeneho dna ide do inboxu (spracuje ho tick po dni), nic ineho den nedokoncuje zbytocne.
+function UniverseHost:assaultMessage(name, args, caller_id)
+  local M = sb2_host_protocol.UMSG
+  if self.state ~= "running" or self.assault == nil then
+    return { ok = false, error = sb2_assault_host.ERR_UNAVAILABLE, reason = "disabled" }
+  end
+  local h, core = self.assault, self.core
+  if name == M.assaultReport and core:dayInProgress() then return h:queueReport(args) end
+  args = sb2_util.deepCopy(type(args) == "table" and args or {})
+  if caller_id ~= nil and name ~= M.assaultReport then
+    if type(self.env.uuid_for_client) == "function" then
+      local uuid = self.env.uuid_for_client(caller_id)
+      if uuid ~= nil then args.uuid = uuid end
+    end
+    if type(self.env.client_world) == "function" then
+      local okw, w = pcall(self.env.client_world, caller_id)
+      if okw and type(w) == "string" then args.client_world = w end
+    end
+  end
+  local method = ({ [M.assaultPreview] = "preview", [M.assaultStart] = "start", [M.assaultCheckin] = "checkin",
+    [M.assaultRetreat] = "retreat", [M.assaultGarrison] = "garrison", [M.assaultStatus] = "status",
+    [M.assaultReport] = "report" })[name]
+  local r = h[method](h, core.universe, core.faction, core:day(), args)
+  local saved = h:save()
+  if self.power ~= nil and self.power:save() then saved = true end
+  if saved then sb2_storage.flush(self.env.inner) end
+  if h.changed then
+    h.changed = false
+    core.faction_dirty, core.dirty.stations = true, true
+    self.mirror_dirty = true
+  end
+  return r
+end
+
+-- Internal: tick utoku (casovace, inbox reportov, posadky) mimo rozrobeneho dna
+function UniverseHost:assaultTick()
+  local core, h = self.core, self.assault
+  local ok, err = pcall(h.tick, h, core.universe, core.faction, core:day(), self.env.clock())
+  if not ok then _log(self, "[SB2_UNIVERSE] error: station assault tick failed: " .. tostring(err), "error") end
+  local saved = h:save()
+  if self.power ~= nil and self.power:save() then saved = true end
+  if self.reputation ~= nil and self.reputation:save(core:day()) then saved = true end
+  if saved then sb2_storage.flush(self.env.inner) end
+  if h.changed then
+    h.changed = false
+    core.faction_dirty, core.dirty.stations = true, true
+    self.mirror_dirty = true
+  end
+end
+
+-- Public API (stable)
+-- /sb2 assault (docs/station-assault.md, admin test pomocky v docs/in-game-test-checklist.md blok 24)
+function UniverseHost:diagAssault(args, T)
+  if self.state ~= "running" then return T("diag.error.noHost", tostring(self.state)) end
+  if self.assault == nil then return T("assault.cmd.disabled", "-") end
+  local core = self.core
+  if core:dayInProgress() then _finishDayNow(self, "assault") end
+  local r = self.assault:command(core.universe, core.faction, core:day(), { uuid = args.uuid, admin = args.admin == true,
+    words = args.words, world_id = args.world })
+  self:assaultTick()
+  return T(r.key, (table.unpack or unpack)(r.params or {}))
 end
 
 -- Public API (stable)
@@ -1056,6 +1139,7 @@ function UniverseHost:diag(args)
     if sb2_diag.ADMIN[sub] and args.admin ~= true then return T("diag.error.notAdmin", tostring(sub)) end
     if sub == "day" then return sb2_diag.dayReply(self:advanceDayChecked(), T) end
     if sub == "power" then return self:diagPower(args, T) end
+    if sub == "assault" then return self:diagAssault(args, T) end
     if sub == "export" then
       if self.state == "running" then _finishDayNow(self, "export") end  -- dennik iba s celymi dnami
       return self:diagExport(T, sb2_i18n.getLanguage())
@@ -1089,7 +1173,7 @@ end
 
 -- Spravy pocas rozrobeneho dna (docs/performance-baseline.md "Oprava sekani: navrh" B). Vsetko, co tu
 -- nie je, den najprv dokonci.
-local DAY_READ_ONLY = { status = true, mirrorResync = true, eventLog = true,
+local DAY_READ_ONLY = { status = true, mirrorResync = true, eventLog = true, assaultReport = true,
   advanceDay = true }  -- overi admina, potom dokonci sam
 -- automaticke spravy, ktore odosielatel po { ok = false } zopakuje: nic sa nezmeni
 local DAY_BUSY = { relayHello = true, repTrade = true }
@@ -1141,6 +1225,10 @@ function UniverseHost:dispatchMessage(name, args, caller_id)
     if company_message ~= nil then return self:companyMessage(company_message, args, caller_id) end
     if name == M.powerStatus or name == M.powerInvest or name == M.powerPolicy or name == M.powerDiplomacy then
       return self:powerMessage(name, args, caller_id)
+    end
+    if name == M.assaultPreview or name == M.assaultStart or name == M.assaultCheckin or name == M.assaultRetreat
+        or name == M.assaultGarrison or name == M.assaultStatus or name == M.assaultReport then
+      return self:assaultMessage(name, args, caller_id)
     end
     if name == M.factions then return self.core:factionsView() end
     if name == M.almanac then
@@ -1347,6 +1435,19 @@ local function engineInit()
           end,
           rep_ok = sb2_power_host.repOkFrom(get_reputation) })
       end,
+      make_assault = function(get_log, get_power, get_reputation, get_company)
+        local has = function(n) return type(universe[n]) == "function" end
+        return sb2_assault_host.new({ inner = inner, factions = ctx.factions, log = engineLog, get_log = get_log,
+          get_power = get_power, get_reputation = get_reputation, get_company = get_company,
+          categories = ctx.tags.tracked_fu_tags, clock = function() return os.time() end,
+          make_token = function() return sb.makeUuid() end,
+          send_world = function(world_id, name, args) local p = universe.sendWorldMessage(world_id, name, args); return p end,
+          world_active = has("isWorldActive") and function(w) local v = universe.isWorldActive(w); return v end or nil,
+          list_backups = has("listWorldBackups") and function(w) local l = universe.listWorldBackups(w); return l end or nil,
+          restore_backup = has("restoreWorldBackup") and function(w, f) local ok, err = universe.restoreWorldBackup(w, f); return ok, err end or nil })
+      end,
+      client_world = admin_api and type(universe.clientWorld) == "function"
+        and function(id) local w = universe.clientWorld(id); return w end or nil,
       uuid_for_client = admin_api and function(id) local u = universe.uuidForClient(id); return u end or nil,
       write_export = type(universe.writeExport) == "function" and function(name, text)
         local path, err = universe.writeExport(name, text)

@@ -77,6 +77,18 @@ sb2_host_protocol.UMSG = {
   -- powerDiplomacy { v, op_id, uuid, offer_id, action = accept|decline } -> { ok, kind, faction } | { ok = false, reason }
   powerPolicy = "sb2.universe.powerPolicy",
   powerDiplomacy = "sb2.universe.powerDiplomacy",
+  -- Utok na stanicu (docs/station-assault.md 8.5, A0), viz sb2_assault_host: assaultPreview { v, world_id, mercs,
+  -- tier?, dock?, rescan? } -> karta; assaultStart { v, op_id, world_id, mercs, preview_seq, confirm_war } -> { ok,
+  -- assault_id }; assaultCheckin { v, assault_id }; assaultRetreat { v, op_id, assault_id }; assaultGarrison { v,
+  -- world_id|station_id, level }; assaultStatus { v }; assaultReport (svet stanice -> host, token) { v, kind =
+  -- field|countdown|progress|result, ... }
+  assaultPreview = "sb2.universe.assaultPreview",
+  assaultStart = "sb2.universe.assaultStart",
+  assaultCheckin = "sb2.universe.assaultCheckin",
+  assaultRetreat = "sb2.universe.assaultRetreat",
+  assaultGarrison = "sb2.universe.assaultGarrison",
+  assaultStatus = "sb2.universe.assaultStatus",
+  assaultReport = "sb2.universe.assaultReport",
   register = "sb2.universe.register",
   factions = "sb2.universe.getFactions",
   relayHello = "sb2.universe.relayHello",

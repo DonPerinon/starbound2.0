@@ -25,6 +25,8 @@ local sb2_power_state = {}
 -- 2: company_id = skutocne id firmy (co_<n>), nie konstanta "@co"
 -- 3 (P1): stations[*].owner (id firmy) a tariff, stance (krivda a akcie frakcii), offers, quadrants, pending_external,
 --    last_station (posledna stanica clena, pre admin prikazy)
+--    aditivne bez bumpu (docs/station-assault.md 8.3): stations[*].status = "occupied" | "owned" | nil,
+--    stations[*].acquired = "force" | "influence" | nil
 sb2_power_state.SCHEMA_VERSION = 3
 sb2_power_state.KEY = "sb2_power_state"
 -- zaloha stavu pred migraciou (jedna na verziu, prepise sa iba rovnakou verziou)
@@ -112,7 +114,9 @@ function sb2_power_state.validate(state)
   R(type(state.next_offer_seq) == "number", "power state: next_offer_seq must be a number")
   for sid, st in pairs(state.stations) do
     R(type(sid) == "string" and type(st) == "table" and (st.owned_since == nil or type(st.owned_since) == "number")
-      and (st.owner == nil or type(st.owner) == "string") and (st.tariff == nil or type(st.tariff) == "number"),
+      and (st.owner == nil or type(st.owner) == "string") and (st.tariff == nil or type(st.tariff) == "number")
+      and (st.status == nil or st.status == "occupied" or st.status == "owned")
+      and (st.acquired == nil or st.acquired == "force" or st.acquired == "influence"),
       "power state: station '" .. tostring(sid) .. "' is malformed")
   end
   for fid, s in pairs(state.stance) do

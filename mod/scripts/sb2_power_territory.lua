@@ -39,6 +39,8 @@ function sb2_power_territory.step(cfg, st, v)
   end
   local losing = v.co < tk.loss_threshold - EPS or v.rival > v.co + EPS
   if v.day <= (st.consolidated_until or 0) then losing = false end
+  -- okupacia po utoku (docs/station-assault.md 5.4): stanicu drzi sila, strata poklesom vplyvu neplati
+  if st.status == "occupied" then losing = false end
   st.loss_days = losing and (st.loss_days or 0) + 1 or 0
   if st.loss_days >= tk.loss_days then
     sb2_power_territory.release(st)
@@ -50,6 +52,7 @@ end
 -- Public API (stable)
 function sb2_power_territory.release(st)
   st.owned_since, st.consolidated_until, st.unpaid = nil, nil, nil
+  st.status, st.acquired = nil, nil
   st.lead_days, st.loss_days = 0, 0
 end
 

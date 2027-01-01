@@ -57,10 +57,11 @@ function sb2_commands.handle(env, connection_id, args)
     return sb2_i18n.t("diag.lang.set")
   end
   if sb2_diag.ADMIN[req.sub] and not env.is_admin(connection_id) then return T("diag.error.notAdmin", req.sub) end
-  if req.sub == "power" then
-    -- mocnost hracov (P1): clen firmy (clo, ponuky) alebo admin (testovacie prikazy); prava overi universe host
+  if req.sub == "power" or req.sub == "assault" then
+    -- mocnost hracov (P1) a utok (A0): clen firmy alebo admin (testovacie prikazy); prava overi universe host
     return env.send_universe(sb2_host_protocol.LOCAL_UMSG.diag, { sub = req.sub, lang = sb2_i18n.getLanguage(),
-      admin = env.is_admin(connection_id) == true, uuid = env.uuid(connection_id), words = req.words })
+      admin = env.is_admin(connection_id) == true, uuid = env.uuid(connection_id), words = req.words,
+      world = req.sub == "assault" and env.client_world(connection_id) or nil })
   end
   if route == "universe" then
     return env.send_universe(sb2_host_protocol.LOCAL_UMSG.diag,
