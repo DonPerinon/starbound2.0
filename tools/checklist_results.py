@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-24 + quick test) from starbound.log.
+"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-25, 28 + quick test) from starbound.log.
 
 Used by `python tools/local_dev.py results`. Pure functions, no game needed; tested by
 tools/test_checklist_results.py on small fixture logs.
@@ -258,6 +258,23 @@ BLOCKS = [
               r"error: job step failed", r"\[Error\] \[SB2_JOBS\]"],
      "info": [r"\[SB2_JOBS\] report refused: ", r"\[SB2_JOBS\] warning: board source"],
      "manual": "terminal Zakazky tab: Prec / Po splneni / Bez zasahu, filter, F15 and official board, tracking quest"},
+    {"id": "28", "title": "Orbital events O0: probes and /sb2 oe", "judge": "partial",
+     "ran": [r"\[SB2_OE_PROBE\]", r"\[SB2_ORBITAL\] (spawned|expired) "],
+     "pass": [{"re": r"\[SB2_OE_PROBE\] O-S1 PASS", "what": "O-S1 PASS (dungeon air and gravity at runtime)"},
+              {"re": r"\[SB2_OE_PROBE\] O-S2 (PASS|INFO) world=", "what": "O-S2 result (dungeon ids)"},
+              {"re": r"\[SB2_OE_PROBE\] O-S3 PASS", "what": "O-S3 PASS (spawnItem in a protected dungeon)"},
+              {"re": r"\[SB2_OE_PROBE\] O-S4 PASS", "what": "O-S4 PASS (matter manipulator detected)"},
+              {"re": r"\[SB2_OE_PROBE\] O-S5 PASS", "what": "O-S5 PASS (evacuation to the own ship)"},
+              {"re": r"\[SB2_OE_PROBE\] O-S6 PASS", "what": "O-S6 PASS (npc interaction and removal)"},
+              {"re": r"\[SB2_OE_PROBE\] O-S7 PASS", "what": "O-S7 PASS (FU research currency)"},
+              {"re": r"\[SB2_ORBITAL\] spawned oe_\d+", "what": "[SB2_ORBITAL] spawned oe_N"},
+              {"re": r"\[SB2_ORBITAL\] expired oe_\d+", "what": "[SB2_ORBITAL] expired oe_N"}],
+     "fail": [r"\[SB2_OE_PROBE\] O-S\d FAIL", r"\[SB2_OE_PROBE\] \w+ FAIL probe error", r"\[SB2_OE_PROBE\] /sb2 oe probe failed",
+              r"\[SB2_OE_PROBE\] O-S\d arrival check failed", r"\[SB2_ORBITAL\] error:",
+              r"\[SB2_UNIVERSE\] error: orbital events", r"orbital events step failed",
+              r"\[Error\] \[SB2_ORBITAL\]"],
+     "info": [r"\[SB2_OE_PROBE\] O-S\d (INFO|SKIP)", r"\[SB2_ORBITAL\] (running|warning|auto spawn)"],
+     "manual": "breath bar and floating in O-S1, research count in S.A.I.L., cards in /sb2 oe list"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

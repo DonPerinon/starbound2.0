@@ -531,12 +531,46 @@ stanicu a otvor (E).
 
 **Pošli:** screenshot záložky Zakázky s vybranou kartou a nástenky od úradníka.
 
+## 28. Orbitálne udalosti O0: sondy a `/sb2 oe` [save] (15 min)
+
+Fáza O0 (`docs/orbital-events.md` 14.1 a Status). Zatiaľ žiadne scény ani vraky v navigácii: sondy overia, čo
+engine dovolí, a admin príkazy ukážu vznik, karty a zánik udalostí. Pred blokom `/admin`, fork build, potrebný
+aspoň jeden navštívený terminál `sb2_market` (známa stanica). Sondy S1, S3, S8 robí blok 18 (netreba opakovať).
+
+1. Na lodi v hviezdnom systéme `/sb2 escortprobe` a potom `/sb2 escortprobe warp beam` (si v dočasnej
+   instancii `merchantastroship`, kde sa smie meniť vzduch aj gravitácia).
+2. `/sb2 oe probe env` (stoj v lodi). **Má byť:** `[SB2_OE_PROBE] O-S2 PASS world=InstanceWorld:... here=<id> ...`
+   (aspoň dve rôzne dungeon id). `O-S2 INFO ... one dungeon` je tiež platný výsledok (dekompresia by platila všade).
+3. `/sb2 oe probe air` a 15 s sleduj postavu: 6 s bez vzduchu, potom 6 s bez gravitácie. **Má byť:**
+   `[SB2_OE_PROBE] O-S1 PASS dungeon=... breathable true -> false -> true gravity ...`. Zapíš, či ti ubúdal dych
+   (a či FU dýchacia výbava pomáha) a či si sa vznášal. Na planéte alebo na lodi sonda vypíše `O-S1 SKIP`.
+4. `/sb2 oe probe items`. **Má byť:** `[SB2_OE_PROBE] O-S3 PASS spawnItem ff_spareparts x3 ... protected_dungeon=true`
+   a pri tebe ležia 3 spare parts.
+5. `/sb2 oe probe tool` a do 20 s vezmi do ruky Matter Manipulator. **Má byť:**
+   `[SB2_OE_PROBE] O-S4 PASS primary=beamaxe itemType=beamminingtool` (s FU manipulátorom iné meno, rovnaký typ).
+6. `/sb2 oe probe npc`, pri NPC stlač **E**. **Má byť:** NPC odíde beamom bez predmetov na zemi,
+   `[SB2_OE_PROBE] O-S6 PASS interacted=true removed=true new_item_drops=0`.
+7. `/sb2 oe probe currency keep`. **Má byť:** `[SB2_OE_PROBE] O-S7 PASS fuscienceresource before=N after_add_5=N+5`;
+   v S.A.I.L. / výskume vidno o 5 viac. (Bez `keep` sa 5 bodov hneď odoberie.)
+8. `/sb2 oe probe evac` (posledný, odíde z instancie). **Má byť:** si na svojej lodi a
+   `[SB2_OE_PROBE] O-S5 PASS ... (own ship)`.
+9. `/sb2 oe spawn wreck_convoy` → „Vytvorená udalosť oe_1: Vrak konvoja pri <stanica>“, log
+   `[SB2_ORBITAL] spawned oe_1 wreck_convoy`. `/sb2 oe spawn anomaly ion_storm <iná stanica>` (jedna udalosť
+   na systém). `/sb2 oe list` → karty s oknom, príčinou a uzlami; Deník má záznamy o vraku a anomálii.
+10. 3 × `/sb2 day`, potom `/sb2 oe list`: vrak má menej uzlov a po 3. dni zmizne
+    (`[SB2_ORBITAL] expired oe_1 wreck_convoy`, Deník „... zanikol“).
+11. (voliteľné) `/sb2 oe auto on`, niekoľko `/sb2 day`: udalosti vznikajú samy zo stavu galaxie (najviac 2 denne,
+    log `[SB2_ORBITAL] spawned ... (cause ...)`). Na konci `/sb2 oe auto off` (inak ostane zapnuté v uloženom
+    vesmíre).
+
+**Pošli:** „hotovo“ a poznámky z krokov 3 a 7 (riadky si prečítam z logu).
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
 (`python3 tools/local_dev.py results` vypíše aj počty riadkov podľa značky). Sledujem značky `[SB2]`,
 `[SB2_UNIVERSE]`, `[SB2_COMPANY]`, `[SB2_POWER]`, `[SB2_ALMANAC]`, `[SB2_CONTRACTS]`, `[SB2_SMUGGLING]`, `[SB2_REP]`,
-`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_ASSAULT]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
+`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_OE_PROBE]`, `[SB2_ORBITAL]`, `[SB2_ASSAULT]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
 `[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_FLEET]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
 
 ## Vyhodnotenie

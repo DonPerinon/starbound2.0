@@ -134,6 +134,9 @@ function sb2_economy_day.validateContext(ctx)
   sb2_util.require(ctx.assault == nil or (type(ctx.assault) == "table" and type(ctx.assault.beforeFaction) == "function"
     and type(ctx.assault.afterFaction) == "function"), "ctx.assault needs beforeFaction and afterFaction functions")
   -- Reputacia (docs/faction-reputation.md 8): denny krok a urovne pre dorucenia stanic
+  -- Orbitalne udalosti (docs/orbital-events.md 4.1): dayStep(day, universe, faction_state, info)
+  sb2_util.require(ctx.orbital == nil or (type(ctx.orbital) == "table" and type(ctx.orbital.dayStep) == "function"),
+    "ctx.orbital needs a dayStep function")
   sb2_util.require(ctx.reputation == nil or (type(ctx.reputation) == "table" and type(ctx.reputation.afterFaction) == "function"
     and type(ctx.reputation.tiersFor) == "function"), "ctx.reputation needs afterFaction and tiersFor functions")
   sb2_util.require(ctx.notable_cfg == nil or (type(ctx.notable_cfg) == "table"
@@ -417,6 +420,12 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
       else
         _log(ctx, "error: bounty contracts step failed on day " .. d .. ": " .. tostring(ares))
       end
+    end
+    -- (4b) orbitalne udalosti: po konvojoch a FIS, pred zmluvami; predpoved (almanach) ich nevytvara
+    if ctx.orbital ~= nil and ctx.forecast == nil then
+      local ook, oerr = sb2_budget.pcall(ctx.orbital.dayStep, ctx.orbital, d, universe, faction_state,
+        { lost = lost, catchup = d < target_day })
+      if not ook then _log(ctx, "error: orbital events step failed on day " .. d .. ": " .. tostring(oerr)) end
     end
     -- (5) zmluvy na dodavky: za FIS a bounty; nove zmluvy iba v poslednom dni okna
     if ctx.contracts ~= nil then

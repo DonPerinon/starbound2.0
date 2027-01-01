@@ -109,7 +109,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Eskorta konvojov: zákazka doprevadiť konvoj, prepad zdraží tovar | 31 Convoy Escort | v0.5 | fáza A hotová; fáza B „Pripojiť sa“ `docs/convoy-escort-b.md` (schválený 2026-12-31) |
 | Pašovanie a čierny trh: zakázaný tovar, colné kontroly frakcií, blokáda ako príležitosť, čierny trh ovládaný gangom | 32 Smuggling & Black Market | v1.0 | návrh `docs/smuggling.md` (schválený 2026-12-31), väzba na 12 clá, 27 gangy |
 | Obchodné trasy vlastnými loďami medzi kolóniami a stanicami | 24 Trading Company / 03 | v1.0 | nápad autora 2026-12-31 |
-| Orbitálne udalosti: SOS signály, vraky s časovým limitom, anomálie ako zákazky a záznamy v denníku | 33 Orbital Events | v1.0 | nápad autora 2026-12-31 |
+| Orbitálne udalosti: SOS signály, vraky s časovým limitom, anomálie ako zákazky a záznamy v denníku | 33 Orbital Events | v1.0 | `docs/orbital-events.md`; O0 (kostra a sondy) hotové 2027-01-01, checklist blok 28 |
 | Reštaurácia nad varením FU: NPC kolónie a stanice kupujú jedlá FU, dopyt podľa ekonomiky | 13 Colony Demand (rozšírenie) | v1.0 | nadstavba, varenie ostáva FU |
 | Zajatie živého cieľa bounty (väzenie na stanici, vyššia odmena; zachytenie cez FU) | 25 Bounty (v2) | v1.0+ | nadstavba, nie nové zbrane |
 | Arény a preteky ako udalosti gangov/frakcií so stávkami | 27 / 17 | v2.0 | obsah navyše |

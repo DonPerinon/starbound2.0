@@ -28,8 +28,8 @@ sb2_diag.COMMAND = "sb2"
 -- kde sa podprikaz vybavuje: local = command processor, universe = universe host, world = svet hraca
 sb2_diag.ROUTE = { help = "local", lang = "local", status = "universe", day = "universe", export = "universe",
   station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world", escortprobe = "world",
-  power = "universe", probe = "world", assault = "universe" }
-sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true, escortprobe = true, probe = true }
+  power = "universe", probe = "world", assault = "universe", oe = "universe" }
+sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true, escortprobe = true, probe = true, oe = true }
 sb2_diag.TOP_CHANGES = 5        -- /sb2 station: kolko najvacsich zmien cien
 sb2_diag.MAX_REASONS = 3        -- dovody na riadok
 sb2_diag.DEFAULT_TRADES = 10    -- /sb2 trades bez N
@@ -95,6 +95,20 @@ function sb2_diag.parse(args)
     local p, perr = sb2_load("sb2_asl_probe").parseArgs(words)
     if p == nil then return nil, perr, nil end
     out.probe, out.opt = p.probe, p.opt
+  elseif sub == "oe" then
+    -- orbitalne udalosti: list|spawn|expire|auto -> universe host; probe -> svet hraca (sb2_oe_probe)
+    local words = {}
+    for i = 2, #args do
+      if type(args[i]) ~= "string" or #args[i] > sb2_diag.MAX_ITEM_ARG or i > 6 then return nil, "oe.cmd.usage", nil end
+      words[#words + 1] = args[i]
+    end
+    if words[1] ~= nil and string.lower(words[1]) == "probe" then
+      local p, perr = sb2_load("sb2_oe_probe").parseArgs({ words[2], words[3], words[4] })
+      if p == nil then return nil, perr, nil end
+      out.route, out.action, out.probe, out.opt = "world", "probe", p.probe, p.opt
+    else
+      out.words = words
+    end
   elseif sub == "lang" then
     if type(args[2]) == "string" then out.lang = string.lower(args[2]) end
   elseif sub == "power" or sub == "assault" then
@@ -126,6 +140,7 @@ function sb2_diag.help(T, is_admin)
     lines[#lines + 1] = "  " .. T("diag.help.probe")
     lines[#lines + 1] = "  " .. T("diag.help.poweradmin")
     lines[#lines + 1] = "  " .. T("diag.help.assaultadmin")
+    lines[#lines + 1] = "  " .. T("diag.help.oe")
   end
   return table.concat(lines, "\n")
 end

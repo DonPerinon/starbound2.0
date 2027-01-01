@@ -47,7 +47,7 @@ function sb2_commands.handle(env, connection_id, args)
   local T = sb2_i18n.t
   local req, err, param = sb2_diag.parse(args)
   if req == nil then return T(err, param) end
-  local route = sb2_diag.ROUTE[req.sub]
+  local route = req.route or sb2_diag.ROUTE[req.sub]
   if req.sub == "help" then return sb2_diag.help(T, env.is_admin(connection_id)) end
   if req.sub == "lang" then
     if req.lang == nil or not sb2_i18n.isSupported(req.lang) then
@@ -67,7 +67,7 @@ function sb2_commands.handle(env, connection_id, args)
   end
   if route == "universe" then
     return env.send_universe(sb2_host_protocol.LOCAL_UMSG.diag,
-      { sub = req.sub, lang = sb2_i18n.getLanguage(), admin = sb2_diag.ADMIN[req.sub] == true })
+      { sub = req.sub, lang = sb2_i18n.getLanguage(), admin = sb2_diag.ADMIN[req.sub] == true, words = req.words })
   end
   local world_id = env.client_world(connection_id)
   if type(world_id) ~= "string" or world_id == "" or world_id == "Nowhere" then return T("diag.error.noWorld") end

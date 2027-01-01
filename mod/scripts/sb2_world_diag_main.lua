@@ -10,6 +10,7 @@ end
 
 function init() diag.init() end
 function update(dt) diag.update(dt) end
+function uninit() diag.uninit() end
 
 -- Internal: registracia ako ostatne moduly (tools/test_no_global_G.py)
 _G["sb2_world_diag_main"] = { diag = diag }

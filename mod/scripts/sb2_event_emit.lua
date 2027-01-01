@@ -289,10 +289,11 @@ local function _day(self, info)
     local cause = nil
     if by.k == "war" then cause = L:cause("war:" .. _pair(c.faction, by.f), d)
     elseif by.k == "blockade" then cause = L:cause("fac:" .. by.f .. ":blk", d) end
-    L:append({ t = "convoy.lost", d = d, c = _causes(cause),
+    local n = L:append({ t = "convoy.lost", d = d, c = _causes(cause),
       p = { category = _short(c.category), convoy = _short(c.id), from = _short(c.source_station),
         odds = math.floor(100 * (c.risk.now or c.risk.p) + 0.5), to = _short(c.dest_station), via = by.k,
         who = _short(by.f or by.id or "-") } })
+    L:note("conv:" .. c.id, n, d)  -- pricina vraku konvoja (orbital.wreck)
   end
   local created = info.convoys or {}
   if #created > 0 then

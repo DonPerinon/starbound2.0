@@ -1,0 +1,23 @@
+{
+  "type" : "sb2_oe_probe_npc",
+  "baseType" : "villager",
+
+  "persistent" : false,
+
+  "damageTeamType" : "friendly",
+  "damageTeam" : 1,
+
+  "dropPools" : [ ],
+
+  "scripts" : [
+    "/npcs/bmain.lua",
+    "/scripts/sb2_oe_probe_npc.lua"
+  ],
+
+  "scriptConfig" : {
+    "questGenerator" : {
+      "pools" : [],
+      "enableParticipation" : false
+    }
+  }
+}
