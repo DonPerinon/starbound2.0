@@ -180,7 +180,7 @@ Poradie načítania: `priority 9999`, `includes: ["FrackinUniverse"]` (dnešný 
 | Svet inštancie stanice (`InstanceWorld:sb2_station_*`) | súbor sveta v `universe/` | ostane ako nepoužitý súbor; hráč odhlásený **vnútri** sa do sveta s neznámym typom nedostane (P: engine ho vráti na loď) | vráti sa | návod: odísť zo stanice; test H-C2b-7 |
 | NPC obsahu (stráže, úradník, hliadky) | **neukladajú sa** (`persistent: false`) | nič | znovu sa spawnujú | preferovaný vzor |
 | Objekty v našich dungeonoch | svet inštancie | neprístupné spolu so svetom | vrátia sa | žiadne |
-| Objekty, ktoré hráč sám položil (vlajka, objekty firmy, regál, bedne) | svet hráča | **P: entita s neznámym typom sa pri načítaní zahodí s chybou v logu; obsah kontajnera sa stratí** | neobnoví sa | (1) kontajnerové objekty obsahu sú iba `sb2_company_depot` a `sb2_contract_crate`; návod: vyprázdniť; (2) `/sb2 uninstall-check` (6.5); (3) voliteľný engine riadok F54 (7.3) |
+| Objekty, ktoré hráč sám položil (vlajka, objekty firmy, regál, bedne) | svet hráča | **P: entita s neznámym typom sa pri načítaní zahodí s chybou v logu; obsah kontajnera sa stratí** | neobnoví sa | (1) kontajnerové objekty obsahu sú iba `sb2_company_depot` a `sb2_contract_crate`; návod: vyprázdniť; (2) `/sb2 uninstall-check` (6.5); (3) voliteľný engine riadok F56 (7.3) |
 | Vlastné itemy v inventári a truhliciach (5.9) | hráč / svet | `perfectlygenericitem` s pôvodnými dátami (P) | obnovia sa (P) | test H-C0-4; itemy nesú všetok stav v `parameters`, nič v externom indexe, čo by sa rozišlo |
 | Naučené knihy kódexu a recepty | súbor hráča | neznáme id sa ignorujú (P) | vrátia sa | test |
 | Dlaždice, biómy, počasie | – | mod nepridáva materiály, biómy ani počasia (R6); varianty sveta (5.10) používajú iba FU/vanilla mená | – | R6 |
@@ -646,7 +646,7 @@ World property `{ [objectName] = count }`, +1 pri prvom `init` objektu (príznak
 | **C2a – Objekty firmy** | `sb2_company_hq`, `sb2_company_vault`, vizuál depotu, pult podľa player-power; potvrdenka | C0; firma C1, mocnosť P1/P2 pre pult | žiadny | M |
 | **C2b – Frakčné stanice** | generátor dielov, jadro + obchodný uzol, claim, zhmotnenie, vlajky/zástavy/plagáty, nástenka, dok, colná prepážka; potom baňa, huta, továreň | C0, C1, **F50 zlúčené a overené** | F50 (existuje) | L (prvá rola M) |
 | **C3 – Spätná väzba a zásielky** | regály, stohy, tabuľa príletov, hliadky, stopy nájazdu; zmluvná bedňa a zatykač; diely flotily; útok stráže (SP, co-op s F33) | C2b; 08 Raids A+B pre stopy; bounty v0.5 pre zatykač; player-power P3 pre diely | F33 voliteľné | M |
-| **C4 – Hĺbka** | obliehanie, blokádna loď v systéme, vojnou zničený svet (F47 variant), ťažobné/frakčné základne ako mikrodungeony, ďalšie varianty dielov, zvyšné knihy | C3, 18, 27, F47 overené | F25/F49, F47, F54 odporúčané | L |
+| **C4 – Hĺbka** | obliehanie, blokádna loď v systéme, vojnou zničený svet (F47 variant), ťažobné/frakčné základne ako mikrodungeony, ďalšie varianty dielov, zvyšné knihy | C3, 18, 27, F47 overené | F25/F49, F47, F56 odporúčané | L |
 
 C2a a C2b môžu ísť v ľubovoľnom poradí; C2a je lacnejšie a nezávislé od F50.
 
@@ -666,7 +666,7 @@ Preferencia je bez zmien enginu; povinné je iba už implementované F50 pre C2b
 | F45 | navrhnuté | vlastník v hlavičke obchodníka | nie |
 | F25 / F49 | navrhnuté | blokádna loď v systéme | nie (C4) |
 | F18 | plánované | meranie rozpočtu 3.10 | odporúčané pred C2b |
-| **F54 (návrh, nepridávať do `engine-fork.md` bez autora)** | nové | neznámy typ entity vo svete (objekt, NPC) sa pri načítaní nezahodí, JSON ostane v sektore a zapíše sa späť (vzor F50); po reinštalácii sa objekt vráti aj s obsahom kontajnera | nie; odporúčané pred vydaním C2a skupinke (S–M) |
+| **F56 (návrh, schválené 2027-01-01, zapísané v `engine-fork.md`)** | nové | neznámy typ entity vo svete (objekt, NPC) sa pri načítaní nezahodí, JSON ostane v sektore a zapíše sa späť (vzor F50); po reinštalácii sa objekt vráti aj s obsahom kontajnera | nie; odporúčané pred vydaním C2a skupinke (S–M) |
 
 ---
 
@@ -776,7 +776,7 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 |---|---|---|
 | Nedostatok kapacity na stavbu dungeonov | C2b stojí | generátor dielov z textu, prvá rola samostatne, spoločné jadro |
 | Stanice vyzerajú „cudzie“ oproti vanilla | slabý dojem | paleta z vanilla dielov, vanilla objekty, náhľad v PR, autor schváli prvú rolu v hre |
-| Odstránenie modu stratí položené objekty a obsah depotu | strata itemov | tabuľka 3.8, `/sb2 uninstall-check`, návod, voliteľné F54 |
+| Odstránenie modu stratí položené objekty a obsah depotu | strata itemov | tabuľka 3.8, `/sb2 uninstall-check`, návod, voliteľné F56 |
 | `celestial.systemSpawnObject` s permanentným objektom sa správa inak | C2b bez staníc | sonda na admin príkaz pred C2b; záloha: stanica iba na admin/Seed príkaz |
 | Update FU premenuje objekty v TMX alebo zmení ceny vstupov | diery v staniciach, porušenie R14 | zámok a nástroj pred vydaním, runtime porovnanie kľúčových objektov |
 | Rast počtu NPC zaťaží hosta | hitches | stropy 8/4, F18, NPC iba na svetoch s hráčom |
@@ -789,6 +789,8 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 
 ## 12. Otvorené otázky (s navrhnutou odpoveďou)
 
+**Rozhodnutie autora 2027-01-01:** všetky navrhnuté odpovede prijaté.
+
 | # | Otázka | Navrhnutá odpoveď |
 |---|---|---|
 | 1 | Smie obsah spawnovať neperzistentné NPC do **cudzích** svetov (FU/vanilla stanice)? | áno, iba neperzistentné, pri hooknutom obchodníkovi, strop 4; najlacnejšia viditeľná výhra (C1) a po odstránení modu nič neostane |
@@ -799,7 +801,7 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 | 6 | Polovičný stav regálu: nový sprite, alebo iba vanilla páry? | začať s dvomi stavmi (0 PNG); polovičný v C3, ak je prechod príliš skokový |
 | 7 | Ikony rolí staníc v navigácii: direktíva nad vanilla ikonou, alebo 4 nové? | skúsiť direktívu nad `/celestial/system/spacestation/spacestationicon.png` (P); inak 4 ikony 16×16 |
 | 8 | Slovenčina statických textov (názvy objektov a itemov, knihy): companion `mod_fu_sk`, alebo iba en + cs? | v0.5 en + cs (cesta `mod_fu_cs`); reč NPC, tooltipy z parametrov a okná sú aj slovenské cez `sb2_i18n`; sk companion až na požiadanie skupinky |
-| 9 | Pridať F54 (zachovanie neznámych entít vo svete) do `engine-fork.md`? | áno ako voliteľný riadok pred vydaním C2a skupinke; rozhodne autor |
+| 9 | Pridať F56 (zachovanie neznámych entít vo svete) do `engine-fork.md`? | áno ako voliteľný riadok pred vydaním C2a skupinke; rozhodne autor |
 | 10 | Piata rola „dielňa“ (`workshop`)? | nie vo v0.5; config ju umožní bez Lua |
 | 11 | Gangové úkryty ako dungeon (C4)? | áno, návrh patrí do revízie `gang-networks.md`; platia pravidlá sekcie 3 |
 | 12 | Knihy: predávať, alebo iba nachádzať? | oboje; žiadna kniha sa nedáva automaticky pri štarte |
@@ -817,5 +819,5 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 
 - **Verzia:** v1 draft
 - **Dátum:** 2027-01-01
-- **Stav:** návrh, čaká na schválenie autorom (najmä sekcia 3, 5.9, 5.10 a otázky 1, 2, 4, 9, 13, 18). Bez kódu.
+- **Stav:** schválený autorom 2027-01-01. Všetkých 19 otázok prijatých s navrhnutými odpoveďami (vrátane 1, 2, 4, 9, 13, 18); sekcie 3, 5.9 a 5.10 platia. F56 sa zapíše do `engine-fork.md` ako voliteľný riadok. Bez kódu.
 - **Ďalší krok po schválení:** C0 (nástroj a zámok) a C1 paralelne s in-game testami jadra v0.5; C2b až po overení F50 v hre.

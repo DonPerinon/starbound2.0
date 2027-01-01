@@ -79,6 +79,7 @@ Každý riadok dostane pred implementáciou vlastnú podsekciu: API návrh, kde 
 | F51 | Rádiová správa s tlačidlom akcie („Pripojiť sa“) | `docs/convoy-escort-b.md` 12 | S–M | voliteľné |
 | F52 | Dotaz na svety systému z universe skriptu (`universe.systemWorlds`) | `docs/player-power.md` 25 | S | voliteľné (M-C) |
 | F53 | Trvalý objekt systému s vlastníkom (orbitálna plošina) a warp do jej inštancie | `docs/player-power.md` 25 | M | voliteľné (M-C) |
+| F56 | Neznámy typ entity vo svete (objekt, NPC) sa pri načítaní nezahodí: JSON ostane v sektore a zapíše sa späť (vzor F50), po reinštalácii modu sa vráti | `docs/content-v05.md` 3, 11 | M | voliteľné, pred vydaním C2a skupinke (F54–F55 sú pomenované sektory) |
 | E1 | Release balík forku (`scripts/sb2/make_release.py`, CI vstup `sb2_release`, `README-sb2.md`) | build bez zmien kódu enginu, Windows preset `windows-release` | S | nie (iba náš fork) |
 
 Mod storage (upstream OSB, overené v hre 2026-12-13, `prototypes/results/q1d_osb_api.md`): limit 4 MiB na celý mod (`MaxModDataSize`, `StarModStorage.hpp:22`), spoločné pre všetky svety, prežije reštart; mod sa určuje podľa priameho volajúceho, preto volať cez closure vo vlastnom súbore (nie `pcall(root.x)` ani tail call); zvýšenie limitu odložené.
