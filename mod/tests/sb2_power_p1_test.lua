@@ -361,6 +361,16 @@ for _, rec in ipairs(u.known_stations) do if rec.station_id == "st2" then rec2 =
 t.approx(rec2.power_route_weight, 0.6, 1e-9, "convoy route weight lowered by the tariff")
 local last = power.state.income_days[#power.state.income_days]
 t.check(last.d == 2 and type(last.tariff) == "number", "income day records the tariff income")
+do
+  local refs_ok, n = true, 0
+  for _, b in ipairs(company.book) do
+    if b.kind == "tariff_income" or b.kind == "territory_income" then
+      n = n + 1
+      refs_ok = refs_ok and b.ref:match("^c:[^:]+:day:%d+$") ~= nil
+    end
+  end
+  t.check(n > 0 and refs_ok, "tariff / territory income refs carry the company id (c:<id>:day:<d>)")
+end
 -- obchodnik: riadky v doruceni
 local delivery = ed.prepareDelivery and ed.prepareDelivery(u, f, "st2", 2, c) or nil
 if delivery ~= nil then

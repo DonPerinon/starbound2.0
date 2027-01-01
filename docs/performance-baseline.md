@@ -472,3 +472,36 @@ Lua 5.3 (ako engine), `--suite host --scale 0.5`, tri kolá striedavo pred / po,
 
 
 **Rozhodnutie autora 2027-01-01:** `day_slice_budget_ms` = 4 ms je prijaté. Limit <1 ms z CLAUDE.md platí pre entity vo svete; denný krok beží v samostatnom vlákne servera vesmíru (krok 100 ms). Ak by sa v hre ukázalo meškanie warpov alebo chatu počas dňa, znížiť v `sb2_economy_day.config`.
+
+## 9. Zápis knihy firmy (2027-01-01)
+
+Problém (KI-060 bod 3): denný riadok `fleet_upkeep` (P2) a `tariff_income` / `territory_income` (P1) stáli v hooku „player power: after FIS“ každý 2–5 ms, skoro celé jeden zápis firmy v `sb2_company_host`: `deepCopy` celého stavu (~0,4 ms), odhad veľkosti JSON pri zápise (~1,4 ms, `gsub` na každý reťazec), `checkSaveable` (~0,45 ms) a pri zapečatení segmentu dva odtlačky segmentu (po ~3,2 ms, `sortedKeys` s komparátorom `tostring`). Cena rastie s ringami (`host_refs` do 512) a otvoreným segmentom.
+
+Oprava (rozloženie úložiska a schema sa nemenia, `docs/trading-company.md` 5.6):
+- `credit` / `debit` / `tithe`: plytká záloha iba menených tabuliek namiesto `deepCopy` stavu (plná kópia ostáva pri zapečatení / uzávierke).
+- Krok mocnosti po FIS beží v `company_host:batch`: riadky iba v pamäti; `company_host:commit()` ich zapíše raz za deň v samostatnej jednotke rezu (bez flushu). `power:save`, `_persist` a `uninit` universe hostu volajú `commit` pred uložením stavov, ktoré na riadky odkazujú.
+- Uzávierka (`fold`) až v zápise po zapečatení: jeden zápis odtláča najviac jeden segment.
+- `sb2_storage`: odhad veľkosti jedným prechodom (gsub iba pri znaku na escape, celé čísla bez `string.format`), `checkSaveable` hľadá kolíziu `1` / `"1"` iba v tabuľke s oboma druhmi kľúčov, odtlačok triedi kľúče bez komparátora (rovnaké poradie). Výsledky sú bit po bite rovnaké (test proti pôvodným vzorcom v `sb2_storage_test`); zrýchli to všetky zápisy a kontrolné súčty.
+
+Lua 5.1, `tools/bench_lua.py --suite host --lua 51 --stations 30 100`, GC zastavený vo fázach, medián / max ms. „Pred“ = `0c97744`, po sebe na tom istom stroji.
+
+| Fáza | 30 st. pred | po | 100 st. pred | po |
+|---|---|---|---|---|
+| player power: after FIS | 2,71 / 5,33 | 0,53 / 0,92 | 6,13 / 10,28 | 1,36 / 1,51 |
+| z toho údržba flotily | 2,40 / 4,83 | 0,21 / 0,40 | 2,24 / 2,71 | 0,08 / 0,09 |
+| firma: riadky dňa (jeden `commit`, vlastná jednotka) | – | 1,52 / 2,85 | – | 1,46 / 2,63 |
+| save: power | 3,47 / 3,90 | 2,74 / 5,78 | 4,86 / 5,92 | 3,47 / 4,07 |
+| save: economy + factions | 12,1 / 19,9 | 10,0 / 18,6 | 36,4 / 39,6 | 27,0 / 36,5 |
+| deň, najdlhší update (GC beží) | 18,9 / 20,7 | 15,4 / 25,5 | 44,7 / 47,2 | 35,4 / 38,1 |
+| `companyDeposit` | 2,03 / 2,37 | 1,74 / 2,15 | 2,31 / 2,61 | 1,86 / 2,07 |
+| `companyLedger` (50 riadkov) | 1,70 / 2,29 | 1,30 / 1,45 | 1,68 / 1,94 | 1,20 / 1,84 |
+
+Veľká kniha (fixtúra 30 staníc + 2 000 riadkov navyše: `host_refs` 512, 20 segmentov, uzávierky; stav ~31 KB), 300 vzoriek, medián / p99 / max ms:
+
+| Operácia | pred | po |
+|---|---|---|
+| `credit` mimo dňa (zápis hneď) | 2,04 / 4,19 / 6,04 | 1,19 / 2,75 / 3,25 |
+| 3 riadky v `batch` (iba pamäť) | – | 0,10 / 0,21 / 0,29 |
+| `commit` jedného dňa | – | 1,14 / 2,40 (max 6,7 = prvý commit s 300 nahromadenými riadkami) |
+
+Pozn.: engine časť (`setModStorage` prevod na JSON a `flushModStorage` celého súboru pod 4 MiB) bench nemeria; po oprave je jej v dennom kroku o 2–3 zápisy a flushe menej. Uzávierky (`closings`, strop 240) po veľmi dlhej hre zväčšia kľúč stavu firmy (odhad do ~70 KB, ~2× cena zápisu); presun do vlastného kľúča by potreboval schema 2 a migráciu, zatiaľ netreba.
