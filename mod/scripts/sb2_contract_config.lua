@@ -61,7 +61,10 @@ function sb2_contract_config.validate(cfg)
     sb2_util.require(#cats >= 1, "contracts config: '" .. where .. "categories' must be a non-empty list")
     for i = 1, #cats do sb2_util.require(type(cats[i]) == "string", "contracts config: '" .. where .. "categories' must contain strings") end
     if t.enabled then
-      sb2_util.require(trigger.type ~= "war", "contracts config: " .. where .. "trigger.type 'war' is reserved, the template cannot be enabled")
+      if trigger.type == "war" then
+        _num(trigger, "min_war_days", 0, where .. "trigger.")
+        _num(trigger, "max_level", 0, where .. "trigger.")
+      end
       if trigger.type == "shortage" then _num(trigger, "max_level", 0, where .. "trigger.") end
       if trigger.type == "blockade" then _num(trigger, "min_event_days", 0, where .. "trigger.") end
       local q = _obj(t, "quantity", where)

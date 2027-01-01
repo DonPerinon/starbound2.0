@@ -107,6 +107,14 @@ local function _why(template_type, blockade, category, level)
   return { key = "contract.why.shortage", params = { category = category, pct = pct } }, nil
 end
 
+-- Internal: vojna vlastnika sfery stanice (docs/quests-bosses-arenas.md 3.2 war_supply): { owner, enemy, days } | nil
+local function _warOf(fs, rec, factions)
+  local owner = sb2_faction_state.sphereOwner(fs, rec.station_id, factions)
+  local f = owner and fs.factions[owner] or nil
+  if f == nil or f.at_war_with == nil then return nil end
+  return { owner = owner, enemy = f.at_war_with, days = f.war_days or 0 }
+end
+
 -- Public API (stable)
 -- Zlozi a zapise zmluvu. opts = { template_id, rec, category, day, blockade?, why?, cause_key? }.
 -- Vrati zmluvu alebo nil (ziadny pouzitelny item).
@@ -129,6 +137,14 @@ function sb2_contract_board.post(state, env, fs, opts)
     expires = math.max(day + 1, math.min(expires, opts.blockade.expires_day))
   end
   local why, cause_key = opts.why, opts.cause_key
+  if why == nil and opts.war ~= nil then
+    local w = opts.war
+    why = { key = "contract.why.war_supply", params = { owner = w.owner, faction = w.enemy, category = category,
+      pct = sb2_util.round((1 - level) * 100), since = math.max(0, day - w.days) } }
+    local a, b = w.owner, w.enemy
+    if b < a then a, b = b, a end
+    cause_key = "war:" .. a .. "|" .. b
+  end
   if why == nil then why, cause_key = _why(t.trigger.type, opts.blockade, category, level) end
   local id = string.format("ct_%04d", state.next_seq)
   state.next_seq = state.next_seq + 1
@@ -191,6 +207,7 @@ local function _candidates(state, env, universe, fs, day)
     -- bez doruceni (no_state) nema stanica trh ani ceny: zmluvu nedostane (3.4)
     if rec.snapshot_day ~= nil then
       local blockade = sb2_contract_board.blockadeOf(fs, rec, day, env.factions)
+      local war = _warOf(fs, rec, env.factions)
       for t = 1, #template_ids do
         local tid = template_ids[t]
         local tpl = env.cfg.templates[tid]
@@ -204,9 +221,13 @@ local function _candidates(state, env, universe, fs, day)
             elseif tpl.trigger.type == "blockade" and blockade ~= nil
                 and day - (blockade.started_day or day) >= tpl.trigger.min_event_days then
               score = tpl.priority
+            elseif tpl.trigger.type == "war" and war ~= nil and war.days >= tpl.trigger.min_war_days
+                and level ~= nil and level <= tpl.trigger.max_level then
+              score = tpl.priority + (tpl.trigger.max_level - level)
             end
             if score ~= nil then
-              list[#list + 1] = { score = score, rec = rec, category = category, template_id = tid, blockade = bl }
+              list[#list + 1] = { score = score, rec = rec, category = category, template_id = tid, blockade = bl,
+                war = tpl.trigger.type == "war" and war or nil }
             end
           end
         end
@@ -244,7 +265,7 @@ function sb2_contract_board.day(state, env, universe, fs, day, opts)
           and state.cooldowns[sid .. "|" .. x.category] == nil
           and sb2_contract_state.openCount(state, sid) < limits.max_open_per_station then
         local c, cause_key = sb2_contract_board.post(state, env, fs, { template_id = x.template_id, rec = x.rec,
-          category = x.category, day = day, blockade = x.blockade })
+          category = x.category, day = day, blockade = x.blockade, war = x.war })
         if c ~= nil then
           out.events[#out.events + 1] = { type = "posted", contract = c, cause_key = cause_key }
           out.touched[sid] = true

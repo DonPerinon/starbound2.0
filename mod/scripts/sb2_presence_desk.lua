@@ -35,10 +35,11 @@ Desk.__index = Desk
 --   shortdescription, description }|nil, T(key, ...), faction_color(f), tier_index(tier) -> int|nil,
 --   get_property(k), set_property(k, v), uuid(), money(), pay(px) -> bool, give(descriptor), documents(id) -> docs,
 --   blueprint_known(item), give_blueprint(item), confirm(dialog) -> promise, radio(text),
---   request_gossip(args) -> promise|nil, gossip_line(reply, args) -> text|nil, log(msg, level) }
+--   request_gossip(args) -> promise|nil, gossip_line(reply, args) -> text|nil, log(msg, level),
+--   open_board(args)? (nastenka zakaziek, docs/quests-bosses-arenas.md 3.1.2) }
 function sb2_presence_desk.new(env)
   sb2_util.require(type(env) == "table" and env.cfg ~= nil and env.items ~= nil, "presence desk: env incomplete")
-  return setmetatable({ env = env, gossip = {}, confirm = nil }, Desk)
+  return setmetatable({ env = env, gossip = {}, confirm = nil, offered = {} }, Desk)
 end
 
 local function _valid(args)
@@ -190,6 +191,13 @@ function Desk:_offer(args)
   return nil
 end
 
+-- Internal: nastenka zakaziek uradnika (nikdy nezhodi rozhovor); Uhlavny nepriatel ju nedostane
+function Desk:_board(args)
+  if self.env.open_board == nil or args.tier == "nemesis" then return end
+  local ok, err = pcall(self.env.open_board, args)
+  if not ok then self.env.log("cannot open the job board: " .. tostring(err), "warn") end
+end
+
 -- Public API (stable): interakcia s uradnikom / strazou -> { text }
 function Desk:official(args)
   if not _valid(args) then return nil end
@@ -210,8 +218,10 @@ function Desk:official(args)
     end
     if self.confirm == nil then
       local offer = self:_offer(args)
-      if offer ~= nil then
-        self.confirm = { offer = offer, promise = env.confirm({
+      -- ponuka dokladu / knihy raz za reláciu; dalsia interakcia uz otvori rovno nastenku
+      if offer ~= nil and not self.offered[offer.id] then
+        self.offered[offer.id] = true
+        self.confirm = { offer = offer, args = args, promise = env.confirm({
           paneLayout = "/interface/windowconfig/simpleconfirmation.config:paneLayout",
           icon = "/interface/warping/icon.png", title = env.T("presence.offer.title", self:_faction(args.faction)),
           subtitle = offer.name, message = offer.message, okCaption = env.T("presence.offer.ok"),
@@ -220,6 +230,7 @@ function Desk:official(args)
       end
     end
   end
+  if role == "official" and self.confirm == nil then self:_board(args) end
   return { text = self:_line(role, situation, args) }
 end
 
@@ -247,6 +258,7 @@ function Desk:step()
         self.env.radio(self.env.T("presence.offer.bought", c.offer.name, c.offer.price))
       end
     end
+    self:_board(c.args) -- po dialogu (kupene aj odmietnute) nastenka
   end
   for _, g in pairs(self.gossip) do
     if g.promise ~= nil and g.promise:finished() then

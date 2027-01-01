@@ -35,7 +35,7 @@ broken(function(c) c.templates.shortage_relief.trigger.type = "nope" end, "trigg
 broken(function(c) c.templates.shortage_relief.reward.premium = -1 end, "reward.premium", "negative premium rejected")
 broken(function(c) c.templates.shortage_relief.quantity.min = 900 end, "quantity.min", "min > max rejected")
 broken(function(c) c.templates.shortage_relief.categories = nil end, "categories", "missing categories rejected")
-broken(function(c) c.templates.war_supply.enabled = true end, "reserved", "war template cannot be enabled")
+broken(function(c) c.templates.war_supply.trigger.min_war_days = nil end, "min_war_days", "war template needs min_war_days")
 
 -- world fixture
 local function world(levels)

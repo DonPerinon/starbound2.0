@@ -206,7 +206,7 @@ function Host:external(universe, fs, day, change)
   self.fs = fs
   local out = sb2_rep_rules.newOut()
   local applied = sb2_rep_rules.apply(self.state, { uuid = change.uuid, name = change.name, faction = change.faction,
-    src = change.src, delta = change.delta, cap = src.daily_cap, st = change.st, id = change.id,
+    src = change.src, delta = change.delta, cap = src.daily_cap, ceiling = src.ceiling, st = change.st, id = change.id,
     no_party = change.no_party }, day, self.rules, out)
   _finish(self, out, universe, fs, day)
   return applied

@@ -510,6 +510,27 @@ stanicu a otvor (E).
 
 **Pošli:** screenshot záložky Rozkazy s náhľadom šancí a záložky Hlášení.
 
+## 27. Nástenka zákaziek (Q0) [save] (10 min)
+
+`docs/quests-bosses-arenas.md` fáza Q0. Potrebuje aspoň jednu stanicu s terminálom a admina (`/admin`).
+
+1. Terminál → záložka **Zakázky**. **Má byť:** jeden zoznam zmlúv aj frakčných bounty (ak beží blokáda alebo vojna),
+   karta začína `[Obchod]` alebo `[Boj]`; po kliknutí detail s riadkami **Proč / Po splnění / Bez zásahu** a odmenou.
+   Tlačidlo **Filtr** prepína vše → zde → obchod → boj. Bez kariet: poznámka „Žádné zakázky“ (potom **Přidat testovací**
+   smlouvu tlačidlom `+`, admin).
+2. Dodávka ako doteraz: na karte tejto stanice tlačidlo **Odevzdat N** vyplatí pixely.
+3. Bounty karta → **Přijmout**: „Připravuji zakázku…“, potom quest arc v denníku úloh; na nástenke Peacekeeperov je tá
+   istá zákazka označená ako prijatá.
+4. Prieskum cien: maj registrované aspoň 2 stanice do 4 jednotiek od seba, jednu **nenavštevuj** a daj 5× **Další den**
+   (druhú medzitým otvor, aby bola „videná“). **Má byť:** karta `[Obchod] průzkum cen`, Deník „Nová zakázka na
+   nástěnce“, log `[SB2_JOBS] posted jb_… (market_survey)`. **Sledovat** → quest v denníku úloh s cieľom na navigácii.
+5. Priletí na tú stanicu a otvor terminál alebo nástenku. **Má byť:** „Průzkum hotový: dostal jsi N px.“, peniaze raz,
+   quest sa ukončí, log `[SB2_JOBS] jb_… resolved by …`.
+6. Obchodník so zmluvou (fork): tlačidlo **Zakázky (N)** otvorí tú istú nástenku iba pre túto stanicu.
+7. Úradník frakcie (`E`): po prípadnej ponuke dokladu alebo knihy sa otvorí nástenka (jeho frakcia a táto stanica).
+
+**Pošli:** screenshot záložky Zakázky s vybranou kartou a nástenky od úradníka.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám

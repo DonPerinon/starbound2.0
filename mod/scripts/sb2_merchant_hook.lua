@@ -27,7 +27,9 @@ local sb2_merchant_hook = {}
 sb2_merchant_hook.CONFIG_PATH = "/configs/sb2_merchants.config"
 sb2_merchant_hook.OPEN_ACTION = "OpenMerchantInterface"
 -- pane tlacidla zmluv v okne obchodnika (fork F15, interactData.scriptPaneButton)
-sb2_merchant_hook.CONTRACTS_PANE = "/interface/scripted/sb2_contracts/sb2_contracts.config"
+sb2_merchant_hook.CONTRACTS_PANE = "/interface/scripted/sb2_jobs/sb2_jobs.config" -- cela nastenka stanice
+-- pane zmluv pred nastenkou: otvorene okna obchodnika ho mozu este mat v configu
+local OLD_CONTRACTS_PANE = "/sb2_contracts/" -- cast cesty, subor uz neexistuje
 
 local STRING_FIELDS = { "reason_line_format", "color_price_up", "color_price_down", "color_header", "color_reset" }
 
@@ -324,7 +326,7 @@ end
 -- Nikdy nemeni vstupnu tabulku (pri zmene vrati plytku kopiu).
 function sb2_merchant_hook.withContractButton(trading, count, caption)
   local old = trading.scriptPaneButton
-  local ours = type(old) == "table" and old.pane == sb2_merchant_hook.CONTRACTS_PANE
+  local ours = type(old) == "table" and (old.pane == sb2_merchant_hook.CONTRACTS_PANE or type(old.pane) == "string" and old.pane:find(OLD_CONTRACTS_PANE, 1, true) ~= nil)
   if old ~= nil and not ours then return trading end
   local button = nil
   if count > 0 and type(caption) == "string" and caption ~= "" then

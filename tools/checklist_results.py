@@ -250,6 +250,14 @@ BLOCKS = [
               r"\[SB2_FLEET\] day \d+: guard at ", r"\[SB2_FLEET\] day \d+: ship \S+ moved to the reserve",
               r"\[SB2_POWER\] day \d+: raid of gang .* stopped by the company fleet", r"\[SB2_FLEET\] admin: "],
      "manual": "Velitelsky pult: tabs Flotila / Rozkazy / Hlaseni, odds with reasons, radio report; Kniha rows 'udrzba flotily'"},
+    {"id": "27", "title": "Job board and jobs from state (Q0)", "judge": "partial",
+     "ran": [r"\[SB2_JOBS\] (posted jb_|jb_\d+ (accepted|resolved) by )"],
+     "pass": [{"re": r"\[SB2_JOBS\] posted jb_\d+ \(market_survey\) at ", "what": "posted jb_N (market_survey) at <station>"},
+              {"re": r"\[SB2_JOBS\] jb_\d+ resolved by ", "what": "jb_N resolved by <player>, N px"}],
+     "fail": [r"\[SB2_JOBS\] P1 jobs disabled", r"\[SB2_UNIVERSE\] error: job (board disabled|reputation failed)",
+              r"error: job step failed", r"\[Error\] \[SB2_JOBS\]"],
+     "info": [r"\[SB2_JOBS\] report refused: ", r"\[SB2_JOBS\] warning: board source"],
+     "manual": "terminal Zakazky tab: Prec / Po splneni / Bez zasahu, filter, F15 and official board, tracking quest"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

@@ -42,6 +42,7 @@ require("/scripts/sb2_contract_config.lua")
 require("/scripts/sb2_contract_view.lua")
 require("/scripts/sb2_contract_client.lua")
 require("/scripts/sb2_contract_panel.lua")
+require("/scripts/sb2_job_panel.lua")
 require("/scripts/sb2_price_graph_panel.lua")
 require("/scripts/sb2_power_panel.lua")
 require("/scripts/sb2_storage.lua")
@@ -107,7 +108,7 @@ local log_state = { known = {}, filter = "all", show_convoys = false, hidden = f
 -- Prehled bossu (prepinac v zalozke Denik): zber stran `boss.defeated` (collect), hotovy pohlad (view), zoradenie
 local boss_state = { on = false, sort = "count", collect = nil, view = nil, loaded = false, registry = nil,
   registry_error = false }
--- Zalozka Zakazky (docs/delivery-contracts.md 4): data zo servera, odovzdanie cez sb2_contract_client
+-- Zalozka Zakazky = nastenka vsetkych zdrojov (docs/quests-bosses-arenas.md 3.1, sb2_job_panel)
 local contracts = { panel = nil, sold_out = {} }
 local item_catalog = nil      -- sb2_contract_panel.newItemCatalog (nazvy a ikony itemov)
 local requestContracts, safeRenderContracts  -- forward declarations
@@ -589,7 +590,7 @@ local function applyLanguage()
   setText("formulaLabel", (current_view == "convoys" and T("convoy.note"))
     or (current_view == "log" and logFooter())
     or (current_view == "factions" and ((territory ~= nil and territory.on) and T("power.note", "") or T("factionpanel.note")))
-    or (current_view == "contracts" and T("contract.note"))
+    or (current_view == "contracts" and T("job.note"))
     or (current_view == "almanac" and T("almanac.footer"))
     or marketNote())
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
@@ -1134,7 +1135,7 @@ applyViewVisibility = function()
   if current_view == "market" and (chain.row == nil or graph.on) then widget.setVisible("chainToggle", false) end
   rep.faction = nil
   updateRepButtons()
-  widget.setVisible("conHandIn", false)  -- ukaze ho az detail vybranej zmluvy
+  widget.setVisible("conHandIn", false)  -- ukaze ho az detail vybranej zakazky
   widget.setVisible("logOlder", current_view == "log" and log_state.more and not log_state.hidden and not boss_state.on)
   graph:applyView(current_view == "market")
 end
@@ -1244,7 +1245,7 @@ function openCustoms()
 end
 
 -- ---------------------------------------------------------------------------------------------
--- Zalozka ZAKAZKY: `sb2.universe.contracts` + odovzdanie (docs/delivery-contracts.md 4)
+-- Zalozka ZAKAZKY: nastenka (`sb2.universe.jobs`, sb2_job_panel; zmluvy docs/delivery-contracts.md 4)
 -- ---------------------------------------------------------------------------------------------
 -- Internal: request na universe host; false = bez universe API
 local function sendContracts(kind, msg, args)
@@ -1257,26 +1258,15 @@ local function sendContracts(kind, msg, args)
   return true
 end
 
-requestContracts = function()
-  contracts.panel.error_key = nil
-  if sendContracts("contracts", sb2_host_protocol.UMSG.contracts, { uuid = ownUuid() }) then
-    setText("statusLabel", T("market.loading"))
-  else
-    contracts.panel.error_key = "contract.error.unavailable"
-    safeRenderContracts()
-  end
-end
+requestContracts = function() contracts.panel:request() end
 
 safeRenderContracts = function() contracts.panel:render() end
-
-local function onContracts(reply)
-  contracts.panel:onReply(reply)
-  if current_view == "contracts" then safeRenderContracts() end
-end
 
 function conSelected() contracts.panel:select() end
 
 function conHandIn() contracts.panel:handIn() end
+
+function conFilter() contracts.panel:cycleFilter() end
 
 function conPostTest()
   if pending ~= nil then return end
@@ -1289,9 +1279,13 @@ function conPostTest()
   end
 end
 
--- Internal: krok odovzdania (vlastny promise, nezavisly od `pending`)
+-- Internal: krok nastenky (vlastne promisy, nezavisle od `pending`); prva znama stanica = hrac videl jej ceny
 local function stepContracts(dt)
-  if contracts.panel:step(dt) and current_view == "contracts" and pending == nil then queued_fn = requestContracts end
+  if not contracts.visited and my_station_id ~= nil then
+    contracts.visited = true
+    contracts.panel:request()
+  end
+  contracts.panel:step(dt)
 end
 
 function init()
@@ -1325,11 +1319,11 @@ function init()
     return sb2_contract_client.new(sb2_contract_client.engineEnv(sb2_contract_config.load()))
   end)
   if not cok then log("contract hand-in disabled: " .. tostring(cres)); cres = nil end
-  contracts.panel = sb2_contract_panel.new({ T = T, ui = ui, metrics = metrics, items = item_catalog, client = cres,
-    set_text = setText, set_empty = function(text) setEmpty("conArea", text) end, log = log,
-    is_active = function() return current_view == "contracts" end,
+  contracts.panel = sb2_job_panel.new(sb2_job_panel.engineEnv({ T = T, ui = ui, metrics = metrics, items = item_catalog,
+    client = cres, giver = "terminal", set_text = setText, set_empty = function(text) setEmpty("conArea", text) end,
+    log = log, is_active = function() return current_view == "contracts" end,
     station_id = function() return my_station_id end,
-    faction_name = function(id) return faction_labels[id] or tostring(id) end })
+    faction_name = function(id) return faction_labels[id] or tostring(id) end }))
 
   territory = sb2_power_panel.new({ T = T, ui = ui, metrics = metrics, widget = widget, log = log,
     set_text = setText, set_empty = function(text) setEmpty("facArea", text) end,
@@ -1430,9 +1424,9 @@ function update(dt)
   local promise, kind = pending, pending_kind
   pending, pending_kind = nil, nil
   if not promise:succeeded() then
-    if kind == "contracts" or kind == "contractpost" then
+    if kind == "contractpost" then
       log("contract request failed: " .. tostring(promise:error()))
-      onContracts({ ok = false, error = "contract.error.unavailable" })
+      setText("statusLabel", T("contract.error.unavailable"))
       return
     elseif kind == "convmirror" then
       convoy_mirror, convoy_checked = nil, true   -- host nema zrkadlo (vanilla / stary engine)
@@ -1477,10 +1471,7 @@ function update(dt)
     log("entity message failed: " .. tostring(promise:error()))
     return
   end
-  if kind == "contracts" then
-    onContracts(promise:result())
-    return
-  elseif kind == "contractpost" then
+  if kind == "contractpost" then
     local r = promise:result()
     if type(r) == "table" and r.ok == true then
       requestContracts()

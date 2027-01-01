@@ -172,7 +172,7 @@ fu.assertPresent = function() return true end
 for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "sb2_fu_check", "sb2_faction_state",
   "sb2_faction_view", "sb2_faction_panel", "sb2_rep_config", "sb2_rep_view", "sb2_host_protocol", "sb2_convoy_view", "sb2_prng", "sb2_convoy_risk", "sb2_eventlog_view", "sb2_gossip_visits",
   "sb2_boss_registry", "sb2_boss_overview_view", "sb2_contract_config", "sb2_contract_view", "sb2_contract_client",
-  "sb2_contract_panel",
+  "sb2_contract_panel", "sb2_job_panel",
   "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel",
   "sb2_storage", "sb2_migrations", "sb2_station", "sb2_pricing", "sb2_market_state", "sb2_trade_flow", "sb2_economy_day",
   "sb2_almanac_panel", "sb2_budget" }) do
@@ -219,7 +219,8 @@ world = { sendEntityMessage = function(target, msg, args)
   return promise(false, "unhandled " .. tostring(msg))
 end }
 universe = { sendServerUniverseMessage = function(msg, args)
-  universe_log[#universe_log + 1] = { msg = msg, args = args }
+  -- nastenka si po zisteni stanice raz vypyta karty (video ceny); ostatne testy pocitaju iba svoje spravy
+  if msg ~= "sb2.universe.jobs" then universe_log[#universe_log + 1] = { msg = msg, args = args } end
   if log_mode == "unhandled" then return promise(false, "unhandled") end
   if msg ~= "sb2.universe.eventLog" then return promise(false, "unhandled") end
   if args.prefix == "boss." then
@@ -480,13 +481,24 @@ for _, name in ipairs(pane_cfg.scriptWidgetCallbacks) do
 end
 
 
--- ---- zalozka Zakazky ----
-do
-  local reply = { ok = true, day = 12, contracts = { { id = "ct_0001", station_id = "here", item = "titaniumore", category = "ore",
-    quantity = 100, remaining = 80, reserved = 0, unit_reward = 14, ref_price = 10, issuer = "apex", expires_day = 15,
+-- ---- zalozka Zakazky (nastenka, docs/quests-bosses-arenas.md 3.1) ----
+local function contractView(id, station, item)
+  return { id = id, template = "shortage_relief", station_id = station, item = item, category = "ore", quantity = 100,
+    remaining = 80, reserved = 0, unit_reward = 14, ref_price = 10, issuer = "apex", expires_day = 15, posted_day = 11,
     seconds_left = 5400, status = "open", why = { key = "contract.why.shortage", params = { category = "ore", pct = 60 } },
     effects = { price_per_baseline = 0.1, price_max = 0.25, price_days = 3, influence_issuer = 0.02 }, baseline = 100,
-    delivered = 20, contributions = { Gamma = 20 }, convoys = {} } } }
+    delivered = 20, contributions = { Gamma = 20 }, convoys = {} }
+end
+local function boardCards(list)
+  local env = require("sb2_job_envelope")
+  local out = {}
+  for i = 1, #list do out[i] = env.fromContract(list[i]) end
+  return out
+end
+do
+  local cards = boardCards({ contractView("ct_0001", "here", "titaniumore") })
+  cards[1].here = true
+  local reply = { ok = true, day = 12, cards = cards, unavailable = {} }
   universe = { sendServerUniverseMessage = function(msg) universe_log[#universe_log + 1] = msg; return promise(true, reply) end }
   player.hasCountOfItem = function(_, exact) return exact and 0 or 30 end  -- itemy s parameters
   player.getProperty = function() return nil end
@@ -496,49 +508,52 @@ do
   update(0.1)
   tabContracts()
   for _ = 1, 4 do update(0.1) end
-  t.check(texts["conArea.conList.it1.title"] and texts["conArea.conList.it1.title"]:find("100", 1, true) ~= nil, "contracts tab lists the contract")
+  t.check(texts["conArea.conList.it1.title"] ~= nil, "board tab lists the contract")
   selected["conArea.conList"] = "it1"
   conSelected()
   t.check(texts.conDetail and texts.conDetail:find("Gamma 20", 1, true) ~= nil and visible.conHandIn == true
-    and texts.conHandIn:find("30", 1, true) ~= nil, "contract detail with hand-in button")
-  t.check(#bad_widgets == 0, "contracts tab uses only widgets from the pane config (" .. table.concat(bad_widgets, ",") .. ")")
+    and texts.conHandIn:find("30", 1, true) ~= nil, "board detail with hand-in button")
+  conFilter()
+  t.check(texts.conFilter == T("job.filter.here") and #lists["conArea.conList"] == 1, "filter: this station")
+  conFilter(); conFilter()
+  t.check(#(lists["conArea.conList"] or {}) == 0, "filter: combat hides trade cards")
+  t.check(#bad_widgets == 0, "board tab uses only widgets from the pane config (" .. table.concat(bad_widgets, ",") .. ")")
 end
 
--- ---- pane zmluv od obchodnika (F15) ----
+-- ---- nastenka od obchodnika (F15) ----
 do
-  local cfg = SB2_TEST_CONFIGS["/interface/scripted/sb2_contracts/sb2_contracts.config"]
+  local cfg = SB2_TEST_CONFIGS["/interface/scripted/sb2_jobs/sb2_jobs.config"]
   gui_names = {}
   for name, w in pairs(cfg.gui) do
     gui_names[name] = w
     if w.children then for cn, child in pairs(w.children) do gui_names[name .. "." .. cn] = child end end
   end
   bad_widgets, texts, visible, lists, selected, data = {}, {}, {}, {}, {}, {}
-  local function contract(id, station, item)
-    return { id = id, station_id = station, item = item, category = "ore", quantity = 100, remaining = 80, reserved = 0,
-      unit_reward = 14, ref_price = 10, expires_day = 15, seconds_left = 5400, status = "open",
-      why = { key = "contract.why.test", params = {} },
-      effects = { price_per_baseline = 0.1, price_max = 0.25, price_days = 3, influence_issuer = 0.02 }, baseline = 100,
-      delivered = 0, contributions = {}, convoys = {} }
-  end
   config = { getParameter = function(k) if k == "sb2" then return cfg.sb2 end end }
   world = { sendEntityMessage = function(target, msg)
     if target == 77 and msg == "sb2.merchant.station" then return promise(true, { ok = true, station_id = "here" }) end
     return promise(false, "unhandled")
   end }
-  universe = { sendServerUniverseMessage = function() return promise(true, { ok = true, day = 12,
-    contracts = { contract("ct_1", "elsewhere", "titaniumore"), contract("ct_2", "here", "titaniumore") } }) end }
+  local asked = nil
+  universe = { sendServerUniverseMessage = function(_, args)
+    asked = args
+    return promise(true, { ok = true, day = 12, cards = boardCards({ contractView("ct_2", "here", "titaniumore") }), unavailable = {} })
+  end }
   player.hasCountOfItem = function(_, exact) return exact and 0 or 30 end
   package.loaded["/scripts/sb2_contract_panel.lua"] = true
-  dofile("./mod/interface/scripted/sb2_contracts/sb2_contracts.lua")
+  package.loaded["/scripts/sb2_job_panel.lua"] = true
+  dofile("./mod/interface/scripted/sb2_jobs/sb2_jobs.lua")
   init()
   for _ = 1, 4 do update(0.1) end
-  t.check(#lists["conArea.conList"] == 1, "merchant pane lists only this station's contracts")
+  t.check(asked and asked.giver == "merchant" and asked.station_id == "here" and asked.visit == true,
+    "merchant board asks for this station")
+  t.check(#lists["conArea.conList"] == 1, "merchant board lists the card")
   selected["conArea.conList"] = "it1"
   conSelected()
-  t.check(visible.conHandIn == true and texts.conHandIn:find("30", 1, true) ~= nil, "merchant pane hand-in button")
-  t.check(#bad_widgets == 0, "merchant pane uses only widgets from its config (" .. table.concat(bad_widgets, ",") .. ")")
+  t.check(visible.conHandIn == true and texts.conHandIn:find("30", 1, true) ~= nil, "merchant board hand-in button")
+  t.check(#bad_widgets == 0, "merchant board uses only widgets from its config (" .. table.concat(bad_widgets, ",") .. ")")
   for _, name in ipairs(cfg.scriptWidgetCallbacks) do
-    t.check(type(_G[name]) == "function", "merchant pane: callback " .. name .. " is a global function")
+    t.check(type(_G[name]) == "function", "merchant board: callback " .. name .. " is a global function")
   end
 end
 

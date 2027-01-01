@@ -136,7 +136,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_table_is_complete_and_valid(self):
         ids = [b["id"] for b in cr.BLOCKS]
-        self.assertEqual(ids, [str(i) for i in range(1, 26)])
+        self.assertEqual(ids, [str(i) for i in range(1, 26)] + ["27"])
         for b in cr.BLOCKS:
             self.assertIn(b["judge"], ("log", "partial", "manual"))
             for key in ("ran", "pass", "fail", "info"):

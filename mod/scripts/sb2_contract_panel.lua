@@ -98,6 +98,9 @@ function Panel:whyText(why)
   if why.key == "contract.why.shortage" then return T(why.key, category, p.pct or 0) end
   if why.key == "contract.why.shortage_blockade" then return T(why.key, self.env.faction_name(p.faction), category, p.pct or 0) end
   if why.key == "contract.why.blockade" then return T(why.key, self.env.faction_name(p.faction), p.since or 0) end
+  if why.key == "contract.why.war_supply" then
+    return T(why.key, self.env.faction_name(p.owner), self.env.faction_name(p.faction), category, p.pct or 0)
+  end
   return T(why.key)
 end
 

@@ -412,6 +412,11 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
       local rok, rerr = sb2_budget.pcall(ctx.reputation.afterFaction, ctx.reputation, d, universe, faction_state, applied, result.actions)
       if not rok then _log(ctx, "error: reputation step failed on day " .. d .. ": " .. tostring(rerr)) end
     end
+    -- (6b) zakazky zo stavu (docs/quests-bosses-arenas.md 3.3): za zmluvami, bounty a reputaciou
+    if ctx.jobs ~= nil then
+      local jok, jerr = sb2_budget.pcall(ctx.jobs.afterFaction, ctx.jobs, d, universe, faction_state, { last = d == target_day })
+      if not jok then _log(ctx, "error: job step failed on day " .. d .. ": " .. tostring(jerr)) end
+    end
     if ctx.faction_events then
       _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
     end

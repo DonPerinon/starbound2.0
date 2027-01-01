@@ -52,6 +52,8 @@ local sb2_bounty_host = sb2_load("sb2_bounty_host")
 local sb2_bounty_config = sb2_load("sb2_bounty_config")
 local sb2_contract_host = sb2_load("sb2_contract_host")
 local sb2_contract_config = sb2_load("sb2_contract_config")
+local sb2_job_host = sb2_load("sb2_job_host")
+local sb2_job_config = sb2_load("sb2_job_config")
 local sb2_rep_host = sb2_load("sb2_rep_host")
 local sb2_rep_config = sb2_load("sb2_rep_config")
 local sb2_smuggling_host = sb2_load("sb2_smuggling_host")
@@ -197,6 +199,10 @@ local function _mirrorExtra(self, core)
     extra = extra or {}
     for k, v in pairs(self.power:fleetMirror()) do extra[k] = v end
   end
+  if self.jobs ~= nil then  -- nastenka: kluce j/<id>
+    extra = extra or {}
+    for k, v in pairs(self.jobs:mirrorEntries()) do extra[k] = v end
+  end
   return extra
 end
 
@@ -327,6 +333,19 @@ local function _start(self)
       _log(self, "[SB2_UNIVERSE] error: reputation disabled, setup failed: " .. tostring(rep), "error")
     end
   end
+  -- Nastenka zakaziek (docs/quests-bosses-arenas.md): chyba ju iba vypne; zdroje cita lazy
+  core.ctx.jobs, self.jobs = nil, nil
+  if type(self.env.make_jobs) == "function" then
+    local jok, jobs = pcall(self.env.make_jobs, function() return self.events and self.events.log or nil end,
+      function() return { contracts = self.contracts, bounty = self.bounty, reputation = self.reputation,
+        escort = self.escort, orbital = self.orbital, arena = self.arena } end)
+    if jok and jobs ~= nil then
+      self.jobs = jobs  -- nastenka ukazuje ostatne zdroje aj ked je vlastny stav `job` vypnuty
+      if jobs:init() then core.ctx.jobs = jobs end
+    elseif not jok then
+      _log(self, "[SB2_UNIVERSE] error: job board disabled, setup failed: " .. tostring(jobs), "error")
+    end
+  end
   -- Pasovanie (docs/smuggling.md): chyba ho iba vypne (ekonomika ide dalej); po reputacii, lebo ju cita
   self.smuggling = nil
   if type(self.env.make_smuggling) == "function" then
@@ -429,6 +448,7 @@ local function _persist(self, saved_before)
   local smug_saved = self.smuggling ~= nil and self.smuggling:save()
   local power_saved = self.power ~= nil and self.power:save()
   power_saved = (self.assault ~= nil and self.assault:save()) or power_saved
+  power_saved = (self.jobs ~= nil and self.jobs:save(core:day())) or power_saved
   if core.last_save ~= saved_before or bounty_saved or contracts_saved or rep_saved or smug_saved or power_saved then
     sb2_storage.flush(self.env.inner)
   end
@@ -564,6 +584,7 @@ function UniverseHost:uninit()
     if self.smuggling ~= nil then self.smuggling:save() end
     if self.power ~= nil then self.power:save() end
     if self.assault ~= nil then self.assault:save() end
+    if self.jobs ~= nil then self.jobs:save(self.core:day()) end
     sb2_storage.flush(self.env.inner)
     if self.events ~= nil then self.events:flush(); self.events:sync() end
     -- hostitel uz nebezi: player host sa moze vratit (znacka sa maze, nie prepisuje)
@@ -778,6 +799,36 @@ local function _contractsChanged(self, flush_core)
   if self.contracts:save(self.core:day()) then sb2_storage.flush(self.env.inner) end
   if flush_core then self.core:flush() end
   self.mirror_dirty = true
+end
+
+-- Public API (stable)
+-- Nastenka zakaziek (docs/quests-bosses-arenas.md 9.7): jobs / jobAccept / jobReport.
+function UniverseHost:jobMessage(name, args)
+  local M = sb2_host_protocol.UMSG
+  if self.state ~= "running" or self.jobs == nil then return { ok = false, error = sb2_job_host.ERR_UNAVAILABLE, reason = "disabled" } end
+  local core, h = self.core, self.jobs
+  if name == M.jobs then
+    local r, visited = h:list(core.universe, core.faction, core:day(), args)
+    if visited then core.dirty.stations = true; core:flush() end
+    return r
+  end
+  local r, info
+  if name == M.jobAccept then r = h:accept(args) else r, info = h:report(args, core:day()) end
+  if h:save(core:day()) then sb2_storage.flush(self.env.inner) end
+  if info ~= nil then
+    local rep = self.reputation
+    if rep ~= nil and info.issuer ~= nil and info.delta ~= nil then
+      local ok, err = pcall(function()
+        rep:external(core.universe, core.faction, core:day(), { uuid = args.uuid, name = args.name, faction = info.issuer,
+          src = "job", delta = info.delta, st = info.station_name or info.station_id, id = "job:" .. args.report_id })
+        if rep:save(core:day()) then sb2_storage.flush(self.env.inner) end
+      end)
+      if not ok then _log(self, "[SB2_UNIVERSE] error: job reputation failed: " .. tostring(err), "error") end
+    end
+    core:flush()  -- vola aj flush dennika
+  end
+  if name == M.jobReport or r.ok then self.mirror_dirty = true end
+  return r
 end
 
 -- P2 flotila: sprava -> druh pre sb2_fleet_host:message
@@ -1233,6 +1284,7 @@ function UniverseHost:dispatchMessage(name, args, caller_id)
     if name == M.bountyReport then return self:bountyReport(args) end
     if name == M.bountyOffers then return self:bountyOffers() end
     if name == M.advanceDay then return self:advanceDay(args) end
+    if name == M.jobs or name == M.jobAccept or name == M.jobReport then return self:jobMessage(name, args) end
     if name == M.contracts or name == M.contractClaim or name == M.contractRelease or name == M.contractDeliver
         or name == M.contractPost then
       return self:contractMessage(name, args)
@@ -1431,6 +1483,17 @@ local function engineInit()
             local ok2, icfg = pcall(root.itemConfig, name)
             if ok2 and type(icfg) == "table" and type(icfg.config) == "table" then return icfg.config.price end
             return nil
+          end })
+      end,
+      make_jobs = function(get_log, get_sources)
+        return sb2_job_host.new({ inner = inner, cfg = sb2_job_config.load(), factions = ctx.factions, log = engineLog,
+          get_log = get_log, sources = get_sources,
+          -- FU nasobok penazi podla tieru sveta stanice (pasma vanilla bounty, docs 3.6); cita sa za behu
+          money_mult = function(tier)
+            local ok2, ranks = pcall(root.assetJson, "/quests/bounty/assignment.config:bountyRanks")
+            if not ok2 or type(ranks) ~= "table" or #ranks == 0 then return 1 end
+            local r = ranks[math.max(1, math.min(#ranks, math.floor(tonumber(tier) or 1)))]
+            return r.rewardMultipliers and r.rewardMultipliers.money or 1
           end })
       end,
       make_reputation = function(get_log, get_contracts)

@@ -327,7 +327,7 @@ function Agent:deskArgs(source_id)
       level = self.env.level(), company = c.name, status = c.status, u = c.u, garrison = c.garrison, tariff = c.tariff }
   end
   return { v = 1, faction = self.faction, tier = info.tiers[uuid] or "neutral", day = info.day,
-    level = self.env.level() }
+    level = self.env.level(), station_id = info.station_id }
 end
 
 -- Public API (stable): zabitie NPC zastavi dopinanie na respawn_cooldown_seconds

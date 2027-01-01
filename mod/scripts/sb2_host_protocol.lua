@@ -138,6 +138,12 @@ sb2_host_protocol.UMSG = {
   contractRelease = "sb2.universe.contractRelease",
   contractDeliver = "sb2.universe.contractDeliver",
   contractPost = "sb2.universe.contractPost",
+  -- Nastenka zakaziek (docs/quests-bosses-arenas.md 9.7, sb2_job_host): jobs { giver, station_id?, faction?, uuid?,
+  -- visit? } -> { ok, day, cards, unavailable }; jobAccept { v, job_id, uuid, name } -> { ok, track };
+  -- jobReport { v, job_id, report_id, uuid, name, station_id } -> { ok, result = accepted|duplicate, reward_px }
+  jobs = "sb2.universe.jobs",
+  jobAccept = "sb2.universe.jobAccept",
+  jobReport = "sb2.universe.jobReport",
   -- Obchodna firma (docs/trading-company.md 15.4), vsetky { v, player = {uuid,name}, ... }, viz sb2_company_host
   companyStatus = "sb2.universe.companyStatus",
   companyLedger = "sb2.universe.companyLedger",

@@ -370,7 +370,7 @@ A price change of an input travels to the product of the FU recipe on the same s
 
 A new template is a JSON patch (`add /templates/<id>`) plus the key `contract.title.<id>` in your language packs. Items come from `sb2_economy_tags.config` `item_overrides`; the reward is the FU item price times a factor, capped by `reward.max_base_multiple`.
 
-With the sb2 engine (fork F15) a merchant of a station with open contracts gets a window button: the merchant hook adds `scriptPaneButton = { caption, pane, count }` to the interact data, pointing at `/interface/scripted/sb2_contracts/sb2_contracts.config`. If your merchant already sets `scriptPaneButton`, yours is kept and no contracts button is added.
+With the sb2 engine (fork F15) a merchant of a station with open contracts gets a window button: the merchant hook adds `scriptPaneButton = { caption, pane, count }` to the interact data, pointing at `/interface/scripted/sb2_jobs/sb2_jobs.config` (the job board of the station). If your merchant already sets `scriptPaneButton`, yours is kept and no contracts button is added.
 
 ### `/configs/sb2_reputation.config` (player faction reputation, Provisional)
 

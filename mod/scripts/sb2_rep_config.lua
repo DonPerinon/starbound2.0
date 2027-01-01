@@ -81,6 +81,7 @@ function sb2_rep_config.validate(cfg)
     R(type(row) == "table" and _num(row.issuer) and (row.blockader == nil or _num(row.blockader)),
       "sources.contract.by_template." .. tostring(tpl), "needs a number 'issuer' (and optional 'blockader')")
   end
+  need("job", { "daily_cap", "ceiling" })
   need("bounty_contract", { "beneficiary", "target_faction", "daily_cap", "ceiling" })
   need("amnesty", { "points", "helped_window_days" })
   local st = cfg.strategic

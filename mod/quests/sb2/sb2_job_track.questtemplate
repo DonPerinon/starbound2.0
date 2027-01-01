@@ -1,0 +1,26 @@
+{
+  "id" : "sb2_job_track",
+  "title" : " ",
+  "text" : " ",
+  "showAcceptDialog" : false,
+  "showCompleteDialog" : false,
+  "showFailDialog" : false,
+  "hideCrossServer" : true,
+  "parameters" : {},
+  "completionText" : " ",
+  "moneyRange" : [0, 0],
+  "canBeAbandoned" : true,
+
+  "updateDelta" : 60,
+  "script" : "/quests/sb2/sb2_job_track.lua",
+  "scriptConfig" : {
+    "portraits" : {
+      "default" : "player"
+    },
+    "generatedText" : {
+      "text" : {
+        "default" : [ " " ]
+      }
+    }
+  }
+}
