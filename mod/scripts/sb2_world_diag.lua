@@ -238,8 +238,24 @@ local asl_env = nil  -- env sond, kym bezi uloha alebo znacky
 sb2_world_diag.GUARD_JOURNAL = "sb2_asl_probe_guard"  -- = sb2_asl_probe.GUARD_JOURNAL (test to kontroluje); bez nacitania sondy pri kazdom init
 
 -- Public API (stable)
--- Engine update: posunie sondu /sb2 probe (sb2_asl_probe), ak nejaka bezi. Inak jedno porovnanie.
+-- Engine update: upratanie dennika PC-P2 po starte sveta a posun sondy /sb2 probe (sb2_asl_probe), ak nejaka bezi.
+-- Inak dve porovnania.
+sb2_world_diag.CLEANUP_TIMEOUT_SECONDS = 60  -- ako dlho po starte sveta cakat na NPC straze z dennika PC-P2
+local journal_cleanup = nil  -- sb2_asl_probe.newJournalCleanup, kym dennik caka na nacitanie okolia
+
+-- Internal: jeden krok upratania dennika (chyba ho zrusi a zaloguje; dennik ostane na dalsi start)
+local function _cleanupStep(dt)
+  local ok, res = pcall(journal_cleanup.step, journal_cleanup, dt)
+  if not ok then
+    sb.logError("[SB2_ASL_PROBE] PC-P2 cleanup failed: %s", tostring(res))
+    journal_cleanup = nil
+  elseif res then
+    journal_cleanup = nil
+  end
+end
+
 function sb2_world_diag.update(dt)
+  if journal_cleanup ~= nil then _cleanupStep(dt) end
   local probe = _G["sb2_asl_probe"]
   if probe == nil or not probe.active() then asl_env = nil return end
   if asl_env == nil then asl_env = aslEnv() end
@@ -249,16 +265,19 @@ end
 
 -- Public API (stable)
 -- Engine init: zaregistruje handler spravy. Bez message API (iny engine) sa nic nedeje.
--- Ak na svete ostal dennik sondy PC-P2 (hra padla pocas drzania), vrati straz do povodneho timu.
+-- Ak na svete ostal dennik sondy PC-P2 (hra padla pocas drzania), vrati straz do povodneho timu (az ked sa
+-- nacita okolie dennika, najviac CLEANUP_TIMEOUT_SECONDS, pozri update).
 function sb2_world_diag.init()
   if type(message) ~= "table" or type(message.setHandler) ~= "function" then return end
   if type(world) == "table" and type(world.getProperty) == "function" and world.getProperty(sb2_world_diag.GUARD_JOURNAL) ~= nil then
+    -- NPC okolo dennika sa pri init este nenacitali: prvy pokus hned, dalsie z update (kym nie je oblast aktivna)
     local okc, err = pcall(function()
       local probe = sb2_load("sb2_asl_probe")
       local cfg = probe.loadConfig(function(path) return sb2_load("sb2_config").load(path) end)
-      probe.cleanupJournal(aslEnv(), cfg)
+      journal_cleanup = probe.newJournalCleanup(aslEnv(), cfg, sb2_world_diag.CLEANUP_TIMEOUT_SECONDS, 1)
     end)
-    if not okc then sb.logError("[SB2_ASL_PROBE] PC-P2 cleanup on world init failed: %s", tostring(err)) end
+    if not okc then sb.logError("[SB2_ASL_PROBE] PC-P2 cleanup on world init failed: %s", tostring(err))
+    else _cleanupStep(0) end
   end
   message.setHandler(sb2_host_protocol.WMSG.diag, function(_, _, args)
     local ok, env = pcall(engineEnv)

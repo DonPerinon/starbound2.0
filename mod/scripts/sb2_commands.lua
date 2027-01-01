@@ -36,7 +36,8 @@ local function _who(env, connection_id)
 end
 
 -- Public API (stable)
--- Vybavi `/sb2 ...`. env = { is_admin(cid) -> bool, uuid(cid) -> string|nil, client_world(cid) -> string|nil,
+-- Vybavi `/sb2 ...`. env = { is_admin(cid) -> bool, uuid(cid) -> string|nil, name(cid) -> string|nil (volitelne),
+-- client_world(cid) -> string|nil,
 -- send_universe(name, payload) -> promise, send_world(world_id, name, payload) -> promise }.
 -- Vrati string (hotova odpoved) alebo promise (engine pocka na string od universe hostu / sveta).
 function sb2_commands.handle(env, connection_id, args)
@@ -60,7 +61,8 @@ function sb2_commands.handle(env, connection_id, args)
   if req.sub == "power" then
     -- mocnost hracov (P1): clen firmy (clo, ponuky) alebo admin (testovacie prikazy); prava overi universe host
     return env.send_universe(sb2_host_protocol.LOCAL_UMSG.diag, { sub = req.sub, lang = sb2_i18n.getLanguage(),
-      admin = env.is_admin(connection_id) == true, uuid = env.uuid(connection_id), words = req.words })
+      admin = env.is_admin(connection_id) == true, uuid = env.uuid(connection_id), words = req.words,
+      name = type(env.name) == "function" and env.name(connection_id) or nil })  -- meno do dennika mocnosti
   end
   if route == "universe" then
     return env.send_universe(sb2_host_protocol.LOCAL_UMSG.diag,
@@ -83,6 +85,11 @@ local function engineEnv()
       return cid == 0 or universe.isAdmin(cid)
     end,
     uuid = function(cid) if cid == 0 then return nil end local u = universe.uuidForClient(cid); return u end,
+    name = function(cid)
+      if cid == 0 or type(universe.clientNick) ~= "function" then return nil end
+      local n = universe.clientNick(cid)
+      return type(n) == "string" and n or nil
+    end,
     client_world = function(cid) if cid == 0 then return nil end local w = universe.clientWorld(cid); return w end,
     send_universe = function(name, payload) local p = universe.sendOwnUniverseMessage(name, payload); return p end,
     send_world = function(world_id, name, payload) local p = universe.sendWorldMessage(world_id, name, payload); return p end,

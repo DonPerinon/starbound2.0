@@ -224,6 +224,11 @@ do
   commands.handle(env, 1, { "status" })
   t.check(sent[5].payload.lang == "en", "other players keep the default language")
   t.check(has(commands.handle(env, 2, { "nope" }), "Neznámý příkaz"), "errors in the player's language")
+  env.name = function(cid) return "Nick" .. cid end
+  commands.handle(env, 2, { "power", "tariff", "5" })
+  t.check(sent[6].payload.sub == "power" and sent[6].payload.name == "Nick2" and sent[6].payload.uuid == "uuid-2",
+    "/sb2 power carries the player's name for the power journal")
+  env.name = nil
   -- zretazenie s inym `command` (OpenStarbound servercommands / iny mod)
   t.check(type(command) == "function", "global command hook installed")
   commands.reset()

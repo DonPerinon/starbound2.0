@@ -120,6 +120,43 @@ end
 
 function Host:isEnabled() return self.state ~= nil and self.disabled == nil end
 
+-- Internal: posledny den, ktoreho report mocnosti (`power:<firma>:<den>`, beforeFaction) FIS uplatnil, alebo nil
+local function _lastAppliedDay(fs, company_id)
+  if type(fs.external_applied) ~= "table" or company_id == nil then return nil end
+  local prefix, best = "power:" .. tostring(company_id) .. ":", nil
+  for _, id in ipairs(fs.external_applied) do
+    if type(id) == "string" and id:sub(1, #prefix) == prefix then
+      local rest = id:sub(#prefix + 1)
+      local d = rest:match("^%d+$") and tonumber(rest) or nil
+      if d ~= nil and (best == nil or d > best) then best = d end
+    end
+  end
+  return best
+end
+
+-- Public API (stable): po init, s nacitanym faction state. Faction state sa uklada s dnom (commit), stav mocnosti
+-- az po nom: pad medzi zapismi necha stav mocnosti pred dnom, ktoreho report (dnesne akumulatory a odlozene
+-- upravy `pending_external`) FIS uz uplatnil a ulozil. Tie sa potom zahodia, inak by ich dalsi den uplatnil druhy
+-- raz (vyber firmy dvakrat, obchod dvakrat). Dokaz: id `power:<firma>:<den>` v `fs.external_applied` pre den
+-- novsi ako `before_day`. Vrati true, ak sa nieco zahodilo.
+function Host:reconcile(fs)
+  if not self:isEnabled() or type(fs) ~= "table" then return false end
+  local state = self.state
+  if state.before_day == nil then return false end  -- nezname (stav zo schemy 3): nic sa neda overit
+  local applied = _lastAppliedDay(fs, state.company_id)
+  if applied == nil or applied <= state.before_day then return false end
+  local trades, pend = 0, #state.pending_external
+  for _ in pairs(state.today.trade or {}) do trades = trades + 1 end
+  _log(self, "warning: power state was not saved after day " .. applied .. " (last saved day " .. state.before_day
+    .. "): its accumulators (" .. trades .. " trade stations) and " .. pend .. " pending faction adjustments were "
+    .. "already applied by the factions and are dropped; power changes of that day are lost", "warn")
+  state.today = sb2_power_state.newToday()
+  state.pending_external = {}
+  state.before_day = applied
+  self.dirty = true
+  return true
+end
+
 -- Internal: firma. Vrati { api, state, host, exists } alebo nil, dovod ("no_module" = nic o firme nevieme).
 local function _company(self)
   if self.api == nil then
@@ -215,13 +252,19 @@ local function _systemKey(rec)
   return sys
 end
 
--- Internal: je stanica blokovana? Vrati true/false a frakciu blokady (prva podla id eventu).
-local function _blockaded(fs, rec, day)
+-- Internal: je stanica blokovana? Vrati true/false a frakciu blokady (prva podla id eventu). S `pick(faction)`
+-- vrati ako druhu hodnotu prvu blokujucu frakciu, pre ktoru pick plati (obliehanie: ktorakolvek vo vojne s firmou).
+local function _blockaded(fs, rec, day, pick)
   local sys = _systemKey(rec)
+  local blocked, first = false, nil
   for _, ev in ipairs(sb2_faction_state.activeEvents(fs, day, "blockade")) do
-    if ev.target_station == rec.station_id or (sys ~= nil and ev.regional_key == sys) then return true, ev.faction end
+    if ev.target_station == rec.station_id or (sys ~= nil and ev.regional_key == sys) then
+      if pick == nil then return true, ev.faction end
+      blocked = true
+      if first == nil and pick(ev.faction) then first = ev.faction end
+    end
   end
-  return false, nil
+  return blocked, first
 end
 
 local function _stationName(rec, sid) return sb2_util.truncateUtf8(tostring(rec and rec.display_name or sid), 48) end
@@ -306,6 +349,8 @@ function Host:beforeFaction(day, universe, fs)
     escort = state.today.escort, invest = invest, besieged = besieged, raided = state.today.raided or {} })
   for sid, d in pairs(last_src) do _station(self, sid).last_src = d end
   state.today = sb2_power_state.newToday()
+  -- den, ktory spotreboval `today` a `pending_external` (ulozi sa s nimi; reconcile po pade, schema 4)
+  state.before_day = day
   self.dirty = true
   local deltas, causes_by = {}, {}
   for _, sid in ipairs(sb2_util.sortedKeys(out)) do
@@ -779,12 +824,12 @@ local function _day(self, day, universe, fs)
     local rival, rival_share = _rival(self, fs, sid)
     _logDay(self, sid, day, share, rival, rival_share)
     _milestone(self, co, st, sid, day, share)
-    local blocked, by = _blockaded(fs, rec, day)
+    -- obliehatel = ktorakolvek blokujuca frakcia vo vojne s firmou (nie iba prva blokada podla id)
+    local blocked, by = _blockaded(fs, rec, day, function(fid) return state.stance[fid] ~= nil and state.stance[fid].war ~= nil end)
     -- strata obliehanim (5.2): frakcia vo vojne s firmou drzi blokadu siege_loss_days, upevnenie nechrani
     local sieged = false
     if st.owned_since ~= nil then
-      local bst = by and state.stance[by] or nil
-      st.siege_days = (blocked and bst ~= nil and bst.war ~= nil) and (st.siege_days or 0) + 1 or nil
+      st.siege_days = (blocked and by ~= nil) and (st.siege_days or 0) + 1 or nil
       if (st.siege_days or 0) >= tk.siege_loss_days then
         sieged = true
         sb2_power_territory.release(st)
@@ -1267,6 +1312,13 @@ end
 
 -- Internal: admin nastavi vplyv firmy na stanici na `target` (0..1) cez FIS (report mocnosti): NPC frakcie sa
 -- najprv pomerne znizia, aby sucet ostal <= 1 (normalizacia by inak znizila aj firmu).
+-- Vrati true / false (report uz bol uplatneny, FIS ho zahodil; nic sa nezmenilo).
+local function _nextAdminSeq(self)
+  self.state.admin_seq = (self.state.admin_seq or 0) + 1  -- perzistentne (schema 4): id nesmie kolidovat po restarte
+  self.dirty = true
+  return self.state.admin_seq
+end
+
 local function _setInfluence(self, fs, sid, target, day)
   local row = fs.influence[sid] or {}
   local others = 0
@@ -1279,9 +1331,14 @@ local function _setInfluence(self, fs, sid, target, day)
     if fid ~= CO and k < 1 then deltas[#deltas + 1] = { station_id = sid, faction = fid, delta = row[fid] * (k - 1) } end
   end
   deltas[#deltas + 1] = { station_id = sid, faction = CO, delta = target - (row[CO] or 0) }
-  self.admin_seq = (self.admin_seq or 0) + 1
-  sb2_faction_rules.applyExternal(fs, { reports = { { id = "power:admin:" .. day .. ":" .. self.admin_seq .. ":" .. sid,
-    power = true, influence_deltas = deltas } } }, self.env.factions, day)
+  local id = "power:admin:" .. day .. ":" .. _nextAdminSeq(self) .. ":" .. sid
+  local applied = sb2_faction_rules.applyExternal(fs, { reports = { { id = id, power = true, influence_deltas = deltas } } },
+    self.env.factions, day)
+  if #applied.skipped > 0 then
+    _log(self, "error: admin influence report '" .. id .. "' was already applied, command ignored", "error")
+    return false
+  end
+  return true
 end
 
 local REACTIONS = { tariff = "TARIFF_CO", blockade = "BLOCKADE_CO", gang = "HIRE_GANG", war = "WAR_CO",
@@ -1325,8 +1382,7 @@ function Host:command(universe, fs, day, args)
   end
   if sub == "tariff" or sub == "accept" or sub == "decline" then
     if not member then return { key = "power.error.not_member" } end
-    self.admin_seq = (self.admin_seq or 0) + 1
-    local op = "cmd:" .. day .. ":" .. self.admin_seq .. ":" .. tostring(args.clock or 0)
+    local op = "cmd:" .. day .. ":" .. _nextAdminSeq(self) .. ":" .. tostring(args.clock or 0)
     if sub == "tariff" then
       local sid = here or _firstOwned(self, known)
       local n = tonumber(words[2])
@@ -1348,7 +1404,7 @@ function Host:command(universe, fs, day, args)
     local n = sub == "take" and math.max(60, _pct(self.cfg.takeover.threshold + self.cfg.takeover.margin))
       or tonumber(words[2])
     if n == nil or n < 0 or n > 100 then return { key = "power.cmd.usage" } end
-    _setInfluence(self, fs, sid, n / 100, day)
+    if not _setInfluence(self, fs, sid, n / 100, day) then return { key = "power.cmd.duplicate" } end
     if sub == "take" then
       local st = _station(self, sid)
       if st.owned_since == nil then

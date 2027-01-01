@@ -277,6 +277,23 @@ do
   t.check(bak ~= nil and bak.record.sum == v1.sections.inbox.sum and storage.fingerprint(bak.part.data) == bak.record.sum,
     "the old inbox section is backed up")
   t.check(mem.load(old_part) == nil, "the old single part is removed")
+  -- zaloha layoutu 1 sa zmaze az po LAYOUT_BACKUP_KEEP_LOADS overenych nacitaniach (pocitadlo nesie zaloha)
+  local bak_logs = {}
+  local counted = { load = mem.load, keys = mem.keys, delete = mem.delete, save = mem.save,
+    log = function(m) bak_logs[#bak_logs + 1] = m end }
+  local keep = storage.LAYOUT_BACKUP_KEEP_LOADS
+  for i = 1, keep - 1 do storage.newUniverseBackend(counted).load(key) end
+  t.check(mem.load(key .. "_bak_layout1") ~= nil and mem.load(key .. "_bak_layout1").ok_loads == keep - 1,
+    "layout 1 backup kept for the first " .. (keep - 1) .. " loads")
+  local saved_manifest = mem.load(key)
+  local bad_m = copy(saved_manifest); bad_m.sections.stations.sum = "00000000-0"
+  mem.save(key, bad_m)
+  t.expectError(function() storage.newUniverseBackend(counted).load(key) end, "checksum", "a damaged state fails to load")
+  t.check(mem.load(key .. "_bak_layout1").ok_loads == keep - 1, "a failed load does not count")
+  mem.save(key, saved_manifest)
+  storage.newUniverseBackend(counted).load(key)
+  t.check(mem.load(key .. "_bak_layout1") == nil and #bak_logs == 1 and bak_logs[1]:find("removed after " .. keep, 1, true) ~= nil,
+    "layout 1 backup removed (and logged) after " .. keep .. " verified loads")
   t.check(same(storage.newUniverseBackend(inner).load(key), state), "migrated state reloads identically")
   t.expectError(function() storage.newSectionedBackend(inner, old_layout).load(key) end, "newer",
     "a layout 1 reader refuses layout 2")
@@ -477,6 +494,29 @@ do
   t.check(a_main and b_main and updates > 1, "hooks of a sliced day run on the main thread")
   t.check(a_calls == b_calls and a_calls ~= "" and same(a.core.faction, b.core.faction)
     and same(a.core.universe.station_inbox, b.core.universe.station_inbox), "same hooks, same order, same state")
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- 8) /sb2 power pocas rozrezaneho dna: den sa najprv dokonci, stav sily sa neulozi uprostred dna
+-- ---------------------------------------------------------------------------------------------
+do
+  local h = prepared(true)
+  local day = h.core:day()
+  local updates = 0
+  repeat tick(h); updates = updates + 1 until h.core:dayInProgress() or updates > 50
+  t.check(h.core:dayInProgress(), "a sliced day is half-computed before the command")
+  local mid_calls, mid_saves, calls, saves = 0, 0, 0, 0
+  h.power = {
+    command = function() calls = calls + 1; if h.core:dayInProgress() then mid_calls = mid_calls + 1 end
+      return { key = "power.cmd.usage" } end,
+    save = function() saves = saves + 1; if h.core:dayInProgress() then mid_saves = mid_saves + 1 end; return true end }
+  logs = {}
+  local reply = h:diag({ sub = "power", words = { "status" }, admin = true, lang = "en" })
+  t.check(type(reply) == "string" and reply:find("sb2 diag error", 1, true) == nil, "the power command replies")
+  t.check(calls == 1 and mid_calls == 0, "power:command runs only after the day is finished")
+  t.check(saves >= 1 and mid_saves == 0, "no power save happens mid-day")
+  t.check(not h.core:dayInProgress() and h.core:day() == day + 1 and count("finished early for power command") == 1,
+    "the day was finished (and logged) by the power command")
 end
 
 t.finish()

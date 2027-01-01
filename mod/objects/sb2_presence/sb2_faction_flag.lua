@@ -11,7 +11,7 @@ local sb2_presence = _G.sb2_presence
 local cfg, order, owner = nil, {}, nil
 
 local function apply()
-  local info = sb2_presence.engineStation()
+  local info = sb2_presence.engineStation(true)  -- iba init a sprava: vzdy cerstvy vlastnik
   owner = info and info.owner or nil
   local shown = owner or storage.sb2_flag_faction
   local f = shown and cfg.factions[shown] or nil

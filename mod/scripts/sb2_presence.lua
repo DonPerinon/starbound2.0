@@ -19,6 +19,7 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_config = sb2_load("sb2_config")
 local sb2_station = sb2_load("sb2_station")
 local sb2_storage = sb2_load("sb2_storage")
+local sb2_trade_report = sb2_load("sb2_trade_report")
 
 local sb2_presence = {}
 
@@ -30,6 +31,10 @@ sb2_presence.MSG_REACT = "sb2.presence.react"
 sb2_presence.MSG_DESK = "sb2.presence.official"
 
 local function _num(v, min) return type(v) == "number" and v >= min end
+
+-- default pre `station_cache_seconds` (starsie configy ho nemaju): ako dlho NPC a vlajka veria nacitanemu
+-- vlastnikovi a reputacnym urovniam, ak sa revizia market stavu nezmenila
+sb2_presence.STATION_CACHE_SECONDS = 20
 
 -- Public API (stable)
 function sb2_presence.validateConfig(cfg)
@@ -43,7 +48,8 @@ function sb2_presence.validateConfig(cfg)
     req(type(slot.type) == "string" and cfg.npc_roles[slot.type] ~= nil and _num(slot.count, 0),
       "sb2_presence.config: slot needs a type from npc_roles and a count")
   end
-  for _, key in ipairs({ "respawn_cooldown_seconds", "idle_despawn_seconds", "tick_seconds", "react_radius",
+  if cfg.station_cache_seconds == nil then cfg.station_cache_seconds = sb2_presence.STATION_CACHE_SECONDS end
+  for _, key in ipairs({ "station_cache_seconds", "respawn_cooldown_seconds", "idle_despawn_seconds", "tick_seconds", "react_radius",
     "idle_radius", "react_cooldown_seconds", "react_timeout_seconds", "gossip_delay_seconds", "player_built_radius", "line_variants", "armor_tier_max" }) do
     req(_num(cfg[key], 0), "sb2_presence.config: " .. key .. " must be a number >= 0")
   end
@@ -283,14 +289,33 @@ local function _engineMarketState()
   return world.getProperty(sb2_storage.marketKey(station_id, uid)), station_id
 end
 
+-- Public API (stable)
+-- Cache stationInfo (docs/performance-baseline.md): market state stanice je velky a world.getProperty ho cely
+-- konvertuje, NPC sa pytaju kazdu sekundu. Znovu sa cita iba ked sa zmeni revizia (get_rev, zvysi ju agent po
+-- obchode / zmene), po `ttl` sekundach (denna dodavka reviziu nemusi zvysit) alebo na vyziadanie (fresh).
+-- opts = { read() -> info|nil, get_rev() -> any, now() -> sekundy, ttl }. Vrati objekt s :get(fresh).
+function sb2_presence.newStationCache(opts)
+  local c = { read = opts.read, get_rev = opts.get_rev, now = opts.now, ttl = opts.ttl, have = false, reads = 0 }
+  function c:get(fresh)
+    local now = self.now()
+    local rok, rev = pcall(self.get_rev)
+    if not rok then rev = nil end
+    if not fresh and self.have and self.rev == rev and now >= self.at and now - self.at < self.ttl then return self.info end
+    self.info, self.rev, self.at, self.have = self.read(), rev, now, true
+    self.reads = self.reads + 1
+    return self.info
+  end
+  return c
+end
+
 -- Public API (stable): identita sveta v server kontexte
 function sb2_presence.worldId()
   if type(world.id) == "function" then return world.id() end
   return world.getProperty("sb2_world_id")
 end
 
--- Public API (stable): stationInfo tohto sveta pre NPC a vlajku (nil pri chybe / neznamej stanici)
-function sb2_presence.engineStation()
+-- Internal: stationInfo z market stavu sveta (drahe: cely stav sa konvertuje)
+local function _engineReadStation()
   local ok, state, station_id = pcall(_engineMarketState)
   if not ok then
     sb.logWarn((("[SB2_PRESENCE] cannot read the station state: " .. tostring(state)):gsub("%%", "%%%%")))
@@ -299,6 +324,22 @@ function sb2_presence.engineStation()
   local info = sb2_presence.stationInfo(state)
   if info ~= nil then info.station_id = station_id end
   return info
+end
+
+local engine_cache = nil  -- per entita (kazdy skript ma vlastny Lua stav)
+
+-- Public API (stable): stationInfo tohto sveta pre NPC a vlajku (nil pri chybe / neznamej stanici). Vysledok je
+-- z cache (newStationCache), nemenit ho. fresh = true vynuti nove citanie (vlajka na spravu obchodnika).
+function sb2_presence.engineStation(fresh)
+  if engine_cache == nil then
+    local ttl = sb2_presence.STATION_CACHE_SECONDS
+    local cok, cfg = pcall(sb2_presence.loadConfig)
+    if cok and type(cfg) == "table" then ttl = cfg.station_cache_seconds end
+    engine_cache = sb2_presence.newStationCache({ read = _engineReadStation, ttl = ttl,
+      get_rev = function() return world.getProperty(sb2_trade_report.REV_PROPERTY) end,
+      now = function() return world.time() end })
+  end
+  return engine_cache:get(fresh == true)
 end
 
 local function _log(msg, level)

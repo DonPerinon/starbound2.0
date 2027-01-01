@@ -216,4 +216,41 @@ local found = false
 for _, l in ipairs(lines) do if l.id == "license" then found = true end end
 t.check(found and with < plain, "licence lowers the inspection chance and shows a reason row")
 
+-- cache stationInfo (review 5): NPC sa pytaju kazdu sekundu, velky market state sa cita iba pri zmene revizie / TTL
+do
+  local clock, rev, reads = 0, 1, 0
+  local state = { day_index = 3, rep_tiers = { owner = "floran", by_uuid = { u1 = "hostile" } } }
+  local cache = presence.newStationCache({ ttl = cfg.station_cache_seconds, now = function() return clock end,
+    get_rev = function() return rev end,
+    read = function() reads = reads + 1; return presence.stationInfo(state) end })
+  t.check(cfg.station_cache_seconds == 20, "station_cache_seconds from the config")
+  -- 4 NPC (kazde ma vlastny Lua stav, teda vlastnu cache), 60 s po 1 s
+  local caches = { cache }
+  for i = 2, 4 do
+    caches[i] = presence.newStationCache({ ttl = cfg.station_cache_seconds, now = function() return clock end,
+      get_rev = function() return rev end,
+      read = function() reads = reads + 1; return presence.stationInfo(state) end })
+  end
+  for sec = 1, 60 do
+    clock = sec
+    for i = 1, 4 do caches[i]:get() end
+  end
+  t.check(reads == 12, "4 NPCs x 60 s: " .. reads .. " market state reads instead of 240")
+  local info = cache:get()
+  t.check(info.owner == "floran" and info.tiers.u1 == "hostile", "cached info is the station info")
+  state.rep_tiers.owner = "apex"
+  local before = reads
+  t.check(cache:get().owner == "floran" and reads == before, "unchanged revision within the TTL: no read")
+  rev = 2
+  t.check(cache:get().owner == "apex" and reads == before + 1, "a new market revision is read at once")
+  state.rep_tiers.by_uuid.u1 = "ally"
+  clock = clock + cfg.station_cache_seconds
+  t.check(cache:get().tiers.u1 == "ally", "TTL expiry re-reads (the daily delivery need not bump the revision)")
+  state.rep_tiers = nil
+  t.check(cache:get(true) == nil, "fresh = true always reads")
+  clock = clock - 100
+  state.rep_tiers = { owner = "hylotl", by_uuid = {} }
+  t.check(cache:get().owner == "hylotl", "clock going back re-reads")
+end
+
 t.finish()
