@@ -114,6 +114,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Ťažobné plošiny a vlastná stanica | 20 Industrial Chains / nové | v2.0 | |
 | Mapa galaxie s vrstvami (frakcie, konflikty, obchod, ceny) | nová feature, `docs/galaxy-map.md` | v1.0 | veľký cieľ, engine F14+ |
 | Pomenované sektory (vesmír rozdelený na pomenované oblasti, napr. „Apexské pohraničí“, každá s vlastnými frakciami, cenami a nebezpečenstvom; správa pri vstupe; na mape ako územia) | nová feature, stavia na regiónoch vplyvu (FIS), mape galaxie (28) a denníku | v1.0 | dátová vrstva modu, bez zmeny enginu; náhrada za „viac galaxií“, ktoré engine nepozná a neodporúčame ich (2026-12-31) |
+| Obsah viditeľný vo svete: frakčné stanice, NPC, vlajky, náklad, objekty firmy, doklady, knihy; pravidlá kompatibility s FU pre obsah | nová (obsahová fáza C0–C4) | v0.5 (C0–C3), C4 v1.0 | návrh `docs/content-v05.md` (2027-01-01) |
 
 Platí brzda (`CLAUDE.md`): každý z nich až po overení hlavnej slučky v hre a s vlastným návrhovým dokumentom.
 
