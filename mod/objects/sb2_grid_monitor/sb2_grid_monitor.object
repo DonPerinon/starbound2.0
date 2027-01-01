@@ -6,7 +6,7 @@
   "price" : 400,
   "printable" : false,
   "description" : "Wire it into a power network: supply, demand, batteries and which machines switch off first.",
-  "shortdescription" : "SB2 Grid Monitor",
+  "shortdescription" : "Grid Monitor",
   "race" : "generic",
   "objectType" : "object",
   "health" : 2.0,

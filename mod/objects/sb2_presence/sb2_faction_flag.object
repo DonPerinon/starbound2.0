@@ -6,7 +6,7 @@
   "price": 0,
   "printable": false,
   "description": "A flag that flies the colours of the faction that holds this station. Without an owner, interact to pick a faction.",
-  "shortdescription": "SB2 Faction Flag",
+  "shortdescription": "Faction Flag",
   "race": "generic",
   "objectType": "object",
   "health": 1.0,

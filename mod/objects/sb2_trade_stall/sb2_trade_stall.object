@@ -5,8 +5,8 @@
   "category" : "decorative",
   "price" : 0,
   "printable" : false,
-  "description" : "SB2 test trade stall: sells liquid water, titanium bars and core fragments at the station price, plus a torch at the plain FU price.",
-  "shortdescription" : "SB2 Trade Stall",
+  "description" : "Test stall: sells liquid water, titanium bars and core fragments at the station price, and a torch at the plain FU price.",
+  "shortdescription" : "Trade Stall (test)",
   "race" : "generic",
   "objectType" : "object",
   "health" : 3.0,
@@ -17,8 +17,8 @@
     "config" : "/interface/windowconfig/merchant.config",
     "paneLayoutOverride" : {
       "windowtitle" : {
-        "title" : "SB2 Trade Stall",
-        "subtitle" : "^#b9b5b2;Station prices from the SB2 economy"
+        "title" : "Trade Stall (test)",
+        "subtitle" : "^#b9b5b2;Station prices from the living economy"
       }
     },
     "buyFactor" : 1.0,

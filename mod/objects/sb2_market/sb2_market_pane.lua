@@ -216,7 +216,7 @@ local function factionColor(faction_id)
   return faction_colors[faction_id]
 end
 
--- Internal: titulok okna (hlavicka ako vanilla okna): "SB2 Market" + stanica a den
+-- Internal: titulok okna (hlavicka ako vanilla okna): "Market Terminal" + stanica a den
 local function updateTitle()
   if type(pane.setTitle) ~= "function" then return end
   local subtitle = ""

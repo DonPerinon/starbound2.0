@@ -484,7 +484,7 @@ a robí zálohu sveta (`…_asl_as_N….world` vedľa sveta). Potrebuje firmu (b
 ## 25. Moc hráča P2: flotila firmy a Velitelský pult [save] (15 min)
 
 Mod P2 (`docs/player-power.md` Status P2). Iba po bloku 22 (P1 v hre overené). Potrebuje firmu z bloku 2 a admina
-(`/admin`). Pult je v zozname receptov kovadliny (`SB2 Command Console`, železo, meď, sklo); polož ho na loď alebo na
+(`/admin`). Pult je v zozname receptov kovadliny (`Command Console`, po česky Velitelský pult; železo, meď, sklo); polož ho na loď alebo na
 stanicu a otvor (E).
 
 1. `/sb2 power fleet money 200000` → „Admin: do fondu firmy přidáno 200000 px.“; Firma → Kniha riadok „admin příspěvek“.

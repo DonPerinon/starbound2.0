@@ -8,7 +8,7 @@
   "price": 5000,
   "printable": false,
   "description": "Builds an atmosphere for a terraforming project. Feed it oxygen and nitrogen. 600 W.",
-  "shortdescription": "SB2 Atmosphere Processor",
+  "shortdescription": "Atmosphere Processor",
   "race": "generic",
   "objectType": "container",
   "health": 3.0,

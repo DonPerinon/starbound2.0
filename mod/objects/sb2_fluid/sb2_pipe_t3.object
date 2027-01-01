@@ -8,7 +8,7 @@
   "price": 90,
   "printable": false,
   "description": "Fluid pipe, 300 units per second. Connects to touching pipes, tanks and ports. The slowest pipe limits the whole network.",
-  "shortdescription": "SB2 Pipe Mk3",
+  "shortdescription": "Pipe Mk3",
   "race": "generic",
   "objectType": "object",
   "health": 2.0,

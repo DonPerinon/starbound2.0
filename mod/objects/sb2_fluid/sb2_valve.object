@@ -8,7 +8,7 @@
   "price": 120,
   "printable": false,
   "description": "A pipe that can be closed, here or by wire.",
-  "shortdescription": "SB2 Valve",
+  "shortdescription": "Valve",
   "race": "generic",
   "objectType": "object",
   "health": 2.0,

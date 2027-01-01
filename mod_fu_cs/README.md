@@ -29,6 +29,16 @@ python3 tools/fu_i18n/extract_strings.py <rozbalený mod> translations/arcana_cs
 na súbory modu, ktorý hráč nemá nainštalovaný (ignoruje ich, alebo píše chybu do logu), zatiaľ nie
 je overené v hre.
 
+Tabuľka `sb2_cs.json` nesie české názvy a popisy vlastných itemov, objektov a kníh hlavného modu
+(`mod/`). Texty okien (`.config`) prekladá za behu `sb2_i18n`, preto ich extrakcia vynecháva:
+
+```
+python3 tools/fu_i18n/extract_strings.py mod translations/sb2_cs.json --source starbound-2.0 --skip-ext .config
+```
+
+Anglický názov itemu je bez prefixu `SB2` a bez interného id (id ostáva v `objectName` / `itemName`);
+český názov sa zhoduje s titulkom okna v `mod/configs/lang/cs.config` (napr. Velitelský pult, Tržní terminál).
+
 Workflow, rozsah a pravidlá: `docs/fu-translation-cs.md`. Prekladová tabuľka `translations/fu_cs.json`
 vznikne prvým spustením extraktora nad lokálnou kópiou FU (FU assety nie sú v tomto repozitári).
 
