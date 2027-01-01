@@ -9,7 +9,7 @@ up with row cells, missing images (KI-010) and see-through window art.
 What it draws:
   background  fileHeader / fileBody / fileFooter stacked (footer at gui y 0), checked for transparency
   title       icon at paneIconOffset, title / subtitle at paneTitleOffset / paneSubTitleOffset
-  image       file at position
+  image       file at position (directives ?crop=x0;y0;x1;y1 and ?multiply=rrggbb are applied)
   label       hobo.ttf at fontSize (default 8), color, hAnchor / vAnchor, wrapWidth, ^color; codes
   canvas      draw commands from the scenario ("canvas": { "widget": list | "file.json" next to the
               scenario file }), local canvas coords y-up: {kind: rect|line|text, ...} as sb2_price_graph emits
@@ -267,6 +267,7 @@ class Assets:
             frame = path.split("?", 1)[0].split(":", 1)[1] if ":" in path.split("?", 1)[0] else None
             if frame:
                 im = self._frame(p, im, frame)
+            im = apply_directives(im, path)
         self.cache[path] = im
         return im
 
@@ -289,6 +290,22 @@ class Assets:
                     x0, y0, x1, y1 = frames[frame]
                     return im.crop((x0, im.size[1] - y1, x1, im.size[1] - y0))
         return im
+
+
+def apply_directives(im, path):
+    """Image directives after "?": crop=x0;y0;x1;y1 (engine coords, y from the bottom) and multiply=rrggbb[aa];
+    other directives are ignored (drawn as the plain image)."""
+    for op in path.split("?")[1:]:
+        name, _, arg = op.partition("=")
+        if name == "crop":
+            x0, y0, x1, y1 = [int(v) for v in arg.split(";")]
+            h = im.size[1]
+            im = im.crop((x0, h - y1, x1, h - y0))
+        elif name == "multiply" and len(arg) in (6, 8):
+            rgba = [int(arg[i:i + 2], 16) for i in range(0, len(arg), 2)] + ([255] if len(arg) == 6 else [])
+            bands = im.split()
+            im = Image.merge("RGBA", [b.point(lambda v, m=m: v * m // 255) for b, m in zip(bands, rgba)])
+    return im
 
 
 # ------------------------------------------------------------------------------------------- text --

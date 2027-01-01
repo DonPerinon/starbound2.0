@@ -195,6 +195,23 @@ local function systemName(system_key)
   return system_key
 end
 
+-- Internal: farba frakcie {r,g,b} z sb2_factions.config (lazy, nil = neznama frakcia / chybny config)
+local faction_colors = nil
+local function factionColor(faction_id)
+  if faction_colors == nil then
+    local ok, cfg = pcall(root.assetJson, "/configs/sb2_factions.config")
+    faction_colors = {}
+    if ok and type(cfg) == "table" and type(cfg.factions) == "table" then
+      for id, def in pairs(cfg.factions) do
+        if type(def) == "table" then faction_colors[id] = def.color end
+      end
+    else
+      log("faction colors unavailable: " .. tostring(cfg))
+    end
+  end
+  return faction_colors[faction_id]
+end
+
 -- Internal: titulok okna (hlavicka ako vanilla okna): "SB2 Market" + stanica a den
 local function updateTitle()
   if type(pane.setTitle) ~= "function" then return end
@@ -1328,6 +1345,13 @@ function init()
     tier = function() local ok, v = pcall(world.threatLevel); return ok and v or nil end,
     new_id = function() return sb.makeUuid() end,
     faction_name = function(id) return faction_labels[id] or tostring(id) end,
+    station_name = stationName,
+    faction_color = factionColor,
+    power_config = function()
+      local ok, cfg = pcall(root.assetJson, "/configs/sb2_power.config")
+      if not ok then log("power config unavailable: " .. tostring(cfg)) return nil end
+      return cfg
+    end,
     is_active = function() return current_view == "factions" end })
 
   almanac = sb2_almanac_panel.new({ T = T, ui = ui, metrics = metrics, widget = widget, log = log,
