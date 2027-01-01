@@ -50,6 +50,10 @@ PASS_LOG = HEADER + [
     L("12:07:00", "Info", "sb2: script timing on"),
     L("12:07:20", "Info", "[SB2_MACHINE] field collapsed (overload)"),
     L("12:08:00", "Info", "[SB2_POWER] invest 5000 px at st1 (+3.00 %)"),
+    L("12:08:10", "Info", "[SB2_POWER] admin: take at st1 -> company 60 %"),
+    L("12:08:11", "Info", "[SB2_POWER] tariff at st1 set to 20 %"),
+    L("12:08:12", "Info", "[SB2_POWER] admin: reaction BLOCKADE_CO of apex at st1"),
+    L("12:08:20", "Info", "[SB2_POWER] day 5: tariff income 120 px"),
     L("12:09:00", "Info", "[SB2_ESCORT_PROBE] S1 PASS uuid=x"),
     L("12:09:01", "Info", "[SB2_ESCORT_PROBE] summary all pass=6 fail=0 skip=0 info=1"),
     L("12:10:00", "Info", "[SB2_ESCORT_PROBE] summary arrival pass=2 fail=0 skip=1 info=0"),
@@ -76,6 +80,8 @@ FAIL_LOG = HEADER + [
     L("12:07:00", "Error", "UniverseServer: Failed to load system (1, 2, 3) from disk storage, re-creating. Cause: bad"),
     L("12:07:10", "Error", "[SB2_GOSSIP] probe: FAILED npc=3 error=x"),
     L("12:07:11", "Error", "[SB2_GOSSIP] probe: FAILED npc=4 error=x"),
+    L("12:07:20", "Info", "[SB2_POWER] tariff at st1 set to 10 %"),
+    L("12:07:21", "Warn", "[SB2_POWER] warning: tariff income of day 4 (50 px) not booked: insufficient"),
 ]
 
 
@@ -105,7 +111,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_table_is_complete_and_valid(self):
         ids = [b["id"] for b in cr.BLOCKS]
-        self.assertEqual(ids, [str(i) for i in range(1, 22)])
+        self.assertEqual(ids, [str(i) for i in range(1, 23)])
         for b in cr.BLOCKS:
             self.assertIn(b["judge"], ("log", "partial", "manual"))
             for key in ("ran", "pass", "fail", "info"):
@@ -116,7 +122,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_pass(self):
         st = status(self.rep(PASS_LOG))
-        for bid in ("Q", "1", "2", "4", "5", "6", "7", "11", "12", "14", "15", "18", "19", "20"):
+        for bid in ("Q", "1", "2", "4", "5", "6", "7", "11", "12", "14", "15", "18", "19", "20", "22"):
             self.assertEqual(st[bid], "PASS", bid)
         for bid in ("3", "8", "9", "10", "13", "16", "17", "21"):
             self.assertEqual(st[bid], "MANUAL", bid)
@@ -132,7 +138,7 @@ class ChecklistTest(unittest.TestCase):
     def test_fail(self):
         rep = self.rep(FAIL_LOG)
         st = status(rep)
-        for bid in ("Q", "1", "2", "4", "6", "11", "12", "16", "18", "19", "20"):
+        for bid in ("Q", "1", "2", "4", "6", "11", "12", "16", "18", "19", "20", "22"):
             self.assertEqual(st[bid], "FAIL", bid)
         self.assertEqual(st["17"], "MANUAL")          # survey errors belong to the scanner (16)
         self.assertEqual(st["5"], "NOT RUN")
@@ -148,7 +154,7 @@ class ChecklistTest(unittest.TestCase):
                                        L("12:00:40", "Info", "[SB2_GOSSIP] probe: NO_NPC within 10")]))
         self.assertEqual(st["2"], "PARTIAL")
         self.assertEqual(st["11"], "PARTIAL")
-        for bid in ("1", "4", "5", "6", "7", "12", "14", "15", "18", "19", "20"):
+        for bid in ("1", "4", "5", "6", "7", "12", "14", "15", "18", "19", "20", "22"):
             self.assertEqual(st[bid], "NOT RUN", bid)
         self.assertEqual(st["Q"], "PARTIAL")
         empty = status(self.rep(HEADER))

@@ -188,6 +188,19 @@ BLOCKS = [
     {"id": "21", "title": "War on its own (new universe)", "judge": "manual",
      "ran": [], "pass": [], "fail": [], "info": [],
      "manual": "Denik: aggression, blockade, war; lost convoys"},
+    {"id": "22", "title": "Player power P1: owned station, tariff, faction reactions", "judge": "partial",
+     "ran": [r"\[SB2_POWER\] (admin: |tariff at |offer of_\d+ )"],
+     "pass": [{"re": r"\[SB2_POWER\] admin: take at \S+ -> company", "what": "admin: take at <station>"},
+              {"re": r"\[SB2_POWER\] tariff at \S+ set to \d+ %", "what": "tariff at <station> set to N %"},
+              {"re": r"\[SB2_POWER\] admin: reaction [A-Z_]+ of \S+", "what": "admin: reaction <TYPE> of <faction>"},
+              {"re": r"\[SB2_POWER\] day \d+: \S+ (C\d|admin) [A-Z_]+ \(grievance|\[SB2_POWER\] day \d+: (gang|tariff income)",
+               "what": "day N: a reaction, a gang raid or tariff income"}],
+     "fail": [r"\[SB2_POWER\] P1 ", r"\[SB2_POWER\] error:", r"\[Error\] \[SB2_POWER\]",
+              r"\[SB2_POWER\] warning: tariff income", r"player power price events not routed",
+              r"player power price rows failed"],
+     "info": [r"\[SB2_POWER\] day \d+: station \S+ lost to the siege", r"\[SB2_POWER\] day \d+: quadrant",
+              r"\[SB2_POWER\] state migrated from schema"],
+     "manual": "Uzemie: FRAKCIA/PONUKA rows, price reason 'clo firmy', merchant row 'domovska stanica'"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

@@ -38,6 +38,9 @@ function sb2_power_view.detail(row, T)
   local lines = { _sources(row, T),
     T("power.detail.rates", sb2_power_view.signed(row.rate), sb2_power_view.signed(row.rival_rate)) .. " " .. forecast }
   if row.pending and row.pending > 0 then lines[#lines + 1] = T("power.detail.pending", _dec(row.pending)) end
+  if row.owned_since ~= nil and (row.blockaded_by ~= nil or row.siege_days ~= nil) then
+    lines[#lines + 1] = T("power.detail.siege", tostring(row.blockaded_by or "?"), tostring(row.siege_days or 0))
+  end
   if not row.eligible then
     lines[#lines + 1] = T("power.invest.locked", "")
   else
@@ -66,6 +69,7 @@ function sb2_power_view.build(reply, T, names)
     local status = r.owned_since and T("power.row.owned", r.owned_since)
       or T("power.row.target", _pct(reply.threshold))
     if r.rate ~= nil then status = status .. ", " .. T("power.row.rate", sb2_power_view.signed(r.rate)) end
+    if r.owned_since and (r.tariff or 0) > 0 then status = status .. ", " .. T("power.row.tariff", _pct(r.tariff)) end
     local tag = r.owned_since and "owned" or (r.here and "here" or "station")
     out.rows[i] = { tag = T("power.tag." .. tag, ""), section = tag,
       text = T("power.row", r.name, tostring(r.tier) .. (r.tier_known and "" or "?"), _pct(r.co), rival),
@@ -75,7 +79,43 @@ function sb2_power_view.build(reply, T, names)
   if (reply.hidden or 0) > 0 then
     out.rows[#out.rows + 1] = { tag = "", section = "station", text = T("power.more", reply.hidden) }
   end
+  -- P1: postoj frakcii (krivda, posledne pravidlo, akcie) a otvorene ponuky
+  for _, s in ipairs(reply.stance or {}) do
+    out.rows[#out.rows + 1] = sb2_power_view.stanceRow(s, T, names)
+  end
+  for _, o in ipairs(reply.offers or {}) do
+    out.rows[#out.rows + 1] = { tag = T("power.tag.offer", ""), section = "offer",
+      text = T("power.offer." .. o.kind, _faction(names, o.faction)),
+      reason = T("power.offer.until", o.expires_day, o.id),
+      detail = T("power.offer.how", o.id, o.id) }
+  end
+  if out.note ~= nil and #out.rows > 0 then out.note = nil end
+  if (reply.tariff_income or 0) > 0 then
+    out.header = out.header .. " " .. T("power.header.tariff", tostring(reply.tariff_income))
+  end
   return out
+end
+
+-- Public API (stable)
+-- Riadok postoja frakcie voci firme: "Apex: krivda 45 %" + stav (vojna, clo, pakt) + detail (pravidlo, vstupy).
+function sb2_power_view.stanceRow(s, T, names)
+  local flags = {}
+  if s.war_since ~= nil then flags[#flags + 1] = T("power.stance.war", s.war_since) end
+  if s.tariff then flags[#flags + 1] = T("power.stance.tariff", "") end
+  if s.pact then flags[#flags + 1] = T("power.stance.pact", "") end
+  if s.alliance then flags[#flags + 1] = T("power.stance.alliance", "") end
+  for _, a in ipairs(s.actions or {}) do
+    flags[#flags + 1] = T("power.stance.action." .. a.type, a.expires)
+  end
+  local inputs = {}
+  for _, e in ipairs(s.inputs or {}) do
+    inputs[#inputs + 1] = T("power.grievance." .. e.k, "") .. " " .. string.format("%+d", _pct(e.v)) .. " %"
+  end
+  local detail = T("power.stance.rule", tostring(s.rule or "-"), T("power.action." .. tostring(s.type or "HOLD"), ""))
+  if #inputs > 0 then detail = detail .. "\n" .. T("power.stance.inputs", table.concat(inputs, ", ")) end
+  return { tag = T("power.tag.faction", ""), section = "faction",
+    text = T("power.stance.row", _faction(names, s.faction), _pct(s.grievance)),
+    reason = #flags > 0 and table.concat(flags, ", ") or T("power.stance.calm", ""), detail = detail }
 end
 
 _G["sb2_power_view"] = sb2_power_view

@@ -73,6 +73,9 @@ function sb2_market_state.validate(state)
   local rt = state.rep_tiers
   sb2_util.require(rt == nil or (type(rt) == "table" and type(rt.owner) == "string"
     and (rt.by_uuid == nil or type(rt.by_uuid) == "table")), "validate: rep_tiers is malformed")
+  local pr = state.power_rows
+  sb2_util.require(pr == nil or (type(pr) == "table" and (pr.home == nil or type(pr.home) == "table")
+    and (pr.tariff == nil or type(pr.tariff) == "table")), "validate: power_rows is malformed")
   sb2_util.require(state.delivered_ids == nil or type(state.delivered_ids) == "table", "validate: delivered_ids must be a list")
   for i = 1, #(state.delivered_ids or {}) do
     sb2_util.require(type(state.delivered_ids[i]) == "string", "validate: delivered_ids must contain strings")
@@ -392,6 +395,41 @@ function sb2_market_state.setRepTiers(state, tiers)
   end
   local changed = sig(new) ~= sig(state.rep_tiers)
   state.rep_tiers = new
+  return changed
+end
+
+-- Internal: jeden osobny riadok mocnosti { pct, uuids = {..}, faction? } alebo nil
+local function _powerRow(r)
+  if type(r) ~= "table" or type(r.pct) ~= "number" or r.pct ~= r.pct or type(r.uuids) ~= "table" then return nil end
+  local uuids = {}
+  for i = 1, #r.uuids do
+    if type(r.uuids[i]) == "string" then uuids[#uuids + 1] = r.uuids[i] end
+  end
+  table.sort(uuids)
+  if #uuids == 0 then return nil end
+  return { pct = r.pct, uuids = uuids, faction = type(r.faction) == "string" and r.faction or nil }
+end
+
+-- Public API (stable): osobne cenove riadky mocnosti hracov (docs/player-power.md 6.5), cele nahradenie.
+-- rows = { home = { pct, uuids }, tariff = { faction, pct, uuids } } | nil (aditivne pole, bez bumpu schemy).
+-- Vrati true ak sa nieco zmenilo.
+function sb2_market_state.setPowerRows(state, rows)
+  local new = nil
+  if type(rows) == "table" then
+    local home, tariff = _powerRow(rows.home), _powerRow(rows.tariff)
+    if home ~= nil or tariff ~= nil then new = { home = home, tariff = tariff } end
+  end
+  local function sig(t)
+    if t == nil then return "" end
+    local out = {}
+    for _, k in ipairs({ "home", "tariff" }) do
+      local r = t[k]
+      out[#out + 1] = r and (k .. ":" .. tostring(r.faction) .. ":" .. tostring(r.pct) .. ":" .. table.concat(r.uuids, ",")) or k
+    end
+    return table.concat(out, "|")
+  end
+  local changed = sig(new) ~= sig(state.power_rows)
+  state.power_rows = new
   return changed
 end
 

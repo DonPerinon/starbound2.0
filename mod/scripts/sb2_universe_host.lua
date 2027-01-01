@@ -354,7 +354,8 @@ local function _start(self)
   core.ctx.power, self.power = nil, nil
   if type(self.env.make_power) == "function" then
     local pok, power = pcall(self.env.make_power, function() return self.events and self.events.log or nil end,
-      function() return self.contracts end, function() return self.company end)
+      function() return self.contracts end, function() return self.company end,
+      function() return self.reputation end)
     if pok and power ~= nil then
       if power:init() then
         self.power = power
@@ -772,6 +773,10 @@ function UniverseHost:powerMessage(name, args, caller_id)
   local r
   if name == sb2_host_protocol.UMSG.powerInvest then
     r = h:invest(core.universe, core.faction, core:day(), args)
+  elseif name == sb2_host_protocol.UMSG.powerPolicy then
+    r = h:policy(core.universe, core.faction, core:day(), args)
+  elseif name == sb2_host_protocol.UMSG.powerDiplomacy then
+    r = h:diplomacy(core.universe, core.faction, core:day(), args)
   else
     r = h:status(core.universe, core.faction, core:day(), args)
   end
@@ -1021,6 +1026,22 @@ function UniverseHost:diagExport(T, lang)
 end
 
 -- Public API (stable)
+-- `/sb2 power ...` (docs/player-power.md P1, checklist blok 22): prehlad, clo a ponuky pre clena, admin testy.
+-- args = { uuid, admin, words, name }. Vrati text odpovede.
+function UniverseHost:diagPower(args, T)
+  if self.state ~= "running" then return T("diag.error.noHost", tostring(self.state)) end
+  if self.power == nil then return T("power.error.disabled") end
+  local core = self.core
+  local r = self.power:command(core.universe, core.faction, core:day(), { uuid = args.uuid, admin = args.admin == true,
+    words = args.words, name = args.name, clock = type(self.env.clock) == "function" and self.env.clock() or 0 })
+  if self.power:save() then sb2_storage.flush(self.env.inner) end
+  -- admin prikazy menia faction state (vplyv) a znacky vlastnictva v universe: ulozit pri dalsom save
+  core.faction_dirty, core.dirty.stations = true, true
+  self.mirror_dirty = true
+  return T(r.key, (table.unpack or unpack)(r.params or {}))
+end
+
+-- Public API (stable)
 -- Lokalna sprava sb2.universe.diag z command processora (sb2_commands; admin overil command processor cez
 -- CommandProcessor.adminCheck, sprava je iba lokalna). args = { sub = status|day|export, lang, admin }.
 -- Vrati vzdy string (odpoved do chatu); chyba sa nikdy nepropaguje do servera.
@@ -1034,6 +1055,7 @@ function UniverseHost:diag(args)
     if sub == "status" then return sb2_diag.status(self:diagStatus(), T) end
     if sb2_diag.ADMIN[sub] and args.admin ~= true then return T("diag.error.notAdmin", tostring(sub)) end
     if sub == "day" then return sb2_diag.dayReply(self:advanceDayChecked(), T) end
+    if sub == "power" then return self:diagPower(args, T) end
     if sub == "export" then
       if self.state == "running" then _finishDayNow(self, "export") end  -- dennik iba s celymi dnami
       return self:diagExport(T, sb2_i18n.getLanguage())
@@ -1054,7 +1076,7 @@ local function _almanacDirty(name, reply)
   if name == M.register then return reply.new == true end
   if name == M.relayCommit then return reply.committed == true end
   return name == M.bountyReport or name == M.contractDeliver or name == M.contractPost or name == M.powerInvest
-    or name == M.repAdmin
+    or name == M.powerPolicy or name == M.powerDiplomacy or name == M.repAdmin
 end
 
 -- Public API (stable)
@@ -1117,7 +1139,9 @@ function UniverseHost:dispatchMessage(name, args, caller_id)
     end
     local company_message = name:match("^sb2%.universe%.(company%a+)$")
     if company_message ~= nil then return self:companyMessage(company_message, args, caller_id) end
-    if name == M.powerStatus or name == M.powerInvest then return self:powerMessage(name, args, caller_id) end
+    if name == M.powerStatus or name == M.powerInvest or name == M.powerPolicy or name == M.powerDiplomacy then
+      return self:powerMessage(name, args, caller_id)
+    end
     if name == M.factions then return self.core:factionsView() end
     if name == M.almanac then
       if self.state ~= "running" or self.almanac == nil then return { ok = false, reason = "disabled" } end
@@ -1312,10 +1336,16 @@ local function engineInit()
         return sb2_smuggling_host.new({ inner = inner, ccfg = ccfg, scfg = scfg, factions = ctx.factions,
           log = engineLog, get_log = get_log, reputation = get_reputation, clock = function() return os.time() end })
       end,
-      make_power = function(get_log, get_contracts, get_company_host)
+      make_power = function(get_log, get_contracts, get_company_host, get_reputation)
         return sb2_power_host.new({ inner = inner, cfg = sb2_power_config.load(), factions = ctx.factions,
           chain_rules = ctx.chain_rules, log = engineLog, get_log = get_log, get_contracts = get_contracts,
-          get_company_host = get_company_host })
+          get_company_host = get_company_host, categories = ctx.tags.tracked_fu_tags,
+          base_price = function(name)
+            local ok2, icfg = pcall(root.itemConfig, name)
+            if ok2 and type(icfg) == "table" and type(icfg.config) == "table" then return icfg.config.price end
+            return nil
+          end,
+          rep_ok = sb2_power_host.repOkFrom(get_reputation) })
       end,
       uuid_for_client = admin_api and function(id) local u = universe.uuidForClient(id); return u end or nil,
       write_export = type(universe.writeExport) == "function" and function(name, text)

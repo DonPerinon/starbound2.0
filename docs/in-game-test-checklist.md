@@ -353,6 +353,34 @@ Nedostatok je overený; ostáva agresia, blokáda a vojna bez Seed demo.
 
 **Pošli:** „hotovo“ + screenshot Deníka.
 
+## 22. Moc hráča P1: vlastnená stanica, clo, reakcie frakcií [save] [trvalé] (12 min)
+
+Mod P1 (`docs/player-power.md` Status P1). Potrebuje firmu z bloku 2 a admina (`/admin`). Príkazy píš do chatu;
+odpoveď príde v chate v jazyku `/sb2 lang`.
+
+1. Na stanici s terminálom: Terminál → **Frakce** → **Území** (tým si host zapamätá „aktuálnu stanicu“).
+2. `/sb2 power take` → **Má byť:** „Vliv firmy na <id> je nyní 60 %.“, v Území riadok „NAŠE“ / „VLASTNÍME od dne N“,
+   Deník „… převzala … stanici …“; log `[SB2_POWER] admin: take at <id> -> company 60 %`.
+3. `/sb2 power tariff 20` → „Clo na <id> nastaveno na 20 % (od dalšího ekonomického dne).“ Daj **Další den**.
+   **Má byť:** v stĺpci dôvodov ceny dovážaných kategórií „+10% clo firmy: <firma> (20 %)“; u obchodníka pre člena
+   riadok „−5% domovská stanice tvé firmy“; v Území pri stanici „clo 20 %“; log `tariff at <id> set to 20 %`.
+4. `/sb2 power` → prehľad: firma, moc, aktuálna stanica, „Vlastníme“, „Frakce“ (krivda po prevzatí, napr. `apex 30%`).
+5. Reakcie (frakciu vezmi zo zoznamu „Frakce“, napr. `apex`), po každej **Další den** a pozri Deník + Území:
+   - `/sb2 power react apex tariff` → Deník „… zavádí clo 10 % na členy firmy …“; na stanici Apexu u obchodníka riadok
+     „+10% clo proti tvé firmě: Apex“; v Území riadok „FRAKCE Apex: křivda …“ s „clo“.
+   - `/sb2 power react apex blockade` → Deník „… blokuje stanici firmy …“, ďalší deň cena +30 % s dôvodom blokády.
+   - `/sb2 power react apex war` → Deník „… vyhlašuje firmě válku …“; po ~10 × **Další den** bez obrany
+     „… po 10 dnech obléhání … firma ztrácí …“, log `lost to the siege of apex`.
+   - `/sb2 power react apex peace` → „… uzavírá mír s firmou“, blokáda ďalší deň zmizne.
+   - `/sb2 power react floran gang` → Deník „… najímá … proti firmě …“, potom občas „… přepadli stanici firmy …“.
+   - `/sb2 power react human pact` → Deník „… nabízí firmě pakt …“, v Území riadok „NABÍDKA“; vyber ho: návod
+     `/sb2 power accept of_N`; prijmi → Deník „… podepisuje pakt …“.
+   - (voliteľné) `alliance`, `withdraw`, `peaceoffer`; `/sb2 power grievance apex 90` a pár dní bez zásahu: Apex sa
+     rozhodne sám (log `day N: apex C5 WAR_CO (grievance 90 %)` alebo C6/C7/C8).
+6. Firma → Kniha: po dni s príchodom NPC konvoja na stanicu s clom riadok „příjem z cla“ (nie každý deň).
+
+**Pošli:** screenshot Územia s riadkami FRAKCE / NABÍDKA a screenshot dôvodu ceny s clom.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
@@ -362,7 +390,7 @@ Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). 
 
 ## Vyhodnotenie
 
-`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–21 stav z logu forku:
+`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–22 stav z logu forku:
 **PASS** (všetky kontrolné riadky bloku sú v logu, žiadna chyba), **FAIL** (riadok chyby bloku), **PARTIAL**
 (blok bežal, chýbajú riadky, vypíše ktoré), **NOT RUN** (žiadna stopa), **MANUAL** (log blok nevie rozhodnúť,
 kontroluje iba chybové riadky: 3, 8, 9, 10, 13, 16, 17, 21). Aj PASS pri blokoch s obrazovkou znamená iba

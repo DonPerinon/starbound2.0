@@ -1,10 +1,21 @@
 -- mod/scripts/sb2_power_territory.lua
 -- Prevzatie a strata stanice s hysterezou (docs/player-power.md 5.1), moc P a urovne (7.3), prijem a
--- sprava stanic (6.3, bez cla - clo je P1). Cisty modul nad tabulkami.
+-- sprava stanic (6.3; clo pocita sb2_power_station), kvadranty s mriezkovym nahradnikom sektorov (7.2, P1).
+-- Cisty modul nad tabulkami.
 -- Used by: sb2_power_host, testy
 -- Performance: cold path (raz za den), O(stanice)
 -- Lua 5.1 striktne.
 local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
+
+local function sb2_load(name)
+  if _G[name] ~= nil then return _G[name] end
+  local ok, mod = pcall(require, name)
+  if ok and type(mod) == "table" then return mod end
+  require("/scripts/" .. name .. ".lua")
+  return _G[name]
+end
+
+local sb2_util = sb2_load("sb2_util")
 
 local sb2_power_territory = {}
 
@@ -86,7 +97,7 @@ function sb2_power_territory.adminMult(cfg, holdings)
 end
 
 -- Public API (stable)
--- Prijem a sprava vlastnenych stanic. list = { { station_id, tier, co, facility, blockaded } }.
+-- Prijem a sprava vlastnenych stanic. list = { { station_id, tier, co, facility, blockaded, mult? } }.
 -- Vrati { net, income, upkeep, stations = { [sid] = { income, upkeep } } } v celych px.
 function sb2_power_territory.income(cfg, list)
   local s = cfg.station
@@ -97,6 +108,7 @@ function sb2_power_territory.income(cfg, list)
     local income = s.base_income * e.tier * (0.5 + e.co)
     if e.facility then income = income * s.facility_income_mult end
     if e.blockaded then income = income * s.blockaded_income_mult end
+    if type(e.mult) == "number" then income = income * e.mult end  -- kvadrant, pakt, najaty gang (P1)
     income = math.floor(income + 0.5)
     local upkeep = math.floor(s.upkeep * e.tier * admin + 0.5)
     out.stations[e.station_id] = { income, upkeep }
@@ -104,6 +116,50 @@ function sb2_power_territory.income(cfg, list)
   end
   out.net = out.income - out.upkeep
   return out
+end
+
+-- Public API (stable)
+-- Vlastnictvo kvadrantov (7.2). quads = state.quadrants (MUTUJE) { [qid] = { since, share, below_days } },
+-- list = { { q, tier, owned } } (zname stanice s kvadrantom). Pocitaju sa iba kvadranty s vlastnenou stanicou
+-- alebo uz drzane. Vrati { { kind = "taken"|"lost", q, share } } v poradi qid.
+function sb2_power_territory.quadrantStep(cfg, quads, list, day)
+  local qc, agg = cfg.quadrant, {}
+  for i = 1, #list do
+    local e = list[i]
+    if e.q ~= nil then
+      local a = agg[e.q]
+      if a == nil then a = { total = 0, owned = 0, n = 0 }; agg[e.q] = a end
+      a.total = a.total + e.tier
+      if e.owned then a.owned, a.n = a.owned + e.tier, a.n + 1 end
+    end
+  end
+  local ids = {}
+  for q, a in pairs(agg) do if a.n > 0 then ids[q] = true end end
+  for q in pairs(quads) do ids[q] = true end
+  local events = {}
+  for _, q in ipairs(sb2_util.sortedKeys(ids)) do
+    local a = agg[q] or { total = 0, owned = 0, n = 0 }
+    local share = a.total > 0 and a.owned / a.total or 0
+    local cur = quads[q]
+    if cur == nil then
+      if a.n >= qc.min_stations and share >= qc.share - EPS then
+        quads[q] = { since = day, share = share, below_days = 0 }
+        events[#events + 1] = { kind = "taken", q = q, share = share }
+      end
+    else
+      cur.share = share
+      if a.n < qc.min_stations or share < qc.share_loss - EPS then
+        cur.below_days = (cur.below_days or 0) + 1
+      else
+        cur.below_days = 0
+      end
+      if cur.below_days >= qc.loss_days then
+        quads[q] = nil
+        events[#events + 1] = { kind = "lost", q = q, share = share }
+      end
+    end
+  end
+  return events
 end
 
 _G["sb2_power_territory"] = sb2_power_territory

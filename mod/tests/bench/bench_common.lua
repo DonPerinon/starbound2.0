@@ -307,6 +307,23 @@ function B.build(stations, warmup_days)
       B.send("contractPost", { uuids = { B.players[1].uuid }, station_id = B.station_ids[(d % stations) + 1] })
     end
   end
+  -- player power P1 (docs/player-power.md): the company owns a few stations with a 20 % tariff and every active
+  -- faction holds a grievance, so the measured days run the rules C1-C9, blockades, raids and tariff events
+  local P = B.host.power
+  if P ~= nil and type(P.command) == "function" then
+    local core = B.host.core
+    local admin = { uuid = B.players[1].uuid, admin = true }
+    for k = 1, math.min(4, stations) do
+      local sid = B.station_ids[(k * 5) % stations + 1]
+      P:status(core.universe, core.faction, core:day(), { uuid = B.players[1].uuid, station_id = sid })
+      admin.words = { "take" }; P:command(core.universe, core.faction, core:day(), admin)
+      admin.words = { "tariff", "20" }; P:command(core.universe, core.faction, core:day(), admin)
+    end
+    for _, fid in ipairs(require("sb2_faction_state").activeIds(core.faction, B.ctx.factions)) do
+      admin.words = { "grievance", fid, "90" }; P:command(core.universe, core.faction, core:day(), admin)
+    end
+    P:save()
+  end
   -- fresh deliveries so that every station has a market state and a snapshot
   for i = 1, stations do B.visit(B.station_ids[i]) end
   return B

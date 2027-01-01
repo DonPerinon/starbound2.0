@@ -120,7 +120,14 @@ function Panel:select()
   local sel = self.env.widget.getListSelected(LIST)
   if sel == nil or self.view == nil then return end
   local line = self.view.rows[tonumber(self.env.widget.getData(LIST .. "." .. sel)) or 0]
-  if line == nil or line.station == nil then return end
+  if line == nil then return end
+  if line.station == nil then
+    -- riadok postoja frakcie / ponuky (P1): iba detail, bez investicie
+    if line.detail == nil then return end
+    self.selected, self.confirm, self.message = nil, nil, nil
+    self:show(line)
+    return
+  end
   self.selected, self.confirm, self.message = line.station.station_id, nil, nil
   self:show(line)
 end

@@ -27,7 +27,8 @@ sb2_diag.SCHEMA_VERSION = 1
 sb2_diag.COMMAND = "sb2"
 -- kde sa podprikaz vybavuje: local = command processor, universe = universe host, world = svet hraca
 sb2_diag.ROUTE = { help = "local", lang = "local", status = "universe", day = "universe", export = "universe",
-  station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world", escortprobe = "world" }
+  station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world", escortprobe = "world",
+  power = "universe" }
 sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true, escortprobe = true }
 sb2_diag.TOP_CHANGES = 5        -- /sb2 station: kolko najvacsich zmien cien
 sb2_diag.MAX_REASONS = 3        -- dovody na riadok
@@ -35,6 +36,8 @@ sb2_diag.DEFAULT_TRADES = 10    -- /sb2 trades bez N
 sb2_diag.MAX_TRADES = 50
 sb2_diag.MAX_UNIT_LINES = 20    -- /sb2 trades: riadkov dnesnych pocitadiel
 sb2_diag.MAX_ITEM_ARG = 128
+sb2_diag.MAX_POWER_WORDS = 4    -- /sb2 power <slovo> [arg] [arg] (docs/player-power.md P1)
+sb2_diag.MAX_WORD_ARG = 32
 
 -- Internal
 local function _isInt(v) return type(v) == "number" and v == math.floor(v) and v == v end
@@ -87,6 +90,15 @@ function sb2_diag.parse(args)
     end
   elseif sub == "lang" then
     if type(args[2]) == "string" then out.lang = string.lower(args[2]) end
+  elseif sub == "power" then
+    -- prava vyhodnoti universe host (clen firmy / admin podla slova), tu iba tvar
+    out.words = {}
+    for i = 2, 1 + sb2_diag.MAX_POWER_WORDS do
+      local w = args[i]
+      if w == nil then break end
+      if type(w) ~= "string" or #w > sb2_diag.MAX_WORD_ARG then return nil, "power.cmd.usage", nil end
+      out.words[#out.words + 1] = string.lower(w)
+    end
   end
   return out
 end
@@ -95,7 +107,7 @@ end
 -- Text pomoci. is_admin = ukazat aj admin podprikazy.
 function sb2_diag.help(T, is_admin)
   local lines = { T("diag.help.title") }
-  local order = { "status", "station", "price", "trades", "lang" }
+  local order = { "status", "station", "price", "trades", "lang", "power" }
   for i = 1, #order do lines[#lines + 1] = "  " .. T("diag.help." .. order[i]) end
   if is_admin then
     lines[#lines + 1] = T("diag.help.adminTitle")
@@ -104,6 +116,7 @@ function sb2_diag.help(T, is_admin)
     lines[#lines + 1] = "  " .. T("diag.help.gossipprobe")
     lines[#lines + 1] = "  " .. T("diag.help.tf")
     lines[#lines + 1] = "  " .. T("diag.help.escortprobe")
+    lines[#lines + 1] = "  " .. T("diag.help.poweradmin")
   end
   return table.concat(lines, "\n")
 end
