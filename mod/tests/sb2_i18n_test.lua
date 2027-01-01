@@ -50,6 +50,17 @@ for _, lang in ipairs(langs) do
   t.check(missing == 0, lang .. " pack has every market.* key")
 end
 
+-- kazdy kluc, ktory pouzije pomoc /sb2 (aj admin), existuje vo vsetkych jazykoch (diag.help.* sa lahko zabudne)
+do
+  local diag = require("sb2_diag")
+  for _, lang in ipairs(langs) do
+    local strings = SB2_TEST_CONFIGS["/configs/lang/" .. lang .. ".config"].strings
+    local miss = {}
+    diag.help(function(key) if strings[key] == nil then miss[#miss + 1] = key end return key end, true)
+    t.check(#miss == 0, lang .. " has every /sb2 help key (" .. table.concat(miss, ", ") .. ")")
+  end
+end
+
 -- cyklus jazykov a nazvy
 i18n.load("en")
 t.check(i18n.nextLanguage() == "sk", "next after en is sk")

@@ -6,6 +6,7 @@
 -- Performance: jedna sprava na akciu, HUD raz za sekundu (lokalna sprava vlastnemu hracovi)
 -- Lua 5.1 striktne.
 require("/scripts/sb2_util.lua")
+require("/scripts/sb2_config.lua")
 require("/scripts/sb2_i18n.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_company_view.lua")
@@ -21,6 +22,7 @@ local armed = nil   -- "war" | "retreat" (druhy klik potvrdi)
 local status_text = ""
 local hud_acc, op_n = 0, 0
 local garrison_level = nil
+local merc_max, garrison_max = 4, 3   -- z sb2_assault.config (cost.merc_max, occupation.garrison_max) v init
 
 local function T(key, ...) return sb2_i18n.t(key, ...) end
 local px = sb2_company_view.px
@@ -76,7 +78,7 @@ function refresh()
 end
 
 function mercMinus() mercs = math.max(0, mercs - 1) armed = nil refresh() end
-function mercPlus() mercs = math.min(4, mercs + 1) armed = nil refresh() end
+function mercPlus() mercs = math.min(merc_max, mercs + 1) armed = nil refresh() end
 
 function attack()
   if preview == nil or preview.ok ~= true then return end
@@ -125,7 +127,7 @@ function garrison()
   local here = nil
   for _, o in ipairs(status_reply.occupations) do if o.station_id == sid then here = o end end
   here = here or status_reply.occupations[1]
-  garrison_level = ((here.garrison or 0) + 1) % 4
+  garrison_level = ((here.garrison or 0) + 1) % (garrison_max + 1)
   _send("garrison", M.assaultGarrison, { station_id = here.station_id, level = garrison_level })
 end
 
@@ -156,6 +158,13 @@ end
 
 function init()
   sb2_i18n.load(sb2_i18n.resolveLanguage(nil))
+  local okc, acfg = pcall(sb2_config.load, "/configs/sb2_assault.config")
+  if okc and type(acfg) == "table" then
+    merc_max = tonumber(acfg.cost and acfg.cost.merc_max) or merc_max
+    garrison_max = tonumber(acfg.occupation and acfg.occupation.garrison_max) or garrison_max
+  else
+    sb.logWarn("%s", "[SB2_ASSAULT] pane: config not loaded, default limits: " .. tostring(acfg))
+  end
   mode = config.getParameter("sb2Mode") or "card"
   _render()
   refresh()

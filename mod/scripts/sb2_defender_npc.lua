@@ -44,6 +44,8 @@ local function _equip(info, role)
   if type(mult) == "number" and mult ~= 1 then
     status.setPersistentEffects("sb2_assault", { { stat = "maxHealth", effectiveMultiplier = mult } })
   end
+  -- vyssie maximum, ale nie aktualne zdravie: obranca by zacal zraneny (nasobok 3 = tretina zivota)
+  status.setResourcePercentage("health", 1.0)
 end
 
 -- Internal: rola z typu NPC
@@ -62,8 +64,12 @@ function sb2_asl_dismiss()
 end
 
 function init()
-  if base_init then base_init() end
   local info = config.getParameter("scriptConfig.sb2_assault") or config.getParameter("sb2_assault")
+  -- ciel (riadiaci bod) pred bmain init: hostileguard cita spawn polohu pri vytvoreni behavior (KI-066)
+  if type(info) == "table" and type(info.point) == "table" and type(storage) == "table" then
+    storage.spawnPosition = { info.point[1], info.point[2] }
+  end
+  if base_init then base_init() end
   if type(info) ~= "table" then
     sb2_asl_dismiss()
     return

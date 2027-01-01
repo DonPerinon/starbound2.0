@@ -29,6 +29,10 @@ sb2_presence.STATE_PROPERTY = "sb2_presence_state"     -- { schema_version, owne
 sb2_presence.REACTED_PROPERTY = "sb2_presence_reacted" -- { [uuid] = world time }
 sb2_presence.MSG_REACT = "sb2.presence.react"
 sb2_presence.MSG_DESK = "sb2.presence.official"
+-- vlastnik "firma" (stanica hracskej firmy, docs/station-assault.md 6.1): firemne stráže a uradnik
+sb2_presence.COMPANY = "@co"
+-- = sb2_assault_world.ACTIVE: pocas utoku na svet sa pritomnost nedopina ani nemeni (test to kontroluje)
+sb2_presence.ASSAULT_PROPERTY = "sb2_asl_active"
 
 local function _num(v, min) return type(v) == "number" and v >= min end
 
@@ -64,6 +68,15 @@ function sb2_presence.validateConfig(cfg)
   for id, f in pairs(cfg.factions) do
     req(type(f.flag) == "string" and type(f.armor) == "string", "sb2_presence.config: factions." .. id .. " needs flag and armor")
   end
+  local co = cfg.company
+  if co ~= nil then
+    req(type(co) == "table" and cfg.npc_roles[co.guard_type] ~= nil and cfg.npc_roles[co.official_type] ~= nil,
+      "sb2_presence.config: company.guard_type and company.official_type must be npc_roles")
+    req(_num(co.default_guards, 0) and _num(co.guard_max, 0) and co.guard_max <= 3 and co.default_guards <= co.guard_max,
+      "sb2_presence.config: company.default_guards <= company.guard_max <= 3")
+    req(type(co.species) == "string" and type(co.species_allowed) == "table" and type(co.armor) == "string"
+      and type(co.color_index) == "table", "sb2_presence.config: company needs species, species_allowed, armor, color_index")
+  end
   return cfg
 end
 
@@ -75,8 +88,15 @@ function sb2_presence.loadConfig()
   return sb2_presence.validateConfig(sb2_config.load(sb2_presence.CONFIG_PATH))
 end
 
--- Public API (stable): z market state -> { owner, tiers = { uuid = tier }, day } alebo nil (bez reputacie)
+-- Public API (stable): z market state -> { owner, tiers = { uuid = tier }, day } alebo nil (bez reputacie).
+-- Stanica firmy (power_rows.co z dorucenia): owner = COMPANY, members = { uuid = true }, company = riadok `co`.
 function sb2_presence.stationInfo(state)
+  local pr = type(state) == "table" and state.power_rows or nil
+  if type(pr) == "table" and type(pr.co) == "table" and type(pr.home) == "table" then
+    local members = {}
+    for _, u in ipairs(pr.home.uuids or {}) do members[u] = true end
+    return { owner = sb2_presence.COMPANY, tiers = {}, members = members, company = pr.co, day = state.day_index }
+  end
   local rt = type(state) == "table" and state.rep_tiers or nil
   if type(rt) ~= "table" then return nil end
   return { owner = rt.owner, tiers = rt.by_uuid or {}, day = state.day_index }
@@ -115,20 +135,51 @@ end
 -- Doplni pritomnost do stropu. info = stationInfo. env = { get, set, now, world_id, alive(id, type), dismiss(id),
 -- position() -> {x,y}, player_built(pos, r), resolve(pos), spawn(pos, species, type, level, seed, params), level(),
 -- home_race(faction), log(msg, level) }. Vrati pocet novych NPC a dovod, preco pripadne nic.
+-- Public API (stable): sloty pritomnosti pre vlastnika: frakcia = npc_slots.foreign_world, firma = stráže podla
+-- urovne posadky z okupacie (inak company.default_guards, 0..guard_max) + uradnik
+function sb2_presence.slotsFor(cfg, info)
+  if info == nil or info.owner ~= sb2_presence.COMPANY then return cfg.npc_slots.foreign_world end
+  local co = cfg.company
+  local g = type(info.company) == "table" and tonumber(info.company.garrison) or nil
+  if g == nil then g = co.default_guards end
+  g = math.max(0, math.min(co.guard_max, math.floor(g)))
+  return { { type = co.guard_type, count = g }, { type = co.official_type, count = 1 } }
+end
+
+-- Internal: species firemnych NPC (vanilla humanoid zakladatela, inak neutralny default)
+local function _companySpecies(cfg, info)
+  local want = type(info.company) == "table" and info.company.species or nil
+  for _, s in ipairs(cfg.company.species_allowed) do if s == want then return want end end
+  return cfg.company.species
+end
+
 function sb2_presence.spawn(env, cfg, info)
+  -- utok na tento svet: stráže bojuju alebo lezia, nic sa nedopina ani neodvolava (docs/station-assault.md 3.2)
+  local busy = env.get(sb2_presence.ASSAULT_PROPERTY)
+  if busy ~= nil then return 0, "assault" end
   local s = _read(env)
   local owner = info and info.owner or nil
-  local alive = {}
+  if owner == sb2_presence.COMPANY and cfg.company == nil then owner = nil end
+  local slots = sb2_presence.slotsFor(cfg, info)
+  local want = {}
+  for _, slot in ipairs(slots) do want[slot.type] = (want[slot.type] or 0) + slot.count end
+  local alive, have = {}, {}
   for i = 1, #s.spawned do
     local e = s.spawned[i]
     if type(e) == "table" and env.alive(e.id, e.type) then
-      if owner ~= nil and s.owner == owner then alive[#alive + 1] = e else env.dismiss(e.id) end
+      -- iny vlastnik alebo nizsia posadka: prebytocne NPC odidu
+      if owner ~= nil and s.owner == owner and (have[e.type] or 0) < (want[e.type] or 0) then
+        alive[#alive + 1] = e
+        have[e.type] = (have[e.type] or 0) + 1
+      else
+        env.dismiss(e.id)
+      end
     end
   end
   if s.owner ~= owner then s.killed_at = nil end
   s.owner, s.spawned = owner, alive
   local reason = nil
-  if owner == nil or cfg.factions[owner] == nil then reason = "no_owner"
+  if owner == nil or (owner ~= sb2_presence.COMPANY and cfg.factions[owner] == nil) then reason = "no_owner"
   elseif _excluded(cfg, env.world_id()) then reason = "excluded_world"
   elseif s.killed_at ~= nil and env.now() >= s.killed_at and env.now() - s.killed_at < cfg.respawn_cooldown_seconds then
     reason = "cooldown"
@@ -137,17 +188,18 @@ function sb2_presence.spawn(env, cfg, info)
   if reason == nil and env.player_built(origin, cfg.player_built_radius) then reason = "player_built" end
   local added = 0
   if reason == nil then
-    local have = {}
-    for _, e in ipairs(s.spawned) do have[e.type] = (have[e.type] or 0) + 1 end
-    local species = env.home_race(owner) or cfg.armor_fallback
-    for _, slot in ipairs(cfg.npc_slots.foreign_world) do
+    local company = owner == sb2_presence.COMPANY
+    local species = company and _companySpecies(cfg, info) or env.home_race(owner) or cfg.armor_fallback
+    local pinfo = { faction = owner }
+    if company then pinfo.company = { name = info.company.name, color = info.company.color, species = species } end
+    for _, slot in ipairs(slots) do
       for _ = (have[slot.type] or 0) + 1, slot.count do
         if #s.spawned >= cfg.max_npcs.foreign_world then break end
         local n = #s.spawned + 1
         local dx = cfg.spawn_offsets[(n - 1) % #cfg.spawn_offsets + 1]
-        local want = { origin[1] + dx, origin[2] + 1 }
-        local params = { scriptConfig = { sb2_presence = { faction = owner } } }
-        local ok, id = pcall(env.spawn, env.resolve(want) or origin, species, slot.type, env.level(), n, params)
+        local at = { origin[1] + dx, origin[2] + 1 }
+        local params = { scriptConfig = { sb2_presence = pinfo } }
+        local ok, id = pcall(env.spawn, env.resolve(at) or origin, species, slot.type, env.level(), n, params)
         if ok and id ~= nil then
           s.spawned[n] = { id = id, type = slot.type }
           added = added + 1
@@ -216,6 +268,7 @@ function Agent:_react(id, info)
   local uuid = env.uuid(id)
   if type(uuid) ~= "string" or uuid == "" then return end
   local tier = info.tiers[uuid] or "neutral"
+  if self.faction == sb2_presence.COMPANY then tier = (info.members or {})[uuid] and "member" or "outsider" end
   local how = self.role.attacks and sb2_presence.hostility(cfg, tier, env.player_count(), env.has_f33()) or nil
   if how == "attack" or how == "attack_one" then
     self.hostile_now = true
@@ -232,7 +285,7 @@ function Agent:_react(id, info)
   reacted[uuid] = now
   env.set(sb2_presence.REACTED_PROPERTY, reacted)
   local args = { v = 1, role = self.role.role, faction = self.faction, tier = tier,
-    station_id = info.station_id, day = info.day }
+    station_id = info.station_id, day = info.day, company = info.company and info.company.name or nil }
   self:ask(id, sb2_presence.MSG_REACT, args)
 end
 
@@ -267,6 +320,12 @@ function Agent:deskArgs(source_id)
   local info = self.env.station()
   local uuid = self.env.uuid(source_id)
   if info == nil or type(uuid) ~= "string" then return nil end
+  if self.faction == sb2_presence.COMPANY then
+    -- firemny uradnik: stav stanice (okupacia, nepokoje, posadka, clo), ziadny obchod frakcie
+    local c = info.company or {}
+    return { v = 1, faction = self.faction, tier = (info.members or {})[uuid] and "member" or "outsider", day = info.day,
+      level = self.env.level(), company = c.name, status = c.status, u = c.u, garrison = c.garrison, tariff = c.tariff }
+  end
   return { v = 1, faction = self.faction, tier = info.tiers[uuid] or "neutral", day = info.day,
     level = self.env.level() }
 end

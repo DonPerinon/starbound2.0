@@ -70,17 +70,20 @@ local function _prefixed(t, prefixes)
 end
 
 -- Public API (stable)
--- npcs = { { id, type } } (vsetky NPC sveta). Vrati sleep = {ids}, despawn = {ids}, snapshot = { [typ] = pocet }
--- (iba uspane; na porovnanie po prebudeni). keep_types a keep_prefixes (posadka hraca `crewmember*`) ostanu bdele.
+-- npcs = { { id, type, pos? } } (vsetky NPC sveta). Vrati sleep = {ids}, despawn = {ids}, snapshot = { [typ] = pocet }
+-- (iba uspane; na porovnanie po prebudeni), enlist = {ids} (frakcne stráže a uradnik `enlist_types`: neuspia sa,
+-- prejdu k obrancom). keep_types a keep_prefixes (posadka hraca `crewmember*`) ostanu bdele.
 function sb2_assault_world.selectDormant(cfg, npcs)
   local d = cfg.field.dormancy
-  local keep, despawn = _set(d.keep_types), _set(d.despawn_types)
-  local sleep, gone, snap = {}, {}, {}
+  local keep, despawn, enlist_t = _set(d.keep_types), _set(d.despawn_types), _set(d.enlist_types)
+  local sleep, gone, snap, enlist = {}, {}, {}, {}
   for i = 1, #(npcs or {}) do
     local n = npcs[i]
     if type(n) == "table" and type(n.id) == "number" then
       if despawn[n.type] then
         gone[#gone + 1] = n.id
+      elseif enlist_t[n.type] then
+        enlist[#enlist + 1] = n.id
       elseif not keep[n.type] and not _prefixed(n.type, d.keep_prefixes) then
         sleep[#sleep + 1] = n.id
         local t = tostring(n.type)
@@ -90,7 +93,20 @@ function sb2_assault_world.selectDormant(cfg, npcs)
   end
   table.sort(sleep)
   table.sort(gone)
-  return sleep, gone, snap
+  table.sort(enlist)
+  return sleep, gone, snap, enlist
+end
+
+-- Public API (stable): obdlznik bojiska (riadiaci bod +- rozmer prieskumu) { x1, y1, x2, y2 } alebo nil
+function sb2_assault_world.fieldRect(cfg, point)
+  if type(point) ~= "table" or type(point[1]) ~= "number" or type(point[2]) ~= "number" then return nil end
+  local sc = cfg.field.scan
+  return { point[1] - sc.half_w, point[2] - sc.half_h, point[1] + sc.half_w, point[2] + sc.half_h }
+end
+
+local function _inRect(rect, pos)
+  if rect == nil then return true end
+  return type(pos) == "table" and pos[1] >= rect[1] and pos[1] <= rect[3] and pos[2] >= rect[2] and pos[2] <= rect[4]
 end
 
 -- Public API (stable)
@@ -104,12 +120,14 @@ function sb2_assault_world.compareSnapshot(before, after)
   return out
 end
 
--- Internal: pocty typov zo zoznamu NPC
-local function _counts(npcs)
+-- Internal: pocty typov zo zoznamu NPC (iba v obdlzniku bojiska, ak ho dennik ma)
+local function _counts(npcs, rect)
   local c = {}
   for i = 1, #(npcs or {}) do
-    local t = tostring(npcs[i].type)
-    c[t] = (c[t] or 0) + 1
+    if _inRect(rect, npcs[i].pos) then
+      local t = tostring(npcs[i].type)
+      c[t] = (c[t] or 0) + 1
+    end
   end
   return c
 end
@@ -121,8 +139,8 @@ end
 -- Public API (stable): novy dennik pre utok
 function sb2_assault_world.newJournal(assault_id, clock)
   return { v = sb2_assault_world.V, assault_id = assault_id, state = "countdown", started_clock = clock or 0,
-    dormant = {}, dormant_tag = sb2_assault_world.tagFor(assault_id), snapshot = {}, spawned = {}, backup = nil,
-    presence = "hidden", outcome = nil }
+    dormant = {}, dormant_tag = sb2_assault_world.tagFor(assault_id), snapshot = {}, snap_rect = nil, spawned = {},
+    enlisted = {}, backup = nil, presence = "hidden", outcome = nil }
 end
 
 -- Public API (stable)
@@ -133,16 +151,52 @@ function sb2_assault_world.readJournal(env)
   if type(j) ~= "table" then return nil, "malformed" end
   if j.v ~= sb2_assault_world.V then return nil, "bad_version" end
   if type(j.assault_id) ~= "string" or type(j.state) ~= "string" then return nil, "malformed" end
-  j.dormant, j.spawned, j.snapshot = j.dormant or {}, j.spawned or {}, j.snapshot or {}
+  j.dormant, j.spawned, j.snapshot, j.enlisted = j.dormant or {}, j.spawned or {}, j.snapshot or {}, j.enlisted or {}
   return j
 end
 
+-- Internal: porovnanie snimky s NPC sveta (iba obdlznik bojiska; nenacitany region = nekontroluje sa)
+local function _compare(env, journal)
+  if next(journal.snapshot or {}) == nil then return {}, true end
+  local rect = journal.snap_rect
+  if rect ~= nil and env.region_active ~= nil then
+    local okr, active = pcall(env.region_active, rect)
+    if okr and active == false then
+      _log(env, "snapshot check of " .. journal.assault_id .. " skipped: the battlefield region is not loaded")
+      return {}, false
+    end
+  end
+  local okn, npcs = pcall(env.npcs, true)
+  if not okn then return {}, false end
+  local missing = sb2_assault_world.compareSnapshot(journal.snapshot, _counts(npcs, rect))
+  for i = 1, #missing do
+    _log(env, "sb2_asl_npc_missing assault=" .. journal.assault_id .. " type=" .. missing[i].type
+      .. " missing=" .. missing[i].missing .. " (offer: /sb2 assault restore)", "error")
+  end
+  return missing, true
+end
+
+-- Internal: vrati frakcne stráže a uradnika do normalu (po vyhre odidu, presence nasadi firemnych)
+local function _release(env, ids, outcome)
+  local n = 0
+  for i = 1, #(ids or {}) do
+    local id = ids[i]
+    if type(id) == "number" and env.exists(id) and env.release ~= nil then
+      local ok, err = pcall(env.release, id, outcome)
+      if ok then n = n + 1 else _log(env, "release of enlisted NPC " .. id .. " failed: " .. tostring(err), "warn") end
+    end
+  end
+  return n
+end
+
 -- Public API (stable)
--- Idempotentne upratanie podla denníka: 1. despawn spawnutych (obrancovia, zoldnieri), 2. prebudenie uspanych
--- (ids + tag), porovnanie snimky, 3. (prezentacia: A0 nic, vlastnika cita presence vrstva), 4. dennik `closed`,
--- sb2_asl_active zmazany. Pri `closed` nerobi nic. Vrati { done, missing = {...}, despawned, woken }.
-function sb2_assault_world.cleanup(env, cfg, journal, why)
-  local rep = { done = false, missing = {}, despawned = 0, woken = 0 }
+-- Idempotentne upratanie podla denníka: 1. despawn spawnutych (obrancovia, zoldnieri), 2. frakcne stráže spat
+-- (`sb2_asl_release`; po vyhre odidu), 3. prebudenie uspanych (ids + tag), porovnanie snimky v obdlzniku bojiska
+-- (opts.defer_compare = az neskor cez compareDeferred, pri init sveta este nie su nacitane sektory), 4. dennik
+-- `closed`, sb2_asl_active zmazany. Pri `closed` nerobi nic. Vrati { done, missing = {...}, despawned, woken,
+-- released, deferred }.
+function sb2_assault_world.cleanup(env, cfg, journal, why, opts)
+  local rep = { done = false, missing = {}, despawned = 0, woken = 0, released = 0, deferred = false }
   if journal == nil or journal.state == "closed" then return rep end
   journal.state = "cleanup"
   env.set(sb2_assault_world.JOURNAL, journal)
@@ -154,6 +208,9 @@ function sb2_assault_world.cleanup(env, cfg, journal, why)
     end
   end
   journal.spawned = {}
+  local outcome = tostring(journal.outcome or why):gsub("^host_", "")
+  rep.released = _release(env, journal.enlisted, outcome)
+  journal.enlisted = {}
   if env.has(sb2_assault_world.F64) then
     local ids = {}
     for i = 1, #journal.dormant do ids[#ids + 1] = journal.dormant[i] end
@@ -168,13 +225,12 @@ function sb2_assault_world.cleanup(env, cfg, journal, why)
       elseif not okw then _log(env, "wake failed for " .. journal.assault_id .. ": " .. tostring(res), "error") end
     end
     if next(journal.snapshot) ~= nil then
-      local okn, npcs = pcall(env.npcs, true)
-      if okn then
-        rep.missing = sb2_assault_world.compareSnapshot(journal.snapshot, _counts(npcs))
-        for i = 1, #rep.missing do
-          _log(env, "sb2_asl_npc_missing assault=" .. journal.assault_id .. " type=" .. rep.missing[i].type
-            .. " missing=" .. rep.missing[i].missing .. " (offer: /sb2 assault restore)", "error")
-        end
+      if opts ~= nil and opts.defer_compare then
+        journal.compare_pending = true
+        rep.deferred = true
+      else
+        rep.missing = _compare(env, journal)
+        journal.snapshot = {}
       end
     end
   end
@@ -185,8 +241,22 @@ function sb2_assault_world.cleanup(env, cfg, journal, why)
   env.set(sb2_assault_world.ACTIVE, nil)
   rep.done = true
   _log(env, "cleanup of " .. journal.assault_id .. " done (" .. tostring(why) .. "): despawned " .. rep.despawned
-    .. ", woken " .. rep.woken .. ", missing types " .. #rep.missing)
+    .. ", released " .. rep.released .. ", woken " .. rep.woken
+    .. (rep.deferred and ", snapshot check deferred" or (", missing types " .. #rep.missing)))
   return rep
+end
+
+-- Public API (stable)
+-- Odlozena kontrola snimky po upratani pri init sveta (cfg init_compare_delay_seconds po init, sektory bojiska
+-- su uz nacitane, ak tam je hrac). Vrati zoznam chybajucich alebo nil (nic na kontrolu).
+function sb2_assault_world.compareDeferred(env, cfg)
+  local j = sb2_assault_world.readJournal(env)
+  if j == nil or not j.compare_pending then return nil end
+  local missing, checked = _compare(env, j)
+  j.compare_pending, j.snapshot = nil, {}
+  env.set(sb2_assault_world.JOURNAL, j)
+  _log(env, "deferred snapshot check of " .. j.assault_id .. (checked and (": missing types " .. #missing) or ": not checked"))
+  return missing
 end
 
 -- Public API (stable)
@@ -202,7 +272,7 @@ function sb2_assault_world.cleanupOnInit(env, cfg)
     return nil
   end
   if j.state == "closed" then return nil end
-  return sb2_assault_world.cleanup(env, cfg, j, "world_init")
+  return sb2_assault_world.cleanup(env, cfg, j, "world_init", { defer_compare = true })
 end
 
 -- ---------------------------------------------------------------------------------------------
@@ -226,29 +296,48 @@ function sb2_assault_world.fieldFresh(cfg, field, day)
   return type(field.verdict) == "string"
 end
 
--- Internal: kandidati riadiaceho bodu (3.6.1) v poradi configu
-local function _pointCandidates(env, cfg, near)
+-- pocet world.getObjectParameter za tick pri hladani obchodnika (velka stanica ma stovky objektov)
+sb2_assault_world.OBJECT_CHECKS_PER_TICK = 16
+
+-- Internal: kandidati riadiaceho bodu (3.6.1) v poradi configu, po castiach: :step() -> true, ked je hotovo
+-- (self.out). Prehladanie objektov `merchant_object` ma rozpocet OBJECT_CHECKS_PER_TICK za tick.
+local function _newCandidates(env, cfg, near)
   local fc = cfg.field
-  local out = {}
-  for i = 1, #fc.point_candidates do
-    local kind = fc.point_candidates[i]
-    local cand = { kind = kind }
-    if kind == "sb2_market" then
-      local ids = env.objects(near, fc.object_query_radius, fc.market_object) or {}
-      if ids[1] ~= nil then cand.pos = env.pos(ids[1]) end
-    elseif kind == "merchant_object" then
-      local ids = env.objects(near, fc.object_query_radius, nil) or {}
-      for k = 1, #ids do
-        local okp, act = pcall(env.object_param, ids[k], "interactAction")
-        if okp and act == fc.merchant_interact_action then cand.pos = env.pos(ids[k]) break end
+  local st = { i = 0, out = {}, cur = nil, ids = nil, k = 1, checks = 0 }
+  function st:step()
+    local budget = sb2_assault_world.OBJECT_CHECKS_PER_TICK
+    while true do
+      if self.cur == nil then
+        self.i = self.i + 1
+        local kind = fc.point_candidates[self.i]
+        if kind == nil then return true end
+        self.cur = { kind = kind }
+        if kind == "sb2_market" then
+          local ids = env.objects(near, fc.object_query_radius, fc.market_object) or {}
+          if ids[1] ~= nil then self.cur.pos = env.pos(ids[1]) end
+        elseif kind == "merchant_object" then
+          self.ids, self.k = env.objects(near, fc.object_query_radius, nil) or {}, 1
+        elseif kind == "agent" then
+          local id = env.agent_uid and env.load_unique(env.agent_uid) or nil
+          if id ~= nil then self.cur.pos = env.pos(id) end
+        end
       end
-    elseif kind == "agent" then
-      local id = env.agent_uid and env.load_unique(env.agent_uid) or nil
-      if id ~= nil then cand.pos = env.pos(id) end
+      if self.cur.kind == "merchant_object" and self.cur.pos == nil then
+        while self.k <= #self.ids do
+          if budget <= 0 then return false end
+          budget = budget - 1
+          self.checks = self.checks + 1
+          local id = self.ids[self.k]
+          self.k = self.k + 1
+          local okp, act = pcall(env.object_param, id, "interactAction")
+          if okp and act == fc.merchant_interact_action then self.cur.pos = env.pos(id) break end
+        end
+      end
+      self.out[#self.out + 1] = self.cur
+      self.cur = nil
     end
-    out[#out + 1] = cand
   end
-  return out
+  return st
 end
 
 -- Public API (stable)
@@ -270,7 +359,9 @@ function sb2_assault_world.newSurvey(env, cfg, args)
     if self.field ~= nil then return true end
     if self.scan == nil then
       if type(near) ~= "table" then finish({ verdict = "instance", reason = "no_point", anchors = {} }) return true end
-      local cands = _pointCandidates(env, cfg, near)
+      self.cands = self.cands or _newCandidates(env, cfg, near)
+      if not self.cands:step() then return false end
+      local cands = self.cands.out
       local point = sb2_asl_field.pickPoint(cands, fc.point_min_standing, function(pos)
         return sb2_asl_field.countStanding(tiles, pos, cfg.battle.point_radius, sc.cell)
       end)
@@ -321,7 +412,7 @@ function sb2_assault_world.newDirector(env, cfg, a, field)
     wave = 0, cleared = 0, queue = {}, units = {}, waves = {}, mercs = {}, elapsed = 0, empty = false,
     seq = 0, result = nil, expel_left = nil, anchor_next = 1, resume = a.resume, backup = nil,
     seed = a.seed or a.assault_id, hold_s = a.hold_s or spec.hold_s, limit_s = a.limit_s or spec.limit_s,
-    last_wave_at = 0, pending_reports = {} }, Director)
+    last_wave_at = 0, pending_reports = {}, enlisted = {}, dorm_acc = 0, sweep_acc = 0 }, Director)
   if type(a.resume) == "table" then
     self.hold = sb2_util.clamp(tonumber(a.resume.hold) or 0, 0, 1)
     self.cleared = math.floor(tonumber(a.resume.cleared) or 0)
@@ -350,10 +441,10 @@ function Director:_report(kind, extra, must)
   if not ok then _log(self.env, "report " .. kind .. " not sent: " .. tostring(p), "warn") end
 end
 
--- Internal: opakovanie povinnych reportov (vysledok) kym host neodpovie ok
-function Director:_retryReports(dt)
+-- Internal: opakovanie povinnych reportov kym host neodpovie ok (aj `busy`: plny inbox, rozrobeny den)
+local function _retryList(env, list, dt, id)
   local keep = {}
-  for _, r in ipairs(self.pending_reports) do
+  for _, r in ipairs(list) do
     local p = r.promise
     local done = false
     if p ~= nil and p:finished() then
@@ -365,17 +456,31 @@ function Director:_retryReports(dt)
       if r.promise == nil and r.t >= 5 then
         r.t, r.n = 0, r.n + 1
         if r.n > 24 then
-          _log(self.env, "result of " .. self.id .. " never acknowledged by the host; the host closes it abstractly", "error")
+          _log(env, "report " .. tostring(r.args.kind) .. "/" .. tostring(r.args.phase or r.args.outcome) .. " of "
+            .. tostring(id) .. " never acknowledged by the host; the host closes it abstractly", "error")
           done = true
         else
-          local ok, np = pcall(self.env.report, sb2_assault_world.REPORT, r.args)
+          local ok, np = pcall(env.report, sb2_assault_world.REPORT, r.args)
           r.promise = ok and np or nil
         end
       end
     end
     if not done then keep[#keep + 1] = r end
   end
-  self.pending_reports = keep
+  return keep
+end
+
+function Director:_retryReports(dt) self.pending_reports = _retryList(self.env, self.pending_reports, dt, self.id) end
+
+-- Public API (stable)
+-- Samostatny povinny report bez directora (odmietnutie zaciatku boja): :update(dt) -> true, kym caka na hosta.
+function sb2_assault_world.newReporter(env, args, promise)
+  local r = { list = { { args = args, promise = promise, t = 0, n = 1 } } }
+  function r:update(dt)
+    self.list = _retryList(env, self.list, dt, args.assault_id)
+    return self.list[1] ~= nil
+  end
+  return r
 end
 
 function Director:_saveJournal() self.env.set(sb2_assault_world.JOURNAL, self.journal) end
@@ -414,15 +519,61 @@ function Director:_abort(reason)
   _log(self.env, "assault " .. self.id .. " aborted: " .. tostring(reason), "error")
 end
 
--- Internal: uspi NPC stanice (koniec odpoctu)
+-- Internal: poistka F64 `wakeAfter` (director zanikol): zvysny cas boja + rezerva, aspon 3 obnovy; strop 3600.
+-- Pauza (bez hracov) cas boja neposuva, preto sa uspatie obnovuje kazdych refresh_seconds (_refreshDormancy).
+function Director:_wakeAfter()
+  local dm = self.cfg.field.dormancy
+  local left = math.max(0, self.limit_s - (self.elapsed or 0))
+  return math.min(3600, math.max(dm.refresh_seconds * 3, left + dm.wake_margin_seconds))
+end
+
+function Director:_sleepOpts() return { wakeAfter = self:_wakeAfter(), tag = self.journal.dormant_tag, hidden = true } end
+
+-- Internal: frakcne stráže a uradnik prejdu k obrancom (posadka bodu pred vlnami). Vrati zoznam id, ktore
+-- skript nezobral (nie presence NPC): tie sa uspia.
+function Director:_enlist(ids, types)
+  local env, cfg = self.env, self.cfg
+  local refused = {}
+  local known = _set(self.enlisted)
+  for _, id in ipairs(ids) do
+    if not known[id] then
+      local role = tostring(types[id] or ""):find("official", 1, true) and "official" or "guard"
+      local info = { assault_id = self.id, point = { self.point[1], self.point[2] }, radius = cfg.battle.point_radius,
+        faction = self.spec.faction, role = role, health_mult = cfg.npcs.health_mult[role],
+        equipment = role == "official" and cfg.npcs.equipment.official or nil }
+      local ok, res = pcall(env.enlist, id, info)
+      if ok and res == true then
+        self.enlisted[#self.enlisted + 1] = id
+        self.journal.enlisted[#self.journal.enlisted + 1] = id
+        self.units[#self.units + 1] = { id = id, wave = 0, enlisted = true }
+        self.journal_dirty = true
+      else
+        if not ok then _log(env, "enlist of NPC " .. id .. " failed: " .. tostring(res), "warn") end
+        refused[#refused + 1] = id
+      end
+    end
+  end
+  return refused
+end
+
+-- Internal: uspi NPC stanice (koniec odpoctu); frakcne stráže prejdu k obrancom. Snimka = uspane NPC v obdlzniku
+-- bojiska (vzdialene sektory sa mozu uvolnit, ich NPC by pri kontrole chybali falosne).
 function Director:_sleep()
   local env, cfg = self.env, self.cfg
   local npcs = env.npcs(false)
-  local sleep, gone, snap = sb2_assault_world.selectDormant(cfg, npcs)
+  local sleep, gone, _, enlist = sb2_assault_world.selectDormant(cfg, npcs)
   for i = 1, #gone do pcall(env.dismiss, gone[i]) end
-  if #sleep == 0 then return true, 0 end
-  local wake_after = math.min(3600, self.limit_s + cfg.field.dormancy.wake_margin_seconds)
-  local ok, res = pcall(env.sleep, sleep, { wakeAfter = wake_after, tag = self.journal.dormant_tag, hidden = true })
+  local types = {}
+  for i = 1, #npcs do types[npcs[i].id] = npcs[i].type end
+  if #enlist > 0 then
+    local refused = self:_enlist(enlist, types)
+    for _, id in ipairs(refused) do sleep[#sleep + 1] = id end
+    table.sort(sleep)
+    _log(env, "assault " .. self.id .. ": " .. (#enlist - #refused) .. " faction NPC(s) joined the defenders")
+  end
+  self.journal.snap_rect = sb2_assault_world.fieldRect(cfg, self.point)
+  if #sleep == 0 then self:_saveJournal() return true, 0 end
+  local ok, res = pcall(env.sleep, sleep, self:_sleepOpts())
   if not ok or type(res) ~= "table" or type(res.ok) ~= "table" then
     return false, "dormancy_failed: " .. tostring(ok and res or res)
   end
@@ -430,11 +581,65 @@ function Director:_sleep()
   local slept = _set(res.ok)
   local s2 = {}
   for i = 1, #npcs do
-    if slept[npcs[i].id] then local t = tostring(npcs[i].type) s2[t] = (s2[t] or 0) + 1 end
+    if slept[npcs[i].id] and _inRect(self.journal.snap_rect, npcs[i].pos) then
+      local t = tostring(npcs[i].type) s2[t] = (s2[t] or 0) + 1
+    end
   end
   self.journal.snapshot = s2
   self:_saveJournal()
-  return true, #res.ok, snap
+  return true, #res.ok
+end
+
+-- Internal: obnova uspatia (nove wakeAfter), aby NPC nezobudila poistka pocas dlhej pauzy. Zabudnute id
+-- (zabite, uvolnene so sektorom) z denníka vypadnu.
+function Director:_refreshDormancy()
+  self.dorm_acc = 0
+  local ids = self.journal.dormant
+  if ids[1] == nil then return end
+  local ok, res = pcall(self.env.sleep, ids, self:_sleepOpts())
+  if ok and type(res) == "table" and type(res.ok) == "table" then
+    if #res.ok ~= #ids then self.journal.dormant = res.ok self.journal_dirty = true end
+  else
+    _log(self.env, "dormancy refresh of " .. self.id .. " failed: " .. tostring(res), "warn")
+  end
+end
+
+-- Internal: NPC stanice, ktore sa objavili pocas boja (nacitany sektor, prichod): uspat; frakcne stráže k obrancom.
+-- Do snimky sa nepridavaju (mohli by sa znova uvolnit).
+function Director:_sweep()
+  self.sweep_acc = 0
+  local env = self.env
+  local okn, npcs = pcall(env.npcs, false)
+  if not okn or type(npcs) ~= "table" then return end
+  local sleep, gone, _, enlist = sb2_assault_world.selectDormant(self.cfg, npcs)
+  for i = 1, #gone do pcall(env.dismiss, gone[i]) end
+  if #enlist > 0 then
+    local types = {}
+    for i = 1, #npcs do types[npcs[i].id] = npcs[i].type end
+    for _, id in ipairs(self:_enlist(enlist, types)) do sleep[#sleep + 1] = id end
+  end
+  if sleep[1] == nil then return end
+  local ok, res = pcall(env.sleep, sleep, self:_sleepOpts())
+  if ok and type(res) == "table" and type(res.ok) == "table" then
+    local have = _set(self.journal.dormant)
+    for _, id in ipairs(res.ok) do
+      if not have[id] then self.journal.dormant[#self.journal.dormant + 1] = id end
+    end
+    self.journal_dirty = true
+    _log(env, "assault " .. self.id .. ": " .. #res.ok .. " newly loaded station NPC(s) slept")
+  else
+    _log(env, "sleeping newly loaded NPCs of " .. self.id .. " failed: " .. tostring(res), "warn")
+  end
+end
+
+-- Internal: udrzba uspatia pocas brifingu, boja a vyhostenia (realny cas, aj pocas pauzy)
+function Director:_dormancyTick(dt)
+  local dm = self.cfg.field.dormancy
+  self.dorm_acc = self.dorm_acc + dt
+  self.sweep_acc = self.sweep_acc + dt
+  if self.sweep_acc >= dm.sweep_seconds then self:_sweep() end
+  if self.dorm_acc >= dm.refresh_seconds then self:_refreshDormancy() end
+  if self.journal_dirty then self:_saveJournal() self.journal_dirty = false end
 end
 
 -- Internal: hraci sveta { id, uuid, pos, joined }
@@ -468,13 +673,26 @@ function Director:_species(i)
   return races[((i - 1) % #races) + 1]
 end
 
+-- Internal: miesto spawnu: volne miesto pri `pos`, inak pri `fallback` (napr. riadiaci bod), inak `pos`
+function Director:_place(pos, fallback)
+  local env = self.env
+  if env.resolve == nil then return pos end
+  local ok, at = pcall(env.resolve, pos)
+  if ok and type(at) == "table" then return at end
+  if fallback ~= nil then
+    local ok2, at2 = pcall(env.resolve, fallback)
+    if ok2 and type(at2) == "table" then return at2 end
+  end
+  return pos
+end
+
 -- Internal: spawn jednej NPC (id alebo nil), zapise do denníka
-function Director:_spawn(pos, npc_type, species, team, wave, tag)
+function Director:_spawn(pos, npc_type, species, team, wave, tag, fallback)
   local env = self.env
   local params = { scriptConfig = { sb2_assault = { assault_id = self.id, point = { self.point[1], self.point[2] },
     team = team, role = tag, faction = self.spec.faction, radius = self.cfg.battle.point_radius } } }
-  local at = env.resolve and env.resolve(pos) or pos
-  local ok, id = pcall(env.spawn, at or pos, species, npc_type, env.level(), sb2_prng.hash(self.id, npc_type, #self.journal.spawned + 1), params)
+  local at = self:_place(pos, fallback)
+  local ok, id = pcall(env.spawn, at, species, npc_type, env.level(), sb2_prng.hash(self.id, npc_type, #self.journal.spawned + 1), params)
   if not ok or type(id) ~= "number" then
     _log(env, "cannot spawn " .. tostring(npc_type) .. " (" .. tostring(species) .. "): " .. tostring(id), "warn")
     return nil
@@ -484,25 +702,29 @@ function Director:_spawn(pos, npc_type, species, team, wave, tag)
   return id
 end
 
--- Internal: posadka bodu pri starte (3.4 krok 2)
+-- Internal: posadka bodu pri starte (3.4 krok 2); frakcne stráže stanice sa do nej zapocitaju
 function Director:_garrison()
-  local n = self.spec.garrison or 0
+  local n = math.max(0, (self.spec.garrison or 0) - #self.enlisted)
   for i = 1, n do
     local dx = ((i % 2 == 0) and 1 or -1) * (1 + math.floor(i / 2) * 2)
     local id = self:_spawn({ self.point[1] + dx, self.point[2] + 1 }, self.cfg.npcs.type_prefix .. self:_role(0, i),
-      self:_species(i), "defender", 0, "garrison")
+      self:_species(i), "defender", 0, "garrison", { self.point[1], self.point[2] + 1 })
     if id ~= nil then self.units[#self.units + 1] = { id = id, wave = 0, pos = nil } end
   end
 end
 
--- Internal: zoldnieri pri prvom hracovi (dok, 3.5)
+-- Internal: zoldnieri pri iniciatorovi utoku, inak pri pripojenom hracovi, inak pri prvom hracovi (3.5)
 function Director:_mercs(players)
   local n = self.spec.mercs or 0
   if n <= 0 then return end
-  local at = players[1] and players[1].pos or self.point
+  local host = nil
+  for _, p in ipairs(players) do if self.spec.initiator ~= nil and p.uuid == self.spec.initiator then host = p end end
+  if host == nil then for _, p in ipairs(players) do if host == nil and p.joined then host = p end end end
+  host = host or players[1]
+  local at = host and host.pos or self.point
   for i = 1, n do
     local id = self:_spawn({ at[1] + i - (n + 1) / 2, at[2] + 1 }, self.cfg.npcs.merc, self.cfg.npcs.fallback_species,
-      "ally", 0, "merc")
+      "ally", 0, "merc", { at[1], at[2] + 1 })
     if id ~= nil then self.mercs[#self.mercs + 1] = id end
   end
 end
@@ -561,7 +783,8 @@ function Director:_spawnOne(players)
   self.anchor_next = idx % math.max(1, #self.anchors) + 1
   local a = self.anchors[idx]
   local npc_type = item.commander and self.cfg.npcs.commander or (self.cfg.npcs.type_prefix .. item.role)
-  local id = self:_spawn({ a[1], a[2] + 1 }, npc_type, self:_species(item.i), "defender", item.wave, item.commander and "commander" or "wave")
+  local id = self:_spawn({ a[1], a[2] + 1 }, npc_type, self:_species(item.i), "defender", item.wave,
+    item.commander and "commander" or "wave", { a[1], a[2] })
   if id ~= nil then self.units[#self.units + 1] = { id = id, wave = item.wave } end
 end
 
@@ -620,6 +843,7 @@ end
 -- Internal: koniec boja (won | lost | retreated | forced): vysledok hostovi, upratanie
 function Director:_finish(outcome, report)
   self.result = outcome
+  self.journal.outcome = outcome
   self.seq = self.seq + 1
   if report then
     self:_report("result", { result_id = self.id .. ":" .. outcome, outcome = outcome, hold = self.hold,
@@ -631,12 +855,16 @@ function Director:_finish(outcome, report)
   if outcome == "won" then
     self:_cleanup("won")
   else
-    -- prehra/ustup: obrancovia ostanu expel_seconds v pozore, utocnici dostanu cas na odchod (3.2)
-    self.expel_left = self.cfg.field.expel_seconds
-    self.phase = "expel"
-    for _, p in ipairs(self:_players()) do
-      if p.joined then pcall(self.env.send, p.id, sb2_assault_world.EXPEL_MESSAGE, { seconds = self.expel_left, assault_id = self.id }) end
-    end
+    self:_expel()
+  end
+end
+
+-- Internal: prehra/ustup: obrancovia ostanu expel_seconds v pozore, utocnici dostanu cas na odchod (3.2)
+function Director:_expel()
+  self.expel_left = self.cfg.field.expel_seconds
+  self.phase = "expel"
+  for _, p in ipairs(self:_players()) do
+    if p.joined then pcall(self.env.send, p.id, sb2_assault_world.EXPEL_MESSAGE, { seconds = self.expel_left, assault_id = self.id }) end
   end
 end
 
@@ -660,9 +888,10 @@ function Director:stop(outcome)
   end
   if self.result == nil then
     self.result = outcome
+    self.journal.outcome = outcome
     if outcome == "won" then self:_cleanup("host_" .. outcome) return end
-    self.expel_left = self.cfg.field.expel_seconds
-    self.phase = "expel"
+    if self.phase == "countdown" then self:_cleanup("host_" .. tostring(outcome)) return end
+    self:_expel()
   end
 end
 
@@ -715,6 +944,7 @@ function Director:update(dt)
     self:_hudTick(dt)
     return true
   end
+  self:_dormancyTick(dt)
   if self.phase == "expel" then
     self.expel_left = self.expel_left - dt
     if self.expel_left <= 0 then self:_cleanup(self.result or "lost") end
@@ -723,6 +953,12 @@ function Director:update(dt)
   end
   if self.phase == "briefing" then
     self.t = self.t + dt
+    -- brifing je dlhsi nez heartbeat_timeout hosta: progress aj pocas neho (inak falosna grace)
+    self.beat_acc = self.beat_acc + dt
+    if self.beat_acc >= self.cfg.battle.heartbeat_seconds then
+      self.beat_acc = 0
+      self:_report("progress", self:_progress())
+    end
     if self.t >= self.cfg.battle.briefing_seconds then self.phase = "running" self.t = 0 end
     self:_hudTick(dt)
     return true
@@ -756,7 +992,10 @@ function Director:_second(dt)
   self.players_n = math.max(1, #players)
   local was_empty = self.empty
   self.empty = joined_n == 0
-  if self.empty ~= was_empty then self:_report("progress", self:_progress()) end
+  if self.empty ~= was_empty then
+    self:_report("progress", self:_progress())
+    if not self.empty then self:_refreshDormancy() end  -- navrat z pauzy: nove wakeAfter hned
+  end
   if self.empty then return end  -- pauza: bez casu, bez spawnu; host po grace dokonci abstraktne
   self.elapsed = self.elapsed + dt
   local alive = self:_alive()

@@ -831,6 +831,8 @@ function UniverseHost:assaultMessage(name, args, caller_id)
   local r = h[method](h, core.universe, core.faction, core:day(), args)
   local saved = h:save()
   if self.power ~= nil and self.power:save() then saved = true end
+  -- reputacia (vojna, vysledok) spolu s platbou, nie az v dalsom ukladani (11)
+  if self.reputation ~= nil and self.reputation:save(core:day()) then saved = true end
   if saved then sb2_storage.flush(self.env.inner) end
   if h.changed then
     h.changed = false
@@ -1451,7 +1453,8 @@ local function engineInit()
           send_world = function(world_id, name, args) local p = universe.sendWorldMessage(world_id, name, args); return p end,
           world_active = has("isWorldActive") and function(w) local v = universe.isWorldActive(w); return v end or nil,
           list_backups = has("listWorldBackups") and function(w) local l = universe.listWorldBackups(w); return l end or nil,
-          restore_backup = has("restoreWorldBackup") and function(w, f) local ok, err = universe.restoreWorldBackup(w, f); return ok, err end or nil })
+          restore_backup = has("restoreWorldBackup") and function(w, f) local ok, err = universe.restoreWorldBackup(w, f); return ok, err end or nil,
+          delete_backup = has("deleteWorldBackup") and function(f) local ok, err = universe.deleteWorldBackup(f); return ok, err end or nil })
       end,
       client_world = admin_api and type(universe.clientWorld) == "function"
         and function(id) local w = universe.clientWorld(id); return w end or nil,

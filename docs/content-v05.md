@@ -839,6 +839,8 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 - Vlajka bez vlastníka: interakciou sa dá vybrať frakcia. Recept odomkne úradník od úrovne Dôveryhodný.
 - Reč stráže neuvádza posledný zápis reputácie (iba postoj a cestu späť); klebeta je jeden riadok denníka po pozdrave.
 
+**Útok na stanicu A0 (2027-01-01, `docs/station-assault.md` Status bod 3):** frakčná stráž a úradník počas útoku bránia (`sb2_asl_enlist` / `sb2_asl_release` v `sb2_presence_npc.lua`), presence vo svete s property `sb2_asl_active` nespawnuje ani neodvoláva. Firemná stanica (doručenie s `power_rows.home` + `co`, vlastník `@co`): `sb2_company_guard` (0–3 podľa posádky okupácie, inak `company.default_guards`, strop `guard_max`) a `sb2_company_official`, rasa zakladateľa z `company.species_allowed`, inak `company.species`, brnenie podľa rasy s farbou firmy (`company.color_index`); stráž víta členov firmy a varuje ostatných (`presence.company.guard.*`), úradník členom pošle stav stanice (`presence.company.official.status`: okupácia/držba, nepokoje, posádka, clo), ostatných odbije, bez obchodu frakcie; vlajka `presence.company.flag`. Strop 4 NPC na svet a pravidlá spawnu platia ďalej. Bez bežiaceho assault hosta riadok `co` nepríde a firemná stanica nemá presence NPC.
+
 **Nedokončené:**
 - C0: runtime `content_refs` v `sb2_fu_check`, register `sb2_content_placed`, `/sb2 uninstall-check`, návod na odinštalovanie v `PLAYERS.md`; R3 voči Arcana / Elithian iba cez `--extra`; R5, R7b, R9–R12, R15 nemajú statickú kontrolu (R9–R11 začnú platiť s dungeonmi).
 - Doklady: host ich neeviduje (`itemIssue` / `itemRedeem`, 5.9.3); overuje iba majiteľa, frakciu a deň z itemu (trust-based). Licencia rieši iba `scope: inspection`, nie povolenie tovaru.

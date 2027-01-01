@@ -1460,8 +1460,9 @@ function Host:command(universe, fs, day, args)
 end
 
 -- ---------------------------------------------------------------------------------------------
--- Utok na stanicu (docs/station-assault.md 6.1, 8.3): stable API pre sb2_assault_host. Vsetko v hlavnom
--- vlakne (spravy, tick hosta), nikdy v rozrezanom dennom kroku.
+-- Utok na stanicu (docs/station-assault.md 6.1, 8.3): stable API pre sb2_assault_host. Citanie a zmeny v pamati;
+-- volane zo sprav a ticku hosta, endOccupation / loseStation / addGrievance aj z denneho kroku 3b (afterFaction,
+-- moze byt rozrezany). Zapis do mod storage robi iba hlavne vlakno (Host:save).
 -- ---------------------------------------------------------------------------------------------
 
 -- Public API (stable): "@co", ak stanicu drzi firma (vlastnictvo alebo okupacia), inak nil

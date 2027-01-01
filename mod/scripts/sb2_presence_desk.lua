@@ -55,6 +55,26 @@ function Desk:_line(role, situation, args)
   return self.env.T("presence." .. role .. "." .. situation .. "." .. n, self:_faction(args.faction))
 end
 
+-- Internal: veta firemnej straze / uradnika (clen firmy vs cudzi), deterministicky variant
+function Desk:_companyLine(role, args)
+  local tier = args.tier == "member" and "member" or "outsider"
+  local rng = sb2_prng.new(sb2_prng.hash("@co", args.day or 0, role, tier, args.station_id or ""))
+  rng:next()
+  local n = 1 + math.floor(rng:next() * self.env.cfg.line_variants) % self.env.cfg.line_variants
+  return self.env.T("presence.company." .. role .. "." .. tier .. "." .. n, tostring(args.company or "?"))
+end
+
+-- Internal: uradnik firmy: stav stanice radiom (okupacia, nepokoje, posadka, clo), bez obchodu frakcie
+function Desk:_companyOffice(args)
+  local env = self.env
+  local state = env.T(args.status == "occupied" and "presence.company.state.occupied" or "presence.company.state.owned")
+  local u = type(args.u) == "number" and tostring(args.u) or "-"
+  local g = type(args.garrison) == "number" and tostring(args.garrison) or "-"
+  local tariff = tostring(math.floor((tonumber(args.tariff) or 0) * 100 + 0.5))
+  env.radio(env.T("presence.company.official.status", tostring(args.company or "?"), state, u, g, tariff))
+  return { text = env.T("presence.company.official.greet", tostring(args.company or "?")) }
+end
+
 local function _gossipAllowed(cfg, situation)
   for _, s in ipairs(cfg.gossip_situations) do
     if s == situation then return true end
@@ -65,6 +85,7 @@ end
 -- Public API (stable): odpoved na sb2.presence.react -> { text|nil, gossip = true ked sa ma NPC spytat znova }
 function Desk:react(args)
   if not _valid(args) or (args.role ~= "guard" and args.role ~= "official") then return nil end
+  if args.faction == sb2_presence.COMPANY then return { text = self:_companyLine(args.role, args) } end
   local key = tostring(args.station_id)
   if args.gossip then
     local g = self.gossip[key]
@@ -174,6 +195,11 @@ function Desk:official(args)
   if not _valid(args) then return nil end
   local env, situation = self.env, sb2_presence.situation(self.env.cfg, args.tier)
   local role = args.role == "guard" and "guard" or "official"
+  if args.faction == sb2_presence.COMPANY then
+    if role == "guard" then return { text = self:_companyLine("guard", args) } end
+    if args.tier ~= "member" then return { text = self:_companyLine("official", args) } end
+    return self:_companyOffice(args)
+  end
   if role == "official" and (situation == "friend" or situation == "neutral") then
     local medal = self:_medal(args)
     if medal ~= nil then return { text = medal } end
@@ -200,6 +226,10 @@ end
 -- Public API (stable): interakcia s vlajkou: radio s vlastnikom stanice
 function Desk:flag(args)
   if type(args) ~= "table" or type(args.faction) ~= "string" then return nil end
+  if args.faction == sb2_presence.COMPANY then
+    self.env.radio(self.env.T("presence.company.flag", tostring(args.company or "?")))
+    return nil
+  end
   self.env.radio(self.env.T("presence.flag.owner", self:_faction(args.faction)))
   return nil
 end

@@ -545,6 +545,11 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     local pok, rows = pcall(ctx.power.rowsFor, ctx.power, station_id, faction_state)
     if pok then power_rows = rows else _log(ctx, "error: player power rows failed for " .. station_id .. ": " .. tostring(rows)) end
   end
+  -- firemne stráže a uradnik namiesto frakcnych (station-assault.md 6.1, content-v05.md): iba stanica firmy
+  if power_rows ~= nil and power_rows.home ~= nil and ctx.assault ~= nil and type(ctx.assault.presenceRow) == "function" then
+    local cok, co = pcall(ctx.assault.presenceRow, ctx.assault, station_id)
+    if cok then power_rows.co = co else _log(ctx, "error: company presence row failed for " .. station_id .. ": " .. tostring(co)) end
+  end
   return {
     rep_tiers = rep_tiers, rep_rev = rec.rep_rev, power_rows = power_rows,
     -- contract_rev ide vzdy (aj pri vypnutych zmluvach bez zoznamu), inak by ack nedobehol a host dorucoval dokola

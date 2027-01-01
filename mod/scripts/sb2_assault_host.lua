@@ -51,7 +51,7 @@ local function _short(s) return sb2_util.truncateUtf8(tostring(s), 48) end
 -- env = { inner, cfg?, factions (FIS config), log, get_log, get_power, get_reputation, get_company, clock,
 --   send_world(world_id, name, args), world_active(world_id)?, client_world(cid)?, uuid_for_client(cid)?,
 --   is_admin_uuid?, categories?, chain_rules?, list_backups(world_id)?, restore_backup(world_id, file)?,
---   make_token() }
+--   delete_backup(file)?, make_token() }
 function sb2_assault_host.new(env)
   sb2_util.require(type(env) == "table" and type(env.inner) == "table" and type(env.inner.load) == "function"
     and type(env.inner.save) == "function", "assault host: env.inner needs load/save")
@@ -99,6 +99,8 @@ function Host:init()
     return false
   end
   self.state = res
+  -- start hosta: casovace (heartbeat, grace, preparing) nemeraju vypadok servera (7)
+  self.started_at = self.env.clock()
   _log(self, "running" .. (res.active and (", active assault " .. res.active.id .. " (" .. res.active.state .. ")") or ""))
   return true
 end
@@ -488,6 +490,22 @@ function Host:start(universe, fs, day, args)
     end
     paid = paid + c.cost.mercs
   end
+  -- po platbe atomicky: chyba = vratenie ceny a zapamatana odpoved (opakovanie s rovnakym op_id neplati znova)
+  local okp, reply = pcall(self._startPaid, self, universe, fs, day, args, c, id, actor, paid, ref)
+  if okp then return reply end
+  self.state.active = nil
+  if paid > 0 then
+    local okr, err = co.co.host:credit(paid, "assault_refund", ref, "start failed", actor)
+    if not okr then _log(self, "refund of " .. id .. " (" .. paid .. " px) failed: " .. tostring(err), "error") end
+  end
+  _log(self, "assault " .. id .. " start failed after payment, " .. paid .. " px refunded: " .. tostring(reply), "error")
+  local fail = { ok = false, reason = "internal" }
+  _remember(self, args.op_id, fail)
+  return fail
+end
+
+-- Internal: zvysok startu po platbe (vojna, zaznam, dennik, begin); chybu zachyti Host:start
+function Host:_startPaid(universe, fs, day, args, c, id, actor, paid, ref)
   if c.war_decl then self:_declareWar(universe, fs, day, c, id, args.name) end
   local now = self.env.clock()
   local races = {}
@@ -505,7 +523,7 @@ function Host:start(universe, fs, day, args)
     spec = { d = c.defence.d, rows = c.defence.rows, waves = c.plan.waves, budget = c.plan.budget,
       garrison = c.plan.garrison, hold_s = hold_s, limit_s = limit_s, commander = c.plan.commander, mercs = c.mercs,
       races = races, faction = c.owner, station_name = _stationName(c.rec, c.sid), tier = c.tier, capital = c.capital,
-      influence_before = c.row[c.owner] or 0, countdown_s = countdown },
+      influence_before = c.row[c.owner] or 0, countdown_s = countdown, initiator = args.uuid },
     field = { mode = "station", point_kind = c.field and c.field.point_kind or nil, reason = nil, backup = nil },
     progress = { wave = 0, cleared = 0, hold = 0, players = {}, mercs_alive = c.mercs, last_heartbeat = now,
       empty_since = nil, elapsed = 0 },
@@ -529,15 +547,74 @@ function Host:_begin(a, resume)
   local joined = {}
   for u in pairs(a.checkins) do joined[#joined + 1] = u end
   table.sort(joined)
-  local ok, err = pcall(self.env.send_world, a.world_id, sb2_assault_host.WMSG.begin, { assault_id = a.id, token = a.token,
+  local ok, p = pcall(self.env.send_world, a.world_id, sb2_assault_host.WMSG.begin, { assault_id = a.id, token = a.token,
     spec = a.spec, joined = joined, resume = resume, seed = tostring(a.id) .. ":" .. tostring(a.token),
     countdown_s = a.spec.countdown_s, hold_s = a.spec.hold_s, limit_s = a.spec.limit_s })
-  if not ok then _log(self, "begin of " .. a.id .. " not sent: " .. tostring(err), "warn") end
+  if not ok then _log(self, "begin of " .. a.id .. " not sent: " .. tostring(p), "warn") end
+  -- odpoved sveta (promise) sa skontroluje v ticku: odmietnutie bez reportu = prerusenie (4)
+  self.begin_promise = (ok and p ~= nil and type(p) ~= "boolean") and { id = a.id, p = p, resume = resume ~= nil } or nil
+end
+
+-- Internal: stav promise bez chyby: nil (caka) | true, vysledok | false, chyba
+local function _promise(p)
+  local okf, fin = pcall(function() return p:finished() end)
+  if not okf then return false, "bad promise" end
+  if not fin then return nil end
+  local oks, succ = pcall(function() return p:succeeded() end)
+  if oks and succ then return true, p:result() end
+  local oke, err = pcall(function() return p:error() end)
+  return false, oke and err or "failed"
+end
+
+-- Internal: svet odpovedal na sb2.asl.begin (odmietnutie bez directora = host by inak cakal preparing_timeout)
+function Host:_checkBegin(universe, fs, day)
+  local b = self.begin_promise
+  if b == nil then return end
+  local st, res = _promise(b.p)
+  if st == nil then return end
+  self.begin_promise = nil
+  local a = self.state.active
+  if a == nil or a.id ~= b.id then return end
+  if st == true and type(res) == "table" and res.ok == true then return end
+  local why = st and type(res) == "table" and tostring(res.reason or "refused") or ("begin_failed: " .. tostring(res))
+  _log(self, "station world refused the " .. (b.resume and "resume" or "start") .. " of " .. a.id .. ": " .. why, "warn")
+  self:_abort(universe, fs, day, why)
 end
 
 -- ---------------------------------------------------------------------------------------------
 -- Vysledky (6.1, 6.2), prerusenie, abstraktne dokoncenie (5.7)
 -- ---------------------------------------------------------------------------------------------
+
+-- Internal: strop zaloh utokov sveta (field.backup.keep, max_mb): najstarsie `asl_` zalohy sa zmazu, najnovsia a
+-- zalohy cakajuce na navrat nikdy. Bez F66 list/delete nic.
+function Host:_pruneBackups(world_id)
+  if self.env.list_backups == nil or self.env.delete_backup == nil then return 0 end
+  local okl, list = pcall(self.env.list_backups, world_id)
+  if not okl or type(list) ~= "table" then return 0 end
+  local mine = {}
+  for _, e in ipairs(list) do
+    if type(e) == "table" and type(e.tag) == "string" and e.tag:sub(1, 4) == "asl_" and type(e.file) == "string" then mine[#mine + 1] = e end
+  end
+  table.sort(mine, function(x, y) return (x.timeMs or 0) > (y.timeMs or 0) end)
+  local held = {}
+  for _, r in ipairs(self.state.restore_pending or {}) do held[r.file] = true end
+  local bk = self.cfg.field.backup
+  local total, removed = 0, 0
+  for i, e in ipairs(mine) do
+    total = total + (tonumber(e.bytes) or 0)
+    if i > 1 and not held[e.file] and (i > bk.keep or total > bk.max_mb * 1048576) then
+      local okd, res, err = pcall(self.env.delete_backup, e.file)
+      if okd and res ~= false and not (res == nil and err ~= nil) then
+        removed = removed + 1
+        total = total - (tonumber(e.bytes) or 0)
+      else
+        _log(self, "world backup " .. e.file .. " not deleted: " .. tostring(okd and err or res), "warn")
+      end
+    end
+  end
+  if removed > 0 then _log(self, "world backups of " .. tostring(world_id) .. ": " .. removed .. " old assault backup(s) deleted") end
+  return removed
+end
 
 local function _closeActive(self, a, result, mode, day)
   local h = self.state.history
@@ -547,13 +624,25 @@ local function _closeActive(self, a, result, mode, day)
   self.dirty, self.changed = true, true
   if a.world_id ~= nil then
     pcall(self.env.send_world, a.world_id, sb2_assault_host.WMSG.stop, { assault_id = a.id, outcome = result })
+    self:_pruneBackups(a.world_id)
   end
 end
 
--- Internal: prerusenie pred bojom (zaloha zlyhala, director neprisiel): cena sa vrati (jediny pripad)
+-- Internal: prerusenie. Pred bojom (zaloha zlyhala, svet odmietol, director neprisiel) sa cena vrati (jediny
+-- pripad); ak boj uz bezal (started_clock), dokonci sa abstraktne (5.7), admin reset iba zrusi bez vratenia.
 function Host:_abort(universe, fs, day, reason)
   local a = self.state.active
   if a == nil then return end
+  if a.started_clock ~= nil then
+    if reason ~= "admin_reset" then
+      _log(self, "assault " .. a.id .. " interrupted after the battle started (" .. tostring(reason) .. "), finishing abstractly", "warn")
+      return self:_abstract(universe, fs, day)
+    end
+    _emit(self, { t = "assault.aborted", d = day, p = { station = a.station_id, reason = _short(reason) } }, 2, "asl:" .. a.id .. ":started")
+    _log(self, "assault " .. a.id .. " cancelled by admin after the battle started, nothing refunded", "warn")
+    _closeActive(self, a, "aborted", "live", day)
+    return
+  end
   local power = self.env.get_power()
   local co = power and power:companyInfo() or nil
   if a.cost_paid > 0 and co ~= nil then
@@ -648,8 +737,13 @@ end
 -- ---------------------------------------------------------------------------------------------
 
 -- Public API (stable): report odlozeny pocas rozrobeneho dna (spracuje ho tick)
+-- Povinne reporty (vysledok, prerusenie, odmietnutie) sa nezaraduju: `busy` = director ich zopakuje po dni, takze
+-- odmietnutie v ticku sa nestrati. Plny inbox = busy.
 function Host:queueReport(args)
-  if #self.inbox < 64 then self.inbox[#self.inbox + 1] = args end
+  local must = type(args) == "table" and (args.kind == "result" or (args.kind == "countdown"
+    and (args.phase == "aborted" or args.phase == "refused")))
+  if must or #self.inbox >= 64 then return { ok = false, reason = "busy" } end
+  self.inbox[#self.inbox + 1] = args
   return { ok = true, queued = true }
 end
 
@@ -755,7 +849,7 @@ function Host:checkin(universe, fs, day, args)
   if type(args.client_world) == "string" and args.client_world ~= a.world_id then return { ok = false, reason = "wrong_system" } end
   if a.checkins[args.uuid] ~= nil then
     self:_sendJoin(a, args.uuid)
-    return { ok = true, assault_id = a.id, already = true }
+    return { ok = true, assault_id = a.id, already = true, resume = self:_maybeResume(a) or nil }
   end
   if a.progress.hold >= self.cfg.battle.join_close_hold or a.progress.wave >= a.spec.waves then
     return { ok = false, reason = "join_closed" }
@@ -765,14 +859,21 @@ function Host:checkin(universe, fs, day, args)
   a.checkins[args.uuid] = { first = self.env.clock(), guest = not _member(co, args.uuid) or nil }
   self.dirty, self.changed = true, true
   self:_sendJoin(a, args.uuid)
-  -- navrat pocas grace bez directora (svet sa uvolnil): novy director s resume (3.7.5)
-  if a.state == "running" and a.progress.empty_since ~= nil and self.env.clock() - a.progress.last_heartbeat
-      > self.cfg.battle.heartbeat_timeout then
-    self:_begin(a, { wave = a.progress.wave, cleared = a.progress.cleared, hold = a.progress.hold, elapsed = a.progress.elapsed })
-    return { ok = true, assault_id = a.id, resume = true }
-  end
+  if self:_maybeResume(a) then return { ok = true, assault_id = a.id, resume = true } end
   return { ok = true, assault_id = a.id }
 end
+
+-- Internal: navrat hraca bez zivého directora (svet sa uvolnil, heartbeat chyba): novy director s resume (3.7.5).
+-- Plati pre novy aj uz prihlaseny check-in; svet so zivym directorom odpovie `already`.
+function Host:_maybeResume(a)
+  if a.state ~= "running" then return false end
+  if self.env.clock() - self:_since(a.progress.last_heartbeat) <= self.cfg.battle.heartbeat_timeout then return false end
+  self:_begin(a, { wave = a.progress.wave, cleared = a.progress.cleared, hold = a.progress.hold, elapsed = a.progress.elapsed })
+  return true
+end
+
+-- Internal: cas udalosti pre casovace, najskor start hosta (vypadok servera sa nepocita, 7)
+function Host:_since(t) return math.max(t or 0, self.started_at or 0) end
 
 function Host:_sendJoin(a, uuid)
   pcall(self.env.send_world, a.world_id, sb2_assault_host.WMSG.join, { assault_id = a.id, uuid = uuid })
@@ -839,6 +940,29 @@ function Host:status(universe, fs, day, args)
     cooldowns = self.state.cooldowns, test = self.state.test or nil }
 end
 
+-- Public API (stable)
+-- Firemna pritomnost pre dorucenie stanice (docs/content-v05.md C1, station-assault.md 6.1): stanicu drzi firma ->
+-- { name, color, species, status = occupied|owned, garrison?, u?, tariff }, inak nil. Iba citanie (denny krok).
+-- garrison/u iba pocas okupacie z utoku (pocet firemnych stráží = uroven posadky).
+function Host:presenceRow(station_id)
+  if not self:isEnabled() then return nil end
+  local power = self.env.get_power()
+  if power == nil or power:ownerOf(station_id) ~= CO then return nil end
+  local co = power:companyInfo()
+  if co == nil then return nil end
+  local cst = co.co and type(co.co.state) == "table" and co.co.state.company or nil
+  if type(cst) ~= "table" then cst = {} end
+  local founder = type(cst.founder) == "string" and cst.founder or co.members[1]
+  local rep = self.env.get_reputation()
+  local p = founder and rep ~= nil and type(rep.state) == "table" and type(rep.state.players) == "table"
+    and rep.state.players[founder] or nil
+  local info = power:stationInfo(station_id) or {}
+  local o = self.state.occupations[station_id]
+  return { name = co.name, color = type(cst.color) == "string" and cst.color or nil,
+    species = p and type(p.race) == "string" and p.race or nil, status = info.status == "occupied" and "occupied" or "owned",
+    garrison = o and o.garrison or nil, u = o and math.floor(o.u + 0.5) or nil, tariff = tonumber(info.tariff) or 0 }
+end
+
 -- ---------------------------------------------------------------------------------------------
 -- Tick hosta (hlavne vlakno): inbox, casovace, platby posadky, navrat zalohy
 -- ---------------------------------------------------------------------------------------------
@@ -854,24 +978,26 @@ function Host:tick(universe, fs, day, now)
       if not ok then _log(self, "queued report failed: " .. tostring(err), "error") end
     end
   end
+  self:_checkBegin(universe, fs, day)
   local a = self.state.active
   local b = self.cfg.battle
   if a ~= nil then
-    if a.state == "preparing" and now - a.created > b.prepare_timeout_seconds then
+    if a.state == "preparing" and now - self:_since(a.created) > b.prepare_timeout_seconds then
       -- svet nikdy neodpovedal (16.1 bod 13): expired, cena prepada (vracia sa iba pri zlyhanej zalohe)
       _log(self, "assault " .. a.id .. ": the station world never confirmed the countdown, expired", "warn")
       self:resolve(universe, fs, day, "expired", "live")
-    elseif a.state == "countdown" and now - (a.countdown_started or a.created)
+    elseif a.state == "countdown" and now - self:_since(a.countdown_started or a.created)
         > (a.countdown_s or self.cfg.field.countdown_seconds) + self.cfg.field.backup.timeout_seconds + 60 then
       self:_abort(universe, fs, day, "countdown_timeout")
     elseif a.state == "running" then
       local p = a.progress
-      if now - p.last_heartbeat > b.heartbeat_timeout and p.empty_since == nil then
-        p.empty_since = p.last_heartbeat
+      local beat = self:_since(p.last_heartbeat)
+      if now - beat > b.heartbeat_timeout and p.empty_since == nil then
+        p.empty_since = beat
         self.dirty = true
-        _log(self, "assault " .. a.id .. ": no heartbeat from the station for " .. (now - p.last_heartbeat) .. " s, grace started")
+        _log(self, "assault " .. a.id .. ": no heartbeat from the station for " .. (now - beat) .. " s, grace started")
       end
-      if p.empty_since ~= nil and now - p.empty_since >= b.rejoin_grace_seconds then
+      if p.empty_since ~= nil and now - self:_since(p.empty_since) >= b.rejoin_grace_seconds then
         self:_abstract(universe, fs, day)
       end
     end

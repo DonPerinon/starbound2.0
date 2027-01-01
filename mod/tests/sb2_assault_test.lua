@@ -256,15 +256,33 @@ local function fakeWorld(opts)
     local out = {}
     for _, id in ipairs(util.sortedKeys(w.npcs)) do
       local n = w.npcs[id]
-      if include_dormant or not n.dormant then out[#out + 1] = { id = id, type = n.type } end
+      if include_dormant or not n.dormant then out[#out + 1] = { id = id, type = n.type, pos = { n.pos[1], n.pos[2] } } end
     end
     return out
   end
+  w.sleep_calls = 0
   env.sleep = function(ids, o)
     w.sleep_opts = o
-    for _, id in ipairs(ids) do w.npcs[id].dormant = o.tag end
-    return { ok = util.deepCopy(ids), skipped = {} }
+    w.sleep_calls = w.sleep_calls + 1
+    local ok, skipped = {}, {}
+    for _, id in ipairs(ids) do
+      if w.npcs[id] then w.npcs[id].dormant = o.tag ok[#ok + 1] = id else skipped[#skipped + 1] = { id, "not_found" } end
+    end
+    return { ok = ok, skipped = skipped }
   end
+  -- frakcna straz (sb2_presence_npc): prijme iba NPC s presence skriptom
+  env.enlist = function(id, info)
+    local n = w.npcs[id]
+    if n == nil or not n.presence then return nil end
+    n.enlisted = util.deepCopy(info)
+    return true
+  end
+  env.release = function(id, outcome)
+    w.npcs[id].released = outcome
+    w.npcs[id].enlisted = nil
+    if outcome == "won" then w.npcs[id] = nil end
+  end
+  env.region_active = opts.region_active
   env.wake = function(ids)
     local ok = {}
     for _, id in ipairs(ids) do if w.npcs[id] and w.npcs[id].dormant then w.npcs[id].dormant = nil ok[#ok + 1] = id end end
@@ -295,7 +313,11 @@ local function fakeWorld(opts)
   env.level = function() return 4 end
   env.clock = os.clock
   w.env = env
-  function w:addNpc(ty, x) self.next_id = self.next_id + 1 self.npcs[self.next_id] = { type = ty, pos = { x or 0, 0 } } return self.next_id end
+  function w:addNpc(ty, x, y)
+    self.next_id = self.next_id + 1
+    self.npcs[self.next_id] = { type = ty, pos = { x or 0, y or 0 }, presence = ty:sub(1, 12) == "sb2_faction_" or nil }
+    return self.next_id
+  end
   function w:lastReport(kind, phase)
     for i = #self.reports, 1, -1 do
       local r = self.reports[i]
@@ -307,11 +329,12 @@ local function fakeWorld(opts)
 end
 
 do
-  local sleep, gone, snap = W.selectDormant(cfg, { { id = 1, type = "villager" }, { id = 2, type = "sb2_faction_guard" },
+  local sleep, gone, snap, enlist = W.selectDormant(cfg, { { id = 1, type = "villager" }, { id = 2, type = "sb2_faction_guard" },
     { id = 3, type = "crewmemberengineer" }, { id = 4, type = "sb2_defender_trooper" }, { id = 5, type = "villager" },
-    { id = 6, type = "sb2_assault_merc" } })
-  t.check(#sleep == 3 and sleep[1] == 1 and sleep[2] == 2 and #gone == 0 and snap.villager == 2,
-    "keep_types and crew stay awake, presentation guards sleep with the station")
+    { id = 6, type = "sb2_assault_merc" }, { id = 7, type = "sb2_faction_official" }, { id = 8, type = "sb2_customs_officer" } })
+  t.check(#sleep == 3 and sleep[1] == 1 and sleep[2] == 5 and sleep[3] == 8 and #gone == 0 and snap.villager == 2,
+    "keep_types and crew stay awake, station NPCs and the customs officer sleep")
+  t.check(#enlist == 2 and enlist[1] == 2 and enlist[2] == 7, "faction guard and official are enlisted, not slept")
   local c2 = util.deepCopy(cfg); c2.field.dormancy.despawn_types = { "sb2_faction_official" }
   local _, g2 = W.selectDormant(c2, { { id = 9, type = "sb2_faction_official" } })
   t.check(#g2 == 1 and g2[1] == 9, "despawn_types are dismissed instead of slept")
@@ -336,7 +359,13 @@ do
   local rep = W.cleanupOnInit(w.env, cfg)
   t.check(rep.done and rep.despawned == 1 and rep.woken == 1 and w.npcs[sp] == nil and not w.npcs[a].dormant,
     "cleanup after a crash: spawned dismissed, slept woken")
-  t.check(#rep.missing == 1 and logged("sb2_asl_npc_missing assault=as_1 type=merchant"), "missing NPC type is logged")
+  -- review 5: pri init sveta este nie su nacitane sektory -> snimka sa porovna az neskor
+  t.check(rep.deferred and #rep.missing == 0 and not logged("sb2_asl_npc_missing assault=as_1")
+    and w.props[W.JOURNAL].compare_pending == true, "world init: snapshot check deferred, no false missing error")
+  local miss0 = W.compareDeferred(w.env, cfg)
+  t.check(#miss0 == 1 and logged("sb2_asl_npc_missing assault=as_1 type=merchant") and not w.props[W.JOURNAL].compare_pending,
+    "deferred check later logs the missing NPC type")
+  t.check(W.compareDeferred(w.env, cfg) == nil, "deferred check runs once")
   t.check(w.props[W.JOURNAL].state == "closed" and w.props[W.ACTIVE] == nil, "journal closed, active flag removed")
   local again = W.cleanup(w.env, cfg, w.props[W.JOURNAL], "again")
   t.check(not again.done and W.cleanupOnInit(w.env, cfg) == nil, "cleanup is idempotent")
@@ -395,8 +424,8 @@ do
   w = fakeWorld()
   w.players[1] = { uuid = "uA", pos = { 100, 50 } }
   w.players[2] = { uuid = "uZ", pos = { 300, 50 } }
-  local villager = w:addNpc("villager", 90)
-  local guard = w:addNpc("sb2_faction_guard", 95)
+  local villager = w:addNpc("villager", 90, 50)
+  local guard = w:addNpc("sb2_faction_guard", 30, 50)
   local crew = w:addNpc("crewmembertailor", 20)
   local dir = W.newDirector(w.env, cfg, beginArgs(), FIELD)
   t.check(dir.countdown == cfg.field.countdown_seconds, "a non-joined player on the world: 60 s countdown")
@@ -408,17 +437,22 @@ do
   for _, s in ipairs(w.sent) do if s.name == W.HUD_MESSAGE then hud_msgs = hud_msgs + 1 end end
   t.check(hud_msgs >= 50 and w.sent[1].args.countdown ~= nil, "HUD sent each second to every player on the world")
   stepDirector(dir, 31)
-  t.check(w.npcs[villager].dormant == "sb2_asl_as_1" and w.npcs[guard].dormant == "sb2_asl_as_1" and not w.npcs[crew].dormant,
-    "countdown end: station NPCs and presentation guards sleep, player crew stays")
+  t.check(w.npcs[villager].dormant == "sb2_asl_as_1" and not w.npcs[guard].dormant and not w.npcs[crew].dormant,
+    "countdown end: station NPCs sleep, the faction guard and the player crew stay awake")
+  local en = w.npcs[guard].enlisted
+  t.check(en ~= nil and en.role == "guard" and en.point[1] == 100 and en.health_mult == cfg.npcs.health_mult.guard
+    and en.faction == "apex" and dir.units[1].id == guard and dir.units[1].enlisted, "faction guard joins the defenders at the point")
+  t.check(w.props[W.JOURNAL].enlisted[1] == guard and w.props[W.JOURNAL].snapshot.villager == 1
+    and w.props[W.JOURNAL].snap_rect ~= nil, "journal: enlisted guard, snapshot of the battlefield")
   t.check(w.sleep_opts.hidden == true and w.sleep_opts.wakeAfter == 1200, "sleep is hidden with wakeAfter = limit + margin")
   local run = w:lastReport("countdown", "running")
-  t.check(run ~= nil and run.dormant_n == 2 and run.backup == "backups/x_asl.world", "running report with backup path")
+  t.check(run ~= nil and run.dormant_n == 1 and run.backup == "backups/x_asl.world", "running report with backup path")
   local spawned_garrison, mercs = 0, 0
   for _, n in pairs(w.npcs) do
     if n.spawned and n.params.scriptConfig.sb2_assault.team == "defender" then spawned_garrison = spawned_garrison + 1 end
     if n.type == "sb2_assault_merc" then mercs = mercs + 1 end
   end
-  t.check(spawned_garrison == 2 and mercs == 2, "point garrison 2 and 2 mercenaries spawned")
+  t.check(spawned_garrison == 1 and mercs == 2, "point garrison 2 = faction guard + 1 spawned, 2 mercenaries")
   -- join: druhy hrac
   dir:join("uZ")
   t.check(dir.joined.uZ == true, "host-verified join adds a player")
@@ -445,8 +479,8 @@ do
   t.check(res ~= nil and res.outcome == "won" and res.hold == 1 and res.result_id == "as_1:won" and res.waves_total == 3,
     "point held: won result with id and token")
   t.check(res.elapsed >= 20 and res.waves_cleared >= 1, "result after at least hold_s of running time")
-  t.check(w.props[W.JOURNAL].state == "closed" and not w.npcs[villager].dormant and not w.npcs[guard].dormant,
-    "won: cleanup wakes the station")
+  t.check(w.props[W.JOURNAL].state == "closed" and not w.npcs[villager].dormant and w.npcs[guard] == nil,
+    "won: cleanup wakes the station, the faction guard leaves (company takes over)")
   local left = 0
   for _, n in pairs(w.npcs) do if n.spawned then left = left + 1 end end
   t.check(left == 0, "won: all spawned NPCs dismissed")
@@ -590,9 +624,17 @@ local function setup(opts)
   G.host = H.new({ inner = G.inner, cfg = opts.cfg, factions = fcfg, log = log, get_log = function() return G.elog end,
     get_power = function() return G.power end, get_reputation = function() return G.rep end,
     get_company = function() return G.company end, categories = ctx.tags.tracked_fu_tags,
-    clock = function() return G.now end, make_token = function() tok = tok + 1 return "tok" .. tok end,
-    send_world = function(wid, name, args) G.sent[#G.sent + 1] = { world = wid, name = name, args = util.deepCopy(args) } return true end,
-    world_active = function() return opts.world_active ~= false end })
+    clock = function() return G.now end, make_token = function()
+      if G.token_error then G.token_error = nil error("token source broken") end
+      tok = tok + 1 return "tok" .. tok end,
+    send_world = function(wid, name, args)
+      G.sent[#G.sent + 1] = { world = wid, name = name, args = util.deepCopy(args) }
+      if G.world_reply ~= nil and name == "sb2.asl.begin" then return G.world_reply end
+      return true
+    end,
+    world_active = function() return opts.world_active ~= false end,
+    list_backups = opts.backups and function() return util.deepCopy(G.backups) end or nil,
+    delete_backup = opts.backups and function(f) G.deleted[#G.deleted + 1] = f return true end or nil })
   G.ok = G.host:init()
   G.u, G.f = world()
   -- Apex drzi st2 so 48 %, vojna Apex - Floran, agresia 3
@@ -616,6 +658,19 @@ local function setup(opts)
       field = { verdict = "station", point_kind = "sb2_market", anchors = { { 1, 1 }, { 2, 2 }, { 3, 3 } } } })
   end
   function G:runDay() self.day = self.day + 1 ed.universeDay(self.u, self.f, self.day, self.c) end
+  G.deleted, G.backups = {}, {}
+  -- utok na st2 az po `running` (vracia aktivny zaznam)
+  function G:running(mercs)
+    self:field()
+    local pv = self:call("preview", { uuid = "uA", world_id = "st2", mercs = mercs or 0 })
+    local st = self:call("start", { uuid = "uA", op_id = "run" .. self.now, world_id = "st2", mercs = mercs or 0,
+      preview_seq = pv.seq, confirm_war = true })
+    local a = self.host.state.active
+    if not st.ok or a == nil then return nil, st end
+    self:call("report", { v = 1, kind = "countdown", phase = "started", assault_id = a.id, token = a.token, seconds = 5 })
+    self:call("report", { v = 1, kind = "countdown", phase = "running", assault_id = a.id, token = a.token })
+    return a, st
+  end
   return G
 end
 
@@ -918,6 +973,364 @@ do
   end
   t.check(#diff == 0, "assault keys in sk/cs with the same placeholders (" .. table.concat(diff, ", ") .. ")")
 
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- 13) review A0: regresne testy nalezov (kazdy by bez opravy zlyhal)
+-- ---------------------------------------------------------------------------------------------
+do
+  -- (1) uz prihlaseny hrac po uvolneni sveta: check-in spusti resume
+  local G = setup()
+  local a = G:running()
+  G:call("report", { v = 1, kind = "progress", assault_id = a.id, token = a.token, wave = 2, cleared = 1, hold = 0.3, elapsed = 90 })
+  local n0 = #G.sent
+  G.now = G.now + cfg.battle.heartbeat_timeout + 5
+  local r = G:call("checkin", { uuid = "uA", assault_id = a.id })
+  local b = G:last("sb2.asl.begin")
+  t.check(r.ok and r.already and r.resume == true and #G.sent > n0 and b.args.resume ~= nil and b.args.resume.cleared == 1
+    and b.args.resume.elapsed == 90, "returning participant (already checked in) starts the resume director")
+  G.now = G.now + 1
+  G:call("report", { v = 1, kind = "progress", assault_id = a.id, token = a.token, wave = 2, cleared = 1, hold = 0.3, elapsed = 91 })
+  t.check(G:call("checkin", { uuid = "uA", assault_id = a.id }).resume == nil, "no resume while the director reports")
+end
+do
+  -- (2) po zaciatku boja sa cena nevracia: stale `refused` s platnym tokenom = abstraktne dokoncenie
+  local G = setup()
+  G.rep.v["uA|apex"], G.rep.v["uB|apex"] = -500, -500
+  local a = G:running(1)
+  local paid = 50000 - G.company.balance
+  G:call("report", { v = 1, kind = "countdown", phase = "refused", assault_id = a.id, token = a.token, reason = "busy" })
+  local h = G.host.state.history[#G.host.state.history]
+  t.check(paid > 0 and G.company.balance == 50000 - paid and G.host.state.active == nil and h.mode == "abstract",
+    "refusal after the battle started: no refund, finished abstractly")
+  -- dormancy_failed / aborted pred behom: vrati sa
+  G = setup()
+  G.rep.v["uA|apex"], G.rep.v["uB|apex"] = -500, -500
+  G:field()
+  local pv = G:call("preview", { uuid = "uA", world_id = "st2", mercs = 0 })
+  G:call("start", { uuid = "uA", op_id = "x2", world_id = "st2", mercs = 0, preview_seq = pv.seq })
+  local a2 = G.host.state.active
+  local before = G.company.balance
+  G:call("report", { v = 1, kind = "countdown", phase = "aborted", assault_id = a2.id, token = a2.token, reason = "dormancy_failed: x" })
+  t.check(G.company.balance > before and G.host.state.history[#G.host.state.history].result == "aborted",
+    "abort before the battle started is still refunded")
+  -- admin reset pocas boja: zrusi, nevracia
+  G = setup()
+  local a3 = G:running(0)
+  local bal = G.company.balance
+  G:call("command", { uuid = "uA", admin = true, words = { "reset" } })
+  t.check(a3 ~= nil and G.host.state.active == nil and G.company.balance == bal, "admin reset of a running battle refunds nothing")
+end
+do
+  -- (3) uspatie sa obnovuje (pauza neposuva cas boja, wakeAfter by vyprsalo)
+  local w = fakeWorld()
+  w.players[1] = { uuid = "uA", pos = { 100, 50 } }
+  w:addNpc("villager", 90, 50)
+  local dir = W.newDirector(w.env, cfg, beginArgs({ countdown_s = 1, limit_s = 600 }), FIELD)
+  dir:start()
+  stepDirector(dir, 2)
+  t.check(w.sleep_calls == 1, "slept once at the end of the countdown")
+  w.players[1] = nil
+  stepDirector(dir, cfg.field.dormancy.refresh_seconds * 3 + 5)
+  t.check(w.sleep_calls >= 4 and w.sleep_opts.wakeAfter >= cfg.field.dormancy.refresh_seconds * 3,
+    "paused battle renews the sleep every refresh_seconds (" .. w.sleep_calls .. " calls)")
+  local calls = w.sleep_calls
+  w.players[1] = { uuid = "uA", pos = { 100, 50 } }
+  stepDirector(dir, 1.5)
+  t.check(w.sleep_calls == calls + 1, "back from the pause: the sleep is renewed at once")
+  -- (5) NPC zo sektora nacitaneho pocas boja sa uspi (nie do snimky)
+  local late = w:addNpc("villager", 110, 50)
+  local lguard = w:addNpc("sb2_faction_guard", 105, 50)
+  stepDirector(dir, cfg.field.dormancy.sweep_seconds + 1)
+  local j = w.props[W.JOURNAL]
+  local has = false
+  for _, id in ipairs(j.dormant) do if id == late then has = true end end
+  t.check(w.npcs[late].dormant == j.dormant_tag and has and j.snapshot.villager == 1, "newly loaded station NPC is slept, snapshot unchanged")
+  t.check(w.npcs[lguard].enlisted ~= nil and not w.npcs[lguard].dormant, "newly loaded faction guard joins the defenders")
+  -- (6) brifing posiela progress (heartbeat_timeout 25 s < brifing 30 s)
+  local w2 = fakeWorld()
+  w2.players[1] = { uuid = "uA", pos = { 100, 50 } }
+  local d2 = W.newDirector(w2.env, cfg, beginArgs({ countdown_s = 1 }), FIELD)
+  d2:start()
+  stepDirector(d2, 1.5)
+  local n_before = 0
+  for _, rr in ipairs(w2.reports) do if rr.kind == "progress" then n_before = n_before + 1 end end
+  stepDirector(d2, cfg.battle.briefing_seconds - 2)
+  local n_brief = 0
+  for _, rr in ipairs(w2.reports) do if rr.kind == "progress" then n_brief = n_brief + 1 end end
+  t.check(d2.phase == "briefing" and n_brief - n_before >= 2 and w2:lastReport("progress").phase == "briefing",
+    "briefing sends progress heartbeats (" .. (n_brief - n_before) .. ")")
+  -- nit: zastavenie hostom vyhosti hracov ako vlastny koniec
+  d2:stop("lost")
+  local expel = nil
+  for _, m in ipairs(w2.sent) do if m.name == W.EXPEL_MESSAGE then expel = m end end
+  t.check(d2.phase == "expel" and expel ~= nil and expel.args.assault_id == "as_1", "host stop sends sb2.asl.expel to the players")
+  -- (5) region bojiska nenacitany: odlozena kontrola sa preskoci
+  local w3 = fakeWorld({ region_active = function() return false end })
+  local j3 = W.newJournal("as_9", 0)
+  j3.state, j3.snapshot, j3.snap_rect = "running", { merchant = 2 }, { 0, 0, 10, 10 }
+  w3.props[W.JOURNAL] = j3
+  W.cleanupOnInit(w3.env, cfg)
+  local m3 = W.compareDeferred(w3.env, cfg)
+  t.check(#m3 == 0 and not logged("sb2_asl_npc_missing assault=as_9") and logged("snapshot check of as_9 skipped"),
+    "battlefield region not loaded: no false missing error")
+end
+do
+  -- (4) svet odmietne begin bez reportu (busy / zlyhany start): host prerusi s vratenim, nie expired o 300 s
+  local G = setup()
+  G.rep.v["uA|apex"], G.rep.v["uB|apex"] = -500, -500
+  G.world_reply = promise({ ok = false, reason = "busy" })
+  G:field()
+  local pv = G:call("preview", { uuid = "uA", world_id = "st2", mercs = 0 })
+  local st = G:call("start", { uuid = "uA", op_id = "b1", world_id = "st2", mercs = 0, preview_seq = pv.seq })
+  t.check(st.ok and G.company.balance < 50000, "assault paid")
+  G.host:tick(G.u, G.f, G.day, G.now)
+  t.check(G.host.state.active == nil and G.company.balance == 50000 and G.host.state.history[1].result == "aborted",
+    "world refused the begin: aborted and refunded at once")
+  -- world: odmietnutie je povinny report, opakuje sa kym ho host neprijme
+  local w = fakeWorld()
+  w.reply = { ok = false, reason = "busy" }
+  local rp = W.newReporter(w.env, { v = 1, kind = "countdown", phase = "refused", assault_id = "as_5", token = "t" },
+    promise(w.reply))
+  t.check(rp:update(0.1) == true, "refusal waits for the host")
+  w.reply = { ok = true }
+  local n = #w.reports
+  for _ = 1, 60 do rp:update(0.1) end
+  t.check(#w.reports == n + 1 and not rp:update(0.1), "refusal resent after 5 s and acknowledged")
+  -- zlyhany start directora: povinny report ostava (world main director neodhodi)
+  local w2 = fakeWorld({ backup_fail = true })
+  w2.reply = { ok = false, reason = "busy" }
+  w2.players[1] = { uuid = "uA", pos = { 100, 50 } }
+  local d = W.newDirector(w2.env, cfg, beginArgs(), FIELD)
+  t.check(not d:start() and d.phase == "done" and d:update(0.1) == true, "failed start keeps its aborted report pending")
+end
+do
+  -- (7) restart hosta s vypadkom > grace: grace od startu hosta, nie okamzite abstraktne dokoncenie
+  local G = setup()
+  local a = G:running()
+  G.host:save()
+  G.now = G.now + cfg.battle.rejoin_grace_seconds + 600
+  local H2 = H.new({ inner = G.inner, factions = fcfg, log = log, get_log = function() return G.elog end,
+    get_power = function() return G.power end, get_reputation = function() return G.rep end,
+    get_company = function() return G.company end, clock = function() return G.now end,
+    send_world = function() return true end, make_token = function() return "t" end })
+  t.check(H2:init() and H2.state.active ~= nil and H2.started_at == G.now, "host restarted with a running assault")
+  H2:tick(G.u, G.f, G.day, G.now + cfg.battle.heartbeat_timeout + 1)
+  t.check(H2.state.active ~= nil and H2.state.active.progress.empty_since == G.now, "downtime does not count: grace starts at the host start")
+  H2:tick(G.u, G.f, G.day, G.now + cfg.battle.rejoin_grace_seconds + 1)
+  t.check(H2.state.active == nil, "after the grace from the host start: finished abstractly")
+  t.check(a ~= nil, "assault ran before the restart")
+end
+do
+  -- (8) plny inbox / povinny report pocas dna = busy (director zopakuje)
+  local G = setup()
+  t.check(G.host:queueReport({ v = 1, kind = "result", assault_id = "as_1" }).reason == "busy", "result is never queued (busy)")
+  t.check(G.host:queueReport({ v = 1, kind = "countdown", phase = "aborted" }).reason == "busy", "abort report is never queued")
+  for i = 1, 64 do G.host:queueReport({ v = 1, kind = "progress", n = i }) end
+  local full = G.host:queueReport({ v = 1, kind = "progress" })
+  t.check(full.ok == false and full.reason == "busy" and #G.host.inbox == 64, "full inbox answers busy")
+end
+do
+  -- (10) start po platbe atomicky: chyba vrati cenu, rovnaky op_id neplati znova
+  local G = setup()
+  G.rep.v["uA|apex"], G.rep.v["uB|apex"] = -500, -500
+  G:field()
+  local pv = G:call("preview", { uuid = "uA", world_id = "st2", mercs = 2 })
+  G.token_error = true
+  local st = G:call("start", { uuid = "uA", op_id = "atom", world_id = "st2", mercs = 2, preview_seq = pv.seq })
+  t.check(not st.ok and st.reason == "internal" and G.company.balance == 50000 and G.host.state.active == nil,
+    "error after the payment: refunded, no active assault")
+  local again = G:call("start", { uuid = "uA", op_id = "atom", world_id = "st2", mercs = 2, preview_seq = pv.seq })
+  t.check(again.reason == "internal" and G.company.balance == 50000 and #G.company.book == 3, "retry with the same op_id: same reply, no charge")
+  -- mercs pri iniciatorovi, spec.initiator
+  local st2 = G:call("start", { uuid = "uA", op_id = "atom2", world_id = "st2", mercs = 2, preview_seq = pv.seq })
+  t.check(st2.ok and G.host.state.active.spec.initiator == "uA", "spec carries the initiator (mercenaries spawn at them)")
+end
+do
+  -- (nit) zoldnieri pri iniciatorovi, nie pri prvom hracovi
+  local w = fakeWorld()
+  w.players[1] = { uuid = "uZ", pos = { 300, 50 } }
+  w.players[2] = { uuid = "uA", pos = { 100, 50 } }
+  local dir = W.newDirector(w.env, cfg, beginArgs({ countdown_s = 1, spec = { d = 5, waves = 3, budget = 2, garrison = 0,
+    hold_s = 20, limit_s = 600, mercs = 1, races = { "apex" }, faction = "apex", station_name = "X", initiator = "uA" } }), FIELD)
+  dir:start()
+  stepDirector(dir, 2)
+  local merc = nil
+  for _, n in pairs(w.npcs) do if n.type == "sb2_assault_merc" then merc = n end end
+  t.check(merc ~= nil and math.abs(merc.pos[1] - 100) < 2, "mercenary spawns at the initiator")
+  -- (nit) spawn pri neplatnom mieste: fallback na riadiaci bod
+  local w2 = fakeWorld()
+  w2.players[1] = { uuid = "uA", pos = { 100, 50 } }
+  w2.env.resolve = function(p) if p[1] == 100 then return { 100, 51 } end return nil end
+  local d2 = W.newDirector(w2.env, cfg, beginArgs({ countdown_s = 1 }), FIELD)
+  d2:start()
+  stepDirector(d2, 2)
+  local at_point = 0
+  for _, n in pairs(w2.npcs) do if n.spawned and n.params.scriptConfig.sb2_assault.role == "garrison" and n.pos[1] == 100 then at_point = at_point + 1 end end
+  t.check(at_point == 2, "garrison spawn falls back to the control point when the spot is blocked")
+end
+do
+  -- (nit) zaloha: strop keep / max_mb, najnovsia a cakajuca na navrat ostanu
+  local G = setup({ backups = true })
+  G.backups = {
+    { file = "a.world", tag = "asl_as_1", timeMs = 1, bytes = 10 }, { file = "b.world", tag = "asl_as_2", timeMs = 2, bytes = 10 },
+    { file = "c.world", tag = "asl_as_3", timeMs = 3, bytes = 10 }, { file = "d.world", tag = "asl_as_4", timeMs = 4, bytes = 10 },
+    { file = "e.world", tag = "asl_as_5", timeMs = 5, bytes = 10 }, { file = "tf.world", tag = "tf_x", timeMs = 0, bytes = 10 } }
+  G.host.state.restore_pending = { { world_id = "st2", file = "a.world" } }
+  local n = G.host:_pruneBackups("st2")
+  t.check(n == 1 and G.deleted[1] == "b.world", "backup cap: keep 3 newest, restore-pending and foreign tags stay")
+  local small = util.deepCopy(cfg); small.field.backup.max_mb = 1
+  G.host.cfg = small
+  G.deleted = {}
+  G.backups = { { file = "n.world", tag = "asl_as_9", timeMs = 9, bytes = 2 * 1048576 }, { file = "o.world", tag = "asl_as_8", timeMs = 8, bytes = 10 } }
+  G.host.state.restore_pending = {}
+  t.check(G.host:_pruneBackups("st2") == 1 and G.deleted[1] == "o.world", "over max_mb: older deleted, the newest never")
+end
+do
+  -- (11) universe host uklada reputaciu spolu s utokom (vojna, vysledok), nie az neskor
+  local uhost = require("sb2_universe_host")
+  local inner = storage.newMemoryBackend()
+  local uh = uhost.new({ inner = inner, backend = storage.newUniverseBackend(inner), ctx = ctx, cfg = proto.loadConfig(),
+    log = log, make_seed = function() return "s" end, make_uid = function() return "u" end, clock = function() return 0 end })
+  local saves = 0
+  uh.state = "running"
+  uh.core = { dayInProgress = function() return false end, day = function() return 5 end, universe = {}, faction = {}, dirty = {} }
+  uh.assault = { changed = true, save = function() return true end, status = function() return { ok = true } end }
+  uh.reputation = { save = function() saves = saves + 1 return true end }
+  local r = uh:assaultMessage(proto.UMSG.assaultStatus, { v = 1 }, nil)
+  t.check(r.ok and saves == 1, "assault message also saves the reputation")
+end
+do
+  -- (9) obranca: zdravie po nasobku plne, ciel (bod) pred bmain init
+  local rec = {}
+  local E = _G
+  local saved = { init = E.init, npc = E.npc, status = E.status, config = E.config, storage = E.storage, root = E.root,
+    world = E.world, sb = E.sb }
+  E.init = function() rec.spawn_at_base = E.storage.spawnPosition and { E.storage.spawnPosition[1], E.storage.spawnPosition[2] } end
+  E.storage = {}
+  E.npc = { setDamageTeam = function(tm) rec.team = tm end, npcType = function() return "sb2_defender_commander" end,
+    setItemSlot = function() end }
+  E.status = { setPersistentEffects = function(_, e) rec.effects = e end, setResourcePercentage = function(r2, p) rec.health = { r2, p } end,
+    addEphemeralEffect = function(e) rec.ephemeral = e end, clearPersistentEffects = function(c) rec.cleared = c end }
+  E.config = { getParameter = function(k) if k == "scriptConfig.sb2_assault" then return { point = { 7, 8 }, team = "defender",
+    role = "commander", faction = "apex" } end return nil end }
+  E.root = { itemConfig = function() return nil end }
+  E.world = { threatLevel = function() return 4 end }
+  E.sb = { logWarn = function(_, m) log(m, "warn") end, logError = function(_, m) log(m, "error") end, logInfo = function() end }
+  dofile("mod/scripts/sb2_defender_npc.lua")
+  E.init()
+  t.check(rec.spawn_at_base ~= nil and rec.spawn_at_base[1] == 7 and rec.spawn_at_base[2] == 8,
+    "control point is the spawn position before bmain init (hostileguard reads it there)")
+  t.check(rec.effects ~= nil and rec.effects[1].effectiveMultiplier == cfg.npcs.health_mult.commander and rec.health ~= nil
+    and rec.health[1] == "health" and rec.health[2] == 1.0 and rec.team.type == "enemy", "commander x3 health starts full")
+  -- B1: frakcna straz prejde k obrancom a vrati sa
+  rec = {}
+  local board = { setPosition = function(_, k, p) rec.board = { k, p[1], p[2] } end }
+  E.self = { board = board }
+  E.storage = { spawnPosition = { 1, 2 } }
+  E.init = function() end
+  E.update, E.die = nil, nil
+  E.npc = { setDamageTeam = function(tm) rec.team = tm end, npcType = function() return "sb2_faction_guard" end,
+    setItemSlot = function(sl, it) rec.items = rec.items or {} rec.items[sl] = it end, say = function() end }
+  E.config = { getParameter = function(k) if k == "sb2_presence" then return { faction = "apex" } end return nil end }
+  E.root = { itemConfig = function() return {} end }
+  E.world = { threatLevel = function() return 4 end, getProperty = function() return nil end, time = function() return 0 end }
+  dofile("mod/scripts/sb2_presence_npc.lua")
+  E.init()
+  t.check(rec.team.type == "friendly", "faction guard starts friendly")
+  t.check(sb2_asl_enlist({ assault_id = "as_1", point = { 50, 60 }, health_mult = 1.5, role = "guard" }) == true
+    and rec.team.type == "enemy" and rec.health[2] == 1.0 and E.storage.spawnPosition[1] == 50 and rec.board[2] == 50,
+    "enlisted guard: hostile to attackers, full health, guards the control point")
+  sb2_asl_release("lost")
+  t.check(rec.team.type == "friendly" and rec.cleared == "sb2_assault" and E.storage.spawnPosition[1] == 1,
+    "after a lost assault the guard returns to normal (friendly, own post)")
+  sb2_asl_enlist({ assault_id = "as_2", point = { 50, 60 }, role = "guard" })
+  sb2_asl_release("won")
+  t.check(rec.ephemeral == "beamoutanddie", "after a won assault the faction guard leaves")
+  E.init, E.npc, E.status, E.config, E.storage, E.root, E.world, E.sb = saved.init, saved.npc, saved.status, saved.config,
+    saved.storage, saved.root, saved.world, saved.sb
+  E.self, E.update, E.die = nil, nil, nil
+end
+do
+  -- B1/B2: pritomnost pocas utoku stoji; po vyhre firemne stráže podla posadky; strata stanice = spat frakcia
+  local presence = require("sb2_presence")
+  local desk_mod = require("sb2_presence_desk")
+  local sb2_config = require("sb2_config")
+  local mstate = require("sb2_market_state")
+  local pc = presence.validateConfig(sb2_config.load(presence.CONFIG_PATH))
+  t.check(presence.ASSAULT_PROPERTY == W.ACTIVE, "presence pause property = world assault flag")
+  local wp = { props = {}, npcs = {}, next = 0, dismissed = {} }
+  local penv = {
+    get = function(k) return wp.props[k] end, set = function(k, v) wp.props[k] = v end, now = function() return 100 end,
+    world_id = function() return "CelestialWorld:1:2:3:4" end, alive = function(id, ty) return wp.npcs[id] == ty end,
+    dismiss = function(id) wp.dismissed[#wp.dismissed + 1] = id wp.npcs[id] = nil end,
+    position = function() return { 10, 10 } end, player_built = function() return false end, resolve = function(p) return p end,
+    spawn = function(pos, species, ty, level, seed, params)
+      wp.next = wp.next + 1 wp.npcs[wp.next] = ty wp.species, wp.params = species, params return wp.next end,
+    level = function() return 2 end, home_race = function(f) return f end, log = function() end }
+  local function count(ty) local n = 0 for _, v in pairs(wp.npcs) do if ty == nil or v == ty then n = n + 1 end end return n end
+  t.check(presence.spawn(penv, pc, { owner = "apex", tiers = {}, day = 1 }) == 2, "faction guard and official before the assault")
+  wp.props[W.ACTIVE] = { assault_id = "as_1" }
+  local n, why = presence.spawn(penv, pc, { owner = "floran", tiers = {}, day = 1 })
+  t.check(n == 0 and why == "assault" and #wp.dismissed == 0 and count() == 2, "during an assault presence neither spawns nor dismisses")
+  wp.props[W.ACTIVE] = nil
+  -- dorucenie po vyhre: power_rows.home + co (posadka 2)
+  local G = setup()
+  local a = G:running()
+  G:call("report", { v = 1, kind = "result", assault_id = a.id, token = a.token, result_id = a.id .. ":won", outcome = "won",
+    hold = 1, waves_cleared = 5, participants = { "uA" }, elapsed = 400 })
+  G.company.state.company = { founder = "uB", color = "red", name = "Stardust" }
+  G.host.state.occupations.st2.garrison = 2
+  local row = G.host:presenceRow("st2")
+  t.check(row ~= nil and row.name == "Stardust" and row.status == "occupied" and row.garrison == 2 and row.color == "red"
+    and row.species == "floran" and row.u ~= nil, "presence row of a company station (founder species, colour, garrison)")
+  t.check(G.host:presenceRow("st3") == nil, "no presence row for a faction station")
+  local ms = { }
+  mstate.setPowerRows(ms, { home = { pct = 0.1, uuids = { "uA", "uB" } }, co = row })
+  local info = presence.stationInfo(ms)
+  t.check(info.owner == presence.COMPANY and info.members.uA and info.company.garrison == 2, "station info: company owner and members")
+  wp.dismissed = {}
+  local added = presence.spawn(penv, pc, info)
+  t.check(added == 3 and #wp.dismissed == 2 and count("sb2_company_guard") == 2 and count("sb2_company_official") == 1
+    and wp.species == "floran" and wp.params.scriptConfig.sb2_presence.company.color == "red",
+    "company NPCs replace the faction ones: 2 guards (garrison 2) + official, founder species, company colour")
+  info.company.garrison = 0
+  presence.spawn(penv, pc, info)
+  t.check(count("sb2_company_guard") == 0 and count("sb2_company_official") == 1, "garrison 0: only the official stays")
+  info.company.garrison = 9
+  presence.spawn(penv, pc, info)
+  t.check(count() <= pc.max_npcs.foreign_world and count("sb2_company_guard") == 3, "at most 3 guards, cap of 4 per world")
+  local mo = {}
+  mstate.setPowerRows(mo, { home = { pct = 0.1, uuids = { "uA" } }, co = { name = "X", species = "zzz", status = "owned" } })
+  wp.npcs, wp.props = {}, {}
+  presence.spawn(penv, pc, presence.stationInfo(mo))
+  t.check(wp.species == pc.company.species and count("sb2_company_guard") == pc.company.default_guards,
+    "owned (not occupied): default guards, neutral species for a non-vanilla founder")
+  -- strata stanice: dorucenie bez co -> frakcia
+  presence.spawn(penv, pc, { owner = "apex", tiers = {}, day = 3 })
+  t.check(count("sb2_company_guard") == 0 and count("sb2_faction_guard") == 1, "station lost: faction NPCs come back")
+  -- reci firemnej straze a uradnika (en/sk/cs)
+  local radios = {}
+  for _, l in ipairs({ "en", "sk", "cs" }) do
+    local strings = SB2_TEST_CONFIGS["/configs/lang/" .. l .. ".config"].strings
+    local miss = {}
+    local function T(key, ...)
+      if strings[key] == nil then miss[#miss + 1] = key return key end
+      return string.format(strings[key], ...)
+    end
+    local dk = desk_mod.new({ cfg = pc, items = {}, T = T, radio = function(x) radios[#radios + 1] = x end })
+    local m1 = dk:react({ v = 1, role = "guard", faction = presence.COMPANY, tier = "member", company = "Stardust", day = 2 })
+    local m2 = dk:react({ v = 1, role = "guard", faction = presence.COMPANY, tier = "outsider", company = "Stardust", day = 2 })
+    local o1 = dk:official({ v = 1, role = "official", faction = presence.COMPANY, tier = "member", company = "Stardust",
+      status = "occupied", u = 54, garrison = 2, tariff = 0.1 })
+    local o2 = dk:official({ v = 1, role = "official", faction = presence.COMPANY, tier = "outsider", company = "Stardust" })
+    dk:flag({ faction = presence.COMPANY, company = "Stardust" })
+    t.check(#miss == 0 and m1.text:find("Stardust", 1, true) and m2.text ~= m1.text and o1.text:find("Stardust", 1, true)
+      and o2.text ~= o1.text and radios[#radios]:find("Stardust", 1, true), l .. ": company guard greets members, warns others, official and flag ("
+      .. table.concat(miss, ", ") .. ")")
+    t.check(radios[#radios - 1]:find("54", 1, true) ~= nil and radios[#radios - 1]:find("10", 1, true) ~= nil,
+      l .. ": official radios the station status (unrest, garrison, tariff), no faction shop")
+  end
 end
 
 t.finish()

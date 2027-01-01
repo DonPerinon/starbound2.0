@@ -71,7 +71,8 @@ PASS_LOG = HEADER + [
     L("12:14:16", "Info", "[SB2_ASSAULT] assault as_1 countdown 5 s"),
     L("12:14:50", "Info", "[SB2_ASSAULT] assault as_1 wave 1/5 (5 units, players 1)"),
     L("12:19:00", "Info", "[SB2_ASSAULT] assault as_1 on st2 resolved: won (live), hold 100 %, waves cleared 3/5"),
-    L("12:19:01", "Info", "[SB2_ASSAULT] cleanup of as_1 done (won): despawned 4, woken 12, missing types 0"),
+    L("12:14:22", "Info", "[SB2_ASSAULT] assault as_1: 2 faction NPC(s) joined the defenders"),
+    L("12:19:01", "Info", "[SB2_ASSAULT] cleanup of as_1 done (won): despawned 4, released 2, woken 12, missing types 0"),
     L("12:25:00", "Info", "[SB2_ASSAULT] assault as_2 finished abstractly: p 0.77, roll 0.412 -> won"),
     L("12:13:00", "Error", "Could not apply patch from file /x.patch in source: 'OtherMod'"),
     L("12:13:01", "Warn", "Root: something unrelated"),
@@ -164,6 +165,19 @@ class ChecklistTest(unittest.TestCase):
         self.assertEqual(gossip[0]["count"], 2)       # npc ids normalised into one group
         self.assertGreaterEqual(rep["issues"]["sb2_count"], 8)
         self.assertEqual(rep["issues"]["other_errors"], 1)   # UniverseServer line
+
+    def test_assault_deferred_check_and_sweep(self):
+        base = [L("12:09:00", "Info", "[SB2_ASSAULT] assault as_1 on st2 (apex) started by Stuk: D 10.5, 5 waves, cost 8400 px"),
+                L("12:09:10", "Info", "[SB2_ASSAULT] cleanup of as_1 done (world_init): despawned 2, released 1, woken 4, "
+                                      "snapshot check deferred"),
+                L("12:09:40", "Info", "[SB2_ASSAULT] deferred snapshot check of as_1: missing types 0"),
+                L("12:09:41", "Info", "[SB2_ASSAULT] assault as_2: 3 newly loaded station NPC(s) slept"),
+                L("12:09:42", "Warn", "[SB2_ASSAULT] assault as_2 interrupted after the battle started (busy), finishing abstractly")]
+        self.assertEqual(status(self.rep(HEADER + base))["24"], "PARTIAL")     # info lines are no failure
+        bad = base + [L("12:09:50", "Error", "[SB2_ASSAULT] deferred snapshot check failed: boom")]
+        self.assertEqual(status(self.rep(HEADER + bad))["24"], "FAIL")
+        bad2 = base + [L("12:09:50", "Warn", "[SB2_ASSAULT] release of enlisted NPC 12 failed: no script")]
+        self.assertEqual(status(self.rep(HEADER + bad2))["24"], "FAIL")
 
     def test_not_run_and_partial(self):
         st = status(self.rep(HEADER + [L("12:00:20", "Info", "[SB2_COMPANY] running, company 'RRP', pool 0 px"),

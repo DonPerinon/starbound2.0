@@ -121,6 +121,11 @@ function sb2_assault_config.validate(cfg)
   _strings(dm.keep_types, "field.dormancy.keep_types")
   _strings(dm.despawn_types, "field.dormancy.despawn_types")
   _strings(dm.keep_prefixes, "field.dormancy.keep_prefixes")
+  -- frakcne stráže a uradnik (sb2_presence) sa neuspia, prejdu k obrancom (station-assault.md 3.2)
+  _strings(dm.enlist_types, "field.dormancy.enlist_types")
+  _range(dm, "refresh_seconds", 10, 1200, "field.dormancy")
+  _range(dm, "sweep_seconds", 1, 120, "field.dormancy")
+  _range(dm, "init_compare_delay_seconds", 0, 600, "field.dormancy")
   local bk = _obj(f, "backup", "field.")
   if type(bk.required) ~= "boolean" then _fail("field.backup.required", "must be a boolean") end
   _range(bk, "timeout_seconds", 1, 600, "field.backup")
@@ -135,6 +140,8 @@ function sb2_assault_config.validate(cfg)
   for _, k in ipairs({ "type_prefix", "commander", "merc", "fallback_species" }) do
     if type(n[k]) ~= "string" or n[k] == "" then _fail("npcs." .. k, "must be a non-empty string") end
   end
+  _obj(n, "equipment", "npcs.")
+  for _, k in ipairs({ "guard", "official" }) do _range(_obj(n, "health_mult", "npcs."), k, 0.1, 10, "npcs.health_mult") end
   local c = _obj(cfg, "cost", "")
   _range(c, "px_per_tier", 0, 1e7, "cost")
   _range(c, "merc_px", 0, 1e7, "cost")

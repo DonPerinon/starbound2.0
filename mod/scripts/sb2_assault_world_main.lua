@@ -31,6 +31,8 @@ local FLOOR = { "Block", "Slippery", "Platform" }
 
 local W, cfg, env = nil, nil, nil
 local director, survey = nil, nil
+local draining = {}        -- stare directory s neodoslanymi povinnymi reportmi (nahradene novym)
+local compare_in = nil     -- odlozena kontrola snimky po upratani pri init sveta (s)
 
 local function _log(msg, level)
   if level == "error" then sb.logError("%s", msg) elseif level == "warn" then sb.logWarn("%s", msg) else sb.logInfo("%s", msg) end
@@ -72,9 +74,13 @@ function sb2_assault_world_main.engineEnv()
       local c, r = _whole()
       local opts = include_dormant and { includeDormant = true } or {}
       local out = {}
-      for _, id in ipairs(world.npcQuery(c, r, opts)) do out[#out + 1] = { id = id, type = world.npcType(id) } end
+      for _, id in ipairs(world.npcQuery(c, r, opts)) do
+        out[#out + 1] = { id = id, type = world.npcType(id), pos = world.entityPosition(id) }
+      end
       return out
     end,
+    region_active = type(world.regionActive) == "function"
+      and function(rect) local v = world.regionActive(rect); return v end or nil,
     sleep = function(ids, opts) local r = world.setEntitiesDormant(ids, true, opts); return r end, -- sb2-compat-ignore (F64)
     wake = function(ids) local r = world.setEntitiesDormant(ids, false); return r end, -- sb2-compat-ignore (F64)
     dormant = function(tag) local r = world.dormantEntities(tag); return r end, -- sb2-compat-ignore (F64)
@@ -89,6 +95,9 @@ function sb2_assault_world_main.engineEnv()
       return p
     end,
     dismiss = function(id) world.callScriptedEntity(id, "sb2_asl_dismiss") end,
+    -- frakcna straz / uradnik (sb2_presence_npc): true = prijal, nil = NPC bez tejto funkcie
+    enlist = function(id, info) local r = world.callScriptedEntity(id, "sb2_asl_enlist", info); return r end,
+    release = function(id, outcome) world.callScriptedEntity(id, "sb2_asl_release", outcome) end,
     line_clear = function(a, b) return not world.lineTileCollision(a, b) end,
     send = function(id, name, args) world.sendEntityMessage(id, name, args) end,
     report = function(name, args) local p = universe.sendOwnUniverseMessage(name, args); return p end,
@@ -138,6 +147,21 @@ local function _reportField(station_id, f)
 end
 
 -- Internal: handlery (world spravy posiela iba server: universe.sendWorldMessage, vzor sb2_world_diag)
+-- Internal: odmietnutie zaciatku boja hostovi; opakuje sa ako povinny report (host inak caka 300 s)
+local function _refuse(args, why)
+  local a = type(args) == "table" and args or {}
+  if type(a.assault_id) ~= "string" or type(a.token) ~= "string" then return end
+  local report = { v = 1, kind = "countdown", phase = "refused", reason = why, assault_id = a.assault_id, token = a.token }
+  local ok, p = pcall(env.report, W.REPORT, report)
+  draining[#draining + 1] = W.newReporter(env, report, ok and p or nil)
+end
+
+-- Internal: novy director; stary s cakajucimi reportmi dobehne v `draining`
+local function _setDirector(d)
+  if director ~= nil and director ~= d and director.pending_reports[1] ~= nil then draining[#draining + 1] = director end
+  director = d
+end
+
 local function _handlers()
   message.setHandler(sb2_assault_world_main.MSG.survey, function(_, _, args)
     _ready()
@@ -158,18 +182,19 @@ local function _handlers()
     _ready()
     if director ~= nil and director.phase ~= "done" then
       if type(args) == "table" and director.id == args.assault_id then return { ok = true, already = true } end
+      _refuse(args, "busy")
       return { ok = false, reason = "busy" }
     end
     local field = env.get(W.FIELD)
     local d, why = W.newDirector(env, cfg, args, field)
     if d == nil then
-      pcall(env.report, W.REPORT, { v = 1, kind = "countdown", phase = "refused", reason = why,
-        assault_id = type(args) == "table" and args.assault_id or nil, token = type(args) == "table" and args.token or nil })
+      _refuse(args, why)
       return { ok = false, reason = why }
     end
-    local ok = d:start()
-    if ok then director = d end
-    return { ok = ok }
+    local ok, why2 = d:start()
+    -- aj zlyhany start ostane: jeho povinny report (aborted) sa opakuje v update, kym ho host neprijme
+    _setDirector(d)
+    return { ok = ok, reason = why2 }
   end)
   message.setHandler(sb2_assault_world_main.MSG.join, function(_, _, args)
     if director == nil or type(args) ~= "table" or args.assault_id ~= director.id then return { ok = false } end
@@ -202,7 +227,8 @@ function sb2_assault_world_main.init()
   if world.getProperty("sb2_asl_world") ~= nil then
     local ok, err = pcall(function()
       _ready()
-      W.cleanupOnInit(env, cfg)
+      local rep = W.cleanupOnInit(env, cfg)
+      if rep ~= nil and rep.deferred then compare_in = cfg.field.dormancy.init_compare_delay_seconds end
     end)
     if not ok then sb.logError("[SB2_ASSAULT] cleanup on world init failed: %s", tostring(err)) end
   end
@@ -210,8 +236,24 @@ end
 
 -- Public API (stable): engine update
 function sb2_assault_world_main.update(dt)
-  if director == nil and survey == nil then return end
+  if director == nil and survey == nil and compare_in == nil and draining[1] == nil then return end
   dt = type(dt) == "number" and dt or (1 / 60)
+  if compare_in ~= nil then
+    compare_in = compare_in - dt
+    if compare_in <= 0 then
+      compare_in = nil
+      local ok, err = pcall(W.compareDeferred, env, cfg)
+      if not ok then sb.logError("[SB2_ASSAULT] deferred snapshot check failed: %s", tostring(err)) end
+    end
+  end
+  if draining[1] ~= nil then
+    local keep = {}
+    for _, r in ipairs(draining) do
+      local ok, more = pcall(r.update, r, dt)
+      if ok and more then keep[#keep + 1] = r end
+    end
+    draining = keep
+  end
   if survey ~= nil then
     local ok, done = pcall(survey.job.step, survey.job, dt)
     if not ok then
