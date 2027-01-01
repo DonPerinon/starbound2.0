@@ -534,7 +534,7 @@ treba vidieť v hre.
 | 97 | Pathfinder vs. Stalker | Pathfinder = Stezkař | vkus | 22 |
 | 98 | Bolter | Bolter | bezpečné | 1 |
 | 99 | Sandcrawler, Sandspitter | písečný lezec, písečný plivač | bezpečné | 19 |
-| 100 | Pet Healer | léčebna mazlíčků | vkus | 5 |
+| 100 | Pet Healer | léčebna mazlíčků | vkus | 4 |
 | 101 | Scavenger | šrotař; „mrchožrout“ iba o zvieratách | vkus | 22 |
 | 102 | Marauder vs. Raider | Marauder = plenitel | vkus | 4 |
 | 103 | Vanguard: výstavné zbrane | „… Vanguard“ ako zbraň | vkus | 5 |
