@@ -469,3 +469,6 @@ Lua 5.3 (ako engine), `--suite host --scale 0.5`, tri kolá striedavo pred / po,
 - Najdlhší update je uloženie dokončeného dňa (`core:flush` a subsystémy). Samostatný profil (100 staníc, 20 zahrievacích dní): uloženie 32-43 ms, všetky rezy pod 12 ms.
 - Súčet práce pri dobehnutí je asi dvojnásobný: po každom dni sa ukladá (predtým raz za celé okno). Je to cena za obnovu po páde.
 - Overenie zhody: celé zapojenie hosta so všetkými subsystémami (12 staníc 25 dní a 30 staníc 20 dní, plus dobehnutie), rezané a synchrónne dajú rovnaké mod storage aj stavy staníc (okrem hodín), bez chýb v logu.
+
+
+**Rozhodnutie autora 2027-01-01:** `day_slice_budget_ms` = 4 ms je prijaté. Limit <1 ms z CLAUDE.md platí pre entity vo svete; denný krok beží v samostatnom vlákne servera vesmíru (krok 100 ms). Ak by sa v hre ukázalo meškanie warpov alebo chatu počas dňa, znížiť v `sb2_economy_day.config`.
