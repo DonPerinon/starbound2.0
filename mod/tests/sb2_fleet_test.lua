@@ -680,4 +680,44 @@ do
   t.check(elog:isEnabled(), "event log still enabled (fleet events valid)")
 end
 
+-- 6c) skutocny host firmy v dennom kroku (ledger perf): sb2_economy_day obali krok mocnosti do Host:batch a riadky
+-- dna (udrzba flotily) zapise jednym Host:commit v samostatnej jednotke
+do
+  local company_m, ch_m = require("sb2_company"), require("sb2_company_host")
+  local mem = storage.newMemoryBackend()
+  local writes = {}
+  local sp = {}
+  for k, v in pairs(mem) do sp[k] = v end
+  sp.save = function(k, v) writes[#writes + 1] = k; mem.save(k, v) end
+  local dn = 1
+  local ch = ch_m.new({ inner = sp, cfg = company_m.loadConfig(), log = log, day = function() return dn end,
+    clock = function() return 1000 end })
+  t.check(ch:init(), "real company host for the day step")
+  local cc = company_m.loadConfig()
+  company_m.create(ch.state, cc, { uuid = "uA", name = "Gamma" }, { name = "Stardust", emblem = cc.emblems[1], color = cc.colors[1] },
+    { day = 1, clock = 1000, events = {} })
+  t.check(ch:credit(500000, "adjust", "seed", "") == true, "fund seeded")
+  local p = newPower({ inner = sp, api = company_m, company = ch })
+  local cx = ed.buildContext({ log = log })
+  cx.power, cx.company = p, ch
+  local u2, f2 = world()
+  p.state.tiers_known.st1 = 4
+  ed.universeDay(u2, f2, 1, cx)
+  local co2 = { api = company_m, state = ch.state, host = ch, exists = true }
+  p:fleet():command(u2, f2, 1, { uuid = "uA", admin = true, words = { "fleet", "give", "escort" } }, co2)
+  t.check(next(p:fleet().state.ships) ~= nil, "ship given")
+  local pool = ch.state.balances.pool
+  for i = #writes, 1, -1 do writes[i] = nil end
+  dn = 2
+  ed.universeDay(u2, f2, 2, cx)
+  local row = nil
+  for _, r in ipairs(ch.state.ledger.open) do if r.t == "fleet_upkeep" and r.ref == "day:2" then row = r end end
+  local company_writes = 0
+  for _, k in ipairs(writes) do if k == company_m.KEY then company_writes = company_writes + 1 end end
+  t.check(row ~= nil and ch.state.balances.pool == pool + row.px and not ch.pending and company_writes == 1,
+    "day step: upkeep booked and written once (" .. company_writes .. " company writes)")
+  t.check(ch_m.new({ inner = mem, cfg = cc, log = log, day = function() return dn end, clock = function() return 1000 end })
+    :init() and mem.load(company_m.KEY).balances.pool == ch.state.balances.pool, "the day's rows are durable after the step")
+end
+
 t.finish()

@@ -467,6 +467,18 @@ do
   pr:afterFaction(2, ur, fr)
   t.check(ch:getState().balances.pool == after, "the same day is not booked twice")
   t.check(require("sb2_company_ledger").verify(ch.state.ledger, ch.state.balances), "company ledger stays consistent")
+  -- odlozeny zapis dna (sb2_economy_day: company Host:batch, potom Host:commit): riadky dna v pamati,
+  -- power:save ich zapise PRED svojim stavom (stav mocnosti ich povazuje za zauctovane)
+  local order, real_save = {}, inner_c.save
+  inner_c.save = function(k, v) order[#order + 1] = k; real_save(k, v) end
+  day = 3
+  local pool3 = ch:getState().balances.pool
+  ch:batch(pr.afterFaction, pr, 3, ur, fr)
+  t.check(ch:getState().balances.pool ~= pool3 and ch.pending and #order == 0, "day rows booked in memory, nothing written yet")
+  pr.dirty = true
+  t.check(pr:save() and order[1] == company_m.KEY and order[#order] == pstate.KEY and not ch.pending,
+    "power save writes the company rows first, then its own state")
+  inner_c.save = real_save
 end
 
 -- 7) view, texts, panel

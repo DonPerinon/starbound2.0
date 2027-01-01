@@ -1577,6 +1577,9 @@ end
 
 -- Public API (stable): zapise stav ak sa zmenil; true = zapisane
 function Host:save()
+  -- odlozene riadky knihy dna (clo, udrzba) PRED stavom, ktory ich povazuje za zauctovane (docs/trading-company.md 5.6)
+  local co = self.env.get_company_host()
+  if co ~= nil and type(co.commit) == "function" then co:commit() end
   if self.fleet_host ~= nil then self.fleet_host:save() end  -- P2: vlastny kluc, vlastna chyba
   if not self:isEnabled() or not self.dirty then return false end
   local ok, err = pcall(function()
