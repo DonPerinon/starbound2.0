@@ -95,6 +95,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Silové polia (obrana proti nájazdom), neskôr kopule | 29 Force Fields | v1.0 / v2.0 | `docs/power-grid-pipes.md` 8 |
 | Fluidné potrubia a pokročilá teraformácia (stav planéty: atmosféra, teplota, voda) | 30 Pipes & Terraforming | v2.0+ | `docs/power-grid-pipes.md` 6–7; teraformácia `docs/terraforming.md` (schválený 2026-12-31, T0 prieskum skôr) |
 | Mocnosť hráčov: vplyv firmy, prevzatie staníc, kvadranty, flotila z veliteľského pultu, ťažobné základne a plošiny | 34 Player Power | v1.0 (P3 v1.0+/v2.0) | `docs/player-power.md` (schválený 2026-12-31) |
+| Útok na stanicu: prevzatie stanice silou (podmienky, sila obrany s dôvodmi, vlny a riadiaci bod v instancii, okupácia s nepokojmi a posádkou, reakcie frakcií), alternatíva k pokojnej ceste vplyvu | 34 Player Power (rozšírenie) | v1.0 (A0 hneď po P1, A1 s P2; A2 v1.0+, A3 v2.0) | návrh `docs/station-assault.md` (2027-01-01) |
 | Graf ceny v termináli s udalosťami na osi | 04 Price History Ticker | v0.5 | top 3 |
 | Predpoveď na 3 dni (konvoje, nedostatok, blokády, smer ceny) v záložke Výhled | 15 Galactic Almanac | v0.5 | návrh `docs/galactic-almanac.md` (schválený 2026-12-31) |
 | Informácie ako tovar, ceny vzdialených staníc zastarávajú | 22 Market Intel Beacons | v0.5 | |
