@@ -685,7 +685,7 @@ Never write SB2's mod storage keys or `sb2_*` properties directly; go through th
 ## 10. Engine Lua APIs added by the SB2 fork
 
 These exist only on the OpenStarbound fork (`docs/engine-fork.md` section 3). Always feature-detect
-(`if root.modStorageLimit then`, `if world.setAirless then`, `if forceField and forceField.available() then`); SB2's
+(`if root.modStorageLimit then`, `if world.setAirless then`, `if world.setEntitiesDormant then`, `if forceField and forceField.available() then`); SB2's
 own objects explain in their panes why they do nothing on another engine. Several rows ship **off** in the fork and
 are switched on by an SB2 config (section 3.17). Reference docs live in the fork repo under `doc/lua/openstarbound/`
 (locally `C:/Users/rasti/openstarbound/doc/lua/openstarbound/`).
@@ -700,6 +700,7 @@ are switched on by an SB2 config (section 3.17). Reference docs live in the fork
 | F42 | `player.saveToDisk()` -> bool: throttled forced player save (max one per 2 s, calls coalesce); `player.save()` only returns JSON | player scripts, script panes | always on | [player.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/player.md) |
 | F47 | `world.environmentParameters()`, `setEnvironmentStatusEffects(list)`, `setAirless(bool)`, `setWeatherFromBiome(biome?)`, `resetEnvironment()`, `setCelestialFlag(name, value)` (name must start with `sb2_`); returns `true` or `false, reason` | world server scripts, build permission | `/configs/sb2_environment.config` (SB2 patches it on) | [worldenvironment.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/worldenvironment.md) |
 | F48 | `world.queueConversion(spec)`, `world.conversionStatus(id?)`, `world.cancelConversion(id)`: lazy, budgeted conversion of liquids, materials and mods; player-built tiles untouched; irreversible | world server scripts, build permission | `/configs/sb2_world_conversion.config` (off; SB2 does not use it yet) | [worldconversion.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/worldconversion.md) |
+| F64 | `world.setEntitiesDormant(ids, dormant, opts?)` -> `{ ok, skipped = {{id, reason}} }` with `opts = { wakeAfter = s (1800, cap 3600), tag, hidden = true }`; `world.isEntityDormant(id)`, `world.dormantEntities(tag?)`, `world.entityDormancy(id)`; query option `includeDormant = true`. A dormant npc/monster is not updated, cannot be hit, is left out of script queries, refuses interaction and entity messages and (hidden) is not sent to clients; state untouched; never saved (awake after any reload or unload) | world server scripts | always on (nothing happens until called) | [entitydormancy.md](https://github.com/DonPerinon/openstarbound/blob/sb2/release-main/doc/lua/openstarbound/entitydormancy.md) |
 
 Other fork rows SB2 uses (F1 merchant sell prices, F2 universe scripts, F4 `universe.broadcast`, F9 exports, F12
 `entityDeath` hook, F13, F15 merchant script pane button, F16, F18 `/sb2perf`) are listed with their docs in
