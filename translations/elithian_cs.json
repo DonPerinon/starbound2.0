@@ -386,7 +386,7 @@
    "status": "draft"
   },
   "/codex/aegi/landingfestivalposter.codex|/contentPages/0": {
-   "cs": "^orange;Otevření každoroční Slavnostní síně^reset;\n\nSlavnostní síň opět otevírá své brány veřejnosti! Přijď oslavit Festival přistání s přáteli a rodinou do zasněžené říše divů hned za Creon City. Poznej Stopaře a jeho Poutníky nebo navštiv velký strom Festivalu přistání a vyzvedni si dárek zdarma!\n\nZahraniční návštěvníci se do Slavnostní síně snadno dostanou veřejnou dopravou z Creonského velvyslanectví.",
+   "cs": "^orange;Otevření každoroční Slavnostní síně^reset;\n\nSlavnostní síň opět otevírá své brány veřejnosti! Přijď oslavit Festival přistání s přáteli a rodinou do zasněžené říše divů hned za Creon City. Poznej Stezkaře a jeho Poutníky nebo navštiv velký strom Festivalu přistání a vyzvedni si dárek zdarma!\n\nZahraniční návštěvníci se do Slavnostní síně snadno dostanou veřejnou dopravou z Creonského velvyslanectví.",
    "en": "^orange;Opening of the annual Festival Hall^reset;\n\nThe Festival Hall opens its doors to the public yet again! Come and celebrate the Landing Festival with friends and family in a snowy wonderland just outside of Creon City. Meet the Pathfinder and his Pilgrims, or visit the great Festival Tree to pick up a free present!\n\nFor international visitors, you can easily travel to the Festival Hall using public transportation available at the Creon Embassy.",
    "status": "draft"
   },
@@ -396,7 +396,7 @@
    "status": "draft"
   },
   "/codex/aegi/landingfestivalposter.codex|/contentPages/2": {
-   "cs": "^orange;Stopař a Poutníci^reset;\n\nStopař se každý rok vrací na Elithii, aby přinesl dárky dobrým občanům Unie. On a jeho Poutníci přivážejí exotické zboží ze vzdálených systémů, které celoročně prozkoumávají, a rozdávají je lidem.",
+   "cs": "^orange;Stezkař a Poutníci^reset;\n\nStezkař se každý rok vrací na Elithii, aby přinesl dárky dobrým občanům Unie. On a jeho Poutníci přivážejí exotické zboží ze vzdálených systémů, které celoročně prozkoumávají, a rozdávají je lidem.",
    "en": "^orange;The Pathfinder and the Pilgrims^reset;\n\nThe Pathfinder returns to Elithia every year to bring presents to the good citizens of the Union. He and his Pilgrims bring back exotic goods from the far-away systems that they explore year-round, and gift them to the people.",
    "status": "draft"
   },
@@ -461,12 +461,12 @@
    "status": "draft"
   },
   "/codex/avikan/avikanbestiary.codex|/contentPages/1": {
-   "cs": "^orange;Sandcrawler: ^reset;Snad nejikoničtější kadavanské zvíře, Sandcrawler, je velké červovité stvoření, které se zavrtává pod písek. Kořist vycítí podle vibrací v zemi a vynoří se, když se kořist přiblíží dostatečně blízko.\n\nSandcrawlera najdeš na místech bohatých na tekuté písky: ty se nejčastěji vyskytují na pouštních planetách. Hledej na zemi malé hromádky sypkého písku a brzy na Sandcrawlera narazíš.",
+   "cs": "^orange;Písečný lezec: ^reset;Snad nejikoničtější kadavanské zvíře, písečný lezec, je velké červovité stvoření, které se zavrtává pod písek. Kořist vycítí podle vibrací v zemi a vynoří se, když se kořist přiblíží dostatečně blízko.\n\nPísečného lezce najdeš na místech bohatých na tekuté písky: ty se nejčastěji vyskytují na pouštních planetách. Hledej na zemi malé hromádky sypkého písku a brzy na písečného lezce narazíš.",
    "en": "^orange;Sandcrawler: ^reset;Perhaps the most iconic of Kadavan animals, the Sandcrawler is a large worm-like creature that burrows beneath the sand. It detects its prey through vibrations in the earth, and will surface when its prey draws close enough.\n\nThe Sandcrawler can be found in places rich in quicksand: these are most commonly found on desert planets. Look for small piles of loose sand along the ground, and you'll run into a Sandcrawler soon enough.",
    "status": "draft"
   },
   "/codex/avikan/avikanbestiary.codex|/contentPages/2": {
-   "cs": "^orange;Sandspitter: ^reset;Velkého Sandspittera lze nejlépe popsat jako červovitou bestii, která chodí a leze na nepřiměřeně malých nohách. Bestie je vyšší než průměrný Avikan a snadno se pozná podle písku, který plive, aby zpomalila kořist.\n\nSandspitter je sice vzácnější než Sandcrawler, ale také se vyskytuje v biomech s tekutým pískem. Pohybuje se nad povrchem a pozná ho i netrénované oko.",
+   "cs": "^orange;Písečný plivač: ^reset;Velkého písečného plivače lze nejlépe popsat jako červovitou bestii, která chodí a leze na nepřiměřeně malých nohách. Bestie je vyšší než průměrný Avikan a snadno se pozná podle písku, který plive, aby zpomalila kořist.\n\nPísečný plivač je sice vzácnější než písečný lezec, ale také se vyskytuje v biomech s tekutým pískem. Pohybuje se nad povrchem a pozná ho i netrénované oko.",
    "en": "^orange;Sandspitter: ^reset;The great Sandspitter is best described as a worm-like beast that uses disproportionately small legs to walk and crawl around. The beast stands taller than the average Avikan, and is easily recognized by the sand it spits to slow down its prey.\n\nWhile less common than the Sandcrawler, the Sandspitter can also be found in quicksand biomes. They are found above the surface, and are easy to spot even to the untrained eye.",
    "status": "draft"
   },
@@ -1401,7 +1401,7 @@
    "status": "draft"
   },
   "/dialog/allianceoutpost.config|/converse/aegi/generic/55": {
-   "cs": "Slyšel jsem, že v kanálech je nějaký Trink přezdívaný \"Závora\". Zní to podezřele.",
+   "cs": "Slyšel jsem, že v kanálech je nějaký Trink přezdívaný \"Bolter\". Zní to podezřele.",
    "en": "I heard there's a Trink in the sewers by the name of 'the Bolter'. Sounds sketchy.",
    "status": "draft"
   },
@@ -7036,7 +7036,7 @@
    "status": "draft"
   },
   "/items/active/weapons/activethrowables/avikansandbomb/avikansandbomb.activeitem|/description": {
-   "cs": "^gray;Provizorní písečná bomba vyrobená z vaku Sandspitter.^reset;",
+   "cs": "^gray;Provizorní písečná bomba vyrobená z vaku písečného plivače.^reset;",
    "en": "^gray;A makeshift sand bomb, constructed from a Sandspitter's Sack.^reset;",
    "status": "draft"
   },
@@ -10796,7 +10796,7 @@
    "status": "draft"
   },
   "/items/active/weapons/ranged/unique/scrapyard/akkimari-scrapyard.activeitem|/description": {
-   "cs": "^orange;Mocný šrapnelový kanón oblíbený mezi sběrači šrotu.",
+   "cs": "^orange;Mocný šrapnelový kanón oblíbený mezi šrotaři.",
    "en": "^orange;A powerful shrapnel cannon popular amongst scavengers.",
    "status": "draft"
   },
@@ -12431,7 +12431,7 @@
    "status": "draft"
   },
   "/items/armors/akkimari/tiered/tier4/akkimari-tier4.chest|/shortdescription": {
-   "cs": "Kyrys nájezdníka",
+   "cs": "Kyrys plenitele",
    "en": "Marauder's Cuirass",
    "status": "draft"
   },
@@ -12441,7 +12441,7 @@
    "status": "draft"
   },
   "/items/armors/akkimari/tiered/tier4/akkimari-tier4.head|/shortdescription": {
-   "cs": "Hledí nájezdníka",
+   "cs": "Hledí plenitele",
    "en": "Marauder's Visor",
    "status": "draft"
   },
@@ -12451,7 +12451,7 @@
    "status": "draft"
   },
   "/items/armors/akkimari/tiered/tier4/akkimari-tier4.legs|/shortdescription": {
-   "cs": "Nohavice nájezdníka",
+   "cs": "Nohavice plenitele",
    "en": "Marauder's Greaves",
    "status": "draft"
   },
@@ -14896,32 +14896,32 @@
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pathfinder/aegi-pathfinder.chest|/description": {
-   "cs": "^green;Aegiové. ^white;Kostým Stopaře, vzoru Festivalu přistání!",
+   "cs": "^green;Aegiové. ^white;Kostým Stezkaře, vzoru Festivalu přistání!",
    "en": "^green;Aegi. ^white;The costume of the Pathfinder, paragon of the Landing Festival!",
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pathfinder/aegi-pathfinder.chest|/shortdescription": {
-   "cs": "Stopařovo roucho",
+   "cs": "Stezkařovo roucho",
    "en": "Pathfinder's Robes",
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pathfinder/aegi-pathfinder.head|/description": {
-   "cs": "^green;Aegiové. ^white;Kostým Stopaře, vzoru Festivalu přistání!",
+   "cs": "^green;Aegiové. ^white;Kostým Stezkaře, vzoru Festivalu přistání!",
    "en": "^green;Aegi. ^white;The costume of the Pathfinder, paragon of the Landing Festival!",
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pathfinder/aegi-pathfinder.head|/shortdescription": {
-   "cs": "Stopařův klobouk",
+   "cs": "Stezkařův klobouk",
    "en": "Pathfinder's Hat",
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pathfinder/aegi-pathfinder.legs|/description": {
-   "cs": "^green;Aegiové. ^white;Kostým Stopaře, vzoru Festivalu přistání!",
+   "cs": "^green;Aegiové. ^white;Kostým Stezkaře, vzoru Festivalu přistání!",
    "en": "^green;Aegi. ^white;The costume of the Pathfinder, paragon of the Landing Festival!",
    "status": "draft"
   },
   "/items/armors/events/landingfestival/aegi-pathfinder/aegi-pathfinder.legs|/shortdescription": {
-   "cs": "Stopařova sukně",
+   "cs": "Stezkařova sukně",
    "en": "Pathfinder's Skirt",
    "status": "draft"
   },
@@ -17656,7 +17656,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent1.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17666,7 +17666,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent10.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17676,7 +17676,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent2.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17686,7 +17686,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent3.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17696,7 +17696,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent4.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17706,7 +17706,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent5.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17716,7 +17716,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent6.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17726,7 +17726,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent7.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17736,7 +17736,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent8.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17746,7 +17746,7 @@
    "status": "draft"
   },
   "/items/events/landingfestival/missingpresents/landingmissingpresent9.item|/description": {
-   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stopaři!",
+   "cs": "Dárek Festivalu přistání, který se ztratil. Vrať ho Stezkaři!",
    "en": "A Landing Festival present that went missing. Return it to the Pathfinder!",
    "status": "draft"
   },
@@ -17756,12 +17756,12 @@
    "status": "draft"
   },
   "/items/events/landingfestival/weapons/thea-pathfinderstaff.activeitem|/description": {
-   "cs": "^gray;Obřadní pastýřská hůl Stopaře.",
+   "cs": "^gray;Obřadní pastýřská hůl Stezkaře.",
    "en": "^gray;The ceremonial shepherd's crook of the Pathfinder.",
    "status": "draft"
   },
   "/items/events/landingfestival/weapons/thea-pathfinderstaff.activeitem|/shortdescription": {
-   "cs": "Stopařova hůl",
+   "cs": "Stezkařova hůl",
    "en": "Pathfinder's Staff",
    "status": "draft"
   },
@@ -18656,7 +18656,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipe.matitem|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -18676,7 +18676,7 @@
    "status": "draft"
   },
   "/items/materials/alliance/alliancepipehollow.matitem|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -18906,7 +18906,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandarkgroundpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -18926,7 +18926,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandarkpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -18946,7 +18946,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandarkplatform.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevná kovová plošina.",
+   "cs": "Konstatování. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -18966,7 +18966,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikandecoleather.matitem|/glitchdescription": {
-   "cs": "Pozorně. Zdobená kožená stěnová tapiserie.",
+   "cs": "Pozorování. Zdobená kožená stěnová tapiserie.",
    "en": "Observation. Decorated leather wall tapestry.",
    "status": "draft"
   },
@@ -18986,7 +18986,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfabric.matitem|/glitchdescription": {
-   "cs": "Pozorně. Jednoduchá látková stěnová tapiserie.",
+   "cs": "Pozorování. Jednoduchá látková stěnová tapiserie.",
    "en": "Observation. Simple fabric wall tapestry.",
    "status": "draft"
   },
@@ -19006,7 +19006,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfabrictentpole.matitem|/glitchdescription": {
-   "cs": "Pozorně. Kovová stanová tyč.",
+   "cs": "Pozorování. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -19026,7 +19026,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfarmpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Zemina uzavřená v kovovém kontejneru.",
+   "cs": "Konstatování. Zemina uzavřená v kovovém kontejneru.",
    "en": "Statement. Dirt captured in a metal container.",
    "status": "draft"
   },
@@ -19046,7 +19046,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanfence.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný plot.",
+   "cs": "Konstatování. Pevný plot.",
    "en": "Statement. A sturdy fence.",
    "status": "draft"
   },
@@ -19066,7 +19066,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanglass.matitem|/glitchdescription": {
-   "cs": "Věcně. Sklo",
+   "cs": "Konstatování. Sklo",
    "en": "Statement. Glass",
    "status": "draft"
   },
@@ -19086,7 +19086,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikangroundpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19106,7 +19106,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanheavypipe.matitem|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19126,7 +19126,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanheavypipehollow.matitem|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19146,7 +19146,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanleather.matitem|/glitchdescription": {
-   "cs": "Pozorně. Jednoduchá kožená stěnová tapiserie.",
+   "cs": "Pozorování. Jednoduchá kožená stěnová tapiserie.",
    "en": "Observation. Simple leather wall tapestry.",
    "status": "draft"
   },
@@ -19166,7 +19166,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19186,7 +19186,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanplatform.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevná kovová plošina.",
+   "cs": "Konstatování. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -19206,7 +19206,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanplating.matitem|/glitchDescription": {
-   "cs": "Pozorně. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
+   "cs": "Pozorování. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
    "en": "Observation. Thick and heavy plating. Very reliable protection.",
    "status": "draft"
   },
@@ -19226,7 +19226,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel.matitem|/glitchDescription": {
-   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -19246,7 +19246,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanpowerpanel2.matitem|/glitchDescription": {
-   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -19286,7 +19286,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanshipfloor.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19306,7 +19306,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanshippanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19366,7 +19366,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikansmoothpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19396,7 +19396,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikansupportpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19416,7 +19416,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikantentpole.matitem|/glitchdescription": {
-   "cs": "Pozorně. Kovová stanová tyč.",
+   "cs": "Pozorování. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -19436,7 +19436,7 @@
    "status": "draft"
   },
   "/items/materials/avikan/avikanthickplatform.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevná kovová plošina.",
+   "cs": "Konstatování. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -19516,7 +19516,7 @@
    "status": "draft"
   },
   "/items/materials/centens/centensplatform.matitem|/glitchDescription": {
-   "cs": "Věcně. Prastará kovová plošina.",
+   "cs": "Konstatování. Prastará kovová plošina.",
    "en": "Statement. An ancient metal platform.",
    "status": "draft"
   },
@@ -19536,7 +19536,7 @@
    "status": "draft"
   },
   "/items/materials/centens/centensreinforcement.matitem|/glitchDescription": {
-   "cs": "Pozorně. Tento kov se často nachází uvnitř prastarých kovových staveb.",
+   "cs": "Pozorování. Tento kov se často nachází uvnitř prastarých kovových staveb.",
    "en": "Observation. This metal is often found inside ancient metallic structures.",
    "status": "draft"
   },
@@ -19606,7 +19606,7 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipebottom.matitem|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19626,7 +19626,7 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipeleft.matitem|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19646,7 +19646,7 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpiperight.matitem|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19666,7 +19666,7 @@
    "status": "draft"
   },
   "/items/materials/generic/avikanthickpipetop.matitem|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -19796,7 +19796,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkgroundpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19826,7 +19826,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19846,7 +19846,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkpipe.matitem|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19866,7 +19866,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkpipehollow.matitem|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -19886,7 +19886,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkplatform.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevná kovová plošina.",
+   "cs": "Konstatování. Pevná kovová plošina.",
    "en": "Statement. A strong metal platform.",
    "status": "draft"
   },
@@ -19906,7 +19906,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinkplating.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevná kovová deska.",
+   "cs": "Konstatování. Pevná kovová deska.",
    "en": "Statement. A strong metal plate.",
    "status": "draft"
   },
@@ -19946,7 +19946,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinksmoothpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -19966,7 +19966,7 @@
    "status": "draft"
   },
   "/items/materials/trink/trinksupportpanel.matitem|/glitchDescription": {
-   "cs": "Věcně. Pevný kovový panel.",
+   "cs": "Konstatování. Pevný kovový panel.",
    "en": "Statement. A strong metal panel.",
    "status": "draft"
   },
@@ -21236,7 +21236,7 @@
    "status": "draft"
   },
   "/monsters/flyers/akkimariarbiter/akkimariarbiter.monstertype|/description": {
-   "cs": "Dron, který řeší spory mezi akkimarskými mrchožrouty.",
+   "cs": "Dron, který řeší spory mezi akkimarskými šrotaři.",
    "en": "A drone which acts to resolve disputes between Akkimari scavengers.",
    "status": "draft"
   },
@@ -21246,7 +21246,7 @@
    "status": "draft"
   },
   "/monsters/flyers/akkimarichasernpc/akkimarichasernpc.monstertype|/description": {
-   "cs": "Akris Chaseflight pilotovaný akkimarským mrchožroutem. Rychlý a smrtící nepřítel.",
+   "cs": "Akris Chaseflight pilotovaný akkimarským šrotařem. Rychlý a smrtící nepřítel.",
    "en": "An Akris Chaseflight piloted by an Akkimari scavenger. A swift and deadly enemy.",
    "status": "draft"
   },
@@ -21576,12 +21576,12 @@
    "status": "draft"
   },
   "/monsters/walkers/giantsandspitter/giantsandspitter.monstertype|/description": {
-   "cs": "Sandspitter plive písek, aby své nepřátele zpomalil.",
+   "cs": "Písečný plivač plive písek, aby své nepřátele zpomalil.",
    "en": "The Sandspitter spits sand to slow down its foes.",
    "status": "draft"
   },
   "/monsters/walkers/giantsandspitter/giantsandspitter.monstertype|/shortdescription": {
-   "cs": "Sandspitter",
+   "cs": "Písečný plivač",
    "en": "Sandspitter",
    "status": "draft"
   },
@@ -21631,7 +21631,7 @@
    "status": "draft"
   },
   "/monsters/walkers/largesandcrawler/largesandcrawler.monstertype|/shortdescription": {
-   "cs": "Sandcrawler",
+   "cs": "Písečný lezec",
    "en": "Sandcrawler",
    "status": "draft"
   },
@@ -27171,7 +27171,7 @@
    "status": "draft"
   },
   "/npcs/events/landingfestival/landing-pathfinder.npctype|/scriptConfig/merchant/paneLayoutOverride/windowtitle/title": {
-   "cs": "Dárky Stopaře",
+   "cs": "Dárky Stezkaře",
    "en": "The Pathfinder's Gifts",
    "status": "draft"
   },
@@ -28216,7 +28216,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/akkimariarbiter/akkimariarbiteraf.object|/description": {
-   "cs": "Na štítku stojí: \"Dron, který řeší spory mezi akkimarskými mrchožrouty.\"",
+   "cs": "Na štítku stojí: \"Dron, který řeší spory mezi akkimarskými šrotaři.\"",
    "en": "The label reads, \"A drone which acts to resolve disputes between Akkimari scavengers.\"",
    "status": "draft"
   },
@@ -28346,12 +28346,12 @@
    "status": "draft"
   },
   "/objects/actionfigure/giantsandspitter/giantsandspitteraf.object|/description": {
-   "cs": "Na štítku stojí: \"Sandspitter plive písek, aby své nepřátele zpomalil.\"",
+   "cs": "Na štítku stojí: \"Písečný plivač plive písek, aby své nepřátele zpomalil.\"",
    "en": "The label reads, \"The Sandspitter spits sand to slow down its foes.\"",
    "status": "draft"
   },
   "/objects/actionfigure/giantsandspitter/giantsandspitteraf.object|/shortdescription": {
-   "cs": "Figurka Sandspitter",
+   "cs": "Figurka písečného plivače",
    "en": "Sandspitter Figurine",
    "status": "draft"
   },
@@ -28376,12 +28376,12 @@
    "status": "draft"
   },
   "/objects/actionfigure/largesandcrawler/largesandcrawleraf.object|/description": {
-   "cs": "Na štítku stojí: \"Sandcrawler se zahrabe a udeří téměř bez varování.\"",
+   "cs": "Na štítku stojí: \"Písečný lezec se zahrabe a udeří téměř bez varování.\"",
    "en": "The label reads, \"The Sandcrawler digs in and strikes with little warning.\"",
    "status": "draft"
   },
   "/objects/actionfigure/largesandcrawler/largesandcrawleraf.object|/shortdescription": {
-   "cs": "Figurka Sandcrawler",
+   "cs": "Figurka písečného lezce",
    "en": "Sandcrawler Figurine",
    "status": "draft"
   },
@@ -30381,7 +30381,7 @@
    "status": "draft"
   },
   "/objects/akkimari/crafting/akkimariweaponimprovement/akkimariweaponimprovement.object|/shortdescription": {
-   "cs": "Nájezdníkova pracovní lavice",
+   "cs": "Plenitelova pracovní lavice",
    "en": "Marauder's Workbench",
    "status": "draft"
   },
@@ -30636,7 +30636,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribackgrounddoor/akkimaribackgrounddoor-wired.object|/description": {
-   "cs": "Protiexplozní dveře. Lze je propojit s jinými dveřmi na pozadí.",
+   "cs": "Pancéřové dveře. Lze je propojit s jinými dveřmi na pozadí.",
    "en": "A blast door. It can be linked to other background doors.",
    "status": "draft"
   },
@@ -30741,7 +30741,7 @@
    "status": "draft"
   },
   "/objects/akkimari/decorative/akkimaribackgrounddoor/akkimaribackgrounddoor.object|/description": {
-   "cs": "Zavřené protiexplozní dveře.",
+   "cs": "Zavřené pancéřové dveře.",
    "en": "A closed blast door.",
    "status": "draft"
   },
@@ -33646,7 +33646,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/aegiDescription": {
-   "cs": "Protiexplozní dveře vyrobené Akkimari. Překvapivě účinné.",
+   "cs": "Pancéřové dveře vyrobené Akkimari. Překvapivě účinné.",
    "en": "An Akkimari-made blast door. Surprisingly effective.",
    "status": "draft"
   },
@@ -33656,17 +33656,17 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/apexDescription": {
-   "cs": "Protiexplozní dveře. Vypadají odbytě, ale pevně.",
+   "cs": "Pancéřové dveře. Vypadají odbytě, ale pevně.",
    "en": "A blast door. It looks shoddy, yet sturdy.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/avianDescription": {
-   "cs": "Těžké protiexplozní dveře. Vypadají špatně udělané.",
+   "cs": "Těžké pancéřové dveře. Vypadají špatně udělané.",
    "en": "A heavy blast door. Looks poorly made.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/avikanDescription": {
-   "cs": "Vypadá to jako protiexplozní dveře zakryté šrotem.",
+   "cs": "Vypadá to jako pancéřové dveře zakryté šrotem.",
    "en": "It looks like a blast door covered in scrap.",
    "status": "draft"
   },
@@ -33676,7 +33676,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/description": {
-   "cs": "Protiexplozní dveře z pečlivě vybraného šrotu.",
+   "cs": "Pancéřové dveře z pečlivě vybraného šrotu.",
    "en": "A blast door made of selected scrap metal.",
    "status": "draft"
   },
@@ -33691,7 +33691,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/drodenDescription": {
-   "cs": "Zjištěny protiexplozní dveře.",
+   "cs": "Zjištěny pancéřové dveře.",
    "en": "Blast door detected.",
    "status": "draft"
   },
@@ -33701,22 +33701,22 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/glitchDescription": {
-   "cs": "Zvědavě. Proč jsou tyhle protiexplozní dveře pokryté pláty kovového šrotu?",
+   "cs": "Zvědavě. Proč jsou tyhle pancéřové dveře pokryté pláty kovového šrotu?",
    "en": "Curious. Why is this blast door covered in plates of scrap metal?",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/humanDescription": {
-   "cs": "Protiexplozní dveře z kovového šrotu. Překvapuje mě, jak jsou pevné.",
+   "cs": "Pancéřové dveře z kovového šrotu. Překvapuje mě, jak jsou pevné.",
    "en": "A scrap metal blast door. I'm surprised by how sturdy it is.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/hylotlDescription": {
-   "cs": "Hrubé protiexplozní dveře.",
+   "cs": "Hrubé pancéřové dveře.",
    "en": "A crude blast door.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/hymidDescription": {
-   "cs": "Těžko prorazitelné protiexplozní dveře. Vzhled klame, zdá se.",
+   "cs": "Těžko prorazitelné pancéřové dveře. Vzhled klame, zdá se.",
    "en": "A difficult to breach blast door. Looks can be deceiving, it seems.",
    "status": "draft"
   },
@@ -33731,12 +33731,12 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/notixDescription": {
-   "cs": "Protiexplozní dveře. Něco na nich působí divně.",
+   "cs": "Pancéřové dveře. Něco na nich působí divně.",
    "en": "A blast door. Something about it feels odd.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariblastdoor/akkimariblastdoor.object|/novakidDescription": {
-   "cs": "Nějaké protiexplozní dveře ze šrotu. No dobrá...",
+   "cs": "Nějaké pancéřové dveře ze šrotu. No dobrá...",
    "en": "Some kinda blast door made of scrap. Right...",
    "status": "draft"
   },
@@ -34016,7 +34016,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariflightdoor/akkimariflightdoor.object|/glitchDescription": {
-   "cs": "Poučeně. Tyto dveře se otevírají jen vozidlům.",
+   "cs": "Informovaně. Tyto dveře se otevírají jen vozidlům.",
    "en": "Informed. These doors only open to vehicles.",
    "status": "draft"
   },
@@ -34121,7 +34121,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimariflighthatch/akkimariflighthatch.object|/glitchDescription": {
-   "cs": "Poučeně. Tyto dveře se otevírají jen vozidlům.",
+   "cs": "Informovaně. Tyto dveře se otevírají jen vozidlům.",
    "en": "Informed. These doors only open to vehicles.",
    "status": "draft"
   },
@@ -34276,7 +34276,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/aegiDescription": {
-   "cs": "Tyto protiexplozní dveře využívají oplechování ze šrotu jako další vrstvu ochrany.",
+   "cs": "Tyto pancéřové dveře využívají oplechování ze šrotu jako další vrstvu ochrany.",
    "en": "This blast door uses scrap metal plating as an additional layer of protection.",
    "status": "draft"
   },
@@ -34286,7 +34286,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/apexDescription": {
-   "cs": "Tyto protiexplozní dveře jsou neuvěřitelně pevné. Oplechování ze šrotu poskytuje další stínění.",
+   "cs": "Tyto pancéřové dveře jsou neuvěřitelně pevné. Oplechování ze šrotu poskytuje další stínění.",
    "en": "This blast door is incredibly sturdy. The scrap metal plating provides additional shielding.",
    "status": "draft"
   },
@@ -34296,7 +34296,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/avikanDescription": {
-   "cs": "Těžké mimozemské protiexplozní dveře pokryté kovovým šrotem.",
+   "cs": "Těžké mimozemské pancéřové dveře pokryté kovovým šrotem.",
    "en": "A heavy alien blast door covered in scrap metal.",
    "status": "draft"
   },
@@ -34311,7 +34311,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/draunaarDescription": {
-   "cs": "Překvapivě pevné protiexplozní dveře.",
+   "cs": "Překvapivě pevné pancéřové dveře.",
    "en": "A surprisingly sturdy blast door.",
    "status": "draft"
   },
@@ -34321,7 +34321,7 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/drodenDescription": {
-   "cs": "Zjištěny protiexplozní dveře. Oplechování ze šrotu poskytuje další stínění.",
+   "cs": "Zjištěny pancéřové dveře. Oplechování ze šrotu poskytuje další stínění.",
    "en": "Detected blast door. Scrap metal plating provides additional shielding.",
    "status": "draft"
   },
@@ -34341,12 +34341,12 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/hylotlDescription": {
-   "cs": "Protiexplozní dveře pokryté hrubými kovovými pláty. Účinné, ale ne zrovna elegantní.",
+   "cs": "Pancéřové dveře pokryté hrubými kovovými pláty. Účinné, ale ne zrovna elegantní.",
    "en": "A blast door covered in crude metal plates. Effective, but not especially elegant.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/hymidDescription": {
-   "cs": "Velmi těžké protiexplozní dveře. Zbastlené oplechování poskytuje další stínění.",
+   "cs": "Velmi těžké pancéřové dveře. Zbastlené oplechování poskytuje další stínění.",
    "en": "A very heavy blast door. The scrappy plating provides additional shielding.",
    "status": "draft"
   },
@@ -34356,12 +34356,12 @@
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/jorgasianDescription": {
-   "cs": "Těžké protiexplozní dveře pokryté pláty kovového šrotu.",
+   "cs": "Těžké pancéřové dveře pokryté pláty kovového šrotu.",
    "en": "A heavy blast door, covered in plates of scrap metal.",
    "status": "draft"
   },
   "/objects/akkimari/doors/akkimarispacedoor/akkimarispacedoor.object|/notixDescription": {
-   "cs": "Vnější strana těchto protiexplozních dveří je hodně hrubá.",
+   "cs": "Vnější strana těchto pancéřových dveří je hodně hrubá.",
    "en": "The outside of this blast door is very rough.",
    "status": "draft"
   },
@@ -36156,7 +36156,7 @@
    "status": "draft"
   },
   "/objects/akkimari/other/akkimaripethealingstation/akkimaripethealingstation.object|/shortdescription": {
-   "cs": "Léčitel mazlíčků Akris",
+   "cs": "Léčebna mazlíčků Akris",
    "en": "Akris Pet Healer",
    "status": "draft"
   },
@@ -36171,7 +36171,7 @@
    "status": "draft"
   },
   "/objects/akkimari/other/akkimaripettether/akkimaripettether.object|/akkimariDescription": {
-   "cs": "Poutko-mazlíček. Držet mazlíčky v lati.",
+   "cs": "Vodítko-mazlíček. Držet mazlíčky v lati.",
    "en": "Tether-pet. Keep pets in line.",
    "status": "draft"
   },
@@ -36226,7 +36226,7 @@
    "status": "draft"
   },
   "/objects/akkimari/other/akkimaripettether/akkimaripettether.object|/humanDescription": {
-   "cs": "Pouto pro odchycené stvoření.",
+   "cs": "Vodítko pro odchycené stvoření.",
    "en": "A tether for a captured creature.",
    "status": "draft"
   },
@@ -40876,7 +40876,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancebackgrounddoor/alliancebackgrounddoor-wired.object|/description": {
-   "cs": "Protiexplozní dveře. Lze je propojit s jinými dveřmi na pozadí.",
+   "cs": "Pancéřové dveře. Lze je propojit s jinými dveřmi na pozadí.",
    "en": "A blast door. It can be linked to other background doors.",
    "status": "draft"
   },
@@ -40981,7 +40981,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancebackgrounddoor/alliancebackgrounddoor.object|/description": {
-   "cs": "Zavřené protiexplozní dveře.",
+   "cs": "Zavřené pancéřové dveře.",
    "en": "A closed blast door.",
    "status": "draft"
   },
@@ -41316,7 +41316,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancebooks/alliancebooks1.object|/floranDescription": {
-   "cs": "Floran nerad číssst...",
+   "cs": "Floran nerad čtesss...",
    "en": "Floran doesss not like reading...",
    "status": "draft"
   },
@@ -41421,7 +41421,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancebooks/alliancebooks2.object|/floranDescription": {
-   "cs": "Floran nerad číssst...",
+   "cs": "Floran nerad čtesss...",
    "en": "Floran doesss not like reading...",
    "status": "draft"
   },
@@ -41526,7 +41526,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/alliancebooks/alliancebooks3.object|/floranDescription": {
-   "cs": "Floran nerad číssst...",
+   "cs": "Floran nerad čtesss...",
    "en": "Floran doesss not like reading...",
    "status": "draft"
   },
@@ -43206,7 +43206,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/allianceserver/allianceserver.object|/glitchDescription": {
-   "cs": "Zaujatě. Tento serverový rack musí zpracovávat neuvěřitelné množství dat.",
+   "cs": "Se zájmem. Tento serverový rack musí zpracovávat neuvěřitelné množství dat.",
    "en": "Interested. This server rack must process incredible amounts of data.",
    "status": "draft"
   },
@@ -46006,7 +46006,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/aegiDescription": {
-   "cs": "Tlusté protiexplozní dveře.",
+   "cs": "Tlusté pancéřové dveře.",
    "en": "A thick blast door.",
    "status": "draft"
   },
@@ -46016,17 +46016,17 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/apexDescription": {
-   "cs": "Těžké protiexplozní dveře.",
+   "cs": "Těžké pancéřové dveře.",
    "en": "A heavy blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/avianDescription": {
-   "cs": "Lesklé protiexplozní dveře.",
+   "cs": "Lesklé pancéřové dveře.",
    "en": "A shiny blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/avikanDescription": {
-   "cs": "Mimozemské protiexplozní dveře.",
+   "cs": "Mimozemské pancéřové dveře.",
    "en": "An alien blast door.",
    "status": "draft"
   },
@@ -46036,12 +46036,12 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/description": {
-   "cs": "Vysoce odolné protiexplozní dveře.",
+   "cs": "Vysoce odolné pancéřové dveře.",
    "en": "A highly resistant blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/draunaarDescription": {
-   "cs": "Protiexplozní dveře. Vypadají, že vydrží cokoli.",
+   "cs": "Pancéřové dveře. Vypadají, že vydrží cokoli.",
    "en": "A blast door. It looks like it can withstand anything.",
    "status": "draft"
   },
@@ -46051,7 +46051,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/drodenDescription": {
-   "cs": "Zjištěny protiexplozní dveře.",
+   "cs": "Zjištěny pancéřové dveře.",
    "en": "Blast door detected.",
    "status": "draft"
   },
@@ -46061,22 +46061,22 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/glitchDescription": {
-   "cs": "Pozorování. Protiexplozní dveře.",
+   "cs": "Pozorování. Pancéřové dveře.",
    "en": "Observation. A blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/humanDescription": {
-   "cs": "Těžké kovové protiexplozní dveře. Skvělé.",
+   "cs": "Těžké kovové pancéřové dveře. Skvělé.",
    "en": "A heavy metal blast door. Cool.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/hylotlDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/hymidDescription": {
-   "cs": "Tlusté protiexplozní dveře. Jen tak se neprorazí.",
+   "cs": "Tlusté pancéřové dveře. Jen tak se neprorazí.",
    "en": "A thick blast door. It won't be breached easily.",
    "status": "draft"
   },
@@ -46086,12 +46086,12 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/jorgasianDescription": {
-   "cs": "Protiexplozní dveře. Co asi leží za nimi?",
+   "cs": "Pancéřové dveře. Co asi leží za nimi?",
    "en": "A blast door. What might lie beyond it?",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/notixDescription": {
-   "cs": "Protiexplozní dveře.",
+   "cs": "Pancéřové dveře.",
    "en": "A blast door.",
    "status": "draft"
   },
@@ -46101,12 +46101,12 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoor/allianceblastdoor.object|/trinkDescription": {
-   "cs": "Pevné protiexplozní dveře.",
+   "cs": "Pevné pancéřové dveře.",
    "en": "A strong blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/aegiDescription": {
-   "cs": "Tlusté protiexplozní dveře.",
+   "cs": "Tlusté pancéřové dveře.",
    "en": "A thick blast door.",
    "status": "draft"
   },
@@ -46116,17 +46116,17 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/apexDescription": {
-   "cs": "Těžké protiexplozní dveře.",
+   "cs": "Těžké pancéřové dveře.",
    "en": "A heavy blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/avianDescription": {
-   "cs": "Lesklé protiexplozní dveře.",
+   "cs": "Lesklé pancéřové dveře.",
    "en": "A shiny blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/avikanDescription": {
-   "cs": "Mimozemské protiexplozní dveře.",
+   "cs": "Mimozemské pancéřové dveře.",
    "en": "An alien blast door.",
    "status": "draft"
   },
@@ -46136,12 +46136,12 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/description": {
-   "cs": "Vysoce odolné protiexplozní dveře.",
+   "cs": "Vysoce odolné pancéřové dveře.",
    "en": "A highly resistant blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/draunaarDescription": {
-   "cs": "Protiexplozní dveře. Vypadají, že vydrží cokoli.",
+   "cs": "Pancéřové dveře. Vypadají, že vydrží cokoli.",
    "en": "A blast door. It looks like it can withstand anything.",
    "status": "draft"
   },
@@ -46151,7 +46151,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/drodenDescription": {
-   "cs": "Zjištěny protiexplozní dveře.",
+   "cs": "Zjištěny pancéřové dveře.",
    "en": "Blast door detected.",
    "status": "draft"
   },
@@ -46161,22 +46161,22 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/glitchDescription": {
-   "cs": "Pozorování. Protiexplozní dveře.",
+   "cs": "Pozorování. Pancéřové dveře.",
    "en": "Observation. A blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/humanDescription": {
-   "cs": "Těžké kovové protiexplozní dveře. Skvělé.",
+   "cs": "Těžké kovové pancéřové dveře. Skvělé.",
    "en": "A heavy metal blast door. Cool.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/hylotlDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/hymidDescription": {
-   "cs": "Tlusté protiexplozní dveře. Jen tak se neprorazí.",
+   "cs": "Tlusté pancéřové dveře. Jen tak se neprorazí.",
    "en": "A thick blast door. It won't be breached easily.",
    "status": "draft"
   },
@@ -46186,12 +46186,12 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/jorgasianDescription": {
-   "cs": "Protiexplozní dveře. Co asi leží za nimi?",
+   "cs": "Pancéřové dveře. Co asi leží za nimi?",
    "en": "A blast door. What might lie beyond it?",
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/notixDescription": {
-   "cs": "Protiexplozní dveře.",
+   "cs": "Pancéřové dveře.",
    "en": "A blast door.",
    "status": "draft"
   },
@@ -46201,7 +46201,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorautomated/allianceblastdoorautomated.object|/trinkDescription": {
-   "cs": "Pevné protiexplozní dveře.",
+   "cs": "Pevné pancéřové dveře.",
    "en": "A strong blast door.",
    "status": "draft"
   },
@@ -46211,7 +46211,7 @@
    "status": "draft"
   },
   "/objects/alliance/doors/allianceblastdoorlocked/allianceblastdoorlocked.object|/description": {
-   "cs": "Zamčené protiexplozní dveře. Cesta tudy nevede.",
+   "cs": "Zamčené pancéřové dveře. Cesta tudy nevede.",
    "en": "A locked blast door. No way past it.",
    "status": "draft"
   },
@@ -52446,7 +52446,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancepethealingstation/alliancepethealingstation.object|/shortdescription": {
-   "cs": "Léčitel mazlíčků Aliance",
+   "cs": "Léčebna mazlíčků Aliance",
    "en": "Alliance Pet Healer",
    "status": "draft"
   },
@@ -52461,7 +52461,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancepettether/alliancepettether.object|/akkimariDescription": {
-   "cs": "Poutko-mazlíček. Držet mazlíčky v lati.",
+   "cs": "Vodítko-mazlíček. Držet mazlíčky v lati.",
    "en": "Tether-pet. Keep pets in line.",
    "status": "draft"
   },
@@ -52516,7 +52516,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancepettether/alliancepettether.object|/humanDescription": {
-   "cs": "Pouto pro odchycené stvoření.",
+   "cs": "Vodítko pro odchycené stvoření.",
    "en": "A tether for a captured creature.",
    "status": "draft"
   },
@@ -52831,7 +52831,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/allianceteleportshop/allianceteleportshop.object|/glitchDescription": {
-   "cs": "Zaujatě. Prodejce teleportačních zařízení!",
+   "cs": "Se zájmem. Prodejce teleportačních zařízení!",
    "en": "Interested. A vendor selling teleportation devices!",
    "status": "draft"
   },
@@ -56116,7 +56116,7 @@
    "status": "draft"
   },
   "/objects/avikan/boneobjects/avikantrough/avikantrough.object|/floranDescription": {
-   "cs": "Floran cítí jídlo. Floran jíssst jídlo?",
+   "cs": "Floran cítí jídlo. Floran jísss jídlo?",
    "en": "Floran ssmell food. Floran eatsss food?",
    "status": "draft"
   },
@@ -58841,7 +58841,7 @@
    "status": "draft"
   },
   "/objects/avikan/displays/avikanharpoondisplay/avikanharpoondisplay.object|/shortdescription": {
-   "cs": "Výstavní harpuna Předvoje",
+   "cs": "Výstavní harpuna Vanguard",
    "en": "Vanguard Harpoon Display",
    "status": "draft"
   },
@@ -58941,7 +58941,7 @@
    "status": "draft"
   },
   "/objects/avikan/displays/avikanlinerifledisplay/avikanlinerifledisplay.object|/shortdescription": {
-   "cs": "Výstavní liniová puška Předvoje",
+   "cs": "Výstavní liniová puška Vanguard",
    "en": "Vanguard Linerifle Display",
    "status": "draft"
   },
@@ -59041,7 +59041,7 @@
    "status": "draft"
   },
   "/objects/avikan/displays/avikanpistoldisplay/avikanpistoldisplay.object|/shortdescription": {
-   "cs": "Výstavní skokopuška Předvoje",
+   "cs": "Výstavní skokopuška Vanguard",
    "en": "Vanguard Skiprifle Display",
    "status": "draft"
   },
@@ -59141,7 +59141,7 @@
    "status": "draft"
   },
   "/objects/avikan/displays/avikanrifledisplay/avikanrifledisplay.object|/shortdescription": {
-   "cs": "Výstavní puška Předvoje",
+   "cs": "Výstavní puška Vanguard",
    "en": "Vanguard Rifle Display",
    "status": "draft"
   },
@@ -59241,7 +59241,7 @@
    "status": "draft"
   },
   "/objects/avikan/displays/avikanrocketdisplay/avikanrocketdisplay.object|/shortdescription": {
-   "cs": "Výstavní RPG Předvoje",
+   "cs": "Výstavní RPG Vanguard",
    "en": "Vanguard RPG Display",
    "status": "draft"
   },
@@ -62326,7 +62326,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanpethealingstation/avikanpethealingstation.object|/shortdescription": {
-   "cs": "Avikanský léčitel mazlíčků",
+   "cs": "Avikanská léčebna mazlíčků",
    "en": "Avikan Pet Healer",
    "status": "draft"
   },
@@ -62341,7 +62341,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanpettether/avikanpettether.object|/akkimariDescription": {
-   "cs": "Poutko-mazlíček. Držet mazlíčky v lati.",
+   "cs": "Vodítko-mazlíček. Držet mazlíčky v lati.",
    "en": "Tether-pet. Keep pets in line.",
    "status": "draft"
   },
@@ -62396,7 +62396,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanpettether/avikanpettether.object|/humanDescription": {
-   "cs": "Pouto pro odchycené stvoření.",
+   "cs": "Vodítko pro odchycené stvoření.",
    "en": "A tether for a captured creature.",
    "status": "draft"
   },
@@ -62986,7 +62986,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/sandcrawleregg/sandcrawleregg.object|/avikanDescription": {
-   "cs": "Vejce sandcrawlera. Možná bych je měl vylíhnout a vychovat jako vlastní.",
+   "cs": "Vejce písečného lezce. Možná bych je měl vylíhnout a vychovat jako vlastní.",
    "en": "A sandcrawlers's egg. Perhaps I should hatch it and raise it as my own.",
    "status": "draft"
   },
@@ -63011,7 +63011,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/sandcrawleregg/sandcrawleregg.object|/drodenDescription": {
-   "cs": "Vejce sandcrawlera. Zacházejte s ním opatrně.",
+   "cs": "Vejce písečného lezce. Zacházejte s ním opatrně.",
    "en": "Sandcrawler egg. Please handle with care.",
    "status": "draft"
   },
@@ -63056,12 +63056,12 @@
    "status": "draft"
   },
   "/objects/avikan/misc/sandcrawleregg/sandcrawleregg.object|/shortdescription": {
-   "cs": "Vejce sandcrawlera",
+   "cs": "Vejce písečného lezce",
    "en": "Sandcrawler Egg",
    "status": "draft"
   },
   "/objects/avikan/misc/sandcrawleregg/sandcrawleregg.object|/trinkDescription": {
-   "cs": "Vejce sandcrawlera. Radši nezlobit rodiče.",
+   "cs": "Vejce písečného lezce. Radši nezlobit rodiče.",
    "en": "A sandcrawler egg. Better not anger the parent.",
    "status": "draft"
   },
@@ -63266,7 +63266,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/aegiDescription": {
-   "cs": "Tlusté protiexplozní dveře.",
+   "cs": "Tlusté pancéřové dveře.",
    "en": "A thick blast door.",
    "status": "draft"
   },
@@ -63276,17 +63276,17 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/apexDescription": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/avianDescription": {
-   "cs": "Lesklé protiexplozní dveře.",
+   "cs": "Lesklé pancéřové dveře.",
    "en": "A shiny blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/avikanDescription": {
-   "cs": "Tlusté protiexplozní dveře. Svému Terve dobře slouží.",
+   "cs": "Tlusté pancéřové dveře. Svému Terve dobře slouží.",
    "en": "A thick blast door. It serves its Terve well.",
    "status": "draft"
   },
@@ -63296,12 +63296,12 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/description": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/draunaarDescription": {
-   "cs": "Protiexplozní dveře. Vypadají, že vydrží cokoli.",
+   "cs": "Pancéřové dveře. Vypadají, že vydrží cokoli.",
    "en": "A blast door. It looks like it can withstand anything.",
    "status": "draft"
   },
@@ -63311,7 +63311,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/drodenDescription": {
-   "cs": "Protiexplozní dveře. Strukturální integrita: 98 procent.",
+   "cs": "Pancéřové dveře. Strukturální integrita: 98 procent.",
    "en": "Blast door. Structural integrity: 98 percent.",
    "status": "draft"
   },
@@ -63321,22 +63321,22 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/glitchDescription": {
-   "cs": "Pozorování. Protiexplozní dveře.",
+   "cs": "Pozorování. Pancéřové dveře.",
    "en": "Observation. A blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/humanDescription": {
-   "cs": "Těžké kovové protiexplozní dveře. Skvělé.",
+   "cs": "Těžké kovové pancéřové dveře. Skvělé.",
    "en": "A heavy metal blast door. Cool.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/hylotlDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/hymidDescription": {
-   "cs": "Tlusté protiexplozní dveře. Jen tak se neprorazí.",
+   "cs": "Tlusté pancéřové dveře. Jen tak se neprorazí.",
    "en": "A thick blast door. It won't be breached easily.",
    "status": "draft"
   },
@@ -63346,12 +63346,12 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/jorgasianDescription": {
-   "cs": "Protiexplozní dveře. Co asi leží za nimi?",
+   "cs": "Pancéřové dveře. Co asi leží za nimi?",
    "en": "A blast door. What might lie beyond it?",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/notixDescription": {
-   "cs": "Protiexplozní dveře avikanské konstrukce.",
+   "cs": "Pancéřové dveře avikanské konstrukce.",
    "en": "An Avikan-designed blast door.",
    "status": "draft"
   },
@@ -63361,7 +63361,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanblastdoor/avikanblastdoor.object|/trinkDescription": {
-   "cs": "Pevné protiexplozní dveře.",
+   "cs": "Pevné pancéřové dveře.",
    "en": "A strong blast door.",
    "status": "draft"
   },
@@ -65391,7 +65391,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanmodernchair/avikanmodernchair.object|/glitchDescription": {
-   "cs": "Věcně. Židle.",
+   "cs": "Konstatování. Židle.",
    "en": "Statement. A chair.",
    "status": "draft"
   },
@@ -65691,7 +65691,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanmoderntable/avikanmoderntable.object|/glitchDescription": {
-   "cs": "Věcně. Stůl.",
+   "cs": "Konstatování. Stůl.",
    "en": "Statement. A table.",
    "status": "draft"
   },
@@ -65791,7 +65791,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanmoderntable2/avikanmoderntable2.object|/glitchDescription": {
-   "cs": "Věcně. Stůl.",
+   "cs": "Konstatování. Stůl.",
    "en": "Statement. A table.",
    "status": "draft"
   },
@@ -66501,7 +66501,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanslimtable/avikanslimtable.object|/glitchDescription": {
-   "cs": "Věcně. Stůl.",
+   "cs": "Konstatování. Stůl.",
    "en": "Statement. A table.",
    "status": "draft"
   },
@@ -67341,12 +67341,12 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor-flipped.object|/apexDescription": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor-flipped.object|/avianDescription": {
-   "cs": "Lesklé protiexplozní dveře.",
+   "cs": "Lesklé pancéřové dveře.",
    "en": "A shiny blast door.",
    "status": "draft"
   },
@@ -67361,7 +67361,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor-flipped.object|/description": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
@@ -67386,17 +67386,17 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor-flipped.object|/glitchDescription": {
-   "cs": "Pozorování. Protiexplozní dveře.",
+   "cs": "Pozorování. Pancéřové dveře.",
    "en": "Observation. A blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor-flipped.object|/humanDescription": {
-   "cs": "Těžké kovové protiexplozní dveře. Skvělé.",
+   "cs": "Těžké kovové pancéřové dveře. Skvělé.",
    "en": "A heavy metal blast door. Cool.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor-flipped.object|/hylotlDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
@@ -67441,12 +67441,12 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor.object|/apexDescription": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor.object|/avianDescription": {
-   "cs": "Lesklé protiexplozní dveře.",
+   "cs": "Lesklé pancéřové dveře.",
    "en": "A shiny blast door.",
    "status": "draft"
   },
@@ -67461,7 +67461,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor.object|/description": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
@@ -67486,17 +67486,17 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor.object|/glitchDescription": {
-   "cs": "Pozorování. Protiexplozní dveře.",
+   "cs": "Pozorování. Pancéřové dveře.",
    "en": "Observation. A blast door.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor.object|/humanDescription": {
-   "cs": "Těžké kovové protiexplozní dveře. Skvělé.",
+   "cs": "Těžké kovové pancéřové dveře. Skvělé.",
    "en": "A heavy metal blast door. Cool.",
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanvaultdoor/avikanvaultdoor.object|/hylotlDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
@@ -67961,7 +67961,7 @@
    "status": "draft"
   },
   "/objects/avikan/modernobjects/avikanweaponrack/avikanweaponrack.object|/glitchDescription": {
-   "cs": "Věcně. Toto je druh nástěnného úložiště zbraní.",
+   "cs": "Konstatování. Toto je druh nástěnného úložiště zbraní.",
    "en": "Statement. This is a type of wall-mounted weapon storage.",
    "status": "draft"
   },
@@ -68011,12 +68011,12 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanautomateddoor/avikanautomateddoor.object|/description": {
-   "cs": "Automatické protiexplozní dveře.",
+   "cs": "Automatické pancéřové dveře.",
    "en": "An automated blast door.",
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanautomateddoor/avikanautomateddoor.object|/drodenDescription": {
-   "cs": "Detekovány automatické protiexplozní dveře.",
+   "cs": "Detekovány automatické pancéřové dveře.",
    "en": "Detected automated blast door.",
    "status": "draft"
   },
@@ -68046,7 +68046,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanautomateddoorlocked/avikanautomateddoorlocked.object|/description": {
-   "cs": "Protiexplozní dveře. Jsou zamčené.",
+   "cs": "Pancéřové dveře. Jsou zamčené.",
    "en": "A blast door. It's locked.",
    "status": "draft"
   },
@@ -68106,7 +68106,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanbackgrounddoor/avikanbackgrounddoor-wired.object|/description": {
-   "cs": "Protiexplozní dveře. Lze je propojit s jinými dveřmi na pozadí.",
+   "cs": "Pancéřové dveře. Lze je propojit s jinými dveřmi na pozadí.",
    "en": "A blast door. It can be linked to other background doors.",
    "status": "draft"
   },
@@ -68211,7 +68211,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanbackgrounddoor/avikanbackgrounddoor.object|/description": {
-   "cs": "Zavřené protiexplozní dveře.",
+   "cs": "Zavřené pancéřové dveře.",
    "en": "A closed blast door.",
    "status": "draft"
   },
@@ -69356,7 +69356,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikanoutpostdoor/avikanoutpostdoor.object|/description": {
-   "cs": "Pevné kovové protiexplozní dveře.",
+   "cs": "Pevné kovové pancéřové dveře.",
    "en": "A sturdy metal blast door.",
    "status": "draft"
   },
@@ -70956,7 +70956,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostmediumsheet1/avikanoutpostmediumsheet1.object|/glitchDescription": {
-   "cs": "Věcně. Toto je kožená plachta.",
+   "cs": "Konstatování. Toto je kožená plachta.",
    "en": "Statement. This is a leather sheet.",
    "status": "draft"
   },
@@ -70991,7 +70991,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostmediumsheet2/avikanoutpostmediumsheet2.object|/glitchDescription": {
-   "cs": "Věcně. Toto je kožená plachta.",
+   "cs": "Konstatování. Toto je kožená plachta.",
    "en": "Statement. This is a leather sheet.",
    "status": "draft"
   },
@@ -71216,7 +71216,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/leathersheets/avikanoutpostsmallsheet1/avikanoutpostsmallsheet1.object|/glitchDescription": {
-   "cs": "Věcně. Toto je kožená plachta.",
+   "cs": "Konstatování. Toto je kožená plachta.",
    "en": "Statement. This is a leather sheet.",
    "status": "draft"
   },
@@ -75606,7 +75606,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentparts/avikansidecanopy/avikansidecanopy.object|/glitchDescription": {
-   "cs": "Věcně. Přístřešek.",
+   "cs": "Konstatování. Přístřešek.",
    "en": "Statement. A canopy.",
    "status": "draft"
   },
@@ -75911,7 +75911,7 @@
    "status": "draft"
   },
   "/objects/avikan/tentparts/avikantallcanopy/avikantallcanopy.object|/glitchDescription": {
-   "cs": "Věcně. Přístřešek.",
+   "cs": "Konstatování. Přístřešek.",
    "en": "Statement. A canopy.",
    "status": "draft"
   },
@@ -77921,7 +77921,7 @@
    "status": "draft"
   },
   "/objects/avikan/wired/avikanlargeshipconsole/avikanlargeshipconsole.object|/glitchDescription": {
-   "cs": "Zaujatě. Tento řídicí systém neznám.",
+   "cs": "Se zájmem. Tento řídicí systém neznám.",
    "en": "Interested. This control system is unfamiliar to me.",
    "status": "draft"
   },
@@ -78691,7 +78691,7 @@
    "status": "draft"
   },
   "/objects/avikan/wired/avikanshipconsole/avikanshipconsole.object|/glitchDescription": {
-   "cs": "Zaujatě. Tento řídicí systém neznám.",
+   "cs": "Se zájmem. Tento řídicí systém neznám.",
    "en": "Interested. This control system is unfamiliar to me.",
    "status": "draft"
   },
@@ -80986,7 +80986,7 @@
    "status": "draft"
   },
   "/objects/centens/doors/centensblastdoor/centensblastdoor.object|/description": {
-   "cs": "Prastaré kovové protiexplozní dveře.",
+   "cs": "Prastaré kovové pancéřové dveře.",
    "en": "An ancient metal blast door.",
    "status": "draft"
   },
@@ -87606,7 +87606,7 @@
    "status": "draft"
   },
   "/objects/mission/theawiredtarget/theawiredtarget.object|/glitchDescription": {
-   "cs": "Zaujatě. Zdá se, že jde o cvičný terč, který by mohl být k něčemu připojen.",
+   "cs": "Se zájmem. Zdá se, že jde o cvičný terč, který by mohl být k něčemu připojen.",
    "en": "Interested. This appears to be a practice target, which could be connected to something.",
    "status": "draft"
   },
@@ -88296,7 +88296,7 @@
    "status": "draft"
   },
   "/objects/rimdweller/decorative/rimbackgrounddoor/rimbackgrounddoor-wired.object|/description": {
-   "cs": "Protiexplozní dveře. Lze je propojit s jinými dveřmi na pozadí.",
+   "cs": "Pancéřové dveře. Lze je propojit s jinými dveřmi na pozadí.",
    "en": "A blast door. It can be linked to other background doors.",
    "status": "draft"
   },
@@ -88401,7 +88401,7 @@
    "status": "draft"
   },
   "/objects/rimdweller/decorative/rimbackgrounddoor/rimbackgrounddoor.object|/description": {
-   "cs": "Zavřené protiexplozní dveře.",
+   "cs": "Zavřené pancéřové dveře.",
    "en": "A closed blast door.",
    "status": "draft"
   },
@@ -88686,7 +88686,7 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/aegiDescription": {
-   "cs": "Tlusté protiexplozní dveře.",
+   "cs": "Tlusté pancéřové dveře.",
    "en": "A thick blast door.",
    "status": "draft"
   },
@@ -88696,17 +88696,17 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/apexDescription": {
-   "cs": "Těžké protiexplozní dveře.",
+   "cs": "Těžké pancéřové dveře.",
    "en": "A heavy blast door.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/avianDescription": {
-   "cs": "Lesklé protiexplozní dveře.",
+   "cs": "Lesklé pancéřové dveře.",
    "en": "A shiny blast door.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/avikanDescription": {
-   "cs": "Mimozemské protiexplozní dveře.",
+   "cs": "Mimozemské pancéřové dveře.",
    "en": "An alien blast door.",
    "status": "draft"
   },
@@ -88716,12 +88716,12 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/description": {
-   "cs": "Vysoce odolné protiexplozní dveře.",
+   "cs": "Vysoce odolné pancéřové dveře.",
    "en": "A highly resistant blast door.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/draunaarDescription": {
-   "cs": "Protiexplozní dveře. Vypadají, že vydrží cokoli.",
+   "cs": "Pancéřové dveře. Vypadají, že vydrží cokoli.",
    "en": "A blast door. It looks like it can withstand anything.",
    "status": "draft"
   },
@@ -88731,7 +88731,7 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/drodenDescription": {
-   "cs": "Zjištěny protiexplozní dveře.",
+   "cs": "Zjištěny pancéřové dveře.",
    "en": "Blast door detected.",
    "status": "draft"
   },
@@ -88741,22 +88741,22 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/glitchDescription": {
-   "cs": "Pozorování. Protiexplozní dveře.",
+   "cs": "Pozorování. Pancéřové dveře.",
    "en": "Observation. A blast door.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/humanDescription": {
-   "cs": "Těžké kovové protiexplozní dveře. Skvělé.",
+   "cs": "Těžké kovové pancéřové dveře. Skvělé.",
    "en": "A heavy metal blast door. Cool.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/hylotlDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/hymidDescription": {
-   "cs": "Tlusté protiexplozní dveře. Jen tak se neprorazí.",
+   "cs": "Tlusté pancéřové dveře. Jen tak se neprorazí.",
    "en": "A thick blast door. It won't be breached easily.",
    "status": "draft"
   },
@@ -88766,17 +88766,17 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/jorgasianDescription": {
-   "cs": "Protiexplozní dveře. Co asi leží za nimi?",
+   "cs": "Pancéřové dveře. Co asi leží za nimi?",
    "en": "A blast door. What might lie beyond it?",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/notixDescription": {
-   "cs": "Protiexplozní dveře.",
+   "cs": "Pancéřové dveře.",
    "en": "A blast door.",
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/novakidDescription": {
-   "cs": "Kovové protiexplozní dveře.",
+   "cs": "Kovové pancéřové dveře.",
    "en": "A metal blast door.",
    "status": "draft"
   },
@@ -88786,7 +88786,7 @@
    "status": "draft"
   },
   "/objects/rimdweller/doors/rimblastdoor/rimblastdoor.object|/trinkDescription": {
-   "cs": "Pevné protiexplozní dveře.",
+   "cs": "Pevné pancéřové dveře.",
    "en": "A strong blast door.",
    "status": "draft"
   },
@@ -90226,7 +90226,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/aegiDescription": {
-   "cs": "Protiexplozní dveře vyrobené Akkimari. Překvapivě účinné.",
+   "cs": "Pancéřové dveře vyrobené Akkimari. Překvapivě účinné.",
    "en": "An Akkimari-made blast door. Surprisingly effective.",
    "status": "draft"
   },
@@ -90236,17 +90236,17 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/apexDescription": {
-   "cs": "Protiexplozní dveře. Vypadají odbytě, ale pevně.",
+   "cs": "Pancéřové dveře. Vypadají odbytě, ale pevně.",
    "en": "A blast door. It looks shoddy, yet sturdy.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/avianDescription": {
-   "cs": "Těžké protiexplozní dveře. Vypadají špatně udělané.",
+   "cs": "Těžké pancéřové dveře. Vypadají špatně udělané.",
    "en": "A heavy blast door. Looks poorly made.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/avikanDescription": {
-   "cs": "Vypadá to jako protiexplozní dveře zakryté šrotem.",
+   "cs": "Vypadá to jako pancéřové dveře zakryté šrotem.",
    "en": "It looks like a blast door covered in scrap.",
    "status": "draft"
   },
@@ -90256,7 +90256,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/description": {
-   "cs": "Protiexplozní dveře z pečlivě vybraného šrotu.",
+   "cs": "Pancéřové dveře z pečlivě vybraného šrotu.",
    "en": "A blast door made of selected scrap metal.",
    "status": "draft"
   },
@@ -90271,7 +90271,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/drodenDescription": {
-   "cs": "Zjištěny protiexplozní dveře.",
+   "cs": "Zjištěny pancéřové dveře.",
    "en": "Blast door detected.",
    "status": "draft"
   },
@@ -90281,22 +90281,22 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/glitchDescription": {
-   "cs": "Zvědavě. Proč jsou tyhle protiexplozní dveře pokryté pláty kovového šrotu?",
+   "cs": "Zvědavě. Proč jsou tyhle pancéřové dveře pokryté pláty kovového šrotu?",
    "en": "Curious. Why is this blast door covered in plates of scrap metal?",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/humanDescription": {
-   "cs": "Protiexplozní dveře z kovového šrotu. Překvapuje mě, jak jsou pevné.",
+   "cs": "Pancéřové dveře z kovového šrotu. Překvapuje mě, jak jsou pevné.",
    "en": "A scrap metal blast door. I'm surprised by how sturdy it is.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/hylotlDescription": {
-   "cs": "Hrubé protiexplozní dveře.",
+   "cs": "Hrubé pancéřové dveře.",
    "en": "A crude blast door.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/hymidDescription": {
-   "cs": "Těžko prorazitelné protiexplozní dveře. Vzhled klame, zdá se.",
+   "cs": "Těžko prorazitelné pancéřové dveře. Vzhled klame, zdá se.",
    "en": "A difficult to breach blast door. Looks can be deceiving, it seems.",
    "status": "draft"
   },
@@ -90311,12 +90311,12 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/notixDescription": {
-   "cs": "Protiexplozní dveře. Něco na nich působí divně.",
+   "cs": "Pancéřové dveře. Něco na nich působí divně.",
    "en": "A blast door. Something about it feels odd.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoor/akkimarishipdoor.object|/novakidDescription": {
-   "cs": "Nějaké protiexplozní dveře ze šrotu. No dobrá...",
+   "cs": "Nějaké pancéřové dveře ze šrotu. No dobrá...",
    "en": "Some kinda blast door made of scrap. Right...",
    "status": "draft"
   },
@@ -90331,7 +90331,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoorbroken/akkimarishipdoorbroken.object|/aegiDescription": {
-   "cs": "Protiexplozní dveře. Jsou jediné, co mě dělí od vesmíru...",
+   "cs": "Pancéřové dveře. Jsou jediné, co mě dělí od vesmíru...",
    "en": "A blast door. It is all that stands between me and outer space...",
    "status": "draft"
   },
@@ -90341,12 +90341,12 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoorbroken/akkimarishipdoorbroken.object|/apexDescription": {
-   "cs": "Protiexplozní dveře. Kdyby se teď otevřely, asi bych byl mrtvý.",
+   "cs": "Pancéřové dveře. Kdyby se teď otevřely, asi bych byl mrtvý.",
    "en": "A blast door. If it would open now, I'd probably be dead.",
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoorbroken/akkimarishipdoorbroken.object|/avianDescription": {
-   "cs": "Pevné protiexplozní dveře. Dobře, že jsou zamčené.",
+   "cs": "Pevné pancéřové dveře. Dobře, že jsou zamčené.",
    "en": "A strong blast door. Good thing it is locked.",
    "status": "draft"
   },
@@ -90366,7 +90366,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoorbroken/akkimarishipdoorbroken.object|/draunaarDescription": {
-   "cs": "Průlom těchto protiexplozních dveří by byl katastrofou.",
+   "cs": "Průlom těchto pancéřových dveří by byl katastrofou.",
    "en": "A breach of this blast door would be disastrous.",
    "status": "draft"
   },
@@ -90386,7 +90386,7 @@
    "status": "draft"
   },
   "/objects/ship/akkimari/akkimarishipdoorbroken/akkimarishipdoorbroken.object|/glitchDescription": {
-   "cs": "S úlevou. Tyhle protiexplozní dveře se neotevřou, dokud se nákladní prostor nezbaví tlaku.",
+   "cs": "S úlevou. Tyhle pancéřové dveře se neotevřou, dokud se nákladní prostor nezbaví tlaku.",
    "en": "Relief. This blast door won't open without prior decompression of the cargo hold.",
    "status": "draft"
   },
@@ -91626,7 +91626,7 @@
    "status": "draft"
   },
   "/objects/ship/avikan/avikanshipdoor/avikanshipdoor.object|/draunaarDescription": {
-   "cs": "Kovové dveře. Nejsou to protiexplozní dveře, ale i tak jsou velmi pevné.",
+   "cs": "Kovové dveře. Nejsou to pancéřové dveře, ale i tak jsou velmi pevné.",
    "en": "A metal door. Not quite a blast door, but still very strong.",
    "status": "draft"
   },
@@ -93931,7 +93931,7 @@
    "status": "draft"
   },
   "/objects/ship/trink/trinkshipdoor/trinkshipdoor.object|/draunaarDescription": {
-   "cs": "Kovové dveře. Nejsou to protiexplozní dveře, ale i tak jsou velmi pevné.",
+   "cs": "Kovové dveře. Nejsou to pancéřové dveře, ale i tak jsou velmi pevné.",
    "en": "A metal door. Not quite a blast door, but still very strong.",
    "status": "draft"
   },
@@ -95756,7 +95756,7 @@
    "status": "draft"
   },
   "/objects/space/dockingfield/thea-diagonaldockingfield-topblocked.object|/glitchDescription": {
-   "cs": "Poučeně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
+   "cs": "Informovaně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
    "en": "Informed. This field is a special energy type meant to contain atmosphere and artificial gravity.",
    "status": "draft"
   },
@@ -95861,7 +95861,7 @@
    "status": "draft"
   },
   "/objects/space/dockingfield/thea-diagonaldockingfield.object|/glitchDescription": {
-   "cs": "Poučeně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
+   "cs": "Informovaně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
    "en": "Informed. This field is a special energy type meant to contain atmosphere and artificial gravity.",
    "status": "draft"
   },
@@ -95966,7 +95966,7 @@
    "status": "draft"
   },
   "/objects/space/dockingfield/thea-dockingfield.object|/glitchDescription": {
-   "cs": "Poučeně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
+   "cs": "Informovaně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
    "en": "Informed. This field is a special energy type meant to contain atmosphere and artificial gravity.",
    "status": "draft"
   },
@@ -96071,7 +96071,7 @@
    "status": "draft"
   },
   "/objects/space/dockingfield/thea-dockingfieldsmall.object|/glitchDescription": {
-   "cs": "Poučeně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
+   "cs": "Informovaně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
    "en": "Informed. This field is a special energy type meant to contain atmosphere and artificial gravity.",
    "status": "draft"
   },
@@ -99101,7 +99101,7 @@
    "status": "draft"
   },
   "/objects/trink/decorative/trinkhangingwires/trinkhangingwires.object|/floranDescription": {
-   "cs": "Floran nedotýkat se drátůsss. Floran ssschytrý.",
+   "cs": "Floran se nedotýká drátůsss. Floran ssschytrý.",
    "en": "Floran not touch wiresss. Floran ssmart.",
    "status": "draft"
   },
@@ -99206,7 +99206,7 @@
    "status": "draft"
   },
   "/objects/trink/decorative/trinkhangingwires2/trinkhangingwires2.object|/floranDescription": {
-   "cs": "Floran nedotýkat se drátůsss. Floran ssschytrý.",
+   "cs": "Floran se nedotýká drátůsss. Floran ssschytrý.",
    "en": "Floran not touch wiresss. Floran ssmart.",
    "status": "draft"
   },
@@ -99311,7 +99311,7 @@
    "status": "draft"
   },
   "/objects/trink/decorative/trinkhangingwires3/trinkhangingwires3.object|/floranDescription": {
-   "cs": "Floran nedotýkat se drátůsss. Floran ssschytrý.",
+   "cs": "Floran se nedotýká drátůsss. Floran ssschytrý.",
    "en": "Floran not touch wiresss. Floran ssmart.",
    "status": "draft"
   },
@@ -100421,7 +100421,7 @@
    "status": "draft"
   },
   "/objects/trink/decorative/trinkserver/trinkserver.object|/glitchDescription": {
-   "cs": "Zaujatě. Tento serverový rack musí zpracovávat neuvěřitelné množství dat.",
+   "cs": "Se zájmem. Tento serverový rack musí zpracovávat neuvěřitelné množství dat.",
    "en": "Interested. This server rack must process incredible amounts of data.",
    "status": "draft"
   },
@@ -100771,7 +100771,7 @@
    "status": "draft"
   },
   "/objects/trink/doors/trinkslopeddoor/trinkslopeddoor.object|/draunaarDescription": {
-   "cs": "Šikmé kovové dveře. Nejsou to protiexplozní dveře, ale i tak jsou velmi pevné.",
+   "cs": "Šikmé kovové dveře. Nejsou to pancéřové dveře, ale i tak jsou velmi pevné.",
    "en": "A sloped metal door. Not quite a blast door, but still very strong.",
    "status": "draft"
   },
@@ -102341,7 +102341,7 @@
    "status": "draft"
   },
   "/objects/trink/wired/trinkconsole/trinkconsole.object|/glitchDescription": {
-   "cs": "Zaujatě. Tento řídicí systém neznám.",
+   "cs": "Se zájmem. Tento řídicí systém neznám.",
    "en": "Interested. This control system is unfamiliar to me.",
    "status": "draft"
   },
@@ -102441,7 +102441,7 @@
    "status": "draft"
   },
   "/objects/trink/wired/trinklargeconsole/trinklargeconsole.object|/glitchDescription": {
-   "cs": "Zaujatě. Tento řídicí systém neznám.",
+   "cs": "Se zájmem. Tento řídicí systém neznám.",
    "en": "Interested. This control system is unfamiliar to me.",
    "status": "draft"
   },
@@ -102961,7 +102961,7 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/allianceattachmentsunlock2.questtemplate|/text": {
-   "cs": "Mám pro tebe v zásobě další nástavce na zbraně, pokud zvládneš můj další úkol. Chci, abys ^green;našel a zabil ^orange;5 Sandspitterů^reset;, ale nebude to snadné! ^green;Ty velké bestie podobné červům najdeš na pouštních světech ^reset;- dej pozor na písek, který na tebe plivou!",
+   "cs": "Mám pro tebe v zásobě další nástavce na zbraně, pokud zvládneš můj další úkol. Chci, abys ^green;našel a zabil ^orange;5 písečných plivačů^reset;, ale nebude to snadné! ^green;Ty velké bestie podobné červům najdeš na pouštních světech ^reset;- dej pozor na písek, který na tebe plivou!",
    "en": "I've got some more weapon attachments in store for you, if you can beat my next challenge. I want you to ^green;find and kill ^orange;5 Sandspitters^reset;, but it won't be easy! ^green;You can find the large worm-like beasts on desert worlds ^reset;- watch out for the sand they spit at you!",
    "status": "draft"
   },
@@ -103171,7 +103171,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikancrafting.questtemplate|/text": {
-   "cs": "Chtěl bys zjistit víc o avikanských výrobních technikách? ^green;Sežeň zvláštní materiály z ^orange;Sandspittera^green;, ^orange;Sandcrawlera^green;, ^orange;roje Stingwingů^green; a ^orange;Valahra^white; a dám ti ^orange;Průvodce avikanskou výrobou^white; a ^orange;zvláštní plán ^white;zbraně, na které pracuji.",
+   "cs": "Chtěl bys zjistit víc o avikanských výrobních technikách? ^green;Sežeň zvláštní materiály z ^orange;písečného plivače^green;, ^orange;písečného lezce^green;, ^orange;roje Stingwingů^green; a ^orange;Valahra^white; a dám ti ^orange;Průvodce avikanskou výrobou^white; a ^orange;zvláštní plán ^white;zbraně, na které pracuji.",
    "en": "How would you like to learn more about Avikan crafting techniques? ^green;Gather special materials from a ^orange;Sandspitter^green;, ^orange;Sandcrawler^green;, ^orange;Stingwing Swarm^green;, and a ^orange;Valahr^white;, and I will give you an ^orange;Avikan Crafting Guide^white;, plus a ^orange;special blueprint ^white;for a weapon I'm working on.",
    "status": "draft"
   },
@@ -103526,7 +103526,7 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanstarfarer.questtemplate|/text": {
-   "cs": "Pomohl bys kolegovi Hvězdoplavci, příteli? Potřebuji ^orange;vak písečného plivače ^white;a ^orange;zub písečného lezce ^white;pro jeden svůj malý pokus, ale uvízl jsem tady, dokud mi neopraví loď... Kdybys ^green;ulovil Sandspittera a Sandcrawlera na pouštní planetě^white;, byl bych ti velmi vděčný!",
+   "cs": "Pomohl bys kolegovi Hvězdoplavci, příteli? Potřebuji ^orange;vak písečného plivače ^white;a ^orange;zub písečného lezce ^white;pro jeden svůj malý pokus, ale uvízl jsem tady, dokud mi neopraví loď... Kdybys ^green;ulovil písečného plivače a písečného lezce na pouštní planetě^white;, byl bych ti velmi vděčný!",
    "en": "Would you help out a fellow Starfarer, friend? I'm in need of a ^orange;Sandspitter's Sack ^white;and a ^orange;Sandcrawler's Tooth ^white;for a little experiment of mine, but I am stuck here while my ship is being repaired... If you could ^green;hunt down a Sandspitter and a Sandcrawler on a desert planet^white;, I would be most grateful!",
    "status": "draft"
   },
@@ -103546,12 +103546,12 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/crawlerdunebun.questtemplate|/text": {
-   "cs": "V hlubokých pouštích musíme být s jídlem vynalézaví. Potřebuji ještě pár vzorků, než bude můj nový recept na ^orange;Crawler Dunebun ^reset;hotový... ^green;Mohl bys chytit ^orange;Sandcrawlera^reset; a přinést mi data? Pomůže mi to recept dokončit!",
+   "cs": "V hlubokých pouštích musíme být s jídlem vynalézaví. Potřebuji ještě pár vzorků, než bude můj nový recept na ^orange;Crawler Dunebun ^reset;hotový... ^green;Mohl bys chytit ^orange;písečného lezce^reset; a přinést mi data? Pomůže mi to recept dokončit!",
    "en": "In the deep deserts, we have to be creative with our food. I need a few more samples before my new ^orange;Crawler Dunebun ^reset;recipe is ready... ^green;Could you go and capture a ^orange;Sandcrawler^reset;, then return the data to me? That'll help me finish the recipe!",
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/crawlerdunebun.questtemplate|/title": {
-   "cs": "^orange;Radost Sandcrawlera",
+   "cs": "^orange;Radost písečného lezce",
    "en": "^orange;Sandcrawler's Delight",
    "status": "draft"
   },
@@ -103771,7 +103771,7 @@
    "status": "draft"
   },
   "/quests/events/landingfestival/landingpresentrecovery.questtemplate|/scriptConfig/turnInDescription": {
-   "cs": "Vrať se ke ^orange;Stopaři ^reset;do ^orange;Slavnostní síně^reset;",
+   "cs": "Vrať se ke ^orange;Stezkaři ^reset;do ^orange;Slavnostní síně^reset;",
    "en": "Return to ^orange;the Pathfinder ^reset;in the ^orange;Festival Hall^reset;",
    "status": "draft"
   },
@@ -105816,7 +105816,7 @@
    "status": "draft"
   },
   "/stats/effects/strongelectrified/strongelectrified.statuseffect|/label": {
-   "cs": "Zelektrizování",
+   "cs": "Elektrizace",
    "en": "Electrified",
    "status": "draft"
   },
@@ -106711,7 +106711,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/alliancegroundpanel.material|/glitchDescription": {
-   "cs": "Poučeně. Takové panely často slouží jako podlahové desky.",
+   "cs": "Informovaně. Takové panely často slouží jako podlahové desky.",
    "en": "Informed. Such panels often serves as floorboards.",
    "status": "draft"
   },
@@ -107026,7 +107026,7 @@
    "status": "draft"
   },
   "/tiles/materials/alliance/allianceslopedglass.material|/glitchDescription": {
-   "cs": "Uznale. Tento plast vypadá přesně jako sklo.",
+   "cs": "Ohromeně. Tento plast vypadá přesně jako sklo.",
    "en": "Impressed. This plastic looks exactly like glass.",
    "status": "draft"
   },
@@ -107616,7 +107616,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanfabrictentpole.material|/glitchDescription": {
-   "cs": "Pozorně. Kovová stanová tyč.",
+   "cs": "Pozorování. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -107896,7 +107896,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpanel.material|/glitchDescription": {
-   "cs": "Poučeně. Tento kovový panel je dutý, takže je ideální jako izolace.",
+   "cs": "Informovaně. Tento kovový panel je dutý, takže je ideální jako izolace.",
    "en": "Informed. This metal panel is hollow, making it perfect for insulation.",
    "status": "draft"
   },
@@ -107931,7 +107931,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanplating.material|/glitchDescription": {
-   "cs": "Pozorně. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
+   "cs": "Pozorování. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
    "en": "Observation. Thick and heavy plating. Very reliable protection.",
    "status": "draft"
   },
@@ -107966,7 +107966,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel.material|/glitchDescription": {
-   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -108001,7 +108001,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpowerpanel2.material|/glitchDescription": {
-   "cs": "Pozorně. Energie proudí kabely ukrytými uvnitř těchto panelů.",
+   "cs": "Pozorování. Energie proudí kabely ukrytými uvnitř těchto panelů.",
    "en": "Observation. Power runs through the cables hidden inside these panels.",
    "status": "draft"
   },
@@ -108071,7 +108071,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanpurplefabrictentpole.material|/glitchDescription": {
-   "cs": "Pozorně. Kovová stanová tyč.",
+   "cs": "Pozorování. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -108106,7 +108106,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshipfloor.material|/glitchDescription": {
-   "cs": "Poučeně. Takové panely se často používají jako podlahy na palubách kosmických lodí.",
+   "cs": "Informovaně. Takové panely se často používají jako podlahy na palubách kosmických lodí.",
    "en": "Informed. Such panels are often used as floors onboard spaceships.",
    "status": "draft"
   },
@@ -108141,7 +108141,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshippanel.material|/glitchDescription": {
-   "cs": "Poučeně. Tento kovový panel je dutý, takže je ideální jako izolace.",
+   "cs": "Informovaně. Tento kovový panel je dutý, takže je ideální jako izolace.",
    "en": "Informed. This metal panel is hollow, making it perfect for insulation.",
    "status": "draft"
   },
@@ -108176,7 +108176,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanshipwall.material|/glitchDescription": {
-   "cs": "Pozorně. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
+   "cs": "Pozorování. Tlusté a těžké pláty. Velmi spolehlivá ochrana.",
    "en": "Observation. Thick and heavy plating. Very reliable protection.",
    "status": "draft"
   },
@@ -108211,7 +108211,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikanslopedglass.material|/glitchDescription": {
-   "cs": "Uznale. Toto sklo je dost pevné pro použití na kosmických lodích.",
+   "cs": "Ohromeně. Toto sklo je dost pevné pro použití na kosmických lodích.",
    "en": "Impressed. This glass is strong enough for use on spaceships.",
    "status": "draft"
   },
@@ -108386,7 +108386,7 @@
    "status": "draft"
   },
   "/tiles/materials/avikan/avikantentpole.material|/glitchDescription": {
-   "cs": "Pozorně. Kovová stanová tyč.",
+   "cs": "Pozorování. Kovová stanová tyč.",
    "en": "Observation. A metal tent pole.",
    "status": "draft"
   },
@@ -108596,7 +108596,7 @@
    "status": "draft"
   },
   "/tiles/materials/centens/centensreinforcement.material|/glitchDescription": {
-   "cs": "Pozorně. Tento kov se často nachází uvnitř prastarých kovových staveb.",
+   "cs": "Pozorování. Tento kov se často nachází uvnitř prastarých kovových staveb.",
    "en": "Observation. This metal is often found inside ancient metallic structures.",
    "status": "draft"
   },
@@ -108806,7 +108806,7 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipebottom.material|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108841,7 +108841,7 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipeleft.material|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108876,7 +108876,7 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpiperight.material|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -108911,7 +108911,7 @@
    "status": "draft"
   },
   "/tiles/materials/generic/avikanthickpipetop.material|/glitchDescription": {
-   "cs": "Pozorně. Do takové roury by se toho vešlo hodně.",
+   "cs": "Pozorování. Do takové roury by se toho vešlo hodně.",
    "en": "Observation. A lot could fit inside such a pipe.",
    "status": "draft"
   },
@@ -109246,7 +109246,7 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkpipe.material|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -109281,7 +109281,7 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkpipehollow.material|/glitchDescription": {
-   "cs": "Věcně. Roura.",
+   "cs": "Konstatování. Roura.",
    "en": "Statement. A pipe.",
    "status": "draft"
   },
@@ -109346,7 +109346,7 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinkslopedglass.material|/glitchDescription": {
-   "cs": "Uznale. Toto sklo je dost pevné pro použití na kosmických lodích.",
+   "cs": "Ohromeně. Toto sklo je dost pevné pro použití na kosmických lodích.",
    "en": "Impressed. This glass is strong enough for use on spaceships.",
    "status": "draft"
   },
@@ -109451,7 +109451,7 @@
    "status": "draft"
   },
   "/tiles/materials/trink/trinksupportpanel.material|/glitchDescription": {
-   "cs": "Uznale. Tento kovový nosník unese hodně váhy.",
+   "cs": "Ohromeně. Tento kovový nosník unese hodně váhy.",
    "en": "Impressed. This metal beam can hold a lot of weight.",
    "status": "draft"
   },
@@ -109731,7 +109731,7 @@
    "status": "draft"
   },
   "/tiles/platforms/avikanplatform.material|/glitchDescription": {
-   "cs": "Poučeně. Barva této plošiny usnadňuje ukrytí v poušti.",
+   "cs": "Informovaně. Barva této plošiny usnadňuje ukrytí v poušti.",
    "en": "Informed. The colour of this platform makes it easy to hide in the desert.",
    "status": "draft"
   },
@@ -109941,7 +109941,7 @@
    "status": "draft"
   },
   "/tiles/platforms/theagreenscreenplatform.material|/glitchDescription": {
-   "cs": "Poučeně. Tento obsah není v tomto modu běžně dostupný.",
+   "cs": "Informovaně. Tento obsah není v tomto modu běžně dostupný.",
    "en": "Informed. This content isn't generally available in this mod.",
    "status": "draft"
   },
@@ -109976,7 +109976,7 @@
    "status": "draft"
   },
   "/tiles/platforms/trinkplatform.material|/glitchDescription": {
-   "cs": "Zaujatě. Touto plošinou vede mnoho kabelů.",
+   "cs": "Se zájmem. Touto plošinou vede mnoho kabelů.",
    "en": "Interested. There are many cables running through this platform.",
    "status": "draft"
   },
