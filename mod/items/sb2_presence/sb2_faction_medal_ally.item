@@ -6,6 +6,6 @@
   "category" : "other",
   "itemTags" : [ "sb2_faction_medal" ],
   "inventoryIcon" : "sb2_medals.png:ally",
-  "shortdescription" : "SB2 Alliance Medal",
+  "shortdescription" : "Alliance Medal",
   "description" : "Awarded to the allies of a faction."
 }

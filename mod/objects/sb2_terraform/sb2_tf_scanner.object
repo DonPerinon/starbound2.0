@@ -6,7 +6,7 @@
   "price" : 900,
   "printable" : false,
   "description" : "Surveys this planet for terraforming: hazards, liquids, what a project would change and cost. Reads only.",
-  "shortdescription" : "SB2 Planet Scanner",
+  "shortdescription" : "Planet Scanner",
   "race" : "generic",
   "objectType" : "object",
   "health" : 2.0,

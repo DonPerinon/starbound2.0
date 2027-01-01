@@ -8,7 +8,7 @@
   "price": 300,
   "printable": false,
   "description": "Holds 1000 units of one fluid. Keeps its content when picked up.",
-  "shortdescription": "SB2 Fluid Tank",
+  "shortdescription": "Fluid Tank",
   "race": "generic",
   "objectType": "object",
   "health": 2.0,

@@ -6,6 +6,6 @@
   "category" : "other",
   "itemTags" : [ "sb2_trade_license" ],
   "inventoryIcon" : "sb2_documents.png:license",
-  "shortdescription" : "SB2 Trade Licence",
+  "shortdescription" : "Trade Licence",
   "description" : "A faction trade licence. Customs of the issuing faction inspect its holder less often."
 }

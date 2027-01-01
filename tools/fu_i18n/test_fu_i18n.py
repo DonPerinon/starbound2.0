@@ -230,6 +230,13 @@ def check_two_tables(tmp):
     out = run(os.path.join(HERE, "extract_strings.py"), van_root, table, "--skip-files-in", fu_root)
     keys = set(json.load(open(table, encoding="utf-8"))["entries"])
     assert keys == {"/items/b.item|/shortdescription"}, keys
+    # skip-ext: our mod's table takes item and object names, not pane .config files
+    os.makedirs(os.path.join(van_root, "interface"))
+    json.dump({"title": "Pane"}, open(os.path.join(van_root, "interface", "p.config"), "w"))
+    table = os.path.join(tmp, "own_table.json")
+    run(os.path.join(HERE, "extract_strings.py"), van_root, table, "--skip-ext", ".config")
+    keys = set(json.load(open(table, encoding="utf-8"))["entries"])
+    assert keys == {"/items/a.item|/shortdescription", "/items/b.item|/shortdescription"}, keys
 
 
 def check_table_mode(tmp):

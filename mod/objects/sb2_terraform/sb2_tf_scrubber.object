@@ -8,7 +8,7 @@
   "price": 5000,
   "printable": false,
   "description": "Removes poison and radiation for a terraforming project. Feed it filter material. 400 W.",
-  "shortdescription": "SB2 Atmosphere Scrubber",
+  "shortdescription": "Atmosphere Scrubber",
   "race": "generic",
   "objectType": "container",
   "health": 3.0,
