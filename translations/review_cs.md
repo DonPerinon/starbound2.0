@@ -172,3 +172,17 @@ Otvorené voľby z korektúry `description` v `items/active` a `items/armors`, p
 | 44 | Kevinov denník (dlhé vs krátke stránky) | dva rôzne preklady toho istého textu | zjednotiť podľa krátkych stránok |
 | 45 | `<unknown>` v precursorskom kódexe | `<unknown>` aj `<neznámé>` | **<neznámé>** (pozor, nástroj to berie ako značku) |
 | 46 | Brine Star / Letheia Facility / Penguin Highway (predpony názvov kódexu) | po anglicky | preložiť, ak sa preložia názvy dungeonov |
+
+## Korektúra popisov ostatných objektov FU (2027-01-01)
+
+Otvorené voľby z korektúry `description` / `*Description` priečinkov `minibiome`, `avaligeneric`,
+`unsmashable`, `peglaci`, `mantizi`, `mantizi2`, `skath`, `nightar`, `elduukhar`, `generic` a `farmables`:
+
+| # | EN | Teraz | Voľba / návrh |
+|---|---|---|---|
+| 47 | Capture pod | „chytací modul“ v popise, „zajímací modul“ v UI | **zajímací modul** |
+| 48 | Jar (hlinené nádoby a urny) | „nádoba“ v popisoch, „sklenice“ v názvoch a podľa glosára | nechať „nádoba“ pre hlinu a urny, doplniť do glosára |
+| 49 | Mantizi (prídavné meno) | „mantizijský“ (zjednotené v tejto dávke) | nechať a doplniť do glosára |
+| 50 | Nightars (množné číslo) | „Nightaři“ aj „Nightarové“ | jeden tvar |
+| 51 | Seekers (prapor Skathov) | „Hledači“ (ako Seeker z Arcany) | nechať / „Seekers“ |
+| 52 | Glitch prefix bez prirodzeného príslovkového tvaru (Analysis, Statement, Observation) | „Analyticky.“, „Věcně.“, „Pozorně.“ | nechať; v iných častiach tabuliek ešte môžu byť podstatné mená |
