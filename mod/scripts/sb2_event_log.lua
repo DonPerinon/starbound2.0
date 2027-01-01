@@ -44,7 +44,8 @@ local MAX_CAUSES = 3
 local MAX_SUBJECTS = 4
 
 local SIMPLE_KINDS = { faction = true, station = true, system = true, item = true, player = true,
-  text = true, number = true, percent = true, day = true }
+  text = true, number = true, percent = true, day = true,
+  sector_title = true }  -- spec titulu sektora (sb2_sector_view.titleText)
 local SUBJECT_PREFIX = { station = "st:", faction = "fac:", system = "sys:", player = "pl:" }
 
 -- Internal
@@ -193,6 +194,13 @@ function sb2_event_log.formatArgs(types, record, resolvers)
     elseif base == "lang" then
       local key = kind.prefix .. "." .. tostring(v)
       text = resolvers.lang and resolvers.lang(key) or tostring(v)
+    elseif base == "sector_title" and resolvers.lang then
+      local function T(key, a)
+        local s = resolvers.lang(key)
+        if a ~= nil then return string.format(s, a) end
+        return s
+      end
+      text = sb2_load("sb2_sector_view").titleText(v, T)
     elseif resolvers[base] ~= nil then
       text = resolvers[base](v)
     else

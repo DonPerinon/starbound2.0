@@ -175,7 +175,7 @@ for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "s
   "sb2_contract_panel",
   "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel",
   "sb2_storage", "sb2_migrations", "sb2_station", "sb2_pricing", "sb2_market_state", "sb2_trade_flow", "sb2_economy_day",
-  "sb2_almanac_panel", "sb2_budget" }) do
+  "sb2_almanac_panel", "sb2_budget", "sb2_sectors", "sb2_sector_view", "sb2_sector_watch", "sb2_sector_panel" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end

@@ -148,7 +148,10 @@ function sb2_mirror.collect(universe, faction, event_log, extra)
     for i = 1, #tail do e["l/" .. tail[i].n] = sb2_util.deepCopy(tail[i]) end
     e["lm"] = event_log:mirrorMeta()
   end
-  for k, v in pairs(extra or {}) do e[k] = v end  -- zmluvy `k/<id>` (sb2_contract_view.mirrorEntries)
+  for k, v in pairs(extra or {}) do
+    if k == "m.sg" then e["m"].sg = v  -- geometria sektorov je pole meta (named-sectors.md 11.4)
+    else e[k] = v end                  -- zmluvy `k/<id>` (sb2_contract_view.mirrorEntries)
+  end
   return e
 end
 

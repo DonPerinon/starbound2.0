@@ -510,6 +510,28 @@ stanicu a otvor (E).
 
 **Pošli:** screenshot záložky Rozkazy s náhľadom šancí a záložky Hlášení.
 
+## 26. Pomenované sektory S0/S1: mená, rádio, záložka Sektor [save] (20 min)
+
+Galaktické sektory (`docs/named-sectors.md` Status). Iba na fork builde s universe hostom. Body 7 a 10 potrebujú
+druhého hráča / reštart servera.
+
+1. Na lodi `/sb2 sectors` → „Sektor sc_…: <meno> (kultúra …)“ a titul. Po skoku do susedného systému v tom istom
+   sektore rovnaký kľúč, po dlhšom skoku iný. Log `[SB2_SECTORS] running, … cell 80`.
+2. Pri prvom vstupe do sektora rádio „Nový sektor: … · <titul>“ od Navigačného počítača; po návrate do 20 min žiadne,
+   po 20 min krátke. Vypínač **Rádio sektorov** v Denníku (dole) správy vypne a zapne.
+3. Denník: „Objavený sektor … (<hráč>)“; druhý člen skupinky v tom istom sektore už neobjavuje. Log
+   `sector sc_… (<meno>) discovered on day N by <hráč>`.
+4. Terminál → záložka **Sektor**: titul, vlastník a podiely, stanice, riziko s dôvodmi, trh, tovar, susedia. Po
+   „Ďalší deň“ s blokádou z dema stúpne nebezpečenstvo a riadok ukáže blokádu. Skontroluj, že 7 záložiek a tlačidlo
+   Obnoviť sa neprekrývajú (cs aj en).
+5. Mapa galaxie: prvý SB2 riadok tooltipu systému je sektor („<meno> · <titul>“ alebo „neprebádaný“). Hranice na
+   mape ešte nie sú (S2).
+6. Co-op: rovnaké mená u oboch, rádio každému v jeho jazyku, po „Ďalší deň“ titul u oboch do 10 s.
+7. Po večere hrania `/sb2 sectors stats` → odpíš / screenshot (stanice na sektor, vzdialenosti).
+8. Reštart servera: rovnaké mená, vlastníci a tituly.
+
+**Pošli:** screenshot záložky Sektor, tooltipu na mape a výstupu `/sb2 sectors stats`.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
@@ -520,7 +542,7 @@ Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). 
 
 ## Vyhodnotenie
 
-`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–24 stav z logu forku:
+`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–26 stav z logu forku:
 **PASS** (všetky kontrolné riadky bloku sú v logu, žiadna chyba), **FAIL** (riadok chyby bloku), **PARTIAL**
 (blok bežal, chýbajú riadky, vypíše ktoré), **NOT RUN** (žiadna stopa), **MANUAL** (log blok nevie rozhodnúť,
 kontroluje iba chybové riadky: 3, 8, 9, 10, 13, 16, 17, 21). Aj PASS pri blokoch s obrazovkou znamená iba
