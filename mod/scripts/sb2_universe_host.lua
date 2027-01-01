@@ -845,6 +845,8 @@ function UniverseHost:assaultTick()
   local core, h = self.core, self.assault
   local ok, err = pcall(h.tick, h, core.universe, core.faction, core:day(), self.env.clock())
   if not ok then _log(self, "[SB2_UNIVERSE] error: station assault tick failed: " .. tostring(err), "error") end
+  -- necinny tick = dve porovnania; mocnost a reputacia sa ukladaju iba, ked utok nieco zmenil
+  if not h.dirty and not h.changed then return end
   local saved = h:save()
   if self.power ~= nil and self.power:save() then saved = true end
   if self.reputation ~= nil and self.reputation:save(core:day()) then saved = true end

@@ -160,10 +160,11 @@ local function _stationName(rec, sid) return _short(rec and rec.display_name or 
 
 local function _seed(universe) return universe.world_seed or universe.universe_id or "sb2" end
 
--- Internal: stanica z argumentov (world_id -> id ako agent stanice)
+-- Internal: stanica z argumentov. world_id ma prednost (id ako agent stanice), aby sa utok nedal namierit na inu
+-- stanicu, nez na ktorej svete hrac stoji; station_id iba bez sveta (posadka, stav).
 local function _sidFrom(args)
-  if type(args.station_id) == "string" and args.station_id ~= "" then return sb2_station.sanitize(args.station_id) end
   if type(args.world_id) == "string" and args.world_id ~= "" then return sb2_station.resolveStationId(nil, args.world_id) end
+  if type(args.station_id) == "string" and args.station_id ~= "" then return sb2_station.sanitize(args.station_id) end
   return nil
 end
 

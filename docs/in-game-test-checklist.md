@@ -432,7 +432,8 @@ a robí zálohu sveta (`…_asl_as_N….world` vedľa sveta). Potrebuje firmu (b
    `/sb2 assault hold 30` → „Hotovo: hold 30 s (test mode)“ (držanie bodu 30 s).
 2. Terminál → tlačidlo **Útok** (vpravo hore vedľa **Firma**). Prvé otvorenie: „Bojiště: probíhá průzkum, za chvíli
    stiskni Obnovit“; o 1–5 s **Obnovit**. **Má byť:** riadok „Bojiště: přímo stanice, řídicí bod u terminálu“,
-   riadky P1–P11 so `[OK]` (P11 `[!] … útok vyhlásí válku`, ak nie ste vo vojne), „Obrana D … = tier stanice …“,
+   riadok `[OK] P1 P2 … P10` (nesplnená podmienka má vlastný riadok `[X] Pn …: dôvod`) a `[!] P11 … útok vyhlásí válku`
+   (ak nie ste vo vojne), „Obrana D … = tier stanice …“,
    „Boj: N vln …“, „Cena: …“, „Výhra/Prohra/Ústup: …“, „Pokojná cesta: asi N dní …“. Log
    `[SB2_ASSAULT] field survey of <stanica>: verdict station`. Screenshot karty.
 3. **+** dvakrát (2 žoldnieri), **Zaútočit**. Ak karta ukazuje vojnu: tlačidlo sa zmení na **Vyhlásit válku!**,
