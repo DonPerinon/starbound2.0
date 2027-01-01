@@ -16,6 +16,7 @@ local function sb2_load(name)
 end
 
 local sb2_util = sb2_load("sb2_util")
+local sb2_map_marks = sb2_load("sb2_map_marks")
 
 local sb2_map_tooltip = {}
 
@@ -103,16 +104,77 @@ local function _market(station_ids, market, cfg)
   return { age = oldest_fresh or age, stale = oldest_fresh == nil, shortages = list }
 end
 
+-- Internal: farby urovni rizika (low, medium, high)
+local RISK_COLORS = { { 190, 190, 190 }, { 214, 176, 40 }, COLOR_CONFLICT }
+
+-- Internal: meno stanice pre riadok (opts.station_name); kym meno nie je zname, lokalizovany zastupny text
+local function _station(id, opts)
+  local name = opts.station_name and sb2_map_marks.cleanName(opts.station_name(id), opts.cfg.name_max_chars)
+  return name or opts.translate("map.tooltip.unknown_station")
+end
+
+-- Internal: cargo konvoja
+local function _cargo(category, tr)
+  local key = "market.cat." .. tostring(category)
+  local text = tr(key)
+  if text == key then return tostring(category) end
+  return text
+end
+
+-- Internal: riadky jedneho konvoja: kto/co/kedy a preco je riskantny (dovody zo zrkadla)
+local function _convoyRows(add, info, opts)
+  local tr = opts.translate
+  local color = info.lost and COLOR_CONFLICT or RISK_COLORS[info.level]
+  local values = { from = _station(info.from, opts), to = _station(info.to, opts),
+    cargo = _cargo(info.category, tr), day = info.arrive_day }
+  add(_fill(tr(info.lost and "map.tooltip.convoy_lost" or "map.tooltip.convoy"), values), color)
+  if info.lost then return end
+  if info.status == "delayed" and info.blocked_by then
+    add(_fill(tr("map.tooltip.delayed"), { faction = tr(opts.fcfg.factions[info.blocked_by]
+      and opts.fcfg.factions[info.blocked_by].name_key or "faction." .. tostring(info.blocked_by)) }), COLOR_CONFLICT)
+  end
+  local reasons = {}
+  for _, s in ipairs(info.sources or {}) do
+    local text = tr("risk.src." .. tostring(s.s))
+    if (s.s == "war" or s.s == "blockade") and s.f then text = text .. " (" .. tr("faction." .. tostring(s.f)) .. ")" end
+    reasons[#reasons + 1] = text
+  end
+  if info.pct > 0 then
+    add(_fill(tr("map.tooltip.risk"), { pct = info.pct .. " %", reasons = table.concat(reasons, ", ") }), color)
+  else
+    add(tr("map.tooltip.no_risk"), color)
+  end
+end
+
+-- Public API (stable)
+-- Riadky tooltipu trasy (hover mimo hviezd): konvoje na trase od najrizikovejsieho.
+-- route = polozka built.routes; opts = { fcfg, cfg, translate, station_name }.
+function sb2_map_tooltip.routeRows(route, opts)
+  local rows = {}
+  local function add(text, color)
+    if #rows < opts.cfg.tooltip_max_rows then rows[#rows + 1] = { text = text, color = color } end
+  end
+  local list = {}
+  for i = 1, #route.convoys do list[i] = route.convoys[i] end
+  table.sort(list, function(a, b)
+    if a.pct ~= b.pct then return a.pct > b.pct end
+    return a.id < b.id
+  end)
+  for i = 1, #list do _convoyRows(add, list[i], opts) end
+  return rows
+end
+
 -- Public API (stable)
 -- Riadky { text, color } pre system `key`, najviac cfg.tooltip_max_rows, v poradi dolezitosti:
 -- drzitel, blokady, vojny, nedostatok, vek dat. Prazdny zoznam = vanilla tooltip bez zmeny.
--- built = vystup sb2_map_layers.build; opts = { active, fcfg, cfg, translate, effects, market }.
+-- built = vystup sb2_map_layers.build; opts = { active, fcfg, cfg, translate, effects, market, station_name }.
 function sb2_map_tooltip.rows(built, key, opts)
   local entry = built.summary[key]
   if entry == nil then return {} end
   local tr, fcfg, cfg, effects = opts.translate, opts.fcfg, opts.cfg, opts.effects or {}
   local factions_on, conflicts_on = opts.active.factions == true, opts.active.conflicts == true
-  if not factions_on and not conflicts_on then return {} end
+  local trade_on = opts.active.trade == true
+  if not factions_on and not conflicts_on and not trade_on then return {} end
   local rows = {}
   local function add(text, color)
     if #rows < cfg.tooltip_max_rows then rows[#rows + 1] = { text = text, color = color } end
@@ -158,6 +220,39 @@ function sb2_map_tooltip.rows(built, key, opts)
         end
       end
     end
+  end
+
+  local convoys = built.convoys_by_system and built.convoys_by_system[key] or {}
+  if conflicts_on then
+    local here = {}
+    for _, sid in ipairs(stations) do here[sid] = true end
+    for _, info in ipairs(convoys) do
+      if info.lost and here[info.to] then
+        add(_fill(tr("map.tooltip.raided"), { from = _station(info.from, opts), day = info.arrive_day }), COLOR_CONFLICT)
+        break
+      end
+    end
+  end
+  if trade_on then
+    local worst = nil
+    for _, info in ipairs(convoys) do
+      if not info.lost and (worst == nil or info.pct > worst.pct) then worst = info end
+    end
+    if worst then
+      _convoyRows(add, worst, opts)
+      local others = -1
+      for _, info in ipairs(convoys) do if not info.lost then others = others + 1 end end
+      if others > 0 then add(_fill(tr("map.tooltip.more_convoys"), { n = others }), COLOR_INFO) end
+    end
+  end
+
+  if #stations > 0 and opts.station_name then
+    local names = {}
+    for _, sid in ipairs(stations) do
+      local name = sb2_map_marks.cleanName(opts.station_name(sid), opts.cfg.name_max_chars)
+      if name and #names < 3 then names[#names + 1] = name end
+    end
+    if #names > 0 then add(_fill(tr("map.tooltip.station_names"), { list = table.concat(names, ", ") }), COLOR_INFO) end
   end
 
   if #stations > 0 then
@@ -227,6 +322,29 @@ function sb2_map_tooltip.extend(tip, rows, cfg)
   end
   out.name.position[1] = PANEL_WIDTH / 2
   out.explored.position[1] = PANEL_WIDTH - 4
+  for i, line in ipairs(lines) do
+    out["sb2_row" .. i] = { type = "label", position = { 4, height - 1 - (i - 1) * LINE_HEIGHT },
+      hAnchor = "left", vAnchor = "top", fontSize = FONT_SIZE, value = line.text,
+      color = { line.color[1], line.color[2], line.color[3] }, mouseTransparent = true }
+  end
+  return out
+end
+
+-- Public API (stable)
+-- Samostatny tooltip (trasa konvoja, vanilla tam ziadny nema): panel SB2 s riadkami; nil = nic.
+function sb2_map_tooltip.panel(rows, cfg)
+  local lines = {}
+  for _, row in ipairs(rows) do
+    for _, text in ipairs(sb2_map_tooltip.wrap(row.text, cfg.tooltip_row_chars)) do
+      lines[#lines + 1] = { text = text, color = row.color }
+    end
+  end
+  if #lines == 0 then return nil end
+  local max_lines = floor((PANEL_ROWS_HEIGHT - 4) / LINE_HEIGHT)
+  while #lines > max_lines do lines[#lines] = nil end
+  local height = #lines * LINE_HEIGHT + 4
+  local out = { background = { type = "background", zlevel = 0,
+    fileBody = PANEL_ROWS .. "?crop;0;0;" .. PANEL_WIDTH .. ";" .. height } }
   for i, line in ipairs(lines) do
     out["sb2_row" .. i] = { type = "label", position = { 4, height - 1 - (i - 1) * LINE_HEIGHT },
       hAnchor = "left", vAnchor = "top", fontSize = FONT_SIZE, value = line.text,

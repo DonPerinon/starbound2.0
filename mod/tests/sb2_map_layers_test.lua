@@ -211,7 +211,15 @@ t.check(war_segs > 0 and b.fallback.segments[1].color == war_rules[1].color, "wa
 local peace = build(view(demo, false))
 local two = 0
 for _, r in ipairs(layer(peace, "sb2_territory").cells.borders) do if r.width == 2 then two = two + 1 end end
-t.check(two == 0 and layer(peace, "sb2_labels") == nil, "peace: only 1 px borders, no labels")
+local function eventLabels(built)
+  local n = 0
+  for _, l in ipairs((layer(built, "sb2_labels") or { labels = {} }).labels) do
+    local text = l.lines[1][1]
+    if text:find("Blokáda", 1, true) or text:find("VÁLKA", 1, true) then n = n + 1 end
+  end
+  return n
+end
+t.check(two == 0 and eventLabels(peace) == 0, "peace: only 1 px borders, no event labels")
 
 t.check(#spec.rings == 1 and spec.rings[1].at[1] == 0 and spec.rings[1].r == 13 and spec.rings[1].dash[1] == 3,
   "blockade: ring on the blockaded system")
@@ -237,7 +245,7 @@ for _, v in ipairs(decode(ws.cells.data)) do
 end
 t.check(transparent, "conflicts only: cell fills are transparent")
 local only_fac = build(view(demo, true, 9), { factions = true })
-t.check(layer(only_fac, "sb2_territory").rings == nil and layer(only_fac, "sb2_labels") == nil, "factions only: no rings, no labels")
+t.check(layer(only_fac, "sb2_territory").rings == nil and eventLabels(only_fac) == 0, "factions only: no rings, no event labels")
 t.check(#build(view(demo, true, 9), {}).layers == 0, "all layers off: nothing")
 t.check(#build(view({}, false)).layers == 0 and #build(view({}, false)).fallback.segments == 0, "no stations: nothing")
 
@@ -315,7 +323,7 @@ for i = 1, 70 do
     started_day = 99, expires_day = 110 })
 end
 local mb = build(many, both, win)
-t.check(mb.stats.labels_hidden == 70 and layer(mb, "sb2_labels") == nil and mb.stats.rings == 70,
+t.check(mb.stats.labels_hidden == 70 and eventLabels(mb) == 0 and mb.stats.rings == 70,
   "limits: more than 64 labels are left to hover, counted in stats")
 
 -- meranie (60 stanic v okne)

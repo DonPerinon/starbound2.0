@@ -36,7 +36,7 @@ end
 local function open(opts)
   logs = {}
   local env = { visible = {}, images = {}, sent = {}, rects = {}, layers = {}, layer_visible = {}, transforms = 0,
-    props = {}, drawn = {}, orig = { init = 0, update = 0, tooltip = 0, render = 0, stars = 0 }, child = nil }
+    props = opts.props or {}, drawn = {}, orig = { init = 0, update = 0, tooltip = 0, render = 0, stars = 0 }, child = nil }
   local canvas = { drawRect = function(_, rect, color) env.rects[#env.rects + 1] = { rect, color } end }
   if opts.f14 then
     canvas.setLayer = function(_, name, spec) env.layers[name] = spec end
@@ -64,7 +64,11 @@ local function open(opts)
   end
   init = function() env.orig.init = env.orig.init + 1 end
   update = function(dt) env.orig.update = env.orig.update + 1; if View then View:render(dt) end end
-  createTooltip = function() env.orig.tooltip = env.orig.tooltip + 1; return env.tip or "vanilla" end
+  createTooltip = function()
+    env.orig.tooltip = env.orig.tooltip + 1
+    if env.no_tip then return nil end -- prazdne miesto mapy: View:tooltip vracia nil
+    return env.tip or "vanilla"
+  end
   closestSystemInRange = function() return env.hover end
   config = { getParameter = function(k) if k == "sb2Map" then return "/configs/sb2_map.config" end end }
   widget = { getSize = function() return { 394, 321 } end, setVisible = function(n, v) env.visible[n] = v end,
@@ -94,9 +98,9 @@ local e = open({ replies = replies })
 e.frame(3)
 t.check(e.orig.init == 1 and e.orig.update == 3 and e.orig.render == 3 and e.orig.stars == 3, "wraps call the originals")
 t.check(#e.rects > 0, "fallback: territory borders drawn with drawRect (" .. #e.rects .. " calls per frame)")
-t.check(logged("fallback (no F14): " .. #e.rects .. " drawRect calls per frame") == 1, "fallback: call count logged once")
-t.check(e.visible.sb2LayerFactions == true and e.visible.sb2LayerConflicts == true and e.visible.sb2LayerTrade == false,
-  "buttons: only phase 1 layers are shown")
+t.check(logged("drawRect calls per frame") == 1, "fallback: call count logged once")
+t.check(e.visible.sb2LayerFactions == true and e.visible.sb2LayerConflicts == true and e.visible.sb2LayerTrade == true
+  and e.visible.sb2LayerPrices == false and e.visible.sb2LayerDanger == false, "buttons: only implemented layers are shown")
 t.check(e.images.sb2LayerFactions.base == "/interface/sb2/map/layerbutton.png:factions_on", "buttons: on image")
 t.check(logged("error ") == 0, "no errors")
 local before = #e.sent
@@ -125,7 +129,7 @@ View.universeCamera.scale = 3
 
 -- tooltip a prepinac
 e.child = ".sb2LayerFactions"
-t.check(createTooltip({ 0, 0 }) == "Factions: on", "tooltip: layer button")
+t.check(createTooltip({ 0, 0 }) == "Factions: on - territories and faction names", "tooltip: layer button")
 e.child = ".consoleScreenCanvas"
 t.check(createTooltip({ 0, 0 }) == "vanilla", "tooltip: everything else goes to the cockpit")
 sb2MapToggleFactions()
@@ -192,7 +196,12 @@ e.frame(1)
 t.check(e.layer_visible.sb2_territory == true, "F14: shown again")
 sb2MapToggleConflicts()
 e.frame(1)
-t.check(e.layers.sb2_labels == nil and e.layers.sb2_territory.rings == nil, "F14: conflicts off removes labels and rings")
+local event_texts = 0
+for _, l in ipairs((e.layers.sb2_labels or { labels = {} }).labels) do
+  local text = l.lines[1][1]
+  if text:find("blockade", 1, true) or text:find("WAR ", 1, true) then event_texts = event_texts + 1 end
+end
+t.check(event_texts == 0 and e.layers.sb2_territory.rings == nil, "F14: conflicts off removes event labels and rings")
 
 -- F14 na skutocnych suradniciach galaxie (|x| ~ 9e8): engine float32/int32 nesmie dostat absolutne polohy
 local FAR_X, FAR_Y = -892964345, -59075223
@@ -256,6 +265,86 @@ t.check(logged("cockpit API changed: View missing") == 1 and #e.sent == 0 and e.
 e = open({ replies = { [proto.MSG.mirror] = function() return { ok = true, seq = 1, day = 1, state = {}, stations = {} } end } })
 e.frame(5)
 t.check(logged("map layers disabled") == 1 and e.orig.update == 5 and e.orig.render == 5, "bad data: logged once, console keeps working")
+
+-- 7) konvoje, mena planet a hover trasy
+local ids = { "CelestialWorld_0_0_0_1", "CelestialWorld_12_0_0_2_1" }
+local function tradeReply()
+  local r = demoReply(); r.source = "mirror"; r.seq = seq
+  r.stations = { { station_id = ids[1], world_coords = { 0, 0, 0 } }, { station_id = ids[2], world_coords = { 12, 0, 0 } } }
+  r.state.influence = { [ids[1]] = { apex = 0.7 }, [ids[2]] = { human = 0.7 } }
+  r.state.events = {}
+  return r
+end
+local trade_replies = {
+  [proto.MSG.mirror] = tradeReply,
+  [proto.MSG.mirrorKeys] = function(args)
+    if args.prefixes[1] == "s/" then
+      t.check(args.prefixes[2] == "c/", "convoys are requested with the market keys")
+      return { ok = true, economy_day = 3, entries = {
+        ["c/convoy_1"] = { s = ids[1], d = ids[2], f = "apex", c = "ore", a = 3, r = 5, k = 7,
+          rs = { { s = "war", f = "human", p = 7 } } } } }
+    end
+    return { ok = true, seq = seq, entries = {} }
+  end,
+}
+local ready = false
+local function planetStub(coordinate)
+  if not ready then return nil end
+  return coordinate.planet == 1 and "^orange;Alpha^reset; I" or "Beta II"
+end
+local function labelTexts(env)
+  local out = {}
+  for _, l in ipairs((env.layers.sb2_labels or { labels = {} }).labels) do out[#out + 1] = l.lines[1][1] end
+  return table.concat(out, " | ")
+end
+celestial = { planetName = planetStub }
+e = open({ f14 = true, replies = trade_replies })
+View.universeCamera.position = { 6, 0 }
+e.frame(5)
+t.check(e.layers.sb2_routes == nil and labelTexts(e):find("Alpha", 1, true) == nil,
+  "trade off by default, unknown planet names are not shown")
+ready = true
+e.frame(300)
+t.check(labelTexts(e):find("Alpha I", 1, true) ~= nil and labelTexts(e):find("^", 1, true) == nil,
+  "station names: retried until celestial data arrive, colour codes stripped (" .. labelTexts(e) .. ")")
+e.drawn = {}
+sb2MapToggleTrade()
+e.frame(2)
+t.check(e.layers.sb2_routes ~= nil and #e.layers.sb2_routes.lines == 1 and #e.layers.sb2_routes.dots == 2,
+  "F14: convoy route and dot after the trade toggle")
+local routes_drawn = false
+for _, name in ipairs(e.drawn) do routes_drawn = routes_drawn or name == "sb2_routes" end
+t.check(routes_drawn, "F14: routes drawn via drawLayer above the stars")
+e.child, e.hover, e.tip = ".consoleScreenCanvas", nil, nil
+View.mousePosition = function() return { 6, 0.5 } end
+e.no_tip = true
+local panel_tip = createTooltip({ 0, 0 })
+t.check(type(panel_tip) == "table" and panel_tip.sb2_row1.value:find("Convoy", 1, true) ~= nil,
+  "route hover: own tooltip with the convoy")
+sb2MapToggleTrade()
+e.frame(2)
+t.check(e.layers.sb2_routes == nil and not createTooltip({ 0, 0 }), "trade off: route layer and hover gone")
+
+-- fallback s drawLine / drawText
+e = open({ replies = trade_replies })
+local drawn_lines, drawn_texts = 0, 0
+View.canvas.drawLine = function() drawn_lines = drawn_lines + 1 end
+View.canvas.drawText = function() drawn_texts = drawn_texts + 1 end
+dofile("mod/interface/cockpit/sb2_map_overlay.lua")
+init()
+View.universeCamera.position = { 6, 0 }
+sb2MapToggleTrade()
+e.frame(3)
+t.check(drawn_lines > 0 and drawn_texts > 0, "fallback: routes and names drawn without F14")
+-- nahlad: bez dotazov na hosta, data z hviezd konzoly
+e = open({ f14 = true, props = { sb2_map_preview = true } })
+View.stars = { systems = { { location = { 0, 0, 0 } }, { location = { 30, 0, 0 } }, { location = { 0, 30, 0 } },
+  { location = { -30, 0, 0 } } } }
+e.frame(200)
+t.check(#e.sent == 0, "preview: no data requests")
+t.check(e.layers.sb2_territory ~= nil and #e.layers.sb2_territory.rings == 1, "preview: blockade ring on real stars")
+t.check(logged("PREVIEW data") == 1, "preview: logged once")
+celestial = nil
 
 require = real_require
 t.finish()

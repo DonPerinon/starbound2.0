@@ -5,7 +5,7 @@
 -- posle vrstvy enginu, inak kresli iba okraje uzemi cez drawRect.
 -- Used by: interface/cockpit/cockpit.config (patch)
 -- Performance: za frame porovnanie kamery (fallback + drawRect z hotoveho zoznamu); build iba pri
---   zmene dat, prepnuti vrstvy alebo opusteni okna
+--   zmene dat, prepnuti vrstvy alebo opusteni okna; mena stanic sa doplnaju kazdych name_retry_seconds
 -- Lua 5.1 striktne.
 local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
@@ -15,16 +15,20 @@ require("/scripts/sb2_i18n.lua")
 require("/scripts/sb2_fu_check.lua")
 require("/scripts/sb2_host_protocol.lua")
 require("/scripts/sb2_station.lua")
+require("/scripts/sb2_market_view.lua")
+require("/scripts/sb2_map_marks.lua")
 require("/scripts/sb2_map_layers.lua")
 require("/scripts/sb2_map_tooltip.lua")
 
 local PREFS_KEY = "sb2_map_prefs"
 local PREFS_SCHEMA = 1
+-- test mapy bez vojny vo vesmire: /run player.setProperty("sb2_map_preview", true) a znovu otvorit konzolu
+local PREVIEW_KEY = "sb2_map_preview"
 local BUTTON_IMAGE = "/interface/sb2/map/layerbutton.png"
 local FACTIONS_CONFIG = "/configs/sb2_factions.config"
 local ECONOMY_CONFIG = "/configs/sb2_faction_economy.config"
 local HOVER_RANGE = 2.5 -- ako universeScreenState v cockpit.lua
-local LAYER_NAMES = { sb2_map_layers.TERRITORY_LAYER, sb2_map_layers.LABEL_LAYER }
+local LAYER_NAMES = { sb2_map_layers.TERRITORY_LAYER, sb2_map_layers.ROUTE_LAYER, sb2_map_layers.LABEL_LAYER }
 
 local orig_init, orig_update, orig_createTooltip = init, update, createTooltip
 
@@ -151,19 +155,75 @@ local function accept(reply, source)
   end
 end
 
--- Trhove snapshoty (nedostatok v tooltipe) ma iba zrkadlo; host/universe cesta ich nenesie
+-- Trhove snapshoty (nedostatok v tooltipe) a konvoje ma iba zrkadlo; host/universe cesta ich nenesie
 local function acceptMarket(reply)
+  local convoys, day = nil, nil
   if type(reply) == "table" and reply.ok == true and type(reply.entries) == "table" then
     ui.market = sb2_map_tooltip.marketFromEntries(reply.entries, reply.economy_day)
+    convoys, day = {}, reply.economy_day
+    for key, v in pairs(reply.entries) do
+      if string.sub(key, 1, 2) == "c/" then convoys[key] = v end
+    end
   else
     ui.market = nil
+  end
+  -- bez konvojov je podpis prazdny (den sam mapu nemeni), aby prva odpoved nespustila zbytocnu prestavbu
+  local buf = {}
+  if convoys and next(convoys) ~= nil then signature({ day, convoys }, buf) end
+  local sig = table.concat(buf)
+  if sig ~= (ui.convoy_sig or "") then
+    ui.convoy_sig, ui.convoys, ui.economy_day, ui.dirty = sig, convoys, day, true
+  end
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- Mena stanic: meno planety (celestial.planetName). Data hviezd prichadzaju asynchronne, preto sa
+-- cachuje iba uspech a neuspesne id sa skusia znovu (najviac name_retry_max krat).
+-- ---------------------------------------------------------------------------------------------
+local function lookupName(id, coords)
+  if type(celestial) ~= "table" or type(celestial.planetName) ~= "function" then return nil end
+  local coordinate = sb2_market_view.stationCoordinate(id)
+  if coordinate == nil and type(coords) == "table" then
+    coordinate = { location = { coords[1], coords[2], coords[3] }, planet = 0, satellite = 0 }
+  end
+  if coordinate == nil then return nil end
+  local ok, name = pcall(celestial.planetName, coordinate)
+  if not ok then return nil end
+  return sb2_map_marks.cleanName(name)
+end
+
+local function stationName(id, coords)
+  local name = ui.names[id]
+  if name then return name end
+  local pending = ui.pending_names[id]
+  if pending then
+    pending.coords = pending.coords or coords -- tooltip sa pyta bez suradnic, build ich doplni
+    return nil
+  end
+  name = lookupName(id, coords)
+  if name then ui.names[id] = name else ui.pending_names[id] = { coords = coords, tries = 1 } end
+  return name
+end
+
+local function retryNames(dt)
+  ui.since_names = ui.since_names + dt
+  if ui.since_names < ui.cfg.name_retry_seconds then return end
+  ui.since_names = 0
+  for id, p in pairs(ui.pending_names) do
+    if p.tries < ui.cfg.name_retry_max then
+      p.tries = p.tries + 1
+      local name = lookupName(id, p.coords)
+      if name then
+        ui.names[id], ui.pending_names[id], ui.dirty = name, nil, true
+      end
+    end
   end
 end
 
 local function unavailable(reason)
   if ui.unavailable ~= reason then log("info", "galaxy data not available: " .. tostring(reason)) end
   ui.unavailable, ui.source, ui.data, ui.sig, ui.built = reason or "unknown", nil, nil, nil, nil
-  ui.market = nil
+  ui.market, ui.convoys, ui.convoy_sig = nil, nil, nil
   removeLayers()
 end
 
@@ -179,13 +239,17 @@ local function onReply(stage, promise)
   elseif stage == "mirror" then
     if good then
       accept(reply, "mirror")
-      toHost("market", sb2_host_protocol.MSG.mirrorKeys, { prefixes = { "s/" } })
+      toHost("market", sb2_host_protocol.MSG.mirrorKeys, { prefixes = { "s/", "c/" } })
     else
-      ui.market = nil
+      ui.market, ui.convoys, ui.convoy_sig = nil, nil, nil
       toHost("host", sb2_host_protocol.MSG.factions, {})
     end
   elseif stage == "host" then
     if good then
+      if not ui.logged_no_convoys then
+        ui.logged_no_convoys = true
+        log("info", "no mirror: convoys, raids and market rows are not on the map")
+      end
       accept(reply, "host")
     elseif reason == sb2_host_protocol.REASON_USE_UNIVERSE and type(universe) == "table"
         and type(universe.sendServerUniverseMessage) == "function" then
@@ -217,6 +281,17 @@ local function pollData(dt)
   elseif ui.since_poll >= ui.cfg.request_refresh_seconds then
     requestData()
   end
+end
+
+-- Internal: nahlad (PREVIEW_KEY) nad skutocnymi hviezdami, akonahle ich konzola nacita
+local function loadPreview()
+  local systems = View.stars and View.stars.systems
+  if systems == nil or next(systems) == nil then return end
+  local preview = sb2_map_marks.preview(systems, View.universeCamera.position, ui.fcfg)
+  if preview == nil then return end
+  ui.data, ui.convoys, ui.economy_day, ui.dirty = preview.view, preview.convoys, preview.economy_day, true
+  log("warn", "PREVIEW data on the map (not the real galaxy, nothing is saved); turn off with /run "
+    .. "player.setProperty(\"" .. PREVIEW_KEY .. "\", nil) and reopen the console")
 end
 
 -- ---------------------------------------------------------------------------------------------
@@ -257,8 +332,10 @@ local function applyF14(built)
   end
   if not ui.logged_f14 and built.stats.cells > 0 then
     ui.logged_f14 = true
-    log("info", string.format("engine canvas layers (F14): %d cells, %d rings, %d labels, build %s ms",
-      built.stats.cells, built.stats.rings, built.stats.labels,
+    log("info", string.format("engine canvas layers (F14): %d cells, %d rings, %d labels, %d lines, %d dots, "
+      .. "%d names hidden, build %s ms",
+      built.stats.cells, built.stats.rings, built.stats.labels, built.stats.lines, built.stats.dots,
+      built.stats.names_hidden,
       built.stats.ms and string.format("%.1f", built.stats.ms) or "?"))
   end
 end
@@ -270,13 +347,19 @@ local function rebuild(position)
   -- kotva pri kamere: engine F14 drzi polohy vo float32/int32, suradnice galaxie su az 2^31
   local built = sb2_map_layers.build(ui.data, nil, ui.cfg, { active = ui.active, fcfg = ui.fcfg,
     translate = sb2_i18n.t, window = window, scale = ui.nominal_scale,
-    anchor = sb2_map_layers.layerAnchor(position, ui.cfg.cell_units) })
+    anchor = sb2_map_layers.layerAnchor(position, ui.cfg.cell_units),
+    convoys = ui.convoys, economy_day = ui.economy_day, station_name = stationName })
   if built.stats.stations_without_coords > 0 and not ui.logged_no_coords then
     ui.logged_no_coords = true
     log("warn", built.stats.stations_without_coords .. " station(s) without world_coords are not on the map")
   end
+  if (built.stats.convoys_bad > 0 or built.stats.routes_hidden > 0) and not ui.logged_convoys then
+    ui.logged_convoys = true
+    log("warn", "convoys: " .. built.stats.convoys_bad .. " broken record(s), " .. built.stats.routes_hidden
+      .. " line(s)/dot(s) over the engine limit are not drawn")
+  end
   ui.built, ui.center, ui.half = built, { position[1], position[2] }, half
-  ui.dirty, ui.since_build, ui.rects, ui.shown, ui.camera = false, 0, nil, nil, nil
+  ui.dirty, ui.since_build, ui.rects, ui.marks, ui.shown, ui.camera = false, 0, nil, nil, nil, nil
   if ui.f14 then
     local ok, err = pcall(applyF14, built)
     if not ok then
@@ -292,6 +375,7 @@ local function sync(dt)
   ui.since_build = ui.since_build + dt
   local visible = visibleNow()
   local cam = View.universeCamera
+  if visible and ui.preview and not ui.data then loadPreview() end
   if visible and ui.data then
     local moved_out = ui.built and (math.abs(cam.position[1] - ui.center[1]) > ui.half[1] * 0.9
       or math.abs(cam.position[2] - ui.center[2]) > ui.half[2] * 0.9)
@@ -314,6 +398,31 @@ local function sync(dt)
   end
 end
 
+-- Internal: fallback trasy, bodky a kruhy (pod hviezdami); texty sa kreslia az po nich
+local function prepareMarks(cam)
+  if ui.marks and ui.marks_camera and ui.marks_camera[1] == cam.position[1] and ui.marks_camera[2] == cam.position[2] then
+    return ui.marks
+  end
+  ui.marks_camera = { cam.position[1], cam.position[2] }
+  local dropped
+  ui.marks, dropped = sb2_map_marks.screenMarks(ui.built.fallback.marks, cam.position, cam.scale, ui.size,
+    ui.cfg.fallback_max_calls)
+  if dropped > 0 and not ui.logged_marks_capped then
+    ui.logged_marks_capped = true
+    log("warn", "fallback draw call limit reached, " .. dropped .. " mark(s) not drawn")
+  end
+  return ui.marks
+end
+
+local function drawFallbackTexts()
+  if ui.f14 or not ui.built or not ui.can_text or not visibleNow() then return end
+  local canvas, texts = View.canvas, prepareMarks(View.universeCamera).texts
+  for i = 1, #texts do
+    local t = texts[i]
+    canvas:drawText(t.text, { position = t.position, horizontalAnchor = "left", verticalAnchor = "mid" }, 7, t.color)
+  end
+end
+
 -- Internal: fallback okraje, volane pred povodnym renderStars (hviezdy ostanu nad nimi)
 local function drawFallback()
   if ui.f14 or not ui.built or not visibleNow() then return end
@@ -329,6 +438,12 @@ local function drawFallback()
   end
   local canvas, rects = View.canvas, ui.rects
   for i = 1, #rects do canvas:drawRect(rects[i].rect, rects[i].color) end
+  local marks = prepareMarks(cam)
+  for i = 1, #marks.lines do
+    local l = marks.lines[i]
+    if ui.can_line then canvas:drawLine(l.from, l.to, l.color, l.width) end
+  end
+  for i = 1, #marks.rects do canvas:drawRect(marks.rects[i].rect, marks.rects[i].color) end
 end
 
 local function fmtVec(v)
@@ -396,7 +511,14 @@ local function setup()
   ui.nominal_scale = View:scale("universe", "universe")
   ui.f14 = f14Available()
   ui.has_draw_layer = ui.f14 and canvasHas("drawLayer")
-  ui.layers, ui.since_build, ui.since_poll = {}, 0, 0
+  ui.can_line, ui.can_text = canvasHas("drawLine"), canvasHas("drawText")
+  ui.layers, ui.since_build, ui.since_poll, ui.since_names = {}, 0, 0, 0
+  ui.names, ui.pending_names = {}, {}
+  ui.preview = player.getProperty(PREVIEW_KEY) == true
+  if not ui.f14 then
+    log("info", "engine has no canvas layers (F14): Lua fallback, contested checker pattern is not drawn"
+      .. (ui.can_line and "" or ", no drawLine (no routes)") .. (ui.can_text and "" or ", no drawText (no names)"))
+  end
 
   local orig_render, orig_stars = View.render, View.renderStars
   View.render = function(self, dt)
@@ -415,12 +537,19 @@ local function setup()
       end
       if ui.f14 and visibleNow() then logLayerCheck(drew) end
     end)
-    return orig_stars(self, args, dt)
+    orig_stars(self, args, dt)
+    -- trasy medzi hviezdy a neskorsie kresby konzoly (lod, vyber); stitky ostavaju z = "over"
+    guard("map routes", function()
+      if ui.f14 and ui.has_draw_layer and ui.layers[sb2_map_layers.ROUTE_LAYER] and visibleNow() then
+        View.canvas:drawLayer(sb2_map_layers.ROUTE_LAYER)
+      end
+      drawFallbackTexts()
+    end)
   end
 
   refreshButtons()
   ui.ready = true
-  requestData()
+  if not ui.preview then requestData() end
 end
 
 function init()
@@ -430,7 +559,10 @@ end
 
 function update(dt)
   if orig_update then orig_update(dt) end
-  if ui.ready then guard("data poll", pollData, dt) end
+  if ui.ready then
+    if not ui.preview then guard("data poll", pollData, dt) end
+    guard("station names", retryNames, dt)
+  end
 end
 
 -- Internal: tooltip nasich tlacidiel; nil = nie sme nad nimi
@@ -440,7 +572,12 @@ local function buttonTooltip(position)
     if layerAvailable(l) and child == "." .. l.widget then
       local name = sb2_i18n.t("map.layer." .. l.id)
       if ui.unavailable then return name .. ": " .. sb2_i18n.t("map.unavailable") end
-      return name .. ": " .. sb2_i18n.t(ui.active[l.id] and "map.on" or "map.off")
+      local text = name .. ": " .. sb2_i18n.t(ui.active[l.id] and "map.on" or "map.off")
+      local key = "map.hint." .. l.id
+      local hint = sb2_i18n.t(key)
+      if hint ~= key then text = text .. " - " .. hint end
+      if ui.preview then text = text .. " " .. sb2_i18n.t("map.preview") end
+      return text
     end
   end
   return nil
@@ -453,8 +590,20 @@ local function systemTooltip(tip, position)
   local system = closestSystemInRange(View:toUniverse(View:mousePosition()), View.stars.systems, HOVER_RANGE)
   if system == nil then return tip end
   local rows = sb2_map_tooltip.rows(ui.built, sb2_station.systemKey(system.location), { active = ui.active,
-    fcfg = ui.fcfg, cfg = ui.cfg, translate = sb2_i18n.t, effects = ui.effects, market = ui.market })
+    fcfg = ui.fcfg, cfg = ui.cfg, translate = sb2_i18n.t, effects = ui.effects, market = ui.market,
+    station_name = stationName })
   return sb2_map_tooltip.extend(tip, rows, ui.cfg)
+end
+
+-- Internal: tooltip trasy konvoja, iba nad mapou tam, kde konzola sama ziadny nema
+local function routeTooltip(position)
+  if ui.built == nil or not ui.active.trade or not visibleNow()
+      or widget.getChildAt(position) ~= ".consoleScreenCanvas" then return nil end
+  local at = View:toUniverse(View:mousePosition())
+  local route = sb2_map_marks.routeAt(ui.built.routes, at[1], at[2], ui.cfg.route_hover_units)
+  if route == nil then return nil end
+  return sb2_map_tooltip.panel(sb2_map_tooltip.routeRows(route, { fcfg = ui.fcfg, cfg = ui.cfg,
+    translate = sb2_i18n.t, station_name = stationName }), ui.cfg)
 end
 
 function createTooltip(position)
@@ -468,8 +617,14 @@ function createTooltip(position)
   if orig_createTooltip then tip = orig_createTooltip(position) end
   if live and not ui.disabled then
     local ok, extended = pcall(systemTooltip, tip, position)
-    if ok then return extended end
-    guard("system tooltip", error, extended)
+    if ok and extended ~= nil then return extended end
+    if not ok then
+      guard("system tooltip", error, extended)
+    else
+      local rok, panel = pcall(routeTooltip, position)
+      if rok then return panel end
+      guard("route tooltip", error, panel)
+    end
   end
   return tip
 end

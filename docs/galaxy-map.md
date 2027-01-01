@@ -372,3 +372,18 @@ Oprava v mode: `build` dostáva `opts.anchor` (`sb2_map_layers.layerAnchor`, str
 
 Odporúčanie pre engine (fork, voliteľné, mod ho už nepotrebuje): v `CanvasLayerTransform`, `CellsSpec`, `RingSpec`, `LabelSpec` a ďalších držať polohy ako `Vec2D` a v `roundPx` / `shift()` kontrolovať rozsah int32 (chyba s menom vrstvy namiesto pretečenia), napr. `if (std::abs(v) > 1 << 30) layerFail(...)`; alebo dokumentovať v `canvaslayers.md`, že polohy musia byť blízko nuly (kotva v skripte).
 
+
+### P2 (mená, udalosti, konvoje), 2027-01-01
+
+Stav: strana modu hotová, v hre neoverené. Nový čistý modul `mod/scripts/sb2_map_marks.lua`, testy `sb2_map_marks_test.lua`.
+
+- **Mená**: popisok frakcie na každej súvislej oblasti územia (bunka oblasti najbližšie k ťažisku, od `region_label_min_cells`), meno stanice pod hviezdou (`celestial.planetName`, bez farebných kódov, `name_max_chars`, cache iba úspech, opakovanie `name_retry_seconds` × `name_retry_max`). Pohľad na hviezdokopu má iba jednu mierku, preto „iba pri priblížení“ = mierka ≥ `name_min_scale` a žiadne prekrytie: poradie vojna a blokáda > frakcie > stanice, čo sa nezmestí, je iba v tooltipe.
+- **Udalosti** (prepínač Konflikty): kruh blokády, 2 px frontová línia (aj okraj sporného územia bojujúcej dvojice), červený krížik pri cieli strateného konvoja.
+- **Konvoje** (prepínač Obchod, predvolene vypnutý): vrstva `sb2_routes` cez `drawLayer` nad hviezdami, jedna trasa na dvojicu systémov, farba podľa najrizikovejšieho konvoja (`risk_medium_pct` 8, `risk_high_pct` 15), stratená šedá bodkovaná, bodka v polohe `(deň + 0.5 − a) / (r − a)`. Hover na hviezde aj na trase (`route_hover_units`) ukáže kto, čo, kedy a prečo je to riskantné.
+- **Bez F14**: trasy `drawLine`, bodky, kruhy ako štvorcové rámiky, mená `drawText`; šachovnica sa nekreslí (jeden riadok v logu).
+- Prepínač Ceny ostáva skrytý (`phase` 3 v configu), `s/.x`, `ps/`, výber komodity a odznaky ostávajú otvorené.
+- **Chýbajúce dáta**: konvoje a prepady iba so zrkadlom F4 (cesta host/universe ich nenesie); nájazdy `docs/raids.md` neexistujú, „prepad“ = stratený konvoj; miesto prepadu na trase nie je známe; zrkadlo nenesie zlomok dňa ani `display_name` stanice; územia firiem hráčov a gangov mapa nekreslí.
+- Trasy sú krátke (`max_route_distance` 4 jednotky = 12 px), preto `route_trim_px` 3.
+- Čiary trás sa orezávajú na okno okolo kamery (inak by ďaleký cieľ prekročil raster F14 4096²); vo fallbacku na canvas.
+- **Náhľad na test**: `/run player.setProperty("sb2_map_preview", true)` a znovu otvoriť konzolu. Overlay sa nepýta hosta a nad 4 skutočnými hviezdami okolo kamery ukáže vymyslenú vojnu, blokádu, sporný systém, 4 konvoje a prepad; nič sa neukladá, log hlási `PREVIEW data`. Vypnutie: to isté s `nil`.
+- Meranie (testy, Lua 5.1 mimo hry): `build` so 60 stanicami, 64 konvojmi, vojnou a menami 11–18 ms; beží iba pri zmene dát, prepnutí vrstvy a opustení okna.

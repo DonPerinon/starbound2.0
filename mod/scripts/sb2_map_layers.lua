@@ -21,14 +21,17 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_faction_view = sb2_load("sb2_faction_view")
 local sb2_station = sb2_load("sb2_station")
+local sb2_map_marks = sb2_load("sb2_map_marks")
 
 local sb2_map_layers = {}
 
 sb2_map_layers.CONFIG_SCHEMA_VERSION = 1
 sb2_map_layers.TERRITORY_LAYER = "sb2_territory"
 sb2_map_layers.LABEL_LAYER = "sb2_labels"
+sb2_map_layers.ROUTE_LAYER = "sb2_routes"
 -- limity F14 (docs/galaxy-map.md 5.4); porusenie = chyba, nic sa ticho neoreze
-sb2_map_layers.LIMITS = { palette = 64, cells = 262144, borders = 1024, rings = 256, labels = 64 }
+sb2_map_layers.LIMITS = { palette = 64, cells = 262144, borders = 1024, rings = 256, labels = 64,
+  lines = 512, dots = 256 }
 -- Engine F14 drzi polohy vrstvy vo float32 a pixely v int32 (px = round(u * scale)). Suradnice galaxie
 -- maju |x| az 2^31, pri mierke 3 by pixely pretiekli int32 a float32 by ich zaokruhlil na 64 jednotiek
 -- (KI: uzemie nebolo vidiet). Vrstva preto dostava polohy relativne ku kotve blizko kamery a kazda
@@ -60,15 +63,20 @@ function sb2_map_layers.validateConfig(cfg)
     "sb2_map.config: schema_version must be " .. sb2_map_layers.CONFIG_SCHEMA_VERSION)
   for _, k in ipairs({ "cell_units", "territory_radius_units", "poll_seconds", "request_refresh_seconds",
     "rebuild_seconds", "fallback_max_calls", "stale_days", "shortage_level", "tooltip_max_rows",
-    "tooltip_max_shortages", "tooltip_row_chars" }) do
+    "tooltip_max_shortages", "tooltip_row_chars", "risk_medium_pct", "risk_high_pct", "name_max_chars",
+    "name_min_scale", "region_label_min_cells", "route_hover_units", "name_retry_seconds",
+    "name_retry_max" }) do
     sb2_util.require(_isNumber(cfg[k]) and cfg[k] > 0, "sb2_map.config: " .. k .. " must be a number > 0")
   end
   for _, k in ipairs({ "contested_margin", "contested_min", "fill_brightness", "edge_brightness" }) do
     sb2_util.require(_isNumber(cfg[k]) and cfg[k] >= 0 and cfg[k] <= 1, "sb2_map.config: " .. k .. " must be in 0..1")
   end
+  sb2_util.require(_isNumber(cfg.route_trim_px) and cfg.route_trim_px >= 0,
+    "sb2_map.config: route_trim_px must be a number >= 0")
   sb2_util.require(_isNumber(cfg.available_phase), "sb2_map.config: available_phase must be a number")
   sb2_util.require(type(cfg.colors) == "table", "sb2_map.config: colors required")
-  for _, k in ipairs({ "war", "war_outline", "label_text", "label_fill", "label_border" }) do
+  for _, k in ipairs({ "war", "war_outline", "label_text", "label_fill", "label_border",
+    "route_low", "route_medium", "route_high", "route_lost", "dot_rim" }) do
     sb2_util.require(_isColor(cfg.colors[k]), "sb2_map.config: colors." .. k .. " must be a color")
   end
   sb2_util.require(type(cfg.layers) == "table" and #cfg.layers > 0, "sb2_map.config: layers required")
@@ -363,9 +371,9 @@ function sb2_map_layers.layerAnchor(position, cell_units)
   return { floor(position[1] / cell_units) * cell_units, floor(position[2] / cell_units) * cell_units }
 end
 
-local function _checkLayerPx(what, ux, uy, scale)
+local function _checkLayerPx(what, ux, uy, scale, layer)
   sb2_util.require(abs(ux * scale) < sb2_map_layers.MAX_LAYER_PX and abs(uy * scale) < sb2_map_layers.MAX_LAYER_PX,
-    "map layer '" .. sb2_map_layers.TERRITORY_LAYER .. "': " .. what .. " (" .. ux .. ", " .. uy
+    "map layer '" .. (layer or sb2_map_layers.TERRITORY_LAYER) .. "': " .. what .. " (" .. ux .. ", " .. uy
     .. ") is too far from the layer anchor for the engine (float32/int32 px), pass opts.anchor near the camera")
 end
 
@@ -474,9 +482,13 @@ end
 -- player_state: rezervovane pre vrstvu Moje stopy (P3), zatial nepouzite.
 -- config: sb2_map.config. opts = { active = {factions=true, conflicts=true}, fcfg = sb2_factions.config,
 --   translate(key) -> text, window = {x0,y0,x1,y1} v jednotkach vesmiru (volitelne), scale = px/jednotku,
---   anchor = {ax, ay} (volitelne, default {0, 0}; polohy vo vrstvach F14 su od nej odratane, vid layerAnchor) }.
+--   anchor = {ax, ay} (volitelne, default {0, 0}; polohy vo vrstvach F14 su od nej odratane, vid layerAnchor),
+--   convoys = kluce zrkadla `c/<id>` (volitelne), economy_day = den konvojov,
+--   station_name = fn(station_id, world_coords) -> meno|nil (volitelne) }.
+-- Vrstva trade = trasy konvojov; conflicts = blokady, vojny a prepady; factions = uzemia a mena.
 -- Fallback segmenty, summary a grid ostavaju v absolutnych jednotkach vesmiru.
--- Vrati { layers = { {name, spec}, ... }, fallback = { segments, colors }, summary, stats, anchor, grid|nil }.
+-- Vrati { layers = { {name, spec}, ... }, fallback = { segments, colors, marks }, summary, stats, anchor,
+--   routes, grid|nil }.
 function sb2_map_layers.build(view, player_state, config, opts)
   sb2_util.require(type(view) == "table" and type(view.state) == "table" and type(view.stations) == "table",
     "map.build: factions view { state, stations, day } required")
@@ -493,10 +505,14 @@ function sb2_map_layers.build(view, player_state, config, opts)
   local today = view.day or state.day
   local show_factions = opts.active.factions == true
   local show_conflicts = opts.active.conflicts == true
+  local show_trade = opts.active.trade == true
   local stats = { systems = 0, cells = 0, segments = 0, rings = 0, labels = 0, labels_hidden = 0,
-    stations_without_coords = 0 }
+    stations_without_coords = 0, names = 0, names_hidden = 0, lines = 0, dots = 0, raids = 0,
+    routes_hidden = 0, dots_outside = 0, convoys_bad = 0, convoys_unplaced = 0 }
 
   local systems, positions = _systems(view, fcfg, stats)
+  local view_coords = {}
+  for i = 1, #view.stations do view_coords[view.stations[i].station_id] = view.stations[i].world_coords end
   stats.systems = #systems
   local summary, claims, used = {}, {}, {}
   for i = 1, #systems do
@@ -551,7 +567,10 @@ function sb2_map_layers.build(view, player_state, config, opts)
         local a, b = string.match(t, "^(.-)|(.+)$")
         tag_value[t] = next_pattern
         patterns[tostring(next_pattern)] = { checker = { fill_index[a], fill_index[b] } }
-        rules[#rules + 1] = { a = next_pattern, b = "*", color = edge_index[a], width = 1 }
+        local front = false -- sporne uzemie medzi bojujucimi frakciami = front, cerveny okraj
+        for _, war in ipairs(wars) do front = front or (war.a == a and war.b == b) end
+        rules[#rules + 1] = { a = next_pattern, b = "*", color = front and war_color or edge_index[a],
+          width = front and 2 or 1 }
         -- jeden 1px okraj medzi frakciou a jej spornym uzemim (strana frakcie)
         for _, f in ipairs({ a, b }) do
           rules[#rules + 1] = { a = fill_index[f], b = next_pattern, color = edge_index[f], width = 1 }
@@ -628,6 +647,7 @@ function sb2_map_layers.build(view, player_state, config, opts)
 
   -- blokady (prstence a stitky) a stitky vojen
   local rings, labels = {}, {}
+  local marks = { lines = {}, boxes = {}, texts = {} }
   local text_i = color("label_text", colors.label_text)
   local box = { color("label_fill", colors.label_fill), color("label_border", colors.label_border) }
   local margin = RING_RADIUS / opts.scale
@@ -647,6 +667,8 @@ function sb2_map_layers.build(view, player_state, config, opts)
           _checkLayerPx("ring", at[1] - ax, at[2] - ay, opts.scale)
           rings[#rings + 1] = { at = { at[1] - ax, at[2] - ay }, r = RING_RADIUS, color = war_color, outline = outline,
             dash = { RING_DASH[1], RING_DASH[2] } }
+          marks.boxes[#marks.boxes + 1] = { at = { at[1], at[2] }, r = RING_RADIUS, color = palette[war_color + 1],
+            outline = true }
           local name = opts.translate(fcfg.factions[ev.faction].name_key)
           labels[#labels + 1] = { at = { at[1] - ax, at[2] - ay }, offset = { LABEL_OFFSET[1], LABEL_OFFSET[2] },
             box = box, lines = { { _fill(opts.translate("map.tooltip.blockade"), { faction = name, days = days }), text_i } } }
@@ -656,21 +678,153 @@ function sb2_map_layers.build(view, player_state, config, opts)
     for _, p in ipairs(war_points) do
       local a = opts.translate(fcfg.factions[p.war.a].name_key)
       local b = opts.translate(fcfg.factions[p.war.b].name_key)
-      labels[#labels + 1] = { at = { p.at[1] - ax, p.at[2] - ay }, offset = { 0, 6 }, box = box,
-        lines = { { _fill(opts.translate("map.war_label"),
-          { a = a, b = b, day = p.war.days, max = fcfg.thresholds.max_war_days }), text_i } } }
+      local text = _fill(opts.translate("map.war_label"),
+        { a = a, b = b, day = p.war.days, max = fcfg.thresholds.max_war_days })
+      labels[#labels + 1] = { at = { p.at[1] - ax, p.at[2] - ay },
+        offset = { -floor(sb2_map_marks.labelWidth(text) / 2), 6 }, box = box,
+        lines = { { text, text_i } } }
     end
   end
   sb2_util.require(#rings <= sb2_map_layers.LIMITS.rings, "map layer '" .. sb2_map_layers.TERRITORY_LAYER
     .. "': " .. #rings .. " rings exceed the limit " .. sb2_map_layers.LIMITS.rings)
-  sb2_util.require(#palette <= sb2_map_layers.LIMITS.palette, "map: " .. #palette
-    .. " palette colors exceed the limit " .. sb2_map_layers.LIMITS.palette)
   -- rozhodnutie 11.8: nad 64 stitkov iba pri hoveri (P1 tooltip); pocet ostava v stats
   if #labels > sb2_map_layers.LIMITS.labels then
     stats.labels_hidden, labels = #labels, {}
   end
   _spreadLabels(labels, opts.scale)
-  stats.rings, stats.labels = #rings, #labels
+
+  -- konvoje: trasy, bodky, znacky prepadov (vrstva routes)
+  local station_pos, station_keys = {}, {}
+  for i = 1, #view.stations do
+    local rec = view.stations[i]
+    local c = rec.world_coords
+    if type(c) == "table" and _isNumber(c[1]) and _isNumber(c[2]) and _isNumber(c[3]) then
+      station_pos[rec.station_id] = { c[1], c[2] }
+      station_keys[rec.station_id] = rec.system_key or sb2_station.systemKey(c)
+    end
+  end
+  local convoys = sb2_map_marks.routes(opts.convoys, station_pos, station_keys,
+    opts.economy_day or today, config)
+  stats.convoys_bad, stats.convoys_unplaced = convoys.bad, convoys.unplaced
+  local lines, dots, routes = {}, {}, {}
+  local route_colors = { color("route_low", colors.route_low), color("route_medium", colors.route_medium),
+    color("route_high", colors.route_high) }
+  local trim = config.route_trim_px
+  local function addLine(from, to, color_i, width, dash, line_trim)
+    if #lines >= sb2_map_layers.LIMITS.lines then
+      stats.routes_hidden = stats.routes_hidden + 1
+      return nil
+    end
+    _checkLayerPx("line.from", from[1] - ax, from[2] - ay, opts.scale, sb2_map_layers.ROUTE_LAYER)
+    _checkLayerPx("line.to", to[1] - ax, to[2] - ay, opts.scale, sb2_map_layers.ROUTE_LAYER)
+    lines[#lines + 1] = { from = { from[1] - ax, from[2] - ay }, to = { to[1] - ax, to[2] - ay }, color = color_i,
+      width = width, dash = dash, trim = line_trim }
+    marks.lines[#marks.lines + 1] = { from = from, to = to, color = palette[color_i + 1], width = width,
+      trim = line_trim }
+    return #lines - 1
+  end
+  if show_trade then
+    local rim = color("dot_rim", colors.dot_rim)
+    for i = 1, #convoys.routes do
+      local route = convoys.routes[i]
+      -- ciara sa oreze na okno: inak by raster F14 (bbox obsahu, max 4096^2 px) pretiekol pri dalekom cieli
+      local a, b = route.from, route.to
+      local t0, t1 = 0, 1
+      if window then t0, t1 = sb2_map_marks.clip(a[1], a[2], b[1], b[2], window) end
+      if t0 then
+        routes[#routes + 1] = route
+        local color_i = route.lost and color("route_lost", colors.route_lost) or route_colors[route.level]
+        local function point(t) return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t } end
+        local line = addLine(point(t0), point(t1), color_i, 1, route.lost and { 1, 3 } or { 4, 2 }, trim)
+        for _, d in ipairs(line and route.dots or {}) do
+          if d.t < t0 or d.t > t1 then
+            stats.dots_outside = stats.dots_outside + 1
+          elseif #dots + 2 > sb2_map_layers.LIMITS.dots then
+            stats.routes_hidden = stats.routes_hidden + 1
+          else
+            local f = fcfg.factions[d.faction]
+            local core = d.delayed and war_color
+              or f and color("edge:" .. d.faction, sb2_map_layers.factionColors(f, config).edge) or route_colors[1]
+            local t = (d.t - t0) / (t1 - t0) -- poloha na orezanej ciare
+            dots[#dots + 1] = { line = line, t = t, color = rim, size = 5 }
+            dots[#dots + 1] = { line = line, t = t, color = core, size = 3 }
+            local at = point(d.t)
+            marks.boxes[#marks.boxes + 1] = { at = at, size = 5, color = palette[rim + 1] }
+            marks.boxes[#marks.boxes + 1] = { at = at, size = 3, color = palette[core + 1] }
+          end
+        end
+      end
+    end
+  end
+  if show_conflicts then
+    -- prepad = maly cerveny krizik vpravo hore od cielovej stanice strateneho konvoja
+    local u = 1 / opts.scale
+    for i = 1, #convoys.raids do
+      local at = convoys.raids[i].at
+      if _inWindow(at, window, margin) then
+        local x, y = at[1] + 7 * u, at[2] + 7 * u
+        addLine({ x - 3 * u, y - 3 * u }, { x + 3 * u, y + 3 * u }, war_color, 2, nil, 0)
+        addLine({ x - 3 * u, y + 3 * u }, { x + 3 * u, y - 3 * u }, war_color, 2, nil, 0)
+        stats.raids = stats.raids + 1
+      end
+    end
+  end
+
+  -- mena: frakcie nad suvislymi uzemiami, potom stanice; co by sa prekrylo, ostane iba v tooltipe
+  local station_name = opts.station_name
+  local names = {}
+  local function nameLabel(at, text, text_color, border, dy, shifts)
+    _checkLayerPx("label", at[1] - ax, at[2] - ay, opts.scale, sb2_map_layers.LABEL_LAYER)
+    names[#names + 1] = { shifts = shifts, label = { at = { at[1] - ax, at[2] - ay },
+      offset = { -floor(sb2_map_marks.labelWidth(text) / 2), dy }, box = { box[1], border },
+      lines = { { text, text_color } } } }
+  end
+  if show_factions and grid_out then
+    local wanted = {}
+    for _, id in ipairs(sb2_util.sortedKeys(used)) do wanted[fill_index[id]] = id end
+    local regions = sb2_map_marks.regions(grid_out, grid_out.values, wanted, config.region_label_min_cells)
+    table.sort(regions, function(a, b)
+      if a.cells ~= b.cells then return a.cells > b.cells end
+      return a.cell.index < b.cell.index
+    end)
+    for _, region in ipairs(regions) do
+      local id = wanted[region.value]
+      local def = fcfg.factions[id]
+      local text = sb2_map_marks.cleanName(opts.translate(def.name_key), config.name_max_chars)
+      if text then
+        nameLabel(region.at, text, color("name:" .. id, def.color), edge_index[id], 18, { 0, 14, -36 })
+      end
+    end
+  end
+  local faction_names = #names
+  if station_name and (show_factions or show_trade) and opts.scale >= config.name_min_scale then
+    for _, s in ipairs(systems) do
+      if _inWindow({ s.x, s.y }, window, 0) then
+        local first, more = nil, 0
+        for _, sid in ipairs(s.station_ids) do
+          local name = sb2_map_marks.cleanName(station_name(sid, view_coords[sid]), config.name_max_chars)
+          if name then
+            if first then more = more + 1 else first = name end
+          end
+        end
+        if first then
+          if more > 0 then first = first .. " +" .. more end
+          nameLabel({ s.x, s.y }, first, text_i, color("station_border", colors.route_lost), -6, { 0, -13 })
+        end
+      end
+    end
+  end
+  stats.names_hidden = sb2_map_marks.placeNames(labels, names, opts.scale, sb2_map_layers.LIMITS.labels)
+  stats.names = #names - stats.names_hidden
+  stats.station_names = #names - faction_names
+  for i = 1, #labels do
+    local l = labels[i]
+    marks.texts[#marks.texts + 1] = { at = { l.at[1] + ax, l.at[2] + ay }, offset = { l.offset[1], l.offset[2] - 6 },
+      text = l.lines[1][1], color = palette[l.lines[1][2] + 1] }
+  end
+  sb2_util.require(#palette <= sb2_map_layers.LIMITS.palette, "map: " .. #palette
+    .. " palette colors exceed the limit " .. sb2_map_layers.LIMITS.palette)
+  stats.rings, stats.labels, stats.lines, stats.dots = #rings, #labels, #lines, #dots
 
   if #rings > 0 then
     territory = territory or { v = 1, z = "under", palette = palette, transform = { scale = opts.scale } }
@@ -678,13 +832,19 @@ function sb2_map_layers.build(view, player_state, config, opts)
   end
   local layers = {}
   if territory then layers[#layers + 1] = { name = sb2_map_layers.TERRITORY_LAYER, spec = territory } end
+  if #lines > 0 then
+    local spec = { v = 1, z = "over", palette = palette, transform = { scale = opts.scale }, lines = lines }
+    if #dots > 0 then spec.dots = dots end
+    layers[#layers + 1] = { name = sb2_map_layers.ROUTE_LAYER, spec = spec }
+  end
   if #labels > 0 then
     layers[#layers + 1] = { name = sb2_map_layers.LABEL_LAYER,
       spec = { v = 1, z = "over", palette = palette, transform = { scale = opts.scale }, labels = labels } }
   end
   stats.ms = clock and (clock() - t0) * 1000 or nil
-  return { layers = layers, fallback = { segments = segments, colors = palette }, summary = summary, wars = all_wars, stats = stats,
-    anchor = { ax, ay }, grid = grid_out }
+  return { layers = layers, fallback = { segments = segments, colors = palette, marks = marks }, summary = summary,
+    wars = all_wars, stats = stats, anchor = { ax, ay }, grid = grid_out, routes = routes,
+    convoys_by_system = convoys.by_system, raids = show_conflicts and convoys.raids or {} }
 end
 
 _G["sb2_map_layers"] = sb2_map_layers

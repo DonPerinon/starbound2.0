@@ -308,17 +308,27 @@ Mod #61. Dočasný kontakt v systéme žije 5 min, dočasný svet 10 min.
 
 **Pošli:** „hotovo“ (riadky si prečítam z logu), pri FAIL screenshot chatu.
 
-## 19. Mapa: zvyšok vrstiev [save] (4 min)
+## 19. Mapa: mená, udalosti, konvoje [save] (8 min)
 
-Mod #42, #46, #62, fork #14 a #23 (F14 spevnenie). Územie je overené.
+Mod #42, #46, #62 a mapa P2, fork #14 a #23. Územie je overené.
 
-1. Navigačná konzola, galaxia: tlačidlo vrstvy **Konflikty**: sporný systém šachovnicou, blokáda kruhom, vojna hrubou
-   hranicou, štítok „VÁLKA … den N z M“. Vypni/zapni **Frakce**.
-2. Myš nad systém so stanicou: tooltip „Drží …, vliv …“, blokáda, vojna, nedostatok, „Známé stanice: N“, vek dát.
-3. Log: jeden `[SB2_MAP] layer check: …` s `on screen` > 0 a `drawLayer yes`; žiadny `canvas layer … outside`.
-4. `/scriptpane` (bez parametra): demo vrstiev ostré aj pri Options → Interface scale 2 a 3.
+Najprv náhľad (nič neukladá, netreba vojnu vo vesmíre):
 
-**Pošli:** screenshot mapy s tooltipom.
+1. Na lodi do chatu: `/run player.setProperty("sb2_map_preview", true)`, potom otvor navigačnú konzolu (galaxia).
+   **Má byť:** územia s menami frakcií, sporný systém šachovnicou, červený kruh blokády so štítkom, červená
+   frontová línia (ak sa územia dotýkajú), štítok „VÁLKA …“, mená hviezd pod hviezdami (do ~30 s).
+2. Zapni tlačidlo **Obchod**: čiarkované trasy (červená, žltá, sivá), bodky na trasách, červený krížik pri prepade.
+3. Myš na trasu mimo hviezd: tooltip „Konvoj A -> B: …, riziko …“. Myš na hviezdu: tooltip systému.
+4. Vypni postupne **Konflikty**, **Frakce**, **Obchod**: zmizne iba to, čo k tlačidlu patrí. Posuň mapu tam a späť.
+5. Vypni náhľad: `/run player.setProperty("sb2_map_preview", nil)` a zavri/otvor konzolu.
+
+Skutočné dáta (aspoň 2 stanice do 4 jednotiek od seba, t. j. susedné hviezdy):
+
+6. `/admin`, potom 3–5× `/sb2 day` (medzi nimi pár sekúnd). Otvor konzolu, zapni **Obchod**: trasy konvojov
+   (rovnaké ako v termináli → Konvoje). Vojnu a blokádu príkaz nevynúti, vznikajú samy (blok 21).
+7. Log: `[SB2_MAP] layer check: …` s `drawLayer yes`; žiadny `[Error]` s `[SB2_MAP]`.
+
+**Pošli:** screenshot náhľadu s tooltipom trasy a screenshot so skutočnými dátami.
 
 ## 20. F50: systém s objektom neznámeho typu [kópia] (10 min, voliteľné)
 
