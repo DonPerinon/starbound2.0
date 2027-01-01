@@ -319,7 +319,8 @@ t.check(u.known_stations[1].power_owner == CO and f.power_owned.st1, "ownership 
 t.check(fstate.sphereOwner(f, "st1", fcfg) == nil, "no NPC sphere on the owned station")
 t.check(power.state.power_p == 1 and power.state.tier == "firm", "P 1 (tier 1 unknown world): territorial company")
 t.check(company1.balance > 1000000, "territory income credited")
-t.check(company1.book[1].kind == "territory_income" and company1.book[1].ref:sub(1, 4) == "day:", "ledger ref is the day")
+t.check(company1.book[1].kind == "territory_income" and company1.book[1].ref:match("^c:co_1:day:%d+$") ~= nil,
+  "ledger ref is company + day (a company re-founded the same day does not hit the old ref)")
 local seen = {}
 for _, r in ipairs(elog:query({ limit = 100 }).records or elog:query({ limit = 100 })) do seen[r.t] = (seen[r.t] or 0) + 1 end
 t.check(seen["power.station_taken"] == 1, "one takeover event")

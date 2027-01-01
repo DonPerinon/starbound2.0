@@ -310,7 +310,8 @@ t.check(not r.ok and r.reason == "has_officer", "one officer per ship")
 day(2)
 day(3)
 local up = rows(company, "fleet_upkeep")
-t.check(#up >= 1 and up[#up].ref == "day:3", "daily fleet upkeep booked once per day as fleet_upkeep day:<d>")
+t.check(#up >= 1 and up[#up].ref == "c:co_1:day:3",
+  "daily fleet upkeep booked once per day as fleet_upkeep c:<company>:day:<d> (re-founded company: new ref)")
 local expect3 = math.floor(ord.upkeep(shipped, { type = "escort", crew = 10, status = "idle", officer = { role = "captain" } }) + 0.5)
 t.check(-up[#up].amount == expect3, "upkeep = hull + wages + officer (" .. tostring(-up[#up].amount) .. " px)")
 t.check(fleet.state.ships.sh_1.status == "idle", "ship ready after build days")
@@ -712,7 +713,7 @@ do
   dn = 2
   ed.universeDay(u2, f2, 2, cx)
   local row = nil
-  for _, r in ipairs(ch.state.ledger.open) do if r.t == "fleet_upkeep" and r.ref == "day:2" then row = r end end
+  for _, r in ipairs(ch.state.ledger.open) do if r.t == "fleet_upkeep" and r.ref:match(":day:2$") then row = r end end
   local company_writes = 0
   for _, k in ipairs(writes) do if k == company_m.KEY then company_writes = company_writes + 1 end end
   t.check(row ~= nil and ch.state.balances.pool == pool + row.px and not ch.pending and company_writes == 1,
