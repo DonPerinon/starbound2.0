@@ -240,9 +240,11 @@ local function _pool(self, sid, day)
   if p == nil then
     p = { d = day, n = max }
     self.state.crew_pool[sid] = p
+    self.dirty = true  -- novy zaznam (aj z citania `list`) sa musi ulozit
   elseif day > p.d then
     p.n = math.min(max, p.n + tier * self.cfg.crew.regen_per_tier * (day - p.d))
     p.d = day
+    self.dirty = true
   end
   return p
 end
@@ -285,6 +287,21 @@ local function _oref(self, op_id, base)
   local ref = base .. ":" .. tostring(op_id)
   if #ref > 96 then ref = "op:" .. sb2_util.truncateUtf8(tostring(op_id), 90) end
   return ref
+end
+
+-- Internal: ref riadku knihy viazany na firmu flotily. Cisla lodi (`sh_<n>`) a admin poradie zacinaju po zmene
+-- firmy od 1, ale `host_refs` knihy zrusenie a nove zalozenie firmy prezije: bez id firmy by predaj / salvage
+-- novej lode s rovnakym cislom narazil na stary ref (duplicate = nic sa nezauctuje).
+local function _coRef(self, base)
+  return "c:" .. sb2_util.truncateUtf8(tostring(self.state.company_id or "-"), 24) .. ":" .. base
+end
+
+-- Internal: vysledok zapisu do knihy -> true | false, dovod. `duplicate` (ref uz bol zauctovany, nic nepribudlo)
+-- a `ref_conflict` nie su uspech: volajuci nesmie tvrdit, ze peniaze prisli.
+local function _booked(ok, err, note)
+  if ok and note ~= "duplicate" and err ~= "duplicate" then return true end
+  if ok then return false, "duplicate" end
+  return false, err or "failed"
 end
 
 local function _remember(self, op_id, reply)
@@ -427,7 +444,11 @@ local function _priceEvent(self, day, sid, label, magnitude, categories, days, r
   local q = self.state.pending_events
   q[#q + 1] = { type = "regional_event", day = day, station_id = sid, label = label, magnitude = magnitude,
     categories = categories, expires_day = day + days, reason = reason }
+  return q[#q]
 end
+
+-- Internal: akumulator ucinkov jedneho vyhodnotenia (stropy cez viac rozkazov v ten isty den)
+local function _newAcc() return { patrol = {}, haul = {}, haul_ev = {} } end
 
 -- Internal: vrak (9.3): lod zmizne, salvage do pokladnice, posadka polovica do poolu stanice
 local function _wreck(self, co, ship_id, day, order_type)
@@ -437,8 +458,8 @@ local function _wreck(self, co, ship_id, day, order_type)
   _leaveOrder(self, ship_id, day, "lost")
   local salvage = math.floor((t and t.price or 0) * self.cfg.orders.salvage_pct + 0.5)
   if salvage >= 1 and co ~= nil then
-    local ok, err = co.host:credit(salvage, "salvage", "ship:" .. ship_id, "")
-    if not ok and err ~= "ref_conflict" then
+    local ok, err = _booked(co.host:credit(salvage, "salvage", _coRef(self, "ship:" .. ship_id), ""))
+    if not ok then
       _log(self, "warning: salvage of " .. ship_id .. " (" .. salvage .. " px) not booked: " .. tostring(err), "warn")
       salvage = 0
     end
@@ -455,7 +476,8 @@ local function _wreck(self, co, ship_id, day, order_type)
 end
 
 -- Internal: ucinky dna rozkazu (10.1); deltas = vplyv, co = firma
-local function _effects(self, o, res, day, universe, fs, known, deltas, patrol_added)
+local function _effects(self, o, res, day, universe, fs, known, deltas, acc)
+  local patrol_added = acc.patrol
   local e = self.cfg.effects
   local power = self.env.power
   local held = res ~= "lost"
@@ -484,10 +506,23 @@ local function _effects(self, o, res, day, universe, fs, known, deltas, patrol_a
     end
     local mag = math.min(e.haul_magnitude_cap, e.haul_magnitude * freighters)
     if mag > 0 and known[o.to] ~= nil then
-      _priceEvent(self, day, o.to, "co_haul", -mag, { o.category }, e.haul_event_days,
-        { key = "reason.power_haul", params = { { value = _pct(mag) }, { value = _company(self) },
-          { value = _stationName(known[o.from], o.from) } } })
-      co_delta(o.to, e.haul, "fleet_haul")
+      -- dve Prepravy do toho isteho ciela a kategorie: jeden event (rovnaky label by prvy prepisal), sucet so stropom
+      local ek = o.to .. "|" .. tostring(o.category)
+      local ev = acc.haul_ev[ek]
+      if ev ~= nil then mag = math.min(e.haul_magnitude_cap, -ev.magnitude + mag) end
+      local reason = { key = "reason.power_haul", params = { { value = _pct(mag) }, { value = _company(self) },
+        { value = _stationName(known[o.from], o.from) } } }
+      if ev ~= nil then
+        ev.magnitude, ev.reason = -mag, reason
+      else
+        acc.haul_ev[ek] = _priceEvent(self, day, o.to, "co_haul", -mag, { o.category }, e.haul_event_days, reason)
+      end
+      local room = e.haul_cap - (acc.haul[o.to] or 0)
+      local v = math.min(e.haul, room)
+      if v > 1e-9 then
+        acc.haul[o.to] = (acc.haul[o.to] or 0) + v
+        co_delta(o.to, v, "fleet_haul")
+      end
       _report(self, day, "fleet.report.haul", { _stationName(known[o.from], o.from), _stationName(known[o.to], o.to),
         { k = "market.cat." .. o.category }, _pct(mag) }, 1, o.id)
     end
@@ -497,8 +532,13 @@ local function _effects(self, o, res, day, universe, fs, known, deltas, patrol_a
     local rec = known[o.target]
     local blocker = nil
     if rec ~= nil then
+      local stance = _pstate(self).stance
       for _, ev in ipairs(sb2_faction_state.activeEvents(fs, day, "blockade")) do
-        if blocker == nil and (ev.target_station == o.target or ev.regional_key == _systemKey(rec)) then blocker = ev.faction end
+        -- iba blokada frakcie vo vojne s firmou (NPC vojna medzi frakciami Straz neprelomi)
+        local at_war = stance[ev.faction] ~= nil and stance[ev.faction].war ~= nil
+        if blocker == nil and at_war and (ev.target_station == o.target or ev.regional_key == _systemKey(rec)) then
+          blocker = ev.faction
+        end
       end
     end
     if blocker ~= nil then
@@ -526,12 +566,11 @@ local function _effects(self, o, res, day, universe, fs, known, deltas, patrol_a
       deltas[#deltas + 1] = { station_id = o.target, faction = o.faction, delta = -e.blockade_influence }
     end
     power:fleetGrievance(o.faction, day, "fleet_blockade", e.blockade_grievance)
-    self.state.blockade_days[o.target] = (self.state.blockade_days[o.target] or 0) + 1
   end
 end
 
 -- Internal: vyhodnotenie jedneho aktivneho rozkazu v den `day`
-local function _resolve(self, co, o, day, universe, fs, known, deltas, patrol_added, salt)
+local function _resolve(self, co, o, day, universe, fs, known, deltas, acc, salt)
   local odds, sources = self:odds(o, universe, fs, day)
   local res, contact = sb2_fleet_orders.roll(self.cfg, universe.world_seed or "sb2", o.id, day, odds, salt)
   local losses = self.state.losses
@@ -576,14 +615,15 @@ local function _resolve(self, co, o, day, universe, fs, known, deltas, patrol_ad
   end
   if contact and res ~= "lost" then
     for _, s in ipairs(ships) do s.xp = s.xp + 1 end
-    if main ~= nil and main.f ~= nil and (main.k == "war" or main.k == "co_war" or main.k == "blockade" or main.k == "gang") then
+    if res == "ok" and main ~= nil and main.f ~= nil
+        and (main.k == "war" or main.k == "co_war" or main.k == "blockade" or main.k == "gang") then
       self.env.power:fleetGrievance(main.f, day, "raiders", self.cfg.effects.raiders_defeated_grievance)
     end
   end
   o.last_result, o.last_day = res, day
   o.days_done = (o.days_done or 0) + 1
   o.preview = { ok = odds.ok, damaged = odds.damaged, lost = odds.lost, p_enc = odds.p_enc, p_win = odds.p_win }
-  _effects(self, o, res, day, universe, fs, known, deltas, patrol_added)
+  _effects(self, o, res, day, universe, fs, known, deltas, acc)
   for _, id in ipairs(applied.wrecked) do _wreck(self, co, id, day, o.type) end
   _log(self, "day " .. day .. ": order " .. o.id .. " " .. o.type .. " -> " .. res .. (contact and " (contact" or " (calm")
     .. ", ok " .. _pct(odds.ok) .. " / damaged " .. _pct(odds.damaged) .. " / lost " .. _pct(odds.lost) .. " %)")
@@ -625,6 +665,48 @@ local function _startOfDay(self, day, known)
   end
 end
 
+-- Internal: denna kontrola platnosti rozkazov (pred vyhodnotenim aj po FIS): Straz iba na vlastnej stanici,
+-- Blokada iba pocas vojny s frakciou, ktora stale drzi sferu ciela (nie vlastna stanica); lod pod
+-- `cond_return_only` alebo pod minimom posadky z rozkazu odide (rozkaz s jedinou lodou tym skonci).
+local function _validityStep(self, day, fs, known)
+  local pstate = _pstate(self)
+  for _, oid in ipairs(sb2_util.sortedKeys(self.state.orders)) do
+    local o = self.state.orders[oid]
+    local name = o and o.target and _stationName(known[o.target], o.target) or nil
+    if o ~= nil and o.type == "guard" and not _owned(self, o.target) then
+      _report(self, day, "fleet.report.guard_void", { name }, 2, oid)
+      _log(self, "day " .. day .. ": guard " .. oid .. " ended, " .. tostring(o.target) .. " is no longer owned")
+      _endOrder(self, oid, day, "not_owned")
+    elseif o ~= nil and o.type == "blockade" then
+      local st = pstate.stance[o.faction]
+      local owner = fs and sb2_faction_state.sphereOwner(fs, o.target, self.env.factions) or o.faction
+      if st == nil or st.war == nil then
+        _report(self, day, "fleet.report.blockade_peace", { name, { k = "faction." .. tostring(o.faction) } }, 2, oid)
+        _log(self, "day " .. day .. ": blockade " .. oid .. " ended, peace with " .. tostring(o.faction))
+        _endOrder(self, oid, day, "peace")
+      elseif _owned(self, o.target) or owner ~= o.faction then
+        _report(self, day, "fleet.report.blockade_void", { name, { k = "faction." .. tostring(o.faction) } }, 2, oid)
+        _log(self, "day " .. day .. ": blockade " .. oid .. " ended, " .. tostring(o.target) .. " is no longer held by "
+          .. tostring(o.faction))
+        _endOrder(self, oid, day, "target_changed")
+      end
+    end
+  end
+  local min_cond = self.cfg.orders.cond_return_only
+  for _, id in ipairs(sb2_util.sortedKeys(self.state.ships)) do
+    local s = self.state.ships[id]
+    local o = s.order and self.state.orders[s.order] or nil
+    local t = self.cfg.types[s.type]
+    if o ~= nil and o.type ~= "return" and t ~= nil and (s.condition < min_cond or s.crew < t.crew[1]) then
+      local oid = s.order
+      _leaveOrder(self, id, day, "detached")
+      _report(self, day, "fleet.report.detached", { s.name, _orderKey(o.type), s.condition, s.crew, t.crew[1] }, 2, id)
+      _log(self, "day " .. day .. ": ship " .. id .. " left order " .. oid .. " (condition "
+        .. s.condition .. " %, crew " .. s.crew .. "/" .. t.crew[1] .. ")")
+    end
+  end
+end
+
 -- Public API (stable)
 -- Krok 2c (pred FIS): stavba, oprava, cesty, vyhodnotenie aktivnych rozkazov. Zdroje vplyvu firmy z flotily
 -- pribudnu do `out` (vystup sb2_power_influence.sources, riadky dovodov Uzemia), tlak blokady na frakciu sa
@@ -634,14 +716,16 @@ function Host:beforeFaction(day, universe, fs, co, out, last_src)
   self:_adopt(co)
   local known = _known(universe)
   self.state.covers = sb2_fleet_state.newCovers(day)
-  self.state.pending_events = {}
+  -- pending_events sa tu nemazu: cenove eventy admin `resolve` cakaju na najblizsi krok 3b (afterFaction)
+  self.state.blockade_days = {}  -- stare pole (nepouzivane, A1 cita days_done rozkazu)
   _startOfDay(self, day, known)
-  local deltas, patrol_added = {}, {}
+  _validityStep(self, day, fs, known)
+  local deltas, acc = {}, _newAcc()
   for _, oid in ipairs(sb2_util.sortedKeys(self.state.orders)) do
     local o = self.state.orders[oid]
     if o ~= nil and o.status == "active" and o.start_day <= day and (o.last_day or -1) < day then
       o.id = oid
-      _resolve(self, co, o, day, universe, fs, known, deltas, patrol_added)
+      _resolve(self, co, o, day, universe, fs, known, deltas, acc)
       o = self.state.orders[oid]
       if o ~= nil and o.end_day ~= nil and day >= o.end_day then
         _report(self, day, "fleet.report.order_done", { _orderKey(o.type), o.label or "" }, 1, oid)
@@ -753,6 +837,7 @@ end
 function Host:afterFaction(day, universe, fs, co)
   if not self:isEnabled() then return nil end
   self:_adopt(co)
+  _validityStep(self, day, fs, _known(universe))  -- mier / strata stanice z dnesnych pravidiel ukonci rozkaz hned
   _reserveStep(self, day)
   _upkeepStep(self, co, day, universe)
   self.dirty = true
@@ -1033,14 +1118,19 @@ function Host:ship(universe, fs, day, args, co)
   elseif a == "activate" then
     if s.status ~= "reserve" then return { ok = false, reason = "ship_busy" } end
     if _used(self) + t.slot > _cap(self) + 1e-9 then return { ok = false, reason = "cap", cap = _cap(self) } end
-    s.status = "idle"
-    reply = { ok = true, status = "idle" }
+    -- rozostavana lod (zaloha ju vzala zo stavby) sa vrati na lodenicu, cas stavby plati dalej
+    s.status = (s.ready_day or 0) > day and "building" or "idle"
+    reply = { ok = true, status = s.status }
   elseif a == "sell" then
     if not (_docked(s) or s.status == "reserve") then return { ok = false, reason = "ship_busy" } end
     local px = math.floor(t.price * self.cfg.shipyard.sell_pct * s.condition / 100 + 0.5)
     if px >= 1 then
-      local ok, err = co.host:credit(px, "ship_sell", "ship:" .. id, "")
-      if not ok and err ~= "ref_conflict" then return { ok = false, reason = "failed" } end
+      local ok, err = _booked(co.host:credit(px, "ship_sell", _coRef(self, "ship:" .. id), ""))
+      if not ok then
+        -- lod ostava: bez pripisanych penazi sa nepreda (duplicate / ref_conflict = kniha uz ref pozna)
+        _log(self, "error: sale of " .. id .. " (" .. px .. " px) not booked: " .. tostring(err) .. ", the ship is kept", "error")
+        return { ok = false, reason = "failed" }
+      end
     end
     local p = _pool(self, s.location, day)
     p.n = p.n + s.crew
@@ -1059,7 +1149,10 @@ function Host:ship(universe, fs, day, args, co)
     _report(self, day, "fleet.report.repair", { s.name, px, s.repair_until }, 1, id)
   elseif a == "crew" then
     if not (_docked(s) or s.status == "building") then return { ok = false, reason = "ship_busy" } end
-    local want = math.floor(tonumber(args.count) or (t.crew[2] - s.crew))
+    if args.count ~= nil and (type(args.count) ~= "number" or args.count < 1 or args.count ~= math.floor(args.count)) then
+      return { ok = false, reason = "bad_count" }
+    end
+    local want = args.count or (t.crew[2] - s.crew)
     want = math.min(want, t.crew[2] - s.crew)
     if want < 1 then return { ok = false, reason = "crew_full" } end
     local p = _pool(self, s.location, day)
@@ -1171,6 +1264,13 @@ local function _draft(self, universe, fs, day, args, issue)
       end
       local st = _pstate(self).stance[f]
       o.war = not (st ~= nil and st.war ~= nil)
+      if o.war and st ~= nil then
+        -- primerie po mieri (P1): vojnu blokadou nejde vyhlasit skor
+        local truce = st.cooldowns and st.cooldowns.truce or nil
+        if type(truce) == "number" and truce > day then return nil, "truce", { faction = f, until_day = truce } end
+        -- vyhlasenie vojny porusi pakt / alianciu (sb2_power_host _betray): potvrdenie to musi povedat
+        if st.alliance ~= nil then o.betray = "alliance" elseif st.pact ~= nil then o.betray = "pact" end
+      end
     end
   end
   local days = nil
@@ -1215,7 +1315,7 @@ function Host:preview(universe, fs, day, args, co)
   return { ok = true, type = o.type, label = o.label, odds = { ok = odds.ok, damaged = odds.damaged, lost = odds.lost,
     p_enc = odds.p_enc, p_win = odds.p_win, s_fleet = odds.s_fleet, s_threat = odds.s_threat }, sources = src,
     ships = rows, travel = o.travel, start_day = o.start_day, end_day = o.end_day, war = o.war or nil,
-    faction = o.faction, quadrant = o.quadrant, category = o.category, upkeep = math.floor(upkeep + 0.5) }
+    betray = o.betray, faction = o.faction, quadrant = o.quadrant, category = o.category, upkeep = math.floor(upkeep + 0.5) }
 end
 
 -- Public API (stable): orderIssue { ... ako preview, v, op_id, odds = { ok, damaged, lost } z nahladu, confirm_war? }
@@ -1235,8 +1335,11 @@ function Host:issue(universe, fs, day, args, co)
       or math.abs(seen.lost - pv.odds.lost) > tol + 1e-9 then
     return { ok = false, reason = "odds_changed", preview = pv }
   end
-  if pv.war and args.confirm_war ~= true then return { ok = false, reason = "confirm_war", faction = pv.faction, preview = pv } end
+  if pv.war and args.confirm_war ~= true then
+    return { ok = false, reason = "confirm_war", faction = pv.faction, betray = pv.betray, preview = pv }
+  end
   local o = _draft(self, universe, fs, day, args, true)
+  o.betray = nil
   local oid = "or_" .. self.state.next_order_seq
   self.state.next_order_seq = self.state.next_order_seq + 1
   o.status = o.travel > 0 and "travel" or "active"
@@ -1343,20 +1446,22 @@ function Host:command(universe, fs, day, args, co)
     local n = math.floor(tonumber(words[3]) or 0)
     if n < 1 or n > 10000000 or co == nil then return { key = "fleet.cmd.usage" } end
     local seq = self.env.power:fleetAdminSeq()
-    local ok, err = co.host:credit(n, "admin_grant", "admin:" .. day .. ":" .. seq, "")
+    -- admin_seq zacina s novym stavom mocnosti (nova firma) znova od 1: ref nesie id firmy
+    local ok, err = _booked(co.host:credit(n, "admin_grant", "admin:" .. _short(co.api.realId(co.state) or "-") .. ":" .. day
+      .. ":" .. seq, ""))
     if not ok then return { key = "fleet.cmd.failed", params = { tostring(err) } } end
     _log(self, "admin: money +" .. n .. " px to the company fund")
     return { key = "fleet.cmd.money", params = { n } }
   end
   if sub == "resolve" then
     local known = _known(universe)
-    local deltas, patrol_added, n = {}, {}, 0
+    local deltas, acc, n = {}, _newAcc(), 0
     local seq = self.env.power:fleetAdminSeq()
     for _, oid in ipairs(sb2_util.sortedKeys(self.state.orders)) do
       local o = self.state.orders[oid]
       if o ~= nil and o.status == "active" then
         o.id = oid
-        _resolve(self, co, o, day, universe, fs, known, deltas, patrol_added, "admin" .. seq)
+        _resolve(self, co, o, day, universe, fs, known, deltas, acc, "admin" .. seq)
         n = n + 1
       end
     end

@@ -447,6 +447,7 @@ do
     { name = "Stardust", emblem = cc.emblems[1], color = cc.colors[1] }, { day = 1, clock = 1000, events = {} }).ok,
     "company founded")
   t.check(pr:status(ur, fr, 1, { uuid = "uA" }).member == true, "founder is a member")
+  t.check(pr:status(ur, fr, 1, {}).color == cc.colors[1], "status carries the company colour name")
   t.check(ch:credit(50000, "adjust", "seed:1", "") == true, "fund seeded")
   local args = { v = 1, op_id = "r1", uuid = "uA", station_id = "st1", px = 5000, name = "Gamma", tier = 4 }
   pr:trade(ur, 1, { report_id = "t1", station_id = "st1", kind = "sell", player = { uuid = "uA" },
@@ -550,6 +551,45 @@ widget.getData = function() return station_index end
 local bar_img = texts["facArea.facList.i" .. station_index .. ".barL"] or ""
 t.check(bar_img:find("?crop=", 1, true) ~= nil and bar_img:find("multiply=" .. ui.terrColors.company, 1, true) ~= nil,
   "station row draws the company share as a coloured bar segment")
+-- company colour: reply.color -> bar and labels; missing / unknown / not a string -> white; dark -> lightened
+do
+  for _, name in ipairs(SB2_TEST_CONFIGS["/configs/sb2_company.config"].colors) do
+    t.check(view.hex(ui.terrCompanyColors[name]) ~= nil, "bar colour defined for company colour " .. name)
+  end
+  local function built(color, map)
+    local r = util.deepCopy(rep)
+    r.color = color
+    local v = view.build(r, i18n.t, nil, { colors = ui.terrColors, company_colors = map or ui.terrCompanyColors })
+    for _, l in ipairs(v.rows) do
+      if l.kind == "station" then return l.bar.left.color, v.summary end
+    end
+  end
+  local hex, summary = built("orange")
+  t.check(hex == ui.terrCompanyColors.orange and summary:find("^#" .. hex .. ";", 1, true) ~= nil,
+    "company bar and name use the company colour")
+  for _, bad in ipairs({ "nil", "pink", 7 }) do
+    t.check(built(bad ~= "nil" and bad or nil) == ui.terrColors.company, "fallback white: " .. tostring(bad))
+  end
+  t.check(built("x", { x = "zz" }) == ui.terrColors.company, "invalid configured hex falls back to white")
+  local dark = built("x", { x = "000080" })
+  local r, g, b = tonumber(dark:sub(1, 2), 16), tonumber(dark:sub(3, 4), 16), tonumber(dark:sub(5, 6), 16)
+  t.check(0.299 * r + 0.587 * g + 0.114 * b >= 110 and b > r, "too dark colour is lightened, hue kept")
+  reply = util.deepCopy(rep)
+  reply.color = "orange"
+  panel:request()
+  panel:step()
+  for i, l in ipairs(panel.view.rows) do
+    if l.kind == "station" then
+      t.check((texts["facArea.facList.i" .. i .. ".barL"] or ""):find("multiply=" .. ui.terrCompanyColors.orange, 1, true) ~= nil,
+        "panel passes the colour table to the view")
+      break
+    end
+  end
+  reply = rep
+  panel:request()
+  panel:step()
+  for i = #sent, 2, -1 do sent[i] = nil end
+end
 panel:select()
 t.check(visible.terrInvestA == true and texts.reasonLabel:find("Invest", 1, true) ~= nil, "selected row offers investing")
 panel:invest(1)

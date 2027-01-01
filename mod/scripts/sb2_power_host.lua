@@ -1098,7 +1098,9 @@ function Host:status(universe, fs, day, args)
     if t.p > state.power_p and next_p == nil then next_p = t.p end
   end
   local last = state.income_days[#state.income_days]
-  return { ok = true, day = day, company = co.api.name(co.state), member = member == true, tier = state.tier,
+  local company = type(co.state.company) == "table" and co.state.company or {}
+  return { ok = true, color = type(company.color) == "string" and company.color or nil,
+    day = day, company = co.api.name(co.state), member = member == true, tier = state.tier,
     p = state.power_p, next_p = next_p, income = last and last.d == day and last.net or 0,
     tariff_income = last and last.d == day and last.tariff or 0, quadrants = sb2_util.count(state.quadrants),
     threshold = self.cfg.takeover.threshold, rows = rows, hidden = hidden,
@@ -1629,9 +1631,16 @@ function Host:fleet()
 end
 
 -- Public API (stable): konvoj na trase aktivnej Eskorty flotily neprepadne (volane z trade flow, iba citanie)
+-- Chyba flotily (pcall) vypne iba flotilu, konvoj sa vyhodnoti bez krytu.
 function Host:fleetEscortCover(convoy, day)
   local f = self:fleet()
-  return f ~= nil and f:escortCover(convoy, day) or false
+  if f == nil then return false end
+  local ok, res = pcall(f.escortCover, f, convoy, day)
+  if not ok then
+    f:fail("escort cover check failed on day " .. tostring(day) .. ": " .. tostring(res))
+    return false
+  end
+  return res == true
 end
 
 -- Internal: krok 2c flotily; vrati delty vplyvu NPC frakcii (blokada) pre dnesny report
@@ -1661,7 +1670,13 @@ end
 -- Internal: napad najateho gangu zastaveny flotilou (Straz na stanici / Hliadka v kvadrante)
 function Host:fleetRaidBlocked(station_id, quadrant, day, fid, gang)
   local f = self:fleet()
-  if f == nil or not f:raidBlocked(station_id, quadrant, day) then return false end
+  if f == nil then return false end
+  local ok, res = pcall(f.raidBlocked, f, station_id, quadrant, day)
+  if not ok then
+    f:fail("raid check failed on day " .. tostring(day) .. ": " .. tostring(res))  -- iba flotila, najazd sa vyhodnoti bez nej
+    return false
+  end
+  if res ~= true then return false end
   _log(self, "day " .. day .. ": raid of gang " .. tostring(gang) .. " hired by " .. tostring(fid) .. " on " .. station_id
     .. " stopped by the company fleet")
   return true

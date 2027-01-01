@@ -69,7 +69,9 @@ sb2_host_protocol.UMSG = {
   -- stale?, convoys, supply, politics, contracts, days, ... } | { ok = false, reason = disabled|computing|
   -- unknown_station|failed|bad_request }
   almanac = "sb2.universe.almanac",
-  -- Mocnost hracov (docs/player-power.md 16.8, P0): powerStatus { v, uuid, station_id?, tier? } -> { ok, dormant? | rows };
+  -- Mocnost hracov (docs/player-power.md 16.8, P0): powerStatus { v, uuid, station_id?, tier? } -> { ok, dormant? | rows, color? };
+  -- color = nazov farby firmy (sb2_company.config colors), volitelne: stary klient ho ignoruje a novy bez neho
+  -- (stary host) kresli firmu neutralne bielou, preto bez zvysenia v
   -- powerInvest { v, op_id, uuid, station_id, px, tier? } -> { ok, pct, px } | { ok = false, reason }
   powerStatus = "sb2.universe.powerStatus",
   powerInvest = "sb2.universe.powerInvest",

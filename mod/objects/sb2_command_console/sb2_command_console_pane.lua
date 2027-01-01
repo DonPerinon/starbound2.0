@@ -424,6 +424,12 @@ function pickSelected()
   if id == nil then return end
   order.ships[id] = not order.ships[id] or nil
   preview, confirm_war = nil, false
+  -- list vola callback iba pri zmene vyberu: vyber sa zrusi, aby dalsi klik na tu istu lod ju zase odznacil.
+  -- setListSelected s neznamym menom vyber zrusi; ak to engine odmietne alebo vyber ostane, list sa prestavi.
+  rebuilding = true
+  local ok = pcall(widget.setListSelected, "picks.list", "")
+  if not ok or widget.getListSelected("picks.list") ~= nil then rows.picks = {} end
+  rebuilding = false
   renderOrders()
 end
 

@@ -61,6 +61,19 @@ function sb2_power_view.hex(color)
   return table.concat(out)
 end
 
+-- Internal: minimalny jas (0-255, Rec. 601) farby firmy, aby bola citatelna na tmavom pozadi terminalu
+local MIN_LUMA = 110
+
+-- Internal: prilis tmavu "rrggbb" primiesa k bielej tak, aby mala jas aspon MIN_LUMA
+local function _readable(hex)
+  local r, g, b = tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
+  local luma = 0.299 * r + 0.587 * g + 0.114 * b
+  if luma >= MIN_LUMA then return hex end
+  local t = (MIN_LUMA - luma) / (255 - luma)
+  local function mix(v) return math.min(255, math.ceil(v + (255 - v) * t)) end
+  return string.format("%02x%02x%02x", mix(r), mix(g), mix(b))
+end
+
 -- Internal: kontext kreslenia (farby, mena, config mocnosti); opts su volitelne
 local function _ctx(reply, T, names, opts)
   opts = opts or {}
@@ -70,6 +83,10 @@ local function _ctx(reply, T, names, opts)
     local h = sb2_power_view.hex(v)
     if h ~= nil then colors[k] = h end
   end
+  -- farba firmy z odpovede (nazov) cez opts.company_colors; bez nej alebo pri neznamej ostava colors.company
+  local own = type(reply.color) == "string" and type(opts.company_colors) == "table"
+    and sb2_power_view.hex(opts.company_colors[reply.color]) or nil
+  if own ~= nil then colors.company = _readable(own) end
   local cfg = type(opts.config) == "table" and opts.config or nil
   return { T = T, names = names, colors = colors, cfg = cfg, day = reply.day,
     company = tostring(reply.company or "?"), threshold = reply.threshold or 0.5,
@@ -325,7 +342,8 @@ end
 -- Public API (stable)
 -- reply = odpoved powerStatus (ok, rows). names = fn(faction_id) -> meno.
 -- opts (volitelne) = { station_name = fn(id) -> meno|id, faction_color = fn(id) -> {r,g,b}|nil,
---   config = sb2_power.config (prahy pre vysvetlivky), colors = { company, head, ... } (hex / {r,g,b}) }.
+--   config = sb2_power.config (prahy pre vysvetlivky), colors = { company, head, ... } (hex / {r,g,b}),
+--   company_colors = { <nazov farby firmy> = hex } pre volitelne reply.color (inak colors.company) }.
 -- Vrati { note | nil, header, summary, status, hint, rows = { { kind, section, head/hint | title, state, info, bar,
 --   text, reason, detail, station } } }. kind: head | station | stance | offer | more.
 function sb2_power_view.build(reply, T, names, opts)

@@ -497,8 +497,9 @@ t.check(fleet:blockadeDays("st1") == 0 and fleet:strengthAt("st1") == 0, "A1 API
 do
   local s_before = #rows(company, "salvage")
   local fl = fleet.state
-  fl.ships.zz_1 = { type = "patrol", name = "W1", seq = 900, status = "idle", location = "st1", condition = 10, crew = 5, xp = 0 }
-  fl.ships.zz_2 = { type = "patrol", name = "W2", seq = 901, status = "idle", location = "st1", condition = 10, crew = 5, xp = 0 }
+  -- stav 40: nad hranicou `cond_return_only` (inak ich denna kontrola z rozkazu odvola), `lost` (-70) = vrak
+  fl.ships.zz_1 = { type = "patrol", name = "W1", seq = 900, status = "idle", location = "st1", condition = 40, crew = 5, xp = 0 }
+  fl.ships.zz_2 = { type = "patrol", name = "W2", seq = 901, status = "idle", location = "st1", condition = 40, crew = 5, xp = 0 }
   fl.orders.zo_1 = { type = "patrol", status = "active", ships = { "zz_1" }, issued_day = now, start_day = now, quadrant = "qX", label = "x" }
   fl.orders.zo_2 = { type = "patrol", status = "active", ships = { "zz_2" }, issued_day = now, start_day = now, quadrant = "qX", label = "y" }
   fl.ships.zz_1.order, fl.ships.zz_1.status = "zo_1", "order"
@@ -650,11 +651,11 @@ do
   -- radio
   local sent, props = {}, {}
   local entry = { n = 5, m = { "uA" }, r = { { n = 4, d = 1, k = "fleet.report.sold", p = { "A", 10 } }, { n = 5, d = 1, k = "fleet.report.repaired", p = { "B" } } } }
-  local rd = fradio.new({ mirror_entry = function() return entry end, uuid = function() return "uA" end,
+  local rd = fradio.new({ mirror_entry = function(k) return k == "fr" and entry or nil end, uuid = function() return "uA" end,
     radio = function(p) sent[#sent + 1] = p end, T = T, get_property = function(k) return props[k] end,
     set_property = function(k, v) props[k] = v end, check = 0 })
   rd:step(1)
-  t.check(#sent == 0 and props[fradio.PROPERTY] == 5, "radio: first sight does not replay old reports")
+  t.check(#sent == 0 and props[fradio.PROPERTY].u["-"] == 5, "radio: first sight does not replay old reports")
   entry = { n = 7, m = { "uA" }, r = { { n = 5, d = 1, k = "fleet.report.repaired", p = { "B" } },
     { n = 6, d = 2, k = "fleet.report.sold", p = { "C", 7 } }, { n = 7, d = 2, k = "fleet.report.repaired", p = { "D" } } } }
   rd:step(1)
@@ -718,6 +719,452 @@ do
     "day step: upkeep booked and written once (" .. company_writes .. " company writes)")
   t.check(ch_m.new({ inner = mem, cfg = cc, log = log, day = function() return dn end, clock = function() return 1000 end })
     :init() and mem.load(company_m.KEY).balances.pool == ch.state.balances.pool, "the day's rows are durable after the step")
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- review P2 (regresie): kazdy blok zlyha bez opravy
+-- ---------------------------------------------------------------------------------------------
+local function scene(cfg_fn)
+  local sapi, sco = fakeCompany()
+  sco.state.id = "co_1"
+  local pw = newPower({ api = sapi, company = sco, fleet_cfg = testCfg(cfg_fn) })
+  local S = { pw = pw, fl = pw:fleet(), company = sco, api = sapi, n = 0 }
+  S.u, S.f = world()
+  S.c = ed.buildContext({ log = log })
+  S.c.power = pw
+  S.co = { api = sapi, state = sco.state, host = sco, exists = true }
+  S.d = 1
+  ed.universeDay(S.u, S.f, 1, S.c)
+  function S.day(d) S.d = d; ed.universeDay(S.u, S.f, d, S.c) end
+  function S.give(type_id)
+    S.fl:command(S.u, S.f, S.d, { admin = true, uuid = "uA", words = { "fleet", "give", type_id } }, S.co)
+    local best, id = -1, nil
+    for sid, s in pairs(S.fl.state.ships) do if s.seq > best then best, id = s.seq, sid end end
+    return id
+  end
+  function S.msg(kind, args)
+    S.n = S.n + 1
+    args.v, args.uuid = 1, args.uuid or "uA"
+    if args.op_id == nil and kind ~= "list" and kind ~= "preview" then args.op_id = "rv" .. S.n end
+    return S.fl:message(kind, S.u, S.f, S.d, args, S.co)
+  end
+  function S.issue(args)
+    local pvw = S.msg("preview", util.deepCopy(args))
+    if not pvw.ok then return pvw end
+    args.odds = pvw.odds
+    return S.msg("issue", args)
+  end
+  function S.reported(key)
+    for _, e in ipairs(S.fl.state.reports) do if e.k == key then return true end end
+    return false
+  end
+  function S.lastHistory() local h = S.fl.state.order_history; return h[#h] end
+  return S
+end
+local function withRoll(res, fn)
+  local orig = ord.roll
+  ord.roll = function() return res, true end
+  local ok, err = pcall(fn)
+  ord.roll = orig
+  if not ok then error(err, 0) end
+end
+local function blockadeTarget(S)
+  for _, sid in ipairs({ "st4", "st5", "st6", "st7", "st8" }) do
+    local owner = fstate.sphereOwner(S.f, sid, fcfg)
+    if owner ~= nil then return sid, owner end
+  end
+  S.f.influence.st5 = { human = 0.9 }
+  return "st5", fstate.sphereOwner(S.f, "st5", fcfg)
+end
+
+-- blok regresie: chyba vo vnutri (napr. stary kod) = FAIL s hlaskou, ostatne bloky bezia dalej
+local function review(fn)
+  local ok, err = pcall(fn)
+  if not ok then t.check(false, "review block failed: " .. tostring(err)) end
+end
+
+-- 1) ref knihy po zmene firmy: predaj / salvage / admin peniaze nesmu narazit na stare ref
+review(function()
+  local S = scene()
+  local id = S.give("patrol")
+  local r1 = S.msg("ship", { ship_id = id, action = "sell" })
+  t.check(r1.ok and r1.px > 0 and #rows(S.company, "ship_sell") == 1, "sale of the first company's ship booked")
+  local seq0 = S.pw.state.admin_seq or 0
+  S.fl:command(S.u, S.f, S.d, { admin = true, uuid = "uA", words = { "fleet", "money", "777" } }, S.co)
+  -- zrusenie a nove zalozenie: nove id firmy, kniha (host_refs) ostava, flotila aj admin_seq zacinaju od 1
+  S.company.state.id = "co_2"
+  S.pw.state.admin_seq = seq0
+  local id2 = S.give("patrol")
+  t.check(id2 == id, "the new company's fleet numbers ships from 1 again (" .. tostring(id2) .. ")")
+  local bal = S.company.state.balances.pool
+  local r2 = S.msg("ship", { ship_id = id2, action = "sell" })
+  t.check(r2.ok and S.company.state.balances.pool == bal + r2.px and #rows(S.company, "ship_sell") == 2,
+    "sale after a company switch is credited (ref carries the company id)")
+  local rr = S.fl:command(S.u, S.f, S.d, { admin = true, uuid = "uA", words = { "fleet", "money", "777" } }, S.co)
+  t.check(rr.key == "fleet.cmd.money" and #rows(S.company, "admin_grant") == 2, "admin money after a company switch is credited")
+  -- kniha uz ref pozna (duplicate): lod sa nepreda a odpoved nehlasi peniaze
+  local id3 = S.give("patrol")
+  local px3 = math.floor(shipped.types.patrol.price * shipped.shipyard.sell_pct + 0.5)
+  S.company.refs["ship_sell|c:co_2:ship:" .. id3] = px3
+  local bal3 = S.company.state.balances.pool
+  local r3 = S.msg("ship", { ship_id = id3, action = "sell" })
+  t.check(not r3.ok and r3.px == nil and S.fl.state.ships[id3] ~= nil and S.company.state.balances.pool == bal3,
+    "duplicate ledger ref: sale refused, ship kept, no px reported")
+  S.company.refs["ship_sell|c:co_2:ship:" .. id3] = px3 + 1
+  r3 = S.msg("ship", { ship_id = id3, action = "sell" })
+  t.check(not r3.ok and S.fl.state.ships[id3] ~= nil, "ref_conflict: sale refused, ship kept")
+  -- salvage pri vraku: duplicate = 0 px v hlaseni
+  local s3 = S.fl.state.ships[id3]
+  local salv = math.floor(shipped.types.patrol.price * shipped.orders.salvage_pct + 0.5)
+  S.company.refs["salvage|c:co_2:ship:" .. id3] = salv
+  s3.condition = 40
+  local sv = S.issue({ type = "patrol", ships = { id3 }, target = "st1", days = 3 })
+  t.check(sv.ok, "patrol for the wreck test issued")
+  withRoll("lost", function() S.day(2); S.day(3) end)
+  local wreck = nil
+  for _, e in ipairs(S.fl.state.reports) do if e.k == "fleet.report.wrecked" then wreck = e end end
+  t.check(S.fl.state.ships[id3] == nil and wreck ~= nil and wreck.p[2] == 0 and #rows(S.company, "salvage") == 0,
+    "duplicate salvage ref: the wreck reports 0 px")
+end)
+
+-- 2) + 7) Blokada: mier ju ukonci, rovnako vlastna stanica v cieli; Straz na stratenej stanici skonci
+review(function()
+  local S = scene()
+  local hv = S.give("heavy")
+  local target, tfac = blockadeTarget(S)
+  local r = S.issue({ type = "blockade", ships = { hv }, target = target, confirm_war = true })
+  t.check(r.ok and S.pw.state.stance[tfac].war ~= nil, "review: blockade issued with war")
+  local oid = r.order_id
+  withRoll("ok", function()
+    local d = S.d
+    while S.fl.state.orders[oid] ~= nil and (S.fl.state.orders[oid].days_done or 0) < 1 and d < 20 do d = d + 1; S.day(d) end
+  end)
+  t.check(S.fl.state.orders[oid] ~= nil and S.fl.state.orders[oid].days_done >= 1, "review: blockade running")
+  S.pw.state.stance[tfac].war = nil  -- ako _peace v sb2_power_host
+  local done = S.fl.state.orders[oid].days_done
+  withRoll("ok", function() S.day(S.d + 1) end)
+  t.check(S.fl.state.orders[oid] == nil and S.lastHistory().result == "peace" and S.reported("fleet.report.blockade_peace"),
+    "peace ends the fleet blockade (result peace, report) " .. tostring(done))
+  t.check(S.fl.state.ships[hv].order == nil and S.fl.state.ships[hv].status == "idle", "blockade ships free after peace")
+  -- znova vojna, ciel sa stane vlastnou stanicou firmy
+  S.pw.state.stance[tfac].war = { since = S.d }
+  r = S.issue({ type = "blockade", ships = { hv }, target = target })
+  t.check(r.ok, "review: second blockade issued " .. tostring(r.reason))
+  S.pw.state.stations[target] = { owned_since = S.d, lead_days = 0, loss_days = 0, owner = "co_1", tariff = 0 }
+  withRoll("ok", function() S.day(S.d + 1) end)
+  t.check(S.fl.state.orders[r.order_id] == nil and S.lastHistory().result == "target_changed"
+    and S.reported("fleet.report.blockade_void"), "blockade ends when the target becomes company-owned")
+  -- Straz: stanica uz nie je vlastna
+  r = S.issue({ type = "guard", ships = { hv }, target = target })
+  t.check(r.ok, "review: guard issued at the owned station " .. tostring(r.reason))
+  S.pw.state.stations[target] = nil
+  withRoll("ok", function() S.day(S.d + 1) end)
+  t.check(S.fl.state.orders[r.order_id] == nil and S.lastHistory().result == "not_owned"
+    and S.reported("fleet.report.guard_void"), "guard ends when the station is no longer owned")
+end)
+
+-- 7) lod pod 30 % alebo pod minimom posadky odide z rozkazu
+review(function()
+  local S = scene()
+  local a, b = S.give("patrol"), S.give("patrol")
+  local r = S.issue({ type = "patrol", ships = { a, b }, target = "st1", days = 5 })
+  t.check(r.ok, "review: patrol with two ships")
+  withRoll("ok", function() S.day(2) end)
+  S.fl.state.ships[a].condition = 20
+  withRoll("ok", function() S.day(3) end)
+  local o = S.fl.state.orders[r.order_id]
+  t.check(o ~= nil and #o.ships == 1 and o.ships[1] == b and S.fl.state.ships[a].order == nil
+    and S.fl.state.ships[a].status == "idle" and S.reported("fleet.report.detached"), "ship below 30 % leaves the order")
+  S.fl.state.ships[b].crew = shipped.types.patrol.crew[1] - 1
+  withRoll("ok", function() S.day(4) end)
+  t.check(S.fl.state.orders[r.order_id] == nil and S.lastHistory().result == "detached",
+    "undercrewed last ship: the single-ship order ends")
+end)
+
+-- 3) aktivacia zo zalohy drzi cas stavby
+review(function()
+  local S = scene()
+  local id = S.give("patrol")
+  local s = S.fl.state.ships[id]
+  s.status, s.ready_day = "reserve", S.d + 3
+  local r = S.msg("ship", { ship_id = id, action = "activate" })
+  t.check(r.ok and r.status == "building" and s.status == "building", "activate before ready_day keeps the ship building")
+  S.day(2)
+  t.check(s.status == "building", "still building before ready_day")
+  S.day(4)
+  t.check(s.status == "idle", "ready on ready_day")
+  s.status = "reserve"
+  r = S.msg("ship", { ship_id = id, action = "activate" })
+  t.check(r.ok and s.status == "idle", "activate after ready_day = idle")
+end)
+
+-- 4) chyba flotily v kryte eskorty / nahlade najazdu vypne iba flotilu
+review(function()
+  local S = scene()
+  S.fl.escortCover = function() error("boom escort") end
+  local ok_e, res_e = pcall(function() return S.pw:fleetEscortCover({ source_station = "st1", dest_station = "st2" }, 2) end)
+  t.check(ok_e and res_e == false and S.pw:fleet() == nil and S.pw:isEnabled(), "escort cover error: fleet off, neutral answer")
+  local S2 = scene()
+  S2.fl.raidBlocked = function() error("boom raid") end
+  local ok_r, res_r = pcall(function() return S2.pw:fleetRaidBlocked("st1", "q", 2, "apex", "g") end)
+  t.check(ok_r and res_r == false and S2.pw:fleet() == nil and S2.pw:isEnabled(), "raid check error: fleet off, neutral answer")
+end)
+
+-- 6) Straz prelomi iba blokadu frakcie vo vojne s firmou
+review(function()
+  local S = scene()
+  local g = S.give("escort")
+  S.pw.state.stations.st3 = { owned_since = 1, lead_days = 0, loss_days = 0, owner = "co_1", tariff = 0 }
+  S.f.events[#S.f.events + 1] = { id = "ev_npc_bl", type = "blockade", faction = "floran", target_station = "st3",
+    started_day = 1, expires_day = 40 }
+  local r = S.issue({ type = "guard", ships = { g }, target = "st3" })
+  t.check(r.ok, "review: guard issued")
+  local function ended()
+    for _, e in ipairs(S.pw.state.pending_external) do
+      if e.kind == "end_blockade" and e.cause == "fleet_guard" then return true end
+    end
+    return false
+  end
+  local hit = false
+  local function hold(d)  -- stanica ostane firme (vysoky vplyv), aby Straz bezala
+    S.f.influence.st3 = { [CO] = 0.95 }
+    S.pw.state.stations.st3 = S.pw.state.stations.st3 or { owned_since = 1, lead_days = 0, loss_days = 0, owner = "co_1", tariff = 0 }
+    S.day(d)
+  end
+  withRoll("ok", function()
+    for d = 2, 2 + shipped.effects.guard_unblock_days + 1 do hold(d); hit = hit or ended() end
+  end)
+  t.check(S.fl.state.orders[r.order_id] ~= nil and S.fl.state.orders[r.order_id].last_result == "ok",
+    "review: guard still running at the owned station")
+  t.check(not hit and not S.reported("fleet.report.unblocked"), "guard ignores a blockade by a faction not at war with the company")
+  local st = S.pw.state.stance.floran
+  if st == nil then
+    S.pw:fleetDeclareWar("floran", S.d, "st3")
+    st = S.pw.state.stance.floran
+  else
+    st.war = { since = S.d }
+  end
+  withRoll("ok", function()
+    for d = S.d + 1, S.d + shipped.effects.guard_unblock_days + 1 do hold(d); hit = hit or ended() end
+  end)
+  t.check(hit or S.reported("fleet.report.unblocked"), "guard breaks the blockade of a faction at war with the company")
+end)
+
+-- nity: strop Prepravy, admin resolve nestrati eventy, trim drzi op_ring, count, krivda raiders, zrada / primerie,
+-- dirty po list, radio po vesmiroch
+review(function()
+  local S = scene()
+  local ids = {}
+  for i = 1, 4 do
+    ids[i] = S.give("freighter")
+    local r = S.issue({ type = "haul", ships = { ids[i] }, from = "st1", to = "st2", days = 3 })
+    t.check(r.ok, "review: haul " .. i .. " issued")
+  end
+  local captured = {}
+  local orig_after = S.pw.fleetAfter
+  S.pw.fleetAfter = function(self, ...)
+    local ev = orig_after(self, ...)
+    for _, e in ipairs(ev) do captured[#captured + 1] = e end
+    return ev
+  end
+  local day_out = nil
+  local orig_before = S.pw.fleetBefore
+  S.pw.fleetBefore = function(self, d, uu, ff, cco, out, ls)
+    local res = orig_before(self, d, uu, ff, cco, out, ls)
+    day_out = out
+    return res
+  end
+  withRoll("ok", function() S.day(2) end)
+  S.pw.fleetBefore = orig_before
+  local hauls = {}
+  for _, e in ipairs(captured) do if e.label == "co_haul" and e.station_id == "st2" then hauls[#hauls + 1] = e end end
+  t.check(#hauls == 1 and math.abs(hauls[1].magnitude + shipped.effects.haul_magnitude_cap) < 1e-9,
+    "four cargo runs: one price event, magnitude summed up to the cap (" .. #hauls .. ")")
+  local src = day_out and day_out.st2 or nil
+  local haul_infl = 0
+  for _, x in ipairs(src and src.src or {}) do if x[1] == "fleet_haul" then haul_infl = haul_infl + x[2] end end
+  t.check(haul_infl > 0 and haul_infl <= shipped.effects.haul_cap + 1e-9, "cargo run influence capped by haul_cap ("
+    .. tostring(haul_infl) .. ")")
+  -- admin resolve: eventy pockaju na dalsi krok 3b
+  captured = {}
+  withRoll("ok", function()
+    S.fl:command(S.u, S.f, S.d, { admin = true, uuid = "uA", words = { "fleet", "resolve" } }, S.co)
+  end)
+  local admin_day = S.d
+  withRoll("ok", function() S.day(3) end)
+  local from_admin = false
+  for _, e in ipairs(captured) do if e.label == "co_haul" and e.day == admin_day then from_admin = true end end
+  t.check(from_admin, "price events of an admin resolve are applied with the next day")
+  S.pw.fleetAfter = orig_after
+  -- count
+  local docked = S.give("escort")
+  S.fl.state.ships[docked].crew = shipped.types.escort.crew[1]
+  local r = S.msg("ship", { ship_id = docked, action = "crew", count = 0 })
+  t.check(not r.ok and r.reason == "bad_count", "crew count 0 refused")
+  r = S.msg("ship", { ship_id = docked, action = "crew", count = 1.5 })
+  t.check(not r.ok and r.reason == "bad_count", "crew count 1.5 refused")
+  r = S.msg("ship", { ship_id = docked, action = "crew", count = "2" })
+  t.check(not r.ok and r.reason == "bad_count", "crew count as text refused")
+  t.check(fview.errorText(function(k) return k end, { reason = "bad_count" }) == "fleet.error.bad_count", "bad_count has a text")
+  -- trim: op_ring ostava
+  local st = fst.new("co_1")
+  for i = 1, 20 do st.op_ring[i] = { "op" .. i, { ok = true } } end
+  for i = 1, 400 do st.reports[i] = { n = i, d = 1, k = "fleet.report.calm", p = { string.rep("x", 60) }, s = 1 } end
+  st.crew_pool.st1 = { d = 1, n = 5 }
+  fst.trim(st, { limits = { state_max_bytes = 600 } })
+  t.check(#st.op_ring == 20 and next(st.crew_pool) == nil and #st.reports == 0, "trim keeps op_ring, drops pool and reports first")
+end)
+
+review(function()
+  local S = scene()
+  local id = S.give("escort")
+  local o = { id = "zo_r", type = "patrol", status = "active", ships = { id }, issued_day = 1, start_day = 1, quadrant = "qX", label = "x" }
+  S.fl.state.orders.zo_r = o
+  S.fl.state.ships[id].order, S.fl.state.ships[id].status = "zo_r", "order"
+  S.fl.odds = function() return { main = { k = "war", f = "floran", p = 0.5 }, ok = 0.5, damaged = 0.3, lost = 0.2,
+    p_enc = 0.5, p_win = 0.5 }, {} end
+  local function raiders(d)
+    local st = S.pw.state.stance.floran
+    for _, x in ipairs(st and st.inputs or {}) do if x.k == "raiders" and x.d == d then return true end end
+    return false
+  end
+  withRoll("damaged", function() S.day(2) end)
+  t.check(not raiders(2), "damaged fight adds no raiders grievance")
+  withRoll("ok", function() S.day(3) end)
+  t.check(raiders(3), "won fight adds raiders grievance")
+  S.fl.odds = nil
+end)
+
+review(function()
+  local S = scene()
+  local hv = S.give("heavy")
+  local target, tfac = blockadeTarget(S)
+  local st = S.pw.state.stance[tfac]
+  if st == nil then
+    S.pw:fleetGrievance(tfac, 1, "test", 0)
+    st = S.pw.state.stance[tfac]
+  end
+  st.pact = { since = 1 }
+  local pvw = S.msg("preview", { type = "blockade", ships = { hv }, target = target })
+  t.check(pvw.ok and pvw.war and pvw.betray == "pact", "blockade preview names the broken pact")
+  local r = S.msg("issue", { type = "blockade", ships = { hv }, target = target, odds = pvw.odds })
+  i18n.load("en")
+  local txt = fview.errorText(i18n.t, r)
+  t.check(r.reason == "confirm_war" and r.betray == "pact" and txt:find("pact", 1, true) ~= nil,
+    "war confirmation mentions the broken pact: " .. txt)
+  t.check(fview.previewText(i18n.t, pvw):find("pact", 1, true) ~= nil, "preview text mentions the broken pact")
+  st.pact = nil
+  st.cooldowns = st.cooldowns or {}
+  st.cooldowns.truce = S.d + 5
+  pvw = S.msg("preview", { type = "blockade", ships = { hv }, target = target })
+  t.check(not pvw.ok and pvw.reason == "truce" and pvw.until_day == S.d + 5, "no blockade war during the truce")
+  t.check(fview.errorText(i18n.t, pvw):find(tostring(S.d + 5), 1, true) ~= nil, "truce error names the day")
+end)
+
+review(function()
+  local S = scene()
+  S.pw:save()
+  S.fl.dirty = false
+  S.fl.state.crew_pool = {}
+  S.fl:list(S.u, S.f, S.d, { uuid = "uA", world_id = "st4" }, S.co)
+  t.check(S.fl.state.crew_pool.st4 ~= nil and S.fl.dirty == true, "list creating a crew pool entry marks the state dirty")
+end)
+
+review(function()
+  local T = function(key, ...) i18n.load("en"); return i18n.t(key, ...) end
+  local entries = { m = { u = "uniA" }, fr = { n = 50, m = { "uA" }, r = {} } }
+  local sent, props = {}, {}
+  local rd = fradio.new({ mirror_entry = function(k) return entries[k] end, uuid = function() return "uA" end,
+    radio = function(p) sent[#sent + 1] = p end, T = T, get_property = function(k) return util.deepCopy(props[k]) end,
+    set_property = function(k, v) props[k] = util.deepCopy(v) end, check = 0 })
+  rd:step(1)
+  -- iny vesmir s vyssim cislom: stare hlasenia sa pri prvom videni neohlasia
+  entries = { m = { u = "uniB" }, fr = { n = 90, m = { "uA" }, r = { { n = 89, d = 1, k = "fleet.report.repaired", p = { "OLD" } },
+    { n = 90, d = 1, k = "fleet.report.repaired", p = { "OLD2" } } } } }
+  rd:step(61)
+  t.check(#sent == 0, "radio: first sight of another universe does not replay its reports")
+  -- spat vo vesmire A s novym hlasenim: posle sa (cislo A sa nemeria cislom B)
+  entries = { m = { u = "uniA" }, fr = { n = 51, m = { "uA" }, r = { { n = 51, d = 2, k = "fleet.report.repaired", p = { "NEW" } } } } }
+  rd:step(61)
+  t.check(#sent == 1 and sent[1].text:find("NEW", 1, true) ~= nil and props[fradio.PROPERTY].u.uniA == 51
+    and props[fradio.PROPERTY].u.uniB == 90, "radio: last seen counter kept per universe")
+end)
+
+-- 5) pult: opakovany klik na vybranu lod ju odznaci (list vola callback iba pri zmene vyberu, ako engine)
+local function consoleRun(strict)
+  local sel, owner, n = {}, {}, 0
+  local S = scene()
+  local id = S.give("patrol")
+  local model = S.fl:list(S.u, S.f, S.d, { uuid = "uA", world_id = "st1" }, S.co)
+  local sent_args = nil
+  local function reply(r)
+    return { finished = function() return true end, succeeded = function() return true end, result = function() return r end }
+  end
+  local stub = {
+    getListSelected = function(l) return sel[l] end,
+    -- strict: meno, ktore v liste nie je, engine odmietne (vyber sa potom zrusi prestavbou listu)
+    setListSelected = function(l, item)
+      if owner[item] ~= l then
+        if strict then error("no such list item") end
+        sel[l] = nil
+      else
+        sel[l] = item
+      end
+    end,
+    clearListItems = function(l)
+      sel[l] = nil
+      for it, ll in pairs(owner) do if ll == l then owner[it] = nil end end
+    end,
+    addListItem = function(l) n = n + 1; owner["it" .. n] = l; return "it" .. n end,
+  }
+  _G.widget = setmetatable(stub, { __index = function() return function() end end })
+  local pcfg_pane = SB2_TEST_CONFIGS["/objects/sb2_command_console/sb2_command_console_pane.config"]
+  _G.config = { getParameter = function() return pcfg_pane.sb2 end }
+  _G.pane = { setTitle = function() end, sourceEntity = function() return 1 end }
+  _G.world = { sendEntityMessage = function() return nil end, entityName = function() return "A" end }
+  _G.player = { uniqueId = function() return "uA" end, id = function() return 1 end }
+  _G.celestial = { currentSystem = function() return nil end }
+  _G.sb = { makeUuid = function() n = n + 1; return "u" .. n end, logInfo = function() end }
+  _G.universe = { sendServerUniverseMessage = function(_, a)
+    if a.op_id == nil and a.ships ~= nil then sent_args = a; return reply({ ok = false, reason = "bad_request" }) end
+    return reply(model)
+  end }
+  local real_require = require
+  require = function(name) if name:sub(1, 9) == "/scripts/" then return real_require(name:sub(10, -5)) end return real_require(name) end
+  local ok_load, err_load = pcall(dofile, "mod/objects/sb2_command_console/sb2_command_console_pane.lua")
+  require = real_require
+  if not ok_load then return false, err_load end
+  init(); update(1)
+  tabOrders()
+  local function pickItem()
+    local best = nil
+    for it, l in pairs(owner) do
+      if l == "picks.list" and (best == nil or tonumber(it:sub(3)) > tonumber(best:sub(3))) then best = it end
+    end
+    return best
+  end
+  local function click()
+    local it = pickItem()
+    if sel["picks.list"] ~= it then sel["picks.list"] = it; pickSelected() end
+  end
+  local function picked()
+    sent_args = nil
+    btnPreview(); update(0)
+    return sent_args ~= nil and sent_args.ships ~= nil and sent_args.ships[1] == id
+  end
+  click()
+  local first = picked()
+  click()
+  local second = picked()
+  click()
+  local third = picked()
+  return first and not second and third, "pick " .. tostring(first) .. ", unpick " .. tostring(not second)
+    .. ", pick again " .. tostring(third)
+end
+for _, strict in ipairs({ false, true }) do
+  local ok_c, res_c, why = pcall(consoleRun, strict)
+  t.check(ok_c and res_c == true, "console: a second click on a picked ship unpicks it (strict=" .. tostring(strict) .. ") "
+    .. tostring(ok_c and why or res_c))
 end
 
 t.finish()
