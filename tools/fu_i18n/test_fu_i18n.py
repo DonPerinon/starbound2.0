@@ -35,6 +35,118 @@ def check_tooltips_abilities_categories(tmp):
     assert got == {"/items/categories.config|/labels/beecomb": "Bee Comb"}, got
 
 
+def check_generated_quests(tmp):
+    # generatedText variants (arc position / species / plain lists), fluff word pools (not the
+    # tag names), note templates, quest locations and text pools, also what a mod appends by
+    # patch (pool appends addressed from the base game list); both build modes carry them
+    sys.path.insert(0, HERE)
+    from extract_strings import extract
+    import build_patches
+    root, mod = os.path.join(tmp, "gen_root"), os.path.join(tmp, "gen_mod")
+    files = {
+        "quests/generated/templates/fetch.questtemplate": {"id": "fetch", "parameters": {"item": {"type": "item"}},
+            "scriptConfig": {"portraits": {"default": "questGiver"}, "treasureNote": ["Loot at <treasureLocation>"],
+                "generatedText": {
+                    "title": ["Fetch for <questGiver>"],
+                    "text": {"first": {"floran": ["Floran needsss <item>."], "default": ["Get <item>, <friend>."]},
+                             "default": {"default": ["Next, <item>."]}},
+                    "fluff": [["friend", ["pal", "buddy"]], ["mood", ["<questGiver.pronoun.subject> is sad"]]]}}},
+        "quests/generated/locations.config": {"garden": {"grave1": {"name": "lone grave", "tags": ["generic"], "range": 600}}},
+        "quests/generated/pools/npcthreats.config": [[0, [[["generic"], {"name": "bandits", "typeName": "bandit"}]]]],
+        "quests/generated/pools/furniture.config": [[0, [[["x"], {"name": "woodenchair"}]]]],
+        "quests/generated/pools/hatadjectives.config": [[0, [["stylish", "caphead"]]]],
+    }
+    for rel, data in files.items():
+        os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+        json.dump(data, open(os.path.join(root, rel), "w", encoding="utf-8"))
+    t = "/quests/generated/templates/fetch.questtemplate|/scriptConfig/"
+    got = extract(root)[0]
+    assert got == {
+        t + "generatedText/title/0": "Fetch for <questGiver>",
+        t + "generatedText/text/first/floran/0": "Floran needsss <item>.",
+        t + "generatedText/text/first/default/0": "Get <item>, <friend>.",
+        t + "generatedText/text/default/default/0": "Next, <item>.",
+        t + "generatedText/fluff/0/1/0": "pal", t + "generatedText/fluff/0/1/1": "buddy",
+        t + "generatedText/fluff/1/1/0": "<questGiver.pronoun.subject> is sad",
+        t + "treasureNote/0": "Loot at <treasureLocation>",
+        "/quests/generated/locations.config|/garden/grave1/name": "lone grave",
+        "/quests/generated/pools/npcthreats.config|/0/1/0/1/name": "bandits",
+        "/quests/generated/pools/hatadjectives.config|/0/1/0/0": "stylish",
+    }, got
+    os.makedirs(os.path.join(mod, "quests/generated/pools"))
+    json.dump([{"op": "add", "path": "/fuencounters", "value": {"camp": {"name": "prisoner camp", "range": 600}}}],
+              open(os.path.join(mod, "quests/generated/locations.config.patch"), "w", encoding="utf-8"))
+    json.dump([{"op": "add", "path": "/0/1/-", "value": [["generic"], {"name": "hobos"}]},
+               {"op": "add", "path": "/0/1/-", "value": [["generic"], {"name": "raiders"}]}],
+              open(os.path.join(mod, "quests/generated/pools/npcthreats.config.patch"), "w", encoding="utf-8"))
+    pool = "/quests/generated/pools/npcthreats.config|"
+    loc = {"/quests/generated/locations.config|/fuencounters/camp/name": "prisoner camp"}
+    assert extract(mod)[0] == loc                      # appends need the base game list
+    got = extract(mod, base_assets=root)[0]
+    assert got == dict(loc, **{pool + "/0/1/1/1/name": "hobos", pool + "/0/1/2/1/name": "raiders"}), got
+    table = {"schema_version": 1, "language": "cs", "entries": {
+        pool + "/0/1/1/1/name": {"en": "hobos", "cs": "vandráci", "status": "draft"},
+        t + "generatedText/fluff/0/1/0": {"en": "pal", "cs": "kámoš", "status": "draft"}}}
+    out = os.path.join(tmp, "gen_out")
+    build_patches.build(table, out, include_draft=True)
+    ops = json.load(open(os.path.join(out, "quests/generated/pools/npcthreats.config.patch"), encoding="utf-8"))
+    # a pool name is replaced only while the entry still holds the English text
+    assert ops == [[{"op": "test", "path": "/0/1/1/1/name", "value": "hobos"},
+                    {"op": "add", "path": "/0/1/1/1/name", "value": "vandráci"}]], ops
+    ops = json.load(open(os.path.join(out, "quests/generated/templates/fetch.questtemplate.patch"), encoding="utf-8"))
+    assert ops == [[{"op": "test", "path": "/scriptConfig/generatedText/fluff/0/1/0"},
+                    {"op": "replace", "path": "/scriptConfig/generatedText/fluff/0/1/0", "value": "kámoš"}]], ops
+    build_patches.build_table(table, out, include_draft=True)
+    data = json.load(open(os.path.join(out, "sb2_fu_cs_strings/translations.json"), encoding="utf-8"))["assets"]
+    assert ["/0/1/1/1/name", "hobos", "vandráci"] in data["/quests/generated/pools/npcthreats.config"], data
+    # the real vanilla table has no English generated quest text left
+    real = json.load(open(os.path.join(HERE, "../../translations/vanilla_cs.json"), encoding="utf-8"))["entries"]
+    left = [k for k, e in real.items() if "/generatedText/" in k and not e.get("cs")]
+    assert not left, left[:5]
+    print("  generated quest text, locations and pools are extracted and built")
+
+
+def check_quest_word_tables(tmp):
+    # pronoun table, objective lines and single-word directions of /quests/quests.config,
+    # also what a mod adds there by patch; then the table build carries them
+    sys.path.insert(0, HERE)
+    from extract_strings import extract
+    import build_patches
+    root, mod = os.path.join(tmp, "quest_root"), os.path.join(tmp, "quest_mod")
+    for base in (root, mod):
+        os.makedirs(os.path.join(base, "quests"))
+    json.dump({"pronouns": {"male": {"subject": "he", "copulative": "he is"}},
+               "pronounGenders": {"floran": {"male": "neutral"}},
+               "objectiveDescriptions": {"return": "Return to <questGiver>"},
+               "directions": [{"angleRange": [1, 2], "descriptions": [" above", " above us"]}],
+               "spawnEntities": {"monsterEvolution": {"poptop": "adultpoptop"}}},
+              open(os.path.join(root, "quests/quests.config"), "w", encoding="utf-8"))
+    json.dump([{"op": "add", "path": "/objectiveDescriptions/kill", "value": "Kill <current>"},
+               {"op": "add", "path": "/pronounGenders/cat", "value": {"male": "neutral"}}],
+              open(os.path.join(mod, "quests/quests.config.patch"), "w", encoding="utf-8"))
+    q = "/quests/quests.config|"
+    got = extract(root)[0]
+    assert got == {q + "/pronouns/male/subject": "he", q + "/pronouns/male/copulative": "he is",
+                   q + "/objectiveDescriptions/return": "Return to <questGiver>",
+                   q + "/directions/0/descriptions/0": " above",
+                   q + "/directions/0/descriptions/1": " above us"}, got
+    assert extract(mod)[0] == {q + "/objectiveDescriptions/kill": "Kill <current>"}
+    table = {"schema_version": 1, "language": "cs", "entries": {
+        k: {"en": v, "cs": "x" + v, "status": "draft"} for k, v in got.items()}}
+    out = os.path.join(tmp, "quest_out")
+    build_patches.build_table(table, out, include_draft=True)
+    data = json.load(open(os.path.join(out, "sb2_fu_cs_strings/translations.json"), encoding="utf-8"))
+    assert ["/pronouns/male/subject", "he", "xhe"] in data["assets"]["/quests/quests.config"], data
+    # the real tables cover every pronoun form for all three genders
+    real = json.load(open(os.path.join(HERE, "../../translations/vanilla_cs.json"), encoding="utf-8"))["entries"]
+    forms = [k.split("/")[-1] for k in real if k.startswith(q + "/pronouns/male/")]
+    assert len(forms) == 12, forms
+    for gender in ("male", "female", "neutral"):
+        for form in forms:
+            assert real["%s/pronouns/%s/%s" % (q, gender, form)]["cs"], (gender, form)
+    print("  quest word tables are extracted and built")
+
+
 def check_lenient_parser(tmp):
     # Real FU cases: // after a value, tab inside a string, // and ", }" inside strings,
     # /* */ comments, trailing commas.
@@ -382,6 +494,8 @@ def main():
     check_lenient_parser(tmp)
     check_tooltips_abilities_categories(tmp)
     check_placeholders_skipped()
+    check_quest_word_tables(tmp)
+    check_generated_quests(tmp)
     check_walk_rules()
     check_two_tables(tmp)
     check_table_mode(tmp)

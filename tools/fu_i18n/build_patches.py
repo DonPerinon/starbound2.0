@@ -73,9 +73,20 @@ def guarded(ops):
         return ops
     sets = [top] if top else []
     for op in deep:
+        if "expect" in op:
+            # the node must still hold the English text (see VALUE_GUARDED)
+            op = dict(op)
+            sets.append([{"op": "test", "path": op["path"], "value": op.pop("expect")}, op])
+            continue
         need = op["path"] if op["op"] == "replace" else op["path"].rsplit("/", 1)[0]
         sets.append([{"op": "test", "path": need}, op])
     return sets
+
+
+# Assets whose pointers count list entries a mod appended (FU adds quest threats with
+# "/0/1/-"; the extractor numbers them from the base game list). Another mod appending first
+# shifts them, so their op also tests the English value and is skipped when it differs.
+VALUE_GUARDED = ("/quests/generated/pools/",)
 
 
 def select_entries(table, include_draft=False):
@@ -99,8 +110,11 @@ def select_entries(table, include_draft=False):
 
 def build(table, out_dir, include_draft=False):
     per_file = {}
-    for asset_path, pointer, _en, cs in select_entries(table, include_draft):
-        per_file.setdefault(asset_path, []).append({"op": patch_op(pointer), "path": pointer, "value": cs})
+    for asset_path, pointer, en, cs in select_entries(table, include_draft):
+        op = {"op": patch_op(pointer), "path": pointer, "value": cs}
+        if asset_path.startswith(VALUE_GUARDED):
+            op["expect"] = en
+        per_file.setdefault(asset_path, []).append(op)
     for asset_path, ops in per_file.items():
         target = os.path.join(out_dir, asset_path.lstrip("/") + ".patch")
         os.makedirs(os.path.dirname(target), exist_ok=True)
