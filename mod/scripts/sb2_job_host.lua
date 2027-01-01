@@ -218,7 +218,7 @@ function Host:list(universe, fs, day, args)
     faction = type(args.faction) == "string" and args.faction or nil, max_cards = self.cfg.board.max_cards,
     distance = here and function(sid) return sb2_job_board.distance(here, sb2_job_board.station(universe, sid)) end })
   local visited = false
-  if args.visit == true and station_id ~= nil then visited = sb2_job_board.noteVisit(universe, station_id, day) end
+  if args.visit == true and station_id ~= nil then visited = sb2_job_board.noteVisit(universe, station_id, day, args.tier) end
   return { ok = true, day = day, cards = selected, unavailable = unavailable }, visited
 end
 

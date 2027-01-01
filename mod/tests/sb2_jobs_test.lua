@@ -93,7 +93,8 @@ t.check(se.jobs.jb_0001.status == "expired" and out.events[1].type == "expired" 
   "expired after duration_days, cooldown blocks a new one")
 board.day(se, env(), un, f, 17, { last = true })
 t.check(se.jobs.jb_0002 ~= nil, "new job after the cooldown")
-board.noteVisit(un, "b", 18)
+board.noteVisit(un, "b", 18, 4.6)
+t.check(un.known_stations[1].tier == 4, "visit records the station tier")
 board.day(se, env(), un, f, 19, { last = true })
 t.check(se.jobs.jb_0002.status == "void" and se.jobs.jb_0002.close_reason == "seen", "signal gone: void with reason")
 
@@ -239,5 +240,42 @@ for _ = 1, 2 do
 end
 t.check(paid == 140 and sent[2] == "sb2.universe.jobReport", "survey is reported automatically and paid once")
 t.check(props.sb2_job_player.done.jb_0009 == true, "tracking quest is told the job is done")
+
+-- universe host: spravy nastenky, denny krok, reputacia zdroja `job`, zrkadlo
+do
+  local uh, proto = require("sb2_universe_host"), require("sb2_host_protocol")
+  local rep_m = require("sb2_rep_host")
+  local U = proto.UMSG
+  local inner = storage.newMemoryBackend()
+  local host = uh.new({ inner = inner, backend = storage.newUniverseBackend(inner), ctx = ed.buildContext({ log = log }),
+    cfg = proto.loadConfig(), log = log, make_seed = function() return "seed" end, make_uid = function() return "uid00001" end,
+    clock = function() return 1000 end, is_admin_uuid = function() return true end,
+    make_reputation = function(get_log, get_contracts)
+      return rep_m.new({ inner = inner, cfg = rcfg, factions = ctx.factions, tags = ctx.tags, log = log, get_log = get_log,
+        contracts = get_contracts })
+    end,
+    make_jobs = function(get_log, get_sources)
+      return host_mod.new({ inner = inner, cfg = cfg, factions = ctx.factions, log = log, money_mult = money,
+        get_log = get_log, sources = get_sources })
+    end })
+  t.check(host:init(), "universe host with the job board")
+  t.check(host:handleMessage(U.register, { station_id = "st1", info = { world_coords = { 0, 0, 0 }, home_race = "floran" } }).ok,
+    "station registered")
+  for _ = 1, 8 do t.check(host:handleMessage(U.advanceDay, { uuids = { "admin" } }).ok, "day") end
+  local uuid = "0123456789abcdef0123456789abcdef"
+  local r = host:handleMessage(U.jobs, { giver = "terminal", station_id = "st1", uuid = uuid, visit = true })
+  t.check(r.ok and #r.cards >= 1 and r.cards[#r.cards].v == 1, "board through the universe message")
+  local card = nil
+  for _, c in ipairs(r.cards) do if c.src == "job" then card = c end end
+  t.check(card ~= nil and card.station_id == "st1", "unvisited station got a price survey")
+  if card ~= nil then
+    local rr = host:handleMessage(U.jobReport, { v = 1, job_id = card.ref, report_id = "job:" .. card.ref .. ":" .. uuid,
+      uuid = uuid, name = "Miro", station_id = "st1" })
+    t.check(rr.ok and rr.reward_px > 0, "survey report through the universe message")
+    local p = host.reputation.state.players[uuid]
+    t.check(card.issuer == nil or (p ~= nil and p.r[card.issuer] ~= nil), "reputation source 'job' applied")
+    t.check(inner.load(jstate.KEY).jobs[card.ref].status == "resolved", "job state saved by the universe host")
+  end
+end
 
 t.finish()

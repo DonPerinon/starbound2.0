@@ -110,7 +110,8 @@ function Panel:request()
   self.error_key = nil
   local env = self.env
   _send(self, "list", sb2_host_protocol.UMSG.jobs, { giver = env.giver, faction = env.faction,
-    station_id = env.station_id(), uuid = env.uuid and env.uuid() or nil, visit = env.station_id() ~= nil })
+    station_id = env.station_id(), uuid = env.uuid and env.uuid() or nil, visit = env.station_id() ~= nil,
+    tier = env.tier and env.tier() or nil })
   _pump(self)
 end
 
@@ -450,6 +451,7 @@ function sb2_job_panel.engineEnv(env)
   env.uuid = function() local ok, v = pcall(player.uniqueId); return ok and v or nil end
   env.player_name = function() local ok, v = pcall(function() return world.entityName(player.id()) end); return ok and v or nil end
   env.pay = function(px) player.addCurrency("money", px) end
+  env.tier = function() local ok, v = pcall(world.threatLevel); return ok and v or nil end
   env.get_property = function(k) local v = player.getProperty(k); return v end
   env.set_property = function(k, v) player.setProperty(k, v) end
   env.track = {

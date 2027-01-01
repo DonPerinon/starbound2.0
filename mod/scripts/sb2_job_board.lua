@@ -40,12 +40,17 @@ function sb2_job_board.distance(a, b)
   return math.max(math.abs(x[1] - y[1]), math.abs(x[2] - y[2]))
 end
 
--- Public API (stable): hraci vidia ceny stanice (terminal / nastenka na stanici); true = pole sa zmenilo
-function sb2_job_board.noteVisit(universe, station_id, day)
+-- Public API (stable): hraci vidia ceny stanice (terminal / nastenka na stanici); tier = threat level jej
+-- sveta (pre nasobok odmeny). true = zaznam stanice sa zmenil
+function sb2_job_board.noteVisit(universe, station_id, day, tier)
   local rec = _station(universe, station_id)
-  if rec == nil or rec.last_seen_day == day then return false end
+  if rec == nil then return false end
+  local changed = rec.last_seen_day ~= day
   rec.last_seen_day = day
-  return true
+  if type(tier) == "number" and tier >= 1 and tier <= 10 and rec.tier ~= math.floor(tier) then
+    rec.tier, changed = math.floor(tier), true
+  end
+  return changed
 end
 
 -- Internal: stanica v dosahu max_jumps od niektorej nedavno videnej; bez takej je v dosahu kazda

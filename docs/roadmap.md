@@ -73,7 +73,7 @@ Features (všetky čistý výpočet nad dátami v0.1, bez combatu):
 | 12 | Tariffs & Embargoes | prvá utility akcia frakcie s priamym dopadom na cenu |
 | 16 | Migration Flows | populácia ako multiplikátor turnoveru, most medzi blokádou a vplyvom |
 | 20 | Industrial Chains | výrobné reťazce v JSON, dôvod „chýba ore“ |
-| 02 | Dynamic Contract Board | iba šablóny z existujúcich eventov, bez quest generátora |
+| 02 | Dynamic Contract Board | iba šablóny z existujúcich eventov, bez quest generátora; rozšírenie: jedna nástenka všetkých zákaziek a zákazky zo stavu galaxie s riadkom „Prečo“ (`docs/quests-bosses-arenas.md`, Q0 implementované, checklist 27) |
 | 13 | Colony Demand | prvá fáza: tenanti generujú dopyt, bez vlastného trade postu |
 | 18 | Station Siege & Relief | prvá fáza: timer, kapitulácia, relief kontrakty |
 | 26 | Bosses | privolateľní bossovia z bety (Iron Beacon, Inactive Robot, Decoy Princess) a vojnový veliteľ ako frakčná zákazka; `docs/bosses.md` |

@@ -97,6 +97,7 @@ local function _engineEnv(cfg)
     end,
     gossip_line = _gossipLine,
     open_board = function(args)
+      if type(player.interact) ~= "function" then return _log("player.interact is not available, no job board", "warn") end
       local pane_cfg = root.assetJson("/interface/scripted/sb2_jobs/sb2_jobs.config")
       pane_cfg.sb2_job_context = { faction = args.faction, station_id = args.station_id }
       player.interact("ScriptPane", pane_cfg, player.id())
