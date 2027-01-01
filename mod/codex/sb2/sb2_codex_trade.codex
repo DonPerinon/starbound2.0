@@ -1,0 +1,16 @@
+{
+  "id": "sb2_codex_trade",
+  "species": "human",
+  "title": "The Trader's Primer",
+  "description": "Why goods cost what they cost.",
+  "icon": "/codex/human/humancover1.png",
+  "contentPages": [
+    "Every station keeps its own shelves. What it holds in plenty is cheap there; what it lacks is dear. A price is not a whim of the merchant, it is the answer to one question: how badly does this place need the thing you carry?",
+    "Convoys carry goods from where they are made to where they are wanted. When a convoy arrives, the shelves fill and the price falls. When one is delayed or lost, the shelves empty and the price climbs. A trader who reads the station log sees this coming.",
+    "Your own trade moves the market too. Sell a hold full of one thing to one station and you are no longer selling into a shortage. Spread your cargo, and always read the reason printed under a price."
+  ],
+  "itemConfig": {
+    "rarity": "common",
+    "price": 5
+  }
+}

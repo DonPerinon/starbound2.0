@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "_comment": "docs/content-v05.md 3: vynimky z pravidiel obsahu. Kazda vynimka ma dovod.",
+  "scopes": [ "mod", "mod_history" ],
+  "engine_patches": {
+    "configs/sb2_environment.config": "asset of our engine fork (F47 gate), not a vanilla/FU file"
+  },
+  "prefix_path_exceptions": {
+    "_metadata": "engine metadata, one per mod (merged by the engine, not overwritten)",
+    "configs/lang/": "language packs en/sk/cs, loaded only by sb2_i18n from these paths"
+  }
+}

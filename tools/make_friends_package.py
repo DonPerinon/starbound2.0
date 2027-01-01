@@ -47,7 +47,7 @@ DEFAULT_FORK_REF = "origin/sb2/release-main"
 MODS = {"sb2": "mod", "sb2_history": "mod_history", "sb2_fu_cs": "mod_fu_cs"}
 MOD_EXCLUDE_DIRS = {"tests", "__pycache__", ".git"}
 MOD_EXCLUDE_FILES = {".generated_by_sb2_fu_i18n", ".generated_layout_patches", "README.md", ".DS_Store"}
-TRANSLATION_TABLES = ("fu_cs.json", "vanilla_cs.json", "arcana_cs.json", "elithian_cs.json")
+TRANSLATION_TABLES = ("fu_cs.json", "vanilla_cs.json", "arcana_cs.json", "elithian_cs.json", "sb2_cs.json")
 
 CLIENT_EXE = "starbound.exe"
 SERVER_EXE = "starbound_server.exe"

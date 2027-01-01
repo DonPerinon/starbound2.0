@@ -1,0 +1,56 @@
+{
+  "type" : "sb2_faction_official",
+  "baseType" : "base",
+
+  "persistent" : false,
+
+  "damageTeamType" : "friendly",
+  "damageTeam" : 1,
+
+  "dropPools" : [ ],
+
+  "scripts" : [
+    "/npcs/bmain.lua",
+    "/scripts/sb2_presence_npc.lua"
+  ],
+
+  "scriptConfig" : {
+    "behavior" : "hostileguard",
+
+    "behaviorConfig" : {
+      "leapWindup" : 0.75,
+      "rangedAimTime" : 1.0,
+      "rangedWindupTime" : 0.01
+    },
+
+    "aggressive" : false,
+
+    "personalities" : [
+      [1.0, { "personality" : "normal", "reactions" : {} }]
+    ],
+
+    "dialog" : {
+      "attack" : "/dialog/combat.config:attack",
+      "reattack" : "/dialog/combat.config:reattack",
+      "killedTarget" : "/dialog/combat.config:killedTarget",
+      "lostTarget" : "/dialog/combat.config:lostTarget",
+      "outOfSight" : "/dialog/combat.config:outOfSight",
+      "cheerOn" : "/dialog/combat.config:cheerOn",
+      "cantReach" : "/dialog/combat.config:cantReach"
+    },
+
+    "combat" : {
+      "meleeWeaponWindups" : { "default" : 0.45, "broadsword" : 0.45, "dagger" : 0.3 },
+      "meleeWeaponCooldowns" : { "default" : 1.0, "broadsword" : 1.7, "dagger" : 0.7 }
+    }
+  },
+
+  "statusControllerSettings" : {
+    "stats" : {
+      "maxHealth" : { "baseValue" : 90.0 },
+      "powerMultiplier" : { "baseValue" : 0.75 },
+      "protection" : { "baseValue" : 1.0 },
+      "healthRegen" : { "baseValue" : 0.0 }
+    }
+  }
+}

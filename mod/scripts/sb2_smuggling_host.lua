@@ -23,6 +23,7 @@ local sb2_contraband = sb2_load("sb2_contraband")
 local sb2_customs_rules = sb2_load("sb2_customs_rules")
 local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_contract_board = sb2_load("sb2_contract_board")
+local sb2_content_items = sb2_load("sb2_content_items")
 local sb2_station = sb2_load("sb2_station")
 
 local sb2_smuggling_host = {}
@@ -145,18 +146,24 @@ end
 local function _stationName(rec) return _short(rec.display_name or rec.station_id, 32) end
 
 -- Internal: colny kontext stanice pre hraca (nil = stanica bez colnice)
-local function _context(self, fs, day, rec, uuid, p)
+local function _context(self, fs, day, rec, uuid, p, docs)
   local owner = sb2_faction_state.sphereOwner(fs, rec.station_id, self.env.factions)
   if not sb2_contraband.hasCustoms(self.env.ccfg, owner) then return nil end
   local war = fs.factions[owner] and fs.factions[owner].at_war_with or nil
   local tier = _repTier(self, uuid, owner)
   local level = _level(self, p, day)
   local f = self.env.ccfg.factions[owner]
+  -- doklady obsahu (docs/content-v05.md 5.9): licencia vlastnika stanice, priepustka blokujucej frakcie
+  local blockade = sb2_contract_board.blockadeOf(fs, rec, day, self.env.factions)
+  local licenses = type(docs) == "table" and docs.licenses or nil
   local chance, lines = sb2_customs_rules.inspectRisk(self.env.scfg, { faction = owner,
+    license = sb2_content_items.find(licenses, owner, uuid, day) ~= nil,
     base = f and f.customs and f.customs.base or nil, tier = tier, war = war,
-    blockaded = sb2_contract_board.blockadeOf(fs, rec, day, self.env.factions) ~= nil,
+    blockaded = blockade ~= nil,
     notoriety = level, forced = self.state.force == true })
-  return { faction = owner, war = war, tier = tier, level = level, p = chance, lines = lines,
+  local permit = blockade ~= nil and type(docs) == "table"
+    and sb2_content_items.find(docs.permits, blockade.faction, uuid, day) ~= nil and blockade.faction or nil
+  return { faction = owner, war = war, tier = tier, level = level, p = chance, lines = lines, permit = permit,
     rules = sb2_contraband.listFor(self.env.ccfg, owner, { war = war, tier = tier }) }
 end
 
@@ -289,7 +296,7 @@ function Host:arrival(universe, fs, day, args)
       if until_day <= day then p.ban[sid] = nil; _dirty(self) end
     end
     reply.ban_until = p.ban[args.station_id]
-    local ctx = _context(self, fs, day, rec, args.uuid, p)
+    local ctx = _context(self, fs, day, rec, args.uuid, p, args.documents)
     if ctx == nil then return reply end
     p.seq = p.seq + 1
     _dirty(self)
@@ -299,6 +306,11 @@ function Host:arrival(universe, fs, day, args)
     local rows = _rows(self, ctx.rules, args.manifest)
     if #rows == 0 then
       reply.result = "clean"
+      return reply
+    end
+    if ctx.permit ~= nil then
+      reply.result, reply.permit = "permit", ctx.permit
+      _log(self, _short(p.name) .. " passed the blockade with a transit permit of " .. ctx.permit)
       return reply
     end
     local value = sb2_customs_rules.value(rows)
@@ -481,7 +493,7 @@ function Host:risk(universe, fs, day, args)
         match = (rec.system_key or (type(rec.world_coords) == "table" and sb2_station.systemKey(rec.world_coords))) == key
       end
       if match and #out.stations < MAX_STATION_ROWS then
-        local ctx = _context(self, fs, day, rec, args.uuid, p)
+        local ctx = _context(self, fs, day, rec, args.uuid, p, args.documents)
         if ctx ~= nil then
           out.stations[#out.stations + 1] = { station_id = rec.station_id, station = _stationName(rec),
             faction = ctx.faction, war = ctx.war, p = ctx.p, lines = ctx.lines, rules = ctx.rules }

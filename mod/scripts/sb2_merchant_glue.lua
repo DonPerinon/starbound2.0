@@ -26,6 +26,7 @@ local function sb2_load(name)
 end
 
 local sb2_util = sb2_load("sb2_util")
+local sb2_presence = sb2_load("sb2_presence")
 local sb2_config = sb2_load("sb2_config")
 local sb2_station = sb2_load("sb2_station")
 local sb2_storage = sb2_load("sb2_storage")
@@ -65,6 +66,7 @@ Provider.__index = Provider
 -- env = { cfg (merchant config), hcfg (sb2_host config), ecfg (economy config, nepouzite zatial),
 --         now() -> sekundy, get_property(key), world_id() -> string|nil, unit_price(name) -> number|nil,
 --         log(msg, level), request_language(source_id) -> promise|nil, i18n = sb2_i18n (volitelne),
+--         presence(state) (volitelne: frakcne NPC, sb2_presence),
 --         auto = sb2_auto_station requester (volitelne; bez neho sa stanica nezaklada automaticky),
 --         obchod (volitelne, bez nich onTrade nic nerobi): trade_cfg (sb2_trade_report config), tracked(name) -> bool,
 --         entity_id() -> number, next_seq() -> int (monotonne per entita), world_time() -> number,
@@ -324,6 +326,10 @@ function Provider:decorate(trading, kind, name, source_id)
       return trading, nil
     end
     local state = self.cache and self.cache.state
+    if self.env.presence ~= nil then
+      local pok, perr = pcall(self.env.presence, state)
+      if not pok then _logOnce(self, "presence_error", "faction presence failed: " .. tostring(perr), "error") end
+    end
     local hidden = state and sb2_market_state.hiddenItems(state, state.day_index) or nil
     local out, st = sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price,
       hidden = hidden })
@@ -599,6 +605,8 @@ function sb2_merchant_glue.engineProvider()
         return cached or nil
       end,
       log = engineLog,
+      -- obsah C1 (docs/content-v05.md 5.2): frakcne NPC pri obchodnikovi; chyba nikdy neovplyvni obchod
+      presence = function(state) sb2_presence.onMerchant(state) end,
       request_language = function(source_id)
         if type(world.sendEntityMessage) ~= "function" then return nil end
         return world.sendEntityMessage(source_id, sb2_merchant_glue.LANGUAGE_MESSAGE)

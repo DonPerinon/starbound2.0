@@ -821,3 +821,24 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 - **Dátum:** 2027-01-01
 - **Stav:** schválený autorom 2027-01-01. Všetkých 19 otázok prijatých s navrhnutými odpoveďami (vrátane 1, 2, 4, 9, 13, 18); sekcie 3, 5.9 a 5.10 platia. F56 sa zapíše do `engine-fork.md` ako voliteľný riadok. Bez kódu.
 - **Ďalší krok po schválení:** C0 (nástroj a zámok) a C1 paralelne s in-game testami jadra v0.5; C2b až po overení F50 v hre.
+
+---
+
+## Implementácia C0 + C1 (2027-01-01)
+
+**C0:** `tools/check_content_compat.py` (R1–R4, R6–R8, R13, R14, zámok), `tools/fu_content_refs.json`, `tools/content_compat.json` (výnimky s dôvodom), `tools/test_check_content_compat.py`; `tools/release.py` ho spúšťa s `--strict-lock`. Po update FU: `python3 tools/check_content_compat.py`, potom vedome `--update-lock`.
+
+**C1:** `sb2_presence*.lua`, npctype `sb2_faction_guard` / `sb2_faction_official`, vlajka `sb2_faction_flag`, doklady a medaily (`sb2_items.config`), tri knihy, riadok licencie a priepustka na colnici.
+
+**Odchýlky od návrhu:**
+- NPC vznikajú iba pri hooknutom obchodníkovi na svete s market stavom a vlastníkom sféry; preskočí sa loď a okolie upravené hráčom (`isPlayerModified`).
+- Zabitú stráž nahradí až `respawn_cooldown_seconds` (900 s), nie „ďalšie načítanie sveta“.
+- Výzbroj: tiery 1–4 (vanilla rasové brnenie vyššie nemá jednotné mená).
+- Vlajka bez vlastníka: interakciou sa dá vybrať frakcia. Recept odomkne úradník od úrovne Dôveryhodný.
+- Reč stráže neuvádza posledný zápis reputácie (iba postoj a cestu späť); klebeta je jeden riadok denníka po pozdrave.
+
+**Nedokončené:**
+- C0: runtime `content_refs` v `sb2_fu_check`, register `sb2_content_placed`, `/sb2 uninstall-check`, návod na odinštalovanie v `PLAYERS.md`; R3 voči Arcana / Elithian iba cez `--extra`; R5, R7b, R9–R12, R15 nemajú statickú kontrolu (R9–R11 začnú platiť s dungeonmi).
+- Doklady: host ich neeviduje (`itemIssue` / `itemRedeem`, 5.9.3); overuje iba majiteľa, frakciu a deň z itemu (trust-based). Licencia rieši iba `scope: inspection`, nie povolenie tovaru.
+- Odhad rizika v termináli licenciu nezarátava (colné okno a radio pri vstupe do systému áno).
+- Zatykač, potvrdenka firmy, žetón, zásielky, diely flotily: neskoršie fázy.

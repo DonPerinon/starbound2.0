@@ -445,6 +445,8 @@ world property `sb2_tf` (`v = 1`).
 | `sb2_field_objects.config` | Field generator radius (`radius_min/max/default/step`), `initial_fraction`, `capacity` | The SB2 generator makes circles only. |
 | `sb2_environment.config.patch` | Turns the fork's F47 gate on (`/enabled` = true) | A patch, because the fork owns `/configs/sb2_environment.config`. |
 
+| `sb2_content.config`, `sb2_presence.config`, `sb2_items.config` | Content C1 (`docs/content-v05.md`): parts on/off, faction NPC slots and caps, reactions, flag images; item classes, documents, medals, books | Provisional, `schema_version` 1. |
+
 The fork's F48 gate (`/configs/sb2_world_conversion.config`) is not patched: SB2 does not use world conversion yet.
 
 ### 3.18 Other configs (Provisional unless noted)

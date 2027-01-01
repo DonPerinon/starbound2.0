@@ -1,0 +1,16 @@
+{
+  "id": "sb2_codex_company",
+  "species": "human",
+  "title": "Partners and the Treasury",
+  "description": "How a trading company keeps its books.",
+  "icon": "/codex/human/humancover3.png",
+  "contentPages": [
+    "A company is a few friends who agree to share a purse and a ledger. One founds it, others join by invitation. Nobody is forced to stay, and nobody can take what the ledger does not show as theirs.",
+    "The treasury holds common money. Every deposit and withdrawal is written down with a name and a day. A receipt is only paper: the ledger is the truth, so keep the book honest and there is nothing to argue about.",
+    "A company that trades together grows heavy in the market. Where it invests, its voice is heard, and in time a station may fly its colours instead of a faction's."
+  ],
+  "itemConfig": {
+    "rarity": "common",
+    "price": 5
+  }
+}
