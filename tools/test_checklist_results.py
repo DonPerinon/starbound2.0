@@ -60,6 +60,12 @@ PASS_LOG = HEADER + [
     L("12:11:00", "Info", "[SB2_MAP] layer check: camera (1.00, 2.00) scale 3.0, anchor (0, 0), transform origin (1, 1) "
                           "scale 3.0 offset (0, 0), cells 249, on screen 249, drawLayer yes, engine raster"),
     L("12:12:00", "Warn", "SystemWorldServer: skipping system object 1234 of unknown type 'sb2_escort_contact' in system x; kept"),
+    L("12:12:30", "Info", "[SB2_ASL_PROBE] S-A5 INFO timing ticks=40 elapsed_s=0.67 cpu_ms=18.20 avg_ms_per_tick=0.455"),
+    L("12:12:31", "Info", "[SB2_ASL_PROBE] S-A5 PASS verdict=station reason=- point=agent p0=(10.0,20.0) anchors=5"),
+    L("12:12:40", "Info", "[SB2_ASL_PROBE] PC-P1 PASS system 1:2:3 planets=6 with_params=5 with_dungeon_lists=5"),
+    L("12:12:50", "Info", "[SB2_ASL_PROBE] PC-P2 PASS npc=77 type=villageguard team friendly:0 -> enemy:1 held=4/4 restored=true"),
+    L("12:12:55", "Info", "[SB2_ASL_PROBE] PC-P3 PASS dungeon=3 (9 of 9 nearby NPCs) race=avian guards=4 civil=5"),
+    L("12:12:56", "Info", "[SB2_ASL_PROBE] S-A6 PENDING needs F64 (world.setEntitiesDormant in this engine: no)"),
     L("12:13:00", "Error", "Could not apply patch from file /x.patch in source: 'OtherMod'"),
     L("12:13:01", "Warn", "Root: something unrelated"),
 ]
@@ -82,6 +88,8 @@ FAIL_LOG = HEADER + [
     L("12:07:11", "Error", "[SB2_GOSSIP] probe: FAILED npc=4 error=x"),
     L("12:07:20", "Info", "[SB2_POWER] tariff at st1 set to 10 %"),
     L("12:07:21", "Warn", "[SB2_POWER] warning: tariff income of day 4 (50 px) not booked: insufficient"),
+    L("12:08:00", "Info", "[SB2_ASL_PROBE] S-A5 PASS verdict=station reason=- point=agent"),
+    L("12:08:10", "Warn", "[SB2_ASL_PROBE] PC-P2 FAIL npc=7 type=villageguard held=0/4 restored=true (held<samples = behavior resets the team -> F69)"),
 ]
 
 
@@ -111,7 +119,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_table_is_complete_and_valid(self):
         ids = [b["id"] for b in cr.BLOCKS]
-        self.assertEqual(ids, [str(i) for i in range(1, 23)])
+        self.assertEqual(ids, [str(i) for i in range(1, 24)])
         for b in cr.BLOCKS:
             self.assertIn(b["judge"], ("log", "partial", "manual"))
             for key in ("ran", "pass", "fail", "info"):
@@ -122,7 +130,7 @@ class ChecklistTest(unittest.TestCase):
 
     def test_pass(self):
         st = status(self.rep(PASS_LOG))
-        for bid in ("Q", "1", "2", "4", "5", "6", "7", "11", "12", "14", "15", "18", "19", "20", "22"):
+        for bid in ("Q", "1", "2", "4", "5", "6", "7", "11", "12", "14", "15", "18", "19", "20", "22", "23"):
             self.assertEqual(st[bid], "PASS", bid)
         for bid in ("3", "8", "9", "10", "13", "16", "17", "21"):
             self.assertEqual(st[bid], "MANUAL", bid)
@@ -138,7 +146,7 @@ class ChecklistTest(unittest.TestCase):
     def test_fail(self):
         rep = self.rep(FAIL_LOG)
         st = status(rep)
-        for bid in ("Q", "1", "2", "4", "6", "11", "12", "16", "18", "19", "20", "22"):
+        for bid in ("Q", "1", "2", "4", "6", "11", "12", "16", "18", "19", "20", "22", "23"):
             self.assertEqual(st[bid], "FAIL", bid)
         self.assertEqual(st["17"], "MANUAL")          # survey errors belong to the scanner (16)
         self.assertEqual(st["5"], "NOT RUN")
@@ -154,7 +162,7 @@ class ChecklistTest(unittest.TestCase):
                                        L("12:00:40", "Info", "[SB2_GOSSIP] probe: NO_NPC within 10")]))
         self.assertEqual(st["2"], "PARTIAL")
         self.assertEqual(st["11"], "PARTIAL")
-        for bid in ("1", "4", "5", "6", "7", "12", "14", "15", "18", "19", "20", "22"):
+        for bid in ("1", "4", "5", "6", "7", "12", "14", "15", "18", "19", "20", "22", "23"):
             self.assertEqual(st[bid], "NOT RUN", bid)
         self.assertEqual(st["Q"], "PARTIAL")
         empty = status(self.rep(HEADER))

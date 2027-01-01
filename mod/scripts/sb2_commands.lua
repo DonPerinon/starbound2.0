@@ -69,8 +69,8 @@ function sb2_commands.handle(env, connection_id, args)
   local world_id = env.client_world(connection_id)
   if type(world_id) ~= "string" or world_id == "" or world_id == "Nowhere" then return T("diag.error.noWorld") end
   return env.send_world(world_id, sb2_host_protocol.WMSG.diag,
-    { sub = req.sub, item = req.item, n = req.n, action = req.action, mode = req.mode, player = env.uuid(connection_id),
-      lang = sb2_i18n.getLanguage() })
+    { sub = req.sub, item = req.item, n = req.n, action = req.action, mode = req.mode, probe = req.probe, opt = req.opt,
+      player = env.uuid(connection_id), lang = sb2_i18n.getLanguage() })
 end
 
 -- Internal: engine env v kontexte command processora (OpenStarbound)

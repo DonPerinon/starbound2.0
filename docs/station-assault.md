@@ -835,6 +835,18 @@ A0 je úplná hra: útok, výsledok a okupácia fungujú aj bez flotily a bez ž
 
 **Sondy pred A0 (in-game, lokálne):** S-A1 spawn directora na svete stanice cez agenta a check-in (v instancii, ak eskorta B0 už overila, preskočiť); S-A2 `protected` dungeon stanice zabráni kladeniu a kopaniu hráčom aj počas boja; S-A3 `sb2_raid_advance` s cieľom = bod (obrancovia sa zhromaždia pri bode, nezaseknú sa na dverách staníc); S-A4 `root.flushModStorage` po štarte + zabitie procesu → záznam prežije; **S-A5** prieskum bojiska na všetkých 5 vanilla staniciach (s FU) a na jednej `sb2_station_*`: verdikt, počet bodov, čas záplavy, body vizuálne v chodbách (debug značky), nie v doku ani vo vákuu; **S-A6** F64 na obchodníkovi a `spacevillager`: zmizne, obrancovia ho ignorujú, po prebudení rovnaký sortiment a poloha, reštart počas uspatia = bdelý; **S-A7** F66 záloha počas hry na stanici, `restore` na uvoľnenom svete, svet sa načíta.
 
+**Výsledky sond** (admin príkazy `/sb2 probe …`, log `[SB2_ASL_PROBE]`, postup `docs/in-game-test-checklist.md` blok 23; prieskum beží skutočným algoritmom `mod/scripts/sb2_asl_field.lua`, ktorý A0 prevezme, čísla v `mod/configs/sb2_probes.config:field` = `sb2_assault.config:field` tohto docu):
+
+| Sonda | Príkaz | Stav | Výsledok |
+|---|---|---|---|
+| S-A1 spawn directora a check-in | – | pokryté eskortou B0 (`/sb2 escortprobe`), ak prešla | – |
+| S-A2 `protected` dungeon stanice | `/sb2 probe field` (riadok `S-A2`, `isTileProtected` a `dungeonId` bodu); kopanie a kladenie ručne | čaká na test | – |
+| S-A3 `sb2_raid_advance` k bodu | – | čaká na nájazdy B (skript neexistuje) | – |
+| S-A4 `root.flushModStorage` + zabitie procesu | – | pokryté blokmi 1 a 3 checklistu (úložisko, F42) | – |
+| **S-A5** prieskum bojiska (5 vanilla staníc s FU + 1 `sb2_station_*`) | `/sb2 probe field [here]` | čaká na test | verdikt, počet bodov, `elapsed_s`, `avg_ms_per_tick`, `f67` za každú stanicu; screenshot `/debug` bodov |
+| S-A6 F64 uspatie | `/sb2 probe caps` ukáže, či engine F64 má | čaká na F64 (PENDING) | – |
+| S-A7 F66 záloha a návrat | `/sb2 probe caps` | čaká na F66 (PENDING) | – |
+
 ---
 
 ## 15. Otvorené otázky pre autora (s navrhnutou odpoveďou)

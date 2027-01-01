@@ -723,6 +723,18 @@ Test riadkov: **F68** gtest na vygenerovanom svete s dvomi dungeonmi (mená, id 
 
 Brzda z `CLAUDE.md` platí: kód až po A0 v hre. **Sondy pred PC0:** PC-P1 `celestial.visitableParameters` na klientovi v navigácii vráti `dungeons` vrstiev (vzor kukagps) pre nenavštívenú planétu; PC-P2 `world.callScriptedEntity(villageguard, "npc.setDamageTeam", …)` zmení tím a stráž bojuje s hráčom, návrat funguje; PC-P3 prieskum na 4 osadách (avian, floran, apex, hylotl podvodné): srdce, hranice, počty; PC-P4 F64 na `villager` a `merchant` v osade (zmiznú, po prebudení rovnaký obchod, `objecttracker` bez reakcie); PC-P5 F66 záloha planéty (veľkosť, čas).
 
+**Výsledky sond** (admin príkazy `/sb2 probe …`, log `[SB2_ASL_PROBE]`, postup `docs/in-game-test-checklist.md` blok 23; čisté funkcie prieskumu v `mod/scripts/sb2_site_survey.lua`, ktoré PC0 prevezme, katalóg a typy NPC v `mod/configs/sb2_probes.config:site`):
+
+| Sonda | Príkaz | Stav | Výsledok |
+|---|---|---|---|
+| PC-P1 `celestial.visitableParameters` → `dungeons` vrstiev, nenavštívená planéta | `/sb2 probe dungeons` (na lodi na orbite; na planéte aj `current=true`) | čaká na test | – |
+| PC-P2 tím stráže cez `world.callScriptedEntity(id, "npc.setDamageTeam", …)`, drží sa, návrat | `/sb2 probe guard [s]` | čaká na test | – (FAIL `held<samples` = treba F69) |
+| PC-P3 prieskum osady: srdce, hranice, počty (avian, floran, apex, hylotl podvodná) | `/sb2 probe site` | čaká na test | – |
+| PC-P4 F64 na `villager` a `merchant` | `/sb2 probe caps` | čaká na F64 (PENDING) | – |
+| PC-P5 F66 záloha planéty | `/sb2 probe caps` | čaká na F66 (PENDING) | – |
+
+Poznámka zo zdrojov enginu (`StarGameTypes.hpp`): `NoDungeonId` je 65535 a meta id začínajú 65520; id 0 je platné id prvého dungeonu, nie „bez dungeonu“ (2.1). Sonda aj `sb2_site_survey.isRealDungeon` berú 0 ako skutočný dungeon; PC-P3 ukáže skutočné id osady. Tím NPC sa ukladá do sektora (`Npc::diskStore` „team“), preto sonda PC-P2 vedie denník vo world property `sb2_asl_probe_guard` a pri ďalšom načítaní sveta stráž vráti (rovnaký vzor bude potrebovať PC0, 16).
+
 ---
 
 ## 19. Otvorené otázky pre autora (s navrhnutou odpoveďou)

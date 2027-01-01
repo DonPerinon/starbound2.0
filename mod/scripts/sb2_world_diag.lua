@@ -79,6 +79,12 @@ function sb2_world_diag.handle(env, args)
     if env.log then env.log("[SB2_ESCORT_PROBE] /sb2 escortprobe failed: " .. tostring(text), "error") end
     return T("diag.escortprobe.failed", tostring(text))
   end
+  if args.sub == "probe" then
+    local pok, text = pcall(function() return sb2_load("sb2_asl_probe").start(env.asl or {}, args, T) end)
+    if pok then return text end
+    if env.log then env.log("[SB2_ASL_PROBE] /sb2 probe failed: " .. tostring(text), "error") end
+    return T("diag.aslprobe.failed", tostring(text))
+  end
   if args.sub == "tf" then
     local tok, text = pcall(function() return sb2_load("sb2_tf_admin").run(env.tf or {}, args.action, T) end)
     if tok then return text end
@@ -122,10 +128,77 @@ function sb2_world_diag.escortProbe(env, args, T)
   return T("diag.escortprobe.sent", tostring(args.action or "all"))
 end
 
+-- Internal: kolizne mnoziny sond bojiska (sb2_asl_field adapter)
+local SOLID = { "Block", "Slippery", "Null" }
+local FLOOR = { "Block", "Slippery", "Platform" }
+
+-- Internal: je API enginu (napr. "world.setEntitiesDormant")?
+local function _hasApi(path)
+  local t = _G
+  for part in string.gmatch(path, "[^%.]+") do
+    if type(t) ~= "table" then return false end
+    t = t[part]
+  end
+  return type(t) == "function"
+end
+
+-- Internal: engine env sond /sb2 probe (sb2_asl_probe); bez configov hosta, aby fungoval aj pri chybe ekonomiky
+local function aslEnv()
+  local sb2_host_protocol_cfg = nil
+  local okh, hcfg = pcall(sb2_host_protocol.loadConfig)
+  if okh then sb2_host_protocol_cfg = hcfg end
+  return {
+    log = function(msg, level)
+      if level == "error" then sb.logError("%s", msg) elseif level == "warn" then sb.logWarn("%s", msg) else sb.logInfo("%s", msg) end
+    end,
+    clock = (type(os) == "table" and type(os.clock) == "function") and os.clock or nil,
+    config_load = function(path) return sb2_load("sb2_config").load(path) end,
+    agent_uid = sb2_host_protocol_cfg and sb2_host_protocol_cfg.agent_unique_id or nil,
+    players = function() local list = world.players(); return list end,
+    unique_id = function(id) local u = world.entityUniqueId(id); return u end,
+    position = function(id) local p = world.entityPosition(id); return p end,
+    entity_pos = function(id) local p = world.entityPosition(id); return p end,
+    say = function(id, line, radio) world.sendEntityMessage(id, "sb2.aslprobe.say", { line = line, radio = radio }) end,
+    send = function(id, name, payload) local p = world.sendEntityMessage(id, name, payload); return p end,
+    world_size = function() local s = world.size(); return s end,
+    solid = function(x, y) local v = world.pointTileCollision({ x + 0.5, y + 0.5 }, SOLID); return v end,
+    floor = function(x, y) local v = world.pointTileCollision({ x + 0.5, y + 0.5 }, FLOOR); return v end,
+    liquid = function(x, y) local l = world.liquidAt({ x, y }); return type(l) == "table" and l[2] or 0 end,
+    dungeon = function(x, y) local d = world.dungeonId({ x, y }); return d end,
+    protected = function(x, y) local v = world.isTileProtected({ x, y }); return v end,
+    load_region = function(r) local v = world.loadRegion(r); return v end,
+    region_active = function(r) local v = world.regionActive(r); return v end,
+    objects = function(pos, r, name)
+      local opts = { order = "nearest" }
+      if name ~= nil then opts.name = name end
+      local list = world.objectQuery(pos, r, opts)
+      return list
+    end,
+    object_name = function(id) local n = world.entityName(id); return n end,
+    object_param = function(id, key) local v = world.getObjectParameter(id, key); return v end,
+    load_unique = function(uid) if uid == nil then return nil end local id = world.loadUniqueEntity(uid); if id == 0 then return nil end return id end,
+    npcs = function(pos, r) local list = world.npcQuery(pos, r, { order = "nearest" }); return list end,
+    npc_type = function(id) local t = world.npcType(id); return t end,
+    species = function(id) local s = world.entitySpecies(id); return s end,
+    team = function(id) local t = world.entityDamageTeam(id); return t end,
+    set_team = function(id, team) world.callScriptedEntity(id, "npc.setDamageTeam", team) end,
+    can_damage = function(src, tgt) local v = world.entityCanDamage(src, tgt); return v end,
+    stagehands = function(pos, r) local list = world.entityQuery(pos, r, { includedTypes = { "stagehand" } }); return list end,
+    stagehand_type = function(id) local v = world.callScriptedEntity(id, "stagehand.typeName"); return v end,
+    stagehand_area = function(id) local v = world.callScriptedEntity(id, "config.getParameter", "broadcastArea"); return v end,
+    get_prop = function(k) local v = world.getProperty(k); return v end,
+    set_prop = function(k, v) world.setProperty(k, v) end,
+    debug_point = function(pos, color) world.debugPoint(pos, color) end,
+    debug_text = function(text, pos, color) world.debugText(text, pos, color) end,
+    has = _hasApi,
+  }
+end
+
 -- Internal: engine env (world API sa overuje pri pouziti)
 local function engineEnv()
   local c = _configs()
   return {
+    asl = aslEnv(),
     tf = { world = world },
     escort = {
       players = function() local list = world.players(); return list end,
@@ -161,10 +234,32 @@ local function engineEnv()
   }
 end
 
+local asl_env = nil  -- env sond, kym bezi uloha alebo znacky
+sb2_world_diag.GUARD_JOURNAL = "sb2_asl_probe_guard"  -- = sb2_asl_probe.GUARD_JOURNAL (test to kontroluje); bez nacitania sondy pri kazdom init
+
+-- Public API (stable)
+-- Engine update: posunie sondu /sb2 probe (sb2_asl_probe), ak nejaka bezi. Inak jedno porovnanie.
+function sb2_world_diag.update(dt)
+  local probe = _G["sb2_asl_probe"]
+  if probe == nil or not probe.active() then asl_env = nil return end
+  if asl_env == nil then asl_env = aslEnv() end
+  local ok, err = pcall(probe.update, asl_env, dt)
+  if not ok then sb.logError("[SB2_ASL_PROBE] update failed: %s", tostring(err)) probe._reset() end
+end
+
 -- Public API (stable)
 -- Engine init: zaregistruje handler spravy. Bez message API (iny engine) sa nic nedeje.
+-- Ak na svete ostal dennik sondy PC-P2 (hra padla pocas drzania), vrati straz do povodneho timu.
 function sb2_world_diag.init()
   if type(message) ~= "table" or type(message.setHandler) ~= "function" then return end
+  if type(world) == "table" and type(world.getProperty) == "function" and world.getProperty(sb2_world_diag.GUARD_JOURNAL) ~= nil then
+    local okc, err = pcall(function()
+      local probe = sb2_load("sb2_asl_probe")
+      local cfg = probe.loadConfig(function(path) return sb2_load("sb2_config").load(path) end)
+      probe.cleanupJournal(aslEnv(), cfg)
+    end)
+    if not okc then sb.logError("[SB2_ASL_PROBE] PC-P2 cleanup on world init failed: %s", tostring(err)) end
+  end
   message.setHandler(sb2_host_protocol.WMSG.diag, function(_, _, args)
     local ok, env = pcall(engineEnv)
     if not ok then

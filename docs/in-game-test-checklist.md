@@ -47,7 +47,8 @@ Ak je času málo, sprav iba toto (sú to kroky z blokov 1, 2, 3 a 6, netreba ic
    - `/spawnitem money 10000` – pixely; `/spawnitem sb2_market` – terminál (stanica vznikne tam, kde stojí)
    - `/spawnitem vendingmachine` – obchodník (automat)
    - `/sb2 status`, `/sb2 day` (ďalší ekonomický deň), `/sb2 trades`, `/sb2 station`, `/sb2 price <item>`, `/sb2 help`
-   - admin: `/sb2 gossipprobe`, `/sb2 tf status|day|revert`, `/sb2 escortprobe [all | warp [deploy|beam] | home]`
+   - admin: `/sb2 gossipprobe`, `/sb2 tf status|day|revert`, `/sb2 escortprobe [all | warp [deploy|beam] | home]`,
+     `/sb2 probe field [here] | site | guard [s] | dungeons | caps | stop`
 
 ## 1. Úložisko 32 MB a Deník po reštarte [save] (5 min)
 
@@ -381,16 +382,55 @@ odpoveď príde v chate v jazyku `/sb2 lang`.
 
 **Pošli:** screenshot Územia s riadkami FRAKCE / NABÍDKA a screenshot dôvodu ceny s clom.
 
+## 23. Sondy útoku na stanicu a dobývania planét `/sb2 probe` [save] (20 min)
+
+Návrhy `docs/station-assault.md` (S-A5, S-A2) a `docs/planet-conquest.md` (PC-P1–PC-P3), pred kódom A0/PC0.
+Sondy iba čítajú svet; jediná zmena je dočasný tím stráže v kroku 6 (vráti sa sám, aj po páde hry). Pred blokom
+`/admin`. Body bojiska uvidíš v režime `/debug` (60 s po sonde; vypnúť znova `/debug`). Kým sonda beží, ďalšia
+nejde („… ještě běží“); `/sb2 probe stop` ju zruší.
+
+1. Kdekoľvek: `/sb2 probe caps`.
+   **Má byť:** riadky `[SB2_ASL_PROBE] CAPS INFO F64 world.setEntitiesDormant=yes|no` (aj F66–F69) a `S-A6`, `S-A7`,
+   `PC-P4`, `PC-P5 PENDING` (tieto sondy prídu s F64/F66).
+2. **S-A5 bojisko stanice:** prileť k vesmírnej stanici v systéme (navigácia → stanica), teleportuj sa na ňu a postav
+   sa do haly k obchodníkovi. Ak na stanici stojí terminál `sb2_market` alebo už bola otvorená cez obchod (agent),
+   `/sb2 probe field`; inak `/sb2 probe field here` (riadiaci bod = kde stojíš).
+   **Má byť:** do ~1–5 s v chate `S-A2 PASS tile_protected=true …`, riadky `S-A5 INFO anchor 1 … N`,
+   `S-A5 INFO timing …` a verdikt `S-A5 PASS verdict=station …` (alebo `S-A5 INFO verdict=instance reason=…`, aj to je
+   platný výsledok: stanica by šla do obranného prstenca); verdikt príde aj rádiom.
+3. `/debug`: červený bod `point`, zelené `anchor N` a `dock` (kde si sa zjavil). **Má byť:** body v chodbách a halách
+   stanice, nie v doku ani vo vákuu mimo stanice, 25–90 blokov od bodu. Screenshot.
+4. Zopakuj kroky 2–3 na ďalších staniciach (cieľ: 5 rôznych vanilla staníc s FU a jedna `sb2_station_*`, ak ju máš).
+   V riadku `timing` zapíš `elapsed_s`, `avg_ms_per_tick` a `f67` (cieľ ≤ 0,5 ms za tick, `f67=not_needed`).
+   Voliteľne pri sonde `/sb2perf on` … `/sb2perf show`: kontext `sb2_world_diag` pod 1 ms.
+5. **PC-P1 dungeony z orbity:** na lodi na orbite systému, kde si **nikdy nepristál**: `/sb2 probe dungeons`.
+   **Má byť:** pre každú planétu `PC-P1 INFO planet <meno> (…) … dungeons=N catalog=[…] all=[…]` a na konci
+   `PC-P1 PASS system …`. Porovnaj s FU GPS (kukagps) na jednej planéte: rovnaké dungeony. Potom raz na planéte,
+   kde stojíš: riadok s `current=true`.
+6. **PC-P3 osada:** pristaň na planéte s osadou (kukagps: napr. `avianvillage`, `floranhutvillage`, `apexcity`,
+   `hylotlcity`), dôjdi doprostred osady: `/sb2 probe site`.
+   **Má byť:** `PC-P3 PASS dungeon=… race=… guards=… civil=… merchants=… bounds=(…)-(…) … heart=merchant|centroid`
+   a `PC-P3-field INFO verdict=…`. `/debug`: červené `heart`, zelené rohy `bounds` okolo osady, body `anchor`.
+   Screenshot. Cieľ: 4 osady (avian, floran, apex, hylotl podvodná).
+7. **PC-P2 stráž:** v osade podíď k stráži (do 60 blokov), `/sb2 probe guard`. Stráž je ~4 s nepriateľská
+   (môže na teba vystreliť), potom sa vráti. **Má byť:** `PC-P2 PASS npc=… type=villageguard team friendly:… ->
+   enemy:1 … held=4/4 can_damage_player=true restored=true`; stráž je potom znova priateľská (prejdi okolo nej).
+   `PC-P2 FAIL … held<samples … F69` znamená, že behavior stráže tím prepisuje (treba F69), nie chybu modu.
+8. (voliteľné) `/sb2 probe guard 10` a počas 10 s hru zavri cez menu (Quit). Po načítaní sveta v logu
+   `PC-P2 cleanup: restored 1 guard(s)` a stráž je priateľská.
+
+**Pošli:** screenshoty `/debug` bodov z každej stanice a osady a „hotovo“ (riadky si prečítam z logu).
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
 (`python3 tools/local_dev.py results` vypíše aj počty riadkov podľa značky). Sledujem značky `[SB2]`,
 `[SB2_UNIVERSE]`, `[SB2_COMPANY]`, `[SB2_POWER]`, `[SB2_ALMANAC]`, `[SB2_CONTRACTS]`, `[SB2_SMUGGLING]`, `[SB2_REP]`,
-`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
+`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
 
 ## Vyhodnotenie
 
-`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–22 stav z logu forku:
+`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–23 stav z logu forku:
 **PASS** (všetky kontrolné riadky bloku sú v logu, žiadna chyba), **FAIL** (riadok chyby bloku), **PARTIAL**
 (blok bežal, chýbajú riadky, vypíše ktoré), **NOT RUN** (žiadna stopa), **MANUAL** (log blok nevie rozhodnúť,
 kontroluje iba chybové riadky: 3, 8, 9, 10, 13, 16, 17, 21). Aj PASS pri blokoch s obrazovkou znamená iba
