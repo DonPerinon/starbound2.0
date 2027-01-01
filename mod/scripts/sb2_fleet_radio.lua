@@ -1,7 +1,8 @@
 -- mod/scripts/sb2_fleet_radio.lua
 -- Radio hlasenia flotily u clena firmy (docs/player-power.md 9.5 "Hlasenia", 16.8): zo zrkadla `fr` (sb2_fleet_host
 -- :mirrorEntries) precita nove hlasenia s >= 2 a posle ich ako radiovu spravu, najviac jednu za `interval` sekund
--- (dalsie sa zlucia). Posledne videne cislo je v player property, po prihlaseni sa stare hlasenia neopakuju.
+-- (dalsie sa zlucia). Posledne videne cislo je v player property po vesmiroch (`{ [uid] = n }`, uid zo zrkadla `m.u`):
+-- po prihlaseni sa stare hlasenia neopakuju a vyssie cislo z jedneho vesmiru neumlci radio v inom.
 -- Used by: sb2_economy_host (player script, standby), testy
 -- Performance: jedna kontrola za `check` sekund, O(#hlasenia v zrkadle <= 3)
 -- Lua 5.1 striktne.
@@ -23,6 +24,7 @@ local Radio = {}
 Radio.__index = Radio
 
 sb2_fleet_radio.PROPERTY = "sb2_fleet_radio_seen"
+sb2_fleet_radio.MAX_UNIVERSES = 8  -- strop zaznamov v property (najstarsie podla poradia vypadnu)
 
 -- Public API (stable)
 -- env = { mirror_entry = fn(key), uuid = fn() -> uuid|nil, radio = fn(payload), T = fn(key, ...),
@@ -62,11 +64,14 @@ end
 function Radio:_collect()
   local entry = self.env.mirror_entry("fr")
   if type(entry) ~= "table" or type(entry.n) ~= "number" then return end
-  if self.seen == nil then
-    local stored = self.env.get_property and self.env.get_property(sb2_fleet_radio.PROPERTY) or nil
-    -- prve spustenie: stare hlasenia sa neohlasuju
+  local meta = self.env.mirror_entry("m")
+  local uid = type(meta) == "table" and type(meta.u) == "string" and meta.u or "-"
+  if self.uid ~= uid then
+    self.uid = uid
+    -- prve videnie vesmiru: stare hlasenia sa neohlasuju
+    local stored = self:_stored()[uid]
     self.seen = type(stored) == "number" and stored or entry.n
-    if stored == nil and self.env.set_property then self.env.set_property(sb2_fleet_radio.PROPERTY, self.seen) end
+    if stored == nil then self:_store() end
   end
   if entry.n < self.seen then self.seen = entry.n end  -- novy svet / nova firma: cislovanie od zaciatku
   if entry.n == self.seen then return end
@@ -79,7 +84,29 @@ function Radio:_collect()
     end
   end
   self.seen = entry.n
-  if self.env.set_property then self.env.set_property(sb2_fleet_radio.PROPERTY, self.seen) end
+  self:_store()
+end
+
+-- Internal: property { v = 1, u = { [uid] = n }, o = { uid... } } (stare cislo z prvej verzie sa zahodi)
+function Radio:_stored()
+  local p = self.env.get_property and self.env.get_property(sb2_fleet_radio.PROPERTY) or nil
+  if type(p) ~= "table" or type(p.u) ~= "table" then return {} end
+  return p.u
+end
+
+function Radio:_store()
+  if self.env.set_property == nil or self.uid == nil then return end
+  local p = self.env.get_property and self.env.get_property(sb2_fleet_radio.PROPERTY) or nil
+  if type(p) ~= "table" or type(p.u) ~= "table" or type(p.o) ~= "table" then p = { v = 1, u = {}, o = {} } end
+  if p.u[self.uid] == nil then
+    p.o[#p.o + 1] = self.uid
+    while #p.o > sb2_fleet_radio.MAX_UNIVERSES do
+      p.u[p.o[1]] = nil
+      table.remove(p.o, 1)
+    end
+  end
+  p.u[self.uid] = self.seen
+  self.env.set_property(sb2_fleet_radio.PROPERTY, p)
 end
 
 _G["sb2_fleet_radio"] = sb2_fleet_radio

@@ -100,7 +100,8 @@ function sb2_fleet_state.validate(state)
 end
 
 -- Public API (stable)
--- Zmensi stav pod strop: orezu sa iba hlasenia, historia a pool posadky; NIKDY lode ani rozkazy.
+-- Zmensi stav pod strop: orezu sa iba hlasenia, historia, pool posadky a stare pole blockade_days; NIKDY lode,
+-- rozkazy ani dedupe ring `op_ring` (bez neho by opakovana sprava pultu kupila / predala znova).
 function sb2_fleet_state.trim(state, cfg)
   local max = cfg.limits.state_max_bytes
   local size = sb2_storage.estimateJsonSize(state)
@@ -109,7 +110,10 @@ function sb2_fleet_state.trim(state, cfg)
   while #state.order_history > 10 do table.remove(state.order_history, 1) end
   size = sb2_storage.estimateJsonSize(state)
   if size <= max then return size end
-  state.crew_pool, state.op_ring = {}, {}
+  state.crew_pool, state.blockade_days = {}, {}
+  size = sb2_storage.estimateJsonSize(state)
+  if size <= max then return size end
+  state.reports, state.order_history = {}, {}
   return sb2_storage.estimateJsonSize(state)
 end
 
