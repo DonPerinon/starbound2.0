@@ -751,7 +751,7 @@
    "status": "draft"
   },
   "/codex/apex/apexhistory2.codex|/description": {
-   "cs": "Archivní novinový článek z Denního Peelu.",
+   "cs": "Archivní novinový článek z Denní slupky.",
    "en": "An archive news article from The Daily Peel.",
    "status": "draft"
   },
@@ -861,7 +861,7 @@
    "status": "draft"
   },
   "/codex/apex/apexhistory8.codex|/contentPages/0": {
-   "cs": "DENNÍ ZÁSOBY PRO OBČANA MINIKNOGU\n\nCertifikovaná živná pasta x 1\nCertifikovaná balená voda x 1\nVýtisk Denního Peelu x 1\n\nDalší luxusní zboží lze získat výměnou za informace o činnosti odboje\n\nVELKÝ OPIČÁK VÁS SLEDUJE!",
+   "cs": "DENNÍ ZÁSOBY PRO OBČANA MINIKNOGU\n\nCertifikovaná živná pasta x 1\nCertifikovaná balená voda x 1\nVýtisk Denní slupky x 1\n\nDalší luxusní zboží lze získat výměnou za informace o činnosti odboje\n\nVELKÝ OPIČÁK VÁS SLEDUJE!",
    "en": "MINIKNOG DAILY CITIZEN SUPPLY INVENTORY\n\nCertified Nutrient Paste x 1\nCertified Bottled Water x 1\nCopy of The Daily Peel x 1\n\nAdditional Luxuries are obtainable in return for information on rebel activity\n\nBIG APE IS WATCHING YOU!",
    "status": "draft"
   },
@@ -2571,7 +2571,7 @@
    "status": "draft"
   },
   "/codex/missions/hylotl mission/competition winners/hylotlmission6.codex|/contentPages/0": {
-   "cs": "Q: Proč Hylotl přešel potok?\nA: Aby se dostal na druhý příliv!\n\nQ: Proč mají Aviani na starosti nejhorší sportovní bary?\nA: Protože nikdy nemají žádná křidélka!\n\nQ: Jak říkáš soudruhovi, který se chová neortodoxně?\nA: To je jedno. Nahlaš to Miniknogu.\n\nQ: Rebel, zrádce a ubohá napodobenina soudruha vejdou do baru.",
+   "cs": "Q: Proč Hylotl přešel potok?\nA: Aby se dostal na druhý příliv!\n\nQ: Proč mají Avianové na starosti nejhorší sportovní bary?\nA: Protože nikdy nemají žádná křidélka!\n\nQ: Jak říkáš soudruhovi, který se chová neortodoxně?\nA: To je jedno. Nahlaš to Miniknogu.\n\nQ: Rebel, zrádce a ubohá napodobenina soudruha vejdou do baru.",
    "en": "Q: Why did the Hylotl cross the stream?\nA: To get to the other tide!\n\nQ: Why do Avians manage the worst sports bars?\nA: Because they never have any wings!\n\nQ: What do you call a comrade who is behaving in an unorthodox manner?\nA: It doesn't matter. Tell Miniknog.\n\nQ: A rebel, a traitor, and a worthless excuse for a comrade walk into a bar.",
    "status": "draft"
   },
@@ -3116,7 +3116,7 @@
    "status": "draft"
   },
   "/codex/other/esthersjournal.codex|/contentPages/0": {
-   "cs": "^cyan;Deník protektorky: záznam 6901^white;\n\nZkáza, kterou jsme v osadě našli, byla opravdu zdrcující – sotva zůstala stát jediná stavba a přežila jen jedna osoba. Vyděšená mladá dívka, sama mezi troskami.\n\nPodle dívčina vyprávění byli lupiči rozmanitá skupina – Floranové, Apexové a Aviani, mezi jinými. Zoufalí lidé dělající hrozné věci. Tato dívka přišla o domov i rodinu jednou ranou, ale já ji ochráním. Jmenuje se Asra Nox.",
+   "cs": "^cyan;Deník protektorky: záznam 6901^white;\n\nZkáza, kterou jsme v osadě našli, byla opravdu zdrcující – sotva zůstala stát jediná stavba a přežila jen jedna osoba. Vyděšená mladá dívka, sama mezi troskami.\n\nPodle dívčina vyprávění byli lupiči rozmanitá skupina – Floranové, Apexové a Avianové, mezi jinými. Zoufalí lidé dělající hrozné věci. Tato dívka přišla o domov i rodinu jednou ranou, ale já ji ochráním. Jmenuje se Asra Nox.",
    "en": "^cyan;Protector's Journal: Entry 6901^white;\n\nThe devastation we found at the settlement was truly distressing - barely a structure was left standing, and only one survivor. A scared young girl, alone among the wreckage.\n\nJudging by the girl's account the outlaws were a diverse group - Florans, Apex and Avians, amongst others. Desperate people doing terrible things. This girl has lost her home and her family all in one blow, but I'll protect her. Her name is Asra Nox.",
    "status": "draft"
   },
@@ -3811,7 +3811,7 @@
    "status": "draft"
   },
   "/dialog/arrivedhome.config|/beacon/glitch/default/0": {
-   "cs": "Zaujatě. Potřebuješ mě na něco?",
+   "cs": "Se zájmem. Potřebuješ mě na něco?",
    "en": "Interested. You need me for something?",
    "status": "draft"
   },
@@ -7221,7 +7221,7 @@
    "status": "draft"
   },
   "/dialog/clues.config|/avian/default/default/3": {
-   "cs": "My Aviani máme velké potíže s lupiči chrámů - ve starších chrámech jsou docela žádané starožitnosti.",
+   "cs": "My Avianové máme velké potíže s lupiči chrámů - ve starších chrámech jsou docela žádané starožitnosti.",
    "en": "We Avians have big trouble with temple robbers - there are some pretty desirable antiquities in the older temples.",
    "status": "draft"
   },
@@ -8631,7 +8631,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/avian/25": {
-   "cs": "Co Aviani dělají pro zábavu?",
+   "cs": "Co Avianové dělají pro zábavu?",
    "en": "What do the Avians do for fun?",
    "status": "draft"
   },
@@ -8661,7 +8661,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/apex/avian/7": {
-   "cs": "Mohou Aviani jíst banány?",
+   "cs": "Mohou Avianové jíst banány?",
    "en": "Can Avians eat bananas?",
    "status": "draft"
   },
@@ -9861,7 +9861,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/apex/16": {
-   "cs": "Mohou Aviani chytit apexské blechy?",
+   "cs": "Mohou Avianové chytit apexské blechy?",
    "en": "Can Avians catch Apex fleas?",
    "status": "draft"
   },
@@ -9996,7 +9996,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/floran/10": {
-   "cs": "Floranové možná jsou lepší lovci, ale my Aviani jsme lepší bojovníci.",
+   "cs": "Floranové možná jsou lepší lovci, ale my Avianové jsme lepší bojovníci.",
    "en": "The Floran might be better hunters, but we Avians are better warriors.",
    "status": "draft"
   },
@@ -10076,7 +10076,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/floran/4": {
-   "cs": "Toužíš po zemi tak, jako někteří Aviani touží po vzduchu?",
+   "cs": "Toužíš po zemi tak, jako někteří Avianové touží po vzduchu?",
    "en": "Do you crave the earth the way some Avians crave the air?",
    "status": "draft"
   },
@@ -10086,7 +10086,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/floran/6": {
-   "cs": "Vím, že se některé rasy Floranů bojí, ale my Aviani se o sebe umíme postarat.",
+   "cs": "Vím, že se některé rasy Floranů bojí, ale my Avianové se o sebe umíme postarat.",
    "en": "I know some races are scared of Florans, but us Avians can look after ourselves.",
    "status": "draft"
   },
@@ -10096,7 +10096,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/floran/8": {
-   "cs": "Aviani jsou dravci! Nelov mě!",
+   "cs": "Avianové jsou dravci! Nelov mě!",
    "en": "Avians are birds of prey! Don't hunt me!",
    "status": "draft"
   },
@@ -10106,7 +10106,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/0": {
-   "cs": "Asi sis všiml: ne všichni Aviani jsou zbožní.",
+   "cs": "Asi sis všiml: ne všichni Avianové jsou zbožní.",
    "en": "You've probably noticed: not all Avians are devout.",
    "status": "draft"
   },
@@ -10161,7 +10161,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/19": {
-   "cs": "Aviani mají skvělou rovnováhu a vůbec netrpí závratí. Možná se dám na chůzi po laně.",
+   "cs": "Avianové mají skvělou rovnováhu a vůbec netrpí závratí. Možná se dám na chůzi po laně.",
    "en": "Avians have great balance and excellent heads for height. I might take up tightrope walking.",
    "status": "draft"
   },
@@ -10216,7 +10216,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/generic/29": {
-   "cs": "Přál bych si, aby Aviani pocházeli od krokodýlů, ne od ptáků.",
+   "cs": "Přál bych si, aby Avianové pocházeli od krokodýlů, ne od ptáků.",
    "en": "I wish Avians were descended from crocodiles, not birds.",
    "status": "draft"
   },
@@ -10861,7 +10861,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/hylotl/27": {
-   "cs": "Aviani umějí vytahovat ryby z oceánu zobákem. Je to úchvatný pohled.",
+   "cs": "Avianové umějí vytahovat ryby z oceánu zobákem. Je to úchvatný pohled.",
    "en": "Avians can pluck fish from the ocean with their beaks. It's quite a sight.",
    "status": "draft"
   },
@@ -10896,7 +10896,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/hylotl/8": {
-   "cs": "My Aviani nejsme od přírody pokojní, ale neboj, nejsme tak zlí jako Floranové.",
+   "cs": "My Avianové nejsme od přírody pokojní, ale neboj, nejsme tak zlí jako Floranové.",
    "en": "Us Avian aren't innately peaceful, but don't worry, we're not as bad a the Floran.",
    "status": "draft"
   },
@@ -10941,7 +10941,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/avian/novakid/2": {
-   "cs": "Záříš? Vsadím se, že zbožní Aviani si myslí, že máš něco společného s Kluexem.",
+   "cs": "Záříš? Vsadím se, že zbožní Avianové si myslí, že máš něco společného s Kluexem.",
    "en": "Glowing? I bet devout Avians think you're something to do with Kluex.",
    "status": "draft"
   },
@@ -11166,7 +11166,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/avian/15": {
-   "cs": "Floran slyšel, že Aviani přinášejí oběti. Jíte pak to maso?",
+   "cs": "Floran slyšel, že Avianové přinášejí oběti. Jíte pak to maso?",
    "en": "Floran heard that Avians make ssacrifices. Do you eat the meat after?",
    "status": "draft"
   },
@@ -12096,12 +12096,12 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/hylotl/2": {
-   "cs": "Potkal jsi už Floranyss?",
+   "cs": "Potkal jsi už Floranysss?",
    "en": "Have you met Floransss before?",
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/hylotl/20": {
-   "cs": "Vidí rybí muži hodně Floranůss?",
+   "cs": "Vidí rybí muži hodně Floranůsss?",
    "en": "Do fish men see many Floransss?",
    "status": "draft"
   },
@@ -12166,7 +12166,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/hylotl/32": {
-   "cs": "Kolik je rybích lidí? Určitě ne víc než Floranůss!",
+   "cs": "Kolik je rybích lidí? Určitě ne víc než Floranůsss!",
    "en": "How many fish people are there? Not more than Floransss I bet!",
    "status": "draft"
   },
@@ -12181,7 +12181,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/floran/hylotl/7": {
-   "cs": "Máš na své domovské planetě nějaké Floranyss?",
+   "cs": "Máš na své domovské planetě nějaké Floranysss?",
    "en": "Do you have Floran ssstaying on your home planet?",
    "status": "draft"
   },
@@ -13021,7 +13021,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/generic/64": {
-   "cs": "Zaujatě. Dělá tě cestování mezi hvězdami šťastným?",
+   "cs": "Se zájmem. Dělá tě cestování mezi hvězdami šťastným?",
    "en": "Interested. Does traveling the stars make you happy?",
    "status": "draft"
   },
@@ -13121,7 +13121,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/generic/82": {
-   "cs": "Zaujatě. Vzhled příslušníků tvé rasy je strašně nejednotný.",
+   "cs": "Se zájmem. Vzhled příslušníků tvé rasy je strašně nejednotný.",
    "en": "Interested. There is a severe lack of consistency in your race's exteriors.",
    "status": "draft"
   },
@@ -13361,7 +13361,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/23": {
-   "cs": "Zaujatě. Trávíš víc času na souši, nebo ve vodě?",
+   "cs": "Se zájmem. Trávíš víc času na souši, nebo ve vodě?",
    "en": "Interested. Do you spend more time on land, or in the water?",
    "status": "draft"
   },
@@ -13396,7 +13396,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/5": {
-   "cs": "Zaujatě. Čaj jsem nikdy nezkusil, je dobrý?",
+   "cs": "Se zájmem. Čaj jsem nikdy nezkusil, je dobrý?",
    "en": "Interested. I've never tried tea, is it good?",
    "status": "draft"
   },
@@ -13411,7 +13411,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/glitch/hylotl/8": {
-   "cs": "Zaujatě. Rád bych někdy navštívil hylotlskou knihovnu.",
+   "cs": "Se zájmem. Rád bych někdy navštívil hylotlskou knihovnu.",
    "en": "Interested. I would like to visit a Hylotl library some time.",
    "status": "draft"
   },
@@ -13691,7 +13691,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/human/avian/18": {
-   "cs": "Aviani jsou TAK SKVĚLÍ!",
+   "cs": "Avianové jsou TAK SKVĚLÍ!",
    "en": "Avians are SO COOL!",
    "status": "draft"
   },
@@ -14826,7 +14826,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/avian/2": {
-   "cs": "Nepředpokládám, že by Aviani byli nějak zruční v plavání.",
+   "cs": "Nepředpokládám, že by Avianové byli nějak zruční v plavání.",
    "en": "I don't suppose Avians are very adept at swimming.",
    "status": "draft"
   },
@@ -14876,7 +14876,7 @@
    "status": "draft"
   },
   "/dialog/converse.config|/converse/hylotl/avian/8": {
-   "cs": "Vím, že Aviani jsou přirození válečníci, ale boj je mimo možnosti mnohých z nás Hylotlů.",
+   "cs": "Vím, že Avianové jsou přirození válečníci, ale boj je mimo možnosti mnohých z nás Hylotlů.",
    "en": "I know you Avians are natural warriors, but fighting is beyond many of us Hylotl.",
    "status": "draft"
   },
@@ -20856,7 +20856,7 @@
    "status": "draft"
   },
   "/dialog/flee.config|/safe/floran/default/2": {
-   "cs": "Oni mít štěstí, že Floran nemít zbraň...",
+   "cs": "Oni mají štěstí, že Floran nemá zbraň...",
    "en": "Them lucky Floran not have weapon...",
    "status": "draft"
   },
@@ -21056,7 +21056,7 @@
    "status": "draft"
   },
   "/dialog/grumble.config|/enclosedArea/floran/default/2": {
-   "cs": "Floran mít rád zdi bez děr. Spravíš Floranův dům?",
+   "cs": "Floran má rád zdi bez děr. Spravíš Floranův dům?",
    "en": "Floran likess walls without holes. Can you fix Floran's house?",
    "status": "draft"
   },
@@ -21276,7 +21276,7 @@
    "status": "draft"
   },
   "/dialog/grumble.config|/otherDeed/floran/default/2": {
-   "cs": "Floran nesdílet domov! Sundat druhou listinu, sss.",
+   "cs": "Floran nesdílí domov! Sundat druhou listinu, sss.",
    "en": "Floran's not sharing home! Take ssecond deed down.",
    "status": "draft"
   },
@@ -21686,7 +21686,7 @@
    "status": "draft"
   },
   "/dialog/guard.config|/hail/floran/default/1": {
-   "cs": "Floran nemít rád tvůj obličej.",
+   "cs": "Floran nemá rád tvůj obličej.",
    "en": "Floran does not like your face.",
    "status": "draft"
   },
@@ -22066,7 +22066,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/enclosedArea/floran/default/2": {
-   "cs": "Floran mít rád pixely, s takovými zdmi žádné pixely. Spravíš zdi?",
+   "cs": "Floran má rád pixely, s takovými zdmi žádné pixely. Spravíš zdi?",
    "en": "Floran likess pixels, can't get pixelss with walls like this. Can you fix walls?",
    "status": "draft"
   },
@@ -22561,7 +22561,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/merchantStart/floran/default/2": {
-   "cs": "Ty dát Floran pixely, Floran dát ti věci, sss.",
+   "cs": "Ty dáš Floranovi pixely, Floran ti dá věci, sss.",
    "en": "You give Floran pixels, Floran gives you sstuff.",
    "status": "draft"
   },
@@ -22656,7 +22656,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/otherDeed/floran/default/2": {
-   "cs": "Floran nesdílet obchod! Sundat druhou listinu, sss.",
+   "cs": "Floran nesdílí obchod! Sundat druhou listinu, sss.",
    "en": "Floran's not sharing shop! Take ssecond deed down.",
    "status": "draft"
   },
@@ -22766,7 +22766,7 @@
    "status": "draft"
   },
   "/dialog/merchant.config|/rent/floran/default/2": {
-   "cs": "Floran mít rád obchod, Floran říct děkuji dárkem.",
+   "cs": "Floran má rád obchod, Floran řekne děkuji dárkem.",
    "en": "Floran likes shop, Floran ssay thank you with present.",
    "status": "draft"
   },
@@ -24501,7 +24501,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/encourage/floran/default/0": {
-   "cs": "Sssekat vetřelce!",
+   "cs": "Ssspíchat vetřelce!",
    "en": "Ssstabb the intruders!",
    "status": "draft"
   },
@@ -24546,7 +24546,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/helpme/floran/default/0": {
-   "cs": "Čas na sssekání!",
+   "cs": "Čas ssspíchat!",
    "en": "Ssstabby time for me!",
    "status": "draft"
   },
@@ -24596,7 +24596,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/helpthem/floran/default/0": {
-   "cs": "Čas na sssekání!",
+   "cs": "Čas ssspíchat!",
    "en": "Ssstabby time for me!",
    "status": "draft"
   },
@@ -24666,7 +24666,7 @@
    "status": "draft"
   },
   "/dialog/outpost.config|/flee/safe/floran/default/2": {
-   "cs": "Oni mít štěssstí, že Floran nemít zbraň.",
+   "cs": "Oni mají štěssstí, že Floran nemá zbraň.",
    "en": "Them lucky Floran not have weapon.",
    "status": "draft"
   },
@@ -24981,7 +24981,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/floran/default/4": {
-   "cs": "Floran jesss důstojník <selfname>! Floran mít sssvěci k vyšetřování. Floran pracovitý.",
+   "cs": "Floran jesss důstojník <selfname>! Floran má sssvěci k vyšetřování. Floran pracovitý.",
    "en": "Floran is Officer <selfname>! Floran hasss cassses to investigate. Floran is hard worker.",
    "status": "draft"
   },
@@ -25671,7 +25671,7 @@
    "status": "draft"
   },
   "/dialog/quest.config|/escort_trade/collectDelivery/glitch/default/0": {
-   "cs": "Zaujatě. Neseš pro mě zásilku?",
+   "cs": "Se zájmem. Neseš pro mě zásilku?",
    "en": "Interested. Do you have a delivery for me?",
    "status": "draft"
   },
@@ -41076,32 +41076,32 @@
    "status": "draft"
   },
   "/items/armors/human/human-tier2/humantier2.chest|/description": {
-   "cs": "Tento mrchožroutův kyrys nabízí odolnou vrstvu ochrany.",
+   "cs": "Tento šrotařův kyrys nabízí odolnou vrstvu ochrany.",
    "en": "This scavenger breastplate offers a hardy layer of protection.",
    "status": "draft"
   },
   "/items/armors/human/human-tier2/humantier2.chest|/shortdescription": {
-   "cs": "Kyrys mrchožrouta",
+   "cs": "Kyrys šrotaře",
    "en": "Scavenger's Breastplate",
    "status": "draft"
   },
   "/items/armors/human/human-tier2/humantier2.head|/description": {
-   "cs": "Helma mrchožrouta se dodává s augmentovaným viděním.",
+   "cs": "Helma šrotaře se dodává s augmentovaným viděním.",
    "en": "The scavenger's helmet comes with augmented vision.",
    "status": "draft"
   },
   "/items/armors/human/human-tier2/humantier2.head|/shortdescription": {
-   "cs": "Helma mrchožrouta",
+   "cs": "Helma šrotaře",
    "en": "Scavenger's Helmet",
    "status": "draft"
   },
   "/items/armors/human/human-tier2/humantier2.legs|/description": {
-   "cs": "Tyto mrchožroutovy kalhoty obsahují vetkané ochranné vrstvy.",
+   "cs": "Tyto šrotařovy kalhoty obsahují vetkané ochranné vrstvy.",
    "en": "These scavenger's trousers contain woven layers of protection.",
    "status": "draft"
   },
   "/items/armors/human/human-tier2/humantier2.legs|/shortdescription": {
-   "cs": "Kalhoty mrchožrouta",
+   "cs": "Kalhoty šrotaře",
    "en": "Scavenger's Trousers",
    "status": "draft"
   },
@@ -42581,17 +42581,17 @@
    "status": "draft"
   },
   "/items/armors/other/pathfinder/pathfinder.chest|/shortdescription": {
-   "cs": "Kyrys stezkáře",
+   "cs": "Kyrys stezkaře",
    "en": "Pathfinder's Chestpiece",
    "status": "draft"
   },
   "/items/armors/other/pathfinder/pathfinder.head|/description": {
-   "cs": "Helma stezkáře je stavěná pro komunikaci. Bohužel tahle nefunguje.",
+   "cs": "Helma stezkaře je stavěná pro komunikaci. Bohužel tahle nefunguje.",
    "en": "The helmet of the pathfinder is built for communication. Unfortunately, this one doesn't work.",
    "status": "draft"
   },
   "/items/armors/other/pathfinder/pathfinder.head|/shortdescription": {
-   "cs": "Helma stezkáře",
+   "cs": "Helma stezkaře",
    "en": "Pathfinders's Helm",
    "status": "draft"
   },
@@ -42601,7 +42601,7 @@
    "status": "draft"
   },
   "/items/armors/other/pathfinder/pathfinder.legs|/shortdescription": {
-   "cs": "Kalhoty stezkáře",
+   "cs": "Kalhoty stezkaře",
    "en": "Pathfinder's Trousers",
    "status": "draft"
   },
@@ -50396,7 +50396,7 @@
    "status": "draft"
   },
   "/items/materials/alienstripedwood.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Zdá se, že pruhy v tomto dřevě jsou výsledkem materiálů, které se vzájemně odpuzují.",
+   "cs": "Se zájmem. Zdá se, že pruhy v tomto dřevě jsou výsledkem materiálů, které se vzájemně odpuzují.",
    "en": "Interested. It appears the stripes present in this wood are the result of materials that repel one another.",
    "status": "draft"
   },
@@ -50846,7 +50846,7 @@
    "status": "draft"
   },
   "/items/materials/blackglass.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Toto sklo je tak tmavě zabarvené, že skoro není průhledné.",
+   "cs": "Se zájmem. Toto sklo je tak tmavě zabarvené, že skoro není průhledné.",
    "en": "Interested. This glass has been so darkly tinted it is almost not transparent.",
    "status": "draft"
   },
@@ -50896,7 +50896,7 @@
    "status": "draft"
   },
   "/items/materials/blueneonsymbol.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Význam tohoto symbolu je neznámý.",
+   "cs": "Se zájmem. Význam tohoto symbolu je neznámý.",
    "en": "Interested. The meaning of this symbol is unknown.",
    "status": "draft"
   },
@@ -51121,7 +51121,7 @@
    "status": "draft"
   },
   "/items/materials/castlewalls2.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Zdá se, že všechny tyto cihly byly vyřezány ze stejného kamene.",
+   "cs": "Se zájmem. Zdá se, že všechny tyto cihly byly vyřezány ze stejného kamene.",
    "en": "Interested. It appears these bricks were all cut from the same stone.",
    "status": "draft"
   },
@@ -51196,7 +51196,7 @@
    "status": "draft"
   },
   "/items/materials/clay.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Tento jíl je dost hustý na použití jako stavební materiál.",
+   "cs": "Se zájmem. Tento jíl je dost hustý na použití jako stavební materiál.",
    "en": "Interested. This clay is dense enough to use as a building material.",
    "status": "draft"
   },
@@ -51471,7 +51471,7 @@
    "status": "draft"
   },
   "/items/materials/copperplatform.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Zdá se, že tato plošina je vyrobena z mědi.",
+   "cs": "Se zájmem. Zdá se, že tato plošina je vyrobena z mědi.",
    "en": "Interested. This platform appears to be made from copper.",
    "status": "draft"
   },
@@ -52556,7 +52556,7 @@
    "status": "draft"
   },
   "/items/materials/junktech.matitem|/glitchdescription": {
-   "cs": "Zaujatě. V tomto vyhozeném šrotu je celá řada technologií.",
+   "cs": "Se zájmem. V tomto vyhozeném šrotu je celá řada technologií.",
    "en": "Interested. There are a variety of technologies within this discarded junk.",
    "status": "draft"
   },
@@ -52681,7 +52681,7 @@
    "status": "draft"
   },
   "/items/materials/lunarbaseblock.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Tato odolná slitina mi není povědomá.",
+   "cs": "Se zájmem. Tato odolná slitina mi není povědomá.",
    "en": "Interested. This durable alloy is not familiar.",
    "status": "draft"
   },
@@ -52806,7 +52806,7 @@
    "status": "draft"
   },
   "/items/materials/metallic.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Technologie uvnitř těchto bloků je mi neznámá.",
+   "cs": "Se zájmem. Technologie uvnitř těchto bloků je mi neznámá.",
    "en": "Interested. The technology within these blocks is unknown to me.",
    "status": "draft"
   },
@@ -52956,7 +52956,7 @@
    "status": "draft"
   },
   "/items/materials/moonstone.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Tento jedinečný kámen se někdy nachází na měsících.",
+   "cs": "Se zájmem. Tento jedinečný kámen se někdy nachází na měsících.",
    "en": "Interested. This unique stone is sometimes found on moons.",
    "status": "draft"
   },
@@ -53431,7 +53431,7 @@
    "status": "draft"
   },
   "/items/materials/plantmatter.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Rostlinná hmota byla nějak slisována do tohoto bloku.",
+   "cs": "Se zájmem. Rostlinná hmota byla nějak slisována do tohoto bloku.",
    "en": "Interested. Plant matter has somehow been compressed into this block.",
    "status": "draft"
   },
@@ -53576,7 +53576,7 @@
    "status": "draft"
   },
   "/items/materials/polygonplatform.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Plošina vyrobená z \"tvrdého světla\".",
+   "cs": "Se zájmem. Plošina vyrobená z \"tvrdého světla\".",
    "en": "Interested. A platform made from \"Hard Light\".",
    "status": "draft"
   },
@@ -53621,7 +53621,7 @@
    "status": "draft"
   },
   "/items/materials/pressuriseddurasteel.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Tento durasteelový panel je navržen pro změny tlaku.",
+   "cs": "Se zájmem. Tento durasteelový panel je navržen pro změny tlaku.",
    "en": "Interested. This durasteel panel is designed to accommodate changes in pressurisation.",
    "status": "draft"
   },
@@ -53821,7 +53821,7 @@
    "status": "draft"
   },
   "/items/materials/ridgebrick.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Tyto žlábkované stavební bloky jsou jednoduché, ale účinné.",
+   "cs": "Se zájmem. Tyto žlábkované stavební bloky jsou jednoduché, ale účinné.",
    "en": "Interested. These ridged construction blocks are simple, yet effective.",
    "status": "draft"
   },
@@ -53971,7 +53971,7 @@
    "status": "draft"
   },
   "/items/materials/rock14.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Těžbou této žuly získáš jen dlažební kostky.",
+   "cs": "Se zájmem. Těžbou této žuly získáš jen dlažební kostky.",
    "en": "Interested. Mining this granite will only produce cobblestone.",
    "status": "draft"
   },
@@ -54421,7 +54421,7 @@
    "status": "draft"
   },
   "/items/materials/shadowspikeblock.matitem|/glitchdescription": {
-   "cs": "Zaujatě. Tento blok je vyroben z neznámého materiálu.",
+   "cs": "Se zájmem. Tento blok je vyroben z neznámého materiálu.",
    "en": "Interested. This block is made from an unknown material.",
    "status": "draft"
   },
@@ -64901,7 +64901,7 @@
    "status": "draft"
   },
   "/npcs/outpost/outpostfloranfan.npctype|/scriptConfig/dialog/converse/floran/hylotl/0": {
-   "cs": "Rybí muž se nemusí Florana bát. Floran ssse teď sssnaží být jako člověk. Žádné sssekání.",
+   "cs": "Rybí muž se nemusí Florana bát. Floran ssse teď sssnaží být jako člověk. Žádné bodání.",
    "en": "Fish man should not worry about Floran. Floran try to be like a human now. No ssstab.",
    "status": "draft"
   },
@@ -68016,7 +68016,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/nocturnal/24": {
-   "cs": "Riskuje šílenství",
+   "cs": "Riskuje nepříčetnost",
    "en": "Risking insanity",
    "status": "draft"
   },
@@ -68051,7 +68051,7 @@
    "status": "draft"
   },
   "/npcs/statuses.config|/statuses/nocturnal/4": {
-   "cs": "Propadá šílenství",
+   "cs": "Propadá nepříčetnosti",
    "en": "Slipping into insanity",
    "status": "draft"
   },
@@ -69956,7 +69956,7 @@
    "status": "draft"
   },
   "/npcs/tenants/aviantomb.npctype|/dialog/converse/avian/default/4": {
-   "cs": "My Aviani jsme dříve existovali v Nebesích za říší smrtelníků. Kéž se jednou vrátíme!",
+   "cs": "My Avianové jsme dříve existovali v Nebesích za říší smrtelníků. Kéž se jednou vrátíme!",
    "en": "Us Avians used to exist in the Heavens beyond the mortal realm. May we one day return!",
    "status": "draft"
   },
@@ -69996,7 +69996,7 @@
    "status": "draft"
   },
   "/npcs/tenants/electrician.npctype|/scriptConfig/dialog/converse/avian/default/1": {
-   "cs": "Tahle kombinéza na mně nevypadá dobře. Aviani by se neměli tolik zakrývat!",
+   "cs": "Tahle kombinéza na mně nevypadá dobře. Avianové by se neměli tolik zakrývat!",
    "en": "This jumpsuit doesn't look so good on me. Avians shouldn't cover up so much!",
    "status": "draft"
   },
@@ -70011,7 +70011,7 @@
    "status": "draft"
   },
   "/npcs/tenants/electrician.npctype|/scriptConfig/dialog/converse/floran/default/1": {
-   "cs": "Floran nějak dossstal práci elektrikáře... Radši by sssekal.",
+   "cs": "Floran nějak dossstal práci elektrikáře... Radši by bodal.",
    "en": "Floran got this electrician job, sssomehow... Would rather be ssstabbing.",
    "status": "draft"
   },
@@ -73466,7 +73466,7 @@
    "status": "draft"
   },
   "/objects/ancient/ancientpressureplate/ancientpressureplate.object|/glitchDescription": {
-   "cs": "Zaujatě. Tato dlaždice by mohla spustit kdovíco.",
+   "cs": "Se zájmem. Tato dlaždice by mohla spustit kdovíco.",
    "en": "Interested. This tile could be used to trigger any number of things.",
    "status": "draft"
   },
@@ -75526,7 +75526,7 @@
    "status": "draft"
   },
   "/objects/apex/apexbrainjar/apexbrainjar.object|/glitchDescription": {
-   "cs": "Závistivě. Skutečný mozek...",
+   "cs": "Žárlivě. Skutečný mozek...",
    "en": "Jealous. A real brain..",
    "status": "draft"
   },
@@ -75791,7 +75791,7 @@
    "status": "draft"
   },
   "/objects/apex/apexcoolbookcase/apexcoolbookcase.object|/floranDescription": {
-   "cs": "Floran vyprávět příběhy u ohně.",
+   "cs": "Floran vypráví příběhy u ohně.",
    "en": "Floran tell ssstories at the campfire.",
    "status": "draft"
   },
@@ -76376,7 +76376,7 @@
    "status": "draft"
   },
   "/objects/apex/apexcurtain/apexcurtain.object|/floranDescription": {
-   "cs": "Hloupí Apexové udělat záclonu příliš malou na okno.",
+   "cs": "Hloupí Apexové udělali záclonu příliš malou na okno.",
    "en": "Sssilly Apex make curtain too sssmall to cover window.",
    "status": "draft"
   },
@@ -77006,7 +77006,7 @@
    "status": "draft"
   },
   "/objects/apex/apexobeysign/apexobeysign.object|/floranDescription": {
-   "cs": "Sssss Floran neposlouchat večeři.",
+   "cs": "Sssss Floran neposlouchá večeři.",
    "en": "Hsssss Floran not obey dinner.",
    "status": "draft"
   },
@@ -77376,7 +77376,7 @@
    "status": "draft"
   },
   "/objects/apex/apexpiano/apexpiano.object|/floranDescription": {
-   "cs": "Floran dělat hudbu z kůže a kosstí, mistr bubnu. Ne hloupý zvukový stroj.",
+   "cs": "Floran dělá hudbu z kůže a kosstí, mistr bubnu. Ne hloupý zvukový stroj.",
    "en": "Floran make music from skin and bone, master of drum. Not sssilly sound machine.",
    "status": "draft"
   },
@@ -77516,7 +77516,7 @@
    "status": "draft"
   },
   "/objects/apex/apexradio/apexradio.object|/glitchDescription": {
-   "cs": "Zaujatě. Rádio, momentálně nepřijímá žádný signál.",
+   "cs": "Se zájmem. Rádio, momentálně nepřijímá žádný signál.",
    "en": "Interested. A radio, currently receiving no signal.",
    "status": "draft"
   },
@@ -78941,7 +78941,7 @@
    "status": "draft"
   },
   "/objects/apex/classicbookcase/classicbookcase.object|/avianDescription": {
-   "cs": "Ach, základy slavné knihovny. Aviani knihy uctívají, i když mnozí neumějí číst.",
+   "cs": "Ach, základy slavné knihovny. Avianové knihy uctívají, i když mnozí neumějí číst.",
    "en": "Ah, the makings of a glorious library. Books are revered by Avians, though many can not read.",
    "status": "draft"
   },
@@ -78986,7 +78986,7 @@
    "status": "draft"
   },
   "/objects/apex/classicbowl/classicbowl.object|/avianDescription": {
-   "cs": "Aviani tradičně jedí jen z talířů.",
+   "cs": "Avianové tradičně jedí jen z talířů.",
    "en": "Avians traditionally eat only from plates.",
    "status": "draft"
   },
@@ -79436,7 +79436,7 @@
    "status": "draft"
   },
   "/objects/apex/classicdesk/classicdesk.object|/avianDescription": {
-   "cs": "Přestože Aviani zlato neceňují tolik jako jiní, předvedené řemeslo mě ohromuje.",
+   "cs": "Přestože Avianové zlato neceňují tolik jako jiní, předvedené řemeslo mě ohromuje.",
    "en": "Though the Avians do not value gold as highly as some, I am amazed by the craftsmanship on display here.",
    "status": "draft"
   },
@@ -79481,7 +79481,7 @@
    "status": "draft"
   },
   "/objects/apex/classicdiningtable/classicdiningtable.object|/avianDescription": {
-   "cs": "Takhle velký stůl jsem nikdy neviděl. Aviani obvykle jedí o samotě.",
+   "cs": "Takhle velký stůl jsem nikdy neviděl. Avianové obvykle jedí o samotě.",
    "en": "I have never seen a table so large. The Avians tend to dine alone.",
    "status": "draft"
   },
@@ -79616,7 +79616,7 @@
    "status": "draft"
   },
   "/objects/apex/classicglass/classicglass.object|/avianDescription": {
-   "cs": "Aviani neumějí tvarovat krystal tímto způsobem.",
+   "cs": "Avianové neumějí tvarovat krystal tímto způsobem.",
    "en": "The Avian do not have a method for shaping crystal in this way.",
    "status": "draft"
   },
@@ -79751,7 +79751,7 @@
    "status": "draft"
   },
   "/objects/apex/classicmug/classicmug.object|/avianDescription": {
-   "cs": "Aviani nemají šálky tohoto tvaru.",
+   "cs": "Avianové nemají šálky tohoto tvaru.",
    "en": "The Avian do not have cups with this kind of form.",
    "status": "draft"
   },
@@ -79841,7 +79841,7 @@
    "status": "draft"
   },
   "/objects/apex/classicplate/classicplate.object|/avianDescription": {
-   "cs": "Aviani tradičně jedí jen z misek.",
+   "cs": "Avianové tradičně jedí jen z misek.",
    "en": "Avians traditionally eat only from bowls.",
    "status": "draft"
   },
@@ -80291,7 +80291,7 @@
    "status": "draft"
   },
   "/objects/apex/microscope/microscope.object|/avianDescription": {
-   "cs": "Aviani mají podobné zařízení na pozorování do dálky s přesností jestřába.",
+   "cs": "Avianové mají podobné zařízení na pozorování do dálky s přesností jestřába.",
    "en": "The Avian have a similar device for peering into the distance with accuracy of a hawk.",
    "status": "draft"
   },
@@ -80336,7 +80336,7 @@
    "status": "draft"
   },
   "/objects/apex/plasmadisc/plasmadisc.object|/avianDescription": {
-   "cs": "To je elektřina? Aviani k pohonu techniky používají krystalovou rezonanci.",
+   "cs": "To je elektřina? Avianové k pohonu techniky používají krystalovou rezonanci.",
    "en": "Is this electricity? Avians use crystal resonance to power our technology.",
    "status": "draft"
   },
@@ -81081,7 +81081,7 @@
    "status": "draft"
   },
   "/objects/arttrophies/derrickstatue/derrickstatue.object|/glitchDescription": {
-   "cs": "Zaujatě. Tato socha vypadá jako pocta ztracenému mazlíčkovi.",
+   "cs": "Se zájmem. Tato socha vypadá jako pocta ztracenému mazlíčkovi.",
    "en": "Interested. This statue appears to be a tribute to a lost pet.",
    "status": "draft"
   },
@@ -82726,7 +82726,7 @@
    "status": "draft"
   },
   "/objects/avian/altarbunny/altarbunny.object|/apexDescription": {
-   "cs": "Králík? Proč Aviani vyrobili králíka?",
+   "cs": "Králík? Proč Avianové vyrobili králíka?",
    "en": "A rabbit? Why have the Avians crafted a rabbit?",
    "status": "draft"
   },
@@ -82846,7 +82846,7 @@
    "status": "draft"
   },
   "/objects/avian/ashjar1/ashjar1.object|/hylotlDescription": {
-   "cs": "Aviani ctí popel mrtvých.",
+   "cs": "Avianové ctí popel mrtvých.",
    "en": "The Avians honour the ashes of the dead.",
    "status": "draft"
   },
@@ -82891,7 +82891,7 @@
    "status": "draft"
   },
   "/objects/avian/ashjar2/ashjar2.object|/hylotlDescription": {
-   "cs": "Proč by Aviani ukládali popel svých mrtvých do takové nádoby?",
+   "cs": "Proč by Avianové ukládali popel svých mrtvých do takové nádoby?",
    "en": "Why would the Avian store the ashes of their dead in a jar like this?",
    "status": "draft"
   },
@@ -82926,7 +82926,7 @@
    "status": "draft"
   },
   "/objects/avian/ashjar3/ashjar3.object|/glitchDescription": {
-   "cs": "Zaujatě. Takové stvoření jsem nikdy neviděl.",
+   "cs": "Se zájmem. Takové stvoření jsem nikdy neviděl.",
    "en": "Interested. I have never seen such a creature before.",
    "status": "draft"
   },
@@ -83011,7 +83011,7 @@
    "status": "draft"
   },
   "/objects/avian/avianbanner2/avianbanner2.object|/floranDescription": {
-   "cs": "Floran lovit za měssíčního světla, měsíc být přítel Floranů.",
+   "cs": "Floran loví za měssíčního světla, měsíc je přítel Floranů.",
    "en": "Floran hunt by moonlight, moon iss friend of the Floran.",
    "status": "draft"
   },
@@ -83686,7 +83686,7 @@
    "status": "draft"
   },
   "/objects/avian/birdbed/birdbed.object|/floranDescription": {
-   "cs": "Ptáčníci mají hnízdo ze sssena. Floran používat podobné lůžko.",
+   "cs": "Ptáčníci mají hnízdo ze sssena. Floran používá podobné lůžko.",
    "en": "Birdmen have hay nessst. Floran use ssimilar bedding.",
    "status": "draft"
   },
@@ -83821,7 +83821,7 @@
    "status": "draft"
   },
   "/objects/avian/birdgong1/birdgong1.object|/floranDescription": {
-   "cs": "Floran nemít rád ptáčnický hluk.",
+   "cs": "Floran nemá rád ptáčnický hluk.",
    "en": "Floran not like birdman noissse.",
    "status": "draft"
   },
@@ -84006,7 +84006,7 @@
    "status": "draft"
   },
   "/objects/avian/birdjar2/birdjar2.object|/glitchDescription": {
-   "cs": "Zaintrigovaně. Rozbití této nádoby může odhalit, co je uvnitř.",
+   "cs": "Zaujatě. Rozbití této nádoby může odhalit, co je uvnitř.",
    "en": "Intrigued. Smashing this jar may reveal what's inside.",
    "status": "draft"
   },
@@ -84181,7 +84181,7 @@
    "status": "draft"
   },
   "/objects/avian/chestavian2/chestavian2.object|/floranDescription": {
-   "cs": "Velmi ssstará truhla, možná skrývat poklad.",
+   "cs": "Velmi ssstará truhla, možná skrývá poklad.",
    "en": "Very old chesst, maybe holdsss treasure.",
    "status": "draft"
   },
@@ -84226,7 +84226,7 @@
    "status": "draft"
   },
   "/objects/avian/chestmedavian/chestmedavian1.object|/floranDescription": {
-   "cs": "Obrovsská truhla! Floran ji prohledat!",
+   "cs": "Obrovsská truhla! Floran ji prohledá!",
    "en": "Giant Chesst! Floran will ssearch!",
    "status": "draft"
   },
@@ -84331,7 +84331,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribal1/consoletribal1.object|/hylotlDescription": {
-   "cs": "Není neobvyklé, že Aviani zdobí technologie řezbami.",
+   "cs": "Není neobvyklé, že Avianové zdobí technologie řezbami.",
    "en": "It's not unusual for Avians to decorate technology with carvings.",
    "status": "draft"
   },
@@ -84361,7 +84361,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribal2/consoletribal2.object|/floranDescription": {
-   "cs": "Ptáčníci mají divnou techniku. Floran nerozumět.",
+   "cs": "Ptáčníci mají divnou techniku. Floran nerozumí.",
    "en": "Birdmen have sstrange technology. Floran doess not understand.",
    "status": "draft"
   },
@@ -84406,7 +84406,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribal3/consoletribal3.object|/floranDescription": {
-   "cs": "Ptáčnická konzole má plameny. Floran nenávidět oheň.",
+   "cs": "Ptáčnická konzole má plameny. Floran nenávidí oheň.",
    "en": "Birdman console has flamess on it. Floran hatess fire.",
    "status": "draft"
   },
@@ -84451,7 +84451,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribal4/consoletribal4.object|/floranDescription": {
-   "cs": "Divná ptáčnická technika. Floran možná vzít pro ssssebe.",
+   "cs": "Divná ptáčnická technika. Floran možná vezme pro ssssebe.",
    "en": "Sstrange birdman technology. Maybe Floran should take for sself.",
    "status": "draft"
   },
@@ -84496,7 +84496,7 @@
    "status": "draft"
   },
   "/objects/avian/consoletribalwall/consoletribalwall.object|/floranDescription": {
-   "cs": "Divná ptáčnická technika. Floran chtít sssežrat.",
+   "cs": "Divná ptáčnická technika. Floran chce sssežrat.",
    "en": "Ssstrange birdman technology. The Floran would love to devour.",
    "status": "draft"
   },
@@ -84531,7 +84531,7 @@
    "status": "draft"
   },
   "/objects/avian/crystaltorch/crystaltorch.object|/avianDescription": {
-   "cs": "Kde je potřeba trvalejší světlo, používají Aviani místo pochodní krystaly. Vydrží mnoho tisíc let.",
+   "cs": "Kde je potřeba trvalejší světlo, používají Avianové místo pochodní krystaly. Vydrží mnoho tisíc let.",
    "en": "Where more permanent light is required, the Avians use crystals in place of torches. They last many thousands of years.",
    "status": "draft"
   },
@@ -84556,7 +84556,7 @@
    "status": "draft"
   },
   "/objects/avian/crystaltorch/crystaltorch.object|/hylotlDescription": {
-   "cs": "Taková krásná technologie. Jak se ji Aviani naučili využívat?",
+   "cs": "Taková krásná technologie. Jak se ji Avianové naučili využívat?",
    "en": "Such beautiful technology. How did the Avians learn to harness it?",
    "status": "draft"
   },
@@ -84601,7 +84601,7 @@
    "status": "draft"
   },
   "/objects/avian/decorativewallrug1/decorativewallrug1.object|/hylotlDescription": {
-   "cs": "Zdá se, že Aviani mají rádi barevné závěsy na stěnách.",
+   "cs": "Zdá se, že Avianové mají rádi barevné závěsy na stěnách.",
    "en": "The Avians appear to enjoy colourful wall hangings.",
    "status": "draft"
   },
@@ -84721,7 +84721,7 @@
    "status": "draft"
   },
   "/objects/avian/feathers1/feathers1.object|/floranDescription": {
-   "cs": "Floran mít rád velké peří. Chtít ulovit ptáka, ze kterého pochází.",
+   "cs": "Floran má rád velké peří. Chce ulovit ptáka, ze kterého pochází.",
    "en": "Floran likess big featherss.  Wantss to hunt the bird they came from.",
    "status": "draft"
   },
@@ -84756,7 +84756,7 @@
    "status": "draft"
   },
   "/objects/avian/feathers2/feathers2.object|/avianDescription": {
-   "cs": "Aviani zdobí chrámy peřím, které spadlo z křídel barevných ptáků.",
+   "cs": "Avianové zdobí chrámy peřím, které spadlo z křídel barevných ptáků.",
    "en": "The Avian decorate temples with feathers fallen from the wings of colourful birds.",
    "status": "draft"
   },
@@ -84766,7 +84766,7 @@
    "status": "draft"
   },
   "/objects/avian/feathers2/feathers2.object|/floranDescription": {
-   "cs": "Floran také zdobit peřím. Floran brát peří jako trofej.",
+   "cs": "Floran také zdobí peřím. Floran bere peří jako trofej.",
    "en": "Floran also decorate with feathersss. Floran take feathersss for trophy.",
    "status": "draft"
   },
@@ -84801,7 +84801,7 @@
    "status": "draft"
   },
   "/objects/avian/featherybird/featherybird.object|/avianDescription": {
-   "cs": "Aviani je staví na ozdobu svých chrámů.",
+   "cs": "Avianové je staví na ozdobu svých chrámů.",
    "en": "The Avians build these to decorate their temples.",
    "status": "draft"
   },
@@ -85006,7 +85006,7 @@
    "status": "draft"
   },
   "/objects/avian/goldenurn/goldenurn.object|/hylotlDescription": {
-   "cs": "Zdá se, že Aviani své peří hluboce ctí. Tahle urna je ho plná.",
+   "cs": "Zdá se, že Avianové své peří hluboce ctí. Tahle urna je ho plná.",
    "en": "It appears the Avians deeply value their feathers. This urn is full of them.",
    "status": "draft"
   },
@@ -85116,7 +85116,7 @@
    "status": "draft"
   },
   "/objects/avian/marketstall1/marketstall1.object|/avianDescription": {
-   "cs": "Takové ovoce Aviani víry zřídka ochutnají.",
+   "cs": "Takové ovoce Avianové víry zřídka ochutnají.",
    "en": "Such fruit is rarely tasted by Avians of the faith.",
    "status": "draft"
   },
@@ -85656,7 +85656,7 @@
    "status": "draft"
   },
   "/objects/avian/moonemblem/moonemblem.object|/avianDescription": {
-   "cs": "Toto připomíná náš první let do vesmíru. Aviani věří, že v posmrtném životě budou volně létat mezi hvězdami na obrovských opeřených křídlech.",
+   "cs": "Toto připomíná náš první let do vesmíru. Avianové věří, že v posmrtném životě budou volně létat mezi hvězdami na obrovských opeřených křídlech.",
    "en": "This honours our first voyage into space. Avians believe that in the afterlife they will fly free amongst the stars on vast feathered wings.",
    "status": "draft"
   },
@@ -85676,7 +85676,7 @@
    "status": "draft"
   },
   "/objects/avian/moonemblem/moonemblem.object|/humanDescription": {
-   "cs": "Jsou to Aviani mezi hvězdami?",
+   "cs": "Jsou to Avianové mezi hvězdami?",
    "en": "Is this the Avians among the stars?",
    "status": "draft"
   },
@@ -85701,7 +85701,7 @@
    "status": "draft"
   },
   "/objects/avian/obsidianbookcase/obsidianbookcase.object|/avianDescription": {
-   "cs": "Aviani nesbírají mnoho knih. Ty, které mají, jsou posvátné.",
+   "cs": "Avianové nesbírají mnoho knih. Ty, které mají, jsou posvátné.",
    "en": "The Avians do not collect many books. The books they do have are sacred.",
    "status": "draft"
   },
@@ -85711,12 +85711,12 @@
    "status": "draft"
   },
   "/objects/avian/obsidianbookcase/obsidianbookcase.object|/floranDescription": {
-   "cs": "Sssilná knihovna. Floran nevidět smysl.",
+   "cs": "Sssilná knihovna. Floran nevidí smysl.",
    "en": "Ssstrong bookcase. Floran not sssee point.",
    "status": "draft"
   },
   "/objects/avian/obsidianbookcase/obsidianbookcase.object|/glitchDescription": {
-   "cs": "Všímavě. Zdá se, že Aviani své knihy velmi cení.",
+   "cs": "Všímavě. Zdá se, že Avianové své knihy velmi cení.",
    "en": "Observant. The Avians appear to value their books greatly.",
    "status": "draft"
   },
@@ -85846,7 +85846,7 @@
    "status": "draft"
   },
   "/objects/avian/sacrificialaltar/sacrificialaltar.object|/floranDescription": {
-   "cs": "Chutná krev. Floran chtít ochutnat.",
+   "cs": "Chutná krev. Floran chce ochutnat.",
    "en": "Tasssty blood. Floran want a tassste.",
    "status": "draft"
   },
@@ -85886,7 +85886,7 @@
    "status": "draft"
   },
   "/objects/avian/sarcohuman/sarcohumanalive.object|/description": {
-   "cs": "Je známo, že se Aviani pokoušeli vzít lidské společníky s sebou do posmrtného života. Moment... zdá se mi, že uvnitř něco slyším!",
+   "cs": "Je známo, že se Avianové pokoušeli vzít lidské společníky s sebou do posmrtného života. Moment... zdá se mi, že uvnitř něco slyším!",
    "en": "Avians have been known to attempt to take human companions with them to the afterlife. Wait a minute... I think I can hear something inside!",
    "status": "draft"
   },
@@ -85936,7 +85936,7 @@
    "status": "draft"
   },
   "/objects/avian/sawblade/sawblade.object|/floranDescription": {
-   "cs": "Osstré. Floran se muset vyhnout.",
+   "cs": "Osstré. Floran se musí vyhnout.",
    "en": "Sssharp. Floran must avoid.",
    "status": "draft"
   },
@@ -85981,7 +85981,7 @@
    "status": "draft"
   },
   "/objects/avian/screen1/screen1.object|/floranDescription": {
-   "cs": "Ptáčnická technika. Floran nerozumět.",
+   "cs": "Ptáčnická technika. Floran nerozumí.",
    "en": "Birdman technology. Floran not understand.",
    "status": "draft"
   },
@@ -86016,7 +86016,7 @@
    "status": "draft"
   },
   "/objects/avian/screen2/screen2.object|/avianDescription": {
-   "cs": "Aviani sledovali své pohyby ve vesmíru.",
+   "cs": "Avianové sledovali své pohyby ve vesmíru.",
    "en": "The Avians were tracking their movements in the universe.",
    "status": "draft"
   },
@@ -86116,7 +86116,7 @@
    "status": "draft"
   },
   "/objects/avian/screen4/screen4.object|/floranDescription": {
-   "cs": "Pitomé obrázky. Floran nepoznat.",
+   "cs": "Pitomé obrázky. Floran nepozná.",
    "en": "Sssilly pictures. Floran can not recognisse.",
    "status": "draft"
   },
@@ -86296,7 +86296,7 @@
    "status": "draft"
   },
   "/objects/avian/spearrack/spearrack.object|/floranDescription": {
-   "cs": "Ptáčníci sssbírat ostré klacky.",
+   "cs": "Ptáčníci sssbírají ostré klacky.",
    "en": "Birdmen collect sssharp ssticks.",
    "status": "draft"
   },
@@ -86331,7 +86331,7 @@
    "status": "draft"
   },
   "/objects/avian/sundecor/sundecor.object|/avianDescription": {
-   "cs": "Aviani věří, že slunce je bránou do éteru.",
+   "cs": "Avianové věří, že slunce je bránou do éteru.",
    "en": "The Avians believe that the sun is a doorway to the aether.",
    "status": "draft"
   },
@@ -86656,7 +86656,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone1/tombstone1.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86701,7 +86701,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone10/tombstone10.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86746,7 +86746,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone11/tombstone11.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86791,7 +86791,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone2/tombstone2.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86836,7 +86836,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone3/tombstone3.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86881,7 +86881,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone4/tombstone4.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86926,7 +86926,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone5/tombstone5.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -86971,7 +86971,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone6/tombstone6.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -87016,7 +87016,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone7/tombstone7.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -87061,7 +87061,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone8/tombstone8.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -87106,7 +87106,7 @@
    "status": "draft"
   },
   "/objects/avian/tombstone9/tombstone9.object|/floranDescription": {
-   "cs": "Floran značit mrtvé rostoucí květinou.",
+   "cs": "Floran značí mrtvé rostoucí květinou.",
    "en": "Floran mark dead with growth of flower.",
    "status": "draft"
   },
@@ -87151,7 +87151,7 @@
    "status": "draft"
   },
   "/objects/avian/tombthing1/tombthing1.object|/floranDescription": {
-   "cs": "Floran věřit, že mrtví ssse mají vrátit do půdy.",
+   "cs": "Floran věří, že mrtví ssse mají vrátit do půdy.",
    "en": "Floran believe dead should return to ssoil.",
    "status": "draft"
   },
@@ -87241,7 +87241,7 @@
    "status": "draft"
   },
   "/objects/avian/tombthing3/tombthing3.object|/floranDescription": {
-   "cs": "Floran věřit, že mrtví se mají vrátit do půdy. Možná mrtvý sssouhlasil.",
+   "cs": "Floran věří, že mrtví se mají vrátit do půdy. Možná mrtvý sssouhlasil.",
    "en": "Floran believe dead should return to ssoil. Perhapsss dead agreed.",
    "status": "draft"
   },
@@ -87466,7 +87466,7 @@
    "status": "draft"
   },
   "/objects/avian/tribalbookcase2/tribalbookcase2.object|/floranDescription": {
-   "cs": "Floran cítit divné mravenčení, když pohlcovat červené sssvětlo.",
+   "cs": "Floran cítí divné mravenčení, když pohlcuje červené sssvětlo.",
    "en": "Floran feel sssstrange tingle when Floran absorb red light.",
    "status": "draft"
   },
@@ -87511,7 +87511,7 @@
    "status": "draft"
   },
   "/objects/avian/tribalcabinet1/tribalcabinet1.object|/floranDescription": {
-   "cs": "Floran vidět mnoho chyb ve výzdobě.",
+   "cs": "Floran vidí mnoho chyb ve výzdobě.",
    "en": "Floran sssee many missstakess in decoration.",
    "status": "draft"
   },
@@ -87781,7 +87781,7 @@
    "status": "draft"
   },
   "/objects/avian/tribaltable/tribaltable.object|/floranDescription": {
-   "cs": "Floran nejlepší chvíle trávit u jídelního ssstolu.",
+   "cs": "Floran nejlepší chvíle tráví u jídelního ssstolu.",
    "en": "Floran bessst timess sspent at dinner table.",
    "status": "draft"
   },
@@ -87821,7 +87821,7 @@
    "status": "draft"
   },
   "/objects/avian/tribalwallcabinet/tribalwallcabinet.object|/description": {
-   "cs": "Vypadá to jako místo na kalíšek na vejce... Jedí Aviani vejce?",
+   "cs": "Vypadá to jako místo na kalíšek na vejce... Jedí Avianové vejce?",
    "en": "Looks like a place you might store an eggcup... Do Avians eat eggs?",
    "status": "draft"
   },
@@ -87871,7 +87871,7 @@
    "status": "draft"
   },
   "/objects/avian/wateremblem/wateremblem.object|/floranDescription": {
-   "cs": "Nějaký sssymbol, Floran myslet, že znamená vodu.",
+   "cs": "Nějaký sssymbol, Floran myslí, že znamená vodu.",
    "en": "Some kind of ssymbol, Floran thinks it means water.",
    "status": "draft"
   },
@@ -87906,7 +87906,7 @@
    "status": "draft"
   },
   "/objects/avian/windchicken/windchicken.object|/avianDescription": {
-   "cs": "Aviani vždy věnovali větru velkou pozornost.",
+   "cs": "Avianové vždy věnovali větru velkou pozornost.",
    "en": "Avians have always paid close attention to the wind.",
    "status": "draft"
   },
@@ -87951,7 +87951,7 @@
    "status": "draft"
   },
   "/objects/avian/wingedurn/wingedurn.object|/avianDescription": {
-   "cs": "Tyto urny dostávali Aviani zmrzačení v boji. Urna má odnést mrtvé do éteru.",
+   "cs": "Tyto urny dostávali Avianové zmrzačení v boji. Urna má odnést mrtvé do éteru.",
    "en": "These urns were given to Avians crippled in battle. The urn is supposed to carry the dead to the aether.",
    "status": "draft"
   },
@@ -88051,7 +88051,7 @@
    "status": "draft"
   },
   "/objects/biome/alien/alienchair/alienchair.object|/floranDescription": {
-   "cs": "Floran mít rád rosstlinnou židli. Rostlinná židle je přítel!",
+   "cs": "Floran má rád rosstlinnou židli. Rostlinná židle je přítel!",
    "en": "Floran likesss plant chair. Plant chair isss friend!",
    "status": "draft"
   },
@@ -88141,7 +88141,7 @@
    "status": "draft"
   },
   "/objects/biome/alien/aliendoor/aliendoor.object|/floranDescription": {
-   "cs": "Floran mít rád rostlinné dveře.",
+   "cs": "Floran má rád rostlinné dveře.",
    "en": "Floran like plant door.",
    "status": "draft"
   },
@@ -88196,7 +88196,7 @@
    "status": "draft"
   },
   "/objects/biome/alien/alientable/alientable.object|/floranDescription": {
-   "cs": "Floran nevěřit ssstolu!",
+   "cs": "Floran nevěří ssstolu!",
    "en": "Floran doesn't trussst table!",
    "status": "draft"
   },
@@ -88376,7 +88376,7 @@
    "status": "draft"
   },
   "/objects/biome/alpine/stonechest/stonechest.object|/floranDescription": {
-   "cs": "Kamenná truhla chránit Floranovy dobrůtky.",
+   "cs": "Kamenná truhla chrání Floranovy dobrůtky.",
    "en": "Ssstone chesst keep Floran goodiess ssafe.",
    "status": "draft"
   },
@@ -88421,7 +88421,7 @@
    "status": "draft"
   },
   "/objects/biome/alpine/stonedoor/stonedoor.object|/floranDescription": {
-   "cs": "Zeď jít dovnitř, zeď jít ven. Floranovi ssse to líbit.",
+   "cs": "Zeď jde dovnitř, zeď jde ven. Floranovi ssse to líbí.",
    "en": "Wall go in, wall go out. Floran likesss.",
    "status": "draft"
   },
@@ -88511,7 +88511,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbed/glowbed.object|/floranDescription": {
-   "cs": "Floran mít rád rostlinnou postel. Ale těmi divnými světly si Floran není jissstý.",
+   "cs": "Floran má rád rostlinnou postel. Ale těmi divnými světly si Floran není jissstý.",
    "en": "Floran likesss plant bed. Not sssure about ssstrange lights though.",
    "status": "draft"
   },
@@ -88781,7 +88781,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowbushlamp/glowbushlamp.object|/floranDescription": {
-   "cs": "Floran nemít rád rosstliny v květináčích.",
+   "cs": "Floran nemá rád rosstliny v květináčích.",
    "en": "Floran is not a fan of plantss in potss.",
    "status": "draft"
   },
@@ -88871,7 +88871,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowchest/glowchest.object|/floranDescription": {
-   "cs": "Floran zelenoprsst umět z půdy vypěstovat takovou truhlu.",
+   "cs": "Floran zelenoprsst umí z půdy vypěstovat takovou truhlu.",
    "en": "Floran Greenfinger can grow chessst such as this from ssoil.",
    "status": "draft"
   },
@@ -89141,7 +89141,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowflowerlamp/glowflowerlamp.object|/floranDescription": {
-   "cs": "Floran chtít zářící květiny, ať svítí ve Floranově domě.",
+   "cs": "Floran chce zářící květiny, ať svítí ve Floranově domě.",
    "en": "Floran wants glowing flowers to light up Floran's home.",
    "status": "draft"
   },
@@ -89186,7 +89186,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowroot1/glowroot1.object|/floranDescription": {
-   "cs": "I kořeny sssvítí... Floran toužit po tmě.",
+   "cs": "I kořeny sssvítí... Floran touží po tmě.",
    "en": "Even rootsss glow... Floran longsss for darknesss.",
    "status": "draft"
   },
@@ -89231,7 +89231,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowroot2/glowroot2.object|/floranDescription": {
-   "cs": "I kořeny sssvítí... Floran toužit po tmě.",
+   "cs": "I kořeny sssvítí... Floran touží po tmě.",
    "en": "Even rootsss glow... Floran longsss for darknesss.",
    "status": "draft"
   },
@@ -89276,7 +89276,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowroot3/glowroot3.object|/floranDescription": {
-   "cs": "I kořeny sssvítí... Floran toužit po tmě.",
+   "cs": "I kořeny sssvítí... Floran touží po tmě.",
    "en": "Even rootsss glow... Floran longsss for darknesss.",
    "status": "draft"
   },
@@ -89321,7 +89321,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowroot4/glowroot4.object|/floranDescription": {
-   "cs": "I kořeny sssvítí... Floran toužit po tmě.",
+   "cs": "I kořeny sssvítí... Floran touží po tmě.",
    "en": "Even rootsss glow... Floran longsss for darknesss.",
    "status": "draft"
   },
@@ -89366,7 +89366,7 @@
    "status": "draft"
   },
   "/objects/biome/bioluminescence/glowroot5/glowroot5.object|/floranDescription": {
-   "cs": "I kořeny sssvítí... Floran toužit po tmě.",
+   "cs": "I kořeny sssvítí... Floran touží po tmě.",
    "en": "Even rootsss glow... Floran longsss for darknesss.",
    "status": "draft"
   },
@@ -90391,7 +90391,7 @@
    "status": "draft"
   },
   "/objects/biome/bone/bonebed/bonebed.object|/floranDescription": {
-   "cs": "Floran neznat rakve.",
+   "cs": "Floran nezná rakve.",
    "en": "Floran are unfamiliar with coffinss.",
    "status": "draft"
   },
@@ -90616,7 +90616,7 @@
    "status": "draft"
   },
   "/objects/biome/bone/smashbones1/smashbones1.object|/floranDescription": {
-   "cs": "Floran rozdrtit kossti. Den zachráněn.",
+   "cs": "Floran rozdrtí kossti. Den zachráněn.",
    "en": "Floran sssmash bone. Day made.",
    "status": "draft"
   },
@@ -90661,7 +90661,7 @@
    "status": "draft"
   },
   "/objects/biome/bone/smashbones2/smashbones2.object|/floranDescription": {
-   "cs": "Floran rozdrtit kossti. Den zachráněn.",
+   "cs": "Floran rozdrtí kossti. Den zachráněn.",
    "en": "Floran sssmash bone. Day made.",
    "status": "draft"
   },
@@ -90706,7 +90706,7 @@
    "status": "draft"
   },
   "/objects/biome/bone/smashbones3/smashbones3.object|/floranDescription": {
-   "cs": "Floran rozdrtit kossti. Den zachráněn.",
+   "cs": "Floran rozdrtí kossti. Den zachráněn.",
    "en": "Floran sssmash bone. Day made.",
    "status": "draft"
   },
@@ -90751,7 +90751,7 @@
    "status": "draft"
   },
   "/objects/biome/bone/smashbones4/smashbones4.object|/floranDescription": {
-   "cs": "Floran rozdrtit kossti. Den zachráněn.",
+   "cs": "Floran rozdrtí kossti. Den zachráněn.",
    "en": "Floran sssmash bone. Day made.",
    "status": "draft"
   },
@@ -93636,7 +93636,7 @@
    "status": "draft"
   },
   "/objects/biome/desert/sandstonetable/sandstonetable.object|/floranDescription": {
-   "cs": "Floran tady sssekat.",
+   "cs": "Floran tady ssseká.",
    "en": "Floran ssslice here.",
    "status": "draft"
   },
@@ -95246,7 +95246,7 @@
    "status": "draft"
   },
   "/objects/biome/foundry/ladlesmall/ladlesmall.object|/glitchDescription": {
-   "cs": "Zaujatě. Udržuje tahle nádoba nějak teplotu tekutiny uvnitř?",
+   "cs": "Se zájmem. Udržuje tahle nádoba nějak teplotu tekutiny uvnitř?",
    "en": "Interested. Is this container somehow maintaining the temperature level of the liquid inside?",
    "status": "draft"
   },
@@ -97381,7 +97381,7 @@
    "status": "draft"
   },
   "/objects/biome/giantflower/giantflowerlamp/giantflowerlamp.object|/glitchDescription": {
-   "cs": "Zaujatě. Záře vzniká tak, že květina ukládá sluneční energii a pak ji postupně uvolňuje.",
+   "cs": "Se zájmem. Záře vzniká tak, že květina ukládá sluneční energii a pak ji postupně uvolňuje.",
    "en": "Interested. The glow is produced by the flower storing the sun's energy then expelling it gradually.",
    "status": "draft"
   },
@@ -98951,7 +98951,7 @@
    "status": "draft"
   },
   "/objects/biome/ice/icemachine/icemachine.object|/floranDescription": {
-   "cs": "Floran vlézt do ledové bedny, třást se, vylézt.",
+   "cs": "Floran vleze do ledové bedny, třese se, vyleze.",
    "en": "Floran climb in ice box, shiver, climb out.",
    "status": "draft"
   },
@@ -99311,7 +99311,7 @@
    "status": "draft"
   },
   "/objects/biome/ice/snowglobe2/snowglobe2.object|/floranDescription": {
-   "cs": "Floran mít rád sssklo se svačinou uvnitř.",
+   "cs": "Floran má rád sssklo se svačinou uvnitř.",
    "en": "Floran like glassss with sssnack in.",
    "status": "draft"
   },
@@ -99356,7 +99356,7 @@
    "status": "draft"
   },
   "/objects/biome/icesphere/icesphere1/icesphere1.object|/floranDescription": {
-   "cs": "Floran ssssmáčknout kulatou vodu.",
+   "cs": "Floran ssssmáčkne kulatou vodu.",
    "en": "Floran sssmash round water.",
    "status": "draft"
   },
@@ -99396,7 +99396,7 @@
    "status": "draft"
   },
   "/objects/biome/icesphere/icesphere2/icesphere2.object|/floranDescription": {
-   "cs": "Floran ssssmáčknout kulatou vodu.",
+   "cs": "Floran ssssmáčkne kulatou vodu.",
    "en": "Floran sssmash round water.",
    "status": "draft"
   },
@@ -99436,7 +99436,7 @@
    "status": "draft"
   },
   "/objects/biome/icesphere/icesphere3/icesphere3.object|/floranDescription": {
-   "cs": "Floran ssssmáčknout kulatou vodu.",
+   "cs": "Floran ssssmáčkne kulatou vodu.",
    "en": "Floran sssmash round water.",
    "status": "draft"
   },
@@ -99476,7 +99476,7 @@
    "status": "draft"
   },
   "/objects/biome/icesphere/icesphere4/icesphere4.object|/floranDescription": {
-   "cs": "Floran ssssmáčknout kulatou vodu.",
+   "cs": "Floran ssssmáčkne kulatou vodu.",
    "en": "Floran sssmash round water.",
    "status": "draft"
   },
@@ -99516,12 +99516,12 @@
    "status": "draft"
   },
   "/objects/biome/icesphere/icespherechest/icespherechest.object|/floranDescription": {
-   "cs": "Floran otevřít třessavou truhlu.",
+   "cs": "Floran otevře třessavou truhlu.",
    "en": "Floran open shivery chessst.",
    "status": "draft"
   },
   "/objects/biome/icesphere/icespherechest/icespherechest.object|/glitchDescription": {
-   "cs": "Rozbor. Led má zvláštní vlastnosti, takže jen tak neroztaje.",
+   "cs": "Analýza. Led má zvláštní vlastnosti, takže jen tak neroztaje.",
    "en": "Analysis. The ice has special properties, meaning it won't melt any time soon.",
    "status": "draft"
   },
@@ -99561,7 +99561,7 @@
    "status": "draft"
   },
   "/objects/biome/jungle/beanstalk/beanstalk.object|/floranDescription": {
-   "cs": "Fazolová ssstonka roste velká, Floran dosáhnout nebe.",
+   "cs": "Fazolová ssstonka roste velká, Floran dosáhne nebe.",
    "en": "Beanssstalk grow big, Floran reach ssky.",
    "status": "draft"
   },
@@ -100461,7 +100461,7 @@
    "status": "draft"
   },
   "/objects/biome/mushroom/shroombed/shroombed.object|/floranDescription": {
-   "cs": "Floran houpat postel, vypadnout.",
+   "cs": "Floran houpe postel, vypadne.",
    "en": "Floran rock bed, fall out.",
    "status": "draft"
   },
@@ -100506,7 +100506,7 @@
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomchair/shroomchair.object|/floranDescription": {
-   "cs": "Floran sssmáčknout židli.",
+   "cs": "Floran sssmáčkne židli.",
    "en": "Floran sssquish chair.",
    "status": "draft"
   },
@@ -100551,12 +100551,12 @@
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomchest/shroomchest.object|/floranDescription": {
-   "cs": "Floran plenit truhlu. Floran najít zbožíčko.",
+   "cs": "Floran plení truhlu. Floran najde zbožíčko.",
    "en": "Floran loot chest. Floran find goodsss.",
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomchest/shroomchest.object|/glitchDescription": {
-   "cs": "Rozbor. Otevření této truhly uvolňuje neviditelné spóry. Dlouhodobé účinky jsou neznámé.",
+   "cs": "Analýza. Otevření této truhly uvolňuje neviditelné spóry. Dlouhodobé účinky jsou neznámé.",
    "en": "Analysis. Opening this chest releases invisible spores. Long term effects are unknown.",
    "status": "draft"
   },
@@ -100641,12 +100641,12 @@
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomlamp/shroomlamp.object|/floranDescription": {
-   "cs": "Floran mít rád zářivou houbu.",
+   "cs": "Floran má rád zářivou houbu.",
    "en": "Floran like glow shroom.",
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomlamp/shroomlamp.object|/glitchDescription": {
-   "cs": "Rozbor. Záři vytvářejí spóry, které vykazují parazitické chování.",
+   "cs": "Analýza. Záři vytvářejí spóry, které vykazují parazitické chování.",
    "en": "Analysis. The glow is produced by spores which seem to display parasitic behaviour.",
    "status": "draft"
   },
@@ -100686,7 +100686,7 @@
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomtable/shroomtable.object|/floranDescription": {
-   "cs": "Floran potřebovat lepší stůl na sssekání masa.",
+   "cs": "Floran potřebuje lepší stůl na sssekání masa.",
    "en": "Floran need better table when ssslicing meat.",
    "status": "draft"
   },
@@ -100731,12 +100731,12 @@
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomwardrobe/shroomwardrobe.object|/floranDescription": {
-   "cs": "Floran chtít dát věci dovnitř houby.",
+   "cs": "Floran chce dát věci dovnitř houby.",
    "en": "Floran want to put thing inssside mushroom.",
    "status": "draft"
   },
   "/objects/biome/mushroom/shroomwardrobe/shroomwardrobe.object|/glitchDescription": {
-   "cs": "Rozbor. Na stavbu této skříně museli použít spoustu hub.",
+   "cs": "Analýza. Na stavbu této skříně museli použít spoustu hub.",
    "en": "Analysis. They had to used a lot of mushroom for build this wardrobe.",
    "status": "draft"
   },
@@ -100776,7 +100776,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/deckchair/deckchair.object|/floranDescription": {
-   "cs": "Floran chtít ssse opřít a odpočívat.",
+   "cs": "Floran chce ssse opřít a odpočívat.",
    "en": "Floran wantss to lean back and relax.",
    "status": "draft"
   },
@@ -100866,7 +100866,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedbed/reedbed.object|/floranDescription": {
-   "cs": "Když Floran spí tady, sssnít o lovu.",
+   "cs": "Když Floran spí tady, sssní o lovu.",
    "en": "Ssleeping here makes Floran dream of the hunt.",
    "status": "draft"
   },
@@ -100956,7 +100956,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/reedchest/reedchest.object|/floranDescription": {
-   "cs": "Floran znát takovou truhlu.",
+   "cs": "Floran zná takovou truhlu.",
    "en": "Floran familiar with chesst such as thiss.",
    "status": "draft"
   },
@@ -101451,7 +101451,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass1/tallgrass1.object|/floranDescription": {
-   "cs": "Floran ssschovat se v trávě a vyskočit na kořist! Nikdy nezklame.",
+   "cs": "Floran se ssschová v trávě a vyskočí na kořist! Nikdy nezklame.",
    "en": "Floran hides in grasss, then jumps out to surprise prey! Never failsss.",
    "status": "draft"
   },
@@ -101496,7 +101496,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass2/tallgrass2.object|/floranDescription": {
-   "cs": "Floran ssschovat se v trávě a vyskočit na kořist! Nikdy nezklame.",
+   "cs": "Floran se ssschová v trávě a vyskočí na kořist! Nikdy nezklame.",
    "en": "Floran hides in grasss, then jumps out to surprise prey! Never failsss.",
    "status": "draft"
   },
@@ -101541,7 +101541,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass3/tallgrass3.object|/floranDescription": {
-   "cs": "Floran ssschovat se v trávě a vyskočit na kořist! Nikdy nezklame.",
+   "cs": "Floran se ssschová v trávě a vyskočí na kořist! Nikdy nezklame.",
    "en": "Floran hides in grasss, then jumps out to surprise prey! Never failsss.",
    "status": "draft"
   },
@@ -101586,7 +101586,7 @@
    "status": "draft"
   },
   "/objects/biome/oasis/tallgrass4/tallgrass4.object|/floranDescription": {
-   "cs": "Floran ssschovat se v trávě a vyskočit na kořist! Nikdy nezklame.",
+   "cs": "Floran se ssschová v trávě a vyskočí na kořist! Nikdy nezklame.",
    "en": "Floran hides in grasss, then jumps out to surprise prey! Never failsss.",
    "status": "draft"
   },
@@ -102306,7 +102306,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismchair/prismchair.object|/floranDescription": {
-   "cs": "Floran uvažovat, jesstli by ostrá židle byla dobrá zbraň...",
+   "cs": "Floran uvažuje, jesstli by ostrá židle byla dobrá zbraň...",
    "en": "Floran wondersss if sharp chair would be good weapon...",
    "status": "draft"
   },
@@ -102486,7 +102486,7 @@
    "status": "draft"
   },
   "/objects/biome/prism/prismlamp3/prismlamp3.object|/floranDescription": {
-   "cs": "Floran uvažovat, jesstli se dá lampou házet po lidech...",
+   "cs": "Floran uvažuje, jesstli se dá lampou házet po lidech...",
    "en": "Floran wondersss if lamp can be thrown at people...",
    "status": "draft"
   },
@@ -103206,7 +103206,7 @@
    "status": "draft"
   },
   "/objects/biome/rainbowwood/rainbowwoodsafe/rainbowwoodsafe.object|/floranDescription": {
-   "cs": "Floran chtít ssse podívat dovnitř červené truhly.",
+   "cs": "Floran chce ssse podívat dovnitř červené truhly.",
    "en": "Floran wants to look inssside red chest.",
    "status": "draft"
   },
@@ -103251,7 +103251,7 @@
    "status": "draft"
   },
   "/objects/biome/rainbowwood/rainbowwoodtable/rainbowwoodtable.object|/floranDescription": {
-   "cs": "Floran rád počítat pruhy ve dřevě.",
+   "cs": "Floran rád počítá pruhy ve dřevě.",
    "en": "Floran likes to count stripess in the wood.",
    "status": "draft"
   },
@@ -103296,7 +103296,7 @@
    "status": "draft"
   },
   "/objects/biome/rust/rustbed/rustbed.object|/floranDescription": {
-   "cs": "Floran nesspat v posteli plné písku.",
+   "cs": "Floran nesspí v posteli plné písku.",
    "en": "Floran not sssleep in gritty bed.",
    "status": "draft"
   },
@@ -103521,7 +103521,7 @@
    "status": "draft"
   },
   "/objects/biome/rust/rustchair/rustchair.object|/floranDescription": {
-   "cs": "Floran olíznout židli. Židle nechutnat dobře.",
+   "cs": "Floran olízne židli. Židle nechutná dobře.",
    "en": "Floran lick chair. Chair not tassste good.",
    "status": "draft"
   },
@@ -103561,7 +103561,7 @@
    "status": "draft"
   },
   "/objects/biome/rust/rustchest/rustchest.object|/floranDescription": {
-   "cs": "Floran otevřít ošklivou truhlu.",
+   "cs": "Floran otevře ošklivou truhlu.",
    "en": "Floran open ugly chessst.",
    "status": "draft"
   },
@@ -103726,7 +103726,7 @@
    "status": "draft"
   },
   "/objects/biome/savannah/dustychair/dustychair.object|/floranDescription": {
-   "cs": "Floran mysslet, že židle poškozená v boji.",
+   "cs": "Floran mysslí, že židle poškozená v boji.",
    "en": "Floran thinksss chair battle damaged.",
    "status": "draft"
   },
@@ -103816,7 +103816,7 @@
    "status": "draft"
   },
   "/objects/biome/scorchedcity/bombsheltershelf1/bombsheltershelf1.object|/floranDescription": {
-   "cs": "Police obssahovat věci.",
+   "cs": "Police obssahuje věci.",
    "en": "Shelf containss itemss.",
    "status": "draft"
   },
@@ -104041,7 +104041,7 @@
    "status": "draft"
   },
   "/objects/biome/scorchedcity/metallictrapdoor/metallictrapdoor.object|/floranDescription": {
-   "cs": "Floran nevěřit kovové plošině.",
+   "cs": "Floran nevěří kovové plošině.",
    "en": "Floran doesn't trussst metal platform.",
    "status": "draft"
   },
@@ -106021,7 +106021,7 @@
    "status": "draft"
   },
   "/objects/biome/slimecave/dripslime1/dripslime1.object|/floranDescription": {
-   "cs": "Floran nemít rád ssssliz.",
+   "cs": "Floran nemá rád ssssliz.",
    "en": "Floran is not a fan of ssslime.",
    "status": "draft"
   },
@@ -106741,7 +106741,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/beaconsnow/beaconsnow.object|/floranDescription": {
-   "cs": "Floran pomáhat ssstejně jako lovit. Sem tam.",
+   "cs": "Floran pomáhá ssstejně jako loví. Sem tam.",
    "en": "Floran help as well as hunt. Sssometimes.",
    "status": "draft"
   },
@@ -106786,7 +106786,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/fancysnowman/fancysnowman.object|/floranDescription": {
-   "cs": "Floran lovit sssněhuláka. Sssněhuláka to nezajímat. Sssněhulák se rozpadnout.",
+   "cs": "Floran loví sssněhuláka. Sssněhuláka to nezajímá. Sssněhulák se rozpadne.",
    "en": "Floran hunt sssnowman. Sssnowman not care. Sssnowman crumble.",
    "status": "draft"
   },
@@ -106831,7 +106831,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift1/snowdrift1.object|/floranDescription": {
-   "cs": "Floran schovat se ve sssněhu. Vyskočit. Bodnout sssněhuláka.",
+   "cs": "Floran se schová ve sssněhu. Vyskočí. Bodne sssněhuláka.",
    "en": "Floran hide in sssnow. Pop out. Ssstab sssnowman.",
    "status": "draft"
   },
@@ -106876,7 +106876,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift2/snowdrift2.object|/floranDescription": {
-   "cs": "Floran schovat se ve sssněhu. Vyskočit. Bodnout sssněhuláka.",
+   "cs": "Floran se schová ve sssněhu. Vyskočí. Bodne sssněhuláka.",
    "en": "Floran hide in sssnow. Pop out. Ssstab sssnowman.",
    "status": "draft"
   },
@@ -106921,7 +106921,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift3/snowdrift3.object|/floranDescription": {
-   "cs": "Floran schovat se ve sssněhu. Vyskočit. Bodnout sssněhuláka.",
+   "cs": "Floran se schová ve sssněhu. Vyskočí. Bodne sssněhuláka.",
    "en": "Floran hide in sssnow. Pop out. Ssstab sssnowman.",
    "status": "draft"
   },
@@ -106966,7 +106966,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowdrift4/snowdrift4.object|/floranDescription": {
-   "cs": "Floran schovat se ve sssněhu. Vyskočit. Bodnout sssněhuláka.",
+   "cs": "Floran se schová ve sssněhu. Vyskočí. Bodne sssněhuláka.",
    "en": "Floran hide in sssnow. Pop out. Ssstab sssnowman.",
    "status": "draft"
   },
@@ -107011,7 +107011,7 @@
    "status": "draft"
   },
   "/objects/biome/snow/snowman/snowman.object|/floranDescription": {
-   "cs": "Floran lovit sssněhuláka. Sssněhuláka to nezajímat. Sssněhulák se rozpadnout.",
+   "cs": "Floran loví sssněhuláka. Sssněhuláka to nezajímá. Sssněhulák se rozpadne.",
    "en": "Floran hunt sssnowman. Sssnowman not care. Sssnowman crumble.",
    "status": "draft"
   },
@@ -107191,7 +107191,7 @@
    "status": "draft"
   },
   "/objects/biome/spring/petalfountain/petalfountain.object|/floranDescription": {
-   "cs": "Voda přinášet Floranům život.",
+   "cs": "Voda přináší Floranům život.",
    "en": "Water bring life to Floran.",
    "status": "draft"
   },
@@ -107596,7 +107596,7 @@
    "status": "draft"
   },
   "/objects/biome/spring/vibrantplant/vibrantplant.object|/floranDescription": {
-   "cs": "Floran mít rád barevné rosstliny.",
+   "cs": "Floran má rád barevné rosstliny.",
    "en": "Floran likesss colourful plantsss.",
    "status": "draft"
   },
@@ -107641,7 +107641,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/boilervalve/boilervalve.object|/floranDescription": {
-   "cs": "Floran chtít hodit kolem po nepřátelích.",
+   "cs": "Floran chce hodit kolem po nepřátelích.",
    "en": "Floran wantsss to throw wheel at enemiesss.",
    "status": "draft"
   },
@@ -107731,7 +107731,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/floorgear1/floorgear1.object|/floranDescription": {
-   "cs": "Floran uvažovat, jesstli je kovové kolo ostré.",
+   "cs": "Floran uvažuje, jesstli je kovové kolo ostré.",
    "en": "Floran wondersss if metal wheel is sharp.",
    "status": "draft"
   },
@@ -107911,7 +107911,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/steamboiler1/steamboiler1.object|/floranDescription": {
-   "cs": "Floran uvažovat, jesstli voda vyteče, když Floran bodne!",
+   "cs": "Floran uvažuje, jesstli voda vyteče, když Floran bodne!",
    "en": "Floran wondersss if water will leak out if Floran ssstabs it!",
    "status": "draft"
   },
@@ -108001,7 +108001,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/steamboiler3/steamboiler3.object|/floranDescription": {
-   "cs": "Floran chtít převrhnout velkou věc!",
+   "cs": "Floran chce převrhnout velkou věc!",
    "en": "Floran want to push big thing over!",
    "status": "draft"
   },
@@ -108046,7 +108046,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/steamclock/steamclock.object|/floranDescription": {
-   "cs": "Teď Floran vědět, kolik je hodin.",
+   "cs": "Teď Floran ví, kolik je hodin.",
    "en": "Now Floran knowss what time it isss.",
    "status": "draft"
   },
@@ -108271,7 +108271,7 @@
    "status": "draft"
   },
   "/objects/biome/steamspring/steamspringtable/steamspringtable.object|/floranDescription": {
-   "cs": "Floran uvažovat, jesstli by bouchání do trubek dělalo hlasitý hluk.",
+   "cs": "Floran uvažuje, jesstli by bouchání do trubek dělalo hlasitý hluk.",
    "en": "Floran wondersss if hitting pipesss would make loud noissse.",
    "status": "draft"
   },
@@ -109081,7 +109081,7 @@
    "status": "draft"
   },
   "/objects/biome/swamp/swampchest/swampchest.object|/floranDescription": {
-   "cs": "Floran chtít věci usschovat v truhle!",
+   "cs": "Floran chce věci usschovat v truhle!",
    "en": "Floran wantsss to keep thingsss in chest!",
    "status": "draft"
   },
@@ -111966,7 +111966,7 @@
    "status": "draft"
   },
   "/objects/clues/apex/bigapetargetmap/bigapetargetmap.object|/floranDescription": {
-   "cs": "Floran nevědět, k čemu mapa sssloužit.",
+   "cs": "Floran neví, k čemu mapa ssslouží.",
    "en": "Floran not sssure what map isss for.",
    "status": "draft"
   },
@@ -112251,7 +112251,7 @@
    "status": "draft"
   },
   "/objects/clues/avian/kluexmural2/kluexmural2.object|/hylotlDescription": {
-   "cs": "Věří Aviani opravdu ve vyšší moc, která jim zanechává dary?",
+   "cs": "Věří Avianové opravdu ve vyšší moc, která jim zanechává dary?",
    "en": "Do the Avian truly believe in a higher power who leaves gifts for them?",
    "status": "draft"
   },
@@ -112686,7 +112686,7 @@
    "status": "draft"
   },
   "/objects/clues/glitch/glitchdecree/glitchdecree.object|/floranDescription": {
-   "cs": "Floran nevědět, proč jssou nudná slova zarámovaná.",
+   "cs": "Floran neví, proč jssou nudná slova zarámovaná.",
    "en": "Floran not sure why these boring wordsss are framed.",
    "status": "draft"
   },
@@ -113306,7 +113306,7 @@
    "status": "draft"
   },
   "/objects/crafting/ironcraftingtable/ironcraftingtable.object|/glitchDescription": {
-   "cs": "Zaujatě. Je to železný výrobní stůl. Je lepší než dřevěný.",
+   "cs": "Se zájmem. Je to železný výrobní stůl. Je lepší než dřevěný.",
    "en": "Interested. It's an iron crafting table. It's better than a wooden one.",
    "status": "draft"
   },
@@ -113986,7 +113986,7 @@
    "status": "draft"
   },
   "/objects/crafting/upgradeablecraftingobjects/craftingfarm/craftingfarm.object|/shortdescription": {
-   "cs": "^orange;Sběračský stůl^white;",
+   "cs": "^orange;Sběrný stůl^white;",
    "en": "^orange;Foraging Table^white;",
    "status": "draft"
   },
@@ -113996,7 +113996,7 @@
    "status": "draft"
   },
   "/objects/crafting/upgradeablecraftingobjects/craftingfarm/craftingfarm.object|/upgradeStages/0/interactData/paneLayoutOverride/windowtitle/title": {
-   "cs": " Sběračský stůl",
+   "cs": " Sběrný stůl",
    "en": " Foraging Table",
    "status": "draft"
   },
@@ -114041,7 +114041,7 @@
    "status": "draft"
   },
   "/objects/crafting/upgradeablecraftingobjects/craftingfarm/craftingfarm.object|/upgradeStages/0/itemSpawnParameters/shortdescription": {
-   "cs": "^orange;Sběračský stůl^white;",
+   "cs": "^orange;Sběrný stůl^white;",
    "en": "^orange;Foraging Table^white;",
    "status": "draft"
   },
@@ -116086,7 +116086,7 @@
    "status": "draft"
   },
   "/objects/farmables/cocoa/cocoaseed.object|/glitchDescription": {
-   "cs": "Zaintrigovaně. Kakaová rostlina, původ čokolády.",
+   "cs": "Zaujatě. Kakaová rostlina, původ čokolády.",
    "en": "Intrigued. A cocoa plant, the origin of chocolate.",
    "status": "draft"
   },
@@ -120541,7 +120541,7 @@
    "status": "draft"
   },
   "/objects/floran/floranlight/floranlight.object|/glitchDescription": {
-   "cs": "Uznale. Růst těchto lusků se zdá být přísně řízen.",
+   "cs": "Ohromeně. Růst těchto lusků se zdá být přísně řízen.",
    "en": "Impressed. The growth of these pods appears to be strictly controlled.",
    "status": "draft"
   },
@@ -121396,7 +121396,7 @@
    "status": "draft"
   },
   "/objects/floran/floranshelf/floranshelf.object|/glitchDescription": {
-   "cs": "Uznale. Zdá se, že kosti jsou žebra nějakého obrovského tvora.",
+   "cs": "Ohromeně. Zdá se, že kosti jsou žebra nějakého obrovského tvora.",
    "en": "Impressed. The bones appear to be rib bones from some vast creature.",
    "status": "draft"
   },
@@ -121631,7 +121631,7 @@
    "status": "draft"
   },
   "/objects/floran/florantable2/florantable2.object|/glitchDescription": {
-   "cs": "Zaujatě. Možná by se na tomhle floranském řeznickém špalku daly připravovat i jiná jídla.",
+   "cs": "Se zájmem. Možná by se na tomhle floranském řeznickém špalku daly připravovat i jiná jídla.",
    "en": "Interested. Perhaps other meals could be prepared using this Floran butcher block.",
    "status": "draft"
   },
@@ -122036,7 +122036,7 @@
    "status": "draft"
   },
   "/objects/floran/huntinglight1/huntinglight1.object|/glitchDescription": {
-   "cs": "Uznale. Floranové umí využít přírodu nanejvýš účinně.",
+   "cs": "Ohromeně. Floranové umí využít přírodu nanejvýš účinně.",
    "en": "Impressed. The Floran are able to harness nature most effectively.",
    "status": "draft"
   },
@@ -122081,7 +122081,7 @@
    "status": "draft"
   },
   "/objects/floran/huntinglight2/huntinglight2.object|/glitchDescription": {
-   "cs": "Uznale. Floranové umí využít přírodu nanejvýš účinně.",
+   "cs": "Ohromeně. Floranové umí využít přírodu nanejvýš účinně.",
    "en": "Impressed. The Floran are able to harness nature most effectively.",
    "status": "draft"
   },
@@ -122126,7 +122126,7 @@
    "status": "draft"
   },
   "/objects/floran/huntinglight3/huntinglight3.object|/glitchDescription": {
-   "cs": "Uznale. Floranové umí využít přírodu nanejvýš účinně.",
+   "cs": "Ohromeně. Floranové umí využít přírodu nanejvýš účinně.",
    "en": "Impressed. The Floran are able to harness nature most effectively.",
    "status": "draft"
   },
@@ -122306,7 +122306,7 @@
    "status": "draft"
   },
   "/objects/floran/huntingplatform1/huntingplatform1.object|/glitchDescription": {
-   "cs": "Zaujatě. K čemu taková plošina slouží?",
+   "cs": "Se zájmem. K čemu taková plošina slouží?",
    "en": "Interested. What purpose does a platform like this serve?",
    "status": "draft"
   },
@@ -122351,7 +122351,7 @@
    "status": "draft"
   },
   "/objects/floran/huntingplatform2/huntingplatform2.object|/glitchDescription": {
-   "cs": "Uznale. Ačkoli jsou materiály základní, tahle plošina je velmi dobře vyrobená.",
+   "cs": "Ohromeně. Ačkoli jsou materiály základní, tahle plošina je velmi dobře vyrobená.",
    "en": "Impressed. Though the materials are basic, this platform is very well made.",
    "status": "draft"
   },
@@ -122396,7 +122396,7 @@
    "status": "draft"
   },
   "/objects/floran/huntingplatformleaves/huntingplatformleaves.object|/glitchDescription": {
-   "cs": "Zaujatě. Tyhle listy se zdají neobvykle velké.",
+   "cs": "Se zájmem. Tyhle listy se zdají neobvykle velké.",
    "en": "Interested. These leaves seem unusually large.",
    "status": "draft"
   },
@@ -122621,7 +122621,7 @@
    "status": "draft"
   },
   "/objects/floran/huntingrail1/huntingrail1.object|/glitchDescription": {
-   "cs": "Uznale. Není snadné zpevnit zábradlí pomocí kosti.",
+   "cs": "Ohromeně. Není snadné zpevnit zábradlí pomocí kosti.",
    "en": "Impressed. It's not easy to strengthen a railing using bone.",
    "status": "draft"
   },
@@ -123026,7 +123026,7 @@
    "status": "draft"
   },
   "/objects/floran/plantbed2/plantbed2.object|/glitchDescription": {
-   "cs": "Uznale. Konstrukce té postele umožňuje zavěsit ji na zeď.",
+   "cs": "Ohromeně. Konstrukce té postele umožňuje zavěsit ji na zeď.",
    "en": "Impressed. The design of this bed allows it to hang from the wall.",
    "status": "draft"
   },
@@ -123341,7 +123341,7 @@
    "status": "draft"
   },
   "/objects/floran/plantcage1/plantcage1.object|/glitchDescription": {
-   "cs": "Uznale. Je vyrobená ze základních materiálů, ale ta klec je neuvěřitelně pevná.",
+   "cs": "Ohromeně. Je vyrobená ze základních materiálů, ale ta klec je neuvěřitelně pevná.",
    "en": "Impressed. It's made from basic materials, but this cage is incredibly strong.",
    "status": "draft"
   },
@@ -123431,7 +123431,7 @@
    "status": "draft"
   },
   "/objects/floran/plantcage3/plantcage3.object|/glitchDescription": {
-   "cs": "Uznale. Tahle klec je dost pevná na to, aby mohla viset.",
+   "cs": "Ohromeně. Tahle klec je dost pevná na to, aby mohla viset.",
    "en": "Impressed. This cage is strong enough to hang suspended.",
    "status": "draft"
   },
@@ -123641,7 +123641,7 @@
    "status": "draft"
   },
   "/objects/floran/plantdrysapdispenser/plantdrysapdispenser.object|/avianDescription": {
-   "cs": "Floranský Drysap se podobá druhu smoly, kterou Aviani používají při trestání.",
+   "cs": "Floranský Drysap se podobá druhu smoly, kterou Avianové používají při trestání.",
    "en": "The Floran Drysap is not unlike a type of tar Avians use in punishment.",
    "status": "draft"
   },
@@ -123876,7 +123876,7 @@
    "status": "draft"
   },
   "/objects/floran/plantpanel/plantpanel.object|/floranDescription": {
-   "cs": "Floran neodolat tlačítkům.",
+   "cs": "Floran neodolá tlačítkům.",
    "en": "Floran can't ressisst buttonsss.",
    "status": "draft"
   },
@@ -123921,7 +123921,7 @@
    "status": "draft"
   },
   "/objects/floran/plantplatform1/plantplatform1.object|/floranDescription": {
-   "cs": "Floran ssstát na plošině a skákat dolů na nic netušící nepřátele.",
+   "cs": "Floran ssstojí na plošině a skáče dolů na nic netušící nepřátele.",
    "en": "Floran ssstand on platform, leap down on unsssuspecting enemies.",
    "status": "draft"
   },
@@ -123966,7 +123966,7 @@
    "status": "draft"
   },
   "/objects/floran/plantplatform2/plantplatform2.object|/floranDescription": {
-   "cs": "Floran používat lešení na ssstavbu.",
+   "cs": "Floran používá lešení na ssstavbu.",
    "en": "Floran sstaging ussed to build.",
    "status": "draft"
   },
@@ -124101,7 +124101,7 @@
    "status": "draft"
   },
   "/objects/floran/planttorch/planttorch.object|/floranDescription": {
-   "cs": "Floran používat zvláštní rosstliny na udržení ohně.",
+   "cs": "Floran používá zvláštní rosstliny na udržení ohně.",
    "en": "Floran usse special plantss to contain fire.",
    "status": "draft"
   },
@@ -124371,7 +124371,7 @@
    "status": "draft"
   },
   "/objects/floran/plantvolcano1/plantvolcano1.object|/floranDescription": {
-   "cs": "Floran nemít rád horký gejzír.",
+   "cs": "Floran nemá rád horký gejzír.",
    "en": "Floran disslike hot geyser.",
    "status": "draft"
   },
@@ -124416,7 +124416,7 @@
    "status": "draft"
   },
   "/objects/floran/plantvolcano2/plantvolcano2.object|/floranDescription": {
-   "cs": "Floran nemít rád horký gejzír.",
+   "cs": "Floran nemá rád horký gejzír.",
    "en": "Floran disslike hot geyser.",
    "status": "draft"
   },
@@ -124461,7 +124461,7 @@
    "status": "draft"
   },
   "/objects/floran/plantvolcano3/plantvolcano3.object|/floranDescription": {
-   "cs": "Floran nemít rád horký gejzír.",
+   "cs": "Floran nemá rád horký gejzír.",
    "en": "Floran disslike hot geyser.",
    "status": "draft"
   },
@@ -124506,7 +124506,7 @@
    "status": "draft"
   },
   "/objects/floran/plantvolcano4/plantvolcano4.object|/floranDescription": {
-   "cs": "Floran nemít rád horký gejzír.",
+   "cs": "Floran nemá rád horký gejzír.",
    "en": "Floran disslike hot geyser.",
    "status": "draft"
   },
@@ -124551,7 +124551,7 @@
    "status": "draft"
   },
   "/objects/floran/plantvolcano5/plantvolcano5.object|/floranDescription": {
-   "cs": "Floran nemít rád horký gejzír.",
+   "cs": "Floran nemá rád horký gejzír.",
    "en": "Floran disslike hot geyser.",
    "status": "draft"
   },
@@ -124721,7 +124721,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay1/fossildisplay1.object|/glitchDescription": {
-   "cs": "Zaujatě. Bude zde vystavena fosilie.",
+   "cs": "Se zájmem. Bude zde vystavena fosilie.",
    "en": "Interested. A fossil will be displayed here.",
    "status": "draft"
   },
@@ -124776,7 +124776,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay3/fossildisplay3.object|/glitchDescription": {
-   "cs": "Zaujatě. Bude zde vystavena fosilie.",
+   "cs": "Se zájmem. Bude zde vystavena fosilie.",
    "en": "Interested. A fossil will be displayed here.",
    "status": "draft"
   },
@@ -124831,7 +124831,7 @@
    "status": "draft"
   },
   "/objects/fossils/displaystands/fossildisplay5/fossildisplay5.object|/glitchDescription": {
-   "cs": "Zaujatě. Bude zde vystavena fosilie.",
+   "cs": "Se zájmem. Bude zde vystavena fosilie.",
    "en": "Interested. A fossil will be displayed here.",
    "status": "draft"
   },
@@ -124966,7 +124966,7 @@
    "status": "draft"
   },
   "/objects/generic/arcadegame/arcadegameclosed.object|/floranDescription": {
-   "cs": "Floran mysslet, že Mazebound64 velká nuda. Na konci ani maso.",
+   "cs": "Floran mysslí, že Mazebound64 velká nuda. Na konci ani maso.",
    "en": "Floran thinksss Mazebound64 is big bore. Not even meats at the end.",
    "status": "draft"
   },
@@ -125011,7 +125011,7 @@
    "status": "draft"
   },
   "/objects/generic/arcadegame/arcadegameobject.object|/floranDescription": {
-   "cs": "Floran mysslet, že Mazebound64 velká nuda. Na konci ani maso.",
+   "cs": "Floran mysslí, že Mazebound64 velká nuda. Na konci ani maso.",
    "en": "Floran thinksss Mazebound64 is big bore. Not even meats at the end.",
    "status": "draft"
   },
@@ -125056,7 +125056,7 @@
    "status": "draft"
   },
   "/objects/generic/arcademachine/arcademachine.object|/floranDescription": {
-   "cs": "Pew pew pew! Floran sestřelovat všechny lodě v Super Tralgar Blassster 2.",
+   "cs": "Pew pew pew! Floran sestřeluje všechny lodě v Super Tralgar Blassster 2.",
    "en": "Pew pew pew! Floran shoot down all the shipsss in Super Tralgar Blassster 2.",
    "status": "draft"
   },
@@ -125091,7 +125091,7 @@
    "status": "draft"
   },
   "/objects/generic/bardoor/bardoor.object|/avianDescription": {
-   "cs": "Aviáni takovými dveřmi střežili své hrobky.",
+   "cs": "Avianové takovými dveřmi střežili své hrobky.",
    "en": "The Avians used doors much like these to guard their tombs.",
    "status": "draft"
   },
@@ -125191,7 +125191,7 @@
    "status": "draft"
   },
   "/objects/generic/biohazardsign/biohazardsign.object|/floranDescription": {
-   "cs": "Ten ssymbol něco znamená! Floran nevědět co!",
+   "cs": "Ten ssymbol něco znamená! Floran neví co!",
    "en": "Sssymbol means something! Floran doesn't know!",
    "status": "draft"
   },
@@ -125281,7 +125281,7 @@
    "status": "draft"
   },
   "/objects/generic/bluelight/bluelight.object|/floranDescription": {
-   "cs": "Floran mysslet, že modrá je v pohodě barva. Ne tak dobrá jako zelená nebo červená!",
+   "cs": "Floran mysslí, že modrá je v pohodě barva. Ne tak dobrá jako zelená nebo červená!",
    "en": "Floran thinksss blue is okay colour. Not asss good as green or red!",
    "status": "draft"
   },
@@ -125376,7 +125376,7 @@
    "status": "draft"
   },
   "/objects/generic/box2/box2.object|/glitchDescription": {
-   "cs": "Zaujatě. Tyhle kovové držáky tu krabici výrazně zpevnily.",
+   "cs": "Se zájmem. Tyhle kovové držáky tu krabici výrazně zpevnily.",
    "en": "Interested. These metal brackets have made this box significantly stronger.",
    "status": "draft"
   },
@@ -125416,7 +125416,7 @@
    "status": "draft"
   },
   "/objects/generic/burningcoals/burningcoals.object|/floranDescription": {
-   "cs": "Floran nenávidět ohnivé kameny, sss!",
+   "cs": "Floran nenávidí ohnivé kameny, sss!",
    "en": "Floran hate fiery rocksss!",
    "status": "draft"
   },
@@ -125466,7 +125466,7 @@
    "status": "draft"
   },
   "/objects/generic/butterflybush/butterflybush.object|/glitchDescription": {
-   "cs": "Zaujatě. Biologie tohoto keře nějak přitahuje ten hmyz.",
+   "cs": "Se zájmem. Biologie tohoto keře nějak přitahuje ten hmyz.",
    "en": "Interested. The biology of this bush must attract these bugs somehow.",
    "status": "draft"
   },
@@ -125511,7 +125511,7 @@
    "status": "draft"
   },
   "/objects/generic/cactiflowerpot/cactiflowerpot.object|/glitchDescription": {
-   "cs": "Poučeně. Takovéto kaktusy nepotřebují ke zdravému růstu téměř žádnou vodu.",
+   "cs": "Informovaně. Takovéto kaktusy nepotřebují ke zdravému růstu téměř žádnou vodu.",
    "en": "Informed. Cacti like these require almost no water to remain healthy.",
    "status": "draft"
   },
@@ -125731,7 +125731,7 @@
    "status": "draft"
   },
   "/objects/generic/carbed/carbed.object|/floranDescription": {
-   "cs": "Floran si nebýt jisstý, co to je... Postel, nebo auto?",
+   "cs": "Floran si není jisstý, co to je... Postel, nebo auto?",
    "en": "Floran not sssure what thiss is... Bed or car?",
    "status": "draft"
   },
@@ -125781,7 +125781,7 @@
    "status": "draft"
   },
   "/objects/generic/cardboard1/cardboard1.object|/glitchDescription": {
-   "cs": "Zaujatě. Ta ukazovací šipka může být důležitá pro ochranu obsahu uvnitř.",
+   "cs": "Se zájmem. Ta ukazovací šipka může být důležitá pro ochranu obsahu uvnitř.",
    "en": "Interested. This indicator arrow may be important to protect the contents inside.",
    "status": "draft"
   },
@@ -125871,7 +125871,7 @@
    "status": "draft"
   },
   "/objects/generic/cardboard3/cardboard3.object|/glitchDescription": {
-   "cs": "Uznale. Tato kartonová krabice je lehká, ale dost velká, aby pojala mnoho věcí.",
+   "cs": "Ohromeně. Tato kartonová krabice je lehká, ale dost velká, aby pojala mnoho věcí.",
    "en": "Impressed. This cardboard box is light, but large enough to hold many things inside.",
    "status": "draft"
   },
@@ -125961,7 +125961,7 @@
    "status": "draft"
   },
   "/objects/generic/claypot1/claypot1.object|/glitchDescription": {
-   "cs": "Zaujatě. Rozbitím tohoto křehkého hrnce se odhalí obsah.",
+   "cs": "Se zájmem. Rozbitím tohoto křehkého hrnce se odhalí obsah.",
    "en": "Interested. Breaking this fragile pot will reveal the contents inside.",
    "status": "draft"
   },
@@ -126006,7 +126006,7 @@
    "status": "draft"
   },
   "/objects/generic/claypot2/claypot2.object|/glitchDescription": {
-   "cs": "Zaujatě. Rozbitím tohoto prasklého hrnce se odhalí obsah.",
+   "cs": "Se zájmem. Rozbitím tohoto prasklého hrnce se odhalí obsah.",
    "en": "Interested. Breaking this cracked pot will reveal the contents inside.",
    "status": "draft"
   },
@@ -126051,7 +126051,7 @@
    "status": "draft"
   },
   "/objects/generic/claypot3/claypot3.object|/glitchDescription": {
-   "cs": "Zaujatě. Rozbitím tohoto křehkého hrnce se odhalí obsah.",
+   "cs": "Se zájmem. Rozbitím tohoto křehkého hrnce se odhalí obsah.",
    "en": "Interested. Breaking this fragile pot will reveal the contents inside.",
    "status": "draft"
   },
@@ -126316,7 +126316,7 @@
    "status": "draft"
   },
   "/objects/generic/cropshipper/cropshipper.object|/floranDescription": {
-   "cs": "Prodávat věci je nuda... Ledaže přitom vysstřelit bednu do vesmíru!",
+   "cs": "Prodávat věci je nuda... Ledaže přitom vysstřelíš bednu do vesmíru!",
    "en": "Sselling stuff is boring... Unless you fire a crate into sspace to do it!",
    "status": "draft"
   },
@@ -126361,12 +126361,12 @@
    "status": "draft"
   },
   "/objects/generic/darkcomputer/darkcomputer.object|/floranDescription": {
-   "cs": "Floran chtít vědět, proč je krabice tak rudá.",
+   "cs": "Floran chce vědět, proč je krabice tak rudá.",
    "en": "Floran wantsss to know why box is ssso red.",
    "status": "draft"
   },
   "/objects/generic/darkcomputer/darkcomputer.object|/glitchDescription": {
-   "cs": "Uznale. Tento starý počítač zřejmě běží hladce i při minimální údržbě.",
+   "cs": "Ohromeně. Tento starý počítač zřejmě běží hladce i při minimální údržbě.",
    "en": "Impressed. This old computer seems to be running smoothly despite minimal maintenance.",
    "status": "draft"
   },
@@ -126766,7 +126766,7 @@
    "status": "draft"
   },
   "/objects/generic/fireflybush/fireflybush.object|/floranDescription": {
-   "cs": "Floran jíst zářivé mušky s ovocem.",
+   "cs": "Floran jí zářivé mušky s ovocem.",
    "en": "Floran eat glowy flies with fruit.",
    "status": "draft"
   },
@@ -127216,7 +127216,7 @@
    "status": "draft"
   },
   "/objects/generic/fluorescentlight/fluorescentlight.object|/floranDescription": {
-   "cs": "Ošklivé světlo, Floran dávat přednost ssslunečnímu světlu.",
+   "cs": "Ošklivé světlo, Floran dává přednost ssslunečnímu světlu.",
    "en": "Ugly light, Floran prefer sssunlight.",
    "status": "draft"
   },
@@ -127391,7 +127391,7 @@
    "status": "draft"
   },
   "/objects/generic/frogmerchant/frogmerchant.object|/floranDescription": {
-   "cs": "Floran ssse tiché žáby trochu bát.",
+   "cs": "Floran ssse tiché žáby trochu bojí.",
    "en": "Floran ssslightly ssscared by sssilent frog.",
    "status": "draft"
   },
@@ -127451,7 +127451,7 @@
    "status": "draft"
   },
   "/objects/generic/frogstatue/frogstatue.object|/glitchDescription": {
-   "cs": "Zaujatě. Tato socha zobrazuje druh žáby, o kterém nevím.",
+   "cs": "Se zájmem. Tato socha zobrazuje druh žáby, o kterém nevím.",
    "en": "Interested. This statue depicts a species of frog of which I am not aware.",
    "status": "draft"
   },
@@ -127491,7 +127491,7 @@
    "status": "draft"
   },
   "/objects/generic/futurelight/futurelight.object|/floranDescription": {
-   "cs": "Floran mít rád sssvětlo. Světlo dělá stín, Floran plížit se ve stínu.",
+   "cs": "Floran má rád sssvětlo. Světlo dělá stín, Floran se plíží ve stínu.",
    "en": "Floran likess light. Light makess shadow, Floran creep in shadow.",
    "status": "draft"
   },
@@ -127751,7 +127751,7 @@
    "status": "draft"
   },
   "/objects/generic/irondoor/irondoor.object|/floranDescription": {
-   "cs": "Floran mít rád bodavé dveře. Floran bouchat dveřmi.",
+   "cs": "Floran má rád bodavé dveře. Floran bouchá dveřmi.",
    "en": "Floran like sstabby door. Floran ssslam door.",
    "status": "draft"
   },
@@ -127796,7 +127796,7 @@
    "status": "draft"
   },
   "/objects/generic/ironlight/ironlight.object|/floranDescription": {
-   "cs": "Osstré světlo, řeže stíny. Floran být drsný.",
+   "cs": "Osstré světlo, řeže stíny. Floran je drsný.",
    "en": "Sssharp light, cut through shadow. Floran edgy.",
    "status": "draft"
   },
@@ -127836,7 +127836,7 @@
    "status": "draft"
   },
   "/objects/generic/ironswitch/ironswitch.object|/floranDescription": {
-   "cs": "Floran zatáhnout za meč. Meč rozbzučí světla.",
+   "cs": "Floran zatáhne za meč. Meč rozbzučí světla.",
    "en": "Floran tug sword. Sword make lights buzz.",
    "status": "draft"
   },
@@ -127876,7 +127876,7 @@
    "status": "draft"
   },
   "/objects/generic/irontable/irontable.object|/floranDescription": {
-   "cs": "Floran krájet na stole. Teď Floran krájet STOLEM.",
+   "cs": "Floran krájel na stole. Teď Floran krájí STOLEM.",
    "en": "Floran cut on table. Now, Floran cut WITH table.",
    "status": "draft"
   },
@@ -127916,7 +127916,7 @@
    "status": "draft"
   },
   "/objects/generic/irontoilet/irontoilet.object|/floranDescription": {
-   "cs": "Bodlinatá mozková míssa, Floran ukrást návrh pro vlastní mozkovou mísu.",
+   "cs": "Bodlinatá mozková míssa, Floran ukradne návrh pro vlastní mozkovou mísu.",
    "en": "Ssspiky brain bowl, Floran steal design for own brain bowl.",
    "status": "draft"
   },
@@ -127956,7 +127956,7 @@
    "status": "draft"
   },
   "/objects/generic/kennel/kennel.object|/floranDescription": {
-   "cs": "Floran ssschovat se v domku, dokud se tvor nevrátí, pak bodnout!",
+   "cs": "Floran se ssschová v domku, dokud se tvor nevrátí, pak bodne!",
    "en": "Floran hide in house till creature come back, then ssstab!",
    "status": "draft"
   },
@@ -128236,7 +128236,7 @@
    "status": "draft"
   },
   "/objects/generic/markergroundplaque/markergroundplaque.object|/floranDescription": {
-   "cs": "Floran zassadit značku, aby říkala \"nevstupovat!\"",
+   "cs": "Floran zassadí značku, aby říkala \"nevstupovat!\"",
    "en": "Floran plant marker to sssay \"keep out!\"",
    "status": "draft"
   },
@@ -128281,7 +128281,7 @@
    "status": "draft"
   },
   "/objects/generic/markerwallplaque1/markerwallplaque1.object|/floranDescription": {
-   "cs": "Floran zassadit značku, aby říkala \"nevstupovat!\"",
+   "cs": "Floran zassadí značku, aby říkala \"nevstupovat!\"",
    "en": "Floran plant marker to sssay \"keep out!\"",
    "status": "draft"
   },
@@ -128326,7 +128326,7 @@
    "status": "draft"
   },
   "/objects/generic/markerwallplaque2/markerwallplaque2.object|/floranDescription": {
-   "cs": "Floran zassadit značku, aby říkala \"nevstupovat!\"",
+   "cs": "Floran zassadí značku, aby říkala \"nevstupovat!\"",
    "en": "Floran plant marker to sssay \"keep out!\"",
    "status": "draft"
   },
@@ -128371,7 +128371,7 @@
    "status": "draft"
   },
   "/objects/generic/markerwallplaque3/markerwallplaque3.object|/floranDescription": {
-   "cs": "Floran zassadit značku, aby říkala \"nevstupovat!\"",
+   "cs": "Floran zassadí značku, aby říkala \"nevstupovat!\"",
    "en": "Floran plant marker to sssay \"keep out!\"",
    "status": "draft"
   },
@@ -128506,7 +128506,7 @@
    "status": "draft"
   },
   "/objects/generic/mechassemblystation/mechassemblystation.object|/floranDescription": {
-   "cs": "Floran moct posstavit velkého mecha s touhle stanicí.",
+   "cs": "Floran by mohl posstavit velkého mecha s touhle stanicí.",
    "en": "Floran could make big mech with thisss station.",
    "status": "draft"
   },
@@ -128821,7 +128821,7 @@
    "status": "draft"
   },
   "/objects/generic/miningsupplies/miningsupplies.object|/floranDescription": {
-   "cs": "Floran chtít ssschovat se ve staré bedně!",
+   "cs": "Floran se chce ssschovat ve staré bedně!",
    "en": "Floran wantsss to hide in old box!",
    "status": "draft"
   },
@@ -128956,7 +128956,7 @@
    "status": "draft"
   },
   "/objects/generic/nanostove/nanostove.object|/floranDescription": {
-   "cs": "Floran bát se, že vařič Florana popálit. Floran ho přessto použít.",
+   "cs": "Floran se bojí, že vařič Florana popálí. Floran ho přessto použije.",
    "en": "Floran fear ssstove will burn Floran. Floran use anyway.",
    "status": "draft"
   },
@@ -129056,7 +129056,7 @@
    "status": "draft"
   },
   "/objects/generic/oillanterntall/oillanterntall.object|/floranDescription": {
-   "cs": "Floran se cítit bezpečně, když sssvětlo svítí tak vysoko.",
+   "cs": "Floran se cítí bezpečně, když sssvětlo svítí tak vysoko.",
    "en": "Floran feel ssafe with light sso high up.",
    "status": "draft"
   },
@@ -129281,7 +129281,7 @@
    "status": "draft"
   },
   "/objects/generic/pin/bowlingpin.object|/floranDescription": {
-   "cs": "Floran chtít ji sssrazit.",
+   "cs": "Floran ji chce sssrazit.",
    "en": "Floran wantsss to knock it over.",
    "status": "draft"
   },
@@ -129881,7 +129881,7 @@
    "status": "draft"
   },
   "/objects/generic/shootingtarget/shootingtarget.object|/floranDescription": {
-   "cs": "Floran nepotřebovat cvičit míření. Floran mít nejlepší mušku.",
+   "cs": "Floran nepotřebuje cvičit míření. Floran má nejlepší mušku.",
    "en": "Floran doesssn't need taret practice. Floran hasss best aim.",
    "status": "draft"
   },
@@ -129926,7 +129926,7 @@
    "status": "draft"
   },
   "/objects/generic/sleepingbag/sleepingbag.object|/floranDescription": {
-   "cs": "Floran nemít rád ssspaní ve spacáku.",
+   "cs": "Floran nemá rád ssspaní ve spacáku.",
    "en": "Floran does not like sssleeping in bag.",
    "status": "draft"
   },
@@ -129971,7 +129971,7 @@
    "status": "draft"
   },
   "/objects/generic/sleepingbaggreen/sleepingbaggreen.object|/floranDescription": {
-   "cs": "Floran nemít rád ssspaní ve spacáku.",
+   "cs": "Floran nemá rád ssspaní ve spacáku.",
    "en": "Floran does not like sssleeping in bag.",
    "status": "draft"
   },
@@ -130016,7 +130016,7 @@
    "status": "draft"
   },
   "/objects/generic/sleepingbagred/sleepingbagred.object|/floranDescription": {
-   "cs": "Floran nemít rád ssspaní ve spacáku.",
+   "cs": "Floran nemá rád ssspaní ve spacáku.",
    "en": "Floran does not like sssleeping in bag.",
    "status": "draft"
   },
@@ -130376,7 +130376,7 @@
    "status": "draft"
   },
   "/objects/generic/teacup1/teacup1.object|/floranDescription": {
-   "cs": "Floran nevědět jissstě, jestli mít ten nápoj rád. Možná Floranovi přiroste k srdci.",
+   "cs": "Floran neví jissstě, jestli má ten nápoj rád. Možná Floranovi přiroste k srdci.",
    "en": "Floran not sssure if Floran like drink. Perhapss it grow on Floran.",
    "status": "draft"
   },
@@ -131031,7 +131031,7 @@
    "status": "draft"
   },
   "/objects/generic/tvstation/tvstation.object|/floranDescription": {
-   "cs": "Floran nevědět sssjistě, jak tohle použít.",
+   "cs": "Floran neví sssjistě, jak tohle použít.",
    "en": "Floran not sssure how to use thiss.",
    "status": "draft"
   },
@@ -131081,7 +131081,7 @@
    "status": "draft"
   },
   "/objects/generic/vent/vent.object|/glitchDescription": {
-   "cs": "Identifikuji. Průduch.",
+   "cs": "Identifikace. Průduch.",
    "en": "Identify. Vent.",
    "status": "draft"
   },
@@ -131161,7 +131161,7 @@
    "status": "draft"
   },
   "/objects/generic/wargroovebanner/wargroovebanner1.object|/floranDescription": {
-   "cs": "Floran chtít bodnout věc na zdi.",
+   "cs": "Floran chce bodnout věc na zdi.",
    "en": "Floran wantsss to stab wall thing.",
    "status": "draft"
   },
@@ -131206,7 +131206,7 @@
    "status": "draft"
   },
   "/objects/generic/wargroovebanner/wargroovebanner2.object|/floranDescription": {
-   "cs": "Floran chtít bodnout věc na zdi.",
+   "cs": "Floran chce bodnout věc na zdi.",
    "en": "Floran wantsss to stab wall thing.",
    "status": "draft"
   },
@@ -131251,7 +131251,7 @@
    "status": "draft"
   },
   "/objects/generic/wargroovebanner/wargroovebanner3.object|/floranDescription": {
-   "cs": "Floran chtít bodnout věc na zdi.",
+   "cs": "Floran chce bodnout věc na zdi.",
    "en": "Floran wantsss to stab wall thing.",
    "status": "draft"
   },
@@ -131296,7 +131296,7 @@
    "status": "draft"
   },
   "/objects/generic/wargroovebanner/wargroovebanner4.object|/floranDescription": {
-   "cs": "Floran poznat floransské řemeslo, když ho Floran vidět!",
+   "cs": "Floran pozná floransské řemeslo, když ho Floran vidí!",
    "en": "Floran can recognissse Floran craftsmanship when Floran seesss it!",
    "status": "draft"
   },
@@ -131656,7 +131656,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenbed/woodenbed.object|/floranDescription": {
-   "cs": "Floran zřídka ssspát v tak hezké posteli.",
+   "cs": "Floran zřídka ssspí v tak hezké posteli.",
    "en": "Floran rarely ssleep in ssuch nice bed.",
    "status": "draft"
   },
@@ -131701,7 +131701,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenbed2/woodenbed2.object|/floranDescription": {
-   "cs": "Floran zřídka ssspát v tak hezké posteli.",
+   "cs": "Floran zřídka ssspí v tak hezké posteli.",
    "en": "Floran rarely ssleep in ssuch nice bed.",
    "status": "draft"
   },
@@ -132421,7 +132421,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenelevator/woodenelevatorlong.object|/floranDescription": {
-   "cs": "Floran se cítit bezpečně, když používat dřevěný ssstroj.",
+   "cs": "Floran se cítí bezpečně, když používá dřevěný ssstroj.",
    "en": "Floran feel sssafe using wooden machine.",
    "status": "draft"
   },
@@ -132466,7 +132466,7 @@
    "status": "draft"
   },
   "/objects/generic/woodenelevator/woodenelevatorshort.object|/floranDescription": {
-   "cs": "Floran se cítit bezpečně, když používat dřevěný ssstroj.",
+   "cs": "Floran se cítí bezpečně, když používá dřevěný ssstroj.",
    "en": "Floran feel sssafe using wooden machine.",
    "status": "draft"
   },
@@ -133141,7 +133141,7 @@
    "status": "draft"
   },
   "/objects/generic/wormstatue/wormstatue.object|/floranDescription": {
-   "cs": "Floran rád jísst červy.",
+   "cs": "Floran rád jíss červy.",
    "en": "Floran like to eat wormsss.",
    "status": "draft"
   },
@@ -133241,7 +133241,7 @@
    "status": "draft"
   },
   "/objects/glitch/ballandchain/ballandchain.object|/floranDescription": {
-   "cs": "Floran používat podobný kámen, aby jídlo neuteklo.",
+   "cs": "Floran používá podobný kámen, aby jídlo neuteklo.",
    "en": "Floran usse ssimilar stone to keep food from running away.",
    "status": "draft"
   },
@@ -133376,7 +133376,7 @@
    "status": "draft"
   },
   "/objects/glitch/barrel/barrel.object|/floranDescription": {
-   "cs": "Floran moct dát věci dovnitř a kutálet sssud.",
+   "cs": "Floran může dát věci dovnitř a kutálet sssud.",
    "en": "Floran can put thingsss insside and roll it around.",
    "status": "draft"
   },
@@ -133421,7 +133421,7 @@
    "status": "draft"
   },
   "/objects/glitch/barrellarge/barrellarge.object|/floranDescription": {
-   "cs": "Floran moct dát věci dovnitř a kutálet sssud.",
+   "cs": "Floran může dát věci dovnitř a kutálet sssud.",
    "en": "Floran can put thingsss insside and roll it around.",
    "status": "draft"
   },
@@ -133466,7 +133466,7 @@
    "status": "draft"
   },
   "/objects/glitch/battlestandard/battlestandard.object|/floranDescription": {
-   "cs": "Floran mít rád pesstrobarevné vlajky. Vypadají parádně.",
+   "cs": "Floran má rád pesstrobarevné vlajky. Vypadají parádně.",
    "en": "Floran likess colourful flag. It lookss fancy.",
    "status": "draft"
   },
@@ -134366,7 +134366,7 @@
    "status": "draft"
   },
   "/objects/glitch/darkbannermedievallarge/darkbannermedievallarge.object|/floranDescription": {
-   "cs": "Tenhle prapor je tmavý jako ssstíny. Floran se chtít pod ním schovat.",
+   "cs": "Tenhle prapor je tmavý jako ssstíny. Floran se chce pod ním schovat.",
    "en": "Thisss banner isss dark like shadows. Floran wantsss to hide under it.",
    "status": "draft"
   },
@@ -134411,7 +134411,7 @@
    "status": "draft"
   },
   "/objects/glitch/darkbannermedievalsmall/darkbannermedievalsmall.object|/floranDescription": {
-   "cs": "Tenhle prapor je tmavý jako ssstíny. Floran se chtít pod ním schovat.",
+   "cs": "Tenhle prapor je tmavý jako ssstíny. Floran se chce pod ním schovat.",
    "en": "Thisss banner isss dark like shadows. Floran wantsss to hide under it.",
    "status": "draft"
   },
@@ -134456,7 +134456,7 @@
    "status": "draft"
   },
   "/objects/glitch/darkbattlestandard/darkbattlestandard.object|/floranDescription": {
-   "cs": "Floran nemít vlajky tak rád. Nudné barvy, sss.",
+   "cs": "Floran nemá vlajky tak rád. Nudné barvy, sss.",
    "en": "Floran doessn't like flag sso much. Boring coloursss.",
    "status": "draft"
   },
@@ -134816,7 +134816,7 @@
    "status": "draft"
   },
   "/objects/glitch/haystack/haystack.object|/floranDescription": {
-   "cs": "Floran moct posstavit velký hrad z balíků sena!",
+   "cs": "Floran by mohl posstavit velký hrad z balíků sena!",
    "en": "Floran could make big cassstle from hay building block.",
    "status": "draft"
   },
@@ -135221,7 +135221,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievalarmorswitch/medievalarmorswitch.object|/floranDescription": {
-   "cs": "Nossí kovový muž kovovou zbroj? Floran cítit tady něco divného.",
+   "cs": "Nossí kovový muž kovovou zbroj? Floran cítí tady něco divného.",
    "en": "Doess metal man wear metal armour? Floran sssmell ssomething sstrange here.",
    "status": "draft"
   },
@@ -135626,7 +135626,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievalcellbed/medievalcellbed.object|/floranDescription": {
-   "cs": "Posstel moc tvrdá. Floran mít bolavá záda.",
+   "cs": "Posstel moc tvrdá. Floran má bolavá záda.",
    "en": "Bed too hard. Floran getss back pain.",
    "status": "draft"
   },
@@ -135941,7 +135941,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievalcup/medievalcup.object|/floranDescription": {
-   "cs": "Floran pít massité šťávy z takových pohárů.",
+   "cs": "Floran pije massité šťávy z takových pohárů.",
    "en": "Floran drink fleshy juicess from sssuch cupss.",
    "status": "draft"
   },
@@ -136361,7 +136361,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievallargecookingpot/medievallargecookingpot.object|/floranDescription": {
-   "cs": "Chutný kotel na vaření. Floran chtít massovou polévku.",
+   "cs": "Chutný kotel na vaření. Floran by chtěl massovou polévku.",
    "en": "Tassty cooking pot. Floran would like sssome meat ssoup.",
    "status": "draft"
   },
@@ -136956,7 +136956,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievalswitchshackle/medievalswitchshackle.object|/floranDescription": {
-   "cs": "Floran podezírat lsstivý řetěz!",
+   "cs": "Floran podezírá lsstivý řetěz!",
    "en": "Floran suspiciousss of trick chain!",
    "status": "draft"
   },
@@ -137091,7 +137091,7 @@
    "status": "draft"
   },
   "/objects/glitch/medievaltoilet/medievaltoilet.object|/floranDescription": {
-   "cs": "Floran používat míssu na ukládání mozků.",
+   "cs": "Floran používá míssu na ukládání mozků.",
    "en": "Floran usse bowl to store brainsss.",
    "status": "draft"
   },
@@ -137271,7 +137271,7 @@
    "status": "draft"
   },
   "/objects/glitch/outhouse/outhouse.object|/floranDescription": {
-   "cs": "Floran mít rád malý sssmrdutý domeček.",
+   "cs": "Floran má rád malý sssmrdutý domeček.",
    "en": "Floran like little sssmelly house.",
    "status": "draft"
   },
@@ -137316,7 +137316,7 @@
    "status": "draft"
   },
   "/objects/glitch/poisonsign/poisonsign.object|/floranDescription": {
-   "cs": "Floran ignorovat okolní nebezpečí!",
+   "cs": "Floran ignoruje okolní nebezpečí!",
    "en": "Floran disssregards nearby dangersss!",
    "status": "draft"
   },
@@ -137361,12 +137361,12 @@
    "status": "draft"
   },
   "/objects/glitch/royalbed/royalbed.object|/floranDescription": {
-   "cs": "Floran chtít vyzkoušet třpytivou postel.",
+   "cs": "Floran chce vyzkoušet třpytivou postel.",
    "en": "Floran want to try out shiny bed.",
    "status": "draft"
   },
   "/objects/glitch/royalbed/royalbed.object|/glitchDescription": {
-   "cs": "Identifikováno. Postel vyrobená pro královskou osobu.",
+   "cs": "Identifikace. Postel vyrobená pro královskou osobu.",
    "en": "Identify. A bed built for royalty.",
    "status": "draft"
   },
@@ -137541,7 +137541,7 @@
    "status": "draft"
   },
   "/objects/glitch/royalchalice/royalchalice.object|/floranDescription": {
-   "cs": "Floran dělat kalich z kosti, aby mít víc chuti.",
+   "cs": "Floran dělá kalich z kosti, aby měl víc chuti.",
    "en": "Floran make chalice from bone to add flavour.",
    "status": "draft"
   },
@@ -137586,7 +137586,7 @@
    "status": "draft"
   },
   "/objects/glitch/royalchest/royalchest.object|/floranDescription": {
-   "cs": "Floran chtít kouknout dovnitř třpytivé truhly.",
+   "cs": "Floran chce kouknout dovnitř třpytivé truhly.",
    "en": "Floran want to look inssside shiny chesst.",
    "status": "draft"
   },
@@ -138036,7 +138036,7 @@
    "status": "draft"
   },
   "/objects/glitch/sewerwallgrate/sewerwallgrate.object|/floranDescription": {
-   "cs": "Mříže ve zdi. Floran nemoct projít!",
+   "cs": "Mříže ve zdi. Floran nemůže projít!",
    "en": "Barss in wall. Floran can't get through!",
    "status": "draft"
   },
@@ -138756,7 +138756,7 @@
    "status": "draft"
   },
   "/objects/glitch/wallshackles/wallshackles.object|/floranDescription": {
-   "cs": "Floran používat železná pouta k držení kořissti před vařením.",
+   "cs": "Floran používá železná pouta k držení kořissti před vařením.",
    "en": "Floran usse iron shackless to hold prey before cooking time.",
    "status": "draft"
   },
@@ -138891,7 +138891,7 @@
    "status": "draft"
   },
   "/objects/glitch/wheelbarrow/wheelbarrow.object|/floranDescription": {
-   "cs": "Floran chtít jet na projížďku!",
+   "cs": "Floran by chtěl jet na projížďku!",
    "en": "Floran would like to go for ride!",
    "status": "draft"
   },
@@ -139206,7 +139206,7 @@
    "status": "draft"
   },
   "/objects/hoard/barrelgoldfilled/barrelgoldfilled.object|/floranDescription": {
-   "cs": "Floran mít rád hrnec třpytivých věcí!",
+   "cs": "Floran má rád hrnec třpytivých věcí!",
    "en": "Floran like pot of shiny things!",
    "status": "draft"
   },
@@ -139251,7 +139251,7 @@
    "status": "draft"
   },
   "/objects/hoard/diamonddisplay/diamonddisplay.object|/floranDescription": {
-   "cs": "Floran jednou ukrásst drahokam z muzea. Stráže se zlobily. Floran bodnout.",
+   "cs": "Floran jednou ukradl drahokam z muzea, sss. Stráže se zlobily. Floran bodl.",
    "en": "Floran sssteal gem from museum once. Guards get mad. Floran ssstab.",
    "status": "draft"
   },
@@ -139296,7 +139296,7 @@
    "status": "draft"
   },
   "/objects/hoard/goldenpedestal/goldenpedestal.object|/floranDescription": {
-   "cs": "Floran dát na podsstavec oblíbenou useknutou hlavu.",
+   "cs": "Floran dá na podsstavec oblíbenou useknutou hlavu.",
    "en": "Floran put favourite sssevered head on pedestal.",
    "status": "draft"
   },
@@ -139341,7 +139341,7 @@
    "status": "draft"
   },
   "/objects/hoard/goldvase1/goldvase1.object|/floranDescription": {
-   "cs": "Hezký džbán, možná ukrásst.",
+   "cs": "Hezký džbán, možná ukradnesss.",
    "en": "Pretty jug, maybe sssteals.",
    "status": "draft"
   },
@@ -139566,7 +139566,7 @@
    "status": "draft"
   },
   "/objects/hoard/grail/grail.object|/floranDescription": {
-   "cs": "Floran pít ze třpytivého poháru.",
+   "cs": "Floran pije ze třpytivého poháru.",
    "en": "Floran drink from shiny cup.",
    "status": "draft"
   },
@@ -139611,7 +139611,7 @@
    "status": "draft"
   },
   "/objects/hoard/mysteriouslight/mysteriouslight.object|/floranDescription": {
-   "cs": "Floran se cítit jako ssstřed pozornosti.",
+   "cs": "Floran se cítí jako ssstřed pozornosti.",
    "en": "Floran feelss like centre of attention.",
    "status": "draft"
   },
@@ -139926,7 +139926,7 @@
    "status": "draft"
   },
   "/objects/holiday/giantbow1/giantbow1.object|/floranDescription": {
-   "cs": "Červená jako masso. Ze svátečních barev mít Floran hlad.",
+   "cs": "Červená jako masso. Ze svátečních barev má Floran hlad.",
    "en": "Red like meat. Holiday colorsss make Floran hungry.",
    "status": "draft"
   },
@@ -139971,7 +139971,7 @@
    "status": "draft"
   },
   "/objects/holiday/giantbow2/giantbow2.object|/floranDescription": {
-   "cs": "Červená jako masso. Ze svátečních barev mít Floran hlad.",
+   "cs": "Červená jako masso. Ze svátečních barev má Floran hlad.",
    "en": "Red like meat. Holiday colorsss make Floran hungry.",
    "status": "draft"
   },
@@ -140196,7 +140196,7 @@
    "status": "draft"
   },
   "/objects/holiday/goldball/goldball.object|/floranDescription": {
-   "cs": "Floran kopat do třpytivé koule!",
+   "cs": "Floran kope do třpytivé koule!",
    "en": "Floran kick shiny ball!",
    "status": "draft"
   },
@@ -140376,7 +140376,7 @@
    "status": "draft"
   },
   "/objects/holiday/greengumdrop1/greengumdrop1.object|/floranDescription": {
-   "cs": "Floran jíst velký zelený bonbon!",
+   "cs": "Floran jí velký zelený bonbon!",
    "en": "Floran eat big green sweet!",
    "status": "draft"
   },
@@ -140421,7 +140421,7 @@
    "status": "draft"
   },
   "/objects/holiday/greengumdrop2/greengumdrop2.object|/floranDescription": {
-   "cs": "Floran jíst velký zelený bonbon!",
+   "cs": "Floran jí velký zelený bonbon!",
    "en": "Floran eat big green sweet!",
    "status": "draft"
   },
@@ -140466,7 +140466,7 @@
    "status": "draft"
   },
   "/objects/holiday/heartforge/heartforge.object|/floranDescription": {
-   "cs": "Floran vyrábět hezké červené mašle, sss.",
+   "cs": "Floran vyrábí hezké červené mašle, sss.",
    "en": "Floran make pretty red bowsss.",
    "status": "draft"
   },
@@ -140566,7 +140566,7 @@
    "status": "draft"
   },
   "/objects/holiday/holidaycraftingtable/holidaycraftingtable.object|/floranDescription": {
-   "cs": "Floran vyrábět hezké červené mašle, sss.",
+   "cs": "Floran vyrábí hezké červené mašle, sss.",
    "en": "Floran make pretty red bowsss.",
    "status": "draft"
   },
@@ -140711,7 +140711,7 @@
    "status": "draft"
   },
   "/objects/holiday/holly/holly.object|/floranDescription": {
-   "cs": "Floran milovat ssspichlavý list!",
+   "cs": "Floran miluje ssspichlavý list!",
    "en": "Floran love ssspiky leaf!",
    "status": "draft"
   },
@@ -140756,7 +140756,7 @@
    "status": "draft"
   },
   "/objects/holiday/lollipop1/lollipop1.object|/floranDescription": {
-   "cs": "Floran jíst velkou sssladkost!",
+   "cs": "Floran jí velkou sssladkost!",
    "en": "Floran eatss big sssweet!",
    "status": "draft"
   },
@@ -140801,7 +140801,7 @@
    "status": "draft"
   },
   "/objects/holiday/lollipop2/lollipop2.object|/floranDescription": {
-   "cs": "Floran lízat velkou sssladkost!",
+   "cs": "Floran lízá velkou sssladkost!",
    "en": "Floran lick big sssweet!",
    "status": "draft"
   },
@@ -140846,12 +140846,12 @@
    "status": "draft"
   },
   "/objects/holiday/menorah/menorah.object|/floranDescription": {
-   "cs": "Hořící svíčky! Floran mít rád.",
+   "cs": "Hořící svíčky! Floran má rád.",
    "en": "Burny candles! Floran like.",
    "status": "draft"
   },
   "/objects/holiday/menorah/menorah.object|/glitchDescription": {
-   "cs": "Věcně. Menora.",
+   "cs": "Konstatování. Menora.",
    "en": "Statement. A menorah.",
    "status": "draft"
   },
@@ -140891,7 +140891,7 @@
    "status": "draft"
   },
   "/objects/holiday/present1/present1.object|/floranDescription": {
-   "cs": "Floran chtít dárek! Bodat všechno!",
+   "cs": "Floran chce dárek! Bodat všechno!",
    "en": "Floran want present! Ssstab everything!",
    "status": "draft"
   },
@@ -140936,7 +140936,7 @@
    "status": "draft"
   },
   "/objects/holiday/present2/present2.object|/floranDescription": {
-   "cs": "Floran chtít dárek! Bodat všechno!",
+   "cs": "Floran chce dárek! Bodat všechno!",
    "en": "Floran want present! Ssstab everything!",
    "status": "draft"
   },
@@ -140981,7 +140981,7 @@
    "status": "draft"
   },
   "/objects/holiday/present3/present3.object|/floranDescription": {
-   "cs": "Floran chtít dárek! Bodat všechno!",
+   "cs": "Floran chce dárek! Bodat všechno!",
    "en": "Floran want present! Ssstab everything!",
    "status": "draft"
   },
@@ -141026,7 +141026,7 @@
    "status": "draft"
   },
   "/objects/holiday/present4/present4.object|/floranDescription": {
-   "cs": "Floran chtít dárek! Bodat všechno!",
+   "cs": "Floran chce dárek! Bodat všechno!",
    "en": "Floran want present! Ssstab everything!",
    "status": "draft"
   },
@@ -141071,7 +141071,7 @@
    "status": "draft"
   },
   "/objects/holiday/purplegumdrop1/purplegumdrop1.object|/floranDescription": {
-   "cs": "Floran jíst velký fialový bonbon!",
+   "cs": "Floran jí velký fialový bonbon!",
    "en": "Floran eat big purple sweet!",
    "status": "draft"
   },
@@ -141116,7 +141116,7 @@
    "status": "draft"
   },
   "/objects/holiday/purplegumdrop2/purplegumdrop2.object|/floranDescription": {
-   "cs": "Floran jíst velký fialový bonbon!",
+   "cs": "Floran jí velký fialový bonbon!",
    "en": "Floran eat big purple sweet!",
    "status": "draft"
   },
@@ -141161,7 +141161,7 @@
    "status": "draft"
   },
   "/objects/holiday/redball/redball.object|/floranDescription": {
-   "cs": "Floran kopat do třpytivé koule!",
+   "cs": "Floran kope do třpytivé koule!",
    "en": "Floran kick shiny ball!",
    "status": "draft"
   },
@@ -141341,12 +141341,12 @@
    "status": "draft"
   },
   "/objects/holiday/redgumdrop1/redgumdrop1.object|/floranDescription": {
-   "cs": "Floran jíst velký červený bonbon!",
+   "cs": "Floran jí velký červený bonbon!",
    "en": "Floran eat big red sweet!",
    "status": "draft"
   },
   "/objects/holiday/redgumdrop1/redgumdrop1.object|/glitchDescription": {
-   "cs": "Věcně. Chutný červený gumový bonbon.",
+   "cs": "Konstatování. Chutný červený gumový bonbon.",
    "en": "Statement. A tasty red gumdrop.",
    "status": "draft"
   },
@@ -141386,12 +141386,12 @@
    "status": "draft"
   },
   "/objects/holiday/redgumdrop2/redgumdrop2.object|/floranDescription": {
-   "cs": "Floran jíst velký červený bonbon!",
+   "cs": "Floran jí velký červený bonbon!",
    "en": "Floran eat big red sweet!",
    "status": "draft"
   },
   "/objects/holiday/redgumdrop2/redgumdrop2.object|/glitchDescription": {
-   "cs": "Věcně. Chutný červený gumový bonbon.",
+   "cs": "Konstatování. Chutný červený gumový bonbon.",
    "en": "Statement. A tasty red gumdrop.",
    "status": "draft"
   },
@@ -141431,7 +141431,7 @@
    "status": "draft"
   },
   "/objects/holiday/scifisleigh/scifisleigh.object|/floranDescription": {
-   "cs": "Floran stát se Sssantou!",
+   "cs": "Floran se stane Sssantou!",
    "en": "Floran become Sssanta!",
    "status": "draft"
   },
@@ -141476,7 +141476,7 @@
    "status": "draft"
   },
   "/objects/holiday/smallbow/smallbow.object|/floranDescription": {
-   "cs": "Červená jako masso. Ze svátečních barev mít Floran hlad.",
+   "cs": "Červená jako masso. Ze svátečních barev má Floran hlad.",
    "en": "Red like meat. Holiday colorsss make Floran hungry.",
    "status": "draft"
   },
@@ -142046,7 +142046,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerbigpanel/bunkerbigpanel.object|/floranDescription": {
-   "cs": "Příliš mnoho informací, Floran to teď nepobrat.",
+   "cs": "Příliš mnoho informací, Floran to teď nepobere.",
    "en": "Too much information for Floran to take in right now.",
    "status": "draft"
   },
@@ -142096,7 +142096,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerbookcase/bunkerbookcase.object|/glitchDescription": {
-   "cs": "Zaujatě. Některé z těchto knih jsou staré stovky let. Mohly by se rozpadnout při sebemenším doteku.",
+   "cs": "Se zájmem. Některé z těchto knih jsou staré stovky let. Mohly by se rozpadnout při sebemenším doteku.",
    "en": "Interested. Some of these books are hundreds of years old. They may fall apart at the slightest touch.",
    "status": "draft"
   },
@@ -142451,7 +142451,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerconsole4/bunkerconsole4.object|/floranDescription": {
-   "cs": "Lovecké... osslavy.... Floran mít oslavy i na lovu.",
+   "cs": "Lovecké... osslavy.... Floran má oslavy i na lovu.",
    "en": "Hunting... partiesss.... Floran have parties on hunt too.",
    "status": "draft"
   },
@@ -142811,7 +142811,7 @@
    "status": "draft"
   },
   "/objects/human/bunkereyescanner/bunkereyescanner.object|/floranDescription": {
-   "cs": "Stroj chce ssskenovat oči. Floran odmítat!",
+   "cs": "Stroj chce ssskenovat oči. Floran odmítá!",
    "en": "Machine wants to ssscan eyes. Floran refussse!",
    "status": "draft"
   },
@@ -143036,12 +143036,12 @@
    "status": "draft"
   },
   "/objects/human/bunkermotiondetector/bunkermotiondetector.object|/floranDescription": {
-   "cs": "Floran myslet, že stroj chce, aby Floran tančil.",
+   "cs": "Floran myslí, že stroj chce, aby Floran tančil.",
    "en": "Floran think this machine want Floran to dance.",
    "status": "draft"
   },
   "/objects/human/bunkermotiondetector/bunkermotiondetector.object|/glitchDescription": {
-   "cs": "Analyticky. Poměrně primitivní detektor pohybu.",
+   "cs": "Analýza. Poměrně primitivní detektor pohybu.",
    "en": "Analysis. A fairly rudimentary motion detector.",
    "status": "draft"
   },
@@ -143081,7 +143081,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerpanel1/bunkerpanel1.object|/floranDescription": {
-   "cs": "Floran nemít čas na drobná ssslova.",
+   "cs": "Floran nemá čas na drobná ssslova.",
    "en": "Floran hasss no time for tiny wordsss.",
    "status": "draft"
   },
@@ -143126,7 +143126,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerpanel2/bunkerpanel2.object|/floranDescription": {
-   "cs": "Obrazovka ukazuje massitého člověka. Floran se ptát, jestli je člověk uvězněný uvnitř.",
+   "cs": "Obrazovka ukazuje massitého člověka. Floran se ptá, jestli je člověk uvězněný uvnitř.",
    "en": "Screen showsss flesh perssson. Floran wondersss if perssson is trapped inssside.",
    "status": "draft"
   },
@@ -143171,7 +143171,7 @@
    "status": "draft"
   },
   "/objects/human/bunkerpanel3/bunkerpanel3.object|/floranDescription": {
-   "cs": "Náborový panel. Floran nenabírat k válečnickému životu. Floran ssse takový narodit.",
+   "cs": "Náborový panel. Floran nenabírá k válečnickému životu. Floran ssse takový narodil.",
    "en": "Recruitment panel. Floran don't recruit for warrior life style. Floran born thisss way.",
    "status": "draft"
   },
@@ -144116,7 +144116,7 @@
    "status": "draft"
   },
   "/objects/human/jukebox/jukebox.object|/floranDescription": {
-   "cs": "Hlučná ssskříň. Floran nechápat, k čemu je!",
+   "cs": "Hlučná ssskříň. Floran nechápe, k čemu je!",
    "en": "Noisssy box. Floran doesn't see the point!",
    "status": "draft"
   },
@@ -144406,7 +144406,7 @@
    "status": "draft"
   },
   "/objects/human/prisonbarrelfire/prisonbarrelfire.object|/floranDescription": {
-   "cs": "Floran držet prsty dál od hořícího sudu...",
+   "cs": "Floran bude držet prsty dál od hořícího sudu...",
    "en": "Floran will keep fingers away from burning drum...",
    "status": "draft"
   },
@@ -145036,7 +145036,7 @@
    "status": "draft"
   },
   "/objects/human/prisonfloodlight/prisonfloodlight.object|/floranDescription": {
-   "cs": "Floran se cítit jako ssstřed pozornosti.",
+   "cs": "Floran se cítí jako ssstřed pozornosti.",
    "en": "Floran feelss like centre of attention.",
    "status": "draft"
   },
@@ -145661,7 +145661,7 @@
    "status": "draft"
   },
   "/objects/human/prisonlocker1/prisonlocker1.object|/floranDescription": {
-   "cs": "Krásst od zlodějů a lupičů! Floran se ani necítit špatně.",
+   "cs": "Krásst od zlodějů a lupičů! Floran se ani necítí špatně.",
    "en": "Ssstealing from thieves and robbers! Floran doesn't even feel bad.",
    "status": "draft"
   },
@@ -145706,7 +145706,7 @@
    "status": "draft"
   },
   "/objects/human/prisonlocker2/prisonlocker2.object|/floranDescription": {
-   "cs": "Krásst od zlodějů a lupičů! Floran se ani necítit špatně.",
+   "cs": "Krásst od zlodějů a lupičů! Floran se ani necítí špatně.",
    "en": "Ssstealing from thieves and robbers! Floran doesn't even feel bad.",
    "status": "draft"
   },
@@ -145751,7 +145751,7 @@
    "status": "draft"
   },
   "/objects/human/prisonmattress/prisonmattress.object|/floranDescription": {
-   "cs": "Ani Floran nessnést ten odpudivý pach.",
+   "cs": "Ani Floran nessnese ten odpudivý pach.",
    "en": "Even Floran find sssmell repulsssive.",
    "status": "draft"
   },
@@ -145976,7 +145976,7 @@
    "status": "draft"
   },
   "/objects/human/prisonpaper2/prisonpaper2.object|/floranDescription": {
-   "cs": "Floran nemoct přečísst poškozenou zprávu. Škoda!",
+   "cs": "Floran nemůže přečísst poškozenou zprávu. Škoda!",
    "en": "Floran can't read this broken messsaage. Too bad!",
    "status": "draft"
   },
@@ -149266,7 +149266,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlclassicwardrobe1/hylotlclassicwardrobe1.object|/floranDescription": {
-   "cs": "Floran schovat se ve skříni. Vyskočit ssse. Překvapit přátele. Sssranda!",
+   "cs": "Floran se schová ve skříni. Vyskočí, sss. Překvapí přátele. Sssranda!",
    "en": "Floran hide in wardrobe. Burssst out. Sssurprise friends. Fun!",
    "status": "draft"
   },
@@ -149446,7 +149446,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlemblem/hylotlemblem.object|/avianDescription": {
-   "cs": "Aviani dávají přednost symbolice křídel před symbolikou očí.",
+   "cs": "Avianové dávají přednost symbolice křídel před symbolikou očí.",
    "en": "Avians prefer wing symbolism over eye symbolism.",
    "status": "draft"
   },
@@ -149501,7 +149501,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlfashionhologram/hylotlfashionhologram.object|/floranDescription": {
-   "cs": "Rybí móda. Floran to nemít rád.",
+   "cs": "Rybí móda. Floran to nemá rád.",
    "en": "Fishman fashion. Floran not like.",
    "status": "draft"
   },
@@ -149546,7 +149546,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlfloorornament/hylotlfloorornament.object|/floranDescription": {
-   "cs": "Floran vidět uvnitř koule malá žabí mláďata. Může je Floran sssníst?",
+   "cs": "Floran vidí uvnitř koule malá žabí mláďata. Může je Floran sssníst?",
    "en": "Floran can sssee little baby frogs swimming inside orb. Can Floran eatsss them?",
    "status": "draft"
   },
@@ -149996,7 +149996,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlmailbox/hylotlmailbox.object|/floranDescription": {
-   "cs": "Floran nepsat dopisy.",
+   "cs": "Floran nepíše dopisy.",
    "en": "Floran not send letters.",
    "status": "draft"
   },
@@ -150041,12 +150041,12 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlmovieposter1/hylotlmovieposter1.object|/floranDescription": {
-   "cs": "Floran nepotřebovat velké neohrabané kovové roboty. Floran potřebovat jen sssvůj nůž na bodání.",
+   "cs": "Floran nepotřebuje velké neohrabané kovové roboty. Floran potřebuje jen sssvůj nůž na bodání.",
    "en": "Floran doesn't need big clunky metal robotsss. Floran only need ssstabby knife.",
    "status": "draft"
   },
   "/objects/hylotl/hylotlmovieposter1/hylotlmovieposter1.object|/glitchDescription": {
-   "cs": "Zaujatě. Roboti v tomhle filmu vypadají opravdu mocně.",
+   "cs": "Se zájmem. Roboti v tomhle filmu vypadají opravdu mocně.",
    "en": "Interested. The robots in this film look powerful indeed.",
    "status": "draft"
   },
@@ -151346,7 +151346,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsymbolb/hylotlsymbolb.object|/floranDescription": {
-   "cs": "Floran nechápat koncept tohoto kussu.",
+   "cs": "Floran nechápe koncept tohoto kussu.",
    "en": "Floran not underssstand concept of this piece.",
    "status": "draft"
   },
@@ -151391,7 +151391,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlsymbolg/hylotlsymbolg.object|/floranDescription": {
-   "cs": "Floran nechápat koncept tohoto kussu.",
+   "cs": "Floran nechápe koncept tohoto kussu.",
    "en": "Floran not underssstand concept of this piece.",
    "status": "draft"
   },
@@ -151481,7 +151481,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotltrashcan/hylotltrashcan.object|/floranDescription": {
-   "cs": "Floran obvykle házet zbytky na zem.",
+   "cs": "Floran obvykle hází zbytky na zem.",
    "en": "Floran usually throw scraps on ground.",
    "status": "draft"
   },
@@ -151661,7 +151661,7 @@
    "status": "draft"
   },
   "/objects/hylotl/hylotlwaterfeature1/hylotlwaterfeature1.object|/floranDescription": {
-   "cs": "Floran se koupat ve fontáně.",
+   "cs": "Floran se koupe ve fontáně.",
    "en": "Floran take bath in fountain.",
    "status": "draft"
   },
@@ -152111,7 +152111,7 @@
    "status": "draft"
   },
   "/objects/hylotl/mindwurmplush/mindwurmplush.object|/floranDescription": {
-   "cs": "Mozkočerv moc protivný, Floran nemít za roztomilého.",
+   "cs": "Mozkočerv moc protivný, Floran nemá za roztomilého.",
    "en": "Mindwurm too annoying for Floran to think cute.",
    "status": "draft"
   },
@@ -152516,7 +152516,7 @@
    "status": "draft"
   },
   "/objects/hylotl/poptopplush/poptopplush.object|/floranDescription": {
-   "cs": "Áááách, Floran mít nejraději plyšového Poptopa.",
+   "cs": "Áááách, Floran má nejraději plyšového Poptopa.",
    "en": "Awww, Floran likess Poptop plushie bessst.",
    "status": "draft"
   },
@@ -153196,7 +153196,7 @@
    "status": "draft"
   },
   "/objects/hylotl/thefickletype/tenstudiesplaque.object|/glitchDescription": {
-   "cs": "Zaujatě. Tato cedulka obsahuje jména a data odkazující na umění.",
+   "cs": "Se zájmem. Tato cedulka obsahuje jména a data odkazující na umění.",
    "en": "Interested. This plaque has names and dates referencing art.",
    "status": "draft"
   },
@@ -153741,7 +153741,7 @@
    "status": "draft"
   },
   "/objects/mission/apexmission/bigapescreen/bigapescreen.object|/floranDescription": {
-   "cs": "Floran mysslet, že takzvaný \"velký\" opičák není tak velký.",
+   "cs": "Floran mysslí, že takzvaný \"velký\" opičák není tak velký.",
    "en": "Floran thinksss ssso-called 'big' ape not so big.",
    "status": "draft"
   },
@@ -154471,7 +154471,7 @@
    "status": "draft"
   },
   "/objects/mission/escaperadar/escaperadar.object|/floranDescription": {
-   "cs": "Floran rád rozbíjet talíře!",
+   "cs": "Floran rád rozbíjí talíře!",
    "en": "Floran like to sssmash dishes!",
    "status": "draft"
   },
@@ -155471,7 +155471,7 @@
    "status": "draft"
   },
   "/objects/mission/lunarbasedoor/lunarbasedoor.object|/shortdescription": {
-   "cs": "Lunární protiexplozní dveře",
+   "cs": "Lunární pancéřové dveře",
    "en": "Lunar Base Blastdoor",
    "status": "draft"
   },
@@ -161711,7 +161711,7 @@
    "status": "draft"
   },
   "/objects/office/officelamp/officelamp.object|/glitchDescription": {
-   "cs": "Zaujatě. Tuhle malou lampu lze namířit jakýmkoli směrem.",
+   "cs": "Se zájmem. Tuhle malou lampu lze namířit jakýmkoli směrem.",
    "en": "Interested. This small lamp can be pointed in any direction.",
    "status": "draft"
   },
@@ -161981,7 +161981,7 @@
    "status": "draft"
   },
   "/objects/outpost/2stopteleshop/2stopshop.object|/glitchDescription": {
-   "cs": "Zaujatě. Prodejce teleportačních zařízení!",
+   "cs": "Se zájmem. Prodejce teleportačních zařízení!",
    "en": "Interested. A vendor selling teleportation devices!",
    "status": "draft"
   },
@@ -162541,7 +162541,7 @@
    "status": "draft"
   },
   "/objects/outpost/filingcabinet/filingcabinet.object|/glitchDescription": {
-   "cs": "Zaintrigovaně. Kartotéka, v níž jsou možná tajné dokumenty.",
+   "cs": "Zaujatě. Kartotéka, v níž jsou možná tajné dokumenty.",
    "en": "Intrigued. A filing cabinet with possibly classified documents inside.",
    "status": "draft"
   },
@@ -162821,7 +162821,7 @@
    "status": "draft"
   },
   "/objects/outpost/hangingbooster/hangingbooster.object|/glitchDescription": {
-   "cs": "Zaujatě. Takto zavěšený umožňuje snadný přístup k vnitřní mechanice tohoto boosteru mecha.",
+   "cs": "Se zájmem. Takto zavěšený umožňuje snadný přístup k vnitřní mechanice tohoto boosteru mecha.",
    "en": "Interested. Suspended like this gives easy access to the internal mechanics of this mech booster.",
    "status": "draft"
   },
@@ -162866,7 +162866,7 @@
    "status": "draft"
   },
   "/objects/outpost/infinityexpress/infinityexpress.object|/glitchDescription": {
-   "cs": "Zaujatě. Nějaký obchodník.",
+   "cs": "Se zájmem. Nějaký obchodník.",
    "en": "Interested. A merchant of some sort.",
    "status": "draft"
   },
@@ -163686,7 +163686,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostcabinet/outpostcabinet.object|/glitchDescription": {
-   "cs": "Zaujatě. Zajímalo by mě, co je v této skříni.",
+   "cs": "Se zájmem. Zajímalo by mě, co je v této skříni.",
    "en": "Interested. I wonder what's inside this cabinet?",
    "status": "draft"
   },
@@ -164696,7 +164696,7 @@
    "status": "draft"
   },
   "/objects/outpost/outpostradardish/outpostradardish.object|/glitchDescription": {
-   "cs": "Zaujatě. Radarová anténa.",
+   "cs": "Se zájmem. Radarová anténa.",
    "en": "Interested. A radar dish.",
    "status": "draft"
   },
@@ -166166,12 +166166,12 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/apexDescription": {
-   "cs": "Hologram tech karty.",
+   "cs": "Hologram karty techu.",
    "en": "A hologram of a techcard.",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/avianDescription": {
-   "cs": "Holografická tech karta.",
+   "cs": "Holografická karta techu.",
    "en": "A holographic tech card.",
    "status": "draft"
   },
@@ -166181,7 +166181,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/floranDescription": {
-   "cs": "Velký plovoucí obraz obří tech karty.",
+   "cs": "Velký plovoucí obraz obří karty techu.",
    "en": "Big floating picture of a huge techcard.",
    "status": "draft"
   },
@@ -166191,12 +166191,12 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/humanDescription": {
-   "cs": "Obří hologram tech karty. Můžu jím projít!",
+   "cs": "Obří hologram karty techu. Můžu jím projít!",
    "en": "A huge hologram of a techcard. I can walk right through it!",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabhologram.object|/hylotlDescription": {
-   "cs": "Holografické zobrazení tech karty.",
+   "cs": "Holografické zobrazení karty techu.",
    "en": "A holographic representation of a techcard.",
    "status": "draft"
   },
@@ -168906,7 +168906,7 @@
    "status": "draft"
   },
   "/objects/protectorate/objects/protectoratecactiflowerpot/protectoratecactiflowerpot.object|/glitchDescription": {
-   "cs": "Poučeně. Takovéto kaktusy nepotřebují ke zdravému růstu téměř žádnou vodu.",
+   "cs": "Informovaně. Takovéto kaktusy nepotřebují ke zdravému růstu téměř žádnou vodu.",
    "en": "Informed. Cacti like these require almost no water to remain healthy.",
    "status": "draft"
   },
@@ -177936,7 +177936,7 @@
    "status": "draft"
   },
   "/objects/space/astrochair/astrochair.object|/glitchDescription": {
-   "cs": "Zaujatě. Tohle sedadlo je navržené tak, aby vesmírní cestovatelé snesli přetížení při startu.",
+   "cs": "Se zájmem. Tohle sedadlo je navržené tak, aby vesmírní cestovatelé snesli přetížení při startu.",
    "en": "Interested. This seat is designed to support launch forces for space travellers.",
    "status": "draft"
   },
@@ -178026,7 +178026,7 @@
    "status": "draft"
   },
   "/objects/space/astrocrate/astrocrate.object|/glitchDescription": {
-   "cs": "Zaujatě. Kov použitý na téhle bedně ji činí pevnou, ale docela lehkou.",
+   "cs": "Se zájmem. Kov použitý na téhle bedně ji činí pevnou, ale docela lehkou.",
    "en": "Interested. The metals used in this crate makes it strong, but quite light.",
    "status": "draft"
   },
@@ -178071,7 +178071,7 @@
    "status": "draft"
   },
   "/objects/space/astrodoor/astrodoor.object|/glitchDescription": {
-   "cs": "Zaujatě. Tenhle design dveří býval oblíbený při stavbě lodí a stanic.",
+   "cs": "Se zájmem. Tenhle design dveří býval oblíbený při stavbě lodí a stanic.",
    "en": "Interested. This door design was once popular in ship and station construction.",
    "status": "draft"
   },
@@ -178161,7 +178161,7 @@
    "status": "draft"
   },
   "/objects/space/astromonitor/astromonitor.object|/glitchDescription": {
-   "cs": "Zaujatě. Informace na tomhle displeji mohou být důležité.",
+   "cs": "Se zájmem. Informace na tomhle displeji mohou být důležité.",
    "en": "Interested. The information on this display could be important.",
    "status": "draft"
   },
@@ -178431,7 +178431,7 @@
    "status": "draft"
   },
   "/objects/space/dockingfield/dockingfield.object|/glitchDescription": {
-   "cs": "Poučeně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
+   "cs": "Informovaně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
    "en": "Informed. This field is a special energy type meant to contain atmosphere and artificial gravity.",
    "status": "draft"
   },
@@ -178476,7 +178476,7 @@
    "status": "draft"
   },
   "/objects/space/dockingfield/dockingfieldsmall.object|/glitchDescription": {
-   "cs": "Poučeně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
+   "cs": "Informovaně. Tohle pole je zvláštní druh energie určený k udržení atmosféry a umělé gravitace.",
    "en": "Informed. This field is a special energy type meant to contain atmosphere and artificial gravity.",
    "status": "draft"
   },
@@ -179326,7 +179326,7 @@
    "status": "draft"
   },
   "/objects/space/stationconsole/stationconsole.object|/glitchDescription": {
-   "cs": "Zaujatě. Tahle konzole vypadá, že je určená k jednomu konkrétnímu účelu, nemá moc tlačítek.",
+   "cs": "Se zájmem. Tahle konzole vypadá, že je určená k jednomu konkrétnímu účelu, nemá moc tlačítek.",
    "en": "Interested. This console seems designed for a specific purpose, there are not many buttons.",
    "status": "draft"
   },
@@ -179686,7 +179686,7 @@
    "status": "draft"
   },
   "/objects/space/stationlight/stationlighth.object|/glitchDescription": {
-   "cs": "Poučeně. Každé z těchhle světel má uvnitř zabudovaný kompaktní zdroj energie.",
+   "cs": "Informovaně. Každé z těchhle světel má uvnitř zabudovaný kompaktní zdroj energie.",
    "en": "Informed. These lights each have a compact power source built inside.",
    "status": "draft"
   },
@@ -179731,7 +179731,7 @@
    "status": "draft"
   },
   "/objects/space/stationlight/stationlightv.object|/glitchDescription": {
-   "cs": "Poučeně. Každé z těchhle světel má uvnitř zabudovaný kompaktní zdroj energie.",
+   "cs": "Informovaně. Každé z těchhle světel má uvnitř zabudovaný kompaktní zdroj energie.",
    "en": "Informed. These lights each have a compact power source built inside.",
    "status": "draft"
   },
@@ -179911,7 +179911,7 @@
    "status": "draft"
   },
   "/objects/space/stationtradesign/stationtradesignelectronics.object|/glitchDescription": {
-   "cs": "Poučeně. Obrázek této součástky má označovat elektronickou stanici.",
+   "cs": "Informovaně. Obrázek této součástky má označovat elektronickou stanici.",
    "en": "Informed. The image of this component is meant to indicate an electronics station.",
    "status": "draft"
   },
@@ -179956,7 +179956,7 @@
    "status": "draft"
   },
   "/objects/space/stationtradesign/stationtradesignfood.object|/glitchDescription": {
-   "cs": "Poučeně. Obrázek tohoto symbolu má označovat stanici s jídlem.",
+   "cs": "Informovaně. Obrázek tohoto symbolu má označovat stanici s jídlem.",
    "en": "Informed. The image of this symbol is meant to indicate a food station.",
    "status": "draft"
   },
@@ -180001,7 +180001,7 @@
    "status": "draft"
   },
   "/objects/space/stationtradesign/stationtradesignmedic.object|/glitchDescription": {
-   "cs": "Poučeně. Obrázek tohoto symbolu má označovat zdravotnickou stanici.",
+   "cs": "Informovaně. Obrázek tohoto symbolu má označovat zdravotnickou stanici.",
    "en": "Informed. The image of this symbol is meant to indicate a medical station.",
    "status": "draft"
   },
@@ -180046,7 +180046,7 @@
    "status": "draft"
   },
   "/objects/space/stationtradesign/stationtradesignweapons.object|/glitchDescription": {
-   "cs": "Poučeně. Obrázek tohoto symbolu má označovat zbrojní stanici.",
+   "cs": "Informovaně. Obrázek tohoto symbolu má označovat zbrojní stanici.",
    "en": "Informed. The image of this symbol is meant to indicate a weapons station.",
    "status": "draft"
   },
@@ -180091,7 +180091,7 @@
    "status": "draft"
   },
   "/objects/space/stationvendingmachine/stationvendingmachine.object|/glitchDescription": {
-   "cs": "Zaujatě. Tenhle automat vypadá funkčně, mohl by mít zásoby.",
+   "cs": "Se zájmem. Tenhle automat vypadá funkčně, mohl by mít zásoby.",
    "en": "Interested. This vending machine seems in working order, it may have supplies.",
    "status": "draft"
   },
@@ -180236,7 +180236,7 @@
    "status": "draft"
   },
   "/objects/space/wiredtarget/wiredtarget.object|/glitchDescription": {
-   "cs": "Zaujatě. Zdá se, že jde o cvičný terč, který by mohl být k něčemu připojen.",
+   "cs": "Se zájmem. Zdá se, že jde o cvičný terč, který by mohl být k něčemu připojen.",
    "en": "Interested. This appears to be a practice target, which could be connected to something.",
    "status": "draft"
   },
@@ -180346,7 +180346,7 @@
    "status": "draft"
   },
   "/objects/spawner/pettether/pettether.object|/humanDescription": {
-   "cs": "Pouto pro odchycené stvoření.",
+   "cs": "Vodítko pro odchycené stvoření.",
    "en": "A tether for a captured creature.",
    "status": "draft"
   },
@@ -182761,7 +182761,7 @@
    "status": "draft"
   },
   "/objects/themed/egyptian/egyptianchair/egyptianchair.object|/glitchDescription": {
-   "cs": "Zaujatě. Tahle židle trochu připomíná trůn v glitchském hradu.",
+   "cs": "Se zájmem. Tahle židle trochu připomíná trůn v glitchském hradu.",
    "en": "Interested. This chair slightly resembles a throne in a Glitch castle.",
    "status": "draft"
   },
@@ -185016,7 +185016,7 @@
    "status": "draft"
   },
   "/objects/themed/outdoor/outdoorfountain/outdoorfountain.object|/floranDescription": {
-   "cs": "Voda přinášet Floranům život.",
+   "cs": "Voda přináší Floranům život.",
    "en": "Water bring life to Floran.",
    "status": "draft"
   },
@@ -185786,7 +185786,7 @@
    "status": "draft"
   },
   "/objects/themed/retroscifi/retroscifitv/retroscifitv.object|/glitchDescription": {
-   "cs": "Zaujatě. Líbí se mi vzhled téhle technologie.",
+   "cs": "Se zájmem. Líbí se mi vzhled téhle technologie.",
    "en": "Interested. I like the look of this technology.",
    "status": "draft"
   },
@@ -187311,7 +187311,7 @@
    "status": "draft"
   },
   "/objects/tiered/tier1spotlight/tier1spotlight.object|/floranDescription": {
-   "cs": "Floran se cítit jako ssstřed pozornosti.",
+   "cs": "Floran se cítí jako ssstřed pozornosti.",
    "en": "Floran feelss like centre of attention.",
    "status": "draft"
   },
@@ -190736,7 +190736,7 @@
    "status": "draft"
   },
   "/objects/wreck/wreckturbines/wreckturbines.object|/glitchDescription": {
-   "cs": "Zaujatě. Dvě turbíny určené k společné práci. Ani jedna teď nefunguje.",
+   "cs": "Se zájmem. Dvě turbíny určené k společné práci. Ani jedna teď nefunguje.",
    "en": "Interested. Two turbines meant to work in tandem. Neither functions now.",
    "status": "draft"
   },
@@ -197366,7 +197366,7 @@
    "status": "draft"
   },
   "/quests/generated/pools/npcthreats.config|/0/1/27/1/name": {
-   "cs": "potápěči mrchožrouti",
+   "cs": "potápěči šrotaři",
    "en": "scavenging divers",
    "status": "draft"
   },
@@ -208991,7 +208991,7 @@
    "status": "draft"
   },
   "/radiomessages/tutorial.radiomessages|/pickupseed/text": {
-   "cs": "Vidím, že jsi objevil semínka. Navrhuji zasadit je do zorané půdy a zalévat, dokud nevyrostou. Nástroje, které k tomu potřebuješ, lze vyrobit u sběračského stolu.",
+   "cs": "Vidím, že jsi objevil semínka. Navrhuji zasadit je do zorané půdy a zalévat, dokud nevyrostou. Nástroje, které k tomu potřebuješ, lze vyrobit u sběrného stolu.",
    "en": "I see that you've discovered some seeds. I suggest planting them in some tilled soil, and watering them until they grow. The tools you need can be built at a foraging table.",
    "status": "draft"
   },
@@ -209766,7 +209766,7 @@
    "status": "draft"
   },
   "/stats/effects/electrified/electrified.statuseffect|/label": {
-   "cs": "Zelektrizování",
+   "cs": "Elektrizace",
    "en": "Electrified",
    "status": "draft"
   },
@@ -210511,7 +210511,7 @@
    "status": "draft"
   },
   "/tiles/materials/alienstripedblock.material|/glitchDescription": {
-   "cs": "Zaujatě. Zdá se, že pruhy v tomto dřevě jsou výsledkem materiálů, které se vzájemně odpuzují.",
+   "cs": "Se zájmem. Zdá se, že pruhy v tomto dřevě jsou výsledkem materiálů, které se vzájemně odpuzují.",
    "en": "Interested. It appears the stripes present in this wood are the result of materials that repel one another.",
    "status": "draft"
   },
@@ -210861,7 +210861,7 @@
    "status": "draft"
   },
   "/tiles/materials/blackglass.material|/glitchDescription": {
-   "cs": "Zaujatě. Toto sklo je tak tmavě zabarvené, že skoro není průhledné.",
+   "cs": "Se zájmem. Toto sklo je tak tmavě zabarvené, že skoro není průhledné.",
    "en": "Interested. This glass has been so darkly tinted it is almost not transparent.",
    "status": "draft"
   },
@@ -210911,7 +210911,7 @@
    "status": "draft"
   },
   "/tiles/materials/blueneonsymbolblock.material|/glitchDescription": {
-   "cs": "Zaujatě. Význam tohoto symbolu je neznámý.",
+   "cs": "Se zájmem. Význam tohoto symbolu je neznámý.",
    "en": "Interested. The meaning of this symbol is unknown.",
    "status": "draft"
   },
@@ -211136,7 +211136,7 @@
    "status": "draft"
   },
   "/tiles/materials/castlewalls2.material|/glitchDescription": {
-   "cs": "Zaujatě. Zdá se, že všechny tyto cihly byly vyřezány ze stejného kamene.",
+   "cs": "Se zájmem. Zdá se, že všechny tyto cihly byly vyřezány ze stejného kamene.",
    "en": "Interested. It appears these bricks were all cut from the same stone.",
    "status": "draft"
   },
@@ -211211,7 +211211,7 @@
    "status": "draft"
   },
   "/tiles/materials/clay.material|/glitchDescription": {
-   "cs": "Zaujatě. Tento jíl je dost hustý na použití jako stavební materiál.",
+   "cs": "Se zájmem. Tento jíl je dost hustý na použití jako stavební materiál.",
    "en": "Interested. This clay is dense enough to use as a building material.",
    "status": "draft"
   },
@@ -212461,7 +212461,7 @@
    "status": "draft"
   },
   "/tiles/materials/junktech.material|/glitchDescription": {
-   "cs": "Zaujatě. V tomto vyhozeném šrotu je celá řada technologií.",
+   "cs": "Se zájmem. V tomto vyhozeném šrotu je celá řada technologií.",
    "en": "Interested. There are a variety of technologies within this discarded junk.",
    "status": "draft"
   },
@@ -212606,7 +212606,7 @@
    "status": "draft"
   },
   "/tiles/materials/lunarbaseblock.material|/glitchDescription": {
-   "cs": "Zaujatě. Tato odolná slitina mi není povědomá.",
+   "cs": "Se zájmem. Tato odolná slitina mi není povědomá.",
    "en": "Interested. This durable alloy is not familiar.",
    "status": "draft"
   },
@@ -212681,7 +212681,7 @@
    "status": "draft"
   },
   "/tiles/materials/metallic.material|/glitchDescription": {
-   "cs": "Zaujatě. Technologie uvnitř těchto bloků je mi neznámá.",
+   "cs": "Se zájmem. Technologie uvnitř těchto bloků je mi neznámá.",
    "en": "Interested. The technology within these blocks is unknown to me.",
    "status": "draft"
   },
@@ -212806,7 +212806,7 @@
    "status": "draft"
   },
   "/tiles/materials/moonstone.material|/glitchDescription": {
-   "cs": "Zaujatě. Tento jedinečný kámen se někdy nachází na měsících.",
+   "cs": "Se zájmem. Tento jedinečný kámen se někdy nachází na měsících.",
    "en": "Interested. This unique stone is sometimes found on moons.",
    "status": "draft"
   },
@@ -213256,7 +213256,7 @@
    "status": "draft"
   },
   "/tiles/materials/plantmatter.material|/glitchDescription": {
-   "cs": "Zaujatě. Rostlinná hmota byla nějak slisována do tohoto bloku.",
+   "cs": "Se zájmem. Rostlinná hmota byla nějak slisována do tohoto bloku.",
    "en": "Interested. Plant matter has somehow been compressed into this block.",
    "status": "draft"
   },
@@ -213356,7 +213356,7 @@
    "status": "draft"
   },
   "/tiles/materials/pressuriseddurasteel.material|/glitchDescription": {
-   "cs": "Zaujatě. Tento durasteelový panel je navržen pro změny tlaku.",
+   "cs": "Se zájmem. Tento durasteelový panel je navržen pro změny tlaku.",
    "en": "Interested. This durasteel panel is designed to accommodate changes in pressurisation.",
    "status": "draft"
   },
@@ -213406,7 +213406,7 @@
    "status": "draft"
   },
   "/tiles/materials/rainbowwood.material|/glitchDescription": {
-   "cs": "Věcně. Nezpracované duhové dřevo.",
+   "cs": "Konstatování. Nezpracované duhové dřevo.",
    "en": "Statement. Unrefined rainbow wood.",
    "status": "draft"
   },
@@ -213501,7 +213501,7 @@
    "status": "draft"
   },
   "/tiles/materials/ridgebrick.material|/glitchDescription": {
-   "cs": "Zaujatě. Tyto žlábkované stavební bloky jsou jednoduché, ale účinné.",
+   "cs": "Se zájmem. Tyto žlábkované stavební bloky jsou jednoduché, ale účinné.",
    "en": "Interested. These ridged construction blocks are simple, yet effective.",
    "status": "draft"
   },
@@ -213651,7 +213651,7 @@
    "status": "draft"
   },
   "/tiles/materials/rock14.material|/glitchDescription": {
-   "cs": "Zaujatě. Těžbou této žuly získáš jen dlažební kostky.",
+   "cs": "Se zájmem. Těžbou této žuly získáš jen dlažební kostky.",
    "en": "Interested. Mining this granite will only produce cobblestone.",
    "status": "draft"
   },
@@ -214051,7 +214051,7 @@
    "status": "draft"
   },
   "/tiles/materials/shadowspikeblock.material|/glitchDescription": {
-   "cs": "Zaujatě. Tento blok je vyroben z neznámého materiálu.",
+   "cs": "Se zájmem. Tento blok je vyroben z neznámého materiálu.",
    "en": "Interested. This block is made from an unknown material.",
    "status": "draft"
   },
@@ -214796,7 +214796,7 @@
    "status": "draft"
   },
   "/tiles/materials/throwingblock.material|/glitchDescription": {
-   "cs": "Zaujatě. Jaká síla drží tento blok na místě?",
+   "cs": "Se zájmem. Jaká síla drží tento blok na místě?",
    "en": "Interested. What force holds this block in place?",
    "status": "draft"
   },
@@ -215321,7 +215321,7 @@
    "status": "draft"
   },
   "/tiles/platforms/copperplatform.material|/glitchDescription": {
-   "cs": "Zaujatě. Zdá se, že tato plošina je vyrobena z mědi.",
+   "cs": "Se zájmem. Zdá se, že tato plošina je vyrobena z mědi.",
    "en": "Interested. This platform appears to be made from copper.",
    "status": "draft"
   },
@@ -215516,7 +215516,7 @@
    "status": "draft"
   },
   "/tiles/platforms/polygonplatform.material|/glitchDescription": {
-   "cs": "Zaujatě. Plošina vyrobená z \"tvrdého světla\".",
+   "cs": "Se zájmem. Plošina vyrobená z \"tvrdého světla\".",
    "en": "Interested. A platform made from \"Hard Light\".",
    "status": "draft"
   },

@@ -34,6 +34,8 @@ Skloňování jmen ras (rozhodnuto 2027-01-01):
 - **Glitch** a **Droden** se skloňují jako Apex / Hylotl (Glitchové, Glitchů; Drodeni,
   Drodenů, Drodeny, Drodena); v názvech předmětů „… Droden“ za podstatným jménem zůstává.
 - **Akkimari** je nesklonné („ve službách Akkimari“); lámaná řeč Akkimari beze změny.
+- **Avian** v množném čísle **Avianové** (jako Floranové; ne „Aviani, Aviáni, Aviané“).
+- **Nightar** v množném čísle **Nightaři** (Nightarů, jako Bulhaři; ne „Nightarové“).
 - **Floran** v množném čísle **Floranové** (mimo vlastní řeč Floranů, kde „Floran jsou“ zůstává).
 - **Peglaci** zní česky jako množné číslo: v textu skloňovat (Peglaců, peglacký), v názvech
   předmětů „… Peglaci“ za podstatným jménem.
@@ -118,7 +120,9 @@ peglacký (Peglaci), drodenský (Droden), akkimarský (Akkimari).
 - **Rasové popisy** jsou komentář postavy hráče dané rasy. Hlas musí sedět:
   - **apexDescription**: vědecký, věcný, suchý; odkazy na Miniknog, experimenty, laboratoř.
   - **avianDescription**: zbožný, vznešený; odkazy na Kluexe, chrámy, oblohu, hřích pozemské vazby.
-  - **floranDescription**: Floran mluví o sobě ve třetí osobě („Floran chce…“), syčí
+  - **floranDescription**: Floran mluví o sobě ve třetí osobě a sloveso časuje („Floran chce…“,
+    „Floran rád počítá“, ne infinitiv „Floran rád počítat“; rozkazy a exklamace v infinitivu jsou
+    v pořádku), syčí
     (zdvojené/ztrojené s: „sss“, „masso“, „krásssné“), jednoduché věty, lov, maso, rostliny.
   - **glitchDescription**: každá věta začíná emocí a tečkou („Zvědavý. …“, „Pobavený. …“,
     „Znepokojený. …“), robotický, středověký slovník (hrad, rytíř, kovář).
@@ -149,7 +153,7 @@ peglacký (Peglaci), drodenský (Droden), akkimarský (Akkimari).
 | Logic gates: NOT/AND/OR/XOR Gate, Data Latch, Persistent Switch | hradlo NOT/AND/OR/XOR, datová západka, trvalý spínač |
 | Thruster / Sub-light thruster | tryska / podsvětelná tryska |
 | Precursors / Ancients / Old ones | Precursoři / Prastaří / Prastaří |
-| Bee types (Aquarum, Crystalwing, Reaper…) | jméno typu zůstává: Včela/Trubec/Královna X, Mladá královna X |
+| Bee types (Aquarum, Crystalwing, Reaper…) | jméno typu zůstává anglicky i v `shortdescription`: Včela/Trubec/Královna X, Mladá královna X („Královna Artisan“, ne „Řemeslná královna“); výjimka Honey = medová |
 | Placeholders `<itemName>`, `<current>`, `<required>`, `<beeData>` | beze změny |
 | Tech names (Screw Attack, Phase Sprint, Flutter Jump, Grav Rain, Blink) | beze změny; Air Dash → Vzdušný dash |
 
@@ -188,7 +192,8 @@ Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny da
 | Avoscript / Avolite / Celestial Tower / Ascendant | Avoskript / avolit / Nebeská věž / Vzestoupený |
 | Rainbow Rogues / Wrangler / Sovereign Temple | Duhoví zbojníci / honák / Chrám Panovníka |
 | Matter Manipulator / Bounty Board / Mech Bay | Manipulátor hmoty / Nástěnka odměn / Hangár mechů |
-| Glitch emotion prefix ("Excited.", "Sad.") | vždy příslovce: „Nadšeně.“, „Smutně.“ (nikdy „Nadšený.“) |
+| Glitch emotion prefix ("Excited.", "Sad.") | emoce vždy příslovcem: „Nadšeně.“, „Smutně.“ (nikdy „Nadšený.“); Impressed = Ohromeně, Bewildered = Zmateně, Jealous = Žárlivě, Envious = Závistivě, Informed = Informovaně, Intrigued = Zaujatě, výjimka Interested = „Se zájmem.“ |
+| Glitch prefix bez emoce (Analysis, Statement, Observation, Identify, Explanation) | podstatné jméno: „Analýza.“, „Konstatování.“, „Pozorování.“, „Identifikace.“, „Vysvětlení.“ (Analyse / Analytical = „Analyticky.“, Observant / Attentive = „Pozorně.“) |
 | Watchers (Avikani) / Watcher (FU objekt, logika) | Hlídači / Pozorovatel (dvě různé věci) |
 | Seekers (skathská kasta) | Hledači, velké H (jiný kontext než Hledač v Arcaně) |
 | Sunborn | Sunborn, gen. Sunborna, mn. č. Sunborni / Sunbornů, 5. pád Sunborne, adj. sunbornský |
@@ -211,7 +216,7 @@ Rozhodnuto s autorem modu při korektuře dialogů, kodexu a popisů. Platí pro
 | HP (health points) | HP | ne „ZP“; „zdraví“ jen v běžné větě |
 | Jumpgate / Vehicle Jumpgate | skoková brána / skoková brána pro vozidla | ne „jumpgate“ |
 | Airlock | přechodová komora | „Airlock Door/Hatch“ = vzduchotěsné dveře / poklop |
-| Vanguard (Skath) | Předvoj (ve větě skloňovat: Předvoje, Předvojem, o Předvoji) | v názvech zbraní zůstává značka „… Vanguard“ |
+| Vanguard (Skath) | Předvoj (ve větě skloňovat: Předvoje, Předvojem, o Předvoji) | v názvech zbraní zůstává značka „… Vanguard“, i u výstavních zbraní („Výstavní puška Vanguard“) |
 | [REDACTED] | [VYMAZÁNO] / [Vymazáno] | |
 | Bar (kov) | ingot | „bars“ u dveří/mříží = tyče, „candy bar“ = tyčinka |
 | Armor / Chestpiece | zbroj / kyrys | ne „brnění“ |
@@ -244,6 +249,40 @@ Rozhodnuto s autorem modu při korektuře dialogů, kodexu a popisů. Platí pro
 | Caliche | kaliche („Kámen kaliche“, „Mikroformer kaliche“) | kalich je pohár |
 | Peanut Butter | arašídové máslo | ne hovorové „burákové“ |
 | Příchutě zmrzliny (Avesmingo Swirl, Diadia Chunk) | přeložené (avesmingový vír, diodiové kousky) | |
+| Sentient (slime, hive) | vnímající („Vnímající sliz“, „Vnímající úl“) | |
+| Respawn chamber | oživovací komora | ne „regenerační“ |
+| S.A.I.L. / SAIL | ženský rod (umělá inteligence), nesklonné: „Moje SAIL řekla“, „do své S.A.I.L.“ | |
+| Seznamy bonusů a imunit (řádky s odrážkou) | každá položka s velkým písmenem jako v EN („Imunita: Otrava, Proto-jed“) | UI štítky, ne souvislý text |
+| Alt-Fire | alternativní střelba, v řádcích statistik „alt. střelba“ | ne „sekundární střelba“, ne „palba“ |
+| Insanity / Madness | Nepříčetnost (stavový efekt, imunita) / Šílenství (výzkumná měna, „Nárůst šílenství“) | přídavné jméno insane = šílený; literární texty zůstávají |
+| Khe: „mew“ (= já) | nesklonné „mňau“ („pro mňau“) | |
+| Sequencer (logické obvody) | sekvencer | genový „sekvenátor“ zůstává |
+| Tether | vodítko (mazlíčci: Pet Tether, Multi-Tether = vícenásobné vodítko) / pouto (energie, háky: Energetické pouto) | |
+| Keycard | přístupová karta | ne „klíčová karta“ |
+| Meatman (řeč Floranů) | masový muž | floranský výraz pro člověka / masové bytosti |
+| Weathered | zvětralý | |
+| Light Frame (díl mecha) | Lehký rám (N) | ruší hmotnost, ne světlo |
+| Augmenty: název | `displayName` = `shortdescription`; „Imunita vůči X“ / „Odolnost proti X“ („Odolnost proti kosmu I“) | |
+| Wort / Dark Wort | mladina / tmavá mladina | |
+| Electrified (štítek stavu) | Elektrizace | |
+| Tech Card | karta techu, mn. č. karty techů | jako tablet techů |
+| Hunger Drain | úbytek sytosti | ne „úbytek hladu“ (to je opak) |
+| Floran: stab / cut, slash | bodat, bodnout (bojový pokřik „Čas ssspíchat!“) / sekat | sykot nepřidávat do slov bez „s“; „Floranysss / Floranůsss“ se třemi s |
+| Officer | důstojník (hodnost) / policista, strážník (policie, oslovení) | |
+| Thorn Fruit | trnoplod („Koš trnoplodů“) | viz Plodiny |
+| The Daily Peel (apexské noviny) | Denní slupka | |
+| Status Pod | stavový modul („Sklad stavových modulů“) | stázový modul = Stasis Pod |
+| Foraging Table | sběrný stůl | ne „sběračský“ |
+| Burn Resistance Spray | Sprej proti popálení | |
+| Blast Door | pancéřové dveře | ne „protiexplozní / ochranné dveře, vrata“ |
+| Pathfinder / Stalker, Tracker | Stezkař, stezkař / stopař | |
+| Bolter (Trink) | Bolter | |
+| Sandcrawler / Sandspitter | písečný lezec / písečný plivač | skloňovat |
+| Pet Healer / Pet Healing Station | léčebna mazlíčků / léčebná stanice pro mazlíčky | stroj, ne osoba |
+| Scavenger | šrotař (kdo sbírá šrot, i frakce v Arcaně) | „mrchožrout“ jen zvíře nebo nadávka; avikanští „sběrači“ (kostěná zbroj) zůstávají |
+| Marauder / Raider | plenitel / nájezdník | |
+| Horizon (frakce Arcany) | Horizon, skloňovat (Horizonu, Horizonem), bez „The“ | Event Horizon = horizont událostí; The World Horizon beze změny |
+| Timeless (planety) | nadčasový | |
 
 ## Plodiny (záväzné)
 
@@ -384,6 +423,7 @@ Jeden názov pre každú plodinu: plod, semienko, jedlá aj popisy. Semienko je 
 | Tea Plant | čajovník | čajovníku | čajovníky | čajovníkový | Semínko čajovníku |
 | Teratomato | teratomato | teratomata | teratomata | – | Semínko teratomata |
 | Thanatite Crystal | krystal thanatitu | krystalu thanatitu | krystaly thanatitu | thanatitový | Semínko krystalu thanatitu |
+| Thorn Fruit | trnoplod | trnoplodu | trnoplody | trnoplodový | Semínko trnoplodu |
 | Thornitox | thornitox | thornitoxu | thornitoxy | thornitoxový | Semínko thornitoxu |
 | Tidenut | mořský ořech | mořského ořechu | mořské ořechy | – | Semínko mořského ořechu |
 | Tokanite Crystal | krystal tokanitu | krystalu tokanitu | krystaly tokanitu | tokanitový | Semínko krystalu tokanitu |

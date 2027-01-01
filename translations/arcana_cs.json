@@ -656,17 +656,17 @@
    "status": "draft"
   },
   "/codex/arcana_codex_horizon/arcana_codex_horizon_1.codex|/contentPages/0": {
-   "cs": "Poté, co byla odhalena jejich účast v záležitosti Lucid Eye, se organizace známá jako 'The Horizon' vyšvihla na hrozbu úrovně Archa. Jejich flotily rostou alarmujícím tempem, stejně jako jejich počty a palebná síla. Jejich motivem se zdá být přivolání anomálie zvané 'The World Horizon'. Nejsme si jisti přesnými účinky, které probuzení této bytosti přinese, ale pravděpodobně by zcela změnilo vesmír, jak ho známe.",
+   "cs": "Poté, co byla odhalena jejich účast v záležitosti Lucid Eye, se organizace známá jako 'Horizon' vyšvihla na hrozbu úrovně Archa. Jejich flotily rostou alarmujícím tempem, stejně jako jejich počty a palebná síla. Jejich motivem se zdá být přivolání anomálie zvané 'The World Horizon'. Nejsme si jisti přesnými účinky, které probuzení této bytosti přinese, ale pravděpodobně by zcela změnilo vesmír, jak ho známe.",
    "en": "After discovery of their involvement with the Lucid Eye, the organization known as 'The Horizon' has risen to be an Archa level threat. Their fleets have been growing at an alarming rate, as well as their numbers and firepower. Their motive seems to be summoning an abnormality called 'The World Horizon'. We are unsure of the exact effects this being's awakening will bring, but it's likely that it would alter the universe as we know it entirely.",
    "status": "draft"
   },
   "/codex/arcana_codex_horizon/arcana_codex_horizon_1.codex|/description": {
-   "cs": "Posouzení hrozby The Horizon ze strany Hledačů.",
+   "cs": "Posouzení hrozby Horizonu ze strany Hledačů.",
    "en": "The Seekers’s threat assessment of The Horizon.",
    "status": "draft"
   },
   "/codex/arcana_codex_horizon/arcana_codex_horizon_1.codex|/title": {
-   "cs": "Flotily The Horizon",
+   "cs": "Flotily Horizonu",
    "en": "Fleets of The Horizon",
    "status": "draft"
   },
@@ -916,7 +916,7 @@
    "status": "draft"
   },
   "/codex/arcana_codex_steelblades/arcana_codex_steelblades_2.codex|/contentPages/0": {
-   "cs": "Rozebírání strojů, odpadků a těl bylo jediným způsobem, jak jsem v Badlands přežil. Neměl jsem žádný cíl kromě toho, abych žil. A žít jako Mrchožrout nebylo skoro nic. Buď zabiješ, nebo budeš zabit, to je pravidlo Badlands. V našem způsobu života nebyla žádná morálka, bál jsem se, že mě rozeberou, stejně jako já rozebíral ostatní.",
+   "cs": "Rozebírání strojů, odpadků a těl bylo jediným způsobem, jak jsem v Badlands přežil. Neměl jsem žádný cíl kromě toho, abych žil. A žít jako Šrotař nebylo skoro nic. Buď zabiješ, nebo budeš zabit, to je pravidlo Badlands. V našem způsobu života nebyla žádná morálka, bál jsem se, že mě rozeberou, stejně jako já rozebíral ostatní.",
    "en": "Taking apart machines, trash, and bodies was my only way to survive in the Badlands. I had no purpose except to live. And to live as a Scavenger wasn't much at all. You kill or be killed, that is the rule of the Badlands. There was no moral in our ways of living, I feared to be scavenged as much as the people who I scavenge. ",
    "status": "draft"
   },
@@ -3276,7 +3276,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_updates/arcana_updates_gui.config|/gui/sampleScrollArea/children/tabLabel_4/value": {
-   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraně, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Trojitý úder.\nPřidána Corrodiová dýka, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchiový hlasatel. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Syntetické vlákno nebo Nanotkaninu. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nKovadlina elementalisty přejmenována na Základní kovadlinu.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na obvody Behest.\nSlipstream Composites přejmenovány na Syntetické vlákno a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magidřevo a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v technologické stanici.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nÚlomky Renatine a Sceantine už nelze získat.\nEsence Intima, Vile Essence, Esence Aeon, Fluorescenční majáky, Herbs a Články Regulus už nelze získat.\nTechnologická stanice nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 holosiových ingotů, 1 baterie a 6 arcaniových ingotů a lze ji vyrobit na počáteční úrovni Kouzelníkova stolu.\nElysijské čepele, Květinový štít a Ariokovaný štít přidány do vzácných pokladových tabulek rané Arcany.\nSmlouva krejčího přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Esence Aeon, ale místo toho 12x List Aeon. (1 List Aeon je potřeba na výrobu 1 Ingotu Nullatus nebo 1 Znaku Aeon, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunární insignie. (1 je potřeba na výrobu 1 Ingotu Nullatus nebo 1 Znaku Lunar.)\nZe Slunečního strážce nyní vždy padají 4 Sluneční medailony a 24 Slunečních esencí.\nSníženo základní poškození Corrodiové měsíční čepele z 37,4 na 36,4.\nCorrodiový glejv nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Tanta Hangetsu z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
+   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraně, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Trojitý úder.\nPřidána Corrodiová dýka, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchiový hlasatel. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Syntetické vlákno nebo Nanotkaninu. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nKovadlina elementalisty přejmenována na Základní kovadlinu.\nKarty techů Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na obvody Behest.\nSlipstream Composites přejmenovány na Syntetické vlákno a změněny některé jejich recepty.\nKarty techů Verrostin už nelze získat. Recepty místo nich používají optimalizované karty techů nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magidřevo a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v technologické stanici.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nÚlomky Renatine a Sceantine už nelze získat.\nEsence Intima, Vile Essence, Esence Aeon, Fluorescenční majáky, Herbs a Články Regulus už nelze získat.\nTechnologická stanice nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 holosiových ingotů, 1 baterie a 6 arcaniových ingotů a lze ji vyrobit na počáteční úrovni Kouzelníkova stolu.\nElysijské čepele, Květinový štít a Ariokovaný štít přidány do vzácných pokladových tabulek rané Arcany.\nSmlouva krejčího přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Esence Aeon, ale místo toho 12x List Aeon. (1 List Aeon je potřeba na výrobu 1 Ingotu Nullatus nebo 1 Znaku Aeon, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunární insignie. (1 je potřeba na výrobu 1 Ingotu Nullatus nebo 1 Znaku Lunar.)\nZe Slunečního strážce nyní vždy padají 4 Sluneční medailony a 24 Slunečních esencí.\nSníženo základní poškození Corrodiové měsíční čepele z 37,4 na 36,4.\nCorrodiový glejv nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Tanta Hangetsu z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
    "en": "Added a new playable race, the ^orange;Spectwing^reset;.\n\nThe Spectwings are a race of winged insectoids, brought into physical form by cosmic rifts known as the Abyss. As natural abyssborn predators, they bear sharp claws, sturdy carapaces, as well as dazzling wings to attract prey.\n\nAdded ^orange;Scythes^reset;, a new weapon type that has lifesteal or inflicts certain unique statuses, but has a weaker damage output compared to other weapons.\n\nAdded a new environment, the ^orange;Abyssal Woods^reset;, replacing the main biome in Desolate planets.\nAdded a new village, the ^orange;Spectwing Nest^reset;, found primarily in Abyssal Woods or Illuminated planets.\n\n\nAdditions:\n\nAdded the following tenant types:\nLuye Heishe (Luye Tag)\nSeeker (Aurea Tag)\nArcanian Starfarer (Astral Tag)\nArcanian Mage (Runic Tag)\n\nAdded the following farmables:\nFluxroot (Superstorm Expanse, Neon Sea, Viridescent)\nTidenut (Shining Sea, Azure Sea)\nVirusac (Viridescent, Evoaquatic)\nBloody Gem (Animus)\nJungle Mango (Verdant)\nTatalot (Desolate, Nightmist)\nShellfruit (Bamboo Forest, Arcane Forest, various undergrounds)\n\nAdded the following factory machines:\n^orange;Refinery^reset;: An industrial machine for turning substances into refined materials and compounds, useful for producing fuel cells, synthweaves and plastic.\n^orange;Fuel Generator^reset;: A standard generator, useful for powering a large quantity of factory machines. Requires refined fuel cells to run.\n\nAdded Winter Feast foods! A big thanks to the contributors!\nAdded the Hall of Champions, a small area displaying statues of event contest winners within Lighthaven.\nAdded the Triple Decking Slam.\nAdded Corrodium Dagger, a weapon that inflicts Acidic Burning, which deals Poison damage based on target's maximum health (30 ~ 200 Poison damage per second).\nAdded new colors to the paint station.\nAdded new Titancorp crates.\nAdded a new boss theme, The Living Shadows, by Doranarasi\nAdded a new biome theme, Decline Region, by Doranarasi\n\n\nChanges:\n\nUpdated sprite and adjusted some attacks and the arena for the Dheral, and its in-game name is changed to the Erchius Herald. Its base health is increased from 1600 to 2100.\nSeveral armor sets now require either Synthweave or Nanoweave to craft. These can be found from dungeons or manufactured in Arcana's refinery.\nUpdated sprites for various tiles and crafting items.\nUpdated sprites for various furniture crafting stations & Exousia bookcase.\nUpdated descriptions for some essences.\nIncreased amount of tech cards crafted in recipes, from 4 to 6.\nRenamed Elementalist's Anvil to Basic Anvil.\nRenamed Orion Tech cards to Optimized Tech Cards.\nRenamed Behest Dongles to Behest Circuits.\nRenamed Slipstream Composites to Synthweave, and changed some of its corresponding recipes.\nVerrostin tech cards are no longer obtainable. Recipes instead use optimized tech cards or verrostin components.\nReduced tile mining time for Magiwood and Kuromatsu themed tiles.\nReduced costs for crafting wired objects and EPP augments in the Tech Station.\nChanged attack combo and sprite for Tenebrosity.\nChanged rarity of most Luye furniture from rare to common.\nRenamed Illuminated Stars to Pale Stars.\nRenamed Desolate planets to Abyssal Woods. Desolate is now a sub-biome.\nRenatine Fragments and Sceantine are no longer obtainable.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs and Regulus Cells are no longer obtainable.\nTech Station now requires 4 Copper Components, 1 Battery and 8 Silver Bars to craft instead of 4 Holosium Bars, 1 Battery and 6 Arcanium Bars, and can be crafted at the starting tier of the Magician's Table.\nAdded Elysian Blades, Floral Shield and Arioforged Shield to early-game Arcana rare treasure pools.\nAdded Tailor Contract to the recruitment board's default contracts.\nAdded a teleporter to the Lighthaven training room.\nAdded an info text to the relics menu.\n\nReduced Aeon Timepiece's base health from 9100 to 9000. It no longer drops Aeon Essence, and instead drops 12 Aeon Leaf. (1 Aeon Leaf is required to craft 1 Nullatus Bar or 1 Aeon Sigil, 3 are needed to craft the Aeon Armor Set.)\nEvolapis and Cosmo Nemesis will now always drop 24 of their respective boss drops, as opposed of 16~22. (21 is required for their respective armor sets, and more for their themed weapons.)\nDheral will now always drop 4 Lunar Insignia. (1 is required to craft 1 Nullatus Bar or 1 Lunar Sigil.)\nSolar Guardian will now always drop 4 Solar Medallion and 24 Solar Essence.\nReduced base damage for Corrodium Moon Blade from 37.4 to 36.4.\nCorrodium Glaive now inflicts Acidic Burning when a critical hit is triggered.\nIncreased base damage for Hangetsu Tanto from 30.6 to 34.2.\nIncresed enhanced state damage for Luxiant from 120 to 136.",
    "status": "draft"
   },
@@ -4401,7 +4401,7 @@
    "status": "draft"
   },
   "/items/active/arcana_crew/crewcontract.config|/scavenger/shortdescription": {
-   "cs": "Smlouva s posádkou: sběrač šrotu",
+   "cs": "Smlouva s posádkou: šrotař",
    "en": "Scavenger Crew Contract",
    "status": "draft"
   },
@@ -6391,7 +6391,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_assaultRifle_3/horizon_assaultRifle_3.activeitem|/description": {
-   "cs": "Zakázková puška elit Horizontu.",
+   "cs": "Zakázková puška elit Horizonu.",
    "en": "A custom made rifle used by Horizon elites.",
    "status": "draft"
   },
@@ -6401,7 +6401,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_assaultRifle_4/horizon_assaultRifle_4.activeitem|/description": {
-   "cs": "Zakázková elektrická puška specialistů Horizontu.",
+   "cs": "Zakázková elektrická puška specialistů Horizonu.",
    "en": "A custom electric rifle used by Horizon specialists.",
    "status": "draft"
   },
@@ -6426,7 +6426,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_broadsword_2/horizon_broadsword_2.activeitem|/description": {
-   "cs": "Zakázkový meč elit Horizontu.",
+   "cs": "Zakázkový meč elit Horizonu.",
    "en": "A custom made sword used by Horizon elites.",
    "status": "draft"
   },
@@ -6471,7 +6471,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_lance_2/horizon_lance_2.activeitem|/description": {
-   "cs": "Píka prosycená ledem, kterou užívají kryohoplité Horizontu.",
+   "cs": "Píka prosycená ledem, kterou užívají kryohoplité Horizonu.",
    "en": "An ice infused lance used by Horizon Cryo Hoplites.",
    "status": "draft"
   },
@@ -6486,7 +6486,7 @@
    "status": "draft"
   },
   "/items/active/weapons/horizon_weapons/horizon_rocketLauncher_1/horizon_rocketLauncher_1.activeitem|/description": {
-   "cs": "Přebuzený raketomet specialistů Horizontu.",
+   "cs": "Přebuzený raketomet specialistů Horizonu.",
    "en": "A supercharged rocket launcher used by Horizon specialists.",
    "status": "draft"
   },
@@ -9526,22 +9526,22 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_horizonCape/arcana_back_horizonCape.back|/description": {
-   "cs": "Plášť, který nosí vojáci Horizontu.",
+   "cs": "Plášť, který nosí vojáci Horizonu.",
    "en": "A cape worn by Horizon soldiers.",
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_horizonCape/arcana_back_horizonCape.back|/shortdescription": {
-   "cs": "Standardní plášť Horizontu",
+   "cs": "Standardní plášť Horizonu",
    "en": "Horizon Standard Cape",
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_horizonOmenkyrieCape/arcana_back_horizonOmenkyrieCape.back|/description": {
-   "cs": "Plášť, který nosí vojáci Horizontu.",
+   "cs": "Plášť, který nosí vojáci Horizonu.",
    "en": "A cape worn by Horizon soldiers.",
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_horizonOmenkyrieCape/arcana_back_horizonOmenkyrieCape.back|/shortdescription": {
-   "cs": "Plášť Omenkyrie Horizontu",
+   "cs": "Plášť Omenkyrie Horizonu",
    "en": "Horizon Omenkyrie Cape",
    "status": "draft"
   },
@@ -9606,7 +9606,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_backitems/arcana_back_pyrocrazeBooster/arcana_back_pyrocrazeBooster.back|/description": {
-   "cs": "Zvláštní booster Horizontu navržený pro pyrohoplity. ^green;Uděluje +5% odol. proti ohni a Pyrocraze.^reset;",
+   "cs": "Zvláštní booster Horizonu navržený pro pyrohoplity. ^green;Uděluje +5% odol. proti ohni a Pyrocraze.^reset;",
    "en": "A special Horizon booster designed for Pyro Hoplites. ^green;Grants +5% Fire Res and Pyrocraze.^reset;",
    "status": "draft"
   },
@@ -10786,7 +10786,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.chest|/description": {
-   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizonu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -10796,7 +10796,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.head|/description": {
-   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizonu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -10806,7 +10806,7 @@
    "status": "draft"
   },
   "/items/armors/exousia/arcana_armor_exousia_anhanger/arcana_armor_exousia_anhanger.legs|/description": {
-   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizonu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11236,7 +11236,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.chest|/description": {
-   "cs": "Bojový oblek, který nosí kryohoplité Horizontu. ^green;Uděluje +5% odol. proti ledu.^reset;",
+   "cs": "Bojový oblek, který nosí kryohoplité Horizonu. ^green;Uděluje +5% odol. proti ledu.^reset;",
    "en": "A battle suit armor worn by Horizon Cryo Hoplites. ^green;Grants +5% Ice Res.^reset;",
    "status": "draft"
   },
@@ -11246,7 +11246,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.head|/description": {
-   "cs": "Bojový oblek, který nosí kryohoplité Horizontu. ^green;Uděluje +5% odol. proti ledu.^reset;",
+   "cs": "Bojový oblek, který nosí kryohoplité Horizonu. ^green;Uděluje +5% odol. proti ledu.^reset;",
    "en": "A battle suit armor worn by Horizon Cryo Hoplites. ^green;Grants +5% Ice Res.^reset;",
    "status": "draft"
   },
@@ -11256,7 +11256,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_cryoHoplite/arcana_armor_cryoHoplite.legs|/description": {
-   "cs": "Bojový oblek, který nosí kryohoplité Horizontu. ^green;Uděluje +5% odol. proti ledu.^reset;",
+   "cs": "Bojový oblek, který nosí kryohoplité Horizonu. ^green;Uděluje +5% odol. proti ledu.^reset;",
    "en": "A battle suit armor worn by Horizon Cryo Hoplites. ^green;Grants +5% Ice Res.^reset;",
    "status": "draft"
   },
@@ -11296,7 +11296,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.chest|/description": {
-   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizonu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11306,7 +11306,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.head|/description": {
-   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizonu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11316,7 +11316,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_erexeno/arcana_armor_erexeno.legs|/description": {
-   "cs": "Propastná zbroj, kterou nosí elita Horizontu.",
+   "cs": "Propastná zbroj, kterou nosí elita Horizonu.",
    "en": "An abyss armor worn by Horizon elites.",
    "status": "draft"
   },
@@ -11326,7 +11326,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDisciple/arcana_armor_horizonDisciple.chest|/description": {
-   "cs": "Bojový oblek, který nosí učedníci Horizontu.",
+   "cs": "Bojový oblek, který nosí učedníci Horizonu.",
    "en": "A battle suit armor worn by Horizon Disciples.",
    "status": "draft"
   },
@@ -11336,7 +11336,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDisciple/arcana_armor_horizonDisciple.head|/description": {
-   "cs": "Bojový oblek, který nosí učedníci Horizontu.",
+   "cs": "Bojový oblek, který nosí učedníci Horizonu.",
    "en": "A battle suit armor worn by Horizon Disciples.",
    "status": "draft"
   },
@@ -11346,7 +11346,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDisciple/arcana_armor_horizonDisciple.legs|/description": {
-   "cs": "Bojový oblek, který nosí učedníci Horizontu.",
+   "cs": "Bojový oblek, který nosí učedníci Horizonu.",
    "en": "A battle suit armor worn by Horizon Disciples.",
    "status": "draft"
   },
@@ -11356,7 +11356,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDiscipleLeader/arcana_armor_horizonDiscipleLeader.chest|/description": {
-   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizontu.",
+   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizonu.",
    "en": "A battle suit armor worn by Horizon Disciples squad leaders.",
    "status": "draft"
   },
@@ -11366,7 +11366,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDiscipleLeader/arcana_armor_horizonDiscipleLeader.head|/description": {
-   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizontu.",
+   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizonu.",
    "en": "A battle suit armor worn by Horizon Disciple squad leaders.",
    "status": "draft"
   },
@@ -11376,7 +11376,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonDiscipleLeader/arcana_armor_horizonDiscipleLeader.legs|/description": {
-   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizontu.",
+   "cs": "Bojový oblek, který nosí velitelé čet učedníků Horizonu.",
    "en": "A battle suit armor worn by Horizon Disciples squad leaders.",
    "status": "draft"
   },
@@ -11386,7 +11386,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.chest|/description": {
-   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizontu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
+   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizonu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
    "en": "A full heavy-armor worn by the Horizon Liberators. ^green;Grants +3% Electric Res & +3% Poison Res.^reset;",
    "status": "draft"
   },
@@ -11396,7 +11396,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.head|/description": {
-   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizontu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
+   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizonu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
    "en": "A full heavy-armor worn by the Horizon Liberators. ^green;Grants +3% Electric Res & +3% Poison Res.^reset;",
    "status": "draft"
   },
@@ -11406,7 +11406,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_horizonLiberator/arcana_armor_horizonLiberator.legs|/description": {
-   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizontu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
+   "cs": "Plná těžká zbroj, kterou nosí osvoboditelé Horizonu. ^green;Dává +3% odol. proti elektřině a +3% odol. proti jedu.^reset;",
    "en": "A full heavy-armor worn by the Horizon Liberators. ^green;Grants +3% Electric Res & +3% Poison Res.^reset;",
    "status": "draft"
   },
@@ -11416,7 +11416,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.chest|/description": {
-   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizontu. ^green;+5% odol. proti Propasti.^reset;",
+   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizonu. ^green;+5% odol. proti Propasti.^reset;",
    "en": "An Abyss-infused armor worn by Horizon's Omenkyries. ^green;+5% Abyss res.^reset;",
    "status": "draft"
   },
@@ -11426,7 +11426,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.head|/description": {
-   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizontu. ^green;+5% odol. proti Propasti.^reset;",
+   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizonu. ^green;+5% odol. proti Propasti.^reset;",
    "en": "An Abyss-infused armor worn by Horizon's Omenkyries. ^green;+5% Abyss res.^reset;",
    "status": "draft"
   },
@@ -11436,7 +11436,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_omenkyrie/arcana_armor_omenkyrie.legs|/description": {
-   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizontu. ^green;+5% odol. proti Propasti.^reset;",
+   "cs": "Zbroj prosycená Propastí, kterou nosí omenkýrie Horizonu. ^green;+5% odol. proti Propasti.^reset;",
    "en": "An Abyss-infused armor worn by Horizon's Omenkyries. ^green;+5% Abyss res.^reset;",
    "status": "draft"
   },
@@ -11476,7 +11476,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.chest|/description": {
-   "cs": "Bojový oblek, který nosí pyrohoplité Horizontu. ^green;Uděluje +5% odol. proti ohni.^reset;",
+   "cs": "Bojový oblek, který nosí pyrohoplité Horizonu. ^green;Uděluje +5% odol. proti ohni.^reset;",
    "en": "A battle suit armor worn by Horizon Pyro Hoplites. ^green;Grants +5% Fire Res.^reset;",
    "status": "draft"
   },
@@ -11486,7 +11486,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.head|/description": {
-   "cs": "Bojový oblek, který nosí pyrohoplité Horizontu. ^green;Uděluje +5% odol. proti ohni.^reset;",
+   "cs": "Bojový oblek, který nosí pyrohoplité Horizonu. ^green;Uděluje +5% odol. proti ohni.^reset;",
    "en": "A battle suit armor worn by Horizon Pyro Hoplites. ^green;Grants +5% Fire Res.^reset;",
    "status": "draft"
   },
@@ -11496,7 +11496,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_pyroHoplite/arcana_armor_pyroHoplite.legs|/description": {
-   "cs": "Bojový oblek, který nosí pyrohoplité Horizontu. ^green;Uděluje +5% odol. proti ohni.^reset;",
+   "cs": "Bojový oblek, který nosí pyrohoplité Horizonu. ^green;Uděluje +5% odol. proti ohni.^reset;",
    "en": "A battle suit armor worn by Horizon Pyro Hoplites. ^green;Grants +5% Fire Res.^reset;",
    "status": "draft"
   },
@@ -11506,7 +11506,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.chest|/description": {
-   "cs": "Bojový oblek, který nosí voltabolti Horizontu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
+   "cs": "Bojový oblek, který nosí voltabolti Horizonu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
    "en": "A battle suit armor worn by Horizon Voltabolts. ^green;Grants +5% Electric Res.^reset;",
    "status": "draft"
   },
@@ -11516,7 +11516,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.head|/description": {
-   "cs": "Bojový oblek, který nosí voltabolti Horizontu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
+   "cs": "Bojový oblek, který nosí voltabolti Horizonu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
    "en": "A battle suit armor worn by Horizon Voltabolts. ^green;Grants +5% Electric Res.^reset;",
    "status": "draft"
   },
@@ -11526,7 +11526,7 @@
    "status": "draft"
   },
   "/items/armors/horizon/arcana_armor_voltabolt/arcana_armor_voltabolt.legs|/description": {
-   "cs": "Bojový oblek, který nosí voltabolti Horizontu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
+   "cs": "Bojový oblek, který nosí voltabolti Horizonu. ^green;Uděluje +5% odol. proti elektřině.^reset;",
    "en": "A battle suit armor worn by Horizon Voltabolts. ^green;Grants +5% Electric Res.^reset;",
    "status": "draft"
   },
@@ -14071,7 +14071,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_horizonDiscipleBadge.item|/description": {
-   "cs": "Odznak, který nosí agenti Horizontu ve výcviku.",
+   "cs": "Odznak, který nosí agenti Horizonu ve výcviku.",
    "en": "A badge worn by the Horizon's trainee operatives.",
    "status": "draft"
   },
@@ -14081,7 +14081,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_horizonEliteBadge.item|/description": {
-   "cs": "Odznak, který nosí elita Horizontu.",
+   "cs": "Odznak, který nosí elita Horizonu.",
    "en": "A badge worn by the Horizon's elites.",
    "status": "draft"
   },
@@ -14091,7 +14091,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_horizonSpecialistBadge.item|/description": {
-   "cs": "Odznak, který nosí speciální agenti Horizontu.",
+   "cs": "Odznak, který nosí speciální agenti Horizonu.",
    "en": "A badge worn by the Horizon's special operatives.",
    "status": "draft"
   },
@@ -14161,12 +14161,12 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_oceanicTechCard.item|/description": {
-   "cs": "Zdobená technologická karta z oceanitu.",
+   "cs": "Zdobená karta techu z oceanitu.",
    "en": "An ornate tech card made from oceanite.",
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_oceanicTechCard.item|/shortdescription": {
-   "cs": "Oceánská tech karta",
+   "cs": "Oceánská karta techu",
    "en": "Oceanic Tech Card",
    "status": "draft"
   },
@@ -14371,12 +14371,12 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_verrostinTechCard.item|/description": {
-   "cs": "Rezavá technologická karta z verrostinu.",
+   "cs": "Rezavá karta techu z verrostinu.",
    "en": "A rusty tech card made from verrostin.",
    "status": "draft"
   },
   "/items/generic/arcana_misc/arcana_misc_verrostinTechCard.item|/shortdescription": {
-   "cs": "Tech karta Verrostin",
+   "cs": "Karta techu Verrostin",
    "en": "Verrostin Tech Card",
    "status": "draft"
   },
@@ -14396,7 +14396,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_misc/horizon_crafting_horizonTechCard.item|/shortdescription": {
-   "cs": "Tech karta Horizon",
+   "cs": "Karta techu Horizon",
    "en": "Horizon Tech Card",
    "status": "draft"
   },
@@ -14631,7 +14631,7 @@
    "status": "draft"
   },
   "/items/generic/arcana_ores/arcana_ore_rawDiathrylium.item|/description": {
-   "cs": "Surové diathrylium nalézané na planetách Timeless. Lze ho použít k tavení.",
+   "cs": "Surové diathrylium nalézané na nadčasových planetách. Lze ho použít k tavení.",
    "en": "Raw diathrylium found in Timeless planets. Can be used for smelting.",
    "status": "draft"
   },
@@ -19921,7 +19921,7 @@
    "status": "draft"
   },
   "/monsters/arcana_monsters/arcana_monster_horizonElectricTurret/arcana_monster_horizonElectricTurret.monstertype|/description": {
-   "cs": "Elektrická věž k obraně základen Horizontu.",
+   "cs": "Elektrická věž k obraně základen Horizonu.",
    "en": "An electric turret used to defend Horizon bases.",
    "status": "draft"
   },
@@ -21221,7 +21221,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_abyssEnforcer/arcana_npc_horizon_abyssEnforcer.npctype|/scriptConfig/dialog/attack/human/default/1": {
-   "cs": "Připrav se na moc Horizontu!",
+   "cs": "Připrav se na moc Horizonu!",
    "en": "Prepare yourself against the might of Horizon!",
    "status": "draft"
   },
@@ -21261,7 +21261,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_cryoHoplite/arcana_npc_horizon_cryoHoplite.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21296,7 +21296,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_cryoHoplite/arcana_npc_horizon_cryomancer.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21331,7 +21331,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_erexenoFencer/arcana_npc_horizon_erexenoFencer.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21366,7 +21366,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_erexenoHunter/arcana_npc_horizon_erexenoHunter.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21396,7 +21396,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDisciple/arcana_npc_horizon_horizonDisciple.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Připrav se na moc Horizontu!",
+   "cs": "Připrav se na moc Horizonu!",
    "en": "Prepare yourself against the might of Horizon!",
    "status": "draft"
   },
@@ -21431,17 +21431,17 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDiscipleLeader/arcana_npc_horizon_horizonDiscipleLeader.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Připrav se na moc Horizontu!",
+   "cs": "Připrav se na moc Horizonu!",
    "en": "Prepare yourself against the might of Horizon!",
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDiscipleLeader/arcana_npc_horizon_horizonDiscipleLeader.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Rozdrťte všechno, co stojí Horizontu v cestě!",
+   "cs": "Rozdrťte všechno, co stojí Horizonu v cestě!",
    "en": "Crush all that stand in the way of the Horizon!",
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_horizonDiscipleLeader/arcana_npc_horizon_horizonDiscipleLeader.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Vše je pro dobro Horizontu.",
+   "cs": "Vše je pro dobro Horizonu.",
    "en": "All is for the sake of Horizon.",
    "status": "draft"
   },
@@ -21501,7 +21501,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_pyroHoplite/arcana_npc_horizon_pyroHoplite.npctype|/scriptConfig/dialog/attack/default/default/1": {
-   "cs": "Okus zuřivé plameny Horizontu!",
+   "cs": "Okus zuřivé plameny Horizonu!",
    "en": "Taste the Horizon's raging flames!",
    "status": "draft"
   },
@@ -21511,7 +21511,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_pyroHoplite/arcana_npc_horizon_pyroHoplite.npctype|/scriptConfig/dialog/attack/default/default/3": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21546,7 +21546,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_voltabolt/arcana_npc_horizon_voltabolt.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21581,7 +21581,7 @@
    "status": "draft"
   },
   "/npcs/factions/horizon/arcana_npc_horizon_voltabolt/arcana_npc_horizon_voltaboltmission.npctype|/scriptConfig/dialog/attack/default/default/2": {
-   "cs": "Nemáš proti Horizontu šanci.",
+   "cs": "Nemáš proti Horizonu šanci.",
    "en": "You are no match for the Horizon.",
    "status": "draft"
   },
@@ -21986,12 +21986,12 @@
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisDefender.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Neviděl jsi nějaké Mrchožrouty? Je to dost odporná banda.",
+   "cs": "Neviděl jsi nějaké Šrotaře? Je to dost odporná banda.",
    "en": "Have you seen any Scavengers? They're quite the nasty bunch.",
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisDefender.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Měj se na pozoru před Mrchožrouty. Vezmou cokoli a bez váhání tě rozeberou.",
+   "cs": "Měj se na pozoru před Šrotaři. Vezmou cokoli a bez váhání tě rozeberou.",
    "en": "You should watch out for Scavengers. They loot for anything, and won't hesitate to take you apart.",
    "status": "draft"
   },
@@ -22031,12 +22031,12 @@
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisSharpshooter.npctype|/scriptConfig/dialog/converse/default/default/2": {
-   "cs": "Neviděl jsi nějaké Mrchožrouty? Je to dost odporná banda.",
+   "cs": "Neviděl jsi nějaké Šrotaře? Je to dost odporná banda.",
    "en": "Have you seen any Scavengers? They're quite the nasty bunch.",
    "status": "draft"
   },
   "/npcs/factions/steelblades/arcana_npc_steelblades_aegisSharpshooter.npctype|/scriptConfig/dialog/converse/default/default/3": {
-   "cs": "Měj se na pozoru před Mrchožrouty. Vezmou cokoli a bez váhání tě rozeberou.",
+   "cs": "Měj se na pozoru před Šrotaři. Vezmou cokoli a bez váhání tě rozeberou.",
    "en": "You should watch out for Scavengers. They loot for anything, and won't hesitate to take you apart.",
    "status": "draft"
   },
@@ -24066,7 +24066,7 @@
    "status": "draft"
   },
   "/objects/arcana/aeon/deco_1/arcana_aeon_deco_1.object|/floranDescription": {
-   "cs": "Kolo se točit, ale k čemu?",
+   "cs": "Kolo se točí, ale k čemu?",
    "en": "Wheel sspins, but for what use?",
    "status": "draft"
   },
@@ -27456,7 +27456,7 @@
    "status": "draft"
   },
   "/objects/arcana/carnival/apexcoolbookcase/arcana_carnival_apexcoolbookcase.object|/floranDescription": {
-   "cs": "Floran vyprávět příběhy u ohně, sss.",
+   "cs": "Floran vypráví příběhy u ohně, sss.",
    "en": "Floran tell ssstories at the campfire.",
    "status": "draft"
   },
@@ -32431,7 +32431,7 @@
    "status": "draft"
   },
   "/objects/arcana/horizon/wireddeco_1/horizon_wireddeco_1.object|/description": {
-   "cs": "Monitor používaný flotilami Horizon.",
+   "cs": "Monitor používaný flotilami Horizonu.",
    "en": "A monitor, utilized by the fleets of the Horizon.",
    "status": "draft"
   },
@@ -33176,7 +33176,7 @@
    "status": "draft"
   },
   "/objects/arcana/lunar/table_2/arcana_lunar_table_2.object|/floranDescription": {
-   "cs": "Floranům se líbit stoly pokryté rostlinami.",
+   "cs": "Floranům se líbí stoly pokryté rostlinami.",
    "en": "Floran like plant covered tabless.",
    "status": "draft"
   },
@@ -35231,7 +35231,7 @@
    "status": "draft"
   },
   "/objects/arcana/misc/stationLight/arcana_misc_stationLight.object|/glitchDescription": {
-   "cs": "Poučeně. Každé z těchhle světel má uvnitř zabudovaný kompaktní zdroj energie.",
+   "cs": "Informovaně. Každé z těchhle světel má uvnitř zabudovaný kompaktní zdroj energie.",
    "en": "Informed. These lights each have a compact power source built inside.",
    "status": "draft"
   },
@@ -46021,7 +46021,7 @@
    "status": "draft"
   },
   "/quests/arcana_seeker/arcana_seeker_1_mission/arcana_seeker_1_missionafter.questtemplate|/text": {
-   "cs": "Vetřelci nebyli obyčejní lidé. Byli to členové ^#d03ad7;Horizontu^reset;, skupiny lovců artefaktů, kteří jsou ochotní zajít kamkoli, aby získali relikvie Prastarých. Aby toho nebylo málo... odnesli z našeho trezoru ^orange;Zázrak ohně^reset;, jeden ze čtyř prastarých artefaktů.",
+   "cs": "Vetřelci nebyli obyčejní lidé. Byli to členové ^#d03ad7;Horizonu^reset;, skupiny lovců artefaktů, kteří jsou ochotní zajít kamkoli, aby získali relikvie Prastarých. Aby toho nebylo málo... odnesli z našeho trezoru ^orange;Zázrak ohně^reset;, jeden ze čtyř prastarých artefaktů.",
    "en": "The intruders were no ordinary individuals. They were members of the ^#d03ad7;Horizon^reset;, a group of artifact hunters willing to go to any lengths to obtain relics of the Ancients. To make matters worse... they've taken the ^orange;Miracle of Fire^reset;, one of the four Ancient artifacts, from our vault.",
    "status": "draft"
   },
@@ -46371,7 +46371,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_pickup.radiomessages|/arcana_radiomessage_pickup_horizonDiscipleBadge/text": {
-   "cs": "To vypadá jako odznak, který nosí vojáci Horizontu. Sbíráš teď trofeje, jo?",
+   "cs": "To vypadá jako odznak, který nosí vojáci Horizonu. Sbíráš teď trofeje, jo?",
    "en": "That appears to be a badge worn by the Horizon troopers. Collecting trophies now, are you?",
    "status": "draft"
   },
