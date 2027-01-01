@@ -3276,7 +3276,7 @@
    "status": "draft"
   },
   "/interface/scripted/arcana_updates/arcana_updates_gui.config|/gui/sampleScrollArea/children/tabLabel_4/value": {
-   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magiwood a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek rané Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nZe Solar Guardiana nyní vždy padají 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
+   "cs": "Přidána nová hratelná rasa, ^orange;Spectwingové^reset;.\n\nSpectwingové jsou rasa okřídlených hmyzích tvorů, kterým kosmické trhliny známé jako Propast dodaly fyzickou podobu. Jako přirození predátoři zrození Propastí mají ostré drápy, odolné krunýře i oslnivá křídla k lákání kořisti.\n\nPřidány ^orange;kosy^reset;, nový typ zbraní, který krade život nebo způsobuje určité unikátní stavy, ale má slabší poškození než ostatní zbraně.\n\nPřidáno nové prostředí, ^orange;Abyssal Woods^reset;, které nahrazuje hlavní biom na planetách Desolate.\nPřidána nová vesnice, ^orange;Spectwing Nest^reset;, nacházející se hlavně v Abyssal Woods nebo na Osvětlených planetách.\n\n\nPřírůstky:\n\nPřidány tyto typy nájemníků:\nLuye Heishe (štítek Luye)\nHledač (štítek Aurea)\nArcanianský hvězdoplavec (štítek Astral)\nArcanianský mág (štítek Runic)\n\nPřidány tyto pěstitelné plodiny:\nFluxkořen (Rozloha superbouře, Neonové moře, Viridescent)\nMořský ořech (Zářící moře, Azurové moře)\nVirusac (Viridescent, Evoaquatic)\nKrvavý klenot (Animus)\nDžunglové mango (Verdant)\nTatalot (Desolate, Nightmist)\nMušloplod (Bambusový les, Arkánní les, různá podzemí)\n\nPřidány tyto továrenské stroje:\n^orange;Rafinerie^reset;: Průmyslový stroj na přeměnu látek na rafinované materiály a sloučeniny, užitečný při výrobě palivových článků, synthweaveu a plastu.\n^orange;Palivový generátor^reset;: Standardní generátor vhodný k napájení velkého množství továrenských strojů. K provozu vyžaduje rafinované palivové články.\n\nPřidána jídla Zimní hostiny! Velké díky přispěvatelům!\nPřidána Síň šampionů, malá oblast se sochami vítězů událostních soutěží v Lighthavenu.\nPřidán Triple Decking Slam.\nPřidána Corrodium Dagger, zbraň, která způsobuje Žíravé hoření, jež působí jedovaté poškození podle maximálního zdraví cíle (30 ~ 200 jedovatého poškození za sekundu).\nPřidány nové barvy do barvicí stanice.\nPřidány nové bedny Titancorp.\nPřidáno nové téma bosse, The Living Shadows, od Doranarasi\nPřidáno nové téma biomu, Decline Region, od Doranarasi\n\n\nZměny:\n\nAktualizován sprite a upraveny některé útoky a aréna pro Dheral, jehož herní jméno se mění na Erchius Herald. Jeho základní zdraví se zvyšuje z 1600 na 2100.\nNěkteré sady zbroje nyní vyžadují k výrobě Synthweave nebo Nanoweave. Ty lze najít v kobkách nebo vyrobit v rafinerii Arcany.\nAktualizovány spritey různých dlaždic a výrobních předmětů.\nAktualizovány spritey různých výrobních stanic nábytku a knihovny Exousie.\nAktualizovány popisy některých esencí.\nZvýšen počet techových karet vyráběných v receptech ze 4 na 6.\nElementalist's Anvil přejmenována na Basic Anvil.\nTechové karty Orion přejmenovány na Optimized Tech Cards.\nBehest Dongles přejmenovány na Behest Circuits.\nSlipstream Composites přejmenovány na Synthweave a změněny některé jejich recepty.\nTechové karty Verrostin už nelze získat. Recepty místo nich používají optimalizované techové karty nebo součásti Verrostin.\nSníženo trvání těžby dlaždic pro dlaždice tématu Magidřevo a Kuromatsu.\nSníženy náklady na výrobu zapojitelných objektů a augmentů EPP v Tech Station.\nZměněna útočná komba a sprite pro Tenebrosity.\nZměněna vzácnost většiny nábytku Luye ze vzácné na běžnou.\nOsvětlené hvězdy přejmenovány na Bledé hvězdy.\nPlanety Desolate přejmenovány na Abyssal Woods. Desolate je nyní podbiom.\nRenatine Fragments a Sceantine už nelze získat.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs a Regulus Cells už nelze získat.\nTech Station nyní k výrobě vyžaduje 4 měděné součástky, 1 baterii a 8 stříbrných ingotů místo 4 Holosium ingotů, 1 baterie a 6 Arcanium ingotů a lze ji vyrobit na počáteční úrovni Kouzelnického stolu.\nElysian Blades, Floral Shield a Arioforged Shield přidány do vzácných pokladových tabulek rané Arcany.\nTailor Contract přidána do výchozích smluv náborové nástěnky.\nDo tréninkové místnosti v Lighthavenu přidán teleportér.\nDo nabídky relikvií přidán informační text.\n\nSníženo základní zdraví Aeon Timepiece z 9100 na 9000. Už z něj nepadá Aeon Essence, ale místo toho 12 Aeon Leaf. (1 Aeon Leaf je potřeba na výrobu 1 Nullatus Bar nebo 1 Aeon Sigil, 3 na výrobu sady zbroje Aeon.)\nZ Evolapis a Cosmo Nemesis nyní vždy padá 24 jejich bossových předmětů místo 16~22. (21 je potřeba na jejich sady zbroje, více na tematické zbraně.)\nZ Dherala nyní vždy padají 4 Lunar Insignia. (1 je potřeba na výrobu 1 Nullatus Bar nebo 1 Lunar Sigil.)\nZe Solar Guardiana nyní vždy padají 4 Solar Medallion a 24 Solar Essence.\nSníženo základní poškození Corrodium Moon Blade z 37,4 na 36,4.\nCorrodium Glaive nyní způsobuje Žíravé hoření při kritickém zásahu.\nZvýšeno základní poškození Hangetsu Tanto z 30,6 na 34,2.\nZvýšeno poškození zesíleného stavu Luxiant ze 120 na 136.",
    "en": "Added a new playable race, the ^orange;Spectwing^reset;.\n\nThe Spectwings are a race of winged insectoids, brought into physical form by cosmic rifts known as the Abyss. As natural abyssborn predators, they bear sharp claws, sturdy carapaces, as well as dazzling wings to attract prey.\n\nAdded ^orange;Scythes^reset;, a new weapon type that has lifesteal or inflicts certain unique statuses, but has a weaker damage output compared to other weapons.\n\nAdded a new environment, the ^orange;Abyssal Woods^reset;, replacing the main biome in Desolate planets.\nAdded a new village, the ^orange;Spectwing Nest^reset;, found primarily in Abyssal Woods or Illuminated planets.\n\n\nAdditions:\n\nAdded the following tenant types:\nLuye Heishe (Luye Tag)\nSeeker (Aurea Tag)\nArcanian Starfarer (Astral Tag)\nArcanian Mage (Runic Tag)\n\nAdded the following farmables:\nFluxroot (Superstorm Expanse, Neon Sea, Viridescent)\nTidenut (Shining Sea, Azure Sea)\nVirusac (Viridescent, Evoaquatic)\nBloody Gem (Animus)\nJungle Mango (Verdant)\nTatalot (Desolate, Nightmist)\nShellfruit (Bamboo Forest, Arcane Forest, various undergrounds)\n\nAdded the following factory machines:\n^orange;Refinery^reset;: An industrial machine for turning substances into refined materials and compounds, useful for producing fuel cells, synthweaves and plastic.\n^orange;Fuel Generator^reset;: A standard generator, useful for powering a large quantity of factory machines. Requires refined fuel cells to run.\n\nAdded Winter Feast foods! A big thanks to the contributors!\nAdded the Hall of Champions, a small area displaying statues of event contest winners within Lighthaven.\nAdded the Triple Decking Slam.\nAdded Corrodium Dagger, a weapon that inflicts Acidic Burning, which deals Poison damage based on target's maximum health (30 ~ 200 Poison damage per second).\nAdded new colors to the paint station.\nAdded new Titancorp crates.\nAdded a new boss theme, The Living Shadows, by Doranarasi\nAdded a new biome theme, Decline Region, by Doranarasi\n\n\nChanges:\n\nUpdated sprite and adjusted some attacks and the arena for the Dheral, and its in-game name is changed to the Erchius Herald. Its base health is increased from 1600 to 2100.\nSeveral armor sets now require either Synthweave or Nanoweave to craft. These can be found from dungeons or manufactured in Arcana's refinery.\nUpdated sprites for various tiles and crafting items.\nUpdated sprites for various furniture crafting stations & Exousia bookcase.\nUpdated descriptions for some essences.\nIncreased amount of tech cards crafted in recipes, from 4 to 6.\nRenamed Elementalist's Anvil to Basic Anvil.\nRenamed Orion Tech cards to Optimized Tech Cards.\nRenamed Behest Dongles to Behest Circuits.\nRenamed Slipstream Composites to Synthweave, and changed some of its corresponding recipes.\nVerrostin tech cards are no longer obtainable. Recipes instead use optimized tech cards or verrostin components.\nReduced tile mining time for Magiwood and Kuromatsu themed tiles.\nReduced costs for crafting wired objects and EPP augments in the Tech Station.\nChanged attack combo and sprite for Tenebrosity.\nChanged rarity of most Luye furniture from rare to common.\nRenamed Illuminated Stars to Pale Stars.\nRenamed Desolate planets to Abyssal Woods. Desolate is now a sub-biome.\nRenatine Fragments and Sceantine are no longer obtainable.\nIntima Essence, Vile Essence, Aeon Essence, Fluorescent Beacons, Herbs and Regulus Cells are no longer obtainable.\nTech Station now requires 4 Copper Components, 1 Battery and 8 Silver Bars to craft instead of 4 Holosium Bars, 1 Battery and 6 Arcanium Bars, and can be crafted at the starting tier of the Magician's Table.\nAdded Elysian Blades, Floral Shield and Arioforged Shield to early-game Arcana rare treasure pools.\nAdded Tailor Contract to the recruitment board's default contracts.\nAdded a teleporter to the Lighthaven training room.\nAdded an info text to the relics menu.\n\nReduced Aeon Timepiece's base health from 9100 to 9000. It no longer drops Aeon Essence, and instead drops 12 Aeon Leaf. (1 Aeon Leaf is required to craft 1 Nullatus Bar or 1 Aeon Sigil, 3 are needed to craft the Aeon Armor Set.)\nEvolapis and Cosmo Nemesis will now always drop 24 of their respective boss drops, as opposed of 16~22. (21 is required for their respective armor sets, and more for their themed weapons.)\nDheral will now always drop 4 Lunar Insignia. (1 is required to craft 1 Nullatus Bar or 1 Lunar Sigil.)\nSolar Guardian will now always drop 4 Solar Medallion and 24 Solar Essence.\nReduced base damage for Corrodium Moon Blade from 37.4 to 36.4.\nCorrodium Glaive now inflicts Acidic Burning when a critical hit is triggered.\nIncreased base damage for Hangetsu Tanto from 30.6 to 34.2.\nIncresed enhanced state damage for Luxiant from 120 to 136.",
    "status": "draft"
   },
@@ -3466,7 +3466,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_gun.tooltip|/critRateTitleLabel/value": {
-   "cs": "^shadow;Krit. šance^reset;",
+   "cs": "^shadow;Šance na krit^reset;",
    "en": "^shadow;Crit Rate^reset;",
    "status": "draft"
   },
@@ -3501,7 +3501,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_gun_exousia.tooltip|/critRateTitleLabel/value": {
-   "cs": "^shadow;Krit. šance^reset;",
+   "cs": "^shadow;Šance na krit^reset;",
    "en": "^shadow;Crit Rate^reset;",
    "status": "draft"
   },
@@ -3646,7 +3646,7 @@
    "status": "draft"
   },
   "/interface/tooltips/arcana_sword.tooltip|/critRateTitleLabel/value": {
-   "cs": "^shadow;Krit. šance^reset;",
+   "cs": "^shadow;Šance na krit^reset;",
    "en": "^shadow;Crit Rate^reset;",
    "status": "draft"
   },
@@ -8566,7 +8566,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_catalytic/arcana_armor_catalytic.chest|/description": {
-   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
+   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% krit. poškození^reset;.",
    "en": "An armor piece exhibiting a faint cosmic aura. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+12% Fire RES^reset;, and ^green;+8% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -8576,7 +8576,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_catalytic/arcana_armor_catalytic.head|/description": {
-   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
+   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% krit. poškození^reset;.",
    "en": "An armor piece exhibiting a faint cosmic aura. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+12% Fire RES^reset;, and ^green;+8% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -8586,7 +8586,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_catalytic/arcana_armor_catalytic.legs|/description": {
-   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% kritického poškození^reset;.",
+   "cs": "Součást zbroje se slabou kosmickou aurou. \n\n^orange;Bonus sady:^reset; \nUděluje ^green;+12% odol. proti ohni^reset; a ^green;+8% krit. poškození^reset;.",
    "en": "An armor piece exhibiting a faint cosmic aura. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+12% Fire RES^reset;, and ^green;+8% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -9346,7 +9346,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_skullbearer/arcana_armor_skullbearer.chest|/description": {
-   "cs": "Prastará zbroj vykovaná ze zeleného noxionu. \n\n^orange;Bonus sady:^reset; \n^green;Uděluje Trny^reset;. ^green;+5% poškození a +2% kritického poškození^reset; za každého nepřítele do 40 polí, nejvýše 10 nepřátel.",
+   "cs": "Prastará zbroj vykovaná ze zeleného noxionu. \n\n^orange;Bonus sady:^reset; \n^green;Uděluje Trny^reset;. ^green;+5% poškození a +2% krit. poškození^reset; za každého nepřítele do 40 polí, nejvýše 10 nepřátel.",
    "en": "An ancient armor forged with green noxion. \n\n^orange;Set Bonus:^reset; \n^green;Grants Thorns^reset;. ^green;+5% Damage and +2% Crit damage^reset; per enemy within 40 tiles, up to 10 enemies.",
    "status": "draft"
   },
@@ -9356,7 +9356,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_skullbearer/arcana_armor_skullbearer.head|/description": {
-   "cs": "Prastará zbroj vykovaná ze zeleného noxionu. ^green;+5% odol. proti jedu.^reset; \n\n^orange;Bonus sady:^reset; \n^green;Uděluje Trny^reset;. ^green;+5% poškození a +2% kritického poškození^reset; za každého nepřítele do 40 polí, nejvýše 10 nepřátel.",
+   "cs": "Prastará zbroj vykovaná ze zeleného noxionu. ^green;+5% odol. proti jedu.^reset; \n\n^orange;Bonus sady:^reset; \n^green;Uděluje Trny^reset;. ^green;+5% poškození a +2% krit. poškození^reset; za každého nepřítele do 40 polí, nejvýše 10 nepřátel.",
    "en": "An ancient armor forged with green noxion. ^green;+5% Poison RES.^reset; \n\n^orange;Set Bonus:^reset; \n^green;Grants Thorns^reset;. ^green;+5% Damage and +2% Crit damage^reset; per enemy within 40 tiles, up to 10 enemies.",
    "status": "draft"
   },
@@ -9366,7 +9366,7 @@
    "status": "draft"
   },
   "/items/armors/arcana_armor_skullbearer/arcana_armor_skullbearer.legs|/description": {
-   "cs": "Prastará zbroj vykovaná ze zeleného noxionu. \n\n^orange;Bonus sady:^reset; \n^green;Uděluje Trny^reset;. ^green;+5% poškození a +2% kritického poškození^reset; za každého nepřítele do 40 polí, nejvýše 10 nepřátel.",
+   "cs": "Prastará zbroj vykovaná ze zeleného noxionu. \n\n^orange;Bonus sady:^reset; \n^green;Uděluje Trny^reset;. ^green;+5% poškození a +2% krit. poškození^reset; za každého nepřítele do 40 polí, nejvýše 10 nepřátel.",
    "en": "An ancient armor forged with green noxion. \n\n^orange;Set Bonus:^reset; \n^green;Grants Thorns^reset;. ^green;+5% Damage and +2% Crit damage^reset; per enemy within 40 tiles, up to 10 enemies.",
    "status": "draft"
   },
@@ -11626,7 +11626,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.chest|/description": {
-   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% kritického poškození^reset;.",
+   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% krit. poškození^reset;.",
    "en": "A light armor crafted from corrodium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+5% Poison RES^reset;, ^green;Poisoned and Acidic Burning Immunity^reset;, and ^green;+10% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -11636,7 +11636,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.head|/description": {
-   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% kritického poškození^reset;.",
+   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% krit. poškození^reset;.",
    "en": "A light armor crafted from corrodium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+5% Poison RES^reset;, ^green;Poisoned and Acidic Burning Immunity^reset;, and ^green;+10% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -11646,7 +11646,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_heishe/arcana_armor_heishe.legs|/description": {
-   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% kritického poškození^reset;.",
+   "cs": "Lehká zbroj z corrodia. \n\n^orange;Bonus sady:^reset; \nDává ^green;+5% odol. proti jedu^reset;, ^green;imunitu vůči otravě a kyselému žhnutí^reset; a ^green;+10% krit. poškození^reset;.",
    "en": "A light armor crafted from corrodium. \n\n^orange;Set Bonus:^reset; \nGrants ^green;+5% Poison RES^reset;, ^green;Poisoned and Acidic Burning Immunity^reset;, and ^green;+10% Crit. damage^reset;.",
    "status": "draft"
   },
@@ -11686,7 +11686,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_shuying/arcana_armor_shuying.chest|/description": {
-   "cs": "Maskovací zbroj z corrodia, kterou nosí zabijáci Luye. \n\n^orange;Bonus sady:^reset; \nDává ^green;imunitu vůči otravě^reset; a ^green;+15% kritického poškození^reset;. ^red;-5% odol. proti ohni^reset;.",
+   "cs": "Maskovací zbroj z corrodia, kterou nosí zabijáci Luye. \n\n^orange;Bonus sady:^reset; \nDává ^green;imunitu vůči otravě^reset; a ^green;+15% krit. poškození^reset;. ^red;-5% odol. proti ohni^reset;.",
    "en": "A camouflaged armor made from corrodium worn by Luye assassins. \n\n^orange;Set Bonus:^reset; \nGrants ^green;Poisoned Immunity^reset; and ^green;+15% Crit. Damage^reset;. ^red;-5% Fire RES^reset;.",
    "status": "draft"
   },
@@ -11696,7 +11696,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_shuying/arcana_armor_shuying.head|/description": {
-   "cs": "Maskovací zbroj zabijáků Luye. \n\n^orange;Bonus sady:^reset; \nDává ^green;imunitu vůči otravě^reset; a ^green;+15% kritického poškození^reset;. ^red;-5% odol. proti ohni^reset;.",
+   "cs": "Maskovací zbroj zabijáků Luye. \n\n^orange;Bonus sady:^reset; \nDává ^green;imunitu vůči otravě^reset; a ^green;+15% krit. poškození^reset;. ^red;-5% odol. proti ohni^reset;.",
    "en": "A camouflaged armor by Luye assassins. \n\n^orange;Set Bonus:^reset; \nGrants ^green;Poisoned Immunity^reset; and ^green;+15% Crit. Damage^reset;. ^red;-5% Fire RES^reset;.",
    "status": "draft"
   },
@@ -11706,7 +11706,7 @@
    "status": "draft"
   },
   "/items/armors/luye/arcana_armor_shuying/arcana_armor_shuying.legs|/description": {
-   "cs": "Maskovací zbroj z corrodia, kterou nosí zabijáci Luye. \n\n^orange;Bonus sady:^reset; \nDává ^green;imunitu vůči otravě^reset; a ^green;+15% kritického poškození^reset;. ^red;-5% odol. proti ohni^reset;.",
+   "cs": "Maskovací zbroj z corrodia, kterou nosí zabijáci Luye. \n\n^orange;Bonus sady:^reset; \nDává ^green;imunitu vůči otravě^reset; a ^green;+15% krit. poškození^reset;. ^red;-5% odol. proti ohni^reset;.",
    "en": "A camouflaged armor made from corrodium worn by Luye assassins. \n\n^orange;Set Bonus:^reset; \nGrants ^green;Poisoned Immunity^reset; and ^green;+15% Crit. Damage^reset;. ^red;-5% Fire RES^reset;.",
    "status": "draft"
   },
@@ -12411,12 +12411,12 @@
    "status": "draft"
   },
   "/items/blueprints/arcana_blueprint_magiwood.activeitem|/description": {
-   "cs": "Plány na výrobu nábytku a bloků ve stylu Magiwood.",
+   "cs": "Plány na výrobu nábytku a bloků ve stylu magidřeva.",
    "en": "A blueprint for crafting Magiwood themed furniture and blocks.",
    "status": "draft"
   },
   "/items/blueprints/arcana_blueprint_magiwood.activeitem|/shortdescription": {
-   "cs": "Plány 01 - Magiwood",
+   "cs": "Plány 01 - Magidřevo",
    "en": "Blueprint 01 - Magiwood",
    "status": "draft"
   },
@@ -15066,7 +15066,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/arcana_mech_anubis_body.item|/shortdescription": {
-   "cs": "Tělo Mecha Anubis",
+   "cs": "Tělo mecha Anubis",
    "en": "Anubis Mech Body",
    "status": "draft"
   },
@@ -15606,7 +15606,7 @@
    "status": "draft"
   },
   "/items/materials/arcana_platform_magiwoodPlatform.matitem|/shortdescription": {
-   "cs": "Plošina Magiwood",
+   "cs": "Magidřevěná plošina",
    "en": "Magiwood Platform",
    "status": "draft"
   },
@@ -17716,7 +17716,7 @@
    "status": "draft"
   },
   "/items/materials/glowtear_tile2.matitem|/description": {
-   "cs": "Zářící tyrkysový krystalový blok, vyzařuje světlo.",
+   "cs": "Zářící azurový krystalový blok, vyzařuje světlo.",
    "en": "A glowing cyan crystal block, emits light.",
    "status": "draft"
   },
@@ -30861,7 +30861,7 @@
    "status": "draft"
   },
   "/objects/arcana/farmables/nightmistFlower/arcana_farmable_nightmistFlowerSeed.object|/description": {
-   "cs": "Zářivě tyrkysový květ, který ve tmě vyzařuje uklidňující záři.",
+   "cs": "Zářivě azurový květ, který ve tmě vyzařuje uklidňující záři.",
    "en": "A bright cyan flower that emits a calming glow in the dark.",
    "status": "draft"
   },
@@ -40226,7 +40226,7 @@
    "status": "draft"
   },
   "/objects/arcana/springpalms/bed_1/arcana_springpalms_bed_1.object|/description": {
-   "cs": "Hladká dřevěná postel z jemně opracovaného magiwoodu.",
+   "cs": "Hladká dřevěná postel z jemně opracovaného magidřeva.",
    "en": "A smooth wooden bed made from refined magiwood.",
    "status": "draft"
   },
@@ -46221,7 +46221,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_mission_seekerIntro.radiomessages|/arcana_mission_seekerIntro_2_3/text": {
-   "cs": "Dobrá práce! Teď něco jiného: vezmi si tech ^orange;Vzdušný dash^reset; před sebou a vybav si ho na tech konzoli.",
+   "cs": "Dobrá práce! Teď něco jiného: vezmi si tech ^orange;Vzdušný dash^reset; před sebou a vybav si ho na konzoli techů.",
    "en": "Well done! Now for something different - go ahead and grab the ^orange;Air Dash^reset; tech in front of you, and use the tech console to equip it.",
    "status": "draft"
   },
@@ -46406,7 +46406,7 @@
    "status": "draft"
   },
   "/radiomessages/arcana_radiomessage_tech.radiomessages|/arcana_radiomessage_tech_new/text": {
-   "cs": "^orange;Získal jsi nový tech!^reset; Můžeš si ho vybavit na kterékoli tech konzoli.",
+   "cs": "^orange;Získal jsi nový tech!^reset; Můžeš si ho vybavit na kterékoli konzoli techů.",
    "en": "^orange;A new tech has been aquired!^reset; You can equip it at any Tech Console.",
    "status": "draft"
   },
@@ -46701,7 +46701,7 @@
    "status": "draft"
   },
   "/stats/effects/arcana/buffs/arcana_status_acrimony.statuseffect|/label": {
-   "cs": "Zášť: ^green;+5% poškození a +2% kritické poškození^reset; za každého nepřítele poblíž.",
+   "cs": "Zášť: ^green;+5% poškození a +2% krit. poškození^reset; za každého nepřítele poblíž.",
    "en": "Acrimony: ^green;+5% Damage and +2% Crit damage^reset; per enemy nearby.",
    "status": "draft"
   },
@@ -47916,7 +47916,7 @@
    "status": "draft"
   },
   "/tiles/materials/arcana/arcana_tile9.material|/description": {
-   "cs": "Blok hrubého a nezpracovaného magiwoodu.",
+   "cs": "Blok hrubého a nezpracovaného magidřeva.",
    "en": "A block of rough and unrefined magiwood.",
    "status": "draft"
   },
@@ -49566,7 +49566,7 @@
    "status": "draft"
   },
   "/tiles/materials/glowtear/glowtear_tile2.material|/description": {
-   "cs": "Zářící tyrkysový krystalový blok, vyzařuje světlo.",
+   "cs": "Zářící azurový krystalový blok, vyzařuje světlo.",
    "en": "A glowing cyan crystal block, emits light.",
    "status": "draft"
   },
@@ -51541,7 +51541,7 @@
    "status": "draft"
   },
   "/tiles/platforms/arcana_platform_magiwoodPlatform.material|/shortdescription": {
-   "cs": "Plošina Magiwood",
+   "cs": "Magidřevěná plošina",
    "en": "Magiwood Platform",
    "status": "draft"
   },

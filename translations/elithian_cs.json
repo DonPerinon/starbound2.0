@@ -436,7 +436,7 @@
    "status": "draft"
   },
   "/codex/akkimari/akkimariprotectornotes.codex|/contentPages/1": {
-   "cs": "Loď Protektorátu přiletí, vezme Akkiho na palubu. Ošetří Akkiho, dá jídlo a vodu. Pak Akki zůstal. Cestoval na Zemi, našel nové přátele. Pak se Akki stal protektorem.\n\nTeď skoro hotovo, Akki brzy absolvuje. Pak Akki dostane Manipulátor hmoty a prostuduje ho. Možná se Akki vrátí na Akris a ukáže Manipulátor Akkimarimu. Mohl by pomoct najít Kel'chis a zahnat Thell.",
+   "cs": "Loď Protektorátu přiletí, vezme Akkiho na palubu. Ošetří Akkiho, dá jídlo a vodu. Pak Akki zůstal. Cestoval na Zemi, našel nové přátele. Pak se Akki stal protektorem.\n\nTeď skoro hotovo, Akki brzy absolvuje. Pak Akki dostane Manipulátor hmoty a prostuduje ho. Možná se Akki vrátí na Akris a ukáže Manipulátor Akkimari. Mohl by pomoct najít Kel'chis a zahnat Thell.",
    "en": "Protectorate ship comes, takes Akki on board. Patches Akki up, gives food and water. Akki stayed then. Traveled to Earth, make new friends. Akki become Protector then.\n\nNow almost done, Akki graduate soon. Then Akki get Matter Manipulator, study it. Maybe Akki will return to Akris, show Manipulator to Akkimari. Could help find Kel'chis, drive back Thell.",
    "status": "draft"
   },
@@ -641,7 +641,7 @@
    "status": "draft"
   },
   "/codex/avikan/avikanhistory5.codex|/contentPages/0": {
-   "cs": "Po První thelejské invazi se vývoj umělé inteligence desetinásobně urychlil. Starší usoudili, že umělá armáda, podobně jako ta thelejská, bude naší nejlepší obranou proti vetřelcům. Po druhé invazi byli Droden konečně připraveni k nasazení, ale vše nedopadlo dobře.",
+   "cs": "Po První thelejské invazi se vývoj umělé inteligence desetinásobně urychlil. Starší usoudili, že umělá armáda, podobně jako ta thelejská, bude naší nejlepší obranou proti vetřelcům. Po druhé invazi byli Drodeni konečně připraveni k nasazení, ale vše nedopadlo dobře.",
    "en": "After the first Thelean Invasion, the development of artificial intelligence was accelerated tenfold. The Elders judged that having an artificial army, much like that of the Theleans, would be our best defence against invaders. After the second invasion, the Droden were finally ready for deployment, but all did not go well.",
    "status": "draft"
   },
@@ -3301,7 +3301,7 @@
    "status": "draft"
   },
   "/interface/scripted/uniqueweaponinfusion/uniqueweaponinfusiongui.config|/gui/btnInfuse/caption": {
-   "cs": "Nasytit",
+   "cs": "Prosytit",
    "en": "Infuse",
    "status": "draft"
   },
@@ -3316,7 +3316,7 @@
    "status": "draft"
   },
   "/interface/scripted/uniqueweaponinfusion/uniqueweaponinfusiongui.config|/gui/windowtitle/title": {
-   "cs": " Nasycovací stanice",
+   "cs": " Infuzní stanice",
    "en": " Infusion Station",
    "status": "draft"
   },
@@ -6391,7 +6391,7 @@
    "status": "draft"
   },
   "/items/active/other/rimdwellercache/rimdwellercache.activeitem|/shortdescription": {
-   "cs": "Zapečetěná schránka Rim",
+   "cs": "Zapečetěná schránka z Okraje",
    "en": "Sealed Rim Cache",
    "status": "draft"
   },
@@ -6401,7 +6401,7 @@
    "status": "draft"
   },
   "/items/active/other/rimdwelleruniquecache/rimdwelleruniquecache.activeitem|/shortdescription": {
-   "cs": "^orange;Unikátní schránka Rim^white;",
+   "cs": "^orange;Unikátní schránka z Okraje^white;",
    "en": "^orange;Unique Rim Cache^white;",
    "status": "draft"
   },
@@ -6531,7 +6531,7 @@
    "status": "draft"
   },
   "/items/active/shields/rimdwellershield.activeitem|/shortdescription": {
-   "cs": "Štít obyvatel Rim",
+   "cs": "Štít obyvatel Okraje",
    "en": "Rimdweller Shield",
    "status": "draft"
   },
@@ -11431,7 +11431,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-mechpilot/aegi-mechpilot.chest|/shortdescription": {
-   "cs": "Kyrys pilota Mechů Unie",
+   "cs": "Kyrys pilota mechů Unie",
    "en": "Union Mech Pilot Cuirass",
    "status": "draft"
   },
@@ -11441,7 +11441,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-mechpilot/aegi-mechpilot.head|/shortdescription": {
-   "cs": "Helma pilota Mechů Unie",
+   "cs": "Helma pilota mechů Unie",
    "en": "Union Mech Pilot Helmet",
    "status": "draft"
   },
@@ -11551,7 +11551,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimdweller/aegi-rimdweller.chest|/shortdescription": {
-   "cs": "Kyrys obyvatele Rim",
+   "cs": "Kyrys obyvatele Okraje",
    "en": "Rimdweller Cuirass",
    "status": "draft"
   },
@@ -11561,7 +11561,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimdweller/aegi-rimdweller.head|/shortdescription": {
-   "cs": "Hledí obyvatele Rim",
+   "cs": "Hledí obyvatele Okraje",
    "en": "Rimdweller Visor",
    "status": "draft"
   },
@@ -11571,7 +11571,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimdweller/aegi-rimdweller.legs|/shortdescription": {
-   "cs": "Nohavice obyvatele Rim",
+   "cs": "Nohavice obyvatele Okraje",
    "en": "Rimdweller Leggings",
    "status": "draft"
   },
@@ -11581,7 +11581,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimsoldier/aegi-rimsoldier.chest|/shortdescription": {
-   "cs": "Bojový oblek Rim",
+   "cs": "Bojový oblek z Okraje",
    "en": "Rim Battlesuit",
    "status": "draft"
   },
@@ -11591,7 +11591,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimsoldier/aegi-rimsoldier.head|/shortdescription": {
-   "cs": "Bojová helma Rim",
+   "cs": "Bojová helma z Okraje",
    "en": "Rim Battlehelmet",
    "status": "draft"
   },
@@ -11601,7 +11601,7 @@
    "status": "draft"
   },
   "/items/armors/aegi/decorative/aegi-rimsoldier/aegi-rimsoldier.legs|/shortdescription": {
-   "cs": "Bojové nohavice Rim",
+   "cs": "Bojové nohavice z Okraje",
    "en": "Rim Battlelegs",
    "status": "draft"
   },
@@ -12196,7 +12196,7 @@
    "status": "draft"
   },
   "/items/armors/akkimari/decorative/akkimari-rebreather/akkimari-rebreather.head|/description": {
-   "cs": "^green;Akkimari. ^white;Respirátor, který umožňuje Akkimarům dýchat na cizích planetách.",
+   "cs": "^green;Akkimari. ^white;Respirátor, který umožňuje Akkimari dýchat na cizích planetách.",
    "en": "^green;Akkimari. ^white;A rebreather built to allow the Akkimari to breathe on alien planets.",
    "status": "draft"
   },
@@ -13146,12 +13146,12 @@
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-mechpilot/avikan-mechpilot.head|/description": {
-   "cs": "^green;Avikané. ^white;Helma určená k propojení s ovládacími systémy mechu.",
+   "cs": "^green;Avikané. ^white;Helma určená k propojení s ovládacími systémy mecha.",
    "en": "^green;Avikan. ^white;A helmet built for interfacing with a mech's control systems.",
    "status": "draft"
   },
   "/items/armors/avikan/decorative/avikan-mechpilot/avikan-mechpilot.head|/shortdescription": {
-   "cs": "Helma operátora Mechu",
+   "cs": "Helma operátora mecha",
    "en": "Mech Operator's Helmet",
    "status": "draft"
   },
@@ -17766,7 +17766,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/akkimarifossil1.item|/completeSetDescriptions/description": {
-   "cs": "Zkamenělé ostatky Akkimara, který zemřel před dávnými časy.",
+   "cs": "Zkamenělé ostatky Akkimari, který zemřel před dávnými časy.",
    "en": "The fossilised remains of an Akkimari who died long ago.",
    "status": "draft"
   },
@@ -18171,7 +18171,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmalliancerailgun.item|/shortdescription": {
-   "cs": "Railgunová paže Mecha",
+   "cs": "Railgunová paže mecha",
    "en": "Railgun Mech Arm",
    "status": "draft"
   },
@@ -18181,7 +18181,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmlinerifle.item|/shortdescription": {
-   "cs": "Paže Mecha Linerifle",
+   "cs": "Paže mecha Linerifle",
    "en": "Linerifle Mech Arm",
    "status": "draft"
   },
@@ -18191,7 +18191,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmtrinkrepeater.item|/shortdescription": {
-   "cs": "Laserová opakovací paže Mecha",
+   "cs": "Laserová opakovací paže mecha",
    "en": "Laser Repeater Mech Arm",
    "status": "draft"
   },
@@ -18201,7 +18201,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyaegi.item|/shortdescription": {
-   "cs": "Tělo Mecha Guardian",
+   "cs": "Tělo mecha Guardian",
    "en": "Guardian Mech Body",
    "status": "draft"
   },
@@ -18211,7 +18211,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyaegiproto.item|/shortdescription": {
-   "cs": "Tělo Mecha Guardian-00",
+   "cs": "Tělo mecha Guardian-00",
    "en": "Guardian-00 Mech Body",
    "status": "draft"
   },
@@ -18221,7 +18221,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyakkimari.item|/shortdescription": {
-   "cs": "Tělo Mecha Crusader",
+   "cs": "Tělo mecha Crusader",
    "en": "Crusader Mech Body",
    "status": "draft"
   },
@@ -18231,7 +18231,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyakkimariproto.item|/shortdescription": {
-   "cs": "Tělo Mecha Crusader-00",
+   "cs": "Tělo mecha Crusader-00",
    "en": "Crusader-00 Mech Body",
    "status": "draft"
   },
@@ -18241,7 +18241,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavikan.item|/shortdescription": {
-   "cs": "Tělo Mecha Předvoje",
+   "cs": "Tělo mecha Předvoje",
    "en": "Vanguard Mech Body",
    "status": "draft"
   },
@@ -18251,7 +18251,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavikanproto.item|/shortdescription": {
-   "cs": "Tělo Mecha Předvoje-00",
+   "cs": "Tělo mecha Předvoje-00",
    "en": "Vanguard-00 Mech Body",
    "status": "draft"
   },
@@ -18261,7 +18261,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodytrink.item|/shortdescription": {
-   "cs": "Tělo Mecha MEGA-TRINK",
+   "cs": "Tělo mecha MEGA-TRINK",
    "en": "MEGA-TRINK Mech Body",
    "status": "draft"
   },
@@ -18271,7 +18271,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodytrinkproto.item|/shortdescription": {
-   "cs": "Tělo Mecha MEGA-TRINK-00",
+   "cs": "Tělo mecha MEGA-TRINK-00",
    "en": "MEGA-TRINK-00 Mech Body",
    "status": "draft"
   },
@@ -18281,7 +18281,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosteralliance.item|/shortdescription": {
-   "cs": "Boostery Mecha Guardian",
+   "cs": "Boostery mecha Guardian",
    "en": "Guardian Mech Boosters",
    "status": "draft"
   },
@@ -18291,7 +18291,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosteravikan.item|/shortdescription": {
-   "cs": "Boostery Mecha Předvoje",
+   "cs": "Boostery mecha Předvoje",
    "en": "Vanguard Mech Boosters",
    "status": "draft"
   },
@@ -18301,7 +18301,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsalliance.item|/shortdescription": {
-   "cs": "Nohy Mecha Guardian",
+   "cs": "Nohy mecha Guardian",
    "en": "Guardian Mech Legs",
    "status": "draft"
   },
@@ -18311,7 +18311,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsavikan.item|/shortdescription": {
-   "cs": "Nohy Mecha Předvoje",
+   "cs": "Nohy mecha Předvoje",
    "en": "Vanguard Mech Legs",
    "status": "draft"
   },
@@ -21296,7 +21296,7 @@
    "status": "draft"
   },
   "/monsters/flyers/akkimaristriker/akkimaristriker.monstertype|/description": {
-   "cs": "Maskovací bojový dron ve službách Akkimarů.",
+   "cs": "Maskovací bojový dron ve službách Akkimari.",
    "en": "A stealth combat drone in employ of the Akkimari.",
    "status": "draft"
   },
@@ -21941,7 +21941,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/eo-ambassador.npctype|/scriptConfig/dialog/converse/trink/default/4": {
-   "cs": "Jestli budeš potřebovat informace o obvodu Trink, rád ti pomohu.",
+   "cs": "Jestli budeš potřebovat informace o Trinkijském okruhu, rád ti pomohu.",
    "en": "If you need some information on the Trink Circuit, I'll be happy to help.",
    "status": "draft"
   },
@@ -22796,7 +22796,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/unique/eo-avikanvisitor.npctype|/scriptConfig/dialog/converse/default/droden/0": {
-   "cs": "Droden mi moc k srdci nepřirostli, ale vidět jednoho z vás je po tak dlouhé době na cizím území přesto úleva.",
+   "cs": "Drodeni mi moc k srdci nepřirostli, ale vidět jednoho z vás je po tak dlouhé době na cizím území přesto úleva.",
    "en": "I'm not the biggest fan of the Droden, but seeing one of your kind is still a relief after so long in alien territory.",
    "status": "draft"
   },
@@ -22921,7 +22921,7 @@
    "status": "draft"
   },
   "/npcs/allianceoutpost/unique/eo-trinkambassador.npctype|/scriptConfig/dialog/converse/default/default/0": {
-   "cs": "Vítej ve velvyslanectví obvodu Trink.",
+   "cs": "Vítej ve velvyslanectví Trinkijského okruhu.",
    "en": "Welcome to the embassy of the Trink Circuit.",
    "status": "draft"
   },
@@ -22996,12 +22996,12 @@
    "status": "draft"
   },
   "/npcs/avikan/avikancolonyelder.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Svobodný Droden, co? My máme Droden, ale žádný z nich není skutečná AI.",
+   "cs": "Svobodný Droden, co? My máme Drodeny, ale žádný z nich není skutečná AI.",
    "en": "A free Droden, huh? We have Droden, but none of them are actual AIs.",
    "status": "draft"
   },
   "/npcs/avikan/avikancolonyelder.npctype|/scriptConfig/dialog/converse/avikan/droden/1": {
-   "cs": "Svobodného Droden jsem nikdy neviděl. Ani jsem nevěděl, že je to možné.",
+   "cs": "Svobodného Drodena jsem nikdy neviděl. Ani jsem nevěděl, že je to možné.",
    "en": "I've never seen a free Droden. I wasn't even aware that it was possible.",
    "status": "draft"
   },
@@ -23186,7 +23186,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikancrafter.npctype|/scriptConfig/dialog/converse/avikan/droden/2": {
-   "cs": "Rád bych jednou viděl plány pro vás Droden.",
+   "cs": "Rád bych jednou viděl plány pro vás Drodeny.",
    "en": "I'd love to see the blueprints for you Droden some day.",
    "status": "draft"
   },
@@ -23366,7 +23366,7 @@
    "status": "draft"
   },
   "/npcs/avikan/avikanelder.npctype|/scriptConfig/dialog/converse/avikan/droden/1": {
-   "cs": "Avikanské tábory navštěvuje málo Droden. Tvůj druh se obvykle drží v bunkrech.",
+   "cs": "Avikanské tábory navštěvuje málo Drodenů. Tvůj druh se obvykle drží v bunkrech.",
    "en": "Few Droden visit the Avikan camps. Your kind usually stick to the bunkers.",
    "status": "draft"
   },
@@ -24151,7 +24151,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-avikanastronaut.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Za normálních okolností bych Droden o pomoc nežádal, ale zoufalé časy žádají zoufalá opatření.",
+   "cs": "Za normálních okolností bych Drodena o pomoc nežádal, ale zoufalé časy žádají zoufalá opatření.",
    "en": "I wouldn't normally ask a Droden for help, but desperate times call for desperate measures.",
    "status": "draft"
   },
@@ -24586,7 +24586,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-gunfanatic.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Ne všichni Droden jsou špatní, ale pokud budeš dělat potíže, bez váhání tě zastřelím.",
+   "cs": "Ne všichni Drodeni jsou špatní, ale pokud budeš dělat potíže, bez váhání tě zastřelím.",
    "en": "Not all Droden are bad, but I won't hesitate to shoot you if you cause any trouble.",
    "status": "draft"
   },
@@ -24836,7 +24836,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-retiredsoldier.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Za své služby Předvoji jsem spolupracoval s mnoha Droden. Váš druh je docela v pořádku.",
+   "cs": "Za své služby Předvoji jsem spolupracoval s mnoha Drodeny. Váš druh je docela v pořádku.",
    "en": "I've worked with many Droden during my years of service to the Vanguard. Your kind is quite alright.",
    "status": "draft"
   },
@@ -24896,7 +24896,7 @@
    "status": "draft"
   },
   "/npcs/avikanoutpost/unique/ao-vanguardrecruiter.npctype|/scriptConfig/dialog/converse/avikan/droden/0": {
-   "cs": "Předvoj využívá mnoho Droden, ale žádný se nepřidal z vlastní vůle. Budeš první?",
+   "cs": "Předvoj využívá mnoho Drodenů, ale žádný se nepřidal z vlastní vůle. Budeš první?",
    "en": "The Vanguard uses many Droden, but none have enlisted out of their free will. Will you be the first?",
    "status": "draft"
   },
@@ -28246,7 +28246,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/akkimaristriker/akkimaristrikeraf.object|/description": {
-   "cs": "Na štítku stojí: „Maskovací bojový dron ve službách Akkimarů.“",
+   "cs": "Na štítku stojí: „Maskovací bojový dron ve službách Akkimari.“",
    "en": "The label reads, \"A stealth combat drone in employ of the Akkimari.\"",
    "status": "draft"
   },
@@ -36196,7 +36196,7 @@
    "status": "draft"
   },
   "/objects/akkimari/other/akkimaripettether/akkimaripettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
+   "cs": "Do tohoto zařízení lze vložit zajímací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -40026,7 +40026,7 @@
    "status": "draft"
   },
   "/objects/alliance/crafting/alliancemechassemblystation/alliancemechassemblystation.object|/shortdescription": {
-   "cs": "Montážní stanice Mechů",
+   "cs": "Montážní stanice mechů",
    "en": "Mech Assembly Station",
    "status": "draft"
   },
@@ -40081,7 +40081,7 @@
    "status": "draft"
   },
   "/objects/alliance/crafting/alliancemechcraftingtable/alliancemechcraftingtable.object|/shortdescription": {
-   "cs": "^orange;Výrobní stůl součástí Mechů^white;",
+   "cs": "^orange;Výrobní stůl součástí mechů^white;",
    "en": "^orange;Mech Part Crafting Table^white;",
    "status": "draft"
   },
@@ -44131,7 +44131,7 @@
    "status": "draft"
   },
   "/objects/alliance/decorative/banners/alliancebannertrink/alliancebannertrink.object|/drodenDescription": {
-   "cs": "Zaznamenán cizí znak. Znak identifikován jako ikonografie Trinkského okruhu.",
+   "cs": "Zaznamenán cizí znak. Znak identifikován jako ikonografie Trinkijského okruhu.",
    "en": "Detected alien emblem. Emblem identified as Trink Circuit iconography.",
    "status": "draft"
   },
@@ -52486,7 +52486,7 @@
    "status": "draft"
   },
   "/objects/alliance/other/alliancepettether/alliancepettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
+   "cs": "Do tohoto zařízení lze vložit zajímací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -57896,7 +57896,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanmechassemblystation/avikanmechassemblystation.object|/shortdescription": {
-   "cs": "Montážní stanice Mechů",
+   "cs": "Montážní stanice mechů",
    "en": "Mech Assembly Station",
    "status": "draft"
   },
@@ -57951,7 +57951,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/avikanmechcraftingtable/avikanmechcraftingtable.object|/shortdescription": {
-   "cs": "^orange;Výrobní stůl součástí Mechů^white;",
+   "cs": "^orange;Výrobní stůl součástí mechů^white;",
    "en": "^orange;Mech Part Crafting Table^white;",
    "status": "draft"
   },
@@ -58666,7 +58666,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/drodenframecrafting/drodenframecrafting.object|/upgradeStages/2/itemSpawnParameters/avikanDescription": {
-   "cs": "Z velké části automatická továrna na rámy Droden. Před válkou Droden byly běžné.",
+   "cs": "Z velké části automatická továrna na rámy Droden. Před drodenskou válkou byly běžné.",
    "en": "A largely automated Droden frame factory. These were commonplace before the Droden war.",
    "status": "draft"
   },
@@ -58721,7 +58721,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/drodenframecrafting/drodenframecrafting.object|/upgradeStages/2/itemSpawnParameters/jorgasianDescription": {
-   "cs": "S dostatkem takových továren by se dala snadno postavit armáda Droden.",
+   "cs": "S dostatkem takových továren by se dala snadno postavit armáda Drodenů.",
    "en": "One could easily build an army of Droden using enough of these factories.",
    "status": "draft"
   },
@@ -58746,7 +58746,7 @@
    "status": "draft"
   },
   "/objects/avikan/crafting/drodenframecrafting/drodenframecrafting.object|/upgradeStages/2/itemSpawnParameters/trinkDescription": {
-   "cs": "Účinná továrna na Droden.",
+   "cs": "Účinná továrna na Drodeny.",
    "en": "An efficient Droden factory unit.",
    "status": "draft"
   },
@@ -61636,7 +61636,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanmarketstallmodern/avikanmarketstallmodern.object|/avikanDescription": {
-   "cs": "Ať tenhle stánek vlastní kdokoli, prodává Drahly, Droden a další techniku.",
+   "cs": "Ať tenhle stánek vlastní kdokoli, prodává Drahly, Drodeny a další techniku.",
    "en": "Whoever owns this stall sells Drahls, Droden and other tech.",
    "status": "draft"
   },
@@ -62366,7 +62366,7 @@
    "status": "draft"
   },
   "/objects/avikan/misc/avikanpettether/avikanpettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
+   "cs": "Do tohoto zařízení lze vložit zajímací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -68516,7 +68516,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikandrodenshop/avikandrodenshop.object|/avikanDescription": {
-   "cs": "Ne každý kapitán chce mít na palubě Droden, ale tyto jednotky Legie by se určitě hodily.",
+   "cs": "Ne každý kapitán chce mít na palubě Drodeny, ale tyto jednotky Legie by se určitě hodily.",
    "en": "Not all Captains want to have Droden on their crews, but these Legion units would certainly be useful.",
    "status": "draft"
   },
@@ -68571,7 +68571,7 @@
    "status": "draft"
   },
   "/objects/avikan/outpost/avikandrodenshop/avikandrodenshop.object|/jorgasianDescription": {
-   "cs": "Pár dalších Droden v posádce neuškodí.",
+   "cs": "Pár dalších Drodenů v posádce neuškodí.",
    "en": "A few more Droden on my crew won't hurt.",
    "status": "draft"
   },
@@ -88091,7 +88091,7 @@
    "status": "draft"
   },
   "/objects/mission/wreckedavikanmech/wreckedavikanmech.object|/shortdescription": {
-   "cs": "Zničený avikanský Mech",
+   "cs": "Zničený avikanský mech",
    "en": "Wrecked Avikan Mech",
    "status": "draft"
   },
@@ -103096,7 +103096,7 @@
    "status": "draft"
   },
   "/quests/alliancequests/allianceoutpost/alliancemechparts.questtemplate|/title": {
-   "cs": "^green;Součásti Mechů Aliance",
+   "cs": "^green;Součásti mechů Aliance",
    "en": "^green;Alliance Mech Parts",
    "status": "draft"
   },
@@ -103291,12 +103291,12 @@
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanmechparts.questtemplate|/text": {
-   "cs": "Vidím, že máš vlastní mech! Předvoj vyrobil řadu dílů, které by s ním měly být kompatibilní, a máš štěstí, protože k nim mám plány. Jsou celé tvoje, když mi ^green;najdeš ^orange;zachráněný nano-receptor ^white;někde ^green;ve vesmíru^white;. Jeden potřebuji k opravě svého mechu...",
+   "cs": "Vidím, že máš vlastní mech! Předvoj vyrobil řadu dílů, které by s ním měly být kompatibilní, a máš štěstí, protože k nim mám plány. Jsou celé tvoje, když mi ^green;najdeš ^orange;zachráněný nano-receptor ^white;někde ^green;ve vesmíru^white;. Jeden potřebuji k opravě svého mecha...",
    "en": "I see you have your own mech! The Vanguard has produced a number of parts that should be compatible with it, and luckily for you, I have the blueprints for them. They're all yours, if you can ^green;find me a ^orange;Salvaged Nano Receptable ^white;while you're ^green;out in space^white;. I need one to repair my own mech...",
    "status": "draft"
   },
   "/quests/avikanquests/avikanoutpost/avikanmechparts.questtemplate|/title": {
-   "cs": "^green;Součásti Mechů Předvoje",
+   "cs": "^green;Součásti mechů Předvoje",
    "en": "^green;Vanguard Mech Parts",
    "status": "draft"
   },
@@ -105196,7 +105196,7 @@
    "status": "draft"
   },
   "/species/akkimari.species|/charCreationTooltip/description": {
-   "cs": "Akkimariové jsou zlomený národ a jejich společnost se stále vzpamatovává ze ztráty umělé inteligence, která jim vládla. Mnozí z nich dnes putují galaxií jako šrotaři a lovci odměn a hledají svou umělou inteligenci i bohatství.",
+   "cs": "Akkimari jsou zlomený národ a jejich společnost se stále vzpamatovává ze ztráty umělé inteligence, která jim vládla. Mnozí z nich dnes putují galaxií jako šrotaři a lovci odměn a hledají svou umělou inteligenci i bohatství.",
    "en": "The Akkimari are a broken race, their society still recovering from the loss of the AI that ruled them. Now, many Akkimari roam the galaxy as scavengers and bounty hunters, searching for their AI and riches both.",
    "status": "draft"
   },
@@ -105206,7 +105206,7 @@
    "status": "draft"
   },
   "/species/akkimari.species|/charCreationTooltip/title": {
-   "cs": "Akkimariové",
+   "cs": "Akkimari",
    "en": "Akkimari",
    "status": "draft"
   },

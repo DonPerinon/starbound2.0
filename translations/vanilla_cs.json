@@ -1281,12 +1281,12 @@
    "status": "draft"
   },
   "/codex/floran/floranhistory5.codex|/contentPages/0": {
-   "cs": "Pro lidského vědce, jako jsem já, je každý den mezi Florany fascinujícím zážitkem.\n\nPozoruji už několik měsíců typickou kolonii této rostlinné rasy a učinil jsem nespočet převratných pozorování.\n\nPřevládá názor, že Floran jsou od přírody divocí nebo zlí, ale podle svých zkušeností mohu připustit, že jim prostě chybí pochopení.",
+   "cs": "Pro lidského vědce, jako jsem já, je každý den mezi Florany fascinujícím zážitkem.\n\nPozoruji už několik měsíců typickou kolonii této rostlinné rasy a učinil jsem nespočet převratných pozorování.\n\nPřevládá názor, že Floranové jsou od přírody divocí nebo zlí, ale podle svých zkušeností mohu připustit, že jim prostě chybí pochopení.",
    "en": "For a human scientist like myself, every day among the Floran is a fascinating experience.\n\nI have spent several months now observing a typical colony of the plant-like race and have made countless groundbreaking observations.\n\nThe common opinion is that Floran are inherently savage or evil, but from my experiences I can concede that they merely lack understanding.",
    "status": "draft"
   },
   "/codex/floran/floranhistory5.codex|/contentPages/1": {
-   "cs": "Prostě se nedokážou vcítit do ras z masa a kostí, stejně jako se vy nebo já možná nevcítíme do stébla trávy.\n\nPro Florana hra na lov nikomu neubližuje - alespoň ne na žádné úrovni, kterou by dokázal pochopit.\n\nUvnitř kmene panuje silné pouto - Floran jsou bytosti bez pohlaví a celou osadu pokládají za jednu rodinu.",
+   "cs": "Prostě se nedokážou vcítit do ras z masa a kostí, stejně jako se vy nebo já možná nevcítíme do stébla trávy.\n\nPro Florana hra na lov nikomu neubližuje - alespoň ne na žádné úrovni, kterou by dokázal pochopit.\n\nUvnitř kmene panuje silné pouto - Floranové jsou bytosti bez pohlaví a celou osadu pokládají za jednu rodinu.",
    "en": "They simply cannot empathise with flesh-based races in the same way you or I may not empathise with a blade of grass.\n\nTo the Floran, the game of the hunt doesn't hurt anyone - At least, not on any level that they can comprehend.\n\nThere is a powerful kinship among a tribe - Floran are asexual beings and consider a whole settlement to be a single family unit.",
    "status": "draft"
   },
@@ -2841,7 +2841,7 @@
    "status": "draft"
   },
   "/codex/optionalbosses/bossshockhopper.codex|/description": {
-   "cs": "Reklama na Mech Shockhopper Mk I.",
+   "cs": "Reklama na mech Shockhopper Mk I.",
    "en": "An advert for the Shockhopper Mech Mk I.",
    "status": "draft"
   },
@@ -24951,7 +24951,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/default/default/8": {
-   "cs": "Ke strážcům míru jsem se přidal hlavně kvůli Kapitánovu nadšení. Taková charisma!",
+   "cs": "Ke strážcům míru jsem se přidal hlavně kvůli kapitánovu nadšení. Taková charisma!",
    "en": "I joined up with the Peacekeepers mostly because of the Captain's sheer enthusiasm. Such charisma!",
    "status": "draft"
   },
@@ -25056,7 +25056,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/hylotl/default/3": {
-   "cs": "Jaké to je být Kapitánův oblíbenec, důstojníku <entityname>?",
+   "cs": "Jaké to je být kapitánův oblíbenec, důstojníku <entityname>?",
    "en": "What is it like being the Captain's favourite, Officer <entityname>?",
    "status": "draft"
   },
@@ -25086,7 +25086,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/novakid/default/2": {
-   "cs": "Jmenuju se důstojník <selfname> a jsem tu, abych pomohl Kapitánovi přinést do těchhle končin zákon a pořádek!",
+   "cs": "Jmenuju se důstojník <selfname> a jsem tu, abych pomohl kapitánovi přinést do těchhle končin zákon a pořádek!",
    "en": "Officer <selfname> is the name, an' I'm here to help the Captain bring rule o' law to these parts!",
    "status": "draft"
   },
@@ -25116,7 +25116,7 @@
    "status": "draft"
   },
   "/dialog/peacekeeperconverse.config|/converse/novakid/default/8": {
-   "cs": "Budu k tobě upřímný, důstojníku <entityname>. Přidal jsem se hlavně proto, že Kapitán je pořádně fešný.",
+   "cs": "Budu k tobě upřímný, důstojníku <entityname>. Přidal jsem se hlavně proto, že kapitán je pořádně fešný.",
    "en": "I'm gonna be real honest with you, Officer <entityname>. I joined up mostly because the Captain is mighty handsome.",
    "status": "draft"
   },
@@ -32596,42 +32596,42 @@
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint3.activeitem|/description": {
-   "cs": "Plány jednoduchého dílu mechu.",
+   "cs": "Plány jednoduchého dílu mecha.",
    "en": "A blueprint for a simple mech part.",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint3.activeitem|/shortdescription": {
-   "cs": "Plány jednoduchého Mechu",
+   "cs": "Plány jednoduchého mecha",
    "en": "Simple Mech Blueprint",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint4.activeitem|/description": {
-   "cs": "Plány pokročilého dílu mechu.",
+   "cs": "Plány pokročilého dílu mecha.",
    "en": "A blueprint for an advanced mech part.",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint4.activeitem|/shortdescription": {
-   "cs": "Plány pokročilého Mechu",
+   "cs": "Plány pokročilého mecha",
    "en": "Advanced Mech Blueprint",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint5.activeitem|/description": {
-   "cs": "Plány hi-tech dílu mechu.",
+   "cs": "Plány hi-tech dílu mecha.",
    "en": "A blueprint for a high-tech mech part.",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint5.activeitem|/shortdescription": {
-   "cs": "Plány hi-tech Mechu",
+   "cs": "Plány hi-tech mecha",
    "en": "High-Tech Mech Blueprint",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint6.activeitem|/description": {
-   "cs": "Plány experimentálního hi-tech dílu mechu.",
+   "cs": "Plány experimentálního hi-tech dílu mecha.",
    "en": "A blueprint for an experimental high-tech mech part.",
    "status": "draft"
   },
   "/items/active/randomblueprint/mechblueprint6.activeitem|/shortdescription": {
-   "cs": "Plány experimentálního Mechu",
+   "cs": "Plány experimentálního mecha",
    "en": "Experimental Mech Blueprint",
    "status": "draft"
   },
@@ -39821,7 +39821,7 @@
    "status": "draft"
   },
   "/items/armors/decorative/hats/mechpilot/mechpilot.head|/shortdescription": {
-   "cs": "Helma pilota Mecha",
+   "cs": "Helma pilota mecha",
    "en": "Mech Pilot Helmet",
    "status": "draft"
   },
@@ -44461,7 +44461,7 @@
    "status": "draft"
   },
   "/items/fossils/humanoid/floaranfossil1.item|/completeSetDescriptions/description": {
-   "cs": "Rostlinní Floran mají kosti prostoupené ligninem, díky čemuž vypadají jako dřevo.",
+   "cs": "Rostlinní Floranové mají kosti prostoupené ligninem, díky čemuž vypadají jako dřevo.",
    "en": "The plant based Floran have bones infused with lignin, giving a wood-like appearance.",
    "status": "draft"
   },
@@ -46821,7 +46821,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier2/kiwijuice.consumable|/description": {
-   "cs": "Sladká tropická šťáva z kiwi.",
+   "cs": "Sladký tropický džus z kiwi.",
    "en": "A sweet and tropical juice made of kiwis.",
    "status": "draft"
   },
@@ -47091,7 +47091,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/automatoshake.consumable|/description": {
-   "cs": "Milkshake z automata! Mmm.",
+   "cs": "Koktejl z automata! Mmm.",
    "en": "An automato milkshake! Mmm.",
    "status": "draft"
   },
@@ -47261,7 +47261,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/grapejuice.consumable|/description": {
-   "cs": "Sladká šťáva z hroznů.",
+   "cs": "Sladký džus z hroznů.",
    "en": "A sweet juice made of grapes.",
    "status": "draft"
   },
@@ -47291,7 +47291,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/pineapplejuice.consumable|/description": {
-   "cs": "Sladká, chutná ananasová šťáva.",
+   "cs": "Sladký, chutný ananasový džus.",
    "en": "Sweet, tasty pineapple juice.",
    "status": "draft"
   },
@@ -47361,12 +47361,12 @@
    "status": "draft"
   },
   "/items/generic/food/tier3/thornjuice.consumable|/description": {
-   "cs": "Víc trnů než šťávy.",
+   "cs": "Víc trnů než džusu.",
    "en": "More thorn than juice.",
    "status": "draft"
   },
   "/items/generic/food/tier3/thornjuice.consumable|/shortdescription": {
-   "cs": "Trnová šťáva",
+   "cs": "Trnový džus",
    "en": "Thorn Juice",
    "status": "draft"
   },
@@ -47391,7 +47391,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/alienfruitjuice.consumable|/description": {
-   "cs": "Příjemně sladká šťáva z mimozemského ovoce.",
+   "cs": "Příjemně sladký džus z mimozemského ovoce.",
    "en": "A pleasantly sweet juice made from an alien fruit.",
    "status": "draft"
   },
@@ -47541,7 +47541,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/reefjuice.consumable|/description": {
-   "cs": "Příjemně sladká a slaná šťáva. Osvěžující!",
+   "cs": "Příjemně sladký a slaný džus. Osvěžující!",
    "en": "A pleasantly sweet and salty juice. Refreshing!",
    "status": "draft"
   },
@@ -47561,7 +47561,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier4/reefshake.consumable|/description": {
-   "cs": "Milkshake z útesových lusků! Děti ho milují.",
+   "cs": "Koktejl z útesových lusků! Děti ho milují.",
    "en": "A reefpod milkshake! Kids love it.",
    "status": "draft"
   },
@@ -47851,7 +47851,7 @@
    "status": "draft"
   },
   "/items/generic/food/tier6/ultimatejuice.consumable|/description": {
-   "cs": "Všechno ovoce v jedné šťávě.",
+   "cs": "Všechno ovoce v jednom džusu.",
    "en": "All the fruit, in a juice.",
    "status": "draft"
   },
@@ -48141,32 +48141,32 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmbeamdrill.item|/description": {
-   "cs": "Pokročilá užitková paže Mechu, která vystřeluje rychle pulzující těžební paprsek.",
+   "cs": "Pokročilá užitková paže mecha, která vystřeluje rychle pulzující těžební paprsek.",
    "en": "An advanced utility mech arm that fires a rapidly pulsing mining beam.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmbeamdrill.item|/shortdescription": {
-   "cs": "Paže Mechu: paprskový vrták",
+   "cs": "Paže mecha: paprskový vrták",
    "en": "Beam Drill Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmbeamsniper.item|/description": {
-   "cs": "Zbraň do paže Mechu, vypouští rychle letící paprsky sluneční energie.",
+   "cs": "Zbraň do paže mecha, vypouští rychle letící paprsky sluneční energie.",
    "en": "A mech arm gun that discharge fast-travelling beams of solar energy.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmbeamsniper.item|/shortdescription": {
-   "cs": "Paže Mechu: odstřelovač",
+   "cs": "Paže mecha: odstřelovač",
    "en": "Beam Sniper Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmcannon.item|/description": {
-   "cs": "Paže Mechu vybavená laserovým kanónem.",
+   "cs": "Paže mecha vybavená laserovým kanónem.",
    "en": "A mech arm equipped with a laser cannon.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmcannon.item|/shortdescription": {
-   "cs": "Paže Mechu: kanón",
+   "cs": "Paže mecha: kanón",
    "en": "Cannon Mech Arm",
    "status": "draft"
   },
@@ -48176,27 +48176,27 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmchainsaw.item|/shortdescription": {
-   "cs": "Paže Mechu: Neo motorová pila",
+   "cs": "Paže mecha: Neo motorová pila",
    "en": "Neo Chainsaw Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmclustermine.item|/description": {
-   "cs": "Paže Mechu, která vystřeluje shluk malých dálkově řízených min.",
+   "cs": "Paže mecha, která vystřeluje shluk malých dálkově řízených min.",
    "en": "A mech arm that fires a cluster of small remote mines.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmclustermine.item|/shortdescription": {
-   "cs": "Paže Mechu: kazetové miny",
+   "cs": "Paže mecha: kazetové miny",
    "en": "Cluster Mine Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmdespawn.item|/description": {
-   "cs": "Ladicí paže, která jen odstraní Mech ze hry.",
+   "cs": "Ladicí paže, která jen odstraní mech ze hry.",
    "en": "Debug arm that just despawns the mech.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmdespawn.item|/shortdescription": {
-   "cs": "Paže Mechu: odstranění",
+   "cs": "Paže mecha: odstranění",
    "en": "Despawn Mech Arm",
    "status": "draft"
   },
@@ -48206,7 +48206,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmdrill.item|/shortdescription": {
-   "cs": "Paže Mechu: vrták",
+   "cs": "Paže mecha: vrták",
    "en": "Drill Mech Arm",
    "status": "draft"
   },
@@ -48216,7 +48216,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmdualrifle.item|/shortdescription": {
-   "cs": "Paže Mechu: dvojitá puška",
+   "cs": "Paže mecha: dvojitá puška",
    "en": "Dual Rifle Mech Arm",
    "status": "draft"
   },
@@ -48226,37 +48226,37 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmenergyblade.item|/shortdescription": {
-   "cs": "Paže Mechu: energetická čepel",
+   "cs": "Paže mecha: energetická čepel",
    "en": "Energy Blade Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmenergyrifle.item|/description": {
-   "cs": "Dobře zpracovaná paže Mechu, která střílí paprsky čehosi podobného čisté energii.",
+   "cs": "Dobře zpracovaná paže mecha, která střílí paprsky čehosi podobného čisté energii.",
    "en": "A well made mech arm that fires beams of something akin to pure energy.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmenergyrifle.item|/shortdescription": {
-   "cs": "Paže Mechu: energetická puška",
+   "cs": "Paže mecha: energetická puška",
    "en": "Energy Rifle Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmflakcannon.item|/description": {
-   "cs": "Nejlevnější dostupná zbraň Mechu, paže střílející rozžhavené kovové střepiny.",
+   "cs": "Nejlevnější dostupná zbraň mecha, paže střílející rozžhavené kovové střepiny.",
    "en": "The cheapest available mech weapon, an arm that fires heated metal shards.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmflakcannon.item|/shortdescription": {
-   "cs": "Paže Mechu: flak kanón",
+   "cs": "Paže mecha: flak kanón",
    "en": "Flak Cannon Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmgatling.item|/description": {
-   "cs": "Paže Mechu vybavená těžkým kulometem Gatling.",
+   "cs": "Paže mecha vybavená těžkým kulometem Gatling.",
    "en": "A mech arm equipped with a heavy Gatling gun.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmgatling.item|/shortdescription": {
-   "cs": "Paže Mechu: kulomet Gatling",
+   "cs": "Paže mecha: kulomet Gatling",
    "en": "Gatling Gun Mech Arm",
    "status": "draft"
   },
@@ -48266,37 +48266,37 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmgravitymine.item|/shortdescription": {
-   "cs": "Paže Mechu: gravitační mina",
+   "cs": "Paže mecha: gravitační mina",
    "en": "Gravity Mine Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmguidedmissiles.item|/description": {
-   "cs": "Těžká paže Mechu, která odpaluje trojici řízených střel.",
+   "cs": "Těžká paže mecha, která odpaluje trojici řízených střel.",
    "en": "A heavy mech arm that launches a trio of remote-guided missiles.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmguidedmissiles.item|/shortdescription": {
-   "cs": "Paže Mechu: řízené střely",
+   "cs": "Paže mecha: řízené střely",
    "en": "Guided Missile Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmheatrifle.item|/description": {
-   "cs": "Levná paže Mechu, která pálí náboje z přehřátého olova.",
+   "cs": "Levná paže mecha, která pálí náboje z přehřátého olova.",
    "en": "A cheap mech arm that fires off rounds of superheated lead.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmheatrifle.item|/shortdescription": {
-   "cs": "Paže Mechu: žhavá puška",
+   "cs": "Paže mecha: žhavá puška",
    "en": "Heatrifle Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmhomingmissile.item|/description": {
-   "cs": "Vojenská paže Mechu, která vystřeluje samonaváděcí střelu s palubním naváděním.",
+   "cs": "Vojenská paže mecha, která vystřeluje samonaváděcí střelu s palubním naváděním.",
    "en": "A military mech arm that fires a homing missile with onboard guidance systems.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmhomingmissile.item|/shortdescription": {
-   "cs": "Paže Mechu: naváděná střela",
+   "cs": "Paže mecha: naváděná střela",
    "en": "Homing Missile Mech Arm",
    "status": "draft"
   },
@@ -48306,17 +48306,17 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmmissilerack.item|/shortdescription": {
-   "cs": "Paže Mechu: raketový stojan",
+   "cs": "Paže mecha: raketový stojan",
    "en": "Missile Rack Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmmultidrone.item|/description": {
-   "cs": "Pokročilá paže Mechu, která umí nasadit několik útočných dronů.",
+   "cs": "Pokročilá paže mecha, která umí nasadit několik útočných dronů.",
    "en": "An advanced mech arm that can deploy multiple attack drones.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmmultidrone.item|/shortdescription": {
-   "cs": "Paže Mechu: roj dronů",
+   "cs": "Paže mecha: roj dronů",
    "en": "Swarm Drone Mech Arm",
    "status": "draft"
   },
@@ -48326,17 +48326,17 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmneolaser.item|/shortdescription": {
-   "cs": "Paže Mechu: Neo laser",
+   "cs": "Paže mecha: Neo laser",
    "en": "Neo Laser Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmplasmadrone.item|/description": {
-   "cs": "Paže Mechu, která nasazuje útočný dron s věží.",
+   "cs": "Paže mecha, která nasazuje útočný dron s věží.",
    "en": "A mech arm that at deploys an offensive turret drone.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmplasmadrone.item|/shortdescription": {
-   "cs": "Paže Mechu: plazmový dron",
+   "cs": "Paže mecha: plazmový dron",
    "en": "Plasma Drone Mech Arm",
    "status": "draft"
   },
@@ -48346,27 +48346,27 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmshielddrone.item|/shortdescription": {
-   "cs": "Paže Mechu: štítový dron",
+   "cs": "Paže mecha: štítový dron",
    "en": "Shield Drone Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmsoluskatana.item|/description": {
-   "cs": "Mocná zbraň Mechu vyrobená pro Mech „Swansong“ Asry Nox.",
+   "cs": "Mocná zbraň mecha vyrobená pro mech „Swansong“ Asry Nox.",
    "en": "A powerful mech weapon made for Asra Nox's \"Swansong\" mech.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmsoluskatana.item|/shortdescription": {
-   "cs": "Paže Mechu: Solus katana",
+   "cs": "Paže mecha: Solus katana",
    "en": "Solus Katana Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmspikefist.item|/description": {
-   "cs": "Zbraň Mechu, která vystřeluje pěst s durasteelovými hroty, jež se vrací zpět.",
+   "cs": "Zbraň mecha, která vystřeluje pěst s durasteelovými hroty, jež se vrací zpět.",
    "en": "A mech weapon that fires a self-returning fist tipped with durasteel spikes.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmspikefist.item|/shortdescription": {
-   "cs": "Paže Mechu: hrotová pěst",
+   "cs": "Paže mecha: hrotová pěst",
    "en": "Spikefist Mech Arm",
    "status": "draft"
   },
@@ -48376,7 +48376,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmsplitshot.item|/shortdescription": {
-   "cs": "Paže Mechu: tříšť",
+   "cs": "Paže mecha: tříšť",
    "en": "Split Shot Mech Arm",
    "status": "draft"
   },
@@ -48386,317 +48386,317 @@
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmteslastream.item|/shortdescription": {
-   "cs": "Paže Mechu: Teslův proud",
+   "cs": "Paže mecha: Teslův proud",
    "en": "Tesla Stream Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmtommygun.item|/description": {
-   "cs": "Nikdo neví, odkud tato paže Mechu se samopalem vzala své jméno.",
+   "cs": "Nikdo neví, odkud tato paže mecha se samopalem vzala své jméno.",
    "en": "No-one knows where this submachine gun mech arm gets its name.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmtommygun.item|/shortdescription": {
-   "cs": "Paže Mechu: Tommy Gun",
+   "cs": "Paže mecha: Tommy Gun",
    "en": "Tommy Gun Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmwobbleshot.item|/description": {
-   "cs": "Tahle paže Mechu vystřeluje děsivě kmitající plazmové donuty.",
+   "cs": "Tahle paže mecha vystřeluje děsivě kmitající plazmové donuty.",
    "en": "This mech arm fires eerily oscillating plasma donuts.",
    "status": "draft"
   },
   "/items/generic/mechparts/arm/mecharmwobbleshot.item|/shortdescription": {
-   "cs": "Paže Mechu: Wobbleshot",
+   "cs": "Paže mecha: Wobbleshot",
    "en": "Wobbleshot Mech Arm",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyapex.item|/description": {
-   "cs": "Hi-tech Mech ve stylu Apexů, poháněný odvětraným reaktorem studené fúze.",
+   "cs": "Hi-tech mech ve stylu Apexů, poháněný odvětraným reaktorem studené fúze.",
    "en": "A high tech Apex-styled mech body, powered by a vented cold fusion reactor.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyapex.item|/shortdescription": {
-   "cs": "Tělo Mechu: Dominion",
+   "cs": "Tělo mecha: Dominion",
    "en": "Dominion Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyapexproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným vrchem, navržený pro apexské piloty.",
+   "cs": "Prototyp mecha s otevřeným vrchem, navržený pro apexské piloty.",
    "en": "A prototype open-top mech body, designed for Apex pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyapexproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Dominion-00",
+   "cs": "Tělo mecha: Dominion-00",
    "en": "Dominion-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavian.item|/description": {
-   "cs": "Impozantní tělo Mechu, navržené k obrazu avianského bojovníka.",
+   "cs": "Impozantní tělo mecha, navržené k obrazu avianského bojovníka.",
    "en": "An imposing mech body, designed in the image of an Avian warrior.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavian.item|/shortdescription": {
-   "cs": "Tělo Mechu: Champion",
+   "cs": "Tělo mecha: Champion",
    "en": "Champion Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavianproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným vrchem, navržený pro avianské piloty.",
+   "cs": "Prototyp mecha s otevřeným vrchem, navržený pro avianské piloty.",
    "en": "A prototype open-top mech body, designed for Avian pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyavianproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Champion-00",
+   "cs": "Tělo mecha: Champion-00",
    "en": "Champion-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodybad.item|/description": {
-   "cs": "Poněkud zvláštní tělo Mechu. Jeho původní konstruktér není znám.",
+   "cs": "Poněkud zvláštní tělo mecha. Jeho původní konstruktér není znám.",
    "en": "A somewhat strange mech body. Its original designer is unknown.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodybad.item|/shortdescription": {
-   "cs": "Tělo Mechu: Beat",
+   "cs": "Tělo mecha: Beat",
    "en": "Beat Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodycultist.item|/description": {
-   "cs": "Hrubě zkonstruované tělo Mechu, navržené členy kultu Occasus.",
+   "cs": "Hrubě zkonstruované tělo mecha, navržené členy kultu Occasus.",
    "en": "A crudely engineered mech body, designed by members of the Occasus cult.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodycultist.item|/shortdescription": {
-   "cs": "Tělo Mechu: Occasus",
+   "cs": "Tělo mecha: Occasus",
    "en": "Occasus Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodycultist2.item|/description": {
-   "cs": "Hi-tech tělo Mechu určené vysoce postaveným členům kultu Occasus.",
+   "cs": "Hi-tech tělo mecha určené vysoce postaveným členům kultu Occasus.",
    "en": "A high-tech mech body, designed for high ranking members of the Occasus cult.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodycultist2.item|/shortdescription": {
-   "cs": "Tělo Mechu: Occasus-2",
+   "cs": "Tělo mecha: Occasus-2",
    "en": "Occasus-2 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyexodus.item|/description": {
-   "cs": "Mocné tělo Mechu ovládané sítí syntetické mozkové tkáně.",
+   "cs": "Mocné tělo mecha ovládané sítí syntetické mozkové tkáně.",
    "en": "A powerful mech body operated by a web of synthetic brain tissue.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyexodus.item|/shortdescription": {
-   "cs": "Tělo Mechu: Exodus",
+   "cs": "Tělo mecha: Exodus",
    "en": "Exodus Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyfloran.item|/description": {
-   "cs": "Tělo Mechu hodné Florana, vyrobené z lián a recyklovaných dílů Mechu.",
+   "cs": "Tělo mecha hodné Florana, vyrobené z lián a recyklovaných dílů mecha.",
    "en": "A mech body fit for a Floran, made from vines and recycled mech parts.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyfloran.item|/shortdescription": {
-   "cs": "Tělo Mechu: Golem",
+   "cs": "Tělo mecha: Golem",
    "en": "Golem Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyfloranproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným vrchem, navržený pro floranské piloty.",
+   "cs": "Prototyp mecha s otevřeným vrchem, navržený pro floranské piloty.",
    "en": "A prototype open-top mech body, designed for Floran pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyfloranproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Golem-00",
+   "cs": "Tělo mecha: Golem-00",
    "en": "Golem-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyglitch.item|/description": {
-   "cs": "Mohutné tělo Mechu ve stylu Glitchů, vyrobené z tlustých vrstev pancéřovaného violia.",
+   "cs": "Mohutné tělo mecha ve stylu Glitchů, vyrobené z tlustých vrstev pancéřovaného violia.",
    "en": "A mighty Glitch-styled mech body, made from thick layers of plated violium.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyglitch.item|/shortdescription": {
-   "cs": "Tělo Mechu: Arthuria",
+   "cs": "Tělo mecha: Arthuria",
    "en": "Arthuria Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyglitchproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným vrchem, navržený pro glitchské piloty.",
+   "cs": "Prototyp mecha s otevřeným vrchem, navržený pro glitchské piloty.",
    "en": "A prototype open-top mech body, designed for Glitch pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyglitchproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Arthuria-00",
+   "cs": "Tělo mecha: Arthuria-00",
    "en": "Arthuria-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhero.item|/description": {
-   "cs": "Braň vesmír s tímhle úžasně vyhlížejícím podvozkem Mechu.",
+   "cs": "Braň vesmír s tímhle úžasně vyhlížejícím podvozkem mecha.",
    "en": "Defend the universe with this exciting looking mech chassis.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhero.item|/shortdescription": {
-   "cs": "Tělo Mechu: Hero",
+   "cs": "Tělo mecha: Hero",
    "en": "Hero Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhuman.item|/description": {
-   "cs": "Odolné tělo Mechu, původně navržené korporací Letheia.",
+   "cs": "Odolné tělo mecha, původně navržené korporací Letheia.",
    "en": "A sturdy mech body, originally designed by the Letheia corporation.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhuman.item|/shortdescription": {
-   "cs": "Tělo Mechu: Venturer",
+   "cs": "Tělo mecha: Venturer",
    "en": "Venturer Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhumanproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným vrchem, navržený korporací Letheia.",
+   "cs": "Prototyp mecha s otevřeným vrchem, navržený korporací Letheia.",
    "en": "A prototype open-top mech body, designed by the Letheia Corporation.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhumanproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Venturer-00",
+   "cs": "Tělo mecha: Venturer-00",
    "en": "Venturer-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhylotl.item|/description": {
-   "cs": "Elegantní tělo Mechu ve stylu Hylotlů, včetně trojokého průzkumného systému.",
+   "cs": "Elegantní tělo mecha ve stylu Hylotlů, včetně trojokého průzkumného systému.",
    "en": "A sleek Hylotl-styled mech body, complete with a trinocular scouting system.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhylotl.item|/shortdescription": {
-   "cs": "Tělo Mechu: Kabuto",
+   "cs": "Tělo mecha: Kabuto",
    "en": "Kabuto Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhylotlproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným vrchem, navržený pro hylotlské piloty.",
+   "cs": "Prototyp mecha s otevřeným vrchem, navržený pro hylotlské piloty.",
    "en": "A prototype open-top mech body, designed for Hylotl pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyhylotlproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Kabuto-00",
+   "cs": "Tělo mecha: Kabuto-00",
    "en": "Kabuto-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyiris.item|/description": {
-   "cs": "Tělo Mechu, které chrání kokpit nejmodernějším energetickým polem.",
+   "cs": "Tělo mecha, které chrání kokpit nejmodernějším energetickým polem.",
    "en": "A mech body that uses a cutting-edge energy field to protect the cockpit.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyiris.item|/shortdescription": {
-   "cs": "Tělo Mechu: Cyclops",
+   "cs": "Tělo mecha: Cyclops",
    "en": "Cyclops Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodymilitary.item|/description": {
-   "cs": "Tělo Mechu vyrobené dnes již rozpuštěnou organizací USCM.",
+   "cs": "Tělo mecha vyrobené dnes již rozpuštěnou organizací USCM.",
    "en": "A mech body manufactured by the now-disbanded USCM organisation.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodymilitary.item|/shortdescription": {
-   "cs": "Tělo Mechu: USCM",
+   "cs": "Tělo mecha: USCM",
    "en": "USCM Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyminiknog.item|/description": {
-   "cs": "Tělo Mechu určené vojákům Miniknogu, kteří mají povolení k vesmírným bojům.",
+   "cs": "Tělo mecha určené vojákům Miniknogu, kteří mají povolení k vesmírným bojům.",
    "en": "A mech body made for Miniknog soldiers who are cleared for space combat.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyminiknog.item|/shortdescription": {
-   "cs": "Tělo Mechu: Miniknog",
+   "cs": "Tělo mecha: Miniknog",
    "en": "Miniknog Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodynovakid.item|/description": {
-   "cs": "Jedinečné tělo Mechu ve stylu Novakidů, postavené pro neúnavné a zkušené piloty.",
+   "cs": "Jedinečné tělo mecha ve stylu Novakidů, postavené pro neúnavné a zkušené piloty.",
    "en": "A unique Novakid-styled mech body, built for tireless and skilled pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodynovakid.item|/shortdescription": {
-   "cs": "Tělo Mechu: Marshal",
+   "cs": "Tělo mecha: Marshal",
    "en": "Marshal Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodynovakidproto.item|/description": {
-   "cs": "Prototyp Mechu s otevřeným předkem, navržený pro novakidské piloty.",
+   "cs": "Prototyp mecha s otevřeným předkem, navržený pro novakidské piloty.",
    "en": "A prototype open-front mech body, designed for Novakid pilots.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodynovakidproto.item|/shortdescription": {
-   "cs": "Tělo Mechu: Marshal-00",
+   "cs": "Tělo mecha: Marshal-00",
    "en": "Marshal-00 Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodypeacekeeper.item|/description": {
-   "cs": "Klasické tělo Mechu, které historicky používali agenti pozemských strážců míru.",
+   "cs": "Klasické tělo mecha, které historicky používali agenti pozemských strážců míru.",
    "en": "A classic Mech body historically used by Terrene Peacekeeper agents.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodypeacekeeper.item|/shortdescription": {
-   "cs": "Tělo Mechu: Strážce míru",
+   "cs": "Tělo mecha: Strážce míru",
    "en": "Peacekeeper Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodypenguin.item|/description": {
-   "cs": "Shockhopper MK II, tělo navržené pro modulární součásti Mechu.",
+   "cs": "Shockhopper MK II, tělo navržené pro modulární součásti mecha.",
    "en": "The Shockhopper MK II, a body designed to fit with modular mech components.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodypenguin.item|/shortdescription": {
-   "cs": "Tělo Mechu Shockhopper",
+   "cs": "Tělo mecha Shockhopper",
    "en": "Shockhopper Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodypirate.item|/description": {
-   "cs": "Tělo Mechu používané hlavně piráty a žoldáky, z očividných důvodů.",
+   "cs": "Tělo mecha používané hlavně piráty a žoldáky, z očividných důvodů.",
    "en": "A mech body used primarily by pirates and mercenaries, for obvious reasons.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodypirate.item|/shortdescription": {
-   "cs": "Tělo Mechu: Skulduggery",
+   "cs": "Tělo mecha: Skulduggery",
    "en": "Skulduggery Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyprotector.item|/description": {
-   "cs": "Jemně zkonstruované tělo Mechu pro příslušníky Pozemského Protektorátu.",
+   "cs": "Jemně zkonstruované tělo mecha pro příslušníky Pozemského Protektorátu.",
    "en": "A finely engineered mech body, for use by members of the Terrene Protectorate.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyprotector.item|/shortdescription": {
-   "cs": "Tělo Mechu: Protektorovo",
+   "cs": "Tělo mecha: Protektorovo",
    "en": "Protector's Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyreactor.item|/description": {
-   "cs": "Experimentální tělo Mechu poháněné nestabilním radioaktivním jádrem.",
+   "cs": "Experimentální tělo mecha poháněné nestabilním radioaktivním jádrem.",
    "en": "An experimental mech body powered by an unstable radioactive core.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyreactor.item|/shortdescription": {
-   "cs": "Tělo Mechu: Reactor",
+   "cs": "Tělo mecha: Reactor",
    "en": "Reactor Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyshark.item|/description": {
-   "cs": "Tělo Mechu podle Lilodona. Jeho štěkot není o nic horší než kousnutí.",
+   "cs": "Tělo mecha podle Lilodona. Jeho štěkot není o nic horší než kousnutí.",
    "en": "A mech body based on the Lilodon. Its bark isn't quite worse than its bite.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyshark.item|/shortdescription": {
-   "cs": "Tělo Mechu: Lilotron",
+   "cs": "Tělo mecha: Lilotron",
    "en": "Lilotron Mech Body",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyskull.item|/description": {
-   "cs": "Tělo Mechu určené ke skrývání a infiltraci, s osobitým strašidelným obličejem lebky.",
+   "cs": "Tělo mecha určené ke skrývání a infiltraci, s osobitým strašidelným obličejem lebky.",
    "en": "A mech body made for stealth and infiltration, personalised with a spooky skull face.",
    "status": "draft"
   },
   "/items/generic/mechparts/body/mechbodyskull.item|/shortdescription": {
-   "cs": "Tělo Mechu: Nightwinder",
+   "cs": "Tělo mecha: Nightwinder",
    "en": "Nightwinder Mech Body",
    "status": "draft"
   },
@@ -48706,17 +48706,17 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterastro.item|/shortdescription": {
-   "cs": "Boostery Mechu: Astro",
+   "cs": "Boostery mecha: Astro",
    "en": "Astro Mech Boosters",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboostergallant.item|/description": {
-   "cs": "Sada elegantních boosterů Mechu s komplikovaným obvodovým zapojením pro vysoký výkon.",
+   "cs": "Sada elegantních boosterů mecha s komplikovaným obvodovým zapojením pro vysoký výkon.",
    "en": "A set of slick mech boosters built with intricate circuitry for high performance.",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboostergallant.item|/shortdescription": {
-   "cs": "Boostery Mechu: Gallant",
+   "cs": "Boostery mecha: Gallant",
    "en": "Gallant Mech Boosters",
    "status": "draft"
   },
@@ -48726,7 +48726,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterhammer.item|/shortdescription": {
-   "cs": "Boostery Mechu: Hammer",
+   "cs": "Boostery mecha: Hammer",
    "en": "Hammer Mech Boosters",
    "status": "draft"
   },
@@ -48736,17 +48736,17 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboostersimple.item|/shortdescription": {
-   "cs": "Základní boostery Mechu",
+   "cs": "Základní boostery mecha",
    "en": "Basic Mech Boosters",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboostersleek.item|/description": {
-   "cs": "Velmi elegantní boostery Mechu.",
+   "cs": "Velmi elegantní boostery mecha.",
    "en": "Very sleek mech boosters.",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboostersleek.item|/shortdescription": {
-   "cs": "Elegantní boostery Mechu",
+   "cs": "Elegantní boostery mecha",
    "en": "Sleek Mech Boosters",
    "status": "draft"
   },
@@ -48756,37 +48756,37 @@
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterstalwart.item|/shortdescription": {
-   "cs": "Boostery Mechu: Stalwart",
+   "cs": "Boostery mecha: Stalwart",
    "en": "Stalwart Mech Boosters",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterzed.item|/description": {
-   "cs": "Rychlé boostery Mechu středního dosahu ve tvaru písmene Z.",
+   "cs": "Rychlé boostery mecha středního dosahu ve tvaru písmene Z.",
    "en": "Speedy mid-range mech boosters that are shaped like the letter Z.",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterzed.item|/shortdescription": {
-   "cs": "Boostery Mechu: Zed",
+   "cs": "Boostery mecha: Zed",
    "en": "Zed Mech Boosters",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterzero.item|/description": {
-   "cs": "Sada špičatých, kvalitních boosterů Mechu. Pozor na ty rohy.",
+   "cs": "Sada špičatých, kvalitních boosterů mecha. Pozor na ty rohy.",
    "en": "A set of pointed, high quality mech boosters. Be careful with those corners.",
    "status": "draft"
   },
   "/items/generic/mechparts/booster/mechboosterzero.item|/shortdescription": {
-   "cs": "Boostery Mechu: Zero",
+   "cs": "Boostery mecha: Zero",
    "en": "Zero Mech Boosters",
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornairhorn.item|/description": {
-   "cs": "Nadělej trochu hluku v pohodlí vlastního Mechu.",
+   "cs": "Nadělej trochu hluku v pohodlí vlastního mecha.",
    "en": "Make a little noise from the comfort of your own mech.",
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornairhorn.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Airhorn",
+   "cs": "Houkačka mecha: Airhorn",
    "en": "Airhorn Mech Horn",
    "status": "draft"
   },
@@ -48796,7 +48796,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornbikebell.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Bike Bell",
+   "cs": "Houkačka mecha: Bike Bell",
    "en": "Bike Bell Mech Horn",
    "status": "draft"
   },
@@ -48806,7 +48806,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornbull.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Bull",
+   "cs": "Houkačka mecha: Bull",
    "en": "Bull Mech Horn",
    "status": "draft"
   },
@@ -48816,7 +48816,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhorncharge.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Charge",
+   "cs": "Houkačka mecha: Charge",
    "en": "Charge Mech Horn",
    "status": "draft"
   },
@@ -48826,7 +48826,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornclownhorn.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Clown",
+   "cs": "Houkačka mecha: Clown",
    "en": "Clown Mech Horn",
    "status": "draft"
   },
@@ -48836,7 +48836,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornfoghorn.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Foghorn",
+   "cs": "Houkačka mecha: Foghorn",
    "en": "Foghorn Mech Horn",
    "status": "draft"
   },
@@ -48846,17 +48846,17 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornlacucha.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Melody",
+   "cs": "Houkačka mecha: Melody",
    "en": "Melody Mech Horn",
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornrobotvoice.item|/description": {
-   "cs": "Dej svému Mechu burácivý hlas, který zastraší nepřátele.",
+   "cs": "Dej svému mechovi burácivý hlas, který zastraší nepřátele.",
    "en": "Give your mech a booming voice to intimidate your foes.",
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornrobotvoice.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Robot Voice",
+   "cs": "Houkačka mecha: Robot Voice",
    "en": "Robot Voice Mech Horn",
    "status": "draft"
   },
@@ -48866,7 +48866,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornrubberduck.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Rubber Duck",
+   "cs": "Houkačka mecha: Rubber Duck",
    "en": "Rubber Duck Mech Horn",
    "status": "draft"
   },
@@ -48876,7 +48876,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornsportshorn.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Sports",
+   "cs": "Houkačka mecha: Sports",
    "en": "Sports Mech Horn",
    "status": "draft"
   },
@@ -48886,7 +48886,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhornsteamwhistle.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Steam Whistle",
+   "cs": "Houkačka mecha: Steam Whistle",
    "en": "Steam Whistle Mech Horn",
    "status": "draft"
   },
@@ -48896,7 +48896,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhorntoy.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Toy",
+   "cs": "Houkačka mecha: Toy",
    "en": "Toy Mech Horn",
    "status": "draft"
   },
@@ -48906,7 +48906,7 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhorntrain.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Train Whistle",
+   "cs": "Houkačka mecha: Train Whistle",
    "en": "Train Whistle Mech Horn",
    "status": "draft"
   },
@@ -48916,57 +48916,57 @@
    "status": "draft"
   },
   "/items/generic/mechparts/horn/mechhorntruck.item|/shortdescription": {
-   "cs": "Houkačka Mechu: Truck",
+   "cs": "Houkačka mecha: Truck",
    "en": "Truck Mech Horn",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsarc.item|/description": {
-   "cs": "Drápovité nohy Mechu, navržené jako aerodynamické pro rychlost.",
+   "cs": "Drápovité nohy mecha, navržené jako aerodynamické pro rychlost.",
    "en": "Claw-like mech legs, designed to be streamlined for speed.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsarc.item|/shortdescription": {
-   "cs": "Nohy Mechu: Arc",
+   "cs": "Nohy mecha: Arc",
    "en": "Arc Mech Legs",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegshermes.item|/description": {
-   "cs": "Jemně vypracované nohy Mechu, které zajišťují nejrychlejší možný pohyb po zemi.",
+   "cs": "Jemně vypracované nohy mecha, které zajišťují nejrychlejší možný pohyb po zemi.",
    "en": "Finely crafted mech legs that provide the fastest possible ground movement.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegshermes.item|/shortdescription": {
-   "cs": "Nohy Mechu: Hermes",
+   "cs": "Nohy mecha: Hermes",
    "en": "Hermes Mech Legs",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegshopper.item|/description": {
-   "cs": "Nohy Mechu střední kvality určené ke skákání.",
+   "cs": "Nohy mecha střední kvality určené ke skákání.",
    "en": "A mid-quality set of mech legs designed for jumping.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegshopper.item|/shortdescription": {
-   "cs": "Nohy Mechu: Hopper",
+   "cs": "Nohy mecha: Hopper",
    "en": "Hopper Mech Legs",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsintrepid.item|/description": {
-   "cs": "Odolné nohy Mechu, které vyvažují rychlost a výkon trysek.",
+   "cs": "Odolné nohy mecha, které vyvažují rychlost a výkon trysek.",
    "en": "Heavy duty mech legs that balance speed and thruster power.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsintrepid.item|/shortdescription": {
-   "cs": "Nohy Mechu: Intrepid",
+   "cs": "Nohy mecha: Intrepid",
    "en": "Intrepid Mech Legs",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsronin.item|/description": {
-   "cs": "Kvalitní nohy Mechu navržené pro maximální výšku skoku.",
+   "cs": "Kvalitní nohy mecha navržené pro maximální výšku skoku.",
    "en": "A high quality set of mech legs designed for maximum jump height.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegsronin.item|/shortdescription": {
-   "cs": "Nohy Mechu: Ronin",
+   "cs": "Nohy mecha: Ronin",
    "en": "Ronin Mech Legs",
    "status": "draft"
   },
@@ -48976,27 +48976,27 @@
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegssimple.item|/shortdescription": {
-   "cs": "Základní nohy Mechu",
+   "cs": "Základní nohy mecha",
    "en": "Basic Mech Legs",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegssleek.item|/description": {
-   "cs": "Elegantní nohy Mechu, které spojují kompozitní ponožky s titanovými sandály.",
+   "cs": "Elegantní nohy mecha, které spojují kompozitní ponožky s titanovými sandály.",
    "en": "Sleek mech legs that pair composite socks with titanium sandals.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegssleek.item|/shortdescription": {
-   "cs": "Elegantní nohy Mechu",
+   "cs": "Elegantní nohy mecha",
    "en": "Sleek Mech Legs",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegstwinjet.item|/description": {
-   "cs": "Nohy Mechu s navíc tryskovým boosterem pro vyvážený výkon.",
+   "cs": "Nohy mecha s navíc tryskovým boosterem pro vyvážený výkon.",
    "en": "Mech legs that have an extra jet booster for balanced performance.",
    "status": "draft"
   },
   "/items/generic/mechparts/legs/mechlegstwinjet.item|/shortdescription": {
-   "cs": "Nohy Mechu: Twinjet",
+   "cs": "Nohy mecha: Twinjet",
    "en": "Twinjet Mech Legs",
    "status": "draft"
   },
@@ -49831,7 +49831,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagearm.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě paží Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě paží mecha.",
    "en": "This component could be useful for crafting mech arms.",
    "status": "draft"
   },
@@ -49841,7 +49841,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagebody.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě těl Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě těl mecha.",
    "en": "This component could be useful for crafting mech bodies.",
    "status": "draft"
   },
@@ -49851,7 +49851,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagebooster.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě boosterů Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě boosterů mecha.",
    "en": "This component could be useful for crafting mech boosters.",
    "status": "draft"
   },
@@ -49861,7 +49861,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagelegs.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě nohou Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě nohou mecha.",
    "en": "This component could be useful for crafting mech legs.",
    "status": "draft"
   },
@@ -49871,7 +49871,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagetier4.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě jednoduchých dílů Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě jednoduchých dílů mecha.",
    "en": "This component could be useful for crafting simple mech parts.",
    "status": "draft"
   },
@@ -49881,7 +49881,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagetier5.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě pokročilých dílů Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě pokročilých dílů mecha.",
    "en": "This component could be useful for crafting advanced mech parts.",
    "status": "draft"
   },
@@ -49891,7 +49891,7 @@
    "status": "draft"
   },
   "/items/generic/salvage/salvagetier6.item|/description": {
-   "cs": "Tahle součást by se mohla hodit při výrobě hi-tech dílů Mechu.",
+   "cs": "Tahle součást by se mohla hodit při výrobě hi-tech dílů mecha.",
    "en": "This component could be useful for crafting high-tech mech parts.",
    "status": "draft"
   },
@@ -71871,7 +71871,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/shockhoppermki/shockhoppermkiAF.object|/description": {
-   "cs": "Štítek říká: „Experimentální tučňáčí Mech s plamenometem v jedné paži a pneumatickou pěstí ve druhé.“",
+   "cs": "Štítek říká: „Experimentální tučňáčí mech s plamenometem v jedné paži a pneumatickou pěstí ve druhé.“",
    "en": "The label reads, \"An experimental Penguin mech, wielding a flamethrower arm and a pneumatic fist.\"",
    "status": "draft"
   },
@@ -71961,7 +71961,7 @@
    "status": "draft"
   },
   "/objects/actionfigure/swansong/swansongaf.object|/description": {
-   "cs": "Štítek říká: „Experimentální oblek Mech, který sestrojila a pilotovala Asra Nox.“",
+   "cs": "Štítek říká: „Experimentální oblek mech, který sestrojila a pilotovala Asra Nox.“",
    "en": "The label reads, \"An experimental mech suit, built and piloted by Asra Nox.\"",
    "status": "draft"
   },
@@ -113121,17 +113121,17 @@
    "status": "draft"
   },
   "/objects/crafting/capturestation/capturestation.object|/apexDescription": {
-   "cs": "Tady mohu vyrábět odchytové kapsle.",
+   "cs": "Tady mohu vyrábět zajímací moduly.",
    "en": "I can craft capture pods here.",
    "status": "draft"
   },
   "/objects/crafting/capturestation/capturestation.object|/avianDescription": {
-   "cs": "Díky tomu budu moci vyrábět odchytové kapsle.",
+   "cs": "Díky tomu budu moci vyrábět zajímací moduly.",
    "en": "This will allow me to craft capture pods.",
    "status": "draft"
   },
   "/objects/crafting/capturestation/capturestation.object|/description": {
-   "cs": "Slouží k výrobě odchytových kapslí, léčebných stanic a dalších předmětů pro mazlíčky.",
+   "cs": "Slouží k výrobě zajímacích modulů, léčebných stanic a dalších předmětů pro mazlíčky.",
    "en": "Used to produce capture pods, healing stations and other pet related items.",
    "status": "draft"
   },
@@ -113141,7 +113141,7 @@
    "status": "draft"
   },
   "/objects/crafting/capturestation/capturestation.object|/glitchDescription": {
-   "cs": "Nadšeně. Díky tomu mohu vyrábět odchytové kapsle!",
+   "cs": "Nadšeně. Díky tomu mohu vyrábět zajímací moduly!",
    "en": "Excited. With this, I can craft capture pods!",
    "status": "draft"
   },
@@ -113166,7 +113166,7 @@
    "status": "draft"
   },
   "/objects/crafting/capturestation/capturestation.object|/novakidDescription": {
-   "cs": "Krotit divoké bestie bude s odchytovými kapslemi hračka.",
+   "cs": "Krotit divoké bestie bude se zajímacími moduly hračka.",
    "en": "Tamin' wild beasts will be child's play with capture pods.",
    "status": "draft"
   },
@@ -113381,7 +113381,7 @@
    "status": "draft"
   },
   "/objects/crafting/mechcraftingtable/mechcraftingtable.object|/shortdescription": {
-   "cs": "^orange;Výrobní stůl součástí Mechů^white;",
+   "cs": "^orange;Výrobní stůl součástí mechů^white;",
    "en": "^orange;Mech Part Crafting Table^white;",
    "status": "draft"
   },
@@ -128531,7 +128531,7 @@
    "status": "draft"
   },
   "/objects/generic/mechassemblystation/mechassemblystation.object|/shortdescription": {
-   "cs": "Montážní stanice Mechů",
+   "cs": "Montážní stanice mechů",
    "en": "Mech Assembly Station",
    "status": "draft"
   },
@@ -134891,7 +134891,7 @@
    "status": "draft"
   },
   "/objects/glitch/juicekeg/juicekeg.object|/apexDescription": {
-   "cs": "Soudek, který voní sladkou šťávou.",
+   "cs": "Soudek, který voní sladkým džusem.",
    "en": "A keg that smells of sweet juice.",
    "status": "draft"
   },
@@ -134911,12 +134911,12 @@
    "status": "draft"
   },
   "/objects/glitch/juicekeg/juicekeg.object|/glitchDescription": {
-   "cs": "Potěšeně. Soudky se šťávou vždycky znamenají, že se chystá veselí.",
+   "cs": "Potěšeně. Soudky s džusem vždycky znamenají, že se chystá veselí.",
    "en": "Delighted. Juice kegs always mean merriment is ahead.",
    "status": "draft"
   },
   "/objects/glitch/juicekeg/juicekeg.object|/humanDescription": {
-   "cs": "Soudek. Je plný šťávy.",
+   "cs": "Soudek. Je plný džusu.",
    "en": "A keg. It's full of juice.",
    "status": "draft"
   },
@@ -134926,7 +134926,7 @@
    "status": "draft"
   },
   "/objects/glitch/juicekeg/juicekeg.object|/novakidDescription": {
-   "cs": "Uvnitř je chutná šťáva.",
+   "cs": "Uvnitř je chutný džus.",
    "en": "Tasty juice is inside.",
    "status": "draft"
   },
@@ -155741,7 +155741,7 @@
    "status": "draft"
   },
   "/objects/mission/mechplatform/mechplatform.object|/shortdescription": {
-   "cs": "Plošina Mecha",
+   "cs": "Plošina mecha",
    "en": "Mech Platform",
    "status": "draft"
   },
@@ -162941,7 +162941,7 @@
    "status": "draft"
   },
   "/objects/outpost/mechsign/mechsign.object|/shortdescription": {
-   "cs": "Cedule Mecha",
+   "cs": "Cedule mecha",
    "en": "Mech Sign",
    "status": "draft"
   },
@@ -166021,12 +166021,12 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/apexDescription": {
-   "cs": "Tady si můžu koupit tech konzole.",
+   "cs": "Tady si můžu koupit konzole techů.",
    "en": "I can buy tech consoles here.",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/avianDescription": {
-   "cs": "Tady si můžu koupit tech konzoli.",
+   "cs": "Tady si můžu koupit konzoli techů.",
    "en": "I can buy a tech console here.",
    "status": "draft"
   },
@@ -166036,27 +166036,27 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/floranDescription": {
-   "cs": "Tenhle stroj sssprodává užitečné tech konzole.",
+   "cs": "Tenhle stroj sssprodává užitečné konzole techů.",
    "en": "This machine ssells useful tech consoles.",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/glitchDescription": {
-   "cs": "Potěšeně. Z tohoto stroje se dají koupit tech konzole.",
+   "cs": "Potěšeně. Z tohoto stroje se dají koupit konzole techů.",
    "en": "Pleased. Tech consoles can be purchased from this machine.",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/humanDescription": {
-   "cs": "Tech konzole, která prodává tech konzole.",
+   "cs": "Konzole techů, která prodává konzole techů.",
    "en": "A tech console that sells tech consoles.",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/hylotlDescription": {
-   "cs": "Takový obchod, prodává tech konzole. Velmi užitečné udělátko.",
+   "cs": "Takový obchod, prodává konzole techů. Velmi užitečné udělátko.",
    "en": "A shop of sorts, it sells tech consoles. Very useful gadgets.",
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
-   "cs": " ^#b9b5b2;Prodává tech konzole",
+   "cs": " ^#b9b5b2;Prodává konzole techů",
    "en": " ^#b9b5b2;Sells Tech Consoles",
    "status": "draft"
   },
@@ -166066,7 +166066,7 @@
    "status": "draft"
   },
   "/objects/outpost/techlab/techlabconsole1.object|/novakidDescription": {
-   "cs": "Tady si můžu koupit tech konzoli.",
+   "cs": "Tady si můžu koupit konzoli techů.",
    "en": "I can buy me a tech console here.",
    "status": "draft"
   },
@@ -167586,12 +167586,12 @@
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundmechbay.object|/description": {
-   "cs": "Pozadí dílu hangáru Mechů",
+   "cs": "Pozadí dílu hangáru mechů",
    "en": "Mech bay piece background",
    "status": "draft"
   },
   "/objects/playerstation/backgrounds/stationbackgroundmechbay.object|/shortdescription": {
-   "cs": "Pozadí dílu hangáru Mechů",
+   "cs": "Pozadí dílu hangáru mechů",
    "en": "Mech bay piece background",
    "status": "draft"
   },
@@ -180331,7 +180331,7 @@
    "status": "draft"
   },
   "/objects/spawner/pettether/pettether.object|/description": {
-   "cs": "Do tohoto zařízení lze vložit chytací modul, který pak připoutá mazlíčka v jeho dosahu.",
+   "cs": "Do tohoto zařízení lze vložit zajímací modul, který pak připoutá mazlíčka v jeho dosahu.",
    "en": "A creature capture pod can be placed into this device, tethering the pet within its radius.",
    "status": "draft"
   },
@@ -197421,7 +197421,7 @@
    "status": "draft"
   },
   "/species/floran.species|/charCreationTooltip/description": {
-   "cs": "Nenech se zmást jejich mírumilovným vzhledem! Florani jsou po celém vesmíru známí jako agresivní masožraví lovci. Sami nejsou příliš vynalézaví, ale rádi kradou technologie těm, které napadli, a upravují je.",
+   "cs": "Nenech se zmást jejich mírumilovným vzhledem! Floranové jsou po celém vesmíru známí jako agresivní masožraví lovci. Sami nejsou příliš vynalézaví, ale rádi kradou technologie těm, které napadli, a upravují je.",
    "en": "Don't be fooled by their peaceful appearance! Florans are known throughout the universe to be aggressive, carnivorous hunters. Not particularly inventive on their own, they're fond of stealing and adapting technology from people they've attacked.",
    "status": "draft"
   },

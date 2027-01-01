@@ -6,7 +6,9 @@ Rozhodnuté pojmy sa presúvajú do `glossary_cs.md` (sekcia „Dohodnuté pojmy
 
 ## Návrhy odpovedí (2027-01-01)
 
-Pripravené na potvrdenie, nič z toho ešte nie je rozhodnuté ani aplikované v tabuľkách.
+Skupina „Bezpečné prijať“ je schválená a aplikovaná 2027-01-01 (pri každej položke riadok
+„Rozhodnuté 2027-01-01“, okrem #59, ktorá je aj v skupine „Treba pozrieť v hre“). Skupiny
+„Vkus“ a „Treba pozrieť v hre“ ostávajú otvorené.
 Počty sú z `fu_cs.json`, `vanilla_cs.json`, `arcana_cs.json` a `elithian_cs.json` po korektúre
 dávky 5 (Python, regex nad poľom `cs`, filtrované podľa `en`); „dotkne sa ~N“ = približný počet
 položiek tabuliek, ktoré by sa pri prijatí zmenili. Česká gramatika je posúdená z noriem
@@ -128,21 +130,21 @@ Písmenové položky (A–C, U1–U5) sú voľby z tabuliek bez čísla.
 
 ### Rozpory medzi glosárom a tabuľkami
 
-1. **Display → vitrína** (glosár), ale obrazovky sú „displej“ (101 položiek); chýba rozlíšenie obrazovka / vitrína.
+1. **Display → vitrína** (glosár), ale obrazovky sú „displej“ (101 položiek); chýba rozlíšenie obrazovka / vitrína. **Vyriešené 2027-01-01** (#10, glosár).
 2. **Názvy techov „beze změny“** (T2, T1 pri Blink, Screw Attack), ale 137 zo 179 názvov techov je preložených (Power Jump → Silný skok…).
-3. **Set → sada**, ale 436 položiek má „Bonusy setu“.
-4. **Kirhos, Kirhosi, Peglaci, Mantizi, Xi „bez adjektiva“**, ale tabuľky používajú mantizijský (28), peglacký (9), x'ianský.
-5. **X'ian** je v zozname rás, ale EN aj tabuľky používajú ako podstatné meno X'i (126 výskytov); X'ian je v EN prídavné meno.
-6. **Mech → Mech** (veľké M) proti pravidlu malých písmen pri bežných podstatných menách; 274 položiek má „Mech“ uprostred vety a 216 genitív „mechu“ (= machu).
-7. **Jar → sklenice**, ale ~190 položiek s hlinenými nádobami a urnami má „nádoba“ (vecne správne).
+3. **Set → sada**, ale 436 položiek má „Bonusy setu“. **Vyriešené 2027-01-01** (#29, glosár).
+4. **Kirhos, Kirhosi, Peglaci, Mantizi, Xi „bez adjektiva“**, ale tabuľky používajú mantizijský (28), peglacký (9), x'ianský. **Vyriešené 2027-01-01** (#15, #38, #49, #62, glosár).
+5. **X'ian** je v zozname rás, ale EN aj tabuľky používajú ako podstatné meno X'i (126 výskytov); X'ian je v EN prídavné meno. **Vyriešené 2027-01-01** (#15, glosár).
+6. **Mech → Mech** (veľké M) proti pravidlu malých písmen pri bežných podstatných menách; 274 položiek má „Mech“ uprostred vety a 216 genitív „mechu“ (= machu). **Vyriešené 2027-01-01** (#41, glosár).
+7. **Jar → sklenice**, ale ~190 položiek s hlinenými nádobami a urnami má „nádoba“ (vecne správne). **Vyriešené 2027-01-01** (#48, glosár).
 8. **Glitch prefix „vždy příslovce“**, ale pri Observation / Statement / Analysis prevažujú podstatné mená (381 : 225); navyše Identify aj Statement dávajú rovnaké „Věcně.“.
-9. **Lab → laboratoř**, ale 5 titulkov „Zápisky z labu“.
-10. **Pod → modul**, ale 5 položiek „odchytová kapsle“ (capture pod).
+9. **Lab → laboratoř**, ale 5 titulkov „Zápisky z labu“. **Vyriešené 2027-01-01** (#5, glosár).
+10. **Pod → modul**, ale 5 položiek „odchytová kapsle“ (capture pod). **Vyriešené 2027-01-01** (#47, glosár).
 11. **Armor → zbroj (ne brnění)**, ale 9 položiek „brnění“ (hlavne dialógy).
 12. **Alien → mimozemšťan (ne vetřelec)**, ale 9 položiek „vetřelec“ (8 Elithian).
-13. **Tech → tech (ne technika)**, ale „Technická stanice“ (~73), „technologická stanice“ (3), „Technický tablet“ (4), „Tech konzole“ (12).
-14. **Seeker (Arcana) → Hledač** sa zhoduje slovom so Skathskou kastou Hledači (#51); nie chyba, ale chýba poznámka.
-15. **Dark → temný** bez rozlíšenia farby; 136 položiek správne používa „tmavý“ pre odtieň.
+13. **Tech → tech (ne technika)**, ale „Technická stanice“ (~73), „technologická stanice“ (3), „Technický tablet“ (4), „Tech konzole“ (12). **Čiastočne 2027-01-01:** tablet a konzole opravené (#42), „Technická stanice“ čaká na #65.
+14. **Seeker (Arcana) → Hledač** sa zhoduje slovom so Skathskou kastou Hledači (#51); nie chyba, ale chýba poznámka. **Vyriešené 2027-01-01** (#51, glosár).
+15. **Dark → temný** bez rozlíšenia farby; 136 položiek správne používa „tmavý“ pre odtieň. **Vyriešené 2027-01-01** (#69, glosár).
 
 ## Názvy a pojmy
 
@@ -173,28 +175,47 @@ Písmenové položky (A–C, U1–U5) sú voľby z tabuliek bez čísla.
 | 19 | S.A.I.L. rod | mix ženského a mužského rodu | vyber jeden: **mužský** (lodní systém) / ženský |
 
 - #1 **Návrh (2027-01-01):** tlačidlo „Prosytit“, titulok okna „Infuzní stanice“ (ako názov objektu) — „infused“ je v 47 textoch „prosycený“, „nasytit“ znamená nakŕmiť; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 2 texty.
 - #2 **Návrh (2027-01-01):** Avikanskí Watchers ostávajú „Hlídači“ (52 textov Elithian, jednotné); FU objekt Watcher je „Pozorovatel“ (6 textov), opraviť 2 popisy vodičov s „Hlídače“ — sú to dve rôzne veci; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 2 texty. FU objekt Watcher = „Pozorovatel“, Avikani ostávajú „Hlídači“; glosár.
 - #3 **Návrh (2027-01-01):** magidřevo (magidřevěný) — 38 textov ho už má, anglické „Magiwood“ iba 7; dotkne sa ~7 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 7 textov.
 - #4 **Návrh (2027-01-01):** nechať galvasteel — všetkých 15 textov jednotne, rovnaký vzor ako durasteel / plasteel v glosári; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #5 **Návrh (2027-01-01):** Laboratorní zápisky N — glosár Lab = laboratoř, ostatné „lab notes“ už sú „laboratorní poznámky“; dotkne sa ~5 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 5 textov.
 - #6 **Návrh (2027-01-01):** Vnímající sliz / Vnímající úl — „vnímající bytost“ je ustálený sci-fi preklad „sentient“ (11 textov), „myslící“ je v 5; vkus, „Myslící“ znie v titulku dobre; dotkne sa ~2 textov.
 - #7 **Návrh (2027-01-01):** nechať „plémě“, ale malým („mimo své úlové plémě“) — „líheň“ je miesto (hatchery), nie príbuzní; nie je to vlastné meno; dotkne sa ~1 textu.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #8 **Návrh (2027-01-01):** nechať „Zámecký …“ pre nábytok Arcana (40 textov, „zámecký nábytek“ je ustálené) a „sídlo“ vo voľnom texte (6) — „sídelní“ ako prídavné meno nefunguje; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #9 **Návrh (2027-01-01):** Trinkijský okruh (nie „Okruh Trink“) — prídavné meno „trinkijský“ je v 300+ textoch a Okruh ho má už v 5; opraviť „obvod Trink“ (2) a „Trinkský okruh“ (1), lámaná reč Akkimari „Okruhu-Trink“ ostáva; dotkne sa ~3 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 3 texty.
 - #10 **Návrh (2027-01-01):** nechať „displej“ pre obrazovky (101 textov), „vitrína“ pre výstavné skrinky (148); doplniť rozlíšenie do glosára; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #11 **Návrh (2027-01-01):** nechať Esence / Pixely — jednotné v 115 / 354 textoch; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #12 **Návrh (2027-01-01):** azurový — štandardný český názov farby cyan (CMYK „azurová“), už v 8 z 11 textov; dotkne sa ~3 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 3 texty.
 - #13 **Návrh (2027-01-01):** nechať „Capturenaut“ ako názov sady (7 názvov dielov; glosár: vlastné mená bez zmeny; „Lovec“ by sa plietol s bonusom „Lovec tvorů“), opraviť 1 „Zajímač“ v kódexe; dotkne sa ~1 textu.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #14 **Návrh (2027-01-01):** oživovací komora — respawn posádky je „vzkřísit / vzkříšení“ (20 textov), „regenerační“ evokuje liečenie; vkus; dotkne sa ~1 textu.
 - #15 **Návrh (2027-01-01):** podstatné meno „X'i“ nesklonné (126 výskytov, ako Avali), prídavné meno „x'ianský“ malým (ako apexský); v názvoch predmetov ostáva „… X'ian“ za podstatným menom — EN používa X'i ako podstatné a X'ian ako prídavné meno, preto nie pôvodný návrh „X'ian“; dotkne sa ~31 textov (X'ianů, X'iany, X'ianům, X'ianové, x'iánský).
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 32 textov. „X'ianů / X'iany / X'ianům / X'ianové“ → „X'i“, „x'iánský / X'ianský“ vo vete → „x'ianský“, tech „Radbulb X'ianů“ → „Radbulb X'ian“ (vzor názvu predmetu); glosár.
 - #16 **Návrh (2027-01-01):** Akkimari nesklonné (259 : 4); Glitch a Droden skloňovať ako Apex / Hylotl — Glitch je už skloňovaný vo ~400 textoch (Glitchové 176, Glitchů 76), Droden má 21 skloňovaných tvarov a 35 „drodenský“; končí na spoluhlásku, nesklonné tvary („všichni Droden jsou“) pôsobia ako chyba; dotkne sa ~10 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 23 textov. 7 textov Akkimari (Akkimarů, Akkimarům, Akkimariové… → Akkimari), 16 textov Droden v množnom čísle a v páde (Drodeni, Drodenů, Drodeny, Drodena; „Před válkou Droden“ → „Před drodenskou válkou“ podľa EN); oslovenie „…, Droden“ a názvy „… Droden“ ostávajú; glosár.
 - #17 **Návrh (2027-01-01):** Floranové (146 textov) mimo reči Floranov; opraviť „Rostlinní Floran mají“ a „Florani“ v popise rasy; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty. aj 2 vety v kódexe floranhistory5 (rozpráva človek, nie Floran); glosár.
 - #18 **Návrh (2027-01-01):** kapitán malým uprostred vety (265 : 2); aj 2 výnimky (kapitán strážcov míru) sú titul, nie vlastné meno; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty. 4 repliky strážcov mieru (Kapitánovu, Kapitánův, Kapitánovi, Kapitán); glosár.
 - #19 **Návrh (2027-01-01):** ženský rod — S.A.I.L. je „umělá inteligence“ a jeho vlastné vety už sú v ženskom rode („Obešla jsem“, „slyšela“); rodové zmienky sú zriedkavé (~2 ženské, ~2 mužské: „Tvůj SAIL“, „svého SAIL“); vkus; dotkne sa ~4 textov, plus skontrolovať ručný `mod_fu_cs/sb2_fu_cs_strings/ui.config`.
 - #25 **Návrh (2027-01-01):** Okraj — už v 102 textoch, „Rim“ iba v 5 názvoch; tie prepísať ako existujúci „Panel z Okraje“ („Schránka z Okraje“, „Bojový oblek z Okraje“); dotkne sa ~5 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 9 textov. „… Rim“ → „… z Okraje“ / „obyvatele Okraje“; v zozname ingrediencií tooltipu receptu (wrapWidth 66) sa 5 z nich zalomí na 3 riadky — to je známy problém U4 (šablóna tooltipu), hlavné zoznamy (116 px) sa zmestia; glosár.
 - #26 **Návrh (2027-01-01):** všetky názvy techov preložiť — 137 zo 179 už je po česky a anglické zvyšky sa bijú so súrodencami (Wall Jump vs Skok ze zdi II); zjednotiť aj duplicity Čtyřskok / Čtyřnásobný skok a Mikrokoule / Mikrosféra; upraviť glosár (T1, T2); vkus, dĺžku pozrieť v konzole techov; dotkne sa ~90 textov (84 s anglickým názvom vrátane zmienok v popisoch, ~8 duplicít).
 - #27 **Návrh (2027-01-01):** Caketop / Cupcaketop všade — ostatné varianty (Poptop 43, Magmatop, Nocttop, Toxictop…) ostávajú po anglicky; prepísať 7 „Dortohlav / Košíčkohlav“; dotkne sa ~7 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 7 textov. Dortohlav / Košíčkohlav → Caketop / Cupcaketop, skloňované ako Poptop; glosár.
 - #28 **Návrh (2027-01-01):** „Třetina Toxinu“ — priehľadné anglické spojenie sa podľa glosára prekladá, príšera Toxin ostáva „Toxin“; v popise „dělením Toxinu“ s veľkým T; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 2 texty.
 
 ## Slovné hračky, ktoré sa stratili
 
@@ -327,6 +348,7 @@ Otvorené voľby z korektúry `description` / `*Description` priečinkov `themed
 - A (Weathered) **Návrh (2027-01-01):** nechať „zvětralý“ — „zvětralé dřevo“ je bežný český výraz pre sivé drevo zo slnka a dažďa, dnes v 58 textoch; ak sa nepáči, „ošlehaný“ (počasím) je presnejší než „omšelý“ (starý, machom obrastený) či „ošoupaný“ (odretý používaním); vkus; dotkne sa ~0 textov (pri zmene ~58).
 - B (Avians) **Návrh (2027-01-01):** „Avianové“ — rovnaký vzor ako Floranové (#17, tiež na -an), Apexové, Hylotlové; dnes Aviani 83, Avianové 50, Aviáni 23, Aviané 9; vkus, „Aviani“ by zmenilo menej; dotkne sa ~114 textov (pri „Aviani“ ~80).
 - C (príchute) **Návrh (2027-01-01):** nechať preložené — glosár plodín má avesmingový a diodiový, názvy príchutí sú opisné; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 
 ## Korektúra popisov zbraní a zbroje, questov a kódexu (2027-01-01)
 
@@ -354,23 +376,37 @@ Otvorené voľby z korektúry `description` v `items/active` a `items/armors`, p
 | 46 | Brine Star / Letheia Facility / Penguin Highway (predpony názvov kódexu) | po anglicky | preložiť, ak sa preložia názvy dungeonov |
 
 - #29 **Návrh (2027-01-01):** Bonusy sady — glosár Set = sada, Arcana už má „Bonus sady“ (88); „Bonusy setu“ je v 436 textoch, rovnaká dĺžka; dotkne sa ~436 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 437 textov. 436 „Bonusy setu“ + kódex ffguide6 (všetky „set / sety / setu“ v ňom → sada); glosár.
 - #30 **Návrh (2027-01-01):** v zoznamoch bonusov „Šance na krit“ a „Krit. poškození“ (už 169 a 56 výskytov, krátke), v súvislom texte plné „kritický zásah / kritické poškození“; dotkne sa ~45 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 34 textov. bonusy v zoznamoch: „šance na kritický zásah“ → „šance na krit“ (15), „kritické / kritického poškození“ → „krit. poškození“ (16, vrátane 12 zbrojí Arcany), 3 popisky tooltipov Arcany „Krit. šance“ → „Šance na krit“ (check_overflow bez pretečenia); súvislý text v kódexoch ostal plný; veľké/malé písmeno nemenené (#31); glosár.
 - #31 **Návrh (2027-01-01):** ponechať veľké písmená v zoznamoch bonusov a imunít — 658 textov ich má, malé iba 18; položky sú UI štítky ako v EN a pravidlo T3 pre UI; česká norma by chcela malé po čiarke, ale to je ~660 zmien; vkus; dotkne sa ~18 textov.
 - #32 **Návrh (2027-01-01):** alternativní střelba, v tesných riadkoch štatistík „alt. střelba“ — „alternativní“ 9× a skratka „alt.“ 10× už sedia spolu, „sekundární“ 9×; vkus; dotkne sa ~10 textov (pri „sekundární“ ~19).
 - #33 **Návrh (2027-01-01):** Shield Bash = „úder štítem“ (už 18×), Shield Push = „odhození štítem“; prepísať „odraz / náraz / odtlačení / odstrčení štítem“; dotkne sa ~12 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 15 textov. Shield Bash = úder, Shield (Bash) Push = odhození (náraz, odraz, odtlačení, odstrčení preč); glosár.
 - #34 **Návrh (2027-01-01):** temný plyn — už v 14 textoch, „plyn Caliginous“ v 5; dotkne sa ~5 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 5 textov.
 - #35 **Návrh (2027-01-01):** Insanity = „Nepříčetnost“ (stavový efekt), Madness = „Šílenství“ (výskumná mena, „Nárůst šílenství“ v glosári) — FU má dve rôzne mechaniky a transparentnosť chce dva pojmy; alternatíva „Pomatenost“; vkus; dotkne sa ~79 textov.
 - #36 **Návrh (2027-01-01):** „Bohyně Lotos se … slitovala“ — „Lotos“ je mužského rodu, so slovom bohyně sedí ženské sloveso; „Knihy Lotosu“ ostáva; dotkne sa ~1 textu.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #37 **Návrh (2027-01-01):** nechať a doplniť do glosára: Sunborn, gen. Sunborna, mn. č. Sunborni / Sunbornů, 5. pád Sunborne, príd. meno sunbornský (tak je to už v 12 textoch); dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #38 **Návrh (2027-01-01):** „Peglaci“ číta Čech ako množné číslo, takže v texte skloňovať (Peglaců, peglacký — už 18 textov), v názvoch predmetov ponechať „… Peglaci“ za podstatným menom podľa glosára; upraviť glosár; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #39 **Návrh (2027-01-01):** nechať postavu „Greenfinger“ a rolu „zelenoprst“; do glosára pripísať, že „zelenoprst“ platí pre rolu, nie pre meno; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #40 **Návrh (2027-01-01):** klíčicí stůl — prívlastok účelu má -icí (psací, řídicí stůl), „klíčící“ = ktorý sám klíči; prepísať 7 „klíčící“ a 1 „Stůl na klíčení“; dotkne sa ~9 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 7 textov.
 - #41 **Návrh (2027-01-01):** genitív „mecha“ a malé „m“ vo vete — mech ako stroj je životný ako robot (robota), „mechu“ je genitív od mach; dnes 216 textov „mechu“ (hlavne názvy dielov vanilly) a 274 s veľkým M uprostred vety; dotkne sa ~220 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 282 textov. „Mechu“ (genitív) → „mecha“, dativ „svému Mechu“ → „svému mechovi“, veľké M uprostred vety a v názvoch → malé; „v mechu“ (lokál) ostáva; iba položky, kde EN obsahuje „mech“; glosár.
 - #42 **Návrh (2027-01-01):** Tablet techů / Konzole techů — glosár: tech, nie technika; „Tech konzole“ (12) je anglický slovosled; dotkne sa ~16 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 14 textov. „Technický tablet“ → „Tablet techů“, „tech konzole“ → „konzole techů“; „Technická stanice“ ostáva (#65 je vkus); glosár.
 - #43 **Návrh (2027-01-01):** nechať nesklonné „mňau“ („pro mňau“, „Lucerna mňau“) — reč Khe je zámerne lámaná, 16 textov; vkus; dotkne sa ~0 textov.
 - #44 **Návrh (2027-01-01):** 14 dlhých stránok (`longContentPages`) poskladať z prekladov krátkych stránok (~100 `contentPages`), aby bol text v oboch kódexoch rovnaký; dotkne sa ~14 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 5 textov. dlhé stránky 0, 6, 7, 8, 9 zložené z prekladov krátkych stránok; stránky 1–5 a 10–12 už sedeli; na stránke 13 dva odseky nemajú krátky náprotivok, ostali; „zajímací kapsle“ ostáva (EN „capture capsule“).
 - #45 **Návrh (2027-01-01):** `<neznámé>` — `build_patches.py` a `import_translations.py` kontrolujú iba značky `^…;` a glyfy, `<…>` nie; engine v kódexe nič nenahrádza; 8 textov už `<neznámé>` má; dotkne sa ~4 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty.
 - #46 **Návrh (2027-01-01):** „(Zařízení Letheia)“ — misia sa inde volá „Zařízení Letheia“; „Brine Star“ (aj „ruiny Brine Star“) a „Penguin Highway“ ostávajú ako vlastné mená; dotkne sa ~4 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty.
 
 ## Korektúra popisov ostatných objektov FU (2027-01-01)
 
@@ -387,10 +423,14 @@ Otvorené voľby z korektúry `description` / `*Description` priečinkov `minibi
 | 52 | Glitch prefix bez prirodzeného príslovkového tvaru (Analysis, Statement, Observation) | „Analyticky.“, „Věcně.“, „Pozorně.“ | nechať; v iných častiach tabuliek ešte môžu byť podstatné mená |
 
 - #47 **Návrh (2027-01-01):** zajímací modul — UI ho už používa (17 textov); prepísať „chytací modul“ a „odchytová kapsle“ (glosár Pod = modul); dotkne sa ~10 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 14 textov. „chytací modul“ a „odchytová kapsle“ → „zajímací modul“ (so zhodou: zajímací moduly, zajímacích modulů); glosár.
 - #48 **Návrh (2027-01-01):** nechať „nádoba“ pre hlinené nádoby a urny (~190 textov) a „sklenice“ pre sklo (~100); do glosára doplniť obe; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #49 **Návrh (2027-01-01):** mantizijský, doplniť do glosára; opraviť „mantizanské“ a „mantizský“; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 2 texty.
 - #50 **Návrh (2027-01-01):** Nightaři — české etnonymá na -ar majú -ři (Bulhaři, Maďaři, Tataři), genitív Nightarů už je v 30 textoch; „Nightarové“ (11) nie je chyba; vkus; dotkne sa ~11 textov.
 - #51 **Návrh (2027-01-01):** nechať „Hledači“ (priehľadný preklad, iný kontext než Hledač v Arcane); zjednotiť veľké H („Skathský prapor Hledačů“); dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #52 **Návrh (2027-01-01):** pri prefixoch bez emócie použiť podstatné mená „Analýza.“, „Konstatování.“, „Pozorování.“ — po dávke 5 ich je 381 proti 225 príslovkám, „Pozorně.“ znamená „pozorne, starostlivo“, nie „pozorovanie“ a „Věcně.“ by dostal aj Identify (#66); pravidlo glosára „vždy příslovce“ obmedziť na emócie; vkus; dotkne sa ~225 textov (pri príslovkách ~380).
 
 ## Korektúra popisov objektov FU, dávka 5 (2027-01-01)
@@ -423,22 +463,37 @@ Otvorené voľby z korektúry PR #72 (zvyšné priečinky objektov: ship, wired,
 
 - #53 **Návrh (2027-01-01):** sekvencer — v českej elektronike a hudbe je zaužívaný tvar bez dĺžňa (podľa úzu, bez overenia v slovníku); génový „sekvenátor“ ostáva; vkus; dotkne sa ~36 textov.
 - #54 **Návrh (2027-01-01):** podľa materiálu: „lišta“ pre kov, drevo a diely lode (dnes 25), „lem“ pre látku a výšivky (dnes 22, napr. Látkový lem); opraviť popisy, ktoré pri kovovej lište hovoria „kovový lem“; dotkne sa ~5 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 13 textov. viac než odhad ~5: okrem kovových líšt Avianov zjednotené aj názvy lodných líšt (Tenký lem → Tenká lišta, Glitchský lem → lišta), ktorých popisy už hovorili „lišta“; látkový lem ostáva; glosár.
 - #55 **Návrh (2027-01-01):** „vodítko“ pri mazlíčkoch (Multi-Tether → „Vícenásobné vodítko“), „pouto“ pri energetických a hákových nástrojoch (Energetické pouto); vkus; dotkne sa ~6 textov.
 - #56 **Návrh (2027-01-01):** koktejl — všetkých 6 názvov (Jahodový koktejl, Útesový koktejl…) už tak je, „mléčný koktejl“ je spisovný výraz; prepísať 4 popisy s „milkshake“; dotkne sa ~4 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty.
 - #57 **Návrh (2027-01-01):** nechať oboje: materiál „energetické dřevo“ (36), prídavné meno v názvoch „energodřevěný“ (24), rovnako ako magidřevo / magidřevěný; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #58 **Návrh (2027-01-01):** „džus“ pri nápojoch (všetky názvy okrem jedného sú „… džus“, 110 textov), aj v ich popisoch („A sweet juice made from“ dnes „šťáva“); „šťáva“ iba mimo nápojov (tekutiny, „run out of juice“ = energia); dotkne sa ~30 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 30 textov. „šťáva“ → „džus“ v popisoch nápojov a v nefloranských rasových popisoch džúsových objektov (vrátane sudu Juice Keg a názvu „Trnový džus“); reč Floranov, „Gygaxovská stínová šťáva“ (vodkový drink), šťava z ovocia v lise a energia ostávajú; glosár.
 - #59 **Návrh (2027-01-01):** vitrína — všetkých 5 názvov je „vitrína na fosilie“ a glosár má Display = vitrína; popisy so „stojan“ zladiť; ak sprite ukazuje otvorený stojan, naopak; dotkne sa ~4 textov.
+  **Neaplikované 2027-01-01:** je v skupine „Treba pozrieť v hre“ (vitrína či otvorený stojan podľa spritu), čaká na pohľad v hre.
 - #60 **Návrh (2027-01-01):** příruční stolek (glosár, 96 textov); opraviť „Odkládací stolek Fenerox“; dotkne sa ~1 textu.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #61 **Návrh (2027-01-01):** nechať — názov a hlavný popis sú „stolička“ podľa EN „Stool“, rasové popisy aj v EN hovoria „chair“ (postavy to tak volajú); dotkne sa ~0 textov (pri zjednotení ~6).
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #62 **Návrh (2027-01-01):** nechať podľa EN — EN sám používa „Kirhos Scythe“ aj „Kirhosi Rifle“ a tabuľky to zrkadlia; glosár má oba tvary; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #63 **Návrh (2027-01-01):** přístupová karta — bežný český výraz pre kartu k dverám, „klíčová karta“ je kalk; vkus; dotkne sa ~6 textov.
 - #64 **Návrh (2027-01-01):** nechať — palanda (355) je Bunk, všetkých 13 „nástěnné lůžko“ je Wall Bunk presne podľa glosára T1; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #65 **Návrh (2027-01-01):** Stanice techů — glosár: tech, nie technika; zhodné s #42 a kratšie; dnes „Technická stanice“ (~73) a „technologická stanice“ (3); vkus kvôli počtu; dotkne sa ~80 textov.
 - #66 **Návrh (2027-01-01):** podľa #52: „Identifikace.“ a „Vysvětlení.“ — „Věcně.“ už znamená Statement (79 textov), dva anglické prefixy by splynuli; ak #52 ostane pri príslovkách, aspoň Identify zmeniť na „Identifikačně.“; dotkne sa ~23 textov.
 - #67 **Návrh (2027-01-01):** nechať „masový muž“ a doplniť do glosára (Floranský výraz pre človeka / mäsové bytosti, 4 texty); vkus; dotkne sa ~0 textov.
 - #68 **Návrh (2027-01-01):** „Esther Bright“ bez prechýlenia — glosár: mená postáv bez zmeny, skloňovať iba krstné meno; nezmenené je v 21 textoch, „Brightová“ v 1; dotkne sa ~1 textu.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenených 5 textov. 5 rasových popisov portrétu (nie 1): „paní Brightová / Brightové“ → „paní Bright“; glosár.
 - #69 **Návrh (2027-01-01):** pravidlo do glosára: „tmavý“ pre farbu a odtieň (136 textov), „temný“ pre tieň, zlo a Shadow (91); obe sú dnes použité správne; dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #70 **Návrh (2027-01-01):** pravidlo podľa významu: „design“ pre vzhľad a štýl (219), „návrh“ pre plán a náčrt (~120); dotkne sa ~0 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, tabuľky bez zmeny, pravidlo doplnené do glosára.
 - #71 **Návrh (2027-01-01) — oprava:** „Mikroformer kaliche“ ako „Kámen kaliche“ (kalich je pohár, nie hornina); v popise aj „horninu caliche“ → „kaliche“; dotkne sa ~2 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 2 texty.
 - #72 **Návrh (2027-01-01) — oprava:** „Irradiová truhla“ — objekt je truhla (popis „Truhla z irradia“), kyrys je chyba; dotkne sa ~1 textu.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenený 1 text.
 - #73 **Návrh (2027-01-01) — oprava:** „arašídové máslo“ — spisovné (5 textov vrátane Kevinovho kódexu), „burákové“ je hovorové; zmeniť názov pasce a 3 zladené popisy; dotkne sa ~4 textov.
+  **Rozhodnuté 2027-01-01:** prijatý návrh, zmenené 4 texty.

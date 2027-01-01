@@ -24,13 +24,24 @@ ne vkus překladatele. Doplňuje se při každé fázi (T1 názvy, T2 popisy, T3
 ## Nepřekládané termíny (ponechat)
 
 Rasy a frakce: Apex, Avian, Floran, Glitch, Hylotl, Novakid, Avali, Nightar, Skath, Mantizi,
-X'ian, Thelusian, Aen, Fenerox, Vel'uuish, Elder, Precursor, Miniknog, Lunari, Protectorate →
-**Protektorát** (jediná výjimka, zavedené).
+X'i, Thelusian, Aen, Fenerox, Vel'uuish, Elder, Precursor, Miniknog, Lunari, Akkimari, Droden,
+Protectorate → **Protektorát** (jediná výjimka, zavedené).
+
+Skloňování jmen ras (rozhodnuto 2027-01-01):
+- **X'i** je podstatné jméno, nesklonné jako Avali („lid X'i“, „Spojení s X'i“); **X'ian** je
+  v EN přídavné jméno: ve větě „x'ianský“ malým (jako apexský), v názvech předmětů zůstává
+  „… X'ian“ za podstatným jménem („Štít X'ian“).
+- **Glitch** a **Droden** se skloňují jako Apex / Hylotl (Glitchové, Glitchů; Drodeni,
+  Drodenů, Drodeny, Drodena); v názvech předmětů „… Droden“ za podstatným jménem zůstává.
+- **Akkimari** je nesklonné („ve službách Akkimari“); lámaná řeč Akkimari beze změny.
+- **Floran** v množném čísle **Floranové** (mimo vlastní řeč Floranů, kde „Floran jsou“ zůstává).
+- **Peglaci** zní česky jako množné číslo: v textu skloňovat (Peglaců, peglacký), v názvech
+  předmětů „… Peglaci“ za podstatným jménem.
 
 FU materiály a prvky: Aegisalt, Ferozium, Violium, Solarium, Durasteel, Zerchesium, Telebrium,
 Densinium, Irradium, Xithricite, Penumbrite, Pyreite, Isogen, Aetherium, Aether, Effigium,
 Trianglium, Nocxium, Exonite, Erchius, Quietus, Microformer → **Mikroformer**, Terraformer →
-**Terraformer**, Mech → **Mech**, Booster → **Booster**, Spawner → **Spawner**.
+**Terraformer**, Mech → **mech** (životné jako robot: gen. mecha, dat. mechovi, mn. č. mechy / mechů; velké M jen na začátku věty či názvu: „Paže mecha“, „Hangár mechů“), Booster → **Booster**, Spawner → **Spawner**.
 
 Přídavné jméno z FU materiálu tvoř příponou -ový/-ová/-ové: aegisaltový, feroziový, violiový,
 solariový, durasteelový, zerchesiový, telebriový, densiniový, irradiový, xithricitový,
@@ -38,7 +49,8 @@ penumbritový, pyreitový, isogenový, aetheriový, effigiový, triangliový, no
 erchiový, lunarijský, precursorský, elderský, nightarský, skathský.
 
 Rasy jako přídavná jména: apexský, avianský, floranský, glitchský, hylotlský, novakidský,
-lidský (Human), avalijský (Avali), protektorátní.
+lidský (Human), avalijský (Avali), protektorátní, x'ianský (X'i), mantizijský (Mantizi),
+peglacký (Peglaci), drodenský (Droden), akkimarský (Akkimari).
 
 ## Překládané termíny
 
@@ -52,8 +64,8 @@ lidský (Human), avalijský (Avali), protektorátní.
 | Table / Desk / Counter / Chair / Stool / Couch / Bed / Bunk | stůl / psací stůl / pult / židle / stolička / pohovka / postel / palanda | |
 | Chest / Locker / Cabinet / Dresser / Drawers / Bookcase / Fridge / Nightstand | truhla / skříňka / skříň / komoda / zásuvky / knihovna / lednice / noční stolek | |
 | Lamp / Light / Lantern / Torch / Pillar / Support Beam | lampa / světlo / lucerna / pochodeň / sloup / nosník | |
-| Sign / Banner / Flag / Statue / Painting / Display / Rack | cedule / prapor / vlajka / socha / obraz / vitrína / stojan | |
-| Pot / Jar / Basket / Box / Crate / Barrel / Pod | květináč (rostliny) nebo hrnec / sklenice / koš / krabice / bedna / sud / modul (drop pod = výsadkový modul) | |
+| Sign / Banner / Flag / Statue / Painting / Display / Rack | cedule / prapor / vlajka / socha / obraz / vitrína / stojan | Display = vitrína jen u výstavní skříňky; obrazovka je „displej“ |
+| Pot / Jar / Basket / Box / Crate / Barrel / Pod | květináč (rostliny) nebo hrnec / sklenice (sklo) nebo nádoba (hlína, urny) / koš / krabice / bedna / sud / modul (drop pod = výsadkový modul, capture pod = zajímací modul) | ne „chytací modul“, „odchytová kapsle“ |
 | Teleporter / Console / Switch / Detector / Station / Terminal | teleportér / konzole / spínač / detektor / stanice / terminál | |
 | Rifle / Pistol / Shotgun / Sniper Rifle / Machine Gun / Launcher / Cannon / Bow | puška / pistole / brokovnice / odstřelovací puška / kulomet / raketomet (rocket) nebo odpalovač / kanón / luk | |
 | Broadsword / Longsword / Shortsword / Dagger / Katana / Rapier | široký meč / dlouhý meč / krátký meč / dýka / katana / rapír | |
@@ -65,10 +77,10 @@ lidský (Human), avalijský (Avali), protektorátní.
 | Collar (pet) / Collar (clothing) | obojek / límec | |
 | Bee / Queen / Drone / Honey / Honeycomb / Hive | včela / královna / trubec / med / plástev / úl | „Aquarum Drone“ → „Trubec Aquarum“ |
 | Crystal / Slime / Gel / Flesh / Bone / Tendrils | krystal / sliz / gel / maso (tkáň) / kost / chapadla | |
-| Fuel / Energy / Power / Juice / Soup / Stew | palivo / energie / energie (power core = energetické jádro) / džus / polévka / guláš |
-| Contract / Schematics / Blueprint / Bundle / Set / Letter | smlouva / plány / schéma / balíček / sada / dopis | |
+| Fuel / Energy / Power / Juice / Soup / Stew | palivo / energie / energie (power core = energetické jádro) / džus / polévka / guláš | Juice: „džus“ u nápojů i v jejich popisech; „šťáva“ jen mimo nápoje (tekutina, „run out of juice“ = energie) |
+| Contract / Schematics / Blueprint / Bundle / Set / Letter | smlouva / plány / schéma / balíček / sada / dopis | Set Bonuses = „Bonusy sady“, ne „set“ |
 | Small / Tiny / Medium / Large / Huge | malý / drobný / střední / velký / obrovský | |
-| Ornate / Ancient / Dark / Golden / Wooden / Cute / Cosmic | zdobený / starobylý / temný / zlatý / dřevěný / roztomilý / kosmický | |
+| Ornate / Ancient / Dark / Golden / Wooden / Cute / Cosmic | zdobený / starobylý / temný nebo tmavý / zlatý / dřevěný / roztomilý / kosmický | Dark: „tmavý“ pro barvu a odstín, „temný“ pro stín, zlo a Shadow |
 | Prismatic / Shadowy / Sloped / Broken / Empty / Rare / Common | prizmatický / stínový / šikmý / rozbitý / prázdný / vzácný / běžný | |
 | Advanced / Perfect / Dense / Hi-tech / Medieval / Young / Double / Alien | pokročilý / dokonalý / hutný / hi-tech / středověký / mladý / dvojitý / mimozemský | |
 | Ship / Crew / Player / Lab / Storage / Frame / Beam / Field | loď (lodní …) / posádka / hráč / laboratoř / sklad / rám / paprsek / pole | |
@@ -92,7 +104,7 @@ lidský (Human), avalijský (Avali), protektorátní.
 | Brazier / Spacefarer / Pufferfish | žhavnice / vesmírník / čtverzubec | |
 | Eldritch / Hellfire / Frontier / Corsair / Cultist / Enforcer | zlověstný / pekelný / pohraniční / korzárský / kultistický / vymahačský | |
 | Impervium / Plasteel / Dynast | imperviový / plasteelový / dynastský | |
-| Kirhos, Kirhosi, Peglaci, Mantizi, Cat, Xi (jména ras bez adjektiva) | podstatné jméno + jméno: „Lodní dveře Kirhos“ | |
+| Kirhos, Kirhosi, Peglaci, Mantizi, Cat, Xi (jména ras v názvech předmětů) | podstatné jméno + jméno: „Lodní dveře Kirhos“ | Kirhos / Kirhosi podle EN (EN používá oba tvary); ve větě přídavná jména mantizijský, peglacký, x'ianský (viz Nepřekládané termíny) |
 | Young X Queen (včely) | Mladá královna X (typ včely zůstává anglicky, jen Honey → medová) | |
 | Tech: Air Dash / Blink / Screw Attack / Rig | Vzdušný dash / Blink / Screw Attack / souprava | |
 | Uncommon / Rare | neobvyklý / vzácný | |
@@ -165,7 +177,7 @@ Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny da
 | Miniknog / Big Ape / Resistance (Apex) | Miniknog / Velký Opičák / Odboj |
 | Kluex / Grounded / Stargazers / Flightless / Ascended, Ascension / Avosian (Avian) | Kluex / Přízemní / Hvězdopravci / Nelétaví / Vzestoupení, Vzestup / Avosian |
 | Tomb, Tombkeeper (Avian) | hrobka, strážce hrobky |
-| Greenfinger(s) / Hunt, Great Hunt / Ring of Thorns (Floran) | zelenoprst(i) / lov, Velký lov / Trnový kruh |
+| Greenfinger(s) / Hunt, Great Hunt / Ring of Thorns (Floran) | zelenoprst(i) (role; postava jménem Greenfinger zůstává „Greenfinger“) / lov, Velký lov / Trnový kruh |
 | Floating city / Kingdom (Hylotl, Glitch) | plovoucí město / království |
 | Baron / Frontier (Novakid) | baron / pohraničí |
 | Cultists / Occasus / The Ruin | kultisté / Occasus / Ruin |
@@ -177,6 +189,18 @@ Doplněno po T3/T4, protože agenti volili různé tvary. Platí pro všechny da
 | Rainbow Rogues / Wrangler / Sovereign Temple | Duhoví zbojníci / honák / Chrám Panovníka |
 | Matter Manipulator / Bounty Board / Mech Bay | Manipulátor hmoty / Nástěnka odměn / Hangár mechů |
 | Glitch emotion prefix ("Excited.", "Sad.") | vždy příslovce: „Nadšeně.“, „Smutně.“ (nikdy „Nadšený.“) |
+| Watchers (Avikani) / Watcher (FU objekt, logika) | Hlídači / Pozorovatel (dvě různé věci) |
+| Seekers (skathská kasta) | Hledači, velké H (jiný kontext než Hledač v Arcaně) |
+| Sunborn | Sunborn, gen. Sunborna, mn. č. Sunborni / Sunbornů, 5. pád Sunborne, adj. sunbornský |
+| The Lotus (bohyně) / Book of the Lotus | bohyně Lotos (sloveso v ženském rodě) / Kniha Lotosu |
+| Rim (okrajové oblasti) / Rimdweller | Okraj / obyvatel Okraje („Schránka z Okraje“, „Bojový oblek z Okraje“) |
+| Trink Circuit | Trinkijský okruh (lámaná řeč Akkimari „Okruh-Trink“ beze změny) |
+| Letheia Facility / Brine Star / Penguin Highway | Zařízení Letheia / Brine Star / Penguin Highway (beze změny) |
+| Captain (oslovení hráče i titul) | kapitán, malým uprostřed věty |
+| Esther Bright, paní Bright | bez přechýlení („paní Bright“, ne „Brightová“), skloňovat jen křestní jméno |
+| Caketop / Cupcaketop (příšery) | Caketop / Cupcaketop, skloňovat (Caketopů, Cupcaketopové) jako Poptop |
+| Toxin Thirds | Třetina Toxinu (příšera Toxin zůstává „Toxin“) |
+| Capturenaut (sada) | Capturenaut (vlastní jméno sady) |
 
 ## Dohodnuté pojmy po korektuře (závazné)
 
@@ -198,6 +222,28 @@ Rozhodnuto s autorem modu při korektuře dialogů, kodexu a popisů. Platí pro
 | Seeker (Arcana) | Hledač | |
 | Alien | mimozemšťan | ne „vetřelec“ |
 | Tier N | Stupeň N | |
+| Infuse / Infusion Station (Elithian) | prosytit / Infuzní stanice | „infused“ = prosycený; ne „nasytit“ |
+| Magiwood / Energy Wood | magidřevo, adj. magidřevěný / energetické dřevo (materiál), adj. energodřevěný (názvy) | |
+| Galvasteel | galvasteel | jako durasteel, plasteel |
+| Lab Notes N | Laboratorní zápisky N | |
+| Hive Brood | úlové plémě | malým, není vlastní jméno |
+| Mansion (nábytek Arcana) | zámecký … (nábytek), sídlo (volný text) | |
+| Essence / Pixels (výzkum) | Esence / Pixely | |
+| Cyan | azurový | ne „tyrkysový“ |
+| Crit Chance / Crit Damage | v seznamech bonusů „Šance na krit“ / „Krit. poškození“, v souvislém textu „šance na kritický zásah“ / „kritické poškození“ | |
+| Shield Bash / Shield (Bash) Push | úder štítem / odhození štítem | ne „náraz, odraz, odtlačení, odstrčení“ |
+| Caliginous Gas | temný plyn | |
+| Sprouting Table | klíčicí stůl | účelové -icí jako psací stůl |
+| Tech Tablet / Tech Console | tablet techů / konzole techů | |
+| `<unknown>` (precursorský kodex) | `<neznámé>` | |
+| Trim | lišta (kov, dřevo, díly lodi) / lem (látka, výšivka) | |
+| Milkshake | koktejl (mléčný koktejl) | |
+| Nocxium Stool | stolička (rasové popisy v EN říkají „chair“, proto tam židle) | |
+| Bunk / Wall Bunk | palanda / nástěnné lůžko | |
+| Design | design (vzhled, styl) / návrh (plán, náčrt) | |
+| Caliche | kaliche („Kámen kaliche“, „Mikroformer kaliche“) | kalich je pohár |
+| Peanut Butter | arašídové máslo | ne hovorové „burákové“ |
+| Příchutě zmrzliny (Avesmingo Swirl, Diadia Chunk) | přeložené (avesmingový vír, diodiové kousky) | |
 
 ## Plodiny (záväzné)
 
