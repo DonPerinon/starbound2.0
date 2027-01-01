@@ -72,6 +72,7 @@ Záver: mod nie je malý, je **neviditeľný**. Práca je v simulácii a oknách
 | Recepty modu sa pripájajú cez `groups` existujúcich staníc (`craftinganvil2`, `all`), bez patchu stanice | `mod/recipes/sb2_grid/sb2_grid_monitor.recipe` | nové recepty iba pre naše itemy, žiadny patch FU stanice (R8) | O |
 | Nástroj `tools/check_engine_compat.py` už kontroluje, či každá cesta k assetu existuje v mode, vanilla alebo FU (`ASSET`) | `tools/check_engine_compat.py` | kontrola obsahu (C0) je rozšírenie existujúceho nástroja | O |
 | F50 (fork): neznámy typ systémového objektu sa pri načítaní preskočí a jeho JSON sa uloží späť; po reinštalácii modu sa vráti | `docs/engine-fork.md` F50, fork PR OpenStarbound#23 | frakčné stanice sú po odstránení modu bezpečné, **až keď je F50 zlúčené a overené** (C2b závisí) | O (kód), P (v hre) |
+| F56 (fork): entita sveta neznámeho typu (objekt, NPC, monštrum, vozidlo, stagehand) sa pri načítaní nezahodí; jej JSON ostane v súbore sveta pri sektore a po reinštalácii modu sa vráti; bez F56 engine NPC zahodí a objekt nahradí zástupcom PGI na (0, 0) | `docs/engine-fork.md` F56, fork PR OpenStarbound#24 | položené objekty modu (aj kontajnery s obsahom) sú po odstránení modu bezpečné, **až keď je F56 zlúčené a overené** | O (kód), P (v hre) |
 | F16 (fork): duplicitné unique id už nezhodí sektor | `docs/engine-fork.md` F16 | naše NPC a objekty aj tak **nedostávajú** unique id (klebety ich inak vynechajú, `station-gossip.md` 3.3) | O |
 | FU má 288 biómov, vlastné rebríky nebezpečenstiev (`ffbiomeheat1–3`, `ffbiomecold0–4`, `biomepoison1–3`, radiácia, elektrina) a ~40 microformerov; terraformácia modu končí iba v FU biómoch | `fu_unpacked/biomes/`, `docs/terraforming.md` 3, out of scope | nové biómy by duplikovali FU; variant sveta sa robí stavom (F47), nie novým `.biome` (5.10) | O |
 
@@ -180,7 +181,8 @@ Poradie načítania: `priority 9999`, `includes: ["FrackinUniverse"]` (dnešný 
 | Svet inštancie stanice (`InstanceWorld:sb2_station_*`) | súbor sveta v `universe/` | ostane ako nepoužitý súbor; hráč odhlásený **vnútri** sa do sveta s neznámym typom nedostane (P: engine ho vráti na loď) | vráti sa | návod: odísť zo stanice; test H-C2b-7 |
 | NPC obsahu (stráže, úradník, hliadky) | **neukladajú sa** (`persistent: false`) | nič | znovu sa spawnujú | preferovaný vzor |
 | Objekty v našich dungeonoch | svet inštancie | neprístupné spolu so svetom | vrátia sa | žiadne |
-| Objekty, ktoré hráč sám položil (vlajka, objekty firmy, regál, bedne) | svet hráča | **P: entita s neznámym typom sa pri načítaní zahodí s chybou v logu; obsah kontajnera sa stratí** | neobnoví sa | (1) kontajnerové objekty obsahu sú iba `sb2_company_depot` a `sb2_contract_crate`; návod: vyprázdniť; (2) `/sb2 uninstall-check` (6.5); (3) voliteľný engine riadok F56 (7.3) |
+| Objekty, ktoré hráč sám položil (vlajka, objekty firmy, regál, bedne) | svet hráča | **s F56**: objekt (aj s obsahom kontajnera) sa nenačíta, zmizne zo sveta, jeho JSON ostane doslovne v súbore sveta pri sektore (log `[sb2] F56: sector ... keeps`); **bez F56** (upstream, overené v kóde): nahradí ho zástupca `perfectlygenericitem` na dlaždici (0, 0), nie na pôvodnom mieste | **s F56** sa vráti na pôvodné miesto aj s obsahom; ak miesto medzičasom zabral iný objekt alebo blok, počká (log `postponed`) a vráti sa pri ďalšom načítaní sektora po uvoľnení miesta; **bez F56** sa vráti iba, ak sa zástupca medzitým nezničil, a v nesprávnom sektore | (1) kontajnerové objekty obsahu sú iba `sb2_company_depot` a `sb2_contract_crate`; návod: vyprázdniť; (2) `/sb2 uninstall-check` (6.5); (3) engine riadok F56 (7.3, fork PR OpenStarbound#24) |
+| Perzistentné NPC a monštrá modu položené vo svete hráča | svet hráča | **s F56**: nenačítajú sa, JSON ostane v sektore; **bez F56**: zahodia sa s `Logger::warn` a pri ďalšom uložení sektora zmiznú | s F56 sa vrátia na uloženú pozíciu | preferovaný vzor ostáva `persistent: false` |
 | Vlastné itemy v inventári a truhliciach (5.9) | hráč / svet | `perfectlygenericitem` s pôvodnými dátami (P) | obnovia sa (P) | test H-C0-4; itemy nesú všetok stav v `parameters`, nič v externom indexe, čo by sa rozišlo |
 | Naučené knihy kódexu a recepty | súbor hráča | neznáme id sa ignorujú (P) | vrátia sa | test |
 | Dlaždice, biómy, počasie | – | mod nepridáva materiály, biómy ani počasia (R6); varianty sveta (5.10) používajú iba FU/vanilla mená | – | R6 |
@@ -666,7 +668,7 @@ Preferencia je bez zmien enginu; povinné je iba už implementované F50 pre C2b
 | F45 | navrhnuté | vlastník v hlavičke obchodníka | nie |
 | F25 / F49 | navrhnuté | blokádna loď v systéme | nie (C4) |
 | F18 | plánované | meranie rozpočtu 3.10 | odporúčané pred C2b |
-| **F56 (návrh, schválené 2027-01-01, zapísané v `engine-fork.md`)** | nové | neznámy typ entity vo svete (objekt, NPC) sa pri načítaní nezahodí, JSON ostane v sektore a zapíše sa späť (vzor F50); po reinštalácii sa objekt vráti aj s obsahom kontajnera | nie; odporúčané pred vydaním C2a skupinke (S–M) |
+| F56 | implementované (fork PR OpenStarbound#24), čaká merge a test | neznámy typ entity vo svete (objekt, NPC, monštrum, vozidlo, stagehand) sa pri načítaní nezahodí, JSON ostane v sektore a zapíše sa späť (vzor F50); po reinštalácii sa objekt vráti aj s obsahom kontajnera, na obsadené miesto sa nepoloží | nie; odporúčané pred vydaním C2a skupinke |
 
 ---
 
@@ -776,7 +778,7 @@ Prefarbenie frakcie: generátor z farby v `sb2_factions.config` vyrobí 4-stupň
 |---|---|---|
 | Nedostatok kapacity na stavbu dungeonov | C2b stojí | generátor dielov z textu, prvá rola samostatne, spoločné jadro |
 | Stanice vyzerajú „cudzie“ oproti vanilla | slabý dojem | paleta z vanilla dielov, vanilla objekty, náhľad v PR, autor schváli prvú rolu v hre |
-| Odstránenie modu stratí položené objekty a obsah depotu | strata itemov | tabuľka 3.8, `/sb2 uninstall-check`, návod, voliteľné F56 |
+| Odstránenie modu stratí položené objekty a obsah depotu | strata itemov | tabuľka 3.8, `/sb2 uninstall-check`, návod, F56 (fork PR OpenStarbound#24: objekty a NPC ostanú v súbore sveta a vrátia sa) |
 | `celestial.systemSpawnObject` s permanentným objektom sa správa inak | C2b bez staníc | sonda na admin príkaz pred C2b; záloha: stanica iba na admin/Seed príkaz |
 | Update FU premenuje objekty v TMX alebo zmení ceny vstupov | diery v staniciach, porušenie R14 | zámok a nástroj pred vydaním, runtime porovnanie kľúčových objektov |
 | Rast počtu NPC zaťaží hosta | hitches | stropy 8/4, F18, NPC iba na svetoch s hráčom |
