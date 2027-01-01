@@ -132,6 +132,11 @@ local function _sentence(self, rec)
   return text
 end
 
+-- Public API (stable): veta jedneho zaznamu (klebeta straze, sb2_presence_client); env ako v new()
+function sb2_visit_summary.sentence(env, rec)
+  return _sentence({ env = env }, rec)
+end
+
 -- Internal: {meno} placeholdery; hodnota sa vklada doslovne (gsub s funkciou)
 local function _fill(template, values)
   return (template:gsub("{([%w_]+)}", function(k) return values[k] ~= nil and tostring(values[k]) or "{" .. k .. "}" end))

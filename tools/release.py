@@ -4,6 +4,8 @@
   python3 tools/release.py [--include-draft] [--version X.Y.Z] [--starbound <dir>]
 
 Steps:
+ 0. Check content compatibility with vanilla/FU (tools/check_content_compat.py --strict-lock,
+    needs the unpacked trees, SB2_VANILLA_DIR / SB2_FU_DIR; not skippable).
  1. Run the Lua test suite and the fu_i18n smoke test (abort on failure).
  2. Generate mod_fu_cs/ patches from translations/fu_cs.json (only status "done"
     unless --include-draft).
@@ -64,12 +66,14 @@ def main():
     ap.add_argument("--skip-tests", action="store_true")
     a = ap.parse_args()
 
+    # content compatibility (docs/content-v05.md 3): a mismatch with the unpacked FU refuses the build
+    run([sys.executable, "tools/check_content_compat.py", "--strict-lock"])
     if not a.skip_tests:
         run([sys.executable, "tools/run_lua_tests.py"], quiet=True)
         run([sys.executable, "tools/fu_i18n/test_fu_i18n.py"], quiet=True)
         run([sys.executable, "tools/fu_i18n/test_check_overflow.py"], quiet=True)
     tables = ["translations/fu_cs.json"]
-    for name in ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json"):
+    for name in ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json", "sb2_cs.json"):
         if os.path.isfile(os.path.join(REPO, "translations", name)):
             tables.append("translations/" + name)
     cmd = [sys.executable, "tools/fu_i18n/build_patches.py", *tables, "mod_fu_cs"]

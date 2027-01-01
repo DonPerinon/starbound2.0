@@ -1,0 +1,11 @@
+{
+  "itemName" : "sb2_faction_medal_honored",
+  "price" : 0,
+  "maxStack" : 1,
+  "rarity" : "Rare",
+  "category" : "other",
+  "itemTags" : [ "sb2_faction_medal" ],
+  "inventoryIcon" : "sb2_medals.png:honored",
+  "shortdescription" : "SB2 Faction Medal",
+  "description" : "Awarded to those a faction holds in honour."
+}

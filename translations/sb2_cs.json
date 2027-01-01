@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "language": "cs",
+ "source": "starbound-2.0",
+ "entries": {
+  "/codex/sb2/sb2_codex_company.codex|/contentPages/0": {
+   "en": "A company is a few friends who agree to share a purse and a ledger. One founds it, others join by invitation. Nobody is forced to stay, and nobody can take what the ledger does not show as theirs.",
+   "cs": "Společnost je pár přátel, kteří se dohodli na společném měšci a účetní knize. Jeden ji založí, ostatní vstoupí na pozvání. Nikdo nemusí zůstat a nikdo si nemůže vzít to, co mu kniha nepřipisuje.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_company.codex|/contentPages/1": {
+   "en": "The treasury holds common money. Every deposit and withdrawal is written down with a name and a day. A receipt is only paper: the ledger is the truth, so keep the book honest and there is nothing to argue about.",
+   "cs": "Pokladnice drží společné peníze. Každý vklad i výběr se zapíše se jménem a dnem. Potvrzenka je jen papír: pravdu má kniha, a tak ji veďte poctivě a nebude se o čem hádat.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_company.codex|/contentPages/2": {
+   "en": "A company that trades together grows heavy in the market. Where it invests, its voice is heard, and in time a station may fly its colours instead of a faction's.",
+   "cs": "Společnost, která obchoduje společně, získává na trhu váhu. Kde investuje, tam je slyšet, a časem může stanice místo barev frakce vyvěsit ty její.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_company.codex|/description": {
+   "en": "How a trading company keeps its books.",
+   "cs": "Jak obchodní společnost vede účetnictví.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_company.codex|/title": {
+   "en": "Partners and the Treasury",
+   "cs": "Společníci a pokladnice",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_factions.codex|/contentPages/0": {
+   "en": "No faction owns the void. It owns the stations that trade with it, and holds them only as long as its influence there outweighs the rest. Trade, soldiers and people all push the border. A station can change hands without a single shot.",
+   "cs": "Prázdnota nepatří žádné frakci. Patří jí stanice, které s ní obchodují, a drží je jen tak dlouho, dokud tam její vliv převáží nad ostatními. Hranici posouvá obchod, vojáci i obyvatelé. Stanice může změnit majitele bez jediného výstřelu.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_factions.codex|/contentPages/1": {
+   "en": "A hungry faction grows bold. It blockades its neighbour, and blockades turn into wars. Goods grow scarce behind a blockade, and the one who runs it earns the thanks of one side and the anger of the other.",
+   "cs": "Hladová frakce zdrzne. Blokuje souseda a z blokád se stávají války. Za blokádou zboží dochází a kdo ji prolomí, získá vděk jedné strany a hněv druhé.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_factions.codex|/contentPages/2": {
+   "en": "Each faction remembers you. Help it and its guards greet you, its merchants give way on price, and its officials offer papers and honours. Feed its enemies and the same people will watch you, then turn you away. The way back runs through contracts and paid fines.",
+   "cs": "Každá frakce si tě pamatuje. Pomáhej jí a její stráže tě pozdraví, obchodníci sleví a úředníci nabídnou doklady a vyznamenání. Zásobuj její nepřátele a tytíž lidé tě budou hlídat a potom odmítnou. Cesta zpět vede přes zakázky a zaplacené pokuty.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_factions.codex|/description": {
+   "en": "Who holds a station, and what they think of you.",
+   "cs": "Kdo drží stanici a co si o tobě myslí.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_factions.codex|/title": {
+   "en": "Spheres and Borders",
+   "cs": "Sféry a hranice",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_trade.codex|/contentPages/0": {
+   "en": "Every station keeps its own shelves. What it holds in plenty is cheap there; what it lacks is dear. A price is not a whim of the merchant, it is the answer to one question: how badly does this place need the thing you carry?",
+   "cs": "Každá stanice si vede vlastní sklad. Čeho má hodně, to je tam levné; co jí chybí, je drahé. Cena není rozmar obchodníka, je to odpověď na jedinou otázku: jak moc tohle místo potřebuje to, co vezeš?",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_trade.codex|/contentPages/1": {
+   "en": "Convoys carry goods from where they are made to where they are wanted. When a convoy arrives, the shelves fill and the price falls. When one is delayed or lost, the shelves empty and the price climbs. A trader who reads the station log sees this coming.",
+   "cs": "Konvoje vozí zboží od místa, kde vzniká, tam, kde je po něm poptávka. Když konvoj dorazí, regály se zaplní a cena klesne. Když se zdrží nebo se ztratí, regály se vyprázdní a cena roste. Obchodník, který čte deník stanice, to vidí dopředu.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_trade.codex|/contentPages/2": {
+   "en": "Your own trade moves the market too. Sell a hold full of one thing to one station and you are no longer selling into a shortage. Spread your cargo, and always read the reason printed under a price.",
+   "cs": "Trhem hýbe i tvůj vlastní obchod. Prodej jedné stanici plný nákladový prostor jedné věci a už neprodáváš do nedostatku. Rozděl náklad a vždy si přečti důvod uvedený pod cenou.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_trade.codex|/description": {
+   "en": "Why goods cost what they cost.",
+   "cs": "Proč zboží stojí tolik, kolik stojí.",
+   "status": "draft"
+  },
+  "/codex/sb2/sb2_codex_trade.codex|/title": {
+   "en": "The Trader's Primer",
+   "cs": "Obchodníkova příručka",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_faction_medal_ally.item|/description": {
+   "en": "Awarded to the allies of a faction.",
+   "cs": "Uděluje se spojencům frakce.",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_faction_medal_ally.item|/shortdescription": {
+   "en": "SB2 Alliance Medal",
+   "cs": "SB2 Spojenecký řád",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_faction_medal_honored.item|/description": {
+   "en": "Awarded to those a faction holds in honour.",
+   "cs": "Uděluje se těm, které si frakce ctí.",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_faction_medal_honored.item|/shortdescription": {
+   "en": "SB2 Faction Medal",
+   "cs": "SB2 Vyznamenání frakce",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_trade_license.item|/description": {
+   "en": "A faction trade licence. Customs of the issuing faction inspect its holder less often.",
+   "cs": "Obchodní licence frakce. Celníci vydávající frakce kontrolují jejího držitele méně často.",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_trade_license.item|/shortdescription": {
+   "en": "SB2 Trade Licence",
+   "cs": "SB2 Obchodní licence",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_transit_permit.item|/description": {
+   "en": "One pass through a blockade: the next customs inspection lets the holder through.",
+   "cs": "Jeden průchod blokádou: při příští celní kontrole je držitel propuštěn.",
+   "status": "draft"
+  },
+  "/items/sb2_presence/sb2_transit_permit.item|/shortdescription": {
+   "en": "SB2 Transit Permit",
+   "cs": "SB2 Propustka",
+   "status": "draft"
+  },
+  "/objects/sb2_presence/sb2_faction_flag.object|/description": {
+   "en": "A flag that flies the colours of the faction that holds this station. Without an owner, interact to pick a faction.",
+   "cs": "Vlajka v barvách frakce, která drží tuto stanici. Bez majitele lze frakci vybrat interakcí.",
+   "status": "draft"
+  },
+  "/objects/sb2_presence/sb2_faction_flag.object|/shortdescription": {
+   "en": "SB2 Faction Flag",
+   "cs": "SB2 Vlajka frakce",
+   "status": "draft"
+  }
+ }
+}

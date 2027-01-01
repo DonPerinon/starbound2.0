@@ -170,7 +170,7 @@ def _remove(dst):
 
 # Optional tables after fu_cs.json. Mod tables leave out files FU or the base game also
 # ship (extract with --skip-files-in), so their keys do not collide with the others.
-EXTRA_TABLES = ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json")
+EXTRA_TABLES = ("vanilla_cs.json", "arcana_cs.json", "elithian_cs.json", "sb2_cs.json")
 
 
 def _build_fu_cs(final=False):

@@ -1,0 +1,28 @@
+{
+  "globalTagDefaults": {
+    "sb2_flag_image": "/objects/generic/flaghuman/flaghuman.png",
+    "sb2_flag_directives": "?saturation=-100?brightness=-10"
+  },
+  "animatedParts": {
+    "stateTypes": {
+      "flag": {
+        "default": "wave",
+        "states": {
+          "wave": { "frames": 6, "cycle": 1.0, "mode": "loop" }
+        }
+      }
+    },
+    "parts": {
+      "flag": {
+        "properties": { "centered": false },
+        "partStates": {
+          "flag": {
+            "wave": {
+              "properties": { "image": "<sb2_flag_image>:default.<frame><sb2_flag_directives>" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "objectName": "sb2_faction_flag",
+  "colonyTags": [ "commerce" ],
+  "rarity": "Uncommon",
+  "category": "decorative",
+  "price": 0,
+  "printable": false,
+  "description": "A flag that flies the colours of the faction that holds this station. Without an owner, interact to pick a faction.",
+  "shortdescription": "SB2 Faction Flag",
+  "race": "generic",
+  "objectType": "object",
+  "health": 1.0,
+  "inventoryIcon": "/objects/generic/flaghuman/flaghumanicon.png?saturation=-100?brightness=-10",
+  "interactive": true,
+  "orientations": [
+    {
+      "image": "/objects/generic/flaghuman/flaghuman.png:default.0?multiply=ffffff00",
+      "imagePosition": [ 1, 0 ],
+      "spaces": [ [0, 0], [0, 1], [0, 2], [0, 3] ],
+      "anchors": [ "bottom" ]
+    }
+  ],
+  "animation": "/objects/sb2_presence/sb2_faction_flag.animation",
+  "animationParts": { "flag": "/objects/generic/flaghuman/flaghuman.png" },
+  "animationPosition": [ 1, 0 ],
+  "scripts": [ "/objects/sb2_presence/sb2_faction_flag.lua" ],
+  "scriptDelta": 0
+}

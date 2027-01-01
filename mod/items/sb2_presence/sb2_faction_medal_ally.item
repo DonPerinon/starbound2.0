@@ -1,0 +1,11 @@
+{
+  "itemName" : "sb2_faction_medal_ally",
+  "price" : 0,
+  "maxStack" : 1,
+  "rarity" : "Legendary",
+  "category" : "other",
+  "itemTags" : [ "sb2_faction_medal" ],
+  "inventoryIcon" : "sb2_medals.png:ally",
+  "shortdescription" : "SB2 Alliance Medal",
+  "description" : "Awarded to the allies of a faction."
+}

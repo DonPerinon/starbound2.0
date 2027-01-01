@@ -1,0 +1,16 @@
+{
+  "id": "sb2_codex_factions",
+  "species": "human",
+  "title": "Spheres and Borders",
+  "description": "Who holds a station, and what they think of you.",
+  "icon": "/codex/human/humancover2.png",
+  "contentPages": [
+    "No faction owns the void. It owns the stations that trade with it, and holds them only as long as its influence there outweighs the rest. Trade, soldiers and people all push the border. A station can change hands without a single shot.",
+    "A hungry faction grows bold. It blockades its neighbour, and blockades turn into wars. Goods grow scarce behind a blockade, and the one who runs it earns the thanks of one side and the anger of the other.",
+    "Each faction remembers you. Help it and its guards greet you, its merchants give way on price, and its officials offer papers and honours. Feed its enemies and the same people will watch you, then turn you away. The way back runs through contracts and paid fines."
+  ],
+  "itemConfig": {
+    "rarity": "common",
+    "price": 5
+  }
+}

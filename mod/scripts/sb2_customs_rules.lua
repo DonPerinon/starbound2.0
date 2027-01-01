@@ -26,7 +26,7 @@ end
 
 -- Public API (stable)
 -- inp = { faction, base (frakcna zakladna alebo nil), tier, war = nepriatel|nil, blockaded = bool,
---         notoriety = index urovne (1 = cisty), marked = bool, corruption = sila gangu 0..1|nil, forced = bool }
+--         notoriety = index urovne (1 = cisty), license = bool (platna licencia), marked = bool, corruption = sila gangu 0..1|nil, forced = bool }
 -- Vrati p (0..1) a riadky { id, v (prispevok), a (argument) }. nemesis: vzdy kontrola (ignoruje p_max).
 function sb2_customs_rules.inspectRisk(cfg, inp)
   local c, lines = cfg.customs, {}
@@ -43,6 +43,7 @@ function sb2_customs_rules.inspectRisk(cfg, inp)
   add("tier", c.tier_mod[tier], tier)
   if inp.war ~= nil then add("war", c.war_mod, inp.war) end
   if inp.blockaded then add("blockade", c.blockade_mod) end
+  if inp.license then add("license", c.license_mod, inp.faction) end
   add("notoriety", cfg.notoriety.inspect_mod[inp.notoriety or 1], inp.notoriety or 1)
   if inp.marked then add("marked", c.marked_mod, inp.faction) end
   if inp.corruption ~= nil then add("corruption", -inp.corruption * c.corruption_per_strength) end

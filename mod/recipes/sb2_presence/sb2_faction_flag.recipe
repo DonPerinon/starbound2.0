@@ -1,0 +1,9 @@
+{
+  "input" : [
+    { "item" : "ironbar", "count" : 2 },
+    { "item" : "fabric", "count" : 5 }
+  ],
+  "duration" : 3,
+  "output" : { "item" : "sb2_faction_flag", "count" : 1 },
+  "groups" : [ "craftinganvil2", "all" ]
+}

@@ -28,6 +28,8 @@ local sb2_customs_scan = sb2_load("sb2_customs_scan")
 local sb2_customs_view = sb2_load("sb2_customs_view")
 local sb2_customs_world = sb2_load("sb2_customs_world")
 
+local sb2_content_items = sb2_load("sb2_content_items")
+
 local sb2_customs_client = {}
 local Client = {}
 Client.__index = Client
@@ -196,20 +198,46 @@ local function _open(self)
   self.env.open_pane()
 end
 
+-- Internal: doklady obsahu v inventari (docs/content-v05.md 5.9); bez nich prazdne zoznamy
+local function _documents(self)
+  local function list(name)
+    local ok, items = pcall(self.env.player.itemsWithTag, name)
+    return ok and sb2_content_items.documents(items) or {}
+  end
+  return { licenses = list(sb2_content_items.LICENSE), permits = list(sb2_content_items.PERMIT) }
+end
+
+-- Internal: priepustka plati raz: po prejdenej kontrole sa spotrebuje
+local function _consumePermit(self, faction)
+  local ok, err = pcall(function()
+    for _, d in ipairs(self.env.player.itemsWithTag(sb2_content_items.PERMIT) or {}) do
+      local doc = sb2_content_items.documents({ d })[1]
+      if doc ~= nil and doc.faction == faction and doc.owner == self.env.uuid() then
+        self.env.player.consumeItem(d, true, true)
+        return
+      end
+    end
+  end)
+  if not ok then _log(self, "cannot consume the transit permit: " .. tostring(err), "warn") end
+end
+
 -- Public API (stable): host hraca potvrdil stanicu na svete `world_key` (agent relay). Raz za pobyt.
 function Client:arrive(station_id, world_key)
   if world_key == self.arrived then return end
   self.arrived, self.world_key = world_key, world_key
   local open = _open_record(self)
   _send(self, UMSG.customsArrival, { name = self.env.name(), arrival_id = self.env.new_id(), station_id = station_id,
-    manifest = self.scanner:scan(), seen = open and open.arrival_id or nil }, function(r)
+    manifest = self.scanner:scan(), documents = _documents(self), seen = open and open.arrival_id or nil }, function(r)
     if r == nil or r.ok ~= true or self.world_key ~= world_key then return end
     local T = self.env.T
     if r.fled ~= nil then
       self.env.radio(T("smug.radio.fled", _faction(self, r.fled.faction), r.fled.station))
     end
     _sendBan(self, r.faction or (r.inspection and r.inspection.faction), r.ban_until)
-    if r.result == "clean" then
+    if r.result == "permit" then
+      _consumePermit(self, r.permit)
+      self.env.radio(T("smug.radio.permit", _faction(self, r.permit)))
+    elseif r.result == "clean" then
       self.env.radio(T("smug.radio.clean", _faction(self, r.faction)))
     elseif r.result == "found" or r.result == "decided" then
       self.inspection = r.inspection
@@ -317,7 +345,7 @@ local function _systemStep(self)
   self.env.player.setProperty(sb2_customs_client.SYSTEM_PROPERTY, key)
   local carried = self.scanner:scan()
   if #carried == 0 then return end
-  _send(self, UMSG.customsRisk, { system = sys }, function(r)
+  _send(self, UMSG.customsRisk, { system = sys, documents = _documents(self) }, function(r)
     if r == nil or r.ok ~= true then return end
     for i = 1, #r.stations do
       local st, n = r.stations[i], 0
