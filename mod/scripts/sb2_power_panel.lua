@@ -254,7 +254,7 @@ function Panel:viewOpts()
     self.power_cfg = type(cfg) == "table" and cfg or false
   end
   return { station_name = env.station_name, faction_color = env.faction_color,
-    config = self.power_cfg or nil, colors = env.ui.terrColors }
+    config = self.power_cfg or nil, colors = env.ui.terrColors, company_colors = env.ui.terrCompanyColors }
 end
 
 -- Public API (stable): vrati nic; volat z update()

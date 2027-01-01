@@ -1098,7 +1098,9 @@ function Host:status(universe, fs, day, args)
     if t.p > state.power_p and next_p == nil then next_p = t.p end
   end
   local last = state.income_days[#state.income_days]
-  return { ok = true, day = day, company = co.api.name(co.state), member = member == true, tier = state.tier,
+  local company = type(co.state.company) == "table" and co.state.company or {}
+  return { ok = true, color = type(company.color) == "string" and company.color or nil,
+    day = day, company = co.api.name(co.state), member = member == true, tier = state.tier,
     p = state.power_p, next_p = next_p, income = last and last.d == day and last.net or 0,
     tariff_income = last and last.d == day and last.tariff or 0, quadrants = sb2_util.count(state.quadrants),
     threshold = self.cfg.takeover.threshold, rows = rows, hidden = hidden,
