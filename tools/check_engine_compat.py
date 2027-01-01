@@ -77,6 +77,9 @@ BUILTIN_CALLBACKS = {"close", "null"}  # pane built-ins, not script functions
 
 
 # --------------------------------------------------------------------------- text helpers
+ENGINE_EXTRA_KEYWORDS = ("defer", "goto")
+
+
 def read_text(path):
     with open(path, "rb") as f:
         return f.read().decode("utf-8", "replace")
@@ -330,11 +333,21 @@ class Checker:
             code, strings = "", json_strings(text)
         if is_lua and kind == "mod":
             self.check_global(rp, code)
+            self.check_keywords(rp, code)
             self.check_api(rp, code)
         if self.roots or os.path.isdir(scope_root):
             self.check_assets(scope_root, path, rp, strings)
         if not is_lua and kind == "mod" and path.endswith(".config"):
             self.check_pane(scope_root, rp, text)
+
+    # -- 2a: keywords of the fork's Lua (source/extern/lua/llex.c luaX_tokens) that plain Lua 5.1 lacks:
+    # a mod file using one as a name (local, field, parameter) fails to load in the game, while the
+    # Lua 5.1/5.3/5.4 unit tests still pass (the universe script crashed on `local defer` in 2027-01).
+    def check_keywords(self, rp, code):
+        for word in ENGINE_EXTRA_KEYWORDS:
+            for m in re.finditer(r"(?<![\w])%s(?![\w])" % word, code):
+                self.f.add("ERROR", rp, lineno(code, m.start()), "KEYWORD",
+                           "`%s` is a reserved word in the engine's Lua; rename it (file will not load)" % word)
 
     # -- 2: _G
     def check_global(self, rp, code):

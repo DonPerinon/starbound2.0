@@ -245,6 +245,119 @@ t.check(msg("companyLedger", B, {}).reason == "not_member", "ledger is for membe
 local seg = lb.load(ledger.segmentKey(L.sealed[1].k)); seg.rows[1].px = 1; lb.save(ledger.segmentKey(L.sealed[1].k), seg)
 t.check(#msg("companyLedger", G, { before = 90, limit = 50 }).damaged == 1, "damaged segment is reported")
 
+-- ---- rychly zapis knihy (ledger perf): lacna zaloha, odlozeny zapis dna, pad medzi krokmi ----
+do
+  -- zapisy do ulozista a ich poradie
+  local function spy(backend)
+    local w = { writes = {} }
+    for k, v in pairs(backend) do w[k] = v end
+    w.save = function(k, v) w.writes[#w.writes + 1] = k; if w.fail then error("disk full") end; backend.save(k, v) end
+    return w
+  end
+  local function fp(hh) return storage.fingerprint(hh.state) end
+  local rc = util.deepCopy(cfg)
+  rc.treasury.op_ring, rc.treasury.ops_per_minute = 64, 1000
+  rc.ledger = { segment = 10, hot_segments = 2, closings_max = 2 }
+  local mem = storage.newMemoryBackend()
+  local sp = spy(mem)
+  h = newHost(sp, rc)
+  msg("companyCreate", G, create)
+  t.check(h:credit(100000, "adjust", "seed", "") == true, "seeded")
+
+  -- lacna zaloha: neuspesny zapis vrati presne povodny stav (aj s orezanim ringu host_refs)
+  for i = 1, 70 do h:credit(1, "fill", "f" .. i) end
+  t.check(#h.state.host_refs == 64, "host_refs ring full and trimming")
+  local before_fp, pool_ref, refs_ref = fp(h), h.state.balances, h.state.host_refs
+  sp.fail = true
+  local okf, errf = h:debit(7, "fleet_upkeep", "day:1")
+  sp.fail = nil
+  t.check(not okf and errf == "save_failed" and fp(h) == before_fp, "failed post restores the exact state (light backup)")
+  t.check(h.state.balances == pool_ref and h.state.host_refs == refs_ref, "restored in place (other modules keep their references)")
+  t.check(h:debit(7, "fleet_upkeep", "day:1") == true and invariant(h.state), "the same post books after the failure")
+  -- chyba uprostred hostPost (po zmene stavu): tiez presny navrat
+  local real_hp = company.hostPost
+  company.hostPost = function(...) real_hp(...); error("boom") end
+  before_fp = fp(h)
+  t.check(select(2, h:credit(5, "tariff_income", "day:1")) == "save_failed" and fp(h) == before_fp, "error inside hostPost restores the state")
+  h:batch(function() t.check(select(2, h:credit(5, "tariff_income", "day:1")) == "save_failed", "same inside a batch") end)
+  company.hostPost = real_hp
+  t.check(fp(h) == before_fp and not h.pending, "batch error left nothing behind")
+
+  -- odlozeny zapis: v pamati hned, v ulozisku az commit, jeden zapis za vsetky riadky
+  local pool0, n0 = h.state.balances.pool, h.state.ledger.next_n
+  sp.writes = {}
+  local r = { h:batch(function(a, b)
+    t.check(h:credit(300, "tariff_income", "day:2", "") == true and h:debit(120, "fleet_upkeep", "day:2", "") == true,
+      "posts inside a batch succeed")
+    t.check(select(3, h:debit(120, "fleet_upkeep", "day:2", "")) == "duplicate", "dedupe works inside the batch")
+    t.check(select(2, h:debit(121, "fleet_upkeep", "day:2", "")) == "ref_conflict", "ref conflict inside the batch")
+    return a + b, "x"
+  end, 2, 3) }
+  t.check(r[1] == 5 and r[2] == "x", "batch returns what fn returns")
+  t.check(#sp.writes == 0 and h.pending and h.state.balances.pool == pool0 + 180, "no storage write during the batch")
+  -- pad pred commitom: riadky aj ich ref chybaju spolu, kniha sedi so zostatkami
+  local crashed = newHost(mem, rc)
+  t.check(crashed.state.balances.pool == pool0 and crashed.state.ledger.next_n == n0 and crashed.readonly == nil,
+    "crash before commit: money and refs are lost together, ledger consistent")
+  t.check(crashed:credit(300, "tariff_income", "day:2", "") == true, "after such a crash the caller's retry books the row")
+  -- commit zlyha: stav ostava v pamati a zapise ho dalsi pokus
+  sp.fail = true
+  local cok = h:commit()
+  sp.fail = nil
+  t.check(cok == false and h.pending and h.state.balances.pool == pool0 + 180, "failed commit keeps the rows in memory")
+  sp.writes = {}
+  t.check(h:commit() == true and #sp.writes == 1 and sp.writes[1] == company.KEY and not h.pending, "commit = one write")
+  t.check(h:commit() == true and #sp.writes == 1, "nothing pending, nothing written")
+  local after = newHost(mem, rc)
+  t.check(after.state.balances.pool == pool0 + 180 and after.readonly == nil
+    and select(3, after:debit(120, "fleet_upkeep", "day:2", "")) == "duplicate", "after commit: rows and refs survive a restart")
+
+  -- zmena firmy pocas odlozenych riadkov ich zapise tiez (a dalsi commit uz nic nerobi)
+  h:batch(function() h:credit(11, "tariff_income", "day:3", "") end)
+  sp.writes = {}
+  t.check(msg("companyDeposit", G, { op_id = "lp-dep1", account = "pool", amount = 5 }).ok and not h.pending,
+    "a player operation persists the pending rows with it")
+  t.check(newHost(mem, rc).state.balances.pool == h.state.balances.pool, "both are durable")
+
+  -- zapecatenie segmentu pri commite (viac ako `segment` riadkov naraz), uzavierka v dalsom zapise
+  local sealed0 = #h.state.ledger.sealed
+  h:batch(function() for i = 1, 25 do h:credit(2, "tariff_income", "big" .. i, "") end end)
+  sp.writes = {}
+  h:commit()
+  t.check(#h.state.ledger.sealed == sealed0 + 1 and #h.state.ledger.open == 0 and sp.writes[1]:find(ledger.SEGMENT_PREFIX, 1, true) == 1,
+    "commit seals the whole open segment first, then writes the state")
+  h:credit(1, "tariff_income", "after-seal", "")
+  t.check(#h.state.ledger.sealed <= rc.ledger.hot_segments + 1 and invariant(h.state), "fold runs on the next write")
+  local again = newHost(mem, rc)
+  t.check(again.readonly == nil and again.state.balances.pool == h.state.balances.pool, "restart after seal and fold: consistent")
+  local q = msg("companyLedger", G, { limit = 50 })
+  t.check(q.ok and q.entries[1].ref == "after-seal" and q.entries[2].ref == "big25" and #q.damaged == 0, "ledger order kept (Firma > Kniha)")
+
+  -- rovnake vysledky ako okamzity zapis (zostatky, poradie, n, bal); odlisne je iba rezanie segmentov (commit
+  -- zapecati vsetky riadky dna naraz, segment moze mat viac ako `segment` riadkov), preto 20 najnovsich
+  local function run(batched)
+    local m2 = storage.newMemoryBackend()
+    h = newHost(m2, rc)
+    msg("companyCreate", G, create)
+    h:credit(5000, "adjust", "seed", "")
+    local function posts()
+      for d = 1, 30 do
+        h:credit(40 + d, "tariff_income", "day:" .. d, "")
+        h:debit(25, "fleet_upkeep", "day:" .. d, "")
+        h:debit(25, "fleet_upkeep", "day:" .. d, "")
+      end
+    end
+    if batched then h:batch(posts); h:commit() else posts() end
+    local out = {}
+    for _, e in ipairs(msg("companyLedger", G, { limit = 20 }).entries) do out[#out + 1] = e.n .. ":" .. e.px .. ":" .. e.bal .. ":" .. e.ref end
+    return h.state.balances.pool .. "|" .. table.concat(out, ","), newHost(m2, rc).state.balances.pool
+  end
+  local a1, a2 = run(false)
+  local b1, b2 = run(true)
+  t.check(a1 == b1 and a2 == b2, "batched and immediate posts give identical balances and ledger rows")
+  h = newHost(storage.newMemoryBackend())
+end
+
 -- ---- klient: outbox, pad, opakovanie ----
 h = newHost(storage.newMemoryBackend())
 msg("companyCreate", G, create)

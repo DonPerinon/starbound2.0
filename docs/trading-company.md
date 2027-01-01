@@ -278,6 +278,16 @@ Udalosti bez pixelov (vstup, odchod, premenovanie, pohyb vo sklade) nie sú v kn
 
 Malý ring (100) neúčtovných udalostí: `founded`, `invited`, `joined`, `left`, `kicked`, `founder_changed`, `renamed`, `settings`, `depot_put`, `depot_take`, `depot_opened`, `depot_frozen`, `contract_accepted`. Tvar ako riadok knihy bez `px/bal`, s `p` (parametre ≤ 6). Je v stave firmy (nie v segmentoch). Dôležité kusy idú aj do Event Logu (12).
 
+### 5.6 Zápis knihy a rozpočet rezu (implementácia, 2027-01)
+
+Stav firmy (`sb2_company_state`: zostatky, otvorený segment knihy, ringy `ops` / `host_refs` / `tithes`, `journal`, metadáta segmentov a uzávierky) je **jeden kľúč**. Peniaze a idempotentný kľúč (`kind|ref` v `host_refs`) sa preto zapíšu vždy spolu, alebo vôbec. Rozloženie úložiska sa nemení (schema ostáva 1).
+
+- **Lacná záloha.** `credit` / `debit` / `tithe` (`sb2_company.hostPost`, `.tithe`) iba pridávajú: zostatok, riadok do `ledger.open`, záznam do ringu, `alert`, orezanie `journal`. Pred zmenou sa preto robí plytká kópia týchto tabuliek (nie `deepCopy` celého stavu); pri chybe zápisu alebo chybe uprostred zmeny sa obsah vráti na mieste (iné moduly držia odkazy na tabuľky stavu). Keď zápis môže zapečatiť segment alebo zložiť uzávierku (menia `sealed` / `closings` na mieste), ostáva plná kópia.
+- **Jeden zápis za deň.** `sb2_economy_day` obalí krok mocnosti po FIS (`ctx.power.afterFaction`: správa a clo P1, údržba a záchrana flotily P2) do `company_host:batch`: riadky sa zaúčtujú iba v pamäti (výsledky `ok` / `duplicate` / `ref_conflict` / `insufficient` sú rovnaké ako pri okamžitom zápise). Hneď potom, v **samostatnej jednotke rezu** (`sb2_budget.cut` + `sb2_budget.pcall`, hlavné vlákno), `company_host:commit()` zapíše stav jedným zápisom bez flushu (flush spraví universe host po uložení dňa).
+- **Poradie zápisov (bariéra).** Stav, ktorý riadky dňa považuje za zaúčtované, sa smie uložiť až po nich: `commit` volá `power:save()` (aj za flotilu), `_persist` universe hostu a `uninit` pred uložením subsystémov. Každá iná zmena firmy (správa hráča, `tithe`, denný `tick`) zapíše celý stav v pamäti, teda aj odložené riadky. Mimo `batch` (správy, tick útoku, zmluvy) sa zapisuje okamžite ako predtým.
+- **Okno pádu.** Pád medzi zaúčtovaním v pamäti a `commit` stratí riadky dňa **spolu** s ich `ref` (kniha a zostatky sedia, nič sa nezdvojí). Deň jadra sa ukladá až po hookoch (počas rozrobeného dňa host neukladá) a stav mocnosti / flotily až po `commit` (bariéra), takže po reštarte sa deň prepočíta a riadky sa zaúčtujú znova – `ref` ešte nie je zapísaný, nič sa nestratí ani nezdvojí. Pád po `commit` a pred uložením stavu mocnosti je známe okno KI-063 (peniaze ostanú zaúčtované, opakovanie je idempotentné podľa `ref`), rovnako ako pri okamžitom zápise. Zlyhaný `commit` (napr. plné úložisko) nechá riadky v pamäti, zaloguje P1 a skúsi sa pri ďalšom zápise firmy; `power:save` potom beží ďalej (zlyhá spravidla tiež, úložisko je spoločné).
+- **Segmenty.** `commit` zapečatí naraz všetky riadky otvoreného segmentu, segment preto môže mať o riadky jedného dňa viac ako `segment`. Zloženie najstaršieho segmentu do uzávierky (`fold`) prebehne až v nasledujúcom zápise po zapečatení, aby jeden zápis odtláčal najviac jeden segment; poškodený segment sa skúsi znova až po ďalšom zapečatení (ako predtým).
+
 ---
 
 ## 6. Výkaz členov („kto čo zarobil a minul“)
@@ -666,6 +676,7 @@ FU kontajnery a kheAA, vanilla platby obchodníka, ceny a recepty FU, `merchant.
 | Desiatok | pri výplate zmluvy / eskorty | O(1) |
 | Denný krok firmy | raz za ekonomický deň | nájom O(sklady ≤ 3), lehoty O(bývalí členovia), rollover výkazu O(členovia); < 0,05 ms |
 | Kompakcia knihy | raz za 100 riadkov | O(100) súčet; < 0,2 ms, mimo denného kroku |
+| Zápis stavu firmy (credit/debit, `commit`) | pri zmene; riadky dňa mocnosti raz za deň (5.6) | odhad veľkosti + kontrola celého kľúča (~30 KiB): ~1 ms mimo hry; so zapečatením segmentu ~3–4 ms (raz za ~100 riadkov) |
 | Zrkadlo `co` | pri zmene, throttle 10 s | ≤ 3 KB |
 | Pane | iba pri otvorení / Refresh | request ≤ 50 riadkov |
 

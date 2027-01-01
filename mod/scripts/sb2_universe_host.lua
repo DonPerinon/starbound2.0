@@ -440,6 +440,8 @@ end
 -- rezoch sa core:day() zmeni uz o update skor, nez sa den ulozi.
 local function _persist(self, saved_before)
   local core = self.core
+  -- odlozene riadky knihy firmy (Host:batch v dennom kroku) pred ulozenim subsystemov, ktore na ne odkazuju
+  if self.company ~= nil then self.company:commit() end
   local bounty_saved = self.bounty ~= nil and self.bounty:save(core:day())
   -- reputacia PRED zmluvami: zmluvy nesu `rep_done`; pad medzi zapismi nesmie reputaciu stratit
   -- (opakovanie je bezpecne, id `contract:<id>:<uuid>` sa zapocita raz)
@@ -577,6 +579,7 @@ end
 function UniverseHost:uninit()
   if self.state == "running" then _finishDayNow(self, "shutdown") end
   if self.state == "running" then
+    if self.company ~= nil then self.company:commit() end
     self.core:flush()
     if self.bounty ~= nil then self.bounty:save(self.core:day()) end
     if self.reputation ~= nil then self.reputation:save(self.core:day()) end

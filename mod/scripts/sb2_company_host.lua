@@ -7,8 +7,10 @@
 -- iba citanie.
 -- Autor operacie: ak engine da handleru id klienta (fork F41), berie sa zo spojenia; inak plati trust-based
 -- fallback: uuid z payloadu, ktore musi patrit pripojenemu klientovi.
--- Used by: sb2_universe_host (make_company), buduci Player Power (credit/debit/getState), testy
--- Performance: raz za spravu / den; zapis iba pri zmene
+-- Odlozeny zapis dna (docs/trading-company.md 5.6): v Host:batch sa credit/debit/tithe iba zauctuju v pamati,
+-- Host:commit ich zapise jednym zapisom; commit musi prebehnut pred ulozenim stavu, ktory na riadky odkazuje.
+-- Used by: sb2_universe_host (make_company), sb2_economy_day (batch/commit), Player Power (credit/debit/getState), testy
+-- Performance: raz za spravu / den; zapis iba pri zmene; credit/debit bez kopie celeho stavu (lacna zaloha)
 -- Lua 5.1 striktne.
 --
 -- STABLE API:
@@ -19,6 +21,8 @@
 --     Idempotentne podla (kind, ref): opakovanie vrati true, nil, "duplicate" a nic nezauctuje; ina suma pod tym
 --     istym klucom = false, "ref_conflict". Odmietnutie: false, kod ("insufficient", "no_company", "disabled",
 --     "readonly", "bad_request", "balance_cap", "save_failed"), citatelny popis. UI text = "company.error.<kod>".
+--   host:batch(fn, ...) -> vysledky fn        (zapisy credit/debit/tithe vo fn sa odlozia, viz vyssie)
+--   host:commit() -> true | false, chyba       (zapise odlozene riadky; hlavne vlakno, nie v coroutine)
 local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _ENV is the same globals table
 
 local function sb2_load(name)
@@ -33,6 +37,9 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_storage = sb2_load("sb2_storage")
 local sb2_company = sb2_load("sb2_company")
 local sb2_company_ledger = sb2_load("sb2_company_ledger")
+
+local unpack = unpack or table.unpack -- Lua 5.1 global vs 5.2+ table.unpack
+local function _pack(...) return { n = select("#", ...), ... } end
 
 local sb2_company_host = {}
 local Host = {}
@@ -61,7 +68,7 @@ function sb2_company_host.new(env)
   end
   sb2_company.validateConfig(env.cfg)
   return setmetatable({ env = env, cfg = env.cfg, state = nil, disabled = nil, readonly = nil, rate = {},
-    events_day = { day = -1, count = 0 } }, Host)
+    events_day = { day = -1, count = 0 }, batching = nil, pending = nil, pending_events = {} }, Host)
 end
 
 -- Public API (stable): true / false (vypnuta, ulozeny stav sa neprepise)
@@ -97,25 +104,38 @@ end
 function Host:isEnabled() return self.state ~= nil and self.disabled == nil end
 function Host:getState() return self:isEnabled() and self.state or nil end
 
--- Internal: ulozi stav (segment pred stavom, mazanie po nom); chyba = error
-local function _persist(self, force)
+-- Internal: ulozi stav (segment pred stavom, mazanie po nom); chyba = error. no_flush = zapis dna (flush
+-- spravi universe host po ulozeni dna).
+local function _persist(self, force, no_flush)
   local inner, st = self.env.inner, self.state
   local seg = sb2_company_ledger.seal(st.ledger, self.cfg.ledger)
   local deletes = {}
   if seg ~= nil then
     inner.save(seg.key, seg.value)
+    self.fold_blocked = nil
+  elseif #st.ledger.sealed > self.cfg.ledger.hot_segments and not self.fold_blocked then
+    -- uzavierka az v dalsom zapise po zapecateni: jeden zapis cita / odtlaca najviac jeden segment (rozpocet rezu);
+    -- poskodeny segment sa znova skusi az po dalsom zapecateni (ako predtym)
     local why
     deletes, why = sb2_company_ledger.fold(st.ledger, self.cfg.ledger, inner.load)
-    if why ~= nil then _log(self, "error: old ledger rows cannot be summarised, kept as they are: " .. why, "error") end
+    if why ~= nil then
+      self.fold_blocked = true
+      _log(self, "error: old ledger rows cannot be summarised, kept as they are: " .. why, "error")
+    end
   end
-  while #st.journal > 20 and sb2_storage.estimateJsonSize(st) > self.cfg.company.state_max_bytes do
-    table.remove(st.journal, 1)
+  -- orezanie dennika: velkost sa pocita raz, odobraty zaznam odpocita svoju cast (zaznam + ciarka)
+  if #st.journal > 20 then
+    local size, cap = sb2_storage.estimateJsonSize(st), self.cfg.company.state_max_bytes
+    while #st.journal > 20 and size > cap do
+      size = size - sb2_storage.estimateJsonSize(table.remove(st.journal, 1)) - 1
+    end
   end
   inner.save(sb2_company.KEY, st)
   for i = 1, #deletes do
     if inner.delete then pcall(inner.delete, deletes[i]) end
   end
-  sb2_storage.flush(inner, force)
+  self.pending = nil  -- ulozeny je cely stav v pamati, aj odlozene riadky dna
+  if not no_flush then sb2_storage.flush(inner, force) end
 end
 
 -- Internal: udalosti do dennika (strop za den; velke vybery a opravy vzdy)
@@ -136,19 +156,72 @@ local function _emit(self, events, day)
   end
 end
 
+-- Internal: udalosti odlozenych riadkov dna (az po ich zapise)
+local function _flushEvents(self)
+  local q = self.pending_events
+  if q[1] == nil then return end
+  self.pending_events = {}
+  for i = 1, #q do _emit(self, q[i].events, q[i].day) end
+end
+
+-- Internal: lacna zaloha pre sb2_company.hostPost a .tithe. Tie iba pridavaju: zostatky (hodnoty), riadok do
+-- ledger.open (+ next_n), zaznam do ringov host_refs / tithes (orezanie zo zaciatku), alert; _persist orezava
+-- journal. Existujuce riadky ani zaznamy ringov sa na mieste nemenia, staci plytka kopia tychto tabuliek.
+-- Zapecatenie segmentu (meni sealed, tips, closings na mieste) sa kryje plnou kopiou, viz _transaction.
+local POST_TABLES = { "balances", "host_refs", "tithes", "journal" }
+
+local function _shallow(t)
+  local o = {}
+  for k, v in pairs(t) do o[k] = v end
+  return o
+end
+
+-- Internal: obsah tabulky `t` nahradi kopiou (na mieste: ine moduly drzia odkaz na tabulky stavu)
+local function _refill(t, copy)
+  for k in pairs(t) do t[k] = nil end
+  for k, v in pairs(copy) do t[k] = v end
+end
+
+local function _postBackup(st)
+  local b = { top = _shallow(st), ledger = _shallow(st.ledger), open = _shallow(st.ledger.open) }
+  for i = 1, #POST_TABLES do b[POST_TABLES[i]] = _shallow(st[POST_TABLES[i]]) end
+  return b
+end
+
+local function _postRestore(st, b)
+  for i = 1, #POST_TABLES do _refill(b.top[POST_TABLES[i]], b[POST_TABLES[i]]) end
+  _refill(b.ledger.open, b.open)
+  _refill(b.top.ledger, b.ledger)
+  _refill(st, b.top)
+end
+
 -- Internal
 -- Zmena stavu ako transakcia: fn(env) -> vysledok, changed. Pri chybe zapisu sa stav v pamati vrati.
-local function _transaction(self, force, fn)
-  local backup = sb2_util.deepCopy(self.state)
+-- light = fn je sb2_company.hostPost / .tithe (lacna zaloha, viz _postBackup). Pocas self.batching (denny krok,
+-- Host:batch) sa light zmena iba zapamata (self.pending) a zapise ju Host:commit jednym zapisom.
+local function _transaction(self, force, fn, light)
+  local st = self.state
+  local deferred = light and self.batching
+  -- plna kopia, ked _persist moze zapecatit segment alebo zlozit uzavierku (menia sealed / closings na mieste)
+  local L, lcfg = st.ledger, self.cfg.ledger
+  local full = not light or (not deferred and (#L.open + 1 >= lcfg.segment
+    or (#L.sealed > lcfg.hot_segments and not self.fold_blocked)))
+  local backup = full and sb2_util.deepCopy(st) or _postBackup(st)
   local env = { day = self.env.day(), clock = self.env.clock(), load = self.env.inner.load }
   local ok, res, changed = pcall(fn, env)
-  if ok and changed then ok, res = pcall(function() _persist(self, force); return res end) end
+  if ok and changed and not deferred then ok, res = pcall(function() _persist(self, force); return res end) end
   if not ok then
-    self.state = backup
+    if full then self.state = backup else _postRestore(st, backup) end
     _log(self, "error: change rolled back: " .. tostring(res), "error")
     return nil, tostring(res)
   end
-  if changed then _emit(self, env.events, env.day) end
+  if changed and deferred then
+    self.pending = true
+    if env.events ~= nil then self.pending_events[#self.pending_events + 1] = { events = env.events, day = env.day } end
+  elseif changed then
+    _flushEvents(self)
+    _emit(self, env.events, env.day)
+  end
   return res
 end
 
@@ -159,7 +232,7 @@ local function _hostPost(self, sign, amount, kind, ref, note, actor)
     local r = sb2_company.hostPost(self.state, self.cfg, sign,
       { amount = amount, kind = kind, ref = ref, note = note, actor = actor }, env)
     return r, r.ok and not r.duplicate
-  end)
+  end, true)
   if r == nil then return false, "save_failed", err end
   if r.ok then
     if r.duplicate then return true, nil, "duplicate" end
@@ -189,7 +262,7 @@ function Host:tithe(args, reply)
     local px = sb2_company.tithe(self.state, self.cfg, { uuid = p.uuid, name = type(p.name) == "string" and p.name or "?" },
       { claim_id = args.claim_id, contract_id = args.contract_id, payout = reply.payout, fresh = reply.result == "accepted" }, env)
     return px, self.state.ledger.next_n ~= before
-  end)
+  end, true)
   return r or 0
 end
 
@@ -198,6 +271,33 @@ function Host:titheRate(uuid)
   local st = self:getState()
   if st == nil or self.readonly ~= nil or not sb2_company.isMember(st, uuid) or st.company.status ~= "active" then return 0 end
   return st.company.settings.tithe_pct or 0
+end
+
+-- Public API (stable)
+-- Zapisy dna jednym zapisom: fn(...) bezi s odlozenym zapisom credit/debit/tithe (stav v pamati hned, zapis
+-- az Host:commit). Vracia presne to, co fn; chyba fn sa propaguje (uz zauctovane riadky ostavaju odlozene).
+-- Pravidlo (docs/trading-company.md 5.6): commit PRED ulozenim stavu, ktory na tieto riadky odkazuje.
+function Host:batch(fn, ...)
+  local outer = self.batching
+  self.batching = true
+  local res = _pack(pcall(fn, ...))
+  self.batching = outer
+  if not res[1] then error(res[2], 0) end
+  return unpack(res, 2, res.n)
+end
+
+-- Public API (stable)
+-- Zapise odlozene riadky (Host:batch). true = nic necaka; false, chyba = zapis zlyhal, stav ostava v pamati
+-- a zapise ho dalsi commit alebo dalsia zmena firmy (zostatky a kniha v pamati sedia). Iba hlavne vlakno.
+function Host:commit()
+  if not self.pending or not self:isEnabled() then return true end
+  local ok, err = pcall(_persist, self, false, true)
+  if not ok then
+    _log(self, "P1 error: company state of the day could not be saved, kept in memory and retried: " .. tostring(err), "error")
+    return false, tostring(err)
+  end
+  _flushEvents(self)
+  return true
 end
 
 -- Public API (stable): denny krok; volat lubovolne casto, pracuje iba pri novom dni

@@ -794,7 +794,7 @@ local function _upkeepStep(self, co, day, universe)
   local bal = co.state and co.state.balances and co.state.balances.pool or 0
   local pay = math.min(total, math.floor(bal))
   local ok, err = true, nil
-  if pay >= 1 then ok, err = co.host:debit(pay, "fleet_upkeep", "day:" .. day, "") end
+  if pay >= 1 then ok, err = co.host:debit(pay, "fleet_upkeep", _coRef(self, "day:" .. day), "") end
   if not ok and err == "ref_conflict" then
     _log(self, "warning: fleet upkeep of day " .. day .. " was already booked with another amount", "warn")
     return
