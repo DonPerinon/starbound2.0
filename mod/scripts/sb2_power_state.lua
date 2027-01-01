@@ -1,5 +1,5 @@
 -- mod/scripts/sb2_power_state.lua
--- Universe stav `sb2_power_state` (docs/player-power.md 16.3, rozsah P1, schema 3): vlastnene stanice so zaznamom
+-- Universe stav `sb2_power_state` (docs/player-power.md 16.3, rozsah P1, schema 4): vlastnene stanice so zaznamom
 -- vlastnika a clom, dnesne akumulatory zdrojov, log vplyvu, prijem, krivda a akcie frakcii, ponuky, kvadranty,
 -- odlozene externe upravy pre FIS a dedupe ringy. Zapisuje ho iba universe host.
 -- Fail-closed: neznama schema alebo zly tvar = chyba pri validate, volajuci stav neprepise.
@@ -25,9 +25,12 @@ local sb2_power_state = {}
 -- 2: company_id = skutocne id firmy (co_<n>), nie konstanta "@co"
 -- 3 (P1): stations[*].owner (id firmy) a tariff, stance (krivda a akcie frakcii), offers, quadrants, pending_external,
 --    last_station (posledna stanica clena, pre admin prikazy)
+-- 4: admin_seq (pocitadlo id admin reportov a prikazov, prezije restart: FIS dedupe ich inak po restarte zahodi)
+--    a before_day (den, ktoreho beforeFaction uz spotreboval `today` a `pending_external` v tomto ulozenom stave;
+--    nil = nezname). Pad medzi ulozenim faction state a stavu mocnosti tak nezopakuje vcerajsie upravy.
 --    aditivne bez bumpu (docs/station-assault.md 8.3): stations[*].status = "occupied" | "owned" | nil,
 --    stations[*].acquired = "force" | "influence" | nil
-sb2_power_state.SCHEMA_VERSION = 3
+sb2_power_state.SCHEMA_VERSION = 4
 sb2_power_state.KEY = "sb2_power_state"
 -- zaloha stavu pred migraciou (jedna na verziu, prepise sa iba rovnakou verziou)
 sb2_power_state.BACKUP_PREFIX = "sb2_power_state_bak_v"
@@ -45,7 +48,8 @@ function sb2_power_state.new(company_id)
   return { schema_version = sb2_power_state.SCHEMA_VERSION, company_id = company_id, tier = "guild", power_p = 0,
     tier_below_days = 0, stations = {}, influence_log = {}, today = sb2_power_state.newToday(), trade_ring = {},
     counted_contracts = {}, tiers_known = {}, visits = {}, income_days = {}, op_ring = {}, migration_history = {},
-    stance = {}, offers = {}, next_offer_seq = 1, quadrants = {}, pending_external = {}, last_station = {} }
+    stance = {}, offers = {}, next_offer_seq = 1, quadrants = {}, pending_external = {}, last_station = {},
+    admin_seq = 0, before_day = nil }
 end
 
 -- Public API (stable): kluc zalohy pred migraciou zo schemy `from`
@@ -67,6 +71,7 @@ end
 -- v1 -> v2: "@co" neidentifikovalo firmu; nil = prevezme sa id aktualnej firmy (raz).
 -- v2 -> v3 (P1): vlastnena stanica dostane zaznam vlastnika (owner = company_id, pri nil ho doplni prevzatie
 -- firmy v _sync) a clo 0; pribudnu prazdne tabulky krivdy, ponuk, kvadrantov a odlozenych uprav. Nic sa nemaze.
+-- v3 -> v4: admin_seq = 0, before_day ostava nil (nezname, prvy denny krok ho zapise). Nic sa nemaze.
 -- Neznama / novsia verzia sa nemeni (validate ju odmietne). Volajuci zalohuje stav PRED migraciou (backupKey).
 function sb2_power_state.migrate(state)
   if type(state) ~= "table" then return state end
@@ -94,6 +99,11 @@ function sb2_power_state.migrate(state)
     state.schema_version = 3
     _history(state, 2, 3)
   end
+  if state.schema_version == 3 then
+    state.admin_seq = state.admin_seq or 0
+    state.schema_version = 4
+    _history(state, 3, 4)
+  end
   return state
 end
 
@@ -112,6 +122,8 @@ function sb2_power_state.validate(state)
     R(type(state.today[name]) == "table", "power state has no 'today." .. name .. "' table")
   end
   R(type(state.next_offer_seq) == "number", "power state: next_offer_seq must be a number")
+  R(type(state.admin_seq) == "number", "power state: admin_seq must be a number")
+  R(state.before_day == nil or type(state.before_day) == "number", "power state: before_day must be a number")
   for sid, st in pairs(state.stations) do
     R(type(sid) == "string" and type(st) == "table" and (st.owned_since == nil or type(st.owned_since) == "number")
       and (st.owner == nil or type(st.owner) == "string") and (st.tariff == nil or type(st.tariff) == "number")

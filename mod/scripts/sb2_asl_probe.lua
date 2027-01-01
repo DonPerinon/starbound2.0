@@ -479,24 +479,71 @@ end
 
 -- Public API (stable)
 -- Upratanie po prerusenej sonde PC-P2 (pad, zatvorenie hry, uvolnenie sveta): najde NPC typu z dennika pri
--- ulozenej polohe, ktore ma testovaci tim, a vrati mu povodny. Vrati pocet vratenych.
-function sb2_asl_probe.cleanupJournal(env, cfg)
+-- ulozenej polohe, ktore ma testovaci tim, a vrati mu povodny. Vrati pocet vratenych a stav: "restored" | "absent" (v aktivnej
+-- oblasti nie je NPC toho typu v testovacom time) | "cleared" (poskodeny dennik) | "timeout" (opts.final) |
+-- "waiting" (opts.wait: oblast este nie je nacitana) | "failed" (opts.wait: vratenie zlyhalo). Dennik sa zmaze
+-- iba pri restored / absent / cleared / timeout; pri waiting / failed ostava na dalsi pokus.
+-- opts = { wait = true (init sveta: NPC sa este nemusia nacitat), final = true (posledny pokus po timeoute) }
+function sb2_asl_probe.cleanupJournal(env, cfg, opts)
+  opts = opts or {}
   local jr = env.get_prop(sb2_asl_probe.GUARD_JOURNAL)
   if type(jr) ~= "table" or type(jr.pos) ~= "table" then
     env.set_prop(sb2_asl_probe.GUARD_JOURNAL, nil)
-    return 0
+    env.log(string.format("%s PC-P2 cleanup: malformed guard journal removed", sb2_asl_probe.TAG), "warn")
+    return 0, "cleared"
   end
-  local n = 0
+  local retry = opts.wait == true and opts.final ~= true
+  if retry then
+    local rect = { jr.pos[1] - 40, jr.pos[2] - 40, jr.pos[1] + 40, jr.pos[2] + 40 }
+    local ok = env.load_region(rect)
+    if not (ok or env.region_active(rect)) then return 0, "waiting" end
+  end
+  local n, found, seen = 0, 0, {}
+  local function restore(id)
+    if seen[id] or env.npc_type(id) ~= jr.type or not _sameTeam(env.team(id), jr.test) then return end
+    seen[id] = true
+    found = found + 1
+    pcall(env.set_team, id, jr.team)
+    if _sameTeam(env.team(id), jr.team) then n = n + 1 end
+  end
   local ids = env.npcs(jr.pos, 40) or {}
-  for i = 1, #ids do
-    if env.npc_type(ids[i]) == jr.type and _sameTeam(env.team(ids[i]), jr.test) then
-      pcall(env.set_team, ids[i], jr.team)
-      if _sameTeam(env.team(ids[i]), jr.team) then n = n + 1 end
-    end
+  for i = 1, #ids do restore(ids[i]) end
+  if found == 0 and retry and type(jr.unique) == "string" and type(env.load_unique) == "function" then
+    local uok, id = pcall(env.load_unique, jr.unique)
+    if uok and id ~= nil then restore(id) end
+  end
+  if retry and found > n then
+    return n, "failed"
   end
   env.set_prop(sb2_asl_probe.GUARD_JOURNAL, nil)
-  env.log(string.format("%s PC-P2 cleanup: restored %d guard(s) of type %s to %s", sb2_asl_probe.TAG, n, tostring(jr.type), _teamStr(jr.team)), "info")
-  return n
+  local status = n > 0 and "restored" or (opts.final and "timeout" or "absent")
+  if status == "timeout" then
+    env.log(string.format("%s PC-P2 cleanup: gave up, %d of %d guard(s) of type %s restored to %s, journal removed", sb2_asl_probe.TAG,
+      n, found, tostring(jr.type), _teamStr(jr.team)), "warn")
+  else
+    env.log(string.format("%s PC-P2 cleanup: restored %d guard(s) of type %s to %s", sb2_asl_probe.TAG, n, tostring(jr.type),
+      _teamStr(jr.team)) .. (found == 0 and " (no guard in the test team near the journal position)" or ""), "info")
+  end
+  return n, status
+end
+
+-- Public API (stable)
+-- Upratanie dennika PC-P2 po starte sveta: NPC okolo dennika sa nacitaju az po init, preto sa pokus opakuje
+-- z update (raz za `every` s) az do `timeout` s. env = ako cleanupJournal. Vrati objekt so :step(dt) -> true (hotovo).
+function sb2_asl_probe.newJournalCleanup(env, cfg, timeout, every)
+  local c = { env = env, cfg = cfg, left = timeout or 60, every = every or 1, t = 0, done = false, tries = 0 }
+  function c:step(dt)
+    if self.done then return true end
+    self.t = self.t + (type(dt) == "number" and dt or 1 / 60)
+    if self.tries > 0 and self.t < self.every then return false end
+    self.left, self.t, self.tries = self.left - self.t, 0, self.tries + 1
+    local final = self.left <= 0
+    local _, status = sb2_asl_probe.cleanupJournal(self.env, self.cfg, { wait = true, final = final })
+    self.status = status
+    self.done = status ~= "waiting" and status ~= "failed"
+    return self.done
+  end
+  return c
 end
 
 -- Internal: caps

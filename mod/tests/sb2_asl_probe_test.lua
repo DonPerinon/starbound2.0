@@ -425,6 +425,48 @@ do -- upratanie po pade: dennik na svete, straz v testovacom time
     "cleanup on world init restores the guard found by type and test team")
   t.check(logHas(w, "PC-P2 cleanup: restored 1 guard") ~= nil, "cleanup logs")
 end
+do -- upratanie pri init sveta: okolie dennika este nie je nacitane -> dennik ostava, pokus sa opakuje z update
+  local w = fakeWorld(hall(), { npcs = {}, teams = { [13] = { type = "enemy", team = 1 } } })
+  local active = false
+  w.env.load_region = function() return false end
+  w.env.region_active = function() return active end
+  w.props[probe.GUARD_JOURNAL] = { v = 1, id = 999, type = "villageguard", pos = { 135, 10 }, team = { type = "friendly", team = 0 },
+    test = { type = "enemy", team = 1 } }
+  local c = probe.newJournalCleanup(w.env, cfg, 60, 1)
+  t.check(c:step(0) == false and c.status == "waiting" and w.props[probe.GUARD_JOURNAL] ~= nil,
+    "init before the region is loaded: journal kept, no NPC touched")
+  for _ = 1, 30 do c:step(1 / 60) end
+  t.check(c.tries == 1, "retries at most once per second")
+  active = true
+  for _ = 1, 70 do c:step(1 / 60) end
+  t.check(c.done and c.status == "absent" and w.props[probe.GUARD_JOURNAL] == nil,
+    "region active, no guard in the test team: journal removed")
+  -- okolie nacitane neskor, straz sa objavi s nim
+  local w2 = fakeWorld(hall(), { npcs = guard_npcs, teams = { [13] = { type = "enemy", team = 1 }, [12] = { type = "friendly", team = 0 } } })
+  local act2 = false
+  w2.env.load_region = function() return false end
+  w2.env.region_active = function() return act2 end
+  w2.props[probe.GUARD_JOURNAL] = { v = 1, id = 999, type = "villageguard", pos = { 135, 10 }, team = { type = "friendly", team = 0 },
+    test = { type = "enemy", team = 1 } }
+  local c2 = probe.newJournalCleanup(w2.env, cfg, 60, 1)
+  c2:step(0)
+  for _ = 1, 3 * 60 do c2:step(1 / 60) end
+  t.check(not c2.done and w2.teams[13].type == "enemy" and w2.props[probe.GUARD_JOURNAL] ~= nil, "still waiting for the region")
+  act2 = true
+  for _ = 1, 70 do c2:step(1 / 60) end
+  t.check(c2.done and c2.status == "restored" and w2.teams[13].type == "friendly" and w2.props[probe.GUARD_JOURNAL] == nil
+    and logHas(w2, "PC-P2 cleanup: restored 1 guard") ~= nil, "guard restored once its region is active, journal removed")
+  -- vratenie zlyha: dennik ostava, po timeoute sa zmaze s varovanim
+  local w3 = fakeWorld(hall(), { npcs = guard_npcs, set_error = true, teams = { [13] = { type = "enemy", team = 1 } } })
+  w3.props[probe.GUARD_JOURNAL] = { v = 1, id = 999, type = "villageguard", pos = { 135, 10 }, team = { type = "friendly", team = 0 },
+    test = { type = "enemy", team = 1 } }
+  local c3 = probe.newJournalCleanup(w3.env, cfg, 5, 1)
+  c3:step(0)
+  t.check(c3.status == "failed" and w3.props[probe.GUARD_JOURNAL] ~= nil, "failed restore keeps the journal for a retry")
+  for _ = 1, 7 * 60 do c3:step(1 / 60) end
+  t.check(c3.done and c3.status == "timeout" and w3.props[probe.GUARD_JOURNAL] == nil and logHas(w3, "gave up") ~= nil,
+    "timeout removes the journal with a warning")
+end
 do -- bez straze
   local w = fakeWorld(hall(), { npcs = { { id = 11, type = "villager", pos = { 131, 10 } } } })
   runJob(w, "guard", nil, 50)

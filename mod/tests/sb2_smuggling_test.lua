@@ -408,4 +408,38 @@ t.check(texts.bodyLabel:find("Floran", 1, true) ~= nil, "info pane second page")
 toggleForce(); update(0.1); update(0.1)
 t.check(hi.state.force == nil and texts.forceButton == i18n.t("smug.info.force.off"), "admin test switch toggles")
 
+-- 9) review 5: tranzitny priepis sa spotrebuje iba platny (podla dna servera), najskor vyprsavajuci
+do
+  local PERMIT_TAG = "sb2_transit_permit"  -- sb2_content_items.PERMIT
+  local function permit(faction, owner, expires) return { name = "sb2_transit_permit", count = 1,
+    parameters = { sb2 = { faction = faction, owner = owner, expires_day = expires } } } end
+  local ppl = playerStub({}, { money = 0 })
+  local held = { permit("floran", "c9", 8), permit("floran", "c9", 30), permit("apex", "c9", 12),
+    permit("floran", "other", 11), permit("floran", "c9", 14) }
+  local consumed = {}
+  ppl.itemsWithTag = function(tag) return tag == PERMIT_TAG and held or {} end
+  ppl.consumeItem = function(d) consumed[#consumed + 1] = d; return true end
+  local reply = { ok = true, result = "permit", permit = "floran", day = 10, station = "S" }
+  local pc = client_m.new({ player = ppl, scfg = scfg, ccfg = ccfg, tags_cfg = tags_cfg, T = i18n.t, log = log,
+    item_config = itemConfig, item_name = function(x) return x end,
+    send = function() return promise(util.deepCopy(reply)) end, agent = function() end, open_pane = function() end,
+    radio = function() end, uuid = function() return "c9" end, name = function() return "Pia" end,
+    entity_id = function() return 9 end, new_id = function() return "pa1" end, on_ship = function() return false end,
+    current_system = function() return { 1, 2, 3 } end })
+  pc:arrive("st1", "wp")
+  pc:step(0.1, "wp")
+  t.check(#consumed == 1 and consumed[1].parameters.sb2.expires_day == 14 and consumed[1].count == 1,
+    "the valid permit expiring soonest is consumed, not the expired one (day 10)")
+  consumed, reply.day = {}, nil
+  pc = client_m.new({ player = ppl, scfg = scfg, ccfg = ccfg, tags_cfg = tags_cfg, T = i18n.t, log = log,
+    item_config = itemConfig, item_name = function(x) return x end,
+    send = function() return promise(util.deepCopy(reply)) end, agent = function() end, open_pane = function() end,
+    radio = function() end, uuid = function() return "c9" end, name = function() return "Pia" end,
+    entity_id = function() return 9 end, new_id = function() return "pa2" end, on_ship = function() return false end,
+    current_system = function() return { 1, 2, 3 } end })
+  pc:arrive("st1", "wq")
+  pc:step(0.1, "wq")
+  t.check(#consumed == 0, "a reply without the server day consumes nothing (logged)")
+end
+
 t.finish()

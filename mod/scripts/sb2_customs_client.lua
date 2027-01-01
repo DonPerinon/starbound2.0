@@ -208,15 +208,26 @@ local function _documents(self)
 end
 
 -- Internal: priepustka plati raz: po prejdenej kontrole sa spotrebuje
-local function _consumePermit(self, faction)
+-- Internal: spotrebuje platny tranzitny priepis frakcie (ten, ktory vyprsi najskor). day = den servera z odpovede
+-- (host priepis overil tym istym sb2_content_items.valid); prepadnute ani cudzie sa nespotrebuju.
+local function _consumePermit(self, faction, day)
+  if type(day) ~= "number" then
+    _log(self, "transit permit not consumed: the host reply has no day", "warn")
+    return
+  end
   local ok, err = pcall(function()
+    local uuid, best, best_doc = self.env.uuid(), nil, nil
     for _, d in ipairs(self.env.player.itemsWithTag(sb2_content_items.PERMIT) or {}) do
       local doc = sb2_content_items.documents({ d })[1]
-      if doc ~= nil and doc.faction == faction and doc.owner == self.env.uuid() then
-        self.env.player.consumeItem(d, true, true)
-        return
+      if sb2_content_items.valid(doc, faction, uuid, day) and (best_doc == nil or doc.expires_day < best_doc.expires_day) then
+        best, best_doc = d, doc
       end
     end
+    if best == nil then
+      _log(self, "transit permit of " .. tostring(faction) .. " not found in the inventory (day " .. day .. ")", "warn")
+      return
+    end
+    self.env.player.consumeItem({ name = best.name, count = 1, parameters = best.parameters }, true, true)
   end)
   if not ok then _log(self, "cannot consume the transit permit: " .. tostring(err), "warn") end
 end
@@ -235,7 +246,7 @@ function Client:arrive(station_id, world_key)
     end
     _sendBan(self, r.faction or (r.inspection and r.inspection.faction), r.ban_until)
     if r.result == "permit" then
-      _consumePermit(self, r.permit)
+      _consumePermit(self, r.permit, r.day)
       self.env.radio(T("smug.radio.permit", _faction(self, r.permit)))
     elseif r.result == "clean" then
       self.env.radio(T("smug.radio.clean", _faction(self, r.faction)))
