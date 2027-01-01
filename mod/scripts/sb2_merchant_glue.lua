@@ -289,6 +289,39 @@ local function _reputation(self, trading, lang, source_id, snap)
   return out, nil
 end
 
+-- Internal: osobne riadky mocnosti hracov (docs/player-power.md 6.5): -5 % clenom firmy na jej stanici, clo frakcie
+-- proti clenom firmy na jej staniciach. Cita market_state.power_rows z dorucenia; bez uuid ziadny efekt.
+local function _powerRows(self, trading, lang, source_id)
+  local env = self.env
+  local state = self.cache and self.cache.state
+  local rows = state and state.power_rows or nil
+  if type(rows) ~= "table" or type(env.player_uuid) ~= "function" or source_id == nil then return trading end
+  local ok, uuid = pcall(env.player_uuid, source_id)
+  if not ok or type(uuid) ~= "string" or uuid == "" then return trading end
+  local i18n = self.i18n
+  local out = trading
+  for _, kind in ipairs({ "home", "tariff" }) do
+    local r = rows[kind]
+    local member = false
+    for _, u in ipairs(r and r.uuids or {}) do
+      if u == uuid then member = true end
+    end
+    if member and type(r.pct) == "number" and r.pct ~= 0 then
+      i18n.load(lang or i18n.resolveLanguage(nil))
+      local price = kind == "home" and -math.abs(r.pct) or math.abs(r.pct)
+      local pct = sb2_util.round(price * 100)
+      local text = kind == "home" and i18n.t("reason.power_home", pct)
+        or i18n.t("reason.power_faction_tariff", pct, _factionName(i18n, tostring(r.faction)))
+      local color = price > 0 and env.cfg.color_price_up or env.cfg.color_price_down
+      out = sb2_merchant_hook.applyReputation(out, { price = price, reason = color .. text .. env.cfg.color_reset,
+        unit_price = env.unit_price, tracked = env.tracked, buy_factor = env.buy_factor,
+        sell_factor = env.cfg.default_sell_factor,
+        max_sell_ratio = type(env.rep_cfg) == "table" and env.rep_cfg.effects.max_sell_ratio or 0.9 })
+    end
+  end
+  return out
+end
+
 -- Internal: zakaz obchodu po odmietnutej / opustenej colnej kontrole (world property, docs/smuggling.md 4.6)
 local function _customsBan(self, lang, source_id)
   local env = self.env
@@ -339,6 +372,14 @@ function Provider:decorate(trading, kind, name, source_id)
       _logOnce(self, "rep_error", "reputation effect failed, merchant keeps the economy prices: " .. tostring(priced), "error")
     else
       out, refusal = priced, popup
+    end
+    if refusal == nil then
+      local pok, powered = pcall(_powerRows, self, out, lang, source_id)
+      if not pok then
+        _logOnce(self, "power_error", "player power price rows failed, merchant keeps the prices: " .. tostring(powered), "error")
+      else
+        out = powered
+      end
     end
     return sb2_merchant_hook.withContractButton(out, open, snap.contracts_caption), st
   end)

@@ -126,7 +126,10 @@ function sb2_faction_rules.updateInfluence(state, context, cfg, day)
       for i = 1, #blockades do
         local ev = blockades[i]
         local target = context.stations[ev.target_station]
-        if ev.faction == faction_id then
+        if ev.co then
+          -- blokada firmy (P1, docs/player-power.md 8.4 C6): vojensky vplyv NPC frakcii nedava; tlak na firmu
+          -- pocita power modul (zdroj `besieged`), aby stanica padla obliehanim (5.2) a nie nahodou cez normalizaciu
+        elseif ev.faction == faction_id then
           if ev.regional_key == st.system_key then
             military = 1.0
           elseif target and _dist(target.world_coords, st.world_coords) <= cfg.thresholds.neighbour_distance then
@@ -183,7 +186,8 @@ local function _peace(state, faction_id, cfg, day)
   local enemy_id = f.at_war_with
   for i = 1, #state.events do
     local ev = state.events[i]
-    if ev.type == "blockade" and (ev.faction == faction_id or ev.faction == enemy_id) and ev.expires_day > day then
+    -- blokada stanice firmy (ev.co, docs/player-power.md 8.4) nie je sucastou vojny frakcii: mier ju nekonci
+    if ev.type == "blockade" and not ev.co and (ev.faction == faction_id or ev.faction == enemy_id) and ev.expires_day > day then
       ev.expires_day = day
       ev.ended_by = "peace"
     end
@@ -283,9 +287,11 @@ local EXTERNAL_RING = 128
 -- Externe upravy od Bounty Integration (docs/bounty-integration.md 3.4): FIS je jediny zapisovatel faction_state, bounty modul
 -- iba pocita CO sa ma stat. external = { reports = { { id, event_adjustments = { {event_id, strength_delta, cooldown_days,
 -- cause} }, influence_deltas = { {station_id, faction, delta} }, aggression_deltas = { {faction, delta} },
--- war_day_bonus = { {faction, enemy, days} } } } }. Kazdy report sa aplikuje najviac raz (kruhovy zoznam
+-- war_day_bonus = { {faction, enemy, days} }, iba mocnost (item.power): blockades = { {faction, station_id, regional_key,
+-- days, cause} }, end_blockades = { {faction, station_id?, cause} } } } }. Kazdy report sa aplikuje najviac raz (kruhovy zoznam
 -- state.external_applied: prezije aj opakovany krok po padu medzi ulozenim stavov). Vrati
--- { broken = { {event_id, faction, station, cause} }, war = { {faction, enemy, days} }, skipped = {id} }.
+-- { broken = { {event_id, faction, station, cause} }, war = { {faction, enemy, days} }, skipped = {id},
+--   co_blockades = { {event_id, faction, station} } | nil }.
 function sb2_faction_rules.applyExternal(state, external, cfg, day)
   local applied = { broken = {}, war = {}, skipped = {} }
   if type(external) ~= "table" or type(external.reports) ~= "table" then return applied end
@@ -329,6 +335,36 @@ function sb2_faction_rules.applyExternal(state, external, cfg, day)
           row[d.faction] = sb2_util.clamp((row[d.faction] or 0) + d.delta, 0, 1)
           if row[d.faction] == 0 then row[d.faction] = nil end
           fstate.normalize(row)
+        end
+      end
+      -- blokady stanic firmy z reakcii frakcii (docs/player-power.md 8.4, iba report mocnosti): FIS ostava jediny
+      -- zapisovatel eventov; ta ista blokada sa iba predlzi
+      for _, b in ipairs(item.power == true and item.blockades or {}) do
+        if fstate.isActive(state, b.faction, cfg) and type(b.station_id) == "string" and type(b.days) == "number" then
+          local found = nil
+          for i = 1, #state.events do
+            local ev = state.events[i]
+            if ev.type == "blockade" and ev.faction == b.faction and ev.target_station == b.station_id and ev.expires_day > day then
+              found = ev
+            end
+          end
+          if found ~= nil then
+            found.expires_day = math.max(found.expires_day, day + b.days)
+          else
+            found = fstate.addEvent(state, { type = "blockade", faction = b.faction, target_station = b.station_id,
+              regional_key = b.regional_key, started_day = day, expires_day = day + b.days, cause = b.cause, co = true })
+          end
+          applied.co_blockades = applied.co_blockades or {}
+          applied.co_blockades[#applied.co_blockades + 1] = { event_id = found.id, faction = b.faction, station = b.station_id }
+        end
+      end
+      for _, b in ipairs(item.power == true and item.end_blockades or {}) do
+        for i = 1, #state.events do
+          local ev = state.events[i]
+          if ev.type == "blockade" and ev.co and ev.faction == b.faction and ev.expires_day > day
+              and (b.station_id == nil or ev.target_station == b.station_id) then
+            ev.expires_day, ev.ended_by = day, b.cause or "peace"
+          end
         end
       end
       for _, a in ipairs(item.aggression_deltas or {}) do

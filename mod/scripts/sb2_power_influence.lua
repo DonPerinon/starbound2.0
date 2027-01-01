@@ -20,7 +20,8 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_power_influence = {}
 
 local EPS = 1e-9
-sb2_power_influence.SOURCE_ORDER = { "trade", "contract", "escort", "invest", "neglect", "unpaid_garrison" }
+sb2_power_influence.SOURCE_ORDER = { "trade", "contract", "escort", "invest", "neglect", "unpaid_garrison", "besieged",
+  "raided" }
 
 local function _int(v) return type(v) == "number" and v == v and v == math.floor(v) and v >= 0 and v < 1e12 end
 
@@ -64,7 +65,7 @@ end
 --   day, known = { [sid] = true }, co = { [sid] = vplyv firmy }, owned = { [sid] = true },
 --   unpaid = { [sid] = true }, last_src = { [sid] = den } (MUTUJE sa),
 --   trade = { [sid] = px }, contracts = { [sid] = { share_delta, ... } }, escort = { [sid] = pocet },
---   invest = { [sid] = delta } }
+--   invest = { [sid] = delta }, besieged = { [sid] = true }, raided = { [sid] = true } }
 -- Vrati { [sid] = { total = delta, src = { {key, delta}, ... } } }.
 function sb2_power_influence.sources(cfg, inputs)
   local inf = cfg.influence
@@ -103,6 +104,13 @@ function sb2_power_influence.sources(cfg, inputs)
   end
   for _, sid in ipairs(sb2_util.sortedKeys(inputs.unpaid or {})) do
     add(sid, "unpaid_garrison", -inf.unpaid_garrison)
+  end
+  -- P1: obliehana vlastnena stanica (blokada NPC frakcie) a napad najateho gangu z predosleho dna
+  for _, sid in ipairs(sb2_util.sortedKeys(inputs.besieged or {})) do
+    add(sid, "besieged", -inf.besieged)
+  end
+  for _, sid in ipairs(sb2_util.sortedKeys(inputs.raided or {})) do
+    add(sid, "raided", -inf.raided)
   end
   return out
 end

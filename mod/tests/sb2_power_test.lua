@@ -408,7 +408,7 @@ do
   local bk = storage.newMemoryBackend()
   bk.save(pstate.KEY, old)
   local p8 = newPower({ inner = bk, api = api7, company = company7 })
-  t.check(p8:isEnabled() and p8.state.schema_version == 2 and p8.state.company_id == nil, "v1 state migrated")
+  t.check(p8:isEnabled() and p8.state.schema_version == pstate.SCHEMA_VERSION and p8.state.company_id == nil, "v1 state migrated")
   local u8, f8 = world()
   p8:beforeFaction(9, u8, f8)
   t.check(p8.state.company_id == "co_2" and p8.state.stations.st1.owned_since == 1, "current company adopts it once")

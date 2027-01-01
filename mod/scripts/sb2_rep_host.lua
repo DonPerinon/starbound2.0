@@ -285,6 +285,22 @@ function Host:effectsFor(uuid, faction)
 end
 
 -- Public API (stable)
+-- Stoji firma (zoznam clenov) u frakcie aspon na neutralnej urovni? Priemer hodnot clenov (bez zaznamu = start),
+-- docs/player-power.md 8.3 (C4 aliancia). nil = reputacia vypnuta alebo bez clenov.
+function Host:groupAtLeastNeutral(uuids, faction)
+  if not self:isEnabled() or type(uuids) ~= "table" or #uuids == 0 or faction == nil then return nil end
+  local sum = 0
+  for _, uuid in ipairs(uuids) do
+    local p = sb2_rep_rules.validUuid(uuid) and self.state.players[uuid] or nil
+    local e = p and p.r[faction]
+    sum = sum + (e and e.v or self.cfg.scale.start)
+  end
+  local tier = sb2_rep_config.tierFor(self.cfg, sum / #uuids)
+  local neutral = sb2_rep_config.tierFor(self.cfg, self.cfg.scale.start)
+  return sb2_rep_config.tierIndex(self.cfg, tier) >= sb2_rep_config.tierIndex(self.cfg, neutral)
+end
+
+-- Public API (stable)
 -- rep_tiers pre dorucenie stanice: { owner = f, by_uuid = { [uuid] = uroven != neutral } } (max 16);
 -- {} = stanica bez vlastnika; nil = reputacia vypnuta (svet tiers zmaze).
 function Host:tiersFor(station_id, fs)

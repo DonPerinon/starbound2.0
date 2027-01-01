@@ -551,6 +551,9 @@ local function _buildRoutes(universe, day, ctx)
           local dst, dist = targets[i].rec, targets[i].dist
           sb2_budget.tick()
           local demand = _demand(dst, category)
+          -- clo firmy na cieli (docs/player-power.md 6.1): aditivne pole stanice, pise ho mocnost; bez neho 1
+          local w = dst.power_route_weight
+          if type(w) == "number" and w >= 0 and w < 1 then demand = demand * w end
           local items = _selectItems(universe, candidates, src.station_id, dst.station_id, category, day, ctx)
           -- remiza: sucin dvoch nezavislych (rozne poradie vstupov) zahriatych vystupov je nelinearny,
           -- inak by rozdiel dvoch tras bol rovnaky kazdy den a vyhravala by stale tá ista

@@ -94,7 +94,7 @@ Po spustení hlavnej slučky (hráčov obchod hýbe trhom, `docs/player-trade-lo
 | Elektrická sieť v engine (priority, výpadky, panel siete), väzba na ceny paliva | 28 Power Grid | v1.0 | najprv meranie G0; návrh `docs/power-grid-pipes.md` (schválený 2026-12-31) |
 | Silové polia (obrana proti nájazdom), neskôr kopule | 29 Force Fields | v1.0 / v2.0 | `docs/power-grid-pipes.md` 8 |
 | Fluidné potrubia a pokročilá teraformácia (stav planéty: atmosféra, teplota, voda) | 30 Pipes & Terraforming | v2.0+ | `docs/power-grid-pipes.md` 6–7; teraformácia `docs/terraforming.md` (schválený 2026-12-31, T0 prieskum skôr) |
-| Mocnosť hráčov: vplyv firmy, prevzatie staníc, kvadranty, flotila z veliteľského pultu, ťažobné základne a plošiny | 34 Player Power | v1.0 (P3 v1.0+/v2.0) | `docs/player-power.md` (schválený 2026-12-31) |
+| Mocnosť hráčov: vplyv firmy, prevzatie staníc, kvadranty, flotila z veliteľského pultu, ťažobné základne a plošiny | 34 Player Power | v1.0 (P3 v1.0+/v2.0) | `docs/player-power.md` (schválený 2026-12-31); **priorita autora od 2027-01-01**; P0 (vplyv, prevzatie) a P1 (vlastník, clo, krivda, reakcie frakcií C1–C9, kvadranty) implementované, čakajú in-game test (checklist 15, 22); ďalej P2 flotila |
 | Graf ceny v termináli s udalosťami na osi | 04 Price History Ticker | v0.5 | top 3 |
 | Predpoveď na 3 dni (konvoje, nedostatok, blokády, smer ceny) v záložke Výhled | 15 Galactic Almanac | v0.5 | návrh `docs/galactic-almanac.md` (schválený 2026-12-31) |
 | Informácie ako tovar, ceny vzdialených staníc zastarávajú | 22 Market Intel Beacons | v0.5 | |

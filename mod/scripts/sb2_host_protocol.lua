@@ -73,6 +73,10 @@ sb2_host_protocol.UMSG = {
   -- powerInvest { v, op_id, uuid, station_id, px, tier? } -> { ok, pct, px } | { ok = false, reason }
   powerStatus = "sb2.universe.powerStatus",
   powerInvest = "sb2.universe.powerInvest",
+  -- P1: powerPolicy { v, op_id, uuid, station_id, tariff } -> { ok, tariff } | { ok = false, reason };
+  -- powerDiplomacy { v, op_id, uuid, offer_id, action = accept|decline } -> { ok, kind, faction } | { ok = false, reason }
+  powerPolicy = "sb2.universe.powerPolicy",
+  powerDiplomacy = "sb2.universe.powerDiplomacy",
   register = "sb2.universe.register",
   factions = "sb2.universe.getFactions",
   relayHello = "sb2.universe.relayHello",

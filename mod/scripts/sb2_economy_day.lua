@@ -363,8 +363,14 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
     if ctx.power then sb2_budget.cut() end
     -- (3b) mocnost: prevzatie/strata, uroven, prijem; pred zmluvami (tie uz vidia nove vlastnictvo)
     if ctx.power ~= nil then
-      local pok, perr = sb2_budget.pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state)
-      if not pok then _log(ctx, "error: player power step failed on day " .. d .. ": " .. tostring(perr)) end
+      local pok, pres = sb2_budget.pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state)
+      if not pok then
+        _log(ctx, "error: player power step failed on day " .. d .. ": " .. tostring(pres))
+      elseif pres ~= nil then
+        -- cenove eventy mocnosti (clo firmy, docs/player-power.md 6.1) rovnakou cestou ako bounty
+        local rok, rerr = sb2_budget.pcall(_routeHookEvents, universe, pres, ctx)
+        if not rok then _log(ctx, "error: player power price events not routed on day " .. d .. ": " .. tostring(rerr)) end
+      end
     end
     -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)
     if ctx.bounty ~= nil then
@@ -515,8 +521,14 @@ function sb2_economy_day.prepareDelivery(universe, faction_state, station_id, da
     local tok, tiers = pcall(ctx.reputation.tiersFor, ctx.reputation, station_id, faction_state)
     if tok then rep_tiers = tiers else _log(ctx, "error: reputation tiers failed for " .. station_id .. ": " .. tostring(tiers)) end
   end
+  -- osobne riadky mocnosti (docs/player-power.md 6.5): zlava clenov na stanici firmy, clo frakcie proti firme
+  local power_rows = nil
+  if ctx.power ~= nil and type(ctx.power.rowsFor) == "function" and faction_state ~= nil then
+    local pok, rows = pcall(ctx.power.rowsFor, ctx.power, station_id, faction_state)
+    if pok then power_rows = rows else _log(ctx, "error: player power rows failed for " .. station_id .. ": " .. tostring(rows)) end
+  end
   return {
-    rep_tiers = rep_tiers, rep_rev = rec.rep_rev,
+    rep_tiers = rep_tiers, rep_rev = rec.rep_rev, power_rows = power_rows,
     -- contract_rev ide vzdy (aj pri vypnutych zmluvach bez zoznamu), inak by ack nedobehol a host dorucoval dokola
     contracts_open = contracts_open, contract_rev = rec.contract_rev,
     delivery_id = id, station_id = station_id, day = day, world_seed = universe.world_seed,
@@ -624,6 +636,7 @@ function sb2_economy_day.stationStepWorld(market_state, delivery, day, ctx)
   -- reputacia: urovne sa nahradzaju celé (nil / bez vlastnika = ziadne); zmena zneplatni cache obchodnikov
   if sb2_market_state.setRepTiers(market_state, delivery.rep_tiers) then out.watch_changed = true end
   out.rep_rev = delivery.rep_rev
+  if sb2_market_state.setPowerRows(market_state, delivery.power_rows) then out.watch_changed = true end
   local mods = delivery.faction_mods or {}
   for i = 1, #mods do sb2_market_state.queueEvent(market_state, mods[i]) end
   sb2_market_state.applyPendingEvents(market_state, day)
