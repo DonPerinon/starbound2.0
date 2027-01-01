@@ -472,9 +472,21 @@ end
 -- 7) view, texts, panel
 for _, lang in ipairs({ "en", "sk", "cs" }) do
   i18n.reset(); i18n.load(lang)
-  local v = view.build(rep, i18n.t, function(f_id) return i18n.t("faction." .. f_id) end)
-  local text = v.header .. "\n" .. v.rows[1].text .. "\n" .. v.rows[1].reason .. "\n" .. v.rows[1].detail
+  local opts = { config = SB2_TEST_CONFIGS["/configs/sb2_power.config"],
+    faction_color = function(f_id) local d = SB2_TEST_CONFIGS["/configs/sb2_factions.config"].factions[f_id]; return d and d.color end }
+  local v = view.build(rep, i18n.t, function(f_id) return i18n.t("faction." .. f_id) end, opts)
+  local st_line, head_line = nil, nil
+  for _, l in ipairs(v.rows) do
+    if l.kind == "station" and st_line == nil then st_line = l end
+    if l.kind == "head" and head_line == nil then head_line = l end
+  end
+  t.check(v.rows[1].kind == "head" and st_line ~= nil and head_line.hint ~= nil and head_line.detail ~= nil,
+    lang .. ": sections start with a header row (title, hint, detail)")
+  local text = v.header .. "\n" .. v.summary .. "\n" .. v.status .. "\n" .. st_line.title .. "\n" .. st_line.state .. "\n"
+    .. st_line.info .. "\n" .. st_line.detail .. "\n" .. head_line.head .. "\n" .. head_line.hint .. "\n" .. head_line.detail
   t.check(not text:find("power.", 1, true) and not text:find("%%", 1, true), lang .. ": view fully translated")
+  t.check(st_line.bar ~= nil and st_line.bar.left.share == rep.rows[1].co and #st_line.bar.ticks == 1,
+    lang .. ": station row has an influence bar with the takeover threshold")
   for _, dormant in ipairs({ "no_module", "no_company", "disabled" }) do
     t.check(view.build({ ok = true, dormant = dormant }, i18n.t).note:sub(1, 6) ~= "power.", lang .. ": dormant " .. dormant)
   end
@@ -496,6 +508,7 @@ local widget = { clearListItems = function() items = {} end,
   addListItem = function() items[#items + 1] = {}; return "i" .. #items end,
   setData = function(p, v) items[tonumber(p:match("i(%d+)$"))].data = v end,
   setText = function(n, v) texts[n] = v end,
+  setImage = function(n, v) texts[n] = v end,
   getListSelected = function() return "i1" end,
   getData = function() return 1 end }
 local ui = SB2_TEST_CONFIGS["/objects/sb2_market/sb2_market_pane.config"].sb2
@@ -515,7 +528,16 @@ local panel = panel_m.new({ T = i18n.t, ui = ui, metrics = market_view.newMetric
 panel.on = true
 panel:request()
 panel:step()
-t.check(#items == #reply.rows and texts.statusLabel:find("Stardust", 1, true) ~= nil, "panel lists stations")
+local station_items = 0
+for _, it in ipairs(items) do if it.data and panel.view.rows[it.data].kind == "station" then station_items = station_items + 1 end end
+t.check(station_items == #reply.rows and texts.formulaLabel:find("Stardust", 1, true) ~= nil
+  and texts.statusLabel:find(tostring(reply.day), 1, true) ~= nil, "panel lists stations, company summary above the footer")
+local station_index = nil
+for i, l in ipairs(panel.view.rows) do if l.kind == "station" and station_index == nil then station_index = i end end
+widget.getData = function() return station_index end
+local bar_img = texts["facArea.facList.i" .. station_index .. ".barL"] or ""
+t.check(bar_img:find("?crop=", 1, true) ~= nil and bar_img:find("multiply=" .. ui.terrColors.company, 1, true) ~= nil,
+  "station row draws the company share as a coloured bar segment")
 panel:select()
 t.check(visible.terrInvestA == true and texts.reasonLabel:find("Invest", 1, true) ~= nil, "selected row offers investing")
 panel:invest(1)

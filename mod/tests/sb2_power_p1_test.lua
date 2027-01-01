@@ -471,6 +471,21 @@ local v = view.build(st_reply, i18n.t, function(id) return id end)
 local has_faction = false
 for _, l in ipairs(v.rows) do if l.section == "faction" then has_faction = true end end
 t.check(has_faction, "territory view lists faction stance rows")
+-- citatelne mena stanic (nikdy surova id) a dalsi krok reakcie frakcie
+local RAW = "CelestialWorld_-892964345_-59075223_-284841483_1"
+local short = view.shortStation(RAW, i18n.t)
+t.check(not short:find("CelestialWorld", 1, true) and short:find("1", 1, true) ~= nil, "raw world id becomes a short label: " .. short)
+t.check(view.stationLabel({ station_id = RAW, name = RAW }, i18n.t, function(id) return id end) == short
+  and view.stationLabel({ station_id = RAW, name = RAW:sub(1, 40) }, i18n.t, function() return "Kessel" end) == "Kessel"
+  and view.stationLabel({ station_id = RAW, name = "Fenrir Hub" }, i18n.t, nil) == "Fenrir Hub"
+  and not view.stationLabel({ station_id = "ClientShipWorld:abcdef1234567890", name = "ClientShipWorld:abcdef1234567890" },
+    i18n.t, nil):find("ClientShipWorld", 1, true), "station label: server name > pane resolver > short form")
+local pc = SB2_TEST_CONFIGS["/configs/sb2_power.config"]
+local calm = view.stanceRow({ faction = "human", grievance = 0.30, actions = {}, inputs = {} }, i18n.t, function(id) return id end,
+  { T = i18n.t, colors = { muted = "b9b5b2", neutral = "b9b5b2", warn = "ffb42f", bad = "ff6056", good = "9be3d6" }, cfg = pc })
+t.check(calm.info:find(i18n.t("power.action.TARIFF_CO"), 1, true) ~= nil and calm.info:find("50", 1, true) ~= nil
+  and #calm.bar.ticks == 4 and calm.detail:find("\n", 1, true) ~= nil,
+  "stance row explains what the faction may do now and the next reaction with its threshold")
 local sr = cmd({})
 t.check(sr.key == "power.cmd.status" and #sr.params == 7, "/sb2 power status reply")
 t.check(i18n.t(sr.key, (table.unpack or unpack)(sr.params)):find("Stardust", 1, true) ~= nil, "status text renders")

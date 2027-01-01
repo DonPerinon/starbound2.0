@@ -209,5 +209,19 @@ class CanvasPreviewTest(unittest.TestCase):
             self.assertTrue(any("leaves the canvas" in w for w in r.warnings))
 
 
+class DirectivesTest(unittest.TestCase):
+    def test_crop_and_multiply(self):
+        src = Image.new("RGBA", (30, 5), (0, 0, 0, 0))
+        for x in range(10, 20):
+            for y in range(5):
+                src.putpixel((x, y), (255, 255, 255, 255))
+        im = rpp.apply_directives(src, "/x.png?crop=16;0;26;5?multiply=8fd46a")
+        self.assertEqual(im.size, (10, 5))
+        self.assertEqual(im.getpixel((0, 2)), (0x8f, 0xd4, 0x6a, 255))   # white part starts left: 4 px
+        self.assertEqual(im.getpixel((3, 2))[:3], (0x8f, 0xd4, 0x6a))
+        self.assertEqual(im.getpixel((4, 2))[3], 0)                      # then transparent
+        self.assertEqual(rpp.apply_directives(src, "/x.png?flipx").size, (30, 5))   # unknown: ignored
+
+
 if __name__ == "__main__":
     unittest.main()
