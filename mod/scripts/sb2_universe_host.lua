@@ -764,9 +764,11 @@ function UniverseHost:powerMessage(name, args, caller_id)
   if self.state ~= "running" or self.power == nil then
     return { ok = false, error = sb2_power_host.ERR_UNAVAILABLE, reason = "disabled" }
   end
-  if type(self.env.uuid_for_client) == "function" and caller_id ~= nil then
-    local uuid = self.env.uuid_for_client(caller_id)
-    if uuid ~= nil then
+  -- caller_id je ConnectionId (cislo) iba ked ho engine posle; inak ho nepouzijeme (uuidForClient by spadol na konverzii)
+  if type(self.env.uuid_for_client) == "function" and type(caller_id) == "number" then
+    local okc, uuid = pcall(self.env.uuid_for_client, caller_id)
+    if not okc then uuid = nil end  -- napr. id mimo rozsahu ConnectionId: pouzije sa uuid z args
+    if type(uuid) == "string" then
       args = sb2_util.deepCopy(args)
       args.uuid = uuid
     end
