@@ -201,21 +201,21 @@ end
 -- Host:batch) sa light zmena iba zapamata (self.pending) a zapise ju Host:commit jednym zapisom.
 local function _transaction(self, force, fn, light)
   local st = self.state
-  local defer = light and self.batching
+  local deferred = light and self.batching
   -- plna kopia, ked _persist moze zapecatit segment alebo zlozit uzavierku (menia sealed / closings na mieste)
   local L, lcfg = st.ledger, self.cfg.ledger
-  local full = not light or (not defer and (#L.open + 1 >= lcfg.segment
+  local full = not light or (not deferred and (#L.open + 1 >= lcfg.segment
     or (#L.sealed > lcfg.hot_segments and not self.fold_blocked)))
   local backup = full and sb2_util.deepCopy(st) or _postBackup(st)
   local env = { day = self.env.day(), clock = self.env.clock(), load = self.env.inner.load }
   local ok, res, changed = pcall(fn, env)
-  if ok and changed and not defer then ok, res = pcall(function() _persist(self, force); return res end) end
+  if ok and changed and not deferred then ok, res = pcall(function() _persist(self, force); return res end) end
   if not ok then
     if full then self.state = backup else _postRestore(st, backup) end
     _log(self, "error: change rolled back: " .. tostring(res), "error")
     return nil, tostring(res)
   end
-  if changed and defer then
+  if changed and deferred then
     self.pending = true
     if env.events ~= nil then self.pending_events[#self.pending_events + 1] = { events = env.events, day = env.day } end
   elseif changed then
