@@ -35,7 +35,7 @@ t.check(reasons.blockade == "Blokáda", "section picks active language")
 t.check(reasons.sb2_static_fallback ~= nil, "section includes all keys")
 local n = 0
 for _ in pairs(reasons) do n = n + 1 end
-t.check(n == 29, "section has 29 reason labels (got " .. n .. ")")
+t.check(n == 33, "section has 33 reason labels (got " .. n .. ")")  -- A0: 2 assault reasons; P2: power_haul, power_blockade, co_haul, co_blockade
 
 -- vsetky baliky maju rovnake kluce ako en (ziadny chybajuci preklad)
 local langs = i18n.languages()

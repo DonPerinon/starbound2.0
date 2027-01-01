@@ -1,0 +1,27 @@
+{
+  "objectName" : "sb2_command_console",
+  "colonyTags" : ["electronic"],
+  "rarity" : "Rare",
+  "category" : "furniture",
+  "price" : 1500,
+  "printable" : false,
+  "description" : "Company fleet command: buy ships, hire crews and officers, issue strategic orders, read the reports.",
+  "shortdescription" : "SB2 Command Console",
+  "race" : "generic",
+  "objectType" : "object",
+  "health" : 3.0,
+  "interactive" : true,
+  "scripts" : ["/objects/sb2_command_console/sb2_command_console.lua"],
+  "scriptDelta" : 0,
+  "interactAction" : "ScriptPane",
+  "interactData" : "/objects/sb2_command_console/sb2_command_console_pane.config",
+  "inventoryIcon" : "sb2_command_console_icon.png",
+  "orientations" : [
+    {
+      "image" : "sb2_command_console.png",
+      "imagePosition" : [-16, 0],
+      "spaceScan" : 0.1,
+      "anchors" : ["bottom"]
+    }
+  ]
+}

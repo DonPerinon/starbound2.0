@@ -688,6 +688,11 @@ function sb2_trade_flow.resolveArrivals(universe, day, ctx)
         local hit, p, by = sb2_convoy_risk.evaluate(universe, c, c.arrive_day, ctx)
         if p < c.risk.p then c.risk.now = p end
         -- denny strop strat: nad nim konvoj dorazi
+        -- P2: eskorta flotily firmy na trase konvoj ubrani (sb2_fleet_host:escortCover)
+        if hit and ctx.escort_cover ~= nil and ctx.escort_cover(c, c.arrive_day) then
+          hit, c.escorted = false, true
+          _log(ctx, "info: convoy " .. c.id .. " was saved by the company fleet escort on day " .. c.arrive_day)
+        end
         if hit and (per_day[c.arrive_day] or 0) < ctx.risk_cfg.losses.max_losses_per_day then
           _lose(universe, c, by, names, ctx)
           per_day[c.arrive_day] = (per_day[c.arrive_day] or 0) + 1

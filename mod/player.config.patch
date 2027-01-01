@@ -24,5 +24,6 @@
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_terraform_core" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_atmo_processor" } },
   { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_scrubber" } },
-  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_thermal" } }
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_tf_thermal" } },
+  { "op": "add", "path": "/defaultBlueprints/tier1/-", "value": { "item": "sb2_command_console" } }
 ]

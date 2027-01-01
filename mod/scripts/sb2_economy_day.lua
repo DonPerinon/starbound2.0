@@ -161,7 +161,8 @@ end
 local function _tfCtx(ctx, faction_state)
   return { cfg = ctx.tfcfg, tags = ctx.tags, factions = ctx.factions,
     faction_state = faction_state, log = ctx.log, risk_cfg = ctx.escort_cfg, gang_sources = ctx.gang_sources,
-    forecast = ctx.forecast }
+    forecast = ctx.forecast, escort_cover = ctx.power ~= nil and type(ctx.power.fleetEscortCover) == "function"
+      and function(c, d) return ctx.power:fleetEscortCover(c, d) end or nil }
 end
 
 -- Public API (stable)

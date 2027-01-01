@@ -324,6 +324,42 @@ function B.build(stations, warmup_days)
     end
     P:save()
   end
+  -- player power P2 (docs/player-power.md 9, 10): a company fleet with active orders of every kind, so the measured
+  -- days resolve orders (sources, odds, rolls, effects), pay upkeep and answer the escort cover of arriving convoys
+  local F = P ~= nil and type(P.fleet) == "function" and P:fleet() or nil
+  if F ~= nil then
+    local core = B.host.core
+    local admin = { uuid = B.players[1].uuid, admin = true }
+    local co_state = B.host.company:getState()
+    local co = { api = require("sb2_company"), state = co_state, host = B.host.company, exists = true }
+    local types = { "escort", "patrol", "freighter", "heavy", "escort", "patrol", "escort", "patrol" }
+    for k = 1, #types do
+      admin.words = { "fleet", "give", types[k] }; F:command(core.universe, core.faction, core:day(), admin, co)
+    end
+    local ids = {}
+    for id in pairs(F.state.ships) do ids[#ids + 1] = id end
+    table.sort(ids, function(a, b) return F.state.ships[a].seq < F.state.ships[b].seq end)
+    local S = B.station_ids
+    local owned = nil
+    for sid2, st in pairs(P.state.stations) do if st.owned_since ~= nil and owned == nil then owned = sid2 end end
+    local plans = {
+      { type = "escort", ships = { ids[1] }, from = S[1], to = S[math.min(2, stations)], days = 5 },
+      { type = "patrol", ships = { ids[2] }, target = S[math.min(3, stations)], days = 7 },
+      { type = "haul", ships = { ids[3] }, from = S[1], to = S[math.min(4, stations)], days = 7 },
+      { type = "escort", ships = { ids[5] }, from = S[math.min(5, stations)], to = S[math.min(6, stations)], days = 5 },
+      { type = "patrol", ships = { ids[6] }, target = S[math.min(7, stations)], days = 7 },
+      owned and { type = "guard", ships = { ids[7] }, target = owned } or nil,
+    }
+    for k, plan in pairs(plans) do
+      plan.v, plan.uuid = 1, B.players[1].uuid
+      local pv = F:message("preview", core.universe, core.faction, core:day(), plan, co)
+      if pv.ok then
+        plan.op_id, plan.odds = "bench-order-" .. k, pv.odds
+        F:message("issue", core.universe, core.faction, core:day(), plan, co)
+      end
+    end
+    P:save()
+  end
   -- fresh deliveries so that every station has a market state and a snapshot
   for i = 1, stations do B.visit(B.station_ids[i]) end
   return B

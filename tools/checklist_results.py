@@ -237,6 +237,19 @@ BLOCKS = [
               r"\[SB2_ASSAULT\] world backups of \S+: \d+ old assault backup"],
      "manual": "card rows P1-P11 and defence D, HUD wave/point/time, station NPCs gone during the battle and back after, "
                "faction guard and official defend the point, after a win company guards and official (status radio)"},
+    {"id": "25", "title": "Player power P2: company fleet and command console", "judge": "partial",
+     "ran": [r"\[SB2_FLEET\] (bought |order or_\d+ |admin: |day \d+: )"],
+     "pass": [{"re": r"\[SB2_FLEET\] bought \S+ sh_\d+ ", "what": "bought <type> sh_N at <station>"},
+              {"re": r"\[SB2_FLEET\] order or_\d+ \S+ issued by ", "what": "order or_N <type> issued by <player>"},
+              {"re": r"\[SB2_FLEET\] day \d+: order or_\d+ \S+ -> (ok|damaged|lost) ", "what": "day N: order or_N <type> -> <result>"},
+              {"re": r"\[SB2_FLEET\] day \d+: fleet upkeep \d+ px", "what": "day N: fleet upkeep N px"}],
+     "fail": [r"\[SB2_FLEET\] P2 fleet disabled this session", r"\[SB2_FLEET\] P2 fleet not available",
+              r"\[SB2_FLEET\] error:", r"\[Error\] \[SB2_FLEET\]", r"\[SB2_FLEET\] warning: fleet upkeep",
+              r"\[SB2_FLEET\] warning: salvage"],
+     "info": [r"\[SB2_FLEET\] day \d+: ship \S+ .*wrecked", r"\[SB2_FLEET\] day \d+: \d+ crew deserted",
+              r"\[SB2_FLEET\] day \d+: guard at ", r"\[SB2_FLEET\] day \d+: ship \S+ moved to the reserve",
+              r"\[SB2_POWER\] day \d+: raid of gang .* stopped by the company fleet", r"\[SB2_FLEET\] admin: "],
+     "manual": "Velitelsky pult: tabs Flotila / Rozkazy / Hlaseni, odds with reasons, radio report; Kniha rows 'udrzba flotily'"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

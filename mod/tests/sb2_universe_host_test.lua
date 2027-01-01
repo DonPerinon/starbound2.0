@@ -431,6 +431,12 @@ do
   local args = { v = 1, station_id = "alm_a" }
   tick(ha, 10)
   local r = ha:handleMessage(proto.UMSG.almanac, args)
+  -- vypocet je rezany podla CPU casu (sb2_budget): pri pomalsom behu potrebuje viac tickov
+  local waited = 0
+  while r.ok ~= true and r.reason == "computing" and waited < 500 do
+    tick(ha, 1); waited = waited + 1
+    r = ha:handleMessage(proto.UMSG.almanac, args)
+  end
   t.check(r.ok == true and r.station_id == "alm_a", "almanac reply for a registered station (" .. tostring(r.reason) .. ")")
   local rev = ha.almanac.rev
   ha:handleMessage(proto.UMSG.register, { station_id = "alm_b", info = { home_race = "floran", world_coords = { 1, 0, 0 } } })

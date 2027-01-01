@@ -481,6 +481,34 @@ a robí zálohu sveta (`…_asl_as_N….world` vedľa sveta). Potrebuje firmu (b
     `/sb2 assault field off`. Na konci **vždy** `/sb2 assault test off` (inak ostane zapnutý v uloženom vesmíre).
 
 **Pošli:** screenshot karty (krok 2), HUD v boji (krok 4), okupácie s posádkou (krok 6) a „hotovo“.
+## 25. Moc hráča P2: flotila firmy a Velitelský pult [save] (15 min)
+
+Mod P2 (`docs/player-power.md` Status P2). Iba po bloku 22 (P1 v hre overené). Potrebuje firmu z bloku 2 a admina
+(`/admin`). Pult je v zozname receptov kovadliny (`SB2 Command Console`, železo, meď, sklo); polož ho na loď alebo na
+stanicu a otvor (E).
+
+1. `/sb2 power fleet money 200000` → „Admin: do fondu firmy přidáno 200000 px.“; Firma → Kniha riadok „admin příspěvek“.
+2. Na stanici s terminálom otvor Terminál → **Frakce** → **Území** (host si zapamätá „aktuálnu stanicu“), potom pult.
+   **Má byť:** titulok **Velitelský pult**, záložky **Flotila**, **Rozkazy**, **Hlášení**; hore „Fond … px · sloty 0/2
+   (Obchodní cech) · zde: <stanica>“.
+3. Ak pri stanici nie je „(loděnice)“: `/sb2 power fleet give patrol` a `/sb2 power fleet give freighter` (lode
+   hotové s plnou posádkou). Ak je lodenica: **Flotila** → **Hlídkový člun** → **Koupit** → „… koupena za … px, hotová
+   v den N“; po **Další den** stav „v přístavu“. Log `[SB2_FLEET] bought patrol sh_N … at <id> for N px`.
+4. Vyber loď → **Najmout** (posádka do plnej) → Kniha „nábor posádky“.
+5. **Rozkazy** → **Hlídka** → klikni loď (x) → klikni stanicu → **Náhled**. **Má byť:** „Šance: ubrání N % · poškození
+   N % · těžká ztráta N %“, riadok sily, „Hrozby: …“ (alebo „V oblasti není známá hrozba“), cesta a údržba.
+   **Vydat rozkaz** → „Rozkaz vydán, začne v den N“. Log `order or_N patrol issued by …`.
+6. Daj 2× **Další den**. **Má byť:** **Hlášení** s riadkami dňa („klidný den“ alebo „kontakt s …“), rádio „Hlášení
+   flotily: …“ (najviac raz za minútu), Kniha „údržba flotily“ raz za deň; log `day N: order or_N patrol -> ok …` a
+   `day N: fleet upkeep N px`.
+7. **Přeprava** (Nákladní loď): **Odkud** = stanica s vývozom, **Kam** = iná stanica, **Náklad**, **Náhled**, **Vydat
+   rozkaz**; po dni v cieli dôvod ceny „-N% přeprava firmy: …“.
+8. (voliteľné) **Blokáda** s `/sb2 power fleet give heavy` na stanici frakcie: prvé **Vydat rozkaz** → „Blokáda vyhlásí
+   válku …“, tlačidlo **Potvrdit válku**; ďalší deň cena +30 % „blokáda flotily firmy“, v Území krivda frakcie
+   „naše blokáda“, Deník „… blokuje …“.
+9. `/sb2 power fleet resolve` → aktívne rozkazy sa vyhodnotia hneď (hlásenia na pulte); `/sb2 power fleet` → prehľad.
+
+**Pošli:** screenshot záložky Rozkazy s náhľadom šancí a záložky Hlášení.
 
 ## Koniec
 
@@ -488,6 +516,7 @@ Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). 
 (`python3 tools/local_dev.py results` vypíše aj počty riadkov podľa značky). Sledujem značky `[SB2]`,
 `[SB2_UNIVERSE]`, `[SB2_COMPANY]`, `[SB2_POWER]`, `[SB2_ALMANAC]`, `[SB2_CONTRACTS]`, `[SB2_SMUGGLING]`, `[SB2_REP]`,
 `[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_ASSAULT]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
+`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_FLEET]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
 
 ## Vyhodnotenie
 
