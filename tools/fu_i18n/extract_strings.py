@@ -87,6 +87,11 @@ EXTENSIONS = (
 # Item category labels shown in tooltips ("broadsword" -> "Broadsword"). Mods add labels
 # with a patch, which is read as if its ops were the file itself.
 CATEGORIES = "/items/categories.config"
+# Word tables the quest scripts substitute into texts (<giver.pronoun.subject>, objective
+# lines, <spawnPoint.direction>). Their keys are arbitrary and many values are one word,
+# so the generic walk misses them. FU adds an objective line by patch.
+QUESTS = "/quests/quests.config"
+QUEST_WORD_TABLES = ("pronouns", "objectiveDescriptions")
 SKIP_DIRS = {".git", "node_modules", "_previewimage", "__pycache__"}
 # One token at a time: a JSON string (kept as is), a // or /* */ comment (dropped),
 # or a trailing comma before } or ] (dropped). Matching strings first means
@@ -193,12 +198,37 @@ def _tooltip_patch_labels(ops):
             yield path, value
 
 
+def _quest_word_strings(data):
+    out = []
+    if not isinstance(data, dict):
+        return out
+    for key in QUEST_WORD_TABLES:
+        collect_strings(data.get(key, {}), "/" + key, out, sentences_only=False)
+    for i, direction in enumerate(data.get("directions", [])):
+        collect_strings(direction.get("descriptions", []), "/directions/%d/descriptions" % i,
+                        out, sentences_only=False)
+    return out
+
+
+def _quest_patch_strings(ops):
+    """(pointer, text) a mod adds to the quest word tables by patch."""
+    for op in ops if isinstance(ops, list) else []:
+        if isinstance(op, list):
+            yield from _quest_patch_strings(op)
+        elif isinstance(op, dict) and op.get("op") in ("add", "replace"):
+            path = str(op.get("path", ""))
+            if path.split("/")[1:2] and path.split("/")[1] in QUEST_WORD_TABLES:
+                found = []
+                collect_strings(op.get("value"), path, found, sentences_only=False)
+                yield from found
+
+
 def iter_assets(root):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for name in sorted(filenames):
             if (name.lower().endswith(EXTENSIONS) or name == "categories.config.patch"
-                    or name.lower().endswith(".tooltip.patch")):
+                    or name.lower().endswith(".tooltip.patch") or name == "quests.config.patch"):
                 full = os.path.join(dirpath, name)
                 yield "/" + os.path.relpath(full, root).replace(os.sep, "/"), full
 
@@ -224,6 +254,9 @@ def extract(root, skip_files_in=None):
         elif asset_path.lower().endswith(".tooltip.patch"):
             asset_path = asset_path[: -len(".patch")]
             found = list(_tooltip_patch_labels(data))
+        elif asset_path == QUESTS + ".patch":
+            asset_path = QUESTS
+            found = list(_quest_patch_strings(data))
         elif asset_path == CATEGORIES:
             collect_strings(data.get("labels", {}), "/labels", found, sentences_only=False)
         else:
@@ -231,6 +264,8 @@ def extract(root, skip_files_in=None):
             ability = data.get("ability") if asset_path.endswith(".weaponability") else None
             if isinstance(ability, dict) and isinstance(ability.get("name"), str) and ability["name"].strip():
                 found.append(("/ability/name", ability["name"]))
+            if asset_path == QUESTS:
+                found.extend(_quest_word_strings(data))
         for pointer, text in found:
             entries[asset_path + "|" + pointer] = text
     return entries, skipped

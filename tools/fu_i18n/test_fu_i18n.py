@@ -35,6 +35,47 @@ def check_tooltips_abilities_categories(tmp):
     assert got == {"/items/categories.config|/labels/beecomb": "Bee Comb"}, got
 
 
+def check_quest_word_tables(tmp):
+    # pronoun table, objective lines and single-word directions of /quests/quests.config,
+    # also what a mod adds there by patch; then the table build carries them
+    sys.path.insert(0, HERE)
+    from extract_strings import extract
+    import build_patches
+    root, mod = os.path.join(tmp, "quest_root"), os.path.join(tmp, "quest_mod")
+    for base in (root, mod):
+        os.makedirs(os.path.join(base, "quests"))
+    json.dump({"pronouns": {"male": {"subject": "he", "copulative": "he is"}},
+               "pronounGenders": {"floran": {"male": "neutral"}},
+               "objectiveDescriptions": {"return": "Return to <questGiver>"},
+               "directions": [{"angleRange": [1, 2], "descriptions": [" above", " above us"]}],
+               "spawnEntities": {"monsterEvolution": {"poptop": "adultpoptop"}}},
+              open(os.path.join(root, "quests/quests.config"), "w", encoding="utf-8"))
+    json.dump([{"op": "add", "path": "/objectiveDescriptions/kill", "value": "Kill <current>"},
+               {"op": "add", "path": "/pronounGenders/cat", "value": {"male": "neutral"}}],
+              open(os.path.join(mod, "quests/quests.config.patch"), "w", encoding="utf-8"))
+    q = "/quests/quests.config|"
+    got = extract(root)[0]
+    assert got == {q + "/pronouns/male/subject": "he", q + "/pronouns/male/copulative": "he is",
+                   q + "/objectiveDescriptions/return": "Return to <questGiver>",
+                   q + "/directions/0/descriptions/0": " above",
+                   q + "/directions/0/descriptions/1": " above us"}, got
+    assert extract(mod)[0] == {q + "/objectiveDescriptions/kill": "Kill <current>"}
+    table = {"schema_version": 1, "language": "cs", "entries": {
+        k: {"en": v, "cs": "x" + v, "status": "draft"} for k, v in got.items()}}
+    out = os.path.join(tmp, "quest_out")
+    build_patches.build_table(table, out, include_draft=True)
+    data = json.load(open(os.path.join(out, "sb2_fu_cs_strings/translations.json"), encoding="utf-8"))
+    assert ["/pronouns/male/subject", "he", "xhe"] in data["assets"]["/quests/quests.config"], data
+    # the real tables cover every pronoun form for all three genders
+    real = json.load(open(os.path.join(HERE, "../../translations/vanilla_cs.json"), encoding="utf-8"))["entries"]
+    forms = [k.split("/")[-1] for k in real if k.startswith(q + "/pronouns/male/")]
+    assert len(forms) == 12, forms
+    for gender in ("male", "female", "neutral"):
+        for form in forms:
+            assert real["%s/pronouns/%s/%s" % (q, gender, form)]["cs"], (gender, form)
+    print("  quest word tables are extracted and built")
+
+
 def check_lenient_parser(tmp):
     # Real FU cases: // after a value, tab inside a string, // and ", }" inside strings,
     # /* */ comments, trailing commas.
@@ -382,6 +423,7 @@ def main():
     check_lenient_parser(tmp)
     check_tooltips_abilities_categories(tmp)
     check_placeholders_skipped()
+    check_quest_word_tables(tmp)
     check_walk_rules()
     check_two_tables(tmp)
     check_table_mode(tmp)

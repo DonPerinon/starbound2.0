@@ -233325,6 +233325,11 @@
    "en": "^green;Highway Havoc",
    "status": "draft"
   },
+  "/quests/quests.config|/objectiveDescriptions/nebDamageTypeKill": {
+   "cs": "Zabij nepřátele s typem poškození <damageType>: <current> / <required>",
+   "en": "Kill <current> / <required> enemies with <damageType>",
+   "status": "draft"
+  },
   "/quests/skytemple.questtemplate|/completionText": {
    "cs": "Výhled odsud je velkolepý a inspirativní! Podařilo se mi objevit všechna tajemství, která toto místo skrývá?",
    "en": "The view from up here is grandiose and inspiring! Did I manage to discover all the secrets this place holds?",

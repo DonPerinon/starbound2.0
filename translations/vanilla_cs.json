@@ -193771,7 +193771,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/bribe.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepodařilo se mi doručit úplatek <target>. Možná by <questGiver> měl své špinavé obchody vyřizovat sám.",
+   "cs": "Nepodařilo se mi doručit úplatek <target>. Špinavé obchody ať si <questGiver> příště vyřizuje <questGiver.pronoun.reflexive>.",
    "en": "I failed to deliver the bribe to <target>. Maybe <questGiver> should deal with <questGiver.pronoun.possessiveDet> dirty business <questGiver.pronoun.reflexive> anyway?",
    "status": "draft"
   },
@@ -193841,17 +193841,17 @@
    "status": "draft"
   },
   "/quests/generated/templates/collect_fine.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepodařilo se mi získat od <target> odškodné za jeho činy. Asi se zločin přece jen vyplácí.",
+   "cs": "Nepodařilo se mi získat od <target> odškodné za <target.pronoun.possessiveDet> činy. Asi se zločin přece jen vyplácí.",
    "en": "I failed to get compensation from <target> for <target.pronoun.possessiveDet> actions. I guess crime does pay, after all.",
    "status": "draft"
   },
   "/quests/generated/templates/collect_fine.questtemplate|/scriptConfig/generatedText/failureText/2": {
-   "cs": "Nepodařilo se mi vybrat pokutu od <target>. Možná by <questGiver> měl přestat žádat kolemjdoucí, aby místo <target> dělali jeho práci.",
+   "cs": "Nepodařilo se mi vybrat pokutu od <target>. Možná by práci, kterou má <questGiver> na starosti, neměli dělat kolemjdoucí.",
    "en": "I failed to collect the fine from <target>. Maybe <questGiver> should stop asking passers-by to do <target.pronoun.possessiveDet> job for <target.pronoun.object>.,",
    "status": "draft"
   },
   "/quests/generated/templates/collect_fine.questtemplate|/scriptConfig/generatedText/failureText/3": {
-   "cs": "Nepodařilo se mi od <target> vybrat pokutu. Možná by <questGiver> měl jít po <target.pronoun.object> sám, <questGiver.pronoun.reflexive>.",
+   "cs": "Nepodařilo se mi od <target> vybrat pokutu. Ať si pro ni <questGiver> dojde <questGiver.pronoun.reflexive>.",
    "en": "I failed to collect the fine from <target>. Maybe <questGiver> should chase <target.pronoun.object> up <questGiver.pronoun.reflexive>.",
    "status": "draft"
   },
@@ -193921,12 +193921,12 @@
    "status": "draft"
   },
   "/quests/generated/templates/gift.questtemplate|/scriptConfig/generatedText/failureText/0": {
-   "cs": "Nepodařilo se mi pomoct <questGiver> získat přízeň <target>. <questGiver.pronoun.capitalSubject> by se měl naučit navazovat přátelství bez mé pomoci.",
+   "cs": "Nepodařilo se mi pomoct <questGiver> získat přízeň <target>. <questGiver.pronoun.capitalSubject> se snad naučí navazovat přátelství i bez mé pomoci.",
    "en": "I failed to help <questGiver> win the favour of <target>. <questGiver.pronoun.capitalSubject> should probably learn to make friends without my help.",
    "status": "draft"
   },
   "/quests/generated/templates/gift.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepodařilo se mi pomoct <questGiver> doručit dárek <target>. Možná by se <questGiver.pronoun.subject> měl naučit získávat přátele i bez dárků?",
+   "cs": "Nepodařilo se mi pomoct <questGiver> doručit dárek <target>. Copak se <questGiver.pronoun.subject> neumí přátelit i bez dárků?",
    "en": "I failed to help <questGiver> deliver a gift to <target>. Perhaps <questGiver.pronoun.subject> should learn to make friends without giving out presents?",
    "status": "draft"
   },
@@ -193976,12 +193976,12 @@
    "status": "draft"
   },
   "/quests/generated/templates/intimidate.questtemplate|/scriptConfig/generatedText/failureText/0": {
-   "cs": "Tenhle úkol nevyšel podle plánu. <questGiver> by si od teď měl špinavou práci dělat sám, <questGiver.pronoun.possessiveDet> vlastní.",
+   "cs": "Tenhle úkol nevyšel podle plánu. Od teď ať si <questGiver> špinavou práci dělá <questGiver.pronoun.reflexive>.",
    "en": "This quest didn't go as planned. <questGiver> should probably do <questGiver.pronoun.possessiveDet> own dirty work from now on. ",
    "status": "draft"
   },
   "/quests/generated/templates/intimidate.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nakonec se mi nepodařilo <target> zastrašit. Doufám, že <questGiver> není moc zklamaný.",
+   "cs": "Nakonec se mi nepodařilo <target> zastrašit. Doufám, že to <questGiver> moc nemrzí.",
    "en": "I didn't manage to intimidate <target> in the end. Hopefully <questGiver> isn't too disappointed with me.",
    "status": "draft"
   },
@@ -194146,7 +194146,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/protect.questtemplate|/scriptConfig/generatedText/failureText/3": {
-   "cs": "Nepodařilo se mi ochránit <target>. <questGiver> mě měl varovat dřív.",
+   "cs": "Nepodařilo se mi ochránit <target>. Varování od <questGiver> mělo přijít dřív.",
    "en": "I failed to protect <target>. Maybe <questGiver> should have given me more notice.",
    "status": "draft"
   },
@@ -194181,7 +194181,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/recruit_guard.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Rozhodl jsem se <questGiver> s ochranou nepomáhat. Když se <questGiver.pronoun.subject> neumí ochránit <questGiver.pronoun.reflexive>, <questGiver.pronoun.subject> se sem neměl vůbec stěhovat.",
+   "cs": "S ochranou <questGiver> pomáhat nebudu. Když se <questGiver.pronoun.subject> neumí ubránit <questGiver.pronoun.reflexive>, nemá se sem vůbec stěhovat.",
    "en": "I decided not to help improve <questGiver>'s security. If <questGiver.pronoun.subject> can't protect <questGiver.pronoun.reflexive>, <questGiver.pronoun.subject> probably shouldn't have moved here to begin with.",
    "status": "draft"
   },
@@ -194241,7 +194241,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/return_stolen.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepodařilo se mi získat zpět <item> patřící <victim>. <questGiver> to měl udělat <questGiver.pronoun.reflexive>.",
+   "cs": "Nepodařilo se mi získat zpět <item> patřící <victim>. Příště ať si to <questGiver> zařídí <questGiver.pronoun.reflexive>.",
    "en": "I failed to retrieve <victim>'s <item>. <questGiver> should have just done it <questGiver.pronoun.reflexive>.",
    "status": "draft"
   },
@@ -194281,12 +194281,12 @@
    "status": "draft"
   },
   "/quests/generated/templates/share_secret.questtemplate|/scriptConfig/generatedText/failureText/2": {
-   "cs": "Nepodařilo se mi pomoct <questGiver> s plánem na navázání přátelství (<questGiver.pronoun.possessiveDet>). Možná by se <questGiver.pronoun.subject> měl naučit být samostatnější?",
+   "cs": "Nepodařilo se mi pomoct <questGiver> s plánem na navázání přátelství. Co takhle trochu víc samostatnosti?",
    "en": "I failed to help <questGiver> in <questGiver.pronoun.possessiveDet> plan to form a friendship. Maybe <questGiver.pronoun.subject> should learn to be more independant?",
    "status": "draft"
   },
   "/quests/generated/templates/share_secret.questtemplate|/scriptConfig/generatedText/failureText/3": {
-   "cs": "Nepodařilo se mi pomoct <questGiver> získat nového přítele. Možná by to <questGiver.pronoun.subject> měl zvládnout sám (<target.pronoun.possessiveDet>)?",
+   "cs": "Nepodařilo se mi pomoct <questGiver> získat nového přítele. Možná je to něco, co má <questGiver.pronoun.subject> zvládnout <questGiver.pronoun.reflexive>?",
    "en": "I was unable to help <questGiver> make a new friend. Perhaps this is something <questGiver.pronoun.subject> should do on <target.pronoun.possessiveDet> own?",
    "status": "draft"
   },
@@ -194311,12 +194311,12 @@
    "status": "draft"
   },
   "/quests/generated/templates/spread_rumors.questtemplate|/scriptConfig/generatedText/failureText/0": {
-   "cs": "Nepomohl jsem <questGiver> s pokusem (<questGiver.pronoun.possessiveDet>) zničit přátelství <target>. Stejně to nebyl hezký plán.",
+   "cs": "Nepomohl jsem <questGiver> s pokusem zničit přátelství <target>. Stejně to nebyl hezký plán.",
    "en": "I didn't help <questGiver> in <questGiver.pronoun.possessiveDet> attempt to sabotage <target>'s friendship. It wasn't a very nice plan, anyway.",
    "status": "draft"
   },
   "/quests/generated/templates/spread_rumors.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepodařilo se mi roznést o <other> pomluvy k <target>. Možná by se <questGiver> měl učit získávat přátele laskavostí?",
+   "cs": "Nepodařilo se mi roznést o <other> pomluvy k <target>. Není lepší získávat přátele laskavostí, <questGiver>?",
    "en": "I failed to spread rumours about <other> to <target>. Maybe <questGiver> should learn to make friends by being kind?",
    "status": "draft"
   },
@@ -194361,7 +194361,7 @@
    "status": "draft"
   },
   "/quests/generated/templates/themed_build.questtemplate|/scriptConfig/generatedText/failureText/1": {
-   "cs": "Nepomohl jsem <questGiver> s nápadem (<questGiver.pronoun.possessiveDet>) postavit dům. Stejně nepotřebuje další souseda.",
+   "cs": "Nepomohl jsem <questGiver> s nápadem postavit dům. Stejně nepotřebuje další souseda.",
    "en": "I didn't help <questGiver> with <questGiver.pronoun.possessiveDet> idea to make a home. She doesn't need another neighbour anyhow.",
    "status": "draft"
   },
@@ -195470,6 +195470,11 @@
    "en": "^orange;The Final Frontier",
    "status": "draft"
   },
+  "/quests/quests.config|/directions/0/descriptions/0": {
+   "cs": " nahoře",
+   "en": " above",
+   "status": "draft"
+  },
   "/quests/quests.config|/directions/0/descriptions/1": {
    "cs": " nad námi",
    "en": " above us",
@@ -195495,6 +195500,11 @@
    "en": " east of us",
    "status": "draft"
   },
+  "/quests/quests.config|/directions/2/descriptions/0": {
+   "cs": " dole",
+   "en": " below",
+   "status": "draft"
+  },
   "/quests/quests.config|/directions/2/descriptions/1": {
    "cs": " pod námi",
    "en": " below us",
@@ -195518,6 +195528,216 @@
   "/quests/quests.config|/directions/3/descriptions/2": {
    "cs": " západně od nás",
    "en": " west of us",
+   "status": "draft"
+  },
+  "/quests/quests.config|/objectiveDescriptions/fetch": {
+   "cs": "Získej <itemName>: <current> / <required>",
+   "en": "Acquire <itemName>: <current> / <required>",
+   "status": "draft"
+  },
+  "/quests/quests.config|/objectiveDescriptions/gatherItem": {
+   "cs": "Získej <itemName>: <current> / <required>",
+   "en": "Acquire <itemName>: <current> / <required>",
+   "status": "draft"
+  },
+  "/quests/quests.config|/objectiveDescriptions/gatherItemTag": {
+   "cs": "Najdi předměty typu <tag>: <current> / <required>",
+   "en": "Find <tag> items: <current> / <required>",
+   "status": "draft"
+  },
+  "/quests/quests.config|/objectiveDescriptions/return": {
+   "cs": "Vrať se za <questGiver>",
+   "en": "Return to <questGiver>",
+   "status": "draft"
+  },
+  "/quests/quests.config|/objectiveDescriptions/scanObjects": {
+   "cs": "Prozkoumej objekty",
+   "en": "Investigate objects",
+   "status": "draft"
+  },
+  "/quests/quests.config|/objectiveDescriptions/shipLevel": {
+   "cs": "Vylepši loď z modelu <current> na model <required>",
+   "en": "Upgrade ship from Model <current> to Model <required>",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/capitalObject": {
+   "cs": "Ji",
+   "en": "her",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/capitalPossessive": {
+   "cs": "Její",
+   "en": "hers",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/capitalPossessiveDet": {
+   "cs": "Její",
+   "en": "her",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/capitalReflexive": {
+   "cs": "Sama",
+   "en": "herself",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/capitalSubject": {
+   "cs": "Ona",
+   "en": "she",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/copulative": {
+   "cs": "ona je",
+   "en": "she is",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/copulativePast": {
+   "cs": "ona má",
+   "en": "she has",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/object": {
+   "cs": "ji",
+   "en": "her",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/possessive": {
+   "cs": "její",
+   "en": "hers",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/possessiveDet": {
+   "cs": "její",
+   "en": "her",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/reflexive": {
+   "cs": "sama",
+   "en": "herself",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/female/subject": {
+   "cs": "ona",
+   "en": "she",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/capitalObject": {
+   "cs": "Jeho",
+   "en": "him",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/capitalPossessive": {
+   "cs": "Jeho",
+   "en": "his",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/capitalPossessiveDet": {
+   "cs": "Jeho",
+   "en": "his",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/capitalReflexive": {
+   "cs": "Sám",
+   "en": "himself",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/capitalSubject": {
+   "cs": "On",
+   "en": "He",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/copulative": {
+   "cs": "on je",
+   "en": "he is",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/copulativePast": {
+   "cs": "on má",
+   "en": "he has",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/object": {
+   "cs": "ho",
+   "en": "him",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/possessive": {
+   "cs": "jeho",
+   "en": "his",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/possessiveDet": {
+   "cs": "jeho",
+   "en": "his",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/reflexive": {
+   "cs": "sám",
+   "en": "himself",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/male/subject": {
+   "cs": "on",
+   "en": "he",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/capitalObject": {
+   "cs": "Jeho",
+   "en": "them",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/capitalPossessive": {
+   "cs": "Jeho",
+   "en": "theirs",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/capitalPossessiveDet": {
+   "cs": "Jeho",
+   "en": "their",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/capitalReflexive": {
+   "cs": "Sám",
+   "en": "themself",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/capitalSubject": {
+   "cs": "On",
+   "en": "they",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/copulative": {
+   "cs": "on je",
+   "en": "they are",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/copulativePast": {
+   "cs": "on má",
+   "en": "they have",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/object": {
+   "cs": "ho",
+   "en": "them",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/possessive": {
+   "cs": "jeho",
+   "en": "theirs",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/possessiveDet": {
+   "cs": "jeho",
+   "en": "their",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/reflexive": {
+   "cs": "sám",
+   "en": "themself",
+   "status": "draft"
+  },
+  "/quests/quests.config|/pronouns/neutral/subject": {
+   "cs": "on",
+   "en": "they",
    "status": "draft"
   },
   "/quests/story/apex_mission1.questtemplate|/completionText": {
