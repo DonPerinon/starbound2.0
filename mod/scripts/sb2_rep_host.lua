@@ -206,7 +206,8 @@ function Host:external(universe, fs, day, change)
   self.fs = fs
   local out = sb2_rep_rules.newOut()
   local applied = sb2_rep_rules.apply(self.state, { uuid = change.uuid, name = change.name, faction = change.faction,
-    src = change.src, delta = change.delta, cap = src.daily_cap, st = change.st }, day, self.rules, out)
+    src = change.src, delta = change.delta, cap = src.daily_cap, st = change.st, id = change.id,
+    no_party = change.no_party }, day, self.rules, out)
   _finish(self, out, universe, fs, day)
   return applied
 end
@@ -282,6 +283,24 @@ function Host:effectsFor(uuid, faction)
   local e = sb2_rep_config.effects(self.cfg, tier)
   e.tier = tier
   return e
+end
+
+-- Public API (stable)
+-- Hodnota hraca u frakcie (bez zaznamu = start skaly); nil = reputacia vypnuta. docs/station-assault.md 4.2, 6.1.
+function Host:standing(uuid, faction)
+  if not self:isEnabled() or faction == nil then return nil end
+  local p = sb2_rep_rules.validUuid(uuid) and self.state.players[uuid] or nil
+  local e = p and p.r[faction]
+  return e and e.v or self.cfg.scale.start
+end
+
+-- Public API (stable)
+-- Priemer hodnot skupiny u frakcie (bez zaznamu = start); nil = reputacia vypnuta alebo bez clenov (P11).
+function Host:groupStanding(uuids, faction)
+  if not self:isEnabled() or type(uuids) ~= "table" or #uuids == 0 or faction == nil then return nil end
+  local sum = 0
+  for _, uuid in ipairs(uuids) do sum = sum + self:standing(uuid, faction) end
+  return sum / #uuids
 end
 
 -- Public API (stable)

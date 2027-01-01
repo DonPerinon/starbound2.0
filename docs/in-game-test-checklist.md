@@ -421,16 +421,77 @@ nejde („… ještě běží“); `/sb2 probe stop` ju zruší.
 
 **Pošli:** screenshoty `/debug` bodov z každej stanice a osady a „hotovo“ (riadky si prečítam z logu).
 
+## 24. Útok na stanicu A0 `/sb2 assault` [kópia] [trvalé] (25 min)
+
+Fáza A0 (`docs/station-assault.md` Status). **Iba po teste P1 (blok 22)** a iba na fork builde s F64 a F66 (bez
+nich karta povie „engine nemá F64/F66“ a útok nezačne). Hraj na **kópii** uloženej hry: útok uspí NPC stanice
+a robí zálohu sveta (`…_asl_as_N….world` vedľa sveta). Potrebuje firmu (blok 2), `/admin` a stanicu s terminálom
+`sb2_market`, ktorú drží frakcia (v Území „FRAKCE …“). Texty nižšie sú v češtine (`/sb2 lang cs`).
+
+0. Pred útokom: na stanici stoja frakčná stráž a úradník (presence, blok C1). Zapamätaj si ich počet.
+1. `/sb2 assault test on` → „Testovací režim útoku on (…)“ (bez ceny, podmienky iba zobrazené, odpočet 5 s).
+   **Pozor:** testovací režim je **globálny pre celý vesmír a uloží sa** (platí pre všetkých hráčov aj po reštarte);
+   na konci bloku ho vždy vypni `/sb2 assault test off`.
+   `/sb2 assault hold 30` → „Hotovo: hold 30 s (test mode)“ (držanie bodu 30 s).
+2. Terminál → tlačidlo **Útok** (vpravo hore vedľa **Firma**). Prvé otvorenie: „Bojiště: probíhá průzkum, za chvíli
+   stiskni Obnovit“; o 1–5 s **Obnovit**. **Má byť:** riadok „Bojiště: přímo stanice, řídicí bod u terminálu“,
+   riadok `[OK] P1 P2 … P10` (nesplnená podmienka má vlastný riadok `[X] Pn …: dôvod`) a `[!] P11 … útok vyhlásí válku`
+   (ak nie ste vo vojne), „Obrana D … = tier stanice …“,
+   „Boj: N vln …“, „Cena: …“, „Výhra/Prohra/Ústup: …“, „Pokojná cesta: asi N dní …“. Log
+   `[SB2_ASSAULT] field survey of <stanica>: verdict station`. Screenshot karty.
+3. **+** dvakrát (2 žoldnieri), **Zaútočit**. Ak karta ukazuje vojnu: tlačidlo sa zmení na **Vyhlásit válku!**,
+   klikni znova. **Má byť:** v paneli „Útok as_N začal: odpočet na stanici.“; panel prejde na HUD „… - odpočet“,
+   „Boj začne za 5 s (záloha hotová)“; log `[SB2_ASSAULT] assault as_N on <stanica> (<frakcia>) started by`,
+   `assault as_N countdown 5 s`; Deník „… firma útokem vyhlásila válku …“ a „Útok D …“.
+4. Po odpočte: obchodníci, colník a obyvatelia stanice zmiznú (uspaní), **frakčná stráž a úradník ostanú a idú
+   k terminálu brániť** (sú nepriateľskí, počítajú sa do posádky bodu, takže spawnutých obrancov je o toľko menej),
+   pri tebe (iniciátorovi) 2 žoldnieri; po ~30 s brífingu prídu vlny z chodieb (nie z doku, nie na dohľad).
+   Log `assault as_N: K faction NPC(s) joined the defenders`. Prebehni stanicou do vzdialenej časti: NPC, ktoré sa
+   tam načítajú, tiež zaspia (log `newly loaded station NPC(s) slept`), presence počas boja nikoho nedoplní. HUD: „Vlna k/N, obránci …“,
+   „Řídicí bod … % (obsazujete|sporný|ztrácíte)“, „Zbývá m:ss, abstraktní šance … %“. Log `wave 1/N (`.
+5. Postav sa k terminálu (do 8 blokov) a zabíjaj obrancov. Kým je obranca v okruhu, bod je „sporný“; bez nich
+   rastie. Pri 100 %: HUD „Výsledek: výhra.“, NPC stanice sa vrátia, obrancovia zmiznú. **Má byť:** log
+   `assault as_N won (hold 100 %`, `resolved: won (live)`, `cleanup of as_N done (won): … released K, … missing types 0`;
+   preživšia frakčná stráž odíde (beam out);
+   Deník „… ztratila stanici ve prospěch firmy …“ a „Okupace … začíná, nepokoje 54“; Území stanica „NAŠE“.
+6. Znova Terminál → **Útok**: dole „Okupovaná <stanica> (od <frakcia>): nepokoje … (…/den), posádka 0 …“ a rozpis.
+   **Posádka 0** klikaj, kým nie je „Posádka 2“ → „Posádka úrovně 2, … px za den.“ **Další den**, odíď zo stanice
+   a vráť sa: stoja tam **2 firemné stráže a firemný úradník** (rasa zakladateľa firmy, farba firmy). Stráž člena
+   víta („Vítej zpátky, společníku …“), druhý hráč mimo firmy dostane varovanie („Tahle stanice patří firmě …“);
+   úradník členovi pošle rádio „<firma>: okupovaná. Nepokoje …, posádka úrovně 2, clo … %.“ (bez obchodu frakcie);
+   vlajka „Na této stanici vlají barvy firmy …“. Daj 3 × **Další den**:
+   nepokoje klesajú; Firma → Kniha riadok „posádka okupace“; `/sb2 assault unrest 10` a **Další den** →
+   Deník „Okupace skončila po … dnech …“. Po ďalšom dni a návrate na stanicu sú firemné NPC preč a stoja tam
+   opäť frakčná stráž a úradník nového vlastníka.
+7. Prehra a vyhostenie: `/sb2 assault reset`, na **inej** stanici kroky 2–4, potom `/sb2 assault lose`.
+   **Má byť:** rádio „Obránci drží stanici. Za 20 s tě teleportují na loď.“, po 20 s si na lodi; NPC stanice späť;
+   log `resolved: lost (live)`; preživšia frakčná stráž je znova priateľská a stojí na svojom mieste, padlú doplní
+   presence neskôr (najskôr po 900 s); karta tej stanice potom `[X] P8 … lhůta stanice do dne …` a riadok „posmělená ×1.15“.
+8. Odchod hráčov (abstraktné dokončenie): `/sb2 assault reset`, útok na tretej stanici, po začiatku boja odleť
+   (**Odletět** v HUD alebo teleport na loď). `/sb2 assault` ukáže útok „boj … abstraktní šance … %“; po ~3,5 min
+   (alebo `/sb2 assault abstract`) log `finished abstractly: p 0.xx, roll 0.xxx -> won|lost`.
+9. Ústup: nový útok (`/sb2 assault reset`), v boji dvakrát **Ústup** („Opravdu?“) → HUD „Výsledek: ústup.“, vyhostenie;
+   log `resolved: retreated (live)`.
+10. Pád počas boja (voliteľné): v boji hru zavri cez menu (Quit) a znova načítaj svet stanice. **Má byť:** log
+    `cleanup of as_N done (world_init): … snapshot check deferred`, NPC stanice sú späť, o ~30 s
+    `deferred snapshot check of as_N: missing types 0` (alebo `snapshot check of as_N skipped`, keď bojisko nie je
+    načítané; **nesmie** byť `sb2_asl_npc_missing` pre NPC vzdialených sektorov); do 3 min `finished abstractly`.
+    Po návrate hráča do ešte bežiaceho boja (pred `finished abstractly`) má HUD pokračovať (resume), nie stáť.
+11. Odmietnutie: `/sb2 assault field no_backup` → karta „Bojiště: nevhodné - engine nemá F66 …“ a **Zaútočit** nejde;
+    `/sb2 assault field off`. Na konci **vždy** `/sb2 assault test off` (inak ostane zapnutý v uloženom vesmíre).
+
+**Pošli:** screenshot karty (krok 2), HUD v boji (krok 4), okupácie s posádkou (krok 6) a „hotovo“.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
 (`python3 tools/local_dev.py results` vypíše aj počty riadkov podľa značky). Sledujem značky `[SB2]`,
 `[SB2_UNIVERSE]`, `[SB2_COMPANY]`, `[SB2_POWER]`, `[SB2_ALMANAC]`, `[SB2_CONTRACTS]`, `[SB2_SMUGGLING]`, `[SB2_REP]`,
-`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
+`[SB2_GOSSIP]`, `[SB2_TF]`, `[SB2_MAP]`, `[SB2_ESCORT_PROBE]`, `[SB2_ASL_PROBE]`, `[SB2_ASSAULT]`, `[SB2_CHAINS]`, `[SB2] grid:`, plus každý `[Error]`.
 
 ## Vyhodnotenie
 
-`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–23 stav z logu forku:
+`python3 tools/local_dev.py results` vypíše pre rýchly test (Q) a bloky 1–24 stav z logu forku:
 **PASS** (všetky kontrolné riadky bloku sú v logu, žiadna chyba), **FAIL** (riadok chyby bloku), **PARTIAL**
 (blok bežal, chýbajú riadky, vypíše ktoré), **NOT RUN** (žiadna stopa), **MANUAL** (log blok nevie rozhodnúť,
 kontroluje iba chybové riadky: 3, 8, 9, 10, 13, 16, 17, 21). Aj PASS pri blokoch s obrazovkou znamená iba

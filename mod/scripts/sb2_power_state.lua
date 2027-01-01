@@ -28,6 +28,8 @@ local sb2_power_state = {}
 -- 4: admin_seq (pocitadlo id admin reportov a prikazov, prezije restart: FIS dedupe ich inak po restarte zahodi)
 --    a before_day (den, ktoreho beforeFaction uz spotreboval `today` a `pending_external` v tomto ulozenom stave;
 --    nil = nezname). Pad medzi ulozenim faction state a stavu mocnosti tak nezopakuje vcerajsie upravy.
+--    aditivne bez bumpu (docs/station-assault.md 8.3): stations[*].status = "occupied" | "owned" | nil,
+--    stations[*].acquired = "force" | "influence" | nil
 sb2_power_state.SCHEMA_VERSION = 4
 sb2_power_state.KEY = "sb2_power_state"
 -- zaloha stavu pred migraciou (jedna na verziu, prepise sa iba rovnakou verziou)
@@ -124,7 +126,9 @@ function sb2_power_state.validate(state)
   R(state.before_day == nil or type(state.before_day) == "number", "power state: before_day must be a number")
   for sid, st in pairs(state.stations) do
     R(type(sid) == "string" and type(st) == "table" and (st.owned_since == nil or type(st.owned_since) == "number")
-      and (st.owner == nil or type(st.owner) == "string") and (st.tariff == nil or type(st.tariff) == "number"),
+      and (st.owner == nil or type(st.owner) == "string") and (st.tariff == nil or type(st.tariff) == "number")
+      and (st.status == nil or st.status == "occupied" or st.status == "owned")
+      and (st.acquired == nil or st.acquired == "force" or st.acquired == "influence"),
       "power state: station '" .. tostring(sid) .. "' is malformed")
   end
   for fid, s in pairs(state.stance) do

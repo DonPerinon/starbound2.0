@@ -35,7 +35,7 @@ t.check(reasons.blockade == "Blokáda", "section picks active language")
 t.check(reasons.sb2_static_fallback ~= nil, "section includes all keys")
 local n = 0
 for _ in pairs(reasons) do n = n + 1 end
-t.check(n == 27, "section has 27 reason labels (got " .. n .. ")")
+t.check(n == 29, "section has 29 reason labels (got " .. n .. ")")
 
 -- vsetky baliky maju rovnake kluce ako en (ziadny chybajuci preklad)
 local langs = i18n.languages()
@@ -48,6 +48,17 @@ for _, lang in ipairs(langs) do
   local missing = 0
   for k in pairs(en_keys) do if keys[k] == nil then missing = missing + 1 end end
   t.check(missing == 0, lang .. " pack has every market.* key")
+end
+
+-- kazdy kluc, ktory pouzije pomoc /sb2 (aj admin), existuje vo vsetkych jazykoch (diag.help.* sa lahko zabudne)
+do
+  local diag = require("sb2_diag")
+  for _, lang in ipairs(langs) do
+    local strings = SB2_TEST_CONFIGS["/configs/lang/" .. lang .. ".config"].strings
+    local miss = {}
+    diag.help(function(key) if strings[key] == nil then miss[#miss + 1] = key end return key end, true)
+    t.check(#miss == 0, lang .. " has every /sb2 help key (" .. table.concat(miss, ", ") .. ")")
+  end
 end
 
 -- cyklus jazykov a nazvy

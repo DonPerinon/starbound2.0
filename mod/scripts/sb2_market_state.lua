@@ -410,14 +410,28 @@ local function _powerRow(r)
   return { pct = r.pct, uuids = uuids, faction = type(r.faction) == "string" and r.faction or nil }
 end
 
+-- Internal: firemna pritomnost { name, color?, species?, status, garrison?, u?, tariff } alebo nil (iba pri `home`)
+local function _coRow(c)
+  if type(c) ~= "table" or type(c.name) ~= "string" then return nil end
+  local function str(v, n) return type(v) == "string" and v:sub(1, n) or nil end
+  local function int(v, lo, hi)
+    if type(v) ~= "number" or v ~= v then return nil end
+    return math.max(lo, math.min(hi, math.floor(v + 0.5)))
+  end
+  return { name = c.name:sub(1, 64), color = str(c.color, 16), species = str(c.species, 32),
+    status = c.status == "occupied" and "occupied" or "owned", garrison = int(c.garrison, 0, 3), u = int(c.u, 0, 100),
+    tariff = type(c.tariff) == "number" and c.tariff == c.tariff and math.max(0, math.min(1, c.tariff)) or 0 }
+end
+
 -- Public API (stable): osobne cenove riadky mocnosti hracov (docs/player-power.md 6.5), cele nahradenie.
--- rows = { home = { pct, uuids }, tariff = { faction, pct, uuids } } | nil (aditivne pole, bez bumpu schemy).
+-- rows = { home = { pct, uuids }, tariff = { faction, pct, uuids }, co = { name, color, species, status, garrison,
+-- u, tariff } } | nil (aditivne polia, bez bumpu schemy; `co` = firemne stráže, iba s `home`).
 -- Vrati true ak sa nieco zmenilo.
 function sb2_market_state.setPowerRows(state, rows)
   local new = nil
   if type(rows) == "table" then
     local home, tariff = _powerRow(rows.home), _powerRow(rows.tariff)
-    if home ~= nil or tariff ~= nil then new = { home = home, tariff = tariff } end
+    if home ~= nil or tariff ~= nil then new = { home = home, tariff = tariff, co = home and _coRow(rows.co) or nil } end
   end
   local function sig(t)
     if t == nil then return "" end
@@ -425,6 +439,11 @@ function sb2_market_state.setPowerRows(state, rows)
     for _, k in ipairs({ "home", "tariff" }) do
       local r = t[k]
       out[#out + 1] = r and (k .. ":" .. tostring(r.faction) .. ":" .. tostring(r.pct) .. ":" .. table.concat(r.uuids, ",")) or k
+    end
+    local c = t.co
+    if c ~= nil then
+      out[#out + 1] = "co:" .. table.concat({ c.name, tostring(c.color), tostring(c.species), c.status, tostring(c.garrison),
+        tostring(c.u), tostring(c.tariff) }, ":")
     end
     return table.concat(out, "|")
   end

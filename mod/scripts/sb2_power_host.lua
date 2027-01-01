@@ -1459,6 +1459,116 @@ function Host:command(universe, fs, day, args)
   return { key = "power.cmd.usage" }
 end
 
+-- ---------------------------------------------------------------------------------------------
+-- Utok na stanicu (docs/station-assault.md 6.1, 8.3): stable API pre sb2_assault_host. Citanie a zmeny v pamati;
+-- volane zo sprav a ticku hosta, endOccupation / loseStation / addGrievance aj z denneho kroku 3b (afterFaction,
+-- moze byt rozrezany). Zapis do mod storage robi iba hlavne vlakno (Host:save).
+-- ---------------------------------------------------------------------------------------------
+
+-- Public API (stable): "@co", ak stanicu drzi firma (vlastnictvo alebo okupacia), inak nil
+function Host:ownerOf(sid)
+  local st = self.state ~= nil and self.state.stations[sid] or nil
+  if st ~= nil and st.owned_since ~= nil then return CO end
+  return nil
+end
+
+-- Public API (stable): stav stanice { owned, status, acquired, tariff, since } (kopia) alebo nil
+function Host:stationInfo(sid)
+  local st = self.state ~= nil and self.state.stations[sid] or nil
+  if st == nil then return nil end
+  return { owned = st.owned_since ~= nil, status = st.status, acquired = st.acquired, tariff = st.tariff or 0,
+    since = st.owned_since, consolidated_until = st.consolidated_until }
+end
+
+-- Public API (stable): aktivna firma { id, name, members = {uuid}, pool = px, tier, p, co } alebo nil, dovod
+function Host:companyInfo()
+  local co, why = _active(self)
+  if co == nil then return nil, why end
+  local balances = type(co.state.balances) == "table" and co.state.balances or {}
+  return { id = co.api.realId(co.state), name = _short(co.api.name(co.state)), members = co.api.members(co.state) or {},
+    pool = balances.pool or 0, tier = self.state.tier, p = self.state.power_p, co = co,
+    is_member = function(uuid) return co.api.isMember(co.state, uuid) end }
+end
+
+-- Public API (stable): krivda a vojna frakcie voci firme { grievance, war = {since, station}|nil, tariff } (kopia)
+function Host:stanceOf(fid)
+  local st = self.state ~= nil and self.state.stance[fid] or nil
+  if st == nil then return { grievance = 0, war = nil, tariff = false } end
+  return { grievance = st.grievance, war = st.war and { since = st.war.since, station = st.war.station } or nil,
+    tariff = st.tariff == true, actions = sb2_util.deepCopy(st.actions) }
+end
+
+-- Public API (stable)
+-- Vojna firmy s frakciou (co_war) zacne hned (4.2, 6.1); krivda aspon `grievance_min`. Vrati true, ak vojna
+-- zacala teraz (nie uz bezala).
+function Host:declareWar(fid, day, sid, grievance_min)
+  local st = _stance(self, fid)
+  local started = st.war == nil
+  if started then st.war = { since = day, station = sid } end
+  if grievance_min ~= nil and st.grievance < grievance_min then
+    sb2_power_rules.addGrievance(self.cfg, st, day, "assault", grievance_min - st.grievance)
+  end
+  self.dirty = true
+  return started
+end
+
+-- Public API (stable): krivda frakcie +/- (zdroj `key`); vrati skutocnu zmenu
+function Host:addGrievance(fid, day, key, value)
+  local d = sb2_power_rules.addGrievance(self.cfg, _stance(self, fid), day, key, value)
+  self.dirty = true
+  return d
+end
+
+-- Public API (stable)
+-- Stanica je okupovana firmou hned po vyhre (6.1): owned_since = day, status occupied, acquired force. Znacky
+-- vlastnictva v universe a FIS sa nastavia hned (UI, obchodnik, pravidla). Vrati true.
+function Host:markOccupied(universe, fs, sid, day)
+  local st = _station(self, sid)
+  st.owned_since, st.status, st.acquired = day, "occupied", "force"
+  st.consolidated_until, st.lead_days, st.loss_days, st.siege_days = nil, 0, 0, nil
+  st.owner, st.tariff = self.state.company_id, st.tariff or 0
+  _syncMarks(self, universe, fs)
+  self.dirty = true
+  return true
+end
+
+-- Public API (stable)
+-- Koniec okupacie (U <= unrest_end): stav owned, zacne upevnenie (consolidation_days). Vrati true, ak stanica
+-- bola okupovana.
+function Host:endOccupation(sid, day)
+  local st = self.state ~= nil and self.state.stations[sid] or nil
+  if st == nil or st.status ~= "occupied" or st.owned_since == nil then return false end
+  st.status = "owned"
+  st.consolidated_until = day + self.cfg.takeover.consolidation_days
+  self.dirty = true
+  return true
+end
+
+-- Public API (stable)
+-- Strata stanice mimo pravidiel vplyvu (vzbura, protiutok, admin). Vrati true, ak ju firma drzala.
+function Host:loseStation(universe, fs, sid, day, reason)
+  local st = self.state ~= nil and self.state.stations[sid] or nil
+  if st == nil or st.owned_since == nil then return false end
+  sb2_power_territory.release(st)
+  st.owner, st.tariff, st.siege_days = nil, 0, nil
+  _syncMarks(self, universe, fs)
+  _log(self, "day " .. day .. ": station " .. sid .. " lost (" .. tostring(reason) .. ")")
+  self.dirty = true
+  return true
+end
+
+-- Public API (stable): tier stanice (hlasenie z terminalu, inak default_tier)
+function Host:stationTier(sid)
+  if self.state == nil then return self.cfg.station.default_tier end
+  return _tierOf(self, sid)
+end
+
+-- Public API (stable): index urovne mocnosti firmy v configu (id = nil -> aktualna uroven)
+function Host:tierIndex(id)
+  for i, t in ipairs(self.cfg.tiers) do if t.id == (id or (self.state and self.state.tier)) then return i end end
+  return nil
+end
+
 -- Public API (stable): zapise stav ak sa zmenil; true = zapisane
 function Host:save()
   if not self:isEnabled() or not self.dirty then return false end

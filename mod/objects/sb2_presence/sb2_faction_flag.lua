@@ -8,11 +8,12 @@ local _G = _G or _ENV -- sb2: Starbound script contexts have no _G (KI-011); _EN
 require("/scripts/sb2_presence.lua")
 local sb2_presence = _G.sb2_presence
 
-local cfg, order, owner = nil, {}, nil
+local cfg, order, owner, company = nil, {}, nil, nil
 
 local function apply()
   local info = sb2_presence.engineStation(true)  -- iba init a sprava: vzdy cerstvy vlastnik
   owner = info and info.owner or nil
+  company = info and info.company and info.company.name or nil
   local shown = owner or storage.sb2_flag_faction
   local f = shown and cfg.factions[shown] or nil
   animator.setGlobalTag("sb2_flag_image", f and f.flag or cfg.neutral_flag.image)
@@ -38,7 +39,7 @@ end
 function onInteraction(args)
   if cfg == nil then return nil end
   if owner ~= nil then
-    world.sendEntityMessage(args.sourceId, "sb2.presence.flag", { faction = owner })
+    world.sendEntityMessage(args.sourceId, "sb2.presence.flag", { faction = owner, company = company })
     return nil
   end
   local at = 0

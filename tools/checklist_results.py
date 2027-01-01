@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-23 + quick test) from starbound.log.
+"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-24 + quick test) from starbound.log.
 
 Used by `python tools/local_dev.py results`. Pure functions, no game needed; tested by
 tools/test_checklist_results.py on small fixture logs.
@@ -212,6 +212,31 @@ BLOCKS = [
      "info": [r"\[SB2_ASL_PROBE\] summary ", r"\[SB2_ASL_PROBE\] S-A5 INFO (verdict|timing)", r"\[SB2_ASL_PROBE\] PC-P3-field ",
               r"\[SB2_ASL_PROBE\] \S+ PENDING ", r"\[SB2_ASL_PROBE\] CAPS ", r"\[SB2_ASL_PROBE\] PC-P2 cleanup: "],
      "manual": "debug marks (/debug) of the anchors lie in corridors, not in the dock or in vacuum; guard turned hostile for a few s"},
+    {"id": "24", "title": "Station assault A0 /sb2 assault", "judge": "partial",
+     "ran": [r"\[SB2_ASSAULT\] (assault as_\d+|field survey of |admin: )"],
+     "pass": [{"re": r"\[SB2_ASSAULT\] field survey of \S+: verdict station", "what": "field survey of <station>: verdict station"},
+              {"re": r"\[SB2_ASSAULT\] assault as_\d+ on \S+ \(\S+\) started by ", "what": "assault as_N on <station> started by"},
+              {"re": r"\[SB2_ASSAULT\] assault as_\d+ wave 1/\d+ ", "what": "assault as_N wave 1/N"},
+              {"re": r"\[SB2_ASSAULT\] assault as_\d+ on \S+ resolved: won \(live\)", "what": "resolved: won (live)"},
+              {"re": r"\[SB2_ASSAULT\] cleanup of as_\d+ done \(won\): .*missing types 0", "what": "cleanup of as_N done (won) ... missing types 0"},
+              {"re": r"\[SB2_ASSAULT\] assault as_\d+: [1-9]\d* faction NPC\(s\) joined the defenders",
+               "what": "assault as_N: N faction NPC(s) joined the defenders"},
+              {"re": r"\[SB2_ASSAULT\] assault as_\d+ finished abstractly: ", "what": "finished abstractly (players left)"}],
+     "fail": [r"\[SB2_ASSAULT\] sb2_asl_npc_missing", r"\[SB2_ASSAULT\] deferred snapshot check failed",
+              r"\[SB2_ASSAULT\] (enlist|release of enlisted NPC) .*failed", r"\[SB2_ASSAULT\] sleeping newly loaded NPCs .*failed",
+              r"\[SB2_ASSAULT\] world backup restore of .*failed", r"\[SB2_ASSAULT\] director failed", r"\[SB2_ASSAULT\] field survey failed",
+              r"\[SB2_ASSAULT\] cleanup on world init failed", r"station assault disabled", r"station assault tick failed",
+              r"station assault step failed", r"station assault price events not routed", r"\[SB2_ASSAULT\] .*never acknowledged",
+              r"\[SB2_ASSAULT\] occupation step of \S+ failed", r"\[SB2_ASSAULT\] refund of \S+ .*failed",
+              r"\[SB2_ASSAULT\] cannot save "],
+     "info": [r"\[SB2_ASSAULT\] assault as_\d+ aborted", r"\[SB2_ASSAULT\] assault as_\d+ on \S+ resolved: (lost|retreated|expired)",
+              r"\[SB2_ASSAULT\] occupation of \S+ ended", r"\[SB2_ASSAULT\] revolt at ", r"\[SB2_ASSAULT\] cleanup of as_\d+ done \(world_init\)",
+              r"\[SB2_ASSAULT\] field survey of \S+: verdict instance", r"\[SB2_ASSAULT\] deferred snapshot check of ",
+              r"\[SB2_ASSAULT\] snapshot check of as_\d+ skipped", r"newly loaded station NPC\(s\) slept",
+              r"\[SB2_ASSAULT\] assault as_\d+ interrupted after the battle started", r"\[SB2_ASSAULT\] station world refused the ",
+              r"\[SB2_ASSAULT\] world backups of \S+: \d+ old assault backup"],
+     "manual": "card rows P1-P11 and defence D, HUD wave/point/time, station NPCs gone during the battle and back after, "
+               "faction guard and official defend the point, after a win company guards and official (status radio)"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

@@ -28,7 +28,7 @@ sb2_diag.COMMAND = "sb2"
 -- kde sa podprikaz vybavuje: local = command processor, universe = universe host, world = svet hraca
 sb2_diag.ROUTE = { help = "local", lang = "local", status = "universe", day = "universe", export = "universe",
   station = "world", price = "world", trades = "world", gossipprobe = "world", tf = "world", escortprobe = "world",
-  power = "universe", probe = "world" }
+  power = "universe", probe = "world", assault = "universe" }
 sb2_diag.ADMIN = { day = true, export = true, gossipprobe = true, tf = true, escortprobe = true, probe = true }
 sb2_diag.TOP_CHANGES = 5        -- /sb2 station: kolko najvacsich zmien cien
 sb2_diag.MAX_REASONS = 3        -- dovody na riadok
@@ -97,13 +97,13 @@ function sb2_diag.parse(args)
     out.probe, out.opt = p.probe, p.opt
   elseif sub == "lang" then
     if type(args[2]) == "string" then out.lang = string.lower(args[2]) end
-  elseif sub == "power" then
+  elseif sub == "power" or sub == "assault" then
     -- prava vyhodnoti universe host (clen firmy / admin podla slova), tu iba tvar
     out.words = {}
     for i = 2, 1 + sb2_diag.MAX_POWER_WORDS do
       local w = args[i]
       if w == nil then break end
-      if type(w) ~= "string" or #w > sb2_diag.MAX_WORD_ARG then return nil, "power.cmd.usage", nil end
+      if type(w) ~= "string" or #w > sb2_diag.MAX_WORD_ARG then return nil, sub .. ".cmd.usage", nil end
       out.words[#out.words + 1] = string.lower(w)
     end
   end
@@ -114,7 +114,7 @@ end
 -- Text pomoci. is_admin = ukazat aj admin podprikazy.
 function sb2_diag.help(T, is_admin)
   local lines = { T("diag.help.title") }
-  local order = { "status", "station", "price", "trades", "lang", "power" }
+  local order = { "status", "station", "price", "trades", "lang", "power", "assault" }
   for i = 1, #order do lines[#lines + 1] = "  " .. T("diag.help." .. order[i]) end
   if is_admin then
     lines[#lines + 1] = T("diag.help.adminTitle")
@@ -125,6 +125,7 @@ function sb2_diag.help(T, is_admin)
     lines[#lines + 1] = "  " .. T("diag.help.escortprobe")
     lines[#lines + 1] = "  " .. T("diag.help.probe")
     lines[#lines + 1] = "  " .. T("diag.help.poweradmin")
+    lines[#lines + 1] = "  " .. T("diag.help.assaultadmin")
   end
   return table.concat(lines, "\n")
 end

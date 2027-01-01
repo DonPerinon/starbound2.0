@@ -579,6 +579,7 @@ local function applyLanguage()
   setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
   setText("refreshButton", T("market.refresh"))
   setText("customsButton", T("smug.info.button"))
+  setText("assaultButton", T("assault.button.open"))
   setText("seedButton", T("market.seedDemo"))
   setText("graphToggle", T("graph.button"))
   setText("conPostTest", T("contract.postTest"))
@@ -1201,6 +1202,17 @@ function openCompany()
     player.interact("ScriptPane", root.assetJson("/interface/scripted/sb2_company/sb2_company_pane.config"), player.id())
   end)
   if not ok then log("cannot open the company panel: " .. tostring(err)) end
+end
+
+-- Utok na stanicu (docs/station-assault.md 7.1): samostatny panel s kartou utoku a okupaciami
+function openAssault()
+  local ok, err = pcall(function()
+    local cfg = root.assetJson("/interface/scripted/sb2_assault/sb2_assault_pane.config")
+    cfg.sb2StationId = my_station_id
+    if type(player.interact) ~= "function" then error("player.interact is not available on this engine") end
+    player.interact("ScriptPane", cfg, player.id())
+  end)
+  if not ok then log("cannot open the assault panel: " .. tostring(err)) end
 end
 
 -- Colnica (docs/smuggling.md 11.1): samostatny panel, aby sa zalozky terminalu nemenili
