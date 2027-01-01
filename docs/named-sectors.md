@@ -784,4 +784,4 @@ Zvážené a zamietnuté: natívne `sectorOf` v C++ (Lua stačí, 9 hashov), `ce
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-31
-- **Stav**: návrh, bez kódu; čaká na rozhodnutie autora k otázkam v sekcii 19. Riadky F54–F55 sú iba návrh (doc `engine-fork.md` sa needitoval).
+- **Stav**: prijaté; autor 2027-01-01 prijal navrhnuté odpovede na všetkých 16 otázok v sekcii 19 („Áno, spusti“). Implementácia začína fázami S0 a S1. Riadky F54–F55 sú iba návrh (doc `engine-fork.md` sa needitoval).
