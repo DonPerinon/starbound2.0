@@ -414,4 +414,81 @@ do
     "colliding keys 1 (number and string) at k.a", "collision names key and path")
 end
 
+-- rychlejsi odhad velkosti, checkSaveable a poradie klucov odtlacku (ledger perf): presne ako povodne vzorce
+do
+  local function oldSize(v)
+    local tv = type(v)
+    if tv == "string" then return #v + select(2, v:gsub('[%c"\\]', "")) + 2
+    elseif tv == "number" then return #string.format("%.14g", v)
+    elseif tv == "boolean" then return v and 4 or 5
+    elseif tv == "table" then
+      local n, count = 0, 0
+      for _ in pairs(v) do count = count + 1 end
+      if count == 0 then return 2 end
+      if #v == count then
+        for i = 1, #v do n = n + oldSize(v[i]) end
+        return n + (count - 1) + 2
+      end
+      for k, val in pairs(v) do n = n + oldSize(tostring(k)) + 1 + oldSize(val) end
+      return n + (count - 1) + 2
+    end
+    return 4
+  end
+  local function oldSortedKeys(tbl)
+    local keys = {}
+    for k in pairs(tbl) do keys[#keys + 1] = k end
+    table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+    return keys
+  end
+  local function oldSerialize(v, out)
+    local tv = type(v)
+    if tv == "table" then
+      out[#out + 1] = "{"
+      local keys = oldSortedKeys(v)
+      local arr = true
+      for i = 1, #keys do if v[i] == nil and v[tostring(i)] == nil then arr = false end end
+      local label = arr and "number:" or "string:"
+      for i = 1, #keys do
+        out[#out + 1] = label .. tostring(keys[i]) .. "="
+        oldSerialize(v[keys[i]], out)
+        out[#out + 1] = ";"
+      end
+      out[#out + 1] = "}"
+    elseif tv == "number" then
+      if v == 0 then v = 0 end
+      out[#out + 1] = string.format("%.17g", v)
+    elseif tv == "string" then out[#out + 1] = #v .. ":" .. v
+    else out[#out + 1] = tostring(v) end
+  end
+  local function oldFingerprint(v)
+    local parts = {}
+    oldSerialize(v, parts)
+    local text = table.concat(parts)
+    local h = 5381
+    for i = 1, #text do h = (h * 33 + string.byte(text, i)) % 4294967296 end
+    return string.format("%08x", h) .. "-" .. #text
+  end
+  local rows = {}
+  for i = 1, 120 do
+    rows[i] = { n = i, d = i % 7, t = "fleet_upkeep", a = "uuid" .. i, an = 'Na"me\\' .. i, acct = "pool", px = -i * 13,
+      bal = 1e6 - i * 13.5, ref = "day:" .. i, f = i % 3 == 0 and { "large" } or nil }
+  end
+  local samples = {
+    rows, { 0, -0.0, 1, 9, 10, 99, 100, 123456789, 99999999999999, 1e14, 1e15, 2 ^ 53, -1, -10, 0.5, 1 / 3, 1e-9, -2.5e20 },
+    { [1] = "a", [2] = "b", [10] = "c", [11] = "d", [100] = "e" }, { [1] = "a", x = 2, [3] = { y = "\n\t" } },
+    { a = {}, b = { {} }, c = "", ["k\"q"] = true, [true] = false }, { [0.5] = 1, [1.5] = 2, [-3] = 3 },
+    { schema_version = 1, k = 4, rows = rows }, { ["10"] = 1, ["9"] = 2, ["x"] = 3, ["1e3"] = 4 },
+  }
+  local size_ok, fp_ok = true, true
+  for i = 1, #samples do
+    size_ok = size_ok and storage.estimateJsonSize(samples[i]) == oldSize(samples[i])
+    fp_ok = fp_ok and storage.fingerprint(samples[i]) == oldFingerprint(samples[i])
+  end
+  t.check(size_ok, "json size estimate equals the original formula (strings with escapes, numbers, arrays, objects)")
+  t.check(fp_ok, "fingerprint key order equals sortedKeys (arrays past 9, string maps, mixed and fractional keys)")
+  t.check(pcall(storage.checkSaveable, { rows = rows, m = { [1] = 1, x = 2 } }, "k"), "plain values and mixed keys without collision pass")
+  t.expectError(function() storage.checkSaveable({ deep = { { [2] = 1, ["2"] = 1, z = 0 } } }, "k") end,
+    "colliding keys 2", "collision among mixed keys is still found")
+end
+
 t.finish()

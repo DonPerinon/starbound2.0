@@ -40,7 +40,7 @@ Všetko (suroviny, frakcie, planéty) stavia na existujúcich FU dátach. Mod ni
 - Žiadne prepisovanie FU balance (ceny, recepty, damage hodnoty existujúcich itemov); meníme len to, čo FU nepokrýva.
 - Žiadne multiplayer-only mechaniky; všetko musí fungovať v singleplayer (MP je bonus, nie requirement).
 - Žiadny engine od nuly, žiadna vlastná fyzika ani shadery v v0.x. **Fork OpenStarboundu je v rozsahu** (rozhodnutie 2026-12-12, sekcia „Engine“ nižšie): engine funkcie, ktoré mod potrebuje, pridávame do vlastného forku a ponúkame upstream. Vanilla Starbound 1.4.4 nie je cieľový engine; kompatibilita s ním sa drží tam, kde je lacná (detekcia API za behu), nie je požiadavka.
-- Žiadne procedurálne questy s textom generovaným AI alebo šablónami; emergent príbeh vzniká zo systémov, nie z quest generátora.
+- Žiadne procedurálne questy s textom generovaným AI alebo šablónami; emergent príbeh vzniká zo systémov, nie z quest generátora. **Zákazky zo stavu sú povolené** (rozhodnutie autora 2027-01-01): zákazka vzniká zo skutočného stavu galaxie (nedostatok, blokáda, gang, okupácia, hlásenie o bossovi), má preložené vety s číslami a dôvodom a jej výsledok mení svet; nie je to príbehový generátor (`docs/quests-bosses-arenas.md` 0.1).
 - Žiadna podpora pre vanilla Starbound bez FU – FU je tvrdá dependencia, nebudeme udržiavať dve verzie.
 - Žiadny RTS mikromanažment flotíl. Flotila firmy hráčov je povolená: rozkazy skupinám lodí z veliteľského pultu (eskorta, hliadka, blokáda, preprava), počet lodí rastie s mocou firmy, výsledok počíta galaxia so šancami a dôvodmi, hráč sa môže pripojiť a bojovať osobne v 2D (rozhodnutie 2026-12-31).
 - Žiadne mikrotransakcie, externé služby, telemetria, ani sieťové volania mimo Starbound MP protokolu.

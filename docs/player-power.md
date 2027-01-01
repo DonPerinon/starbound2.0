@@ -697,8 +697,9 @@ Každý riadok je klikateľný na príčinu (`cause_index` kľúč `co:<id>`), k
 | `t` | Znamienko | `ref` |
 |---|---|---|
 | `invest` | − | `station:<id>` |
-| `territory_income` | ± (čistý súčet dňa) | `day:<d>` (rozpis v stave mocnosti) |
-| `fleet_upkeep` | − | `day:<d>` |
+| `territory_income` | ± (čistý súčet dňa) | `c:<id firmy>:day:<d>` (rozpis v stave mocnosti; id firmy: zrušená a znovu založená firma v ten istý deň nenarazí na starý ref) |
+| `fleet_upkeep` | − | `c:<id firmy>:day:<d>` |
+| `tariff_income` | + | `c:<id firmy>:day:<d>` |
 | `ship_buy` / `ship_sell` / `ship_repair` / `salvage` | − / + / − / + | `ship:<id>` |
 | `crew_hire` / `officer_hire` | − | `ship:<id>` |
 | `peace_payment` / `gift` | − | `faction:<f>` |

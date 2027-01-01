@@ -729,7 +729,7 @@ Poradie O1 pred O2: vrak nemá preživších ani tvrdý časovač, preto overí 
 
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-31
-- **Fáza**: návrh, bez kódu; 16 otvorených otázok s navrhnutou odpoveďou (sekcia 17)
+- **Fáza**: prijaté; autor 2027-01-01 prijal navrhnuté odpovede na všetkých 16 otázok v sekcii 17; implementácia začína fázou O0
 - **Cieľová release**: O0–O3 v1.0, O4 v1.0+
 - **Závislosti**: jadro stretnutí B0/B1 (`convoy-escort-b.md`, kód zatiaľ nie je), fáza A konvojov (hotová), nástenka zmlúv a outbox (kód), reputácia (kód), denník (kód), zrkadlo F4, sondy S1/S3/S8 a O-S1–O-S7; O1 voliteľne gangy 27; O4 flotila (`player-power.md`), pašovanie 32, mapa P3, `docs/named-sectors.md`; engine F60–F63 (návrh, voliteľné; F62 odporúčané ak O-S5 zlyhá)
 - **Zmeny mimo tohto docu (pri schválení)**: `docs/convoy-escort-b.md` (režim `hazard`, lenivé stretnutie z `oe_id`, nové polia `spec/progress/result`), `docs/convoy-escort.md` (zdroj rizika `anomaly`, porucha ako oneskorenie), `docs/delivery-contracts.md` (trigger `wreck`, šablóna `wreck_return`, `kind = anomaly_survey`, odovzdanie čiernej skrinky), `docs/faction-reputation.md` (zdroje `orbital_rescue`, `anomaly_survey`, `blackbox`), `docs/gang-networks.md` (external `ranks +1` z vraku, fakt zo skrinky ako nový zdroj v 4.3), `docs/player-power.md` (`wreck_fleet`, `salvage` bonus, návrat posádky), `docs/event-log.md` (typy `orbital.*`), `docs/galactic-almanac.md` (riadok poruchy), `docs/galaxy-map.md` (ikony vo vrstve Nebezpečí), `docs/engine-fork.md` (F60–F63, doplní autor), `docs/roadmap.md` (riadok 33 → odkaz sem), `KNOWN_ISSUES.md` (objekty `sb2_oe_*` pri odinštalovaní, jazyk mena v co-ope)

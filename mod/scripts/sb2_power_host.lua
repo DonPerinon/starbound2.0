@@ -44,6 +44,9 @@ sb2_power_host.ERR_UNAVAILABLE = "power.error.disabled"
 
 local function _log(self, msg, level) self.env.log("[SB2_POWER] " .. msg, level or "info") end
 local function _short(s) return sb2_util.truncateUtf8(tostring(s), 32) end
+-- Internal: ref denneho riadku knihy s id firmy ("c:<id>:day:<d>"); host_refs prezije zrusenie a nove zalozenie
+-- firmy v ten isty den, bez id by nova firma narazila na ref starej (duplicate / ref_conflict = nic sa neuctuje)
+local function _dayRef(co, day) return "c:" .. sb2_util.truncateUtf8(tostring(co.api.realId(co.state) or "-"), 24) .. ":day:" .. day end
 local function _pct(v) return math.floor(v * 100 + 0.5) end
 
 -- Public API (stable)
@@ -457,7 +460,7 @@ end
 local function _settle(self, co, day, income)
   if income.net == 0 then return true end
   local fn = income.net > 0 and co.host.credit or co.host.debit
-  local ok, err = fn(co.host, math.abs(income.net), "territory_income", "day:" .. day, "")
+  local ok, err = fn(co.host, math.abs(income.net), "territory_income", _dayRef(co, day), "")
   if not ok and err == "ref_conflict" then
     _log(self, "warning: territory income of day " .. day .. " was already booked with another amount", "warn")
     return true
@@ -939,7 +942,7 @@ local function _day(self, day, universe, fs)
     local per, tariff_total = sb2_power_station.tariffIncome(self.cfg, universe.trade_flows, owned_map, day,
       self.env.base_price, exempt)
     if tariff_total > 0 then
-      local ok, err = co.host:credit(tariff_total, "tariff_income", "day:" .. day, "")
+      local ok, err = co.host:credit(tariff_total, "tariff_income", _dayRef(co, day), "")
       if not ok and err ~= "ref_conflict" then
         _log(self, "warning: tariff income of day " .. day .. " (" .. tariff_total .. " px) not booked: " .. tostring(err), "warn")
         tariff_total = 0
@@ -1579,6 +1582,9 @@ end
 
 -- Public API (stable): zapise stav ak sa zmenil; true = zapisane
 function Host:save()
+  -- odlozene riadky knihy dna (clo, udrzba) PRED stavom, ktory ich povazuje za zauctovane (docs/trading-company.md 5.6)
+  local co = self.env.get_company_host()
+  if co ~= nil and type(co.commit) == "function" then co:commit() end
   if self.fleet_host ~= nil then self.fleet_host:save() end  -- P2: vlastny kluc, vlastna chyba
   if not self:isEnabled() or not self.dirty then return false end
   local ok, err = pcall(function()

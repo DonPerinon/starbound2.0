@@ -202,6 +202,13 @@ local function _hookInboxAdd(universe, station_id, ev, ctx)
   end
 end
 
+-- Internal: host firmy s odlozenym zapisom (Host:batch / Host:commit, docs/trading-company.md 5.6) alebo nil
+local function _batchCompany(ctx)
+  local co = ctx.company
+  if type(co) == "table" and type(co.batch) == "function" and type(co.commit) == "function" then return co end
+  return nil
+end
+
 -- Internal: zvaliduje a rozhodi eventy z ctx.faction_events do hook-inboxov.
 -- Event: { type, day, [station_id] (chyba = vsetky zname stanice), ...pole pre queueEvent }
 local function _routeHookEvents(universe, events, ctx)
@@ -388,13 +395,23 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
     if ctx.power then sb2_budget.cut() end
     -- (3b) mocnost: prevzatie/strata, uroven, prijem; pred zmluvami (tie uz vidia nove vlastnictvo)
     if ctx.power ~= nil then
-      local pok, pres = sb2_budget.pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state)
+      -- riadky knihy firmy (clo, sprava, udrzba flotily, ...) sa zapisu naraz v samostatnej jednotke nizsie
+      local co = _batchCompany(ctx)
+      local pok, pres
+      if co ~= nil then pok, pres = sb2_budget.pcall(co.batch, co, ctx.power.afterFaction, ctx.power, d, universe, faction_state)
+      else pok, pres = sb2_budget.pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state) end
       if not pok then
         _log(ctx, "error: player power step failed on day " .. d .. ": " .. tostring(pres))
       elseif pres ~= nil then
         -- cenove eventy mocnosti (clo firmy, docs/player-power.md 6.1) rovnakou cestou ako bounty
         local rok, rerr = sb2_budget.pcall(_routeHookEvents, universe, pres, ctx)
         if not rok then _log(ctx, "error: player power price events not routed on day " .. d .. ": " .. tostring(rerr)) end
+      end
+      -- jeden zapis firmy za den, vlastny rez (hlavne vlakno, pred ulozenim dna a stavu mocnosti)
+      if co ~= nil and co.pending then
+        sb2_budget.cut()
+        local cok, cerr = sb2_budget.pcall(co.commit, co)
+        if not cok then _log(ctx, "error: company ledger rows of day " .. d .. " not saved: " .. tostring(cerr)) end
       end
     end
     -- (3b) utok na stanicu: nepokoje, vzbura, reakcie frakcii, cenove eventy bojov a nepokojov

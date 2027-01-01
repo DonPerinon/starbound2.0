@@ -148,16 +148,46 @@ end
 
 -- Internal: stabilna serializacia (zoradene kluce) do zoznamu fragmentov v TVARE PO RELOADE:
 -- pole ma kluce "number:i", vsetky ostatne tabulky "string:k" (aj ked boli v pamati cisla).
+-- Internal: kluce tabulky v poradi sb2_util.sortedKeys (tostring(a) < tostring(b)) -> names, keys.
+-- Hot path odtlacku (segmenty knihy, sekcie universe): tabulka iba so stringami alebo iba s cislami sa triedi
+-- bez komparatora nad textom kluca (rovnake porovnania, rovnake poradie), zmiesane kluce po starom.
+local function _orderedKeys(v)
+  local names, nums, strs = {}, false, false
+  for k in pairs(v) do
+    names[#names + 1] = k
+    if type(k) == "string" then strs = true else nums = true end
+  end
+  if not nums then
+    table.sort(names)
+    return names, names
+  end
+  local by, texts = {}, {}
+  for i = 1, #names do
+    local s = tostring(names[i])
+    if by[s] ~= nil then strs = true; break end  -- dva kluce s rovnakym textom: poradie po starom
+    texts[i], by[s] = s, names[i]
+  end
+  if strs then
+    table.sort(names, function(a, b) return tostring(a) < tostring(b) end)
+    for i = 1, #names do texts[i] = tostring(names[i]) end
+    return texts, names
+  end
+  names = texts
+  table.sort(names)
+  local keys = {}
+  for i = 1, #names do keys[i] = by[names[i]] end
+  return names, keys
+end
+
 local function _serialize(v, out)
   local t = type(v)
   if t == "table" then
     out[#out + 1] = "{"
-    local keys = sb2_util.sortedKeys(v)
+    local names, keys = _orderedKeys(v)
     local label = _isArrayForm(v, #keys) and "number:" or "string:"
     for i = 1, #keys do
-      local k = keys[i]
-      out[#out + 1] = label .. tostring(k) .. "="
-      _serialize(v[k], out)
+      out[#out + 1] = label .. names[i] .. "="
+      _serialize(v[keys[i]], out)
       out[#out + 1] = ";"
     end
     out[#out + 1] = "}"
@@ -178,12 +208,19 @@ local function _unsaveable(value)
   if t == "number" then
     if value ~= value or value == math.huge or value == -math.huge then return "number", "" end
   elseif t == "table" then
+    -- kolizia 1 / "1" potrebuje oba druhy klucov: tostring(k) iba v takej (zriedkavej) tabulke
+    local nums, strs = false, false
     for k, v in pairs(value) do
-      if type(k) == "number" and value[tostring(k)] ~= nil then return "keys", "", tostring(k) end
+      if type(k) == "number" then nums = true else strs = true end
       local tv = type(v)
       if tv == "table" or tv == "number" then
         local why, path, key = _unsaveable(v)
         if why then return why, "." .. tostring(k) .. path, key end
+      end
+    end
+    if nums and strs then
+      for k in pairs(value) do
+        if type(k) == "number" and value[tostring(k)] ~= nil then return "keys", "", tostring(k) end
       end
     end
   end
@@ -615,25 +652,51 @@ local UNIVERSE_PREFIX = "sb2/universe/"
 local STATION_PREFIX = "sb2/station/"
 
 -- Internal: odhad dlzky JSON serializacie (engine pocita len(json(value)))
-local function _jsonSize(v)
+-- Hot path kazdeho zapisu (firma, zmluvy, mocnost): jeden prechod tabulkou, gsub iba pri retazci so
+-- znakom na escape, cele kladne cisla bez string.format. Vysledok je presne ako povodny vzorec
+-- (string: #v + escapy + 2, cislo: #("%.14g"), pole: sucet + ciarky + 2, objekt: kluce + ':' + hodnoty).
+local find, gsub, format, floor = string.find, string.gsub, string.format, math.floor
+local _jsonSize
+local function _strSize(v)
+  if find(v, '[%c"\\]') then return #v + select(2, gsub(v, '[%c"\\]', "")) + 2 end
+  return #v + 2
+end
+local function _numSize(v)
+  -- cele cislo 1 .. 1e14: %.14g vypise presne cifry bez exponentu
+  if v >= 1 and v < 1e14 and v == floor(v) then
+    local n, p = 1, 10  -- mocniny 10 su presne (do 1e22)
+    while v >= p do n, p = n + 1, p * 10 end
+    return n
+  end
+  return #format("%.14g", v)
+end
+_jsonSize = function(v)
   local t = type(v)
   if t == "string" then
-    local extra = select(2, v:gsub('[%c"\\]', ""))
-    return #v + extra + 2
+    return _strSize(v)
   elseif t == "number" then
-    return #string.format("%.14g", v)
+    return _numSize(v)
   elseif t == "boolean" then
     return v and 4 or 5
   elseif t == "table" then
-    local n, count = 0, 0
-    for _ in pairs(v) do count = count + 1 end
-    if count == 0 then return 2 end
-    if #v == count then
-      for i = 1, #v do n = n + _jsonSize(v[i]) end
-      return n + (count - 1) + 2
+    -- jeden prechod: hodnoty, pocet a velkost klucov okrem cisel (tie iba ak tabulka nie je pole)
+    local vals, keys, count, numkeys = 0, 0, 0, 0
+    for k, val in pairs(v) do
+      count = count + 1
+      local tv = type(val)
+      if tv == "string" then vals = vals + _strSize(val)
+      elseif tv == "number" then vals = vals + _numSize(val)
+      else vals = vals + _jsonSize(val) end
+      if type(k) == "string" then keys = keys + _strSize(k) else numkeys = numkeys + 1 end
     end
-    for k, val in pairs(v) do n = n + _jsonSize(tostring(k)) + 1 + _jsonSize(val) end
-    return n + (count - 1) + 2
+    if count == 0 then return 2 end
+    if #v == count then return vals + (count - 1) + 2 end
+    if numkeys > 0 then
+      for k in pairs(v) do
+        if type(k) ~= "string" then keys = keys + _strSize(tostring(k)) end
+      end
+    end
+    return keys + count + vals + (count - 1) + 2
   end
   return 4
 end

@@ -47,6 +47,7 @@ local function instrument()
   local fleet = ctx.power ~= nil and ctx.power.fleet and ctx.power:fleet() or nil
   wrap("  of it: fleet orders (P2, before FIS)", fleet, "beforeFaction")
   wrap("  of it: fleet upkeep (P2, after FIS)", fleet, "afterFaction")
+  wrap("company: day ledger rows (one commit)", host.company, "commit")
   wrap("event log: day emit", ctx, "event_sink")
   wrap("event log: flush", host.events, "flush")
   wrap("event log: sync", host.events, "sync")
