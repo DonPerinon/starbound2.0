@@ -232695,6 +232695,1031 @@
    "en": "Upgrading Gear",
    "status": "draft"
   },
+  "/quests/generated/locations.config|/agaranencounter/cauldron/name": {
+   "cs": "Kotel porostlý rostlinami",
+   "en": "plant-covered cauldron",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/cauldronlava/name": {
+   "cs": "Kotel s lávou porostlý rostlinami",
+   "en": "plant-covered lava-filled cauldron",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/cauldronwater/name": {
+   "cs": "Kotel s vodou porostlý rostlinami",
+   "en": "plant-covered water-filled cauldron",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/cave/name": {
+   "cs": "Houbová jeskyně",
+   "en": "mushroom cave",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/farm/name": {
+   "cs": "Pole s plodinami",
+   "en": "crop field",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/giantpod/name": {
+   "cs": "Obrovský rostlinný lusk",
+   "en": "huge plant pod",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/hut/name": {
+   "cs": "Agaranská chata",
+   "en": "Agaran hut",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/plantvolcano/name": {
+   "cs": "Sopka porostlá rostlinami",
+   "en": "plant-covered volcano",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/pond/name": {
+   "cs": "Jezírko",
+   "en": "pond",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/shroomhouse/name": {
+   "cs": "Houbový dům",
+   "en": "mushroom house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/agaranencounter/shroompatch/name": {
+   "cs": "Houbový palouk",
+   "en": "mushroom patch",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/alpine/magickaforestmap1/name": {
+   "cs": "Travnatá mohyla",
+   "en": "grassy barrow",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/alpine/magickaforestmap2/name": {
+   "cs": "Horské jezero",
+   "en": "mountain lake",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/alpine/magickaforestmap3/name": {
+   "cs": "Chata na útesu",
+   "en": "cliffside hut",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/ancientjungleruins/entrance/name": {
+   "cs": "Úpatí prastarých ruin",
+   "en": "base of the ancient ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexencounter/abandoned/name": {
+   "cs": "Opuštěné apexské zařízení",
+   "en": "abandoned Apex facility",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexencounter/bridge/name": {
+   "cs": "Lesklý kovový most",
+   "en": "bright metal bridge",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexencounter/infested/name": {
+   "cs": "Zarostlé apexské zařízení",
+   "en": "overgrown Apex facility",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexencounter/ruins/name": {
+   "cs": "Pobořené apexské tunely",
+   "en": "ruined Apex tunnels",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexresearchlab/entrance/name": {
+   "cs": "Vchod do laboratoře Miniknogu",
+   "en": "entrance to the Miniknog Laboratory",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexresearchlab/interior/name": {
+   "cs": "Laboratoř Miniknogu",
+   "en": "Miniknog Laboratory",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexresearchlab/roof/name": {
+   "cs": "Střecha laboratoře Miniknogu",
+   "en": "roof of the Miniknog Laboratory",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apextestchamber/eastroom/name": {
+   "cs": "Východní část zkušebních komor Miniknogu",
+   "en": "eastern side of the Miniknog Testing Chambers",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apextestchamber/entrance/name": {
+   "cs": "Vchod do zkušebních komor Miniknogu",
+   "en": "entrance to the Miniknog Testing Chambers",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apextestchamber/generator/name": {
+   "cs": "Generátorovna zkušebních komor Miniknogu",
+   "en": "generator room of the Miniknog Testing Chambers",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apextestchamber/westroom/name": {
+   "cs": "Západní část zkušebních komor Miniknogu",
+   "en": "western side of the Miniknog Testing Chambers",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexunderground/facility/name": {
+   "cs": "Podzemní apexské zařízení",
+   "en": "underground Apex facility",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexunderground/treasure/name": {
+   "cs": "Podzemní trezor",
+   "en": "underground vault",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/apexunderwaterlabs/entrance/name": {
+   "cs": "Podmořské zařízení Miniknogu",
+   "en": "underwater Miniknog facility",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianencounter/cave/name": {
+   "cs": "Jeskyně s avianskými tržními stánky",
+   "en": "cave with Avian market stalls",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianencounter/dock/name": {
+   "cs": "Přístaviště",
+   "en": "dock",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianencounter/graveyard/name": {
+   "cs": "Avianský hřbitov",
+   "en": "Avian graveyard",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianencounter/house/name": {
+   "cs": "Avianský dům",
+   "en": "Avian house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianencounter/hut/name": {
+   "cs": "Avianská chata",
+   "en": "Avian hut",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/aviantower/base/name": {
+   "cs": "Úpatí avianské věže",
+   "en": "base of the Avian Tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/aviantower/top/name": {
+   "cs": "Vrchol avianské věže",
+   "en": "top of the Avian Tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianunderground/room/name": {
+   "cs": "Podzemní skladiště",
+   "en": "underground store room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianunderground/tomb/name": {
+   "cs": "Podzemní avianská hrobka",
+   "en": "underground Avian tomb",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/avianunderground/treasure/name": {
+   "cs": "Podzemní avianské ruiny",
+   "en": "underground Avian ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/boneencounter/clearing1/name": {
+   "cs": "Mýtina",
+   "en": "clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/boneencounter/clearing2/name": {
+   "cs": "Mýtina",
+   "en": "clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/boneencounter/house/name": {
+   "cs": "Opevněný dům",
+   "en": "fortified house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/boneencounter/ruins/name": {
+   "cs": "Staré ruiny",
+   "en": "old ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/boneencounter/spires/name": {
+   "cs": "Kostěné jehly",
+   "en": "bone spires",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/colourfulencounter/clearing1/name": {
+   "cs": "Mýtina",
+   "en": "clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/colourfulencounter/clearing2/name": {
+   "cs": "Mýtina",
+   "en": "clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/colourfulencounter/hill/name": {
+   "cs": "Kopec",
+   "en": "hill",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/colourfulencounter/house/name": {
+   "cs": "Podivný dům",
+   "en": "strange house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/eyeencounter/clearing/name": {
+   "cs": "Mýtina",
+   "en": "clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/eyeencounter/ruinedbridge/name": {
+   "cs": "Starý rozbitý most",
+   "en": "old broken bridge",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/eyeencounter/ruinedtower/name": {
+   "cs": "Pobořená věž",
+   "en": "ruined tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/eyeencounter/ruins/name": {
+   "cs": "Staré ruiny",
+   "en": "old ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/eyeencounter/ruinwell/name": {
+   "cs": "Studna u starých ruin",
+   "en": "well next to the old ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranencounter/caged/name": {
+   "cs": "Floranský lovecký posed",
+   "en": "Floran hunting stand",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranencounter/hut/name": {
+   "cs": "Floranská chata",
+   "en": "Floran hut",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranencounter/nomad/name": {
+   "cs": "Široká mýtina",
+   "en": "wide clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranencounter/pincave/name": {
+   "cs": "Jeskyně žabího obchodníka",
+   "en": "frog merchant's cave",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranencounter/pinfriend/name": {
+   "cs": "Široká mýtina",
+   "en": "wide clearing",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranhell/cellblock/name": {
+   "cs": "Celový blok floranského vězení",
+   "en": "cell block of the Floran Prison",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranhell/depths/name": {
+   "cs": "Hlubiny floranského vězení",
+   "en": "depths of the Floran Prison",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranhell/entrance/name": {
+   "cs": "Vchod do floranského vězení",
+   "en": "entrance to the Floran Prison",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranhell/lavabonepile/name": {
+   "cs": "Hromada kostí ve floranském vězení",
+   "en": "bone pile within the Floran Prison",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranunderground/chamber/name": {
+   "cs": "Podzemní síň porostlá rostlinami",
+   "en": "underground plant-covered chamber",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/floranunderground/mossy/name": {
+   "cs": "Podzemní místnost porostlá mechem",
+   "en": "underground moss-covered room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuasteroidbelt/apexmining/name": {
+   "cs": "Tajné zařízení Miniknogu",
+   "en": "Miniknog black site",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuasteroidbelt/fastfood/name": {
+   "cs": "Burger Fool",
+   "en": "Burger Fool",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuasteroidbelt/mechbay/name": {
+   "cs": "Servisní stanice mechů",
+   "en": "mech maintainence station",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuasteroidbelt/stabbedthings/name": {
+   "cs": "„Emporium probodnutých věcí“",
+   "en": "'Stabbed Things Emporium'",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuencounters/deathcamp1/name": {
+   "cs": "Popravčí vůz",
+   "en": "execution wagon",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuencounters/deathcamp2/name": {
+   "cs": "Šibenice",
+   "en": "gallows",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fuencounters/deathcamp3/name": {
+   "cs": "Zajatecký tábor",
+   "en": "prisoner camp",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fupeglacipeacekeeper/east/name": {
+   "cs": "Východní vchod základny peglackých strážců míru",
+   "en": "east entrance of the Peglaci Peacekeeper outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/fupeglacipeacekeeper/west/name": {
+   "cs": "Západní vchod základny peglackých strážců míru",
+   "en": "west entrance of the Peglaci Peacekeeper outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/genericunderground/mineflooded/name": {
+   "cs": "Zatopená opuštěná důlní šachta",
+   "en": "flooded abandoned mine shaft",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/genericunderground/minelarge/name": {
+   "cs": "Opuštěná důlní šachta",
+   "en": "abandoned mine shaft",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/genericunderground/minesmall/name": {
+   "cs": "Malá opuštěná důlní šachta",
+   "en": "small abandoned mine shaft",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/genericunderground/shelterlarge/name": {
+   "cs": "Podzemní úkryt",
+   "en": "underground shelter",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/genericunderground/sheltersmall/name": {
+   "cs": "Malý podzemní úkryt",
+   "en": "small underground shelter",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchencounter/caged/name": {
+   "cs": "Velká mýtina s klecí",
+   "en": "large clearing with the cage next to it",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchencounter/house/name": {
+   "cs": "Odlehlý dům",
+   "en": "secluded house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchencounter/lord/name": {
+   "cs": "Věž glitchského lorda",
+   "en": "Glitch lord's tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchencounter/wizard/name": {
+   "cs": "Věž glitchského čaroděje",
+   "en": "Glitch wizard's tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/dungeon/name": {
+   "cs": "Velká podzemní místnost",
+   "en": "large underground room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/hideout/name": {
+   "cs": "Velká podzemní místnost",
+   "en": "large underground room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/house/name": {
+   "cs": "Podzemní úkryt",
+   "en": "underground shelter",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/room/name": {
+   "cs": "Podzemní kamenná místnost",
+   "en": "underground stone room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/ruins/name": {
+   "cs": "Podzemní kamenné ruiny",
+   "en": "underground stone ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/sewer/name": {
+   "cs": "Podzemní stoka",
+   "en": "underground sewer",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/traproom1/name": {
+   "cs": "Podzemní místnost plná bodců",
+   "en": "spike-laden underground room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/traproom2/name": {
+   "cs": "Podzemní místnost plná jedu",
+   "en": "poison-filled underground room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/traproom3/name": {
+   "cs": "Podzemní šachový sál",
+   "en": "underground chess room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/glitchunderground/treasure/name": {
+   "cs": "Podzemní pokladnice",
+   "en": "underground treasure room",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanapartments/entrance/name": {
+   "cs": "Lidská bytová kolonie",
+   "en": "Human apartment colony",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanbunker/11/name": {
+   "cs": "Bunkr U.S.C.M.",
+   "en": "U.S.C.M. Bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanbunker/14/name": {
+   "cs": "Bunkr U.S.C.M.",
+   "en": "U.S.C.M. Bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanbunker/17/name": {
+   "cs": "Bunkr U.S.C.M.",
+   "en": "U.S.C.M. Bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanbunker/5/name": {
+   "cs": "Bunkr U.S.C.M.",
+   "en": "U.S.C.M. Bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanbunker/deadend/name": {
+   "cs": "Bunkr U.S.C.M.",
+   "en": "U.S.C.M. Bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanbunker/entrance/name": {
+   "cs": "Vchod do bunkru U.S.C.M.",
+   "en": "entrance to the U.S.C.M. Bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanencounter/camp/name": {
+   "cs": "Tábořiště u jezírka",
+   "en": "campsite next to the pond",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanencounter/cave/name": {
+   "cs": "Jeskyně s opuštěným tábořištěm",
+   "en": "cave with the abandoned campsite",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanencounter/facility/name": {
+   "cs": "Opuštěné zařízení U.S.C.M.",
+   "en": "abandoned U.S.C.M. facility",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanencounter/tower/name": {
+   "cs": "Stará vězeňská věž",
+   "en": "old prison tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanunderground/arcade/name": {
+   "cs": "Podzemní herna",
+   "en": "underground arcade",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanunderground/bunker/name": {
+   "cs": "Podzemní bunkr U.S.C.M.",
+   "en": "underground U.S.C.M. bunker",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/humanunderground/prison/name": {
+   "cs": "Podzemní vězeňská cela",
+   "en": "underground prison cell",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/novakidoutlawcamp/entrance/name": {
+   "cs": "Tábor novakidských psanců",
+   "en": "Novakid outlaw camp",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/outpostunderground/bunker/name": {
+   "cs": "Podzemní základna",
+   "en": "underground outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/outpostunderground/greenhouse/name": {
+   "cs": "Podzemní skleník",
+   "en": "underground greenhouse",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/outpostunderground/shelter/name": {
+   "cs": "Malá podzemní základna",
+   "en": "small underground outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/blacksmith/name": {
+   "cs": "Dům glitchského kováře",
+   "en": "Glitch blacksmith's house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/cropfield/name": {
+   "cs": "Pole s plodinami",
+   "en": "crop field",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/cultistaltar/name": {
+   "cs": "Ruiny kultistů",
+   "en": "cultist ruins",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/facility/name": {
+   "cs": "Opuštěné zařízení U.S.C.M.",
+   "en": "abandoned U.S.C.M. facility",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/farm/name": {
+   "cs": "Usedlost",
+   "en": "farmstead",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/house/name": {
+   "cs": "Dřevěný dům",
+   "en": "wooden house",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/sewerdrain/name": {
+   "cs": "Stará stoková výpusť",
+   "en": "old sewer drain",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/randomencounter/tower/name": {
+   "cs": "Kamenná věž",
+   "en": "stone tower",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/scifidungeon/chamber/name": {
+   "cs": "Velká komora v tajemném high-tech podzemí",
+   "en": "large chamber within the mysterious high-tech dungeon",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/scifidungeon/deadend/name": {
+   "cs": "Slepá místnost v tajemném high-tech podzemí",
+   "en": "dead-end room within the mysterious high-tech dungeon",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/scifidungeon/entrance/name": {
+   "cs": "Vchod do tajemného high-tech podzemí",
+   "en": "entrance to the mysterious high-tech dungeon",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/scifidungeon/treasureroom/name": {
+   "cs": "Pokladnice v tajemném high-tech podzemí",
+   "en": "treasure room within the mysterious high-tech dungeon",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/scifidungeon/verticalshaft/name": {
+   "cs": "Svislá šachta v tajemném high-tech podzemí",
+   "en": "vertical shaft within the mysterious high-tech dungeon",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/toxic/infiltrationmap1/name": {
+   "cs": "Základna Miniknogu",
+   "en": "Miniknog outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/toxic/infiltrationmap2/name": {
+   "cs": "Základna Miniknogu",
+   "en": "Miniknog outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/toxic/infiltrationmap3/name": {
+   "cs": "Základna Miniknogu",
+   "en": "Miniknog outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/tundra/buildingfupeglaci/name": {
+   "cs": "Peglacká výzkumná stanice",
+   "en": "Peglaci research station",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/volcanic/towerinvinciblemap1/name": {
+   "cs": "Stará opuštěná studna",
+   "en": "old abandoned well",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/volcanic/towerinvinciblemap2/name": {
+   "cs": "Podivná slévárna",
+   "en": "strange foundry",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/volcanic/towerinvinciblemap3/name": {
+   "cs": "Základna hrdlořezů",
+   "en": "thugs' outpost",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreck/cockpit/name": {
+   "cs": "Kokpit havarované vesmírné lodi",
+   "en": "cockpit of the wrecked spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreck/engineroom/name": {
+   "cs": "Strojovna havarované vesmírné lodi",
+   "en": "engine room of the wrecked spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreck/interior/name": {
+   "cs": "Vnitřek havarované vesmírné lodi",
+   "en": "interior of the wrecked spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreckunderpoison/cockpit/name": {
+   "cs": "Kokpit potopené vesmírné lodi",
+   "en": "cockpit of the sunken spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreckunderpoison/engineroom/name": {
+   "cs": "Strojovna potopené vesmírné lodi",
+   "en": "engine room of the sunken spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreckunderpoison/interior/name": {
+   "cs": "Vnitřek potopené vesmírné lodi",
+   "en": "interior of the sunken spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreckunderwater/cockpit/name": {
+   "cs": "Kokpit potopené vesmírné lodi",
+   "en": "cockpit of the sunken spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreckunderwater/engineroom/name": {
+   "cs": "Strojovna potopené vesmírné lodi",
+   "en": "engine room of the sunken spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/locations.config|/wreckunderwater/interior/name": {
+   "cs": "Vnitřek potopené vesmírné lodi",
+   "en": "interior of the sunken spaceship",
+   "status": "draft"
+  },
+  "/quests/generated/pools/buildingthemes.config|/0/1/10/name": {
+   "cs": "kusy ^orange;vědeckého nábytku",
+   "en": "pieces of ^orange;Science furniture",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/14/1/name": {
+   "cs": "otravní škůdci",
+   "en": "Annoying pest",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/15/1/name": {
+   "cs": "vzteklí netopýři",
+   "en": "Rabid Bat",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/16/1/name": {
+   "cs": "divocí raptoři",
+   "en": "Wild Raptor",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/17/1/name": {
+   "cs": "mimozemské hrozby",
+   "en": "Alien Threat",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/18/1/name": {
+   "cs": "vzteklé potkaní potvory",
+   "en": "Rabid Rat-Thing",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/19/1/name": {
+   "cs": "Wattsperové",
+   "en": "Wattsper",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/20/1/name": {
+   "cs": "Crisperové",
+   "en": "Crisper",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/21/1/name": {
+   "cs": "hrůzy",
+   "en": "Horror",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/22/1/name": {
+   "cs": "porouchaní droni",
+   "en": "Malfunctioning Drone",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/23/1/name": {
+   "cs": "stínoví golemové",
+   "en": "Shadow Golem",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/24/1/name": {
+   "cs": "stínoví netopýři",
+   "en": "Shadow Bat",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/25/1/name": {
+   "cs": "zkažení Poptopové",
+   "en": "Tainted Poptop",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/26/1/name": {
+   "cs": "komety nakažené Ruinem",
+   "en": "Ruin-Infected Comet",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/27/1/name": {
+   "cs": "houbové zrůdy",
+   "en": "Fungal Freak",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/28/1/name": {
+   "cs": "trollové",
+   "en": "Troll",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/29/1/name": {
+   "cs": "potvory podobné anglurům",
+   "en": "Anglure-type thing",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/30/1/name": {
+   "cs": "Frostlitové",
+   "en": "Frostlit",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/31/1/name": {
+   "cs": "protivné skákavé cibule",
+   "en": "Aggravating hoppy-onion",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/32/1/name": {
+   "cs": "Glarpové",
+   "en": "Glarp",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/33/1/name": {
+   "cs": "Gloopové",
+   "en": "Gloop",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/34/1/name": {
+   "cs": "Glumpové",
+   "en": "Glump",
+   "status": "draft"
+  },
+  "/quests/generated/pools/monsterthreats.config|/0/1/35/1/name": {
+   "cs": "odporní Snauntové",
+   "en": "Vile Snaunt",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/28/1/name": {
+   "cs": "poblití vandráci",
+   "en": "vomitous hobos",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/29/1/name": {
+   "cs": "zrůdné pekelné bestie",
+   "en": "freakish hell-beasts",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/30/1/name": {
+   "cs": "^cyan;elitní^reset; vraždící žoldáci",
+   "en": "^cyan;elite^reset; murderous mercenaries",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/31/1/name": {
+   "cs": "dost nevrlí Gregové",
+   "en": "rather ill-tempered Gregs",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/32/1/name": {
+   "cs": "^cyan;nebezpeční^reset; bandité",
+   "en": "^cyan;dangerous^reset; bandits",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/33/1/name": {
+   "cs": "houbí muži",
+   "en": "mushroom-men",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/34/1/name": {
+   "cs": "^cyan;elitní^reset; nájezdníci",
+   "en": "^cyan;elite^reset; raiders",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/35/1/name": {
+   "cs": "zmutovaní hmyzí muži",
+   "en": "mutated bug-men",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/36/1/name": {
+   "cs": "^cyan;superelitní^reset; válečníci",
+   "en": "^cyan;super-elite^reset; warriors",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/37/1/name": {
+   "cs": "^cyan;tajemní a smrtící^reset; mimozemšťané",
+   "en": "^cyan;mysterious and deadly^reset; aliens",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/38/1/name": {
+   "cs": "převeselí kanibalové",
+   "en": "super-fun cannibals",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/39/1/name": {
+   "cs": "stoičtí, ale šílení válečníci",
+   "en": "stoic but crazy warriors",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/40/1/name": {
+   "cs": "víly",
+   "en": "fae",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/41/1/name": {
+   "cs": "vraždící kultisté",
+   "en": "murderous cultists",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/42/1/name": {
+   "cs": "zmutovaní horníci",
+   "en": "mutant Miners",
+   "status": "draft"
+  },
+  "/quests/generated/pools/npcthreats.config|/0/1/43/1/name": {
+   "cs": "divoši",
+   "en": "primitives",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/11/1/name": {
+   "cs": "Phantokat",
+   "en": "Phantokat",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/12/1/name": {
+   "cs": "Snapper",
+   "en": "Snapper",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/13/1/name": {
+   "cs": "Zvadlý krab",
+   "en": "Wilt Crab",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/14/1/name": {
+   "cs": "Psilamandr",
+   "en": "Psilamander",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/15/1/name": {
+   "cs": "Hlubinný",
+   "en": "Deep One",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/16/1/name": {
+   "cs": "králičí potvora",
+   "en": "Bunny-thing",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/17/1/name": {
+   "cs": "děsivý Masožnec",
+   "en": "terrifying Fleshreaper",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/18/1/name": {
+   "cs": "Matka poptop",
+   "en": "Mother Poptop",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/19/1/name": {
+   "cs": "Dospělý poptop",
+   "en": "Adult Poptop",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/20/1/name": {
+   "cs": "mimozemský voják",
+   "en": "Alien Soldier",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/21/1/name": {
+   "cs": "Scaveranský Reptar",
+   "en": "Scaveran Reptar",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/22/1/name": {
+   "cs": "trollové",
+   "en": "Troll",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/23/1/name": {
+   "cs": "obří troll",
+   "en": "Huge Troll",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlemonsterthreats.config|/0/1/24/1/name": {
+   "cs": "rosolovité oko",
+   "en": "Gelatinous Eye",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/10/1/name": {
+   "cs": "Greg",
+   "en": "Greg",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/11/1/name": {
+   "cs": "zmutovaný horník",
+   "en": "mutated miner",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/12/1/name": {
+   "cs": "víly",
+   "en": "fae",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/13/1/name": {
+   "cs": "nevrlý horlivec",
+   "en": "ill-tempered zealot",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/14/1/name": {
+   "cs": "masa lačný kanibal",
+   "en": "flesh-craving cannibal",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/15/1/name": {
+   "cs": "zmutovaný hmyzí muž",
+   "en": "mutant Bug-Man",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/16/1/name": {
+   "cs": "^cyan;tajemný a smrtící^reset; mimozemšťan",
+   "en": "^cyan;mysterious and deadly^reset; alien",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/17/1/name": {
+   "cs": "^cyan;elitní^reset; lovec odměn",
+   "en": "^cyan;elite^reset; Bounty Hunter",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/5/1/name": {
+   "cs": "^cyan;elitní^reset; vraždou poháněný maniak",
+   "en": "^cyan;elite^reset; murder-fueled maniac",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/6/1/name": {
+   "cs": "pavoučí droid",
+   "en": "spider droid",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/7/1/name": {
+   "cs": "okatý tvor",
+   "en": "eye-thing",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/8/1/name": {
+   "cs": "^cyan;elitní^reset; a dost podrážděný nájezdník",
+   "en": "^cyan;elite^reset; and rather annoyed raider",
+   "status": "draft"
+  },
+  "/quests/generated/pools/singlenpcthreats.config|/0/1/9/1/name": {
+   "cs": "šílený vědec",
+   "en": "lunatic scientist",
+   "status": "draft"
+  },
   "/quests/grandarena.questtemplate|/completionText": {
    "cs": "To byla pořádná rvačka! Čas vybrat si těžce vydobytou kořist!",
    "en": "Now that was one hell of a brawl! Time to claim my hard-earned loot!",

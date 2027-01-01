@@ -285,6 +285,11 @@ def cmd_extract_fu(args):
     os.makedirs(os.path.dirname(table), exist_ok=True)
     cmd = [sys.executable, os.path.join(REPO, "tools", "fu_i18n", "extract_strings.py"),
            src, table, "--source", f"FrackinUniverse@{version}"]
+    vanilla = os.path.join(REPO, "..", "sb_vanilla_unpacked")
+    if os.path.isdir(vanilla):   # addresses the threats FU appends to quest pools
+        cmd += ["--base-assets", os.path.abspath(vanilla)]
+    else:
+        print("(no ../sb_vanilla_unpacked: FU quest pool names are left out; run unpack-vanilla)")
     print(" ".join(cmd))
     subprocess.check_call(cmd)
     print(f"\nTable written: {table}\nCommit it (git add translations/fu_cs.json) or send it back.")
