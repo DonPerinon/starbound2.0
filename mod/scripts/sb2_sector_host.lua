@@ -93,6 +93,18 @@ function Host:init(universe, faction_state, day)
     return false
   end
   self.state = res
+  -- KI-082: jednorazova oprava stavu, ktory predpoved (eb57797) posunula do buducnosti; chyba = sektory vypnute
+  local rok, fixed = pcall(sb2_sector_state.repairForecast, res, day)
+  if not rok then
+    _disable(self, "forecast repair failed, the stored state is left untouched: " .. tostring(fixed))
+    return false
+  end
+  if fixed ~= nil then
+    self.dirty = true
+    _log(self, "forecast repair (KI-082): " .. fixed.rows .. " future history row(s) removed, " .. fixed.clamped
+      .. " future day(s) clamped to day " .. day .. ", hysteresis candidates reset in " .. fixed.sectors
+      .. " sector(s)", "warn")
+  end
   local G, g = res.geometry, self.cfg.geometry
   if G.cell ~= g.cell_units or G.margin ~= g.margin or G.culture_scale ~= g.culture_scale or G.v ~= g.v then
     _log(self, "config geometry differs from locked geometry, using locked", "warn")
@@ -360,7 +372,8 @@ function Host:info(universe, faction_state, args)
     if ok then law = res else _log(self, "law summary failed: " .. tostring(res), "warn") end
   end
   return { ok = true, sector_id = id, sector = row, stations = stations, neighbours = neighbours,
-    history = e and e.history or {}, law = law, owner_share = self.cfg.ownership.share }
+    history = e and e.history or {}, law = law, owner_share = self.cfg.ownership.share,
+    owner_min_stations = self.cfg.ownership.min_stations }
 end
 
 -- Internal

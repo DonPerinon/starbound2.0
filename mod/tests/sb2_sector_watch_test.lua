@@ -50,6 +50,46 @@ check(visit("sc_7_7", row) == nil, "14: switched off = silent")
 for i = 1, 80 do visit("sc_" .. i .. "_3", row) end
 check(#props[sb2_sector_watch.SEEN_PROPERTY] == sb2_sector_watch.SEEN_MAX, "14: memory is a ring of 50")
 
+-- pamat v nastennom case: navrat po restarte hry (cas relacie znova od 0) sa riadi repeat_minutes
+do
+  local store, session, wall = {}, 0, 1700000000
+  local function fresh()
+    session = 0
+    return sb2_sector_watch.new({ cfg = cfg.radio, get_property = function(k) return store[k] end,
+      set_property = function(k, v) store[k] = v end, clock = function() return session end,
+      now = function() return wall end })
+  end
+  local function go(w, id, r)
+    w:enter(id)
+    session, wall = session + 40, wall + 40
+    if w:ready() == nil then return "not ready" end
+    return w:decide(r)
+  end
+  local w = fresh()
+  for i = 1, 30 do session, wall = session + 60, wall + 60 end  -- dlha relacia
+  check(go(w, "sc_4_4", row) == "enter", "14b: first visit announced")
+  wall = wall + 5 * 60
+  w = fresh()  -- restart: relacia od 0, pamat ostala v property
+  check(go(w, "sc_4_4", row) == nil, "14b: return 5 min after a restart is silent (wall clock)")
+  wall = wall + 21 * 60
+  w = fresh()
+  check(go(w, "sc_4_4", row) == "enter", "14b: return after repeat_minutes across a restart is announced")
+  store[sb2_sector_watch.SEEN_PROPERTY] = { { id = "sc_5_5", title = row.t, owner = row.o, t = 999999 } }
+  w = fresh()
+  check(go(w, "sc_5_5", row) == "enter", "14b: old entry with session time only is treated as expired")
+  local list = store[sb2_sector_watch.SEEN_PROPERTY]
+  check(list[#list].ts == wall and list[#list].t == nil, "14b: the entry is rewritten with wall time")
+  store[sb2_sector_watch.SEEN_PROPERTY] = { { id = "sc_6_6", title = row.t, owner = row.o, ts = wall + 3600 } }
+  w = fresh()
+  check(go(w, "sc_6_6", row) == "enter", "14b: entry from the future (clock changed) is expired")
+  local c2 = {}
+  for k, v in pairs(cfg.radio) do c2[k] = v end
+  c2.enabled_default = false
+  local w2 = sb2_sector_watch.new({ cfg = c2, get_property = function() return nil end, set_property = function() end,
+    clock = function() return 0 end })
+  check(w2:enabled() == false, "14b: radio.enabled_default = false is honoured without the property")
+end
+
 -- cely klient: geometria zo zrkadla, sectorEnter, radio
 do
   local G = sb2_sectors.newGeometry("client", cfg.geometry)

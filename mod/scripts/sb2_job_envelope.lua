@@ -164,16 +164,18 @@ function sb2_job_envelope.fromJob(j, kind, day, log_uid)
 end
 
 -- Public API (stable): c = karta sb2_orbital_host:cards(clock) (docs/orbital-events.md, Status). Iba na citanie:
--- sceny este nie su, takze karta nema akciu ani odmenu. station_name = meno znamej stanice | nil.
-function sb2_job_envelope.fromOrbital(c, station_name)
+-- sceny este nie su, takze karta nema akciu ani odmenu. station_name = meno znamej stanice | nil,
+-- system_name = meno systemu (stanica v nom) | nil; surovy system_key iba ked nic z toho nie je.
+function sb2_job_envelope.fromOrbital(c, station_name, system_name)
   local left = c.survivors ~= nil and "rescue" or (c.nodes_left ~= nil and "wreck" or "anomaly")
   local unattended
   if left == "rescue" then unattended = _line("job.na.oe_rescue", c.survivors, c.survivors_later)
   elseif left == "wreck" then unattended = _line("job.na.oe_wreck", c.nodes_left, c.nodes_total)
   else unattended = _line("job.na.oe_anomaly") end
   return _card("orbital", c.id, { kind = c.kind, station_id = c.station_id or ("system:" .. tostring(c.system_key)),
-    station_name = station_name or c.system_key, system_key = c.system_key, issuer = c.owner, tags = { "other" },
-    accept = "open", why = _line("job.why.orbital", { t = "cause", v = c.cause }, c.system_key),
+    station_name = station_name or system_name or c.system_key, system_key = c.system_key, issuer = c.owner,
+    tags = { "other" }, accept = "open",
+    why = _line("job.why.orbital", { t = "cause", v = c.cause }, system_name or station_name or c.system_key),
     effects = { _line("job.fx.oe_no_scene") }, unattended = { unattended }, reward = { preview = "none" },
     seconds_left = c.due_in, status = "open" })
 end

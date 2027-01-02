@@ -36,6 +36,16 @@ local function _must(T, key, ...)
   return text
 end
 
+-- Internal: chybajuci preklad, ktory sa da nahradit (prid. meno frakcie z extension modu): jeden warning za kluc
+local warned = {}
+local function _warnOnce(key)
+  if warned[key] then return end
+  warned[key] = true
+  local msg = "[SB2_SECTORS] warning: missing translation key " .. key .. ", using a fallback"
+  if sb2_sector_view.on_warn ~= nil then sb2_sector_view.on_warn(msg)
+  elseif type(_G.sb) == "table" and type(_G.sb.logWarn) == "function" then _G.sb.logWarn("%s", msg) end
+end
+
 -- Internal: preklad s fallbackom na id (meno frakcie / kategorie z extension modu)
 local function _soft(T, key, fallback)
   local text = T(key)
@@ -63,11 +73,21 @@ function sb2_sector_view.titleText(spec, T)
   if def == nil then return tostring(spec) end
   if def.noun ~= nil then
     local gender = _must(T, "sector.noun." .. def.noun .. ".g")
-    local adj = _must(T, "faction." .. param .. ".adj." .. gender)
     local noun = _must(T, "sector.noun." .. def.noun)
+    local akey = "faction." .. param .. ".adj." .. gender
+    local adj = T(akey)
+    if adj == akey then
+      -- frakcia bez pridavneho mena (extension mod): "<meno frakcie> <podstatne meno>", radio nezhodi
+      _warnOnce(akey)
+      adj = sb2_sector_view.factionName(param, T)
+    end
     return (_must(T, "sector.title.adj_noun"):gsub("{(%a+)}", { adj = adj, noun = noun }))
   end
-  if id == "company" then return _must(T, def.key, param) end
+  if id == "company" then
+    -- firma bez mena (zrkadlo bez mena, stary zaznam): prelozene "majetok firmy", nie " holdings"
+    if param == "" or param == "?" then return _must(T, "sector.title.companyUnnamed") end
+    return _must(T, def.key, param)
+  end
   if id == "lawless" then
     if param == "" or param == "?" then return _must(T, def.key_unknown) end
     return _must(T, def.key, param)
@@ -190,7 +210,8 @@ function sb2_sector_view.card(reply, T, opts)
     add("title", T("sector.radio.noStations"))
   else
     local owner = row.o and T("sector.card.owner", sb2_sector_view.factionName(row.o, T, row.co),
-      _pct(row.os or 0), _pct(reply.owner_share or 0.6)) or T("sector.card.noOwner", _pct(reply.owner_share or 0.6))
+      _pct(row.os or 0), _pct(reply.owner_share or 0.6)) or T("sector.card.noOwner", _pct(reply.owner_share or 0.6),
+      reply.owner_min_stations or 2)
     local presence = table.concat(_presence(row, T, 3), SEP)
     add("owner", owner, presence ~= "" and T("sector.card.presence", presence) or nil)
     for i = 1, #(reply.stations or {}) do

@@ -520,8 +520,22 @@ function sb2_sector_rules.newDayJob(args)
       end
     end)
     batched(function(id) job.res[id].title = sb2_sector_rules.titleSpec(job, id, job.stats[id], owners) end)
+    -- commit je vsetko alebo nic: chyba v jednom sektore vrati vsetky zaznamy dna a zahodi udalosti dna
+    -- (krok 3c potom zaloguje chybu a sektory ostanu na vcerajsich hodnotach, ziadny polovicny den)
     plan[#plan + 1] = function()
-      for i = 1, #job.ids do _commit(job, job.ids[i]) end
+      local saved = {}
+      for i = 1, #job.ids do
+        local id = job.ids[i]
+        saved[id] = sb2_util.deepCopy(job.state.sectors[id])
+      end
+      local ok, err = pcall(function()
+        for i = 1, #job.ids do _commit(job, job.ids[i]) end
+      end)
+      if not ok then
+        for id, e in pairs(saved) do job.state.sectors[id] = e end
+        job.events, job.event_count = {}, 0
+        error("sector commit of day " .. tostring(job.day) .. " rolled back: " .. tostring(err), 0)
+      end
     end
     for i = 1, #plan do more(plan[i]) end
   end

@@ -46,7 +46,8 @@ Host.__index = Host
 local function _log(self, msg, level) self.env.log("[SB2_ORBITAL] " .. msg, level or "info") end
 
 -- Public API (stable)
--- env = { inner, log(msg, level), factions (FIS config), day_seconds, get_log?, cfg? (testy), item_exists?(name) }
+-- env = { inner, log(msg, level), factions (FIS config), day_seconds, get_log?, cfg? (testy), item_exists?(name),
+--         tier_of?(station_id) -> 1..6|nil (zname tiery stanic z mocnosti; anomalie s min_tier, napr. precursor_echo) }
 function sb2_orbital_host.new(env)
   sb2_util.require(type(env) == "table" and type(env.inner) == "table" and type(env.inner.load) == "function"
     and type(env.inner.save) == "function", "orbital host: env.inner needs load/save")
@@ -132,11 +133,28 @@ function Host:save()
 end
 
 -- Internal
+-- Internal: tier systemu = najvyssi zname tier stanic v nom (env.tier_of, z mocnosti); bez neho 1
+local function _tierFor(self, universe)
+  local tier_of = self.env.tier_of
+  if tier_of == nil then return nil end
+  return function(key)
+    local best = 1
+    for i = 1, #universe.known_stations do
+      local rec = universe.known_stations[i]
+      if sb2_orbital_rules.systemKeyOf(rec) == key then
+        local ok, t = pcall(tier_of, rec.station_id)
+        if ok and type(t) == "number" and t > best then best = t end
+      end
+    end
+    return best
+  end
+end
+
 local function _ctx(self, universe, faction_state, info)
   return { cfg = self.cfg, day_seconds = self.env.day_seconds,
     world_seed = universe.world_seed or universe.universe_id or "sb2", universe = universe,
     faction_state = faction_state, factions = self.env.factions, lost = info.lost, catchup = info.catchup == true,
-    auto = self:autoSpawn(), tick = sb2_budget.tick }
+    auto = self:autoSpawn(), tick = sb2_budget.tick, tier_for = _tierFor(self, universe) }
 end
 
 local function _queue(self, drafts)
@@ -199,7 +217,10 @@ function Host:cards(clock)
   return out
 end
 
--- Public API (stable): zaznamy zrkadla oe/<id> (11.5), kazdy <= MIRROR_MAX_BYTES
+-- Public API (stable): zaznamy zrkadla oe/<id> (11.5), kazdy <= MIRROR_MAX_BYTES.
+-- Casy su ABSOLUTNE (sekundy universe hodin: due, jc, ca = vznik) a sv = pociatocni prezivsi, aby sa riadok
+-- nemenil s kazdym publikovanim (inak by zastaral a posielal sa stale znova); klient si zvysok spocita
+-- rovnakymi vzorcami (sb2_orbital_rules.survivorsAt s `created_clock = ca`, `due_clock = due`).
 function Host:mirrorEntries(clock)
   local out = {}
   local cards = self:cards(clock)
@@ -207,8 +228,9 @@ function Host:mirrorEntries(clock)
     local c = cards[i]
     local ev = self.state.events[c.id]
     local row = { k = sb2_orbital_host.KIND_SHORT[c.kind], sub = c.subtype, s = c.system_key,
-      st = sb2_orbital_host.STATE_SHORT[c.state], u = c.uuid, due = math.floor(c.due_in), jc = math.floor(c.join_in),
-      sv = c.survivors, nl = c.nodes_left, cv = ev.cause.t ~= "admin" and GROUP_CONVOY[c.kind] and ev.cause.ref or nil }
+      st = sb2_orbital_host.STATE_SHORT[c.state], u = c.uuid, due = math.floor(ev.due_clock),
+      jc = math.floor(ev.join_close_clock), ca = math.floor(ev.created_clock),
+      sv = c.survivors_total, nl = c.nodes_left, cv = ev.cause.t ~= "admin" and GROUP_CONVOY[c.kind] and ev.cause.ref or nil }
     if sb2_storage.estimateJsonSize(row) > sb2_orbital_host.MIRROR_MAX_BYTES then row.cv, row.sub = nil, nil end
     out[sb2_orbital_host.MIRROR_PREFIX .. c.id] = row
   end

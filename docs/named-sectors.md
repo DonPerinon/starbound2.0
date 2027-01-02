@@ -538,7 +538,7 @@ Validácia: `margin ∈ [0,25; 0,45]`, `cell_units ∈ [16; 1000]`, `titles.orde
 
 Obsah pre všetkých 7 rás frakcií + `generic` je obsahová práca S0 (≥ 20 × 15 kombinácií na kultúru, aby kolízie v okolí 5×5 boli zriedkavé). Extension mod pridá kultúru (napr. rasy z Elithian Races) patchom `add /cultures/<id>`. Kultúra nemusí zodpovedať frakcii.
 
-### 11.3 Universe stav `sb2_sector_state` (schema 1, hlavné mod storage)
+### 11.3 Universe stav `sb2_sector_state` (schema 2, hlavné mod storage; v2 = jednorazová oprava po predpovedi, KI-082, viď Status)
 
 ```json
 {
@@ -800,3 +800,12 @@ Odchýlky od návrhu:
 6. Nový sektor dostane prvý titul hneď a bez udalosti; vlastník aj zmena titulu čakajú 2 dni. Registrácia stanice súhrn iba prepočíta, hysterézu neposúva.
 7. Siedma záložka potrebovala vlastné úzke obrázky (`sb2_tab50*.png`) namiesto vanilla 61 px.
 8. `/sb2 sectors regen` (4.4) nie je implementovaný. Riadok „právo“ ukazuje iba počet pravidiel kontrabandu; susedia a história v karte nie sú klikacie.
+
+### Opravy po code review (2027-01-02, netestované v hre)
+
+- **KI-082 (P1)**: predpoveď almanachu (Výhľad) púšťala krok 3c na živom stave sektorov: hysterézia sa posúvala 3 dni naviac za deň, do histórie a Denníka išli riadky a udalosti `sector.*` s budúcim dňom. Tieňový ctx už hostiteľov (sektory, orbitálne udalosti, zákazky, útok) odstrihne a `universeDay` pri `ctx.forecast` nevolá žiaden hook. Stav sektorov je **schema 2**: migrácia v1 → v2 (záloha `sb2_sector_state_bak_v1` overená spätným čítaním) raz vynuluje kandidátov hysterézie (`owner_cand*`, `title_cand*`, `loss_days`) a pri štarte hostiteľa zmaže riadky histórie s dňom > dnešný, dni `owner_since` / `title_since` / `upd` v budúcnosti stiahne na dnešný deň (log `forecast repair (KI-082): ...`). Vlastníka ani titul nevracia (bežné dni ich hysteréziou potvrdia alebo vrátia); Denník sa nemení (udalosti s budúcim dňom ostanú, vypadnú rotáciou; mazanie by rozbilo čísla a príčiny záznamov). Návrat na starší build = obnoviť `storage/modstorage/` (starší build schému 2 odmietne, nič neprepíše).
+- Rádio pri návrate: pamäť `sb2_sector_seen` nesie nástenný čas (`ts`, `os.time`), nie čas relácie, takže `repeat_minutes` platí aj po reštarte hry; záznam starého formátu (iba `t`) alebo z budúcnosti = vypršaný (ohlási sa raz a prepíše sa). Vypínač v Denníku rešpektuje `radio.enabled_default`.
+- `sectorEnter` počas rozrobeného dňa deň nedokončí: objavenie mení iba `discovered_day/by`, prázdny záznam a `last_system`, ktoré jednotky dňa nečítajú (zoznam sektorov dňa je vopred spočítaný, `entry()` idempotentné); uloženie sa odloží na koniec dňa.
+- Chýbajúce prídavné meno frakcie (`faction.<id>.adj.<rod>`, napr. frakcia z rozšírenia) už rádio nezhodí: titul použije meno frakcie, jeden warning do logu. Firma bez mena má titul „Majetok firmy“. Riadok „bez vlastníka“ berie `min_stations` z configu.
+- Commit dňa sektorov je všetko alebo nič: chyba v jednom sektore vráti všetky zápisy dňa a zahodí jeho udalosti (log `sector commit of day ... rolled back`).
+- Tooltip mapy počíta sektor a generované meno systému raz na `system_key` (cache sa zmaže pri zmene geometrie). Udalosti `sector.*` v Denníku filtruje tlačidlo „frakcie“ (hlavička riadku ostáva SEKTOR).

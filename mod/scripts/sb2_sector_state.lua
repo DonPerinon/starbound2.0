@@ -1,6 +1,6 @@
 -- mod/scripts/sb2_sector_state.lua
 -- Perzistentny stav sektorov `sb2_sector_state` (docs/named-sectors.md 11.3): zamknuta geometria, mena
--- objavenych sektorov, vlastnik, titul, historia. Schema 1; nacitanie cez sb2_storage.loadState (migracie so
+-- objavenych sektorov, vlastnik, titul, historia. Schema 2; nacitanie cez sb2_storage.loadState (migracie so
 -- zalohou `<key>_bak_v<n>` overenou spatnym citanim; novsia schema = error). Cisty modul.
 -- Used by: sb2_sector_host, sb2_sector_rules, testy
 -- Performance: load raz; trim iba pri ukladani nad strop
@@ -17,13 +17,17 @@ end
 
 local sb2_util = sb2_load("sb2_util")
 local sb2_storage = sb2_load("sb2_storage")
+local sb2_migrations = sb2_load("sb2_migrations")
 local sb2_sectors = sb2_load("sb2_sectors")
 
 local sb2_sector_state = {}
 
 sb2_sector_state.KEY = "sb2_sector_state"
 sb2_sector_state.TYPE = "sb2_sector_state"
-sb2_sector_state.SCHEMA_VERSION = 1
+sb2_sector_state.SCHEMA_VERSION = 2
+
+-- polia hysterezie, ktore predpoved eb57797 posuvala dopredu (KI-082)
+local CANDIDATE_FIELDS = { "owner_cand", "owner_cand_days", "title_cand", "title_cand_days", "loss_days" }
 
 local R = sb2_util.require
 
@@ -48,7 +52,60 @@ function sb2_sector_state.validate(state)
     R(e.title == nil or type(e.title) == "string", where .. ": title must be a string")
     R(e.history == nil or type(e.history) == "table", where .. ": history must be a list")
   end
+  R(state.forecast_repair == nil or state.forecast_repair == "pending", "sector state: bad forecast_repair")
   return true
+end
+
+-- Migracia v1 -> v2 (KI-082): predpoved almanachu (eb57797) spustala denny krok sektorov na zivom stave, takze
+-- kandidati hysterezie mohli byt o 3 dni za den napred. Kandidati sa raz vynuluju (skutocne dni ich za
+-- `ownership.days` / `titles.days` dni dopocitaju); buduce riadky historie zmaze az host, lebo pozna dnesny den
+-- (`forecast_repair = "pending"`, sb2_sector_state.repairForecast). Zaloha `<key>_bak_v1` overena spatnym citanim.
+sb2_migrations.register(sb2_sector_state.TYPE, 1, function(state)
+  -- poskodeny v1 stav sa nemigruje (hlavny kluc sa neprepise, sektory sa vypnu)
+  R(sb2_sectors.validGeometry(state.geometry) and type(state.sectors) == "table",
+    "sector state v1 is damaged, not migrated")
+  for _, e in pairs(state.sectors) do
+    if type(e) == "table" then
+      for i = 1, #CANDIDATE_FIELDS do e[CANDIDATE_FIELDS[i]] = nil end
+    end
+  end
+  state.forecast_repair = "pending"
+  state.schema_version = 2
+  return state
+end)
+
+-- Public API (stable)
+-- Jednorazova oprava po migracii v2 (KI-082): zmaze riadky historie s dnom > `day`, dni *_since / upd v
+-- buducnosti stiahne na `day`, znova vynuluje kandidatov hysterezie. Vlastnika ani titul nevracia (bezne dni
+-- ich hysterezou potvrdia alebo vratia). Vrati { sectors, rows, clamped } alebo nil, ak oprava nebola treba.
+function sb2_sector_state.repairForecast(state, day)
+  if state.forecast_repair ~= "pending" then return nil end
+  R(type(day) == "number", "sector state repair: current day required")
+  local out = { sectors = 0, rows = 0, clamped = 0 }
+  for _, id in ipairs(sb2_util.sortedKeys(state.sectors)) do
+    local e, touched = state.sectors[id], false
+    if e.history ~= nil then
+      local keep = {}
+      for i = 1, #e.history do
+        local row = e.history[i]
+        if type(row) == "table" and type(row.d) == "number" and row.d > day then
+          out.rows, touched = out.rows + 1, true
+        else
+          keep[#keep + 1] = row
+        end
+      end
+      e.history = keep
+    end
+    for _, f in ipairs({ "owner_since", "title_since", "upd" }) do
+      if type(e[f]) == "number" and e[f] > day then e[f], out.clamped, touched = day, out.clamped + 1, true end
+    end
+    for i = 1, #CANDIDATE_FIELDS do
+      if e[CANDIDATE_FIELDS[i]] ~= nil then e[CANDIDATE_FIELDS[i]], touched = nil, true end
+    end
+    if touched then out.sectors = out.sectors + 1 end
+  end
+  state.forecast_repair = nil
+  return out
 end
 
 -- Public API (stable): nacita stav z backendu; nil = ziadny; chyba = error (volajuci sektory vypne)

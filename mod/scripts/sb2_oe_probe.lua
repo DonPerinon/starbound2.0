@@ -2,11 +2,12 @@
 -- Sondy O-S1..O-S7 orbitalnych udalosti pred kodom scen (docs/orbital-events.md 14.1): admin
 -- `/sb2 oe probe <env|air|items|tool|evac|npc|currency [keep]|stop>` na svete hraca (sb2_world_diag).
 --   env      O-S2 dungeonId pri hracovi proti okoliu (da sa dekompresia obmedzit na lod?)
---   air      O-S1 setDungeonBreathable / setDungeonGravity za behu; iba v InstanceWorld, povodne hodnoty vrati
---   items    O-S3 world.spawnItem FU itemu s poctom v chranenom dungeone
+--   air      O-S1 setDungeonBreathable / setDungeonGravity za behu; iba v InstanceWorld a skutocnom dungeone (nie
+--            meta id), prepis na konci zmaze (nil), iba ked to engine odmietne, zapise povodne precitane hodnoty
+--   items    O-S3 world.spawnItem FU itemu s poctom v chranenom dungeone; drop po meranii zoberie (takeItemDrop)
 --   tool     O-S4 world.entityHandItem + root.itemType (Matter Manipulator = beamminingtool)
 --   evac     O-S5 sprava sb2.oe.evac -> player.warp("OwnShip"); vysledok hlasi hracsky skript
---   npc      O-S6 friendly NPC s interakciou, odchod beamoutanddie bez dropu
+--   npc      O-S6 friendly NPC s interakciou, odchod beamoutanddie bez dropu; bez interakcie / pri stop ho odvola
 --   currency O-S7 player.addCurrency (FU vyskum) v hracskom skripte
 -- Kazdy vysledok = riadok "[SB2_OE_PROBE] <sonda> PASS|FAIL|SKIP|INFO <detail>" v logu a chate hraca.
 -- Sondy eskorty S1/S3/S8 uz existuju (`/sb2 escortprobe`), tu sa neopakuju.
@@ -71,6 +72,13 @@ local function _dungeonAt(env, p)
   return env.dungeon(math.floor(p[1]), math.floor(p[2]))
 end
 
+-- Internal: zrusi prepis vzduchu / gravitacie dungeonu (nil); engine bez Maybe -> zapise povodnu hodnotu
+local function _clearOverride(set, id, original)
+  if pcall(set, id, nil) then return "cleared" end
+  set(id, original)
+  return "pinned"
+end
+
 local PROBES = {}
 
 -- O-S2
@@ -105,10 +113,15 @@ function PROBES.air(j, cfg, pos)
     return
   end
   local id = _dungeonAt(env, pos)
+  if type(id) ~= "number" or id >= sb2_oe_probe.META_DUNGEON then
+    _report(j, "O-S1", "SKIP", "no real dungeon here (id " .. tostring(id) .. "); stand inside the instance ship")
+    return
+  end
   local air0, g0 = env.breathable(pos), env.gravity(pos)
+  local how = {}
   j.restore = function()
-    env.set_breathable(id, air0 == true)
-    env.set_gravity(id, g0)
+    _clearOverride(env.set_breathable, id, air0 == true)
+    _clearOverride(env.set_gravity, id, g0)
   end
   env.set_breathable(id, false)
   _sleep(1)
@@ -116,7 +129,7 @@ function PROBES.air(j, cfg, pos)
   _report(j, "O-S1", "INFO", "dungeon " .. tostring(id) .. " airless for " .. cfg.air_hold_seconds
     .. " s: watch your breath bar (FU breathing gear should still protect you)")
   _sleep(cfg.air_hold_seconds)
-  env.set_breathable(id, air0 == true)
+  how.air = _clearOverride(env.set_breathable, id, air0 == true)
   _sleep(1)
   local air_back = env.breathable(pos)
   local new_g = (g0 == 0) and 80 or 0
@@ -125,15 +138,15 @@ function PROBES.air(j, cfg, pos)
   local g_changed = env.gravity(pos)
   _report(j, "O-S1", "INFO", "gravity " .. tostring(g_changed) .. " for " .. cfg.air_hold_seconds .. " s: you should float or fall")
   _sleep(cfg.air_hold_seconds)
-  env.set_gravity(id, g0)
+  how.g = _clearOverride(env.set_gravity, id, g0)
   _sleep(1)
   local g_back = env.gravity(pos)
   j.restore = nil
   local air_ok = air_off == false and air_back == air0
   local g_ok = g_changed == new_g and g_back == g0
   _report(j, "O-S1", (air_ok and g_ok) and "PASS" or "FAIL", string.format(
-    "dungeon=%s breathable %s -> %s -> %s gravity %s -> %s -> %s", tostring(id), tostring(air0), tostring(air_off),
-    tostring(air_back), tostring(g0), tostring(g_changed), tostring(g_back)))
+    "dungeon=%s breathable %s -> %s -> %s gravity %s -> %s -> %s restore air=%s gravity=%s", tostring(id), tostring(air0),
+    tostring(air_off), tostring(air_back), tostring(g0), tostring(g_changed), tostring(g_back), how.air, how.g))
 end
 
 -- O-S3
@@ -146,12 +159,16 @@ function PROBES.items(j, cfg, pos)
   local at = { pos[1] + 6, pos[2] + 1 }
   local protected = env.protected(at)
   local id = env.spawn_item(cfg.item, at, cfg.item_count)
+  -- upratanie: drop sondy sa zoberie aj pri stop / chybe (inak by ostal ako korist zadarmo)
+  j.restore = function() if id ~= nil and env.entity_exists(id) then env.take_item(id) end end
   _sleep(0.5)
   local alive = id ~= nil and env.entity_exists(id) == true
+  local rok = pcall(j.restore)
+  j.restore = nil
   local verdict = (alive and protected == true) and "PASS" or (alive and "INFO" or "FAIL")
   _report(j, "O-S3", verdict, string.format("spawnItem %s x%d entity=%s exists=%s protected_dungeon=%s%s", cfg.item,
     cfg.item_count, tostring(id), tostring(alive), tostring(protected),
-    protected == true and "" or " (repeat inside a protected instance)"))
+    protected == true and "" or " (repeat inside a protected instance)") .. (rok and "; drop removed" or "; drop NOT removed"))
 end
 
 -- O-S4
@@ -199,16 +216,22 @@ function PROBES.npc(j, cfg, pos)
     _report(j, "O-S6", "FAIL", "npc " .. tostring(id) .. " disappeared right after spawn")
     return
   end
+  -- upratanie: NPC sondy sa odvola aj pri stop / chybe / uplynuti casu
+  j.restore = function() if env.entity_exists(id) then env.despawn_npc(id) end end
   _report(j, "O-S6", "INFO", "interact (E) with the survivor next to you within " .. cfg.npc_wait_seconds .. " s")
   local t = 0
   while env.entity_exists(id) and t < cfg.npc_wait_seconds do t = t + (coroutine.yield() or 0) end
   local mark = env.get_prop(sb2_oe_probe.NPC_PROPERTY)
   env.set_prop(sb2_oe_probe.NPC_PROPERTY, nil)
   if env.entity_exists(id) then
-    if mark ~= nil then _report(j, "O-S6", "FAIL", "interaction ran but the npc is still there (beamoutanddie did not remove it)")
-    else _report(j, "O-S6", "INFO", "nobody interacted; run the probe again") end
+    local rok = pcall(j.restore)
+    j.restore = nil
+    local gone = rok and " (probe npc sent away)" or " (probe npc NOT removed)"
+    if mark ~= nil then _report(j, "O-S6", "FAIL", "interaction ran but the npc is still there (beamoutanddie did not remove it)" .. gone)
+    else _report(j, "O-S6", "INFO", "nobody interacted; run the probe again" .. gone) end
     return
   end
+  j.restore = nil
   _sleep(1)
   local drops = #env.item_drops(pos, 20) - before
   local ok = mark ~= nil and drops <= 0
@@ -224,7 +247,8 @@ end
 -- Spusti sondu. env = { log, send(id, name, payload), players(), unique_id(id), position(id), world_id(),
 -- dungeon(x, y), gravity(pos), breathable(pos), set_gravity(id, g), set_breathable(id, b), protected(pos),
 -- spawn_item(name, pos, count), entity_exists(id), item_exists(name), item_type(name), hand_item(id, hand),
--- spawn_npc(pos, species, type), item_drops(pos, r), get_prop(k), set_prop(k, v), config() }.
+-- spawn_npc(pos, species, type), despawn_npc(id), take_item(id), item_drops(pos, r), get_prop(k), set_prop(k, v),
+-- config() }. set_gravity / set_breathable s nil zrusia prepis dungeonu.
 -- args = { probe, opt?, player = uuid, lang? }. Vrati text odpovede.
 function sb2_oe_probe.start(env, args, T)
   local name = args.probe
@@ -252,15 +276,15 @@ end
 -- Public API (stable)
 function sb2_oe_probe.active() return job ~= nil end
 
--- Public API (stable): zrusi bezucu sondu a vrati zmeny sveta (vzduch, gravitacia)
+-- Public API (stable): zrusi bezucu sondu a vrati zmeny sveta (vzduch, gravitacia, drop, NPC sondy)
 function sb2_oe_probe.abort(why)
   local j = job
   job = nil
   if j == nil then return end
   if j.restore ~= nil then
     local ok, err = pcall(j.restore)
-    j.env.log(sb2_oe_probe.TAG .. " " .. j.name .. " aborted (" .. tostring(why) .. "), air and gravity "
-      .. (ok and "restored" or ("NOT restored: " .. tostring(err))), ok and "warn" or "error")
+    j.env.log(sb2_oe_probe.TAG .. " " .. j.name .. " aborted (" .. tostring(why) .. "), probe changes "
+      .. (ok and "cleaned up" or ("NOT cleaned up: " .. tostring(err))), ok and "warn" or "error")
   end
 end
 
@@ -309,6 +333,8 @@ function sb2_oe_probe.engineEnv()
       local v = world.spawnNpc(pos, species, npc_type, math.max(1, world.threatLevel()), 1)
       return v
     end,
+    despawn_npc = function(id) world.callScriptedEntity(id, "sb2OeProbeDespawn") end,
+    take_item = function(id) world.takeItemDrop(id) end,
     item_drops = function(pos, r) local v = world.entityQuery(pos, r, { includedTypes = { "itemDrop" } }); return v end,
     get_prop = function(k) local v = world.getProperty(k); return v end,
     set_prop = function(k, v) world.setProperty(k, v) end,

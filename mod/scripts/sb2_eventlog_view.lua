@@ -30,7 +30,9 @@ sb2_eventlog_view.MAX_CHAIN_DEPTH = 4
 -- domena (cast typu pred prvou bodkou) -> skupina filtra
 local DOMAIN_GROUP = { market = "market", station = "market", contract = "market", faction = "factions", bounty = "bounty",
   convoy = "convoys", trade = "convoys", rep = "factions", grid = "grid", terraform = "terraform",
-  customs = "factions", power = "factions", sector = "sector" }
+  customs = "factions", power = "factions", sector = "sector", orbital = "orbital" }
+-- skupiny bez vlastneho tlacidla filtra: pod ktorym filtrom sa ukazu (hlavicka riadku ostava vlastna)
+local FILTER_GROUP = { sector = "factions", orbital = "bounty" }
 
 -- Public API (stable)
 -- Text orezany na max_chars UTF-8 znakov (Lua 5.1 nema utf8 kniznicu); orezany text konci "..".
@@ -60,7 +62,8 @@ function sb2_eventlog_view.truncate(text, max_chars)
 end
 
 -- Public API (stable)
--- Skupina zaznamu: "market" | "factions" | "bounty" | "convoys" | "other".
+-- Skupina zaznamu: "market" | "factions" | "bounty" | "convoys" | "grid" | "terraform" | "sector" | "orbital" | "other".
+-- Filter: sektory pod "frakcie", orbitalne udalosti (SOS, vraky, anomalie) pod "bounty" (FILTER_GROUP).
 function sb2_eventlog_view.group(t)
   local domain = string.match(tostring(t), "^([^.]+)")
   return DOMAIN_GROUP[domain or ""] or "other"
@@ -73,7 +76,7 @@ function sb2_eventlog_view.visible(rec, filter, show_convoys)
   -- strata konvoja hybe cenou, preto ju prepinac dennych konvojov neskryva
   if group == "convoys" and not show_convoys and rec.t ~= "convoy.lost" then return false end
   if filter == nil or filter == "all" then return true end
-  return group == filter
+  return (FILTER_GROUP[group] or group) == filter
 end
 
 -- Public API (stable)

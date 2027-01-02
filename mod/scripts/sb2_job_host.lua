@@ -23,6 +23,7 @@ local sb2_job_config = sb2_load("sb2_job_config")
 local sb2_job_state = sb2_load("sb2_job_state")
 local sb2_job_board = sb2_load("sb2_job_board")
 local sb2_job_envelope = sb2_load("sb2_job_envelope")
+local sb2_station = sb2_load("sb2_station")
 
 local sb2_job_host = {}
 local Host = {}
@@ -176,11 +177,21 @@ local function _adapters(self, universe, fs, day, args, sources, cards)
   local orbital = sources.orbital
   list.orbital = orbital and function()
     sb2_util.require(orbital:isEnabled(), "orbital events off")
-    local names = {}
-    for _, rec in ipairs(universe.known_stations or {}) do names[rec.station_id] = rec.display_name end
+    -- mena stanic a systemov (system = meno stanice v nom, prva podla id), nie surove system_x_y_z
+    local names, systems = {}, {}
+    for _, rec in ipairs(universe.known_stations or {}) do
+      local name = rec.display_name or rec.station_id
+      names[rec.station_id] = name
+      local key = rec.system_key or (type(rec.world_coords) == "table" and #rec.world_coords >= 3
+        and sb2_station.systemKey(rec.world_coords)) or nil
+      if key ~= nil and (systems[key] == nil or rec.station_id < systems[key].id) then
+        systems[key] = { id = rec.station_id, name = name }
+      end
+    end
     local found = orbital:cards(universe.clock_seconds or 0) -- prazdne, kym je auto_spawn vypnuty
     for i = 1, #found do
-      cards[#cards + 1] = sb2_job_envelope.fromOrbital(found[i], names[found[i].station_id])
+      local sys = systems[found[i].system_key]
+      cards[#cards + 1] = sb2_job_envelope.fromOrbital(found[i], names[found[i].station_id], sys and sys.name or nil)
     end
   end
   for _, src in ipairs({ "escort", "arena" }) do

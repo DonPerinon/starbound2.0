@@ -300,6 +300,9 @@ function sb2_economy_day.addHookEvent(universe, station_id, ev, ctx)
   _hookInboxAdd(universe, station_id, sb2_util.deepCopy(ev), ctx)
 end
 
+-- Internal: prazdna sada hookov pre predpoved (universeDay s ctx.forecast)
+local NO_HOOKS = {}
+
 -- Internal: krok 3c: kazda jednotka cez sb2_budget.pcall (hlavne vlakno, medzi jednotkami sa moze rezat)
 local function _sectorDay(universe, faction_state, day, ctx, last)
   local ok, job = sb2_budget.pcall(ctx.sectors.newDayJob, ctx.sectors, day, universe, faction_state, last)
@@ -354,6 +357,9 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
     result.skipped = first - (last + 1)
     _log(ctx, "info: inactivity catch-up, skipped days " .. (last + 1) .. ".." .. (first - 1))
   end
+  -- predpoved (ctx.forecast, almanach) nikdy nespusta hooky hostitelov: tie menia zivy stav, pisu do storage a
+  -- do Dennika (KI-082); tienovy ctx ich aj odstrihava (sb2_almanac._shadowCtx), toto je druha poistka
+  local hooks = ctx.forecast == nil and ctx or NO_HOOKS
   local tfctx = _tfCtx(ctx, faction_state)
   tfctx.add_hook_event = function(station_id, ev) sb2_economy_day.addHookEvent(universe, station_id, ev, ctx) end
   result.lost = 0
@@ -371,23 +377,23 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
     -- (2) bounty efekty pred FIS (iba pocita CO sa ma stat, faction_state meni vyhradne FIS); chyba bounty ekonomiku nezastavi
     local external = nil
     -- kazdy hook zacina cerstvy rez (hook je nedelitelny); tienovy krok bez hookov nereze navyse
-    if ctx.bounty or ctx.contracts or ctx.power then sb2_budget.cut() end
-    if ctx.bounty ~= nil then
-      local bok, bres = sb2_budget.pcall(ctx.bounty.beforeFaction, ctx.bounty, d, universe, faction_state)
+    if hooks.bounty or hooks.contracts or hooks.power then sb2_budget.cut() end
+    if hooks.bounty ~= nil then
+      local bok, bres = sb2_budget.pcall(hooks.bounty.beforeFaction, hooks.bounty, d, universe, faction_state)
       if bok then external = bres else _log(ctx, "error: bounty effects step failed on day " .. d .. ": " .. tostring(bres)) end
     end
-    if ctx.contracts ~= nil then
-      local cok, cres = sb2_budget.pcall(ctx.contracts.beforeFaction, ctx.contracts, d, universe, faction_state)
+    if hooks.contracts ~= nil then
+      local cok, cres = sb2_budget.pcall(hooks.contracts.beforeFaction, hooks.contracts, d, universe, faction_state)
       if cok then external = _mergeExternal(external, cres)
       else _log(ctx, "error: contract effects step failed on day " .. d .. ": " .. tostring(cres)) end
     end
-    if ctx.power ~= nil then
-      local pok, pres = sb2_budget.pcall(ctx.power.beforeFaction, ctx.power, d, universe, faction_state)
+    if hooks.power ~= nil then
+      local pok, pres = sb2_budget.pcall(hooks.power.beforeFaction, hooks.power, d, universe, faction_state)
       if pok then external = _mergeExternal(external, pres)
       else _log(ctx, "error: player power step (before factions) failed on day " .. d .. ": " .. tostring(pres)) end
     end
-    if ctx.assault ~= nil then
-      local aok, ares = sb2_budget.pcall(ctx.assault.beforeFaction, ctx.assault, d, universe, faction_state)
+    if hooks.assault ~= nil then
+      local aok, ares = sb2_budget.pcall(hooks.assault.beforeFaction, hooks.assault, d, universe, faction_state)
       if aok then external = _mergeExternal(external, ares)
       else _log(ctx, "error: station assault step (before factions) failed on day " .. d .. ": " .. tostring(ares)) end
     end
@@ -395,14 +401,14 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
     local applied
     result.actions, applied = sb2_faction_rules.dayTick(faction_state, fctx, ctx.factions, d, external)
     sb2_faction_state.prune(faction_state, d, ctx.day_cfg.faction_event_retention_days)
-    if ctx.power then sb2_budget.cut() end
+    if hooks.power then sb2_budget.cut() end
     -- (3b) mocnost: prevzatie/strata, uroven, prijem; pred zmluvami (tie uz vidia nove vlastnictvo)
-    if ctx.power ~= nil then
+    if hooks.power ~= nil then
       -- riadky knihy firmy (clo, sprava, udrzba flotily, ...) sa zapisu naraz v samostatnej jednotke nizsie
       local co = _batchCompany(ctx)
       local pok, pres
-      if co ~= nil then pok, pres = sb2_budget.pcall(co.batch, co, ctx.power.afterFaction, ctx.power, d, universe, faction_state)
-      else pok, pres = sb2_budget.pcall(ctx.power.afterFaction, ctx.power, d, universe, faction_state) end
+      if co ~= nil then pok, pres = sb2_budget.pcall(co.batch, co, hooks.power.afterFaction, hooks.power, d, universe, faction_state)
+      else pok, pres = sb2_budget.pcall(hooks.power.afterFaction, hooks.power, d, universe, faction_state) end
       if not pok then
         _log(ctx, "error: player power step failed on day " .. d .. ": " .. tostring(pres))
       elseif pres ~= nil then
@@ -418,8 +424,8 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
       end
     end
     -- (3b) utok na stanicu: nepokoje, vzbura, reakcie frakcii, cenove eventy bojov a nepokojov
-    if ctx.assault ~= nil then
-      local aok, ares = sb2_budget.pcall(ctx.assault.afterFaction, ctx.assault, d, universe, faction_state)
+    if hooks.assault ~= nil then
+      local aok, ares = sb2_budget.pcall(hooks.assault.afterFaction, hooks.assault, d, universe, faction_state)
       if not aok then
         _log(ctx, "error: station assault step failed on day " .. d .. ": " .. tostring(ares))
       elseif ares ~= nil then
@@ -427,11 +433,12 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
         if not rok then _log(ctx, "error: station assault price events not routed on day " .. d .. ": " .. tostring(rerr)) end
       end
     end
-    -- (3c) sektory: suhrn nad novym vplyvom a vlastnictvom; po jednotkach (rezy), chyba = vcerajsie hodnoty
-    if ctx.sectors ~= nil then _sectorDay(universe, faction_state, d, ctx, d == target_day) end
+    -- (3c) sektory: suhrn nad novym vplyvom a vlastnictvom; po jednotkach (rezy), chyba = vcerajsie hodnoty;
+    -- predpoved ich nepocita (hysterezia, historia a Dennik su zivy stav, KI-082)
+    if hooks.sectors ~= nil then _sectorDay(universe, faction_state, d, ctx, d == target_day) end
     -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)
-    if ctx.bounty ~= nil then
-      local aok, ares = sb2_budget.pcall(ctx.bounty.afterFaction, ctx.bounty, d, universe, faction_state, applied)
+    if hooks.bounty ~= nil then
+      local aok, ares = sb2_budget.pcall(hooks.bounty.afterFaction, hooks.bounty, d, universe, faction_state, applied)
       if aok then
         local rok, rerr = sb2_budget.pcall(_routeHookEvents, universe, ares, ctx)
         if not rok then _log(ctx, "error: bounty price events not routed on day " .. d .. ": " .. tostring(rerr)) end
@@ -440,37 +447,37 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
       end
     end
     -- (4b) orbitalne udalosti: po konvojoch a FIS, pred zmluvami; predpoved (almanach) ich nevytvara
-    if ctx.orbital ~= nil and ctx.forecast == nil then
-      local ook, oerr = sb2_budget.pcall(ctx.orbital.dayStep, ctx.orbital, d, universe, faction_state,
+    if hooks.orbital ~= nil then
+      local ook, oerr = sb2_budget.pcall(hooks.orbital.dayStep, hooks.orbital, d, universe, faction_state,
         { lost = lost, catchup = d < target_day })
       if not ook then _log(ctx, "error: orbital events step failed on day " .. d .. ": " .. tostring(oerr)) end
     end
     -- (5) zmluvy na dodavky: za FIS a bounty; nove zmluvy iba v poslednom dni okna
-    if ctx.contracts ~= nil then
-      local cok, cres = sb2_budget.pcall(ctx.contracts.afterFaction, ctx.contracts, d, universe, faction_state, applied,
+    if hooks.contracts ~= nil then
+      local cok, cres = sb2_budget.pcall(hooks.contracts.afterFaction, hooks.contracts, d, universe, faction_state, applied,
         { last = d == target_day })
       if not cok then _log(ctx, "error: contract step failed on day " .. d .. ": " .. tostring(cres)) end
     end
     -- (6) reputacia: za zmluvami a bounty (cita uzavrete zmluvy, frontu a mier z akcii); chyba ekonomiku nezastavi
-    if ctx.reputation ~= nil then
-      local rok, rerr = sb2_budget.pcall(ctx.reputation.afterFaction, ctx.reputation, d, universe, faction_state, applied, result.actions)
+    if hooks.reputation ~= nil then
+      local rok, rerr = sb2_budget.pcall(hooks.reputation.afterFaction, hooks.reputation, d, universe, faction_state, applied, result.actions)
       if not rok then _log(ctx, "error: reputation step failed on day " .. d .. ": " .. tostring(rerr)) end
     end
     -- (6b) zakazky zo stavu (docs/quests-bosses-arenas.md 3.3): za zmluvami, bounty a reputaciou
-    if ctx.jobs ~= nil then
-      local jok, jerr = sb2_budget.pcall(ctx.jobs.afterFaction, ctx.jobs, d, universe, faction_state, { last = d == target_day })
+    if hooks.jobs ~= nil then
+      local jok, jerr = sb2_budget.pcall(hooks.jobs.afterFaction, hooks.jobs, d, universe, faction_state, { last = d == target_day })
       if not jok then _log(ctx, "error: job step failed on day " .. d .. ": " .. tostring(jerr)) end
     end
-    if ctx.faction_events then
-      _routeHookEvents(universe, ctx.faction_events(d, universe, faction_state), ctx)
+    if hooks.faction_events then
+      _routeHookEvents(universe, hooks.faction_events(d, universe, faction_state), ctx)
     end
-    if ctx.event_sink then sb2_budget.cut() end
+    if hooks.event_sink then sb2_budget.cut() end
     -- Event Log: akcie KAZDEHO simulovaneho dna (nie iba posledneho); chyba sinku nezastavi ekonomiku
-    if ctx.event_sink then
+    if hooks.event_sink then
       local info = { day = d, actions = result.actions, faction_state = faction_state, universe = universe,
         first_event_seq = first_event_seq, convoys = made, delayed = delayed, lost = lost }
       if d == first and result.skipped > 0 then info.skipped = { from = last + 1, to = first - 1 } end
-      local sok, serr = sb2_budget.pcall(ctx.event_sink, info)
+      local sok, serr = sb2_budget.pcall(hooks.event_sink, info)
       if not sok then _log(ctx, "error: event sink failed on day " .. d .. ": " .. tostring(serr)) end
     end
     -- globalny strop inboxov (m4 doc 2.2): jednou za den, zahodene sa pocitaju a loguju

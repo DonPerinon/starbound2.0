@@ -191,6 +191,17 @@ do
     "automatic messages get 'busy' and change nothing")
   t.check(sliced:handleMessage(proto.UMSG.status).ok == true and sliced:handleMessage(proto.UMSG.eventLog, {}).ok == true
     and register(sliced, 1).ok == true and sliced.core:dayInProgress(), "read-only messages do not finish the day")
+  -- vstup do sektora pocas dna: den sa nedokonci, objavenie sa ulozi az s dnom
+  local entered, sec_saves, sec_mid_saves = 0, 0, 0
+  sliced.sectors = { enter = function() entered = entered + 1; return { ok = true, discovered = true } end,
+    save = function()
+      sec_saves = sec_saves + 1
+      if sliced.core:dayInProgress() then sec_mid_saves = sec_mid_saves + 1 end
+      return false
+    end, mirrorEntries = function() return {} end }
+  local se = sliced:handleMessage(proto.UMSG.sectorEnter, { v = 1, system_key = "system_1_2_3" })
+  t.check(se.ok == true and entered == 1 and sliced.core:dayInProgress() and sec_mid_saves == 0,
+    "sectorEnter during a sliced day does not finish the day and does not save mid-day")
   runDay(sync)
   local updates = runDay(sliced)
   t.check(updates > 1, "the day took " .. (updates + 2) .. " updates")
@@ -201,6 +212,8 @@ do
   t.check(savedDay(api) == sliced.core:day(), "the sliced day is saved")
   t.check(api.files["sb2/universe/host_active"].day == sliced.core:day(), "host_active carries the new day")
   t.check(table.concat(order, ",", 1, 2) == "reputation,contracts", "reputation is saved before contracts")
+  t.check(sec_saves >= 1 and sec_mid_saves == 0, "the sector discovery is saved with the finished day")
+  sliced.sectors = nil
   trade = sliced:handleMessage(proto.UMSG.repTrade, { v = 1 })
   t.check(trade.ok == true and trades == 1, "the retried report is applied exactly once")
 

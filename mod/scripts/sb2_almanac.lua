@@ -98,13 +98,16 @@ local function _maskedUniverse(u)
   }
 end
 
--- Internal: tienovy ctx = produkcny bez vsetkeho, co ma vedlajsie ucinky (bounty, zmluvy, reputacia,
--- mocnost, dennik, hooky)
+-- Internal: hostitelia a hooky s vedlajsimi ucinkami (zivy stav, storage, Dennik); tien ich nesmie volat (KI-082).
+-- Novy hostitel v ctx patri sem; sb2_economy_day.universeDay ich pri ctx.forecast aj tak preskoci.
+sb2_almanac.SHADOW_STRIPPED = { "bounty", "contracts", "reputation", "power", "company", "assault", "jobs",
+  "sectors", "orbital", "event_sink", "faction_events", "add_hook_event" }
+
+-- Internal: tienovy ctx = produkcny bez vsetkeho, co ma vedlajsie ucinky
 local function _shadowCtx(ctx, log)
   local out = {}
   for k, v in pairs(ctx) do out[k] = v end
-  for _, name in ipairs({ "bounty", "contracts", "reputation", "power", "company", "event_sink",
-    "faction_events", "add_hook_event" }) do
+  for _, name in ipairs(sb2_almanac.SHADOW_STRIPPED) do
     out[name] = nil
   end
   out.log = log and function(m) log("[SB2_ALMANAC] shadow " .. tostring(m), "debug") end or nil

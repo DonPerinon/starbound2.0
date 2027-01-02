@@ -399,7 +399,9 @@ local function _rescueOutpost(ctx, state, low, d, out)
   if ctx.faction_state ~= nil then
     local list = sb2_faction_state.activeEvents(ctx.faction_state, d, "blockade")
     for i = 1, #list do
-      if d - (list[i].day or d) >= k.min_days then blockades[list[i].regional_key] = list[i].faction end
+      -- blokada nesie started_day (sb2_faction_rules); `day` iba ako zaloha pre stare zaznamy
+      local since = list[i].started_day or list[i].day or d
+      if d - since >= k.min_days then blockades[list[i].regional_key] = list[i].faction end
     end
   end
   for i = 1, #ctx.universe.known_stations do
@@ -488,6 +490,10 @@ function sb2_orbital_rules.dayStep(state, ctx, d)
       out.expired[#out.expired + 1] = e
       out.drafts[#out.drafts + 1] = _draftExpired(e, d)
     end
+  end
+  -- 1b) vyprsane cooldowny systemov (inak by tabulka rastla s kazdym systemom, kde kedy nieco bolo)
+  for key, until_day in pairs(state.cooldowns) do
+    if type(until_day) ~= "number" or until_day <= d then state.cooldowns[key] = nil end
   end
   -- 2) nedostatky (aj ked sa nic negeneruje, aby serie dni ostali presne)
   local low = _trackShortage(state, ctx)

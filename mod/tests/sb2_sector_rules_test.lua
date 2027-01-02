@@ -90,6 +90,26 @@ do
   check(one.sectors[S].owner == nil, "8: a single station never owns a sector")
 end
 
+-- 8b. commit dna je vsetko alebo nic: chyba v jednom sektore vrati aj uz zapisane sektory a zahodi udalosti
+do
+  local state, fs, universe, G = world()
+  add(universe, fs, station(G, "a", 0, 0, 0), APEX)
+  add(universe, fs, station(G, "b", 0, 0, 1), APEX)
+  add(universe, fs, station(G, "z", 5, 0, 0), FLORAN)
+  runDay(state, fs, universe, 1)
+  local before = sb2_util.deepCopy(state.sectors)
+  local bad = nil
+  for id in pairs(state.sectors) do if id ~= S and (bad == nil or id > bad) then bad = id end end
+  check(bad ~= nil and bad > S, "8b: a second sector is committed after " .. S)
+  local plain = state.sectors[bad]
+  state.sectors[bad] = setmetatable({}, { __index = plain, __newindex = function() error("boom") end })
+  local ok, err = pcall(runDay, state, fs, universe, 2)
+  check(not ok and tostring(err):find("rolled back", 1, true) ~= nil, "8b: the failing commit is reported")
+  check(state.sectors[S].owner == nil and state.sectors[S].owner_cand == before[S].owner_cand
+    and state.sectors[S].owner_cand_days == before[S].owner_cand_days and state.sectors[S].upd == before[S].upd,
+    "8b: the sector committed before the failure is rolled back")
+end
+
 -- 9. firma iba z kvadrantov
 do
   local state, fs, universe, G = world()
@@ -224,8 +244,27 @@ do
   check(sb2_sector_view.titleText("front|apex", sk) == "Apexský front", "13: sk masculine")
   check(sb2_sector_view.titleText("front|apex", cs) == "Apexská fronta", "13: cs feminine")
   check(sb2_sector_view.titleText("sphere|floran", T) == "Floran Space", "13: en")
-  expectError(function() sb2_sector_view.titleText("core|nobodies", T) end, "missing translation",
-    "13: missing adjective is an error")
+  -- chybajuce pridavne meno (frakcia z extension modu): mäkky fallback na meno frakcie, jeden warning, radio zije
+  local warns = {}
+  sb2_sector_view.on_warn = function(m) warns[#warns + 1] = m end
+  local ok1, a = pcall(sb2_sector_view.titleText, "core|nobodies", T)
+  local ok2, b = pcall(sb2_sector_view.titleText, "sphere|nobodies", T)
+  sb2_sector_view.on_warn = nil
+  check(ok1 and ok2 and a:find("nobodies", 1, true) ~= nil and b:find("nobodies", 1, true) ~= nil,
+    "13: missing adjective falls back to the faction name (" .. tostring(a) .. ")")
+  check(#warns == 1 and warns[1]:find("faction.nobodies.adj", 1, true) ~= nil, "13: one warning for the missing key")
+  local lines = sb2_sector_view.radioLines("Kessel", { t = "core|nobodies", st = 2, o = "nobodies",
+    sh = { { "nobodies", 0.7 } }, dg = 1 }, false, T)
+  check(#lines >= 1 and lines[1]:find("Kessel", 1, true) ~= nil, "13: radio lines survive an unknown faction")
+  local card = sb2_sector_view.card({ sector = { n = "Kessel", st = 2 }, owner_share = 0.6, owner_min_stations = 3,
+    stations = {}, neighbours = {}, history = {} }, T, {})
+  local text = ""
+  for _, r in ipairs(card) do text = text .. r.text .. "\n" end
+  check(text:find("60 %", 1, true) ~= nil and text:find("at least 3 stations", 1, true) ~= nil,
+    "13: no-owner line uses the configured min_stations")
+  check(sb2_sector_view.titleText("company|", T) == "Company holdings"
+    and sb2_sector_view.titleText("company|", sk) == "Majetok firmy"
+    and sb2_sector_view.titleText("company|Acme", T) == "Acme holdings", "13: company title without a name is translated")
 end
 
 -- 15. stav: strop, fail-closed
@@ -256,13 +295,14 @@ do
   end
   local universe, fs = { world_seed = "s", known_stations = {} }, sb2_faction_state.new(0, fcfg)
   for label, bad in pairs({ ["newer schema"] = { schema_version = 9, geometry = {}, sectors = {} },
-    corrupt = { schema_version = 1, geometry = "x", sectors = {} } }) do
+    corrupt = { schema_version = 2, geometry = "x", sectors = {} },
+    ["corrupt v1"] = { schema_version = 1, geometry = "x", sectors = {} } }) do
     local h, mem, saves = hostWith(bad)
     check(h:init(universe, fs, 1) == false and not h:isEnabled(), "15: " .. label .. " disables sectors")
     h.dirty = true
     h:save()
-    check(saves.n == 0 and mem[sb2_sector_state.KEY].schema_version == bad.schema_version,
-      "15: " .. label .. " is never overwritten")
+    check(mem[sb2_sector_state.KEY].schema_version == bad.schema_version
+      and type(mem[sb2_sector_state.KEY].geometry) == type(bad.geometry) and saves.n == (label == "corrupt v1" and 1 or 0), "15: " .. label .. " is never overwritten (only a v1 backup)")
   end
   local h, mem, _, logs = hostWith(nil)
   check(h:init(universe, fs, 4), "15: new state is created")
@@ -398,6 +438,39 @@ do
   print(string.format("      sector day, 200 stations / 60 sectors: %.2f ms total, worst unit %.2f ms", ms, worst * 1000))
   check(ms < 25, "19: sector day total stays far below one slice budget per frame")
   check(worst * 1000 < 4 + 2, "19: every unit fits the 4 ms slice (timer resolution)")
+end
+
+-- 20. KI-082: stav v1 s buducimi riadkami z predpovede almanachu -> migracia v2 so zalohou + oprava v init
+do
+  local G0 = sb2_sector_state.new("seed-r", cfg, names, 0).geometry
+  local v1 = { schema_version = 1, geometry = G0, migration_history = {}, sectors = {
+    sc_0_0 = { name = "Alpha", owner = "apex", owner_since = 12, owner_cand = "floran", owner_cand_days = 2,
+      title = "sphere|apex", title_since = 11, title_cand = "frontier|apex", title_cand_days = 1, loss_days = 2, upd = 12,
+      history = { { d = 4, k = "owner", from = "none", to = "apex" }, { d = 11, k = "title", from = "wild", to = "sphere|apex" },
+        { d = 12, k = "owner", from = "floran", to = "apex" } } },
+    sc_1_0 = { name = "Beta", owner = "floran", owner_since = 3, upd = 10, history = { { d = 3, k = "owner", from = "none", to = "floran" } } },
+  } }
+  local mem = { [sb2_sector_state.KEY] = sb2_util.deepCopy(v1) }
+  local logs = {}
+  local inner = { load = function(k) return sb2_util.deepCopy(mem[k]) end, save = function(k, v) mem[k] = sb2_util.deepCopy(v) end }
+  local h = sb2_sector_host.new({ inner = inner, cfg = cfg, names = names, factions = fcfg, risk_cfg = risk_cfg,
+    log = function(m) logs[#logs + 1] = m end })
+  local universe = { world_seed = "seed-r", known_stations = {} }
+  check(h:init(universe, sb2_faction_state.new(0, fcfg), 10), "20: v1 state with future rows loads")
+  local bak = mem[sb2_sector_state.KEY .. "_bak_v1"]
+  check(bak ~= nil and bak.schema_version == 1 and #bak.sectors.sc_0_0.history == 3, "20: verified v1 backup kept as stored")
+  local a, b = h.state.sectors.sc_0_0, h.state.sectors.sc_1_0
+  check(#a.history == 1 and a.history[1].d == 4, "20: history rows after the current day are removed")
+  check(a.owner_since == 10 and a.title_since == 10 and a.upd == 10, "20: future days are clamped to the current day")
+  check(a.owner_cand == nil and a.owner_cand_days == nil and a.title_cand == nil and a.title_cand_days == nil
+    and a.loss_days == nil, "20: hysteresis candidates reset")
+  check(a.owner == "apex" and a.title == "sphere|apex" and a.name == "Alpha", "20: owner, title and name are kept")
+  check(b.owner_since == 3 and b.upd == 10 and #b.history == 1, "20: sectors without future data are untouched")
+  check(h.state.schema_version == 2 and h.state.forecast_repair == nil, "20: repair runs once, marker cleared")
+  check(table.concat(logs, "\n"):find("forecast repair (KI-082): 2 future history row(s) removed", 1, true) ~= nil,
+    "20: repair is logged")
+  check(h:save() and mem[sb2_sector_state.KEY].forecast_repair == nil, "20: repaired state is saved")
+  check(sb2_sector_state.repairForecast(h.state, 10) == nil, "20: a second repair is a no-op")
 end
 
 t.finish()

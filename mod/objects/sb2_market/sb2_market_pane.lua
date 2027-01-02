@@ -55,6 +55,7 @@ require("/scripts/sb2_economy_day.lua")
 require("/scripts/sb2_almanac_panel.lua")
 require("/scripts/sb2_sector_view.lua")
 require("/scripts/sb2_sector_watch.lua")
+require("/scripts/sb2_sector_config.lua")
 require("/scripts/sb2_sector_panel.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
@@ -1212,9 +1213,17 @@ function tabSector() switchTab("sector") end
 function secSelected() if sector ~= nil then sector:select() end end
 
 -- Internal: prepinac radia sektorov v Denniku (player property; cita ho sb2_sector_watch hosta hraca)
+-- Nenastavena property = radio.enabled_default zo sb2_sectors.config (ako sb2_sector_watch hraca)
+local sector_radio_default = nil
 local function sectorRadioEnabled()
+  if sector_radio_default == nil then
+    local cok, scfg = pcall(sb2_sector_config.load)
+    sector_radio_default = not (cok and type(scfg) == "table" and scfg.radio.enabled_default == false)
+    if not cok then log("sector config not loaded, radio default on: " .. tostring(scfg)) end
+  end
   local ok, v = pcall(player.getProperty, sb2_sector_watch.ENABLED_PROPERTY)
-  return not (ok and v == false)
+  if not ok then v = nil end
+  return sb2_sector_watch.enabledFrom(v, sector_radio_default)
 end
 
 local function updateSectorRadio()

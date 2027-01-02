@@ -421,7 +421,8 @@ local function _start(self)
   -- Orbitalne udalosti (docs/orbital-events.md O0): chyba ich iba vypne (ekonomika ide dalej)
   core.ctx.orbital, self.orbital = nil, nil
   if type(self.env.make_orbital) == "function" then
-    local ook, orbital = pcall(self.env.make_orbital, function() return self.events and self.events.log or nil end)
+    local ook, orbital = pcall(self.env.make_orbital, function() return self.events and self.events.log or nil end,
+      function() return self.power end)
     if ook and orbital ~= nil then
       if orbital:init() then
         self.orbital = orbital
@@ -1003,6 +1004,8 @@ function UniverseHost:sectorMessage(name, args, caller_id)
     if okc and type(uuid) == "string" then args.uuid = uuid end
   end
   local r = h:enter(core.universe, core:day(), args)
+  -- rozrobeny den: objavenie ostane dirty a ulozi ho _persist po dni (DAY_READ_ONLY.sectorEnter)
+  if core:dayInProgress() then return r end
   if h:save() then
     sb2_storage.flush(self.env.inner)
     self.mirror_dirty = true
@@ -1345,7 +1348,11 @@ end
 -- nie je, den najprv dokonci.
 local DAY_READ_ONLY = { status = true, mirrorResync = true, eventLog = true, assaultReport = true,
   orbitalList = true,  -- iba citanie kariet
-  advanceDay = true, sectorInfo = true }  -- advanceDay overi admina, potom dokonci sam
+  advanceDay = true, sectorInfo = true,  -- advanceDay overi admina, potom dokonci sam
+  -- vstup do sektora pocas dna: iba objavenie (discovered_day/by, prazdny zaznam) a last_system; jednotky dna
+  -- sektorov tieto polia necitaju ani nepisu, zoznam sektorov dna je vopred spocitany (job.ids) a entry() je
+  -- idempotentne; ulozenie sa odlozi na koniec dna (_persist), aby sa nezapisal stav sektorov v polovici dna
+  sectorEnter = true }
 -- automaticke spravy, ktore odosielatel po { ok = false } zopakuje: nic sa nezmeni
 local DAY_BUSY = { relayHello = true, repTrade = true }
 
@@ -1632,9 +1639,15 @@ local function engineInit()
           rep_ok = sb2_power_host.repOkFrom(get_reputation),
           load_fleet_cfg = function() return sb2_load("sb2_config").load("/configs/sb2_fleet.config") end })
       end,
-      make_orbital = function(get_log)
+      make_orbital = function(get_log, get_power)
         return sb2_orbital_host.new({ inner = inner, factions = ctx.factions, log = engineLog, get_log = get_log,
           day_seconds = ctx.ecfg.tick_realtime_seconds,
+          -- tier stanice z mocnosti (tiers_known); bez mocnosti tier 1 (precursor_echo potrebuje min_tier 4)
+          tier_of = function(sid)
+            local p = get_power and get_power() or nil
+            local st = p ~= nil and p.state or nil
+            return st ~= nil and st.tiers_known and st.tiers_known[sid] or nil
+          end,
           item_exists = function(name)
             local ok2, icfg = pcall(root.itemConfig, name)
             return ok2 and icfg ~= nil

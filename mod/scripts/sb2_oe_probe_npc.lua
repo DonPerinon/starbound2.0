@@ -1,6 +1,6 @@
 -- mod/scripts/sb2_oe_probe_npc.lua
 -- Skript NPC sondy O-S6 (po /npcs/bmain.lua): interakcia zapise znacku do world property a NPC odide
--- statusom beamoutanddie (bez dropu, ako stráze sb2_presence).
+-- statusom beamoutanddie (bez dropu, ako stráze sb2_presence); sonda ho rovnako odvola cez sb2OeProbeDespawn.
 -- Used by: npcs/sb2_oe_probe_npc.npctype
 -- Performance: iba pri interakcii
 -- Lua 5.1 striktne.
@@ -21,6 +21,12 @@ function interact(args)
   world.setProperty("sb2_oe_probe_npc", { id = entity.id() })
   status.addEphemeralEffect("beamoutanddie")
   return nil
+end
+
+-- volane sondou cez world.callScriptedEntity (bez interakcie / /sb2 oe probe stop): odchod bez dropu
+function sb2OeProbeDespawn()
+  used = true
+  status.addEphemeralEffect("beamoutanddie")
 end
 
 _G["sb2_oe_probe_npc"] = { used = function() return used end }

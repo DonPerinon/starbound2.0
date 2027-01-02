@@ -30,12 +30,12 @@ local REPLY_TIMEOUT = 15  -- s; bez odpovede sa ohlasi zo zrkadla
 -- Public API (stable)
 -- env = { cfg = sectors config, names = names config, mirror_entry(key), system() -> { x, y, z }|nil,
 --   request(msg, args) -> promise, radio(payload), T(key, ...), get_property, set_property,
---   player_name() -> string|nil, log(msg, level) }
+--   player_name() -> string|nil, log(msg, level), now() -> nastenne sekundy (os.time) | nil }
 function sb2_sector_client.new(env)
   local self = setmetatable({ env = env, t = 0, acc = 0, system_key = nil, sent_key = nil, pending = nil,
     reply = nil, serial = 0, geometry = nil }, Client)
   self.watch = sb2_sector_watch.new({ cfg = env.cfg.radio, get_property = env.get_property,
-    set_property = env.set_property, clock = function() return self.t end })
+    set_property = env.set_property, clock = function() return self.t end, now = env.now })
   return self
 end
 

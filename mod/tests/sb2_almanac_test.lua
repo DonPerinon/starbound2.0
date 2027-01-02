@@ -421,4 +421,71 @@ for _, n in ipairs({ 8, 30 }) do
   t.check(alm.approxSize(reply) <= cfg.limits.reply_max_bytes, n .. " stations: reply within the limit")
 end
 
+-- 9) KI-082: predpoved s pripojenymi VSETKYMI hostitelmi nemeni zivy stav, nepise eventy ani storage.
+-- Skutocny host sektorov (hysterezia, historia, Dennik) + spioni na ostatnych hostoch a hookoch.
+do
+  local sector_host = require("sb2_sector_host")
+  local sector_config = require("sb2_sector_config")
+  local sector_rules = require("sb2_sector_rules")
+  local calls = {}
+  local function spy(name)
+    return setmetatable({}, { __index = function(_, k)
+      return function() calls[#calls + 1] = name .. "." .. tostring(k) end
+    end })
+  end
+  local function hosted(base)
+    local c = {}
+    for k, v in pairs(base) do c[k] = v end
+    for _, name in ipairs({ "bounty", "contracts", "reputation", "power", "company", "assault", "jobs", "orbital" }) do
+      c[name] = spy(name)
+    end
+    c.event_sink = function() calls[#calls + 1] = "event_sink" end
+    c.faction_events = function() calls[#calls + 1] = "faction_events"; return nil end
+    c.add_hook_event = function() calls[#calls + 1] = "add_hook_event" end
+    return c
+  end
+  local u, f = galaxy(8, 12)
+  local mem, saves, appended = {}, 0, 0
+  local inner = { load = function(k) return util.deepCopy(mem[k]) end,
+    save = function(k, v) saves = saves + 1; mem[k] = util.deepCopy(v) end }
+  local L = { isEnabled = function() return true end, cause = function() return nil end,
+    append = function() appended = appended + 1; return appended end, note = function() end,
+    disable = function() end }
+  local sec = sector_host.new({ inner = inner, cfg = sector_config.load(), names = sector_config.loadNames(),
+    factions = ctx.factions, risk_cfg = sector_rules.riskConfig(ctx.escort_cfg), log = function() end,
+    get_log = function() return L end })
+  t.check(sec:init(u, f, 12), "9: real sector host starts")
+  sec:save()
+  -- skutocne dni pripravia hysterezne kandidaty (inak by predpoved nemala co posunut)
+  local hctx = hosted(ctx)
+  hctx.sectors = sec
+  for d = 13, 16 do ed.universeDay(u, f, d, hctx) end
+  sec:save()
+  calls, saves, appended = {}, 0, 0
+  local su, sf, ssec = dump(u), dump(f), dump(sec.state)
+  alm.run(u, f, hctx, cfg)
+  sec:save()
+  t.check(#calls == 0, "9: the forecast calls no host hook (" .. table.concat(calls, ", ") .. ")")
+  t.check(dump(u) == su and dump(f) == sf, "9: live universe and faction state unchanged")
+  t.check(dump(sec.state) == ssec, "9: live sector state (hysteresis, history) unchanged")
+  t.check(saves == 0 and appended == 0, "9: no storage write and no Deník event (" .. saves .. " saves, "
+    .. appended .. " events)")
+  -- druha poistka: universeDay s ctx.forecast preskoci hooky, aj keby ich tien neodstrihol
+  local raw = hosted(ctx)
+  raw.sectors = sec
+  raw.forecast = { uncertain = {}, explain = {} }
+  calls = {}
+  local uc, fc2 = util.deepCopy(u), util.deepCopy(f)
+  ed.universeDay(uc, fc2, 17, raw)
+  sec:save()
+  t.check(#calls == 0 and dump(sec.state) == ssec and saves == 0 and appended == 0,
+    "9: universeDay with ctx.forecast skips every host hook (" .. table.concat(calls, ", ") .. ")")
+  for _, name in ipairs({ "bounty", "contracts", "reputation", "power", "company", "assault", "jobs", "sectors",
+    "orbital", "event_sink", "faction_events", "add_hook_event" }) do
+    local found = false
+    for _, x in ipairs(alm.SHADOW_STRIPPED or {}) do found = found or x == name end
+    t.check(found, "9: shadow ctx strips " .. name)
+  end
+end
+
 t.finish()

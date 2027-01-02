@@ -166,17 +166,41 @@ local function acceptSectors(entries)
   if type(sg) ~= "table" then return end
   local G = { v = sg.v, seed = sg.s, cell = sg.c, margin = sg.mg, culture_scale = sg.cs }
   if not sb2_sectors.validGeometry(G) then return end
+  -- cache system -> sektor a generovane meno plati iba pre tu istu zamknutu geometriu
+  local old = ui.sector_geometry_key
+  ui.sector_geometry_key = tostring(G.v) .. "|" .. tostring(G.seed) .. "|" .. tostring(G.cell) .. "|" .. tostring(G.margin)
+    .. "|" .. tostring(G.culture_scale)
+  if old ~= ui.sector_geometry_key then ui.sector_key_cache = {} end
   ui.sector_geometry, ui.sectors = G, entries
+end
+
+-- Internal: sektor a generovane meno systemu (Voronoi + generator mien) raz na system_key, nie pri kazdom tooltipe
+local function sectorOfSystem(system_key)
+  local cache = ui.sector_key_cache or {}
+  ui.sector_key_cache = cache
+  local hit = cache[system_key]
+  if hit ~= nil then return hit.id, hit end
+  local id = sb2_sectors.sectorOfKey(ui.sector_geometry, system_key)
+  hit = { id = id }
+  if sb2_util.count(cache) >= 512 then cache = {}; ui.sector_key_cache = cache end
+  cache[system_key] = hit
+  return id, hit
 end
 
 local function sectorRow(system_key)
   if ui.sectors == nil then return nil end
-  local id = sb2_sectors.sectorOfKey(ui.sector_geometry, system_key)
+  local id, hit = sectorOfSystem(system_key)
   if id == nil then return nil end
   local ok, text = pcall(function()
-    ui.sector_names = ui.sector_names or sb2_sector_config.loadNames()
     local row = ui.sectors["sc/" .. id]
-    local name = row and row.n or sb2_sectors.displayName(nil, ui.sector_geometry, ui.sector_names, id)
+    local name = row and row.n
+    if name == nil then
+      if hit.name == nil then
+        ui.sector_names = ui.sector_names or sb2_sector_config.loadNames()
+        hit.name = sb2_sectors.displayName(nil, ui.sector_geometry, ui.sector_names, id)
+      end
+      name = hit.name
+    end
     return sb2_sector_view.tooltipLine(name, row, sb2_i18n.t)
   end)
   if not ok then

@@ -280,6 +280,8 @@ local function setupSectors()
     end,
     get_property = function(key) local v = player.getProperty(key); return v end,
     set_property = function(key, value) player.setProperty(key, value) end,
+    -- pamat radia v nastennom case (prezije restart hry); bez os.time iba cas relacie
+    now = (type(os) == "table" and type(os.time) == "function") and function() return os.time() end or nil,
     player_name = function()
       local ok, name = pcall(function() return world.entityName(player.id()) end)
       return ok and name or nil

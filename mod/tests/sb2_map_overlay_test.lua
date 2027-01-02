@@ -174,6 +174,37 @@ closestSystemInRange = function() error("boom") end
 t.check(createTooltip({ 0, 0 }) == e.tip and logged("system tooltip failed") == 1,
   "system tooltip: an error keeps the vanilla tooltip")
 
+-- tooltip hviezdy so sektormi: sektor a generovane meno systemu sa pocitaju raz na system_key
+do
+  local sectors = require("sb2_sectors")
+  local scfg = require("sb2_sector_config").load()
+  local G = sectors.newGeometry("overlay", scfg.geometry)
+  local sec_replies = {
+    [proto.MSG.mirror] = replies[proto.MSG.mirror],
+    [proto.MSG.mirrorKeys] = function(args)
+      if args.prefixes[1] == "s/" then
+        return { ok = true, economy_day = 3, entries = { ["s/demo_apex_hub"] = { d = 3, p = { ore = 0.2 } },
+          m = { sg = { v = G.v, s = G.seed, c = G.cell, mg = G.margin, cs = G.culture_scale } } } }
+      end
+      return { ok = true, seq = seq, entries = {} }
+    end,
+  }
+  local es = open({ replies = sec_replies })
+  es.frame(3)
+  es.child = ".consoleScreenCanvas"
+  es.hover, es.tip = { location = { 1, 1, 1 } }, starTip()
+  local real, calls = sectors.sectorOfKey, 0
+  sectors.sectorOfKey = function(...) calls = calls + 1; return real(...) end
+  local first = createTooltip({ 0, 0 })
+  createTooltip({ 0, 0 }); createTooltip({ 0, 0 })
+  sectors.sectorOfKey = real
+  local rows = {}
+  for k, v in pairs(first) do if k:find("sb2_row", 1, true) == 1 then rows[#rows + 1] = v.value end end
+  local name = sectors.displayName(nil, G, require("sb2_sector_config").loadNames(), real(G, "system_1_1_1"))
+  t.check(table.concat(rows, " | "):find(name, 1, true) ~= nil, "system tooltip: sector line with the generated name")
+  t.check(calls == 1, "system tooltip: sector of a system is computed once per system key (" .. calls .. " calls)")
+end
+
 -- 2) F14: vrstvy v engine, ziadne drawRect, transform iba pri pohybe
 e = open({ f14 = true, replies = replies })
 e.frame(2)

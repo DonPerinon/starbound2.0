@@ -139,6 +139,11 @@ t.check(st.events[w.id].content.nodes_left == rules.decayNodes(before, 0.34), "o
 res = rules.dayStep(st, rctx(u, f, sure), 14)
 t.check(st.events[w.id].state == "expired" and res.drafts[1].t == "orbital.expired" and st.cooldowns[w.system_key] == 17,
   "expires at due day, cooldown set")
+local pruned = util.deepCopy(st)
+rules.dayStep(pruned, rctx(u, f, sure), 16)
+t.check(pruned.cooldowns[w.system_key] == 17, "cooldown kept while it still blocks")
+rules.dayStep(pruned, rctx(u, f, sure), 17)
+t.check(pruned.cooldowns[w.system_key] == nil, "expired cooldown is pruned from the state")
 
 -- 6) stropy
 local many = util.deepCopy(cfg)
@@ -201,6 +206,28 @@ t.check(outpost ~= nil and outpost.cause.t == "shortage" and outpost.cause.categ
   "outpost SOS after 2 days of shortage")
 t.check(#state.ids(st, function(e) return e.kind == "wreck_battle" end) == 1, "one open battlefield per war")
 
+-- 8b) SOS posadky z blokady: blokada nesie started_day (sb2_faction_rules), nie day
+do
+  local blk = util.deepCopy(cfg)
+  for name, k in pairs(blk.kinds) do k.enabled = name == "rescue_outpost" end
+  blk.kinds.rescue_outpost.p_per_day = 1
+  local ub, fb = world("blk")
+  local recA = ub.known_stations[1]
+  local keyA = recA.system_key or require("sb2_station").systemKey(recA.world_coords)
+  fs.addEvent(fb, { type = "blockade", faction = "floran", target_station = "A", regional_key = keyA,
+    started_day = 10, expires_day = 20 })
+  local sb = state.new()
+  local function outpostOf()
+    for _, e in pairs(sb.events) do if e.kind == "rescue_outpost" then return e end end
+  end
+  rules.dayStep(sb, rctx(ub, fb, blk), 11)
+  t.check(outpostOf() == nil, "8b: blockade SOS waits for min_days")
+  rules.dayStep(sb, rctx(ub, fb, blk), 12)
+  local e = outpostOf()
+  t.check(e ~= nil and e.station_id == "A" and e.cause.t == "blockade" and e.cause.f == "floran",
+    "8b: blockade of 2 days spawns the station crew SOS (started_day)")
+end
+
 -- 9) karta a text
 local card = rules.card(outpost, cfg, outpost.created_clock)
 t.check(card.survivors == card.survivors_total and card.survivors_later <= card.survivors and card.due_in == 2 * DAY,
@@ -258,6 +285,31 @@ local function newOHost(files, c)
 end
 local h, hi = newOHost()
 t.check(h:init() == true and h:autoSpawn() == false and hi.files[state.KEY] == nil, "host starts, nothing written yet")
+-- precursor_echo (min_tier 4): host dostane tier systemu z mocnosti (tier_of), inak nikdy nevznikne
+do
+  local pc = util.deepCopy(raw)
+  pc.auto_spawn = true
+  for name, k in pairs(pc.kinds) do k.enabled = name == "anomaly" end
+  pc.kinds.anomaly.p_base = 1
+  for name, sub in pairs(pc.kinds.anomaly.subtypes) do
+    if name ~= "precursor_echo" then sub.min_tier = 6 end
+  end
+  local function precursors(tier_of)
+    local i = inner()
+    local hp = ohost.new({ inner = i, log = log, factions = ctx.factions, day_seconds = DAY, cfg = pc, tier_of = tier_of })
+    hp:init()
+    local up, fp = world("precursor")
+    hp:dayStep(12, up, fp, {})
+    local n, tier = 0, nil
+    for _, e in pairs(hp.state.events) do
+      if e.subtype == "precursor_echo" then n, tier = n + 1, e.tier end
+    end
+    return n, tier
+  end
+  t.check(precursors(nil) == 0, "precursor_echo: no station tier, no precursor anomaly")
+  local n, tier = precursors(function(sid) if sid == "A" then return 5 end end)
+  t.check(n >= 1 and tier == 5, "precursor_echo spawns in a system with a known tier 5 station (tier_of)")
+end
 local bad, bi = newOHost({ [state.KEY] = { schema_version = 7 } })
 t.check(bad:init() == false and bad:isEnabled() == false and bi.files[state.KEY].schema_version == 7,
   "unknown schema: disabled, stored state untouched")
@@ -280,6 +332,14 @@ t.check(h:flushEvents() == 2 and elog.records[1].t == "orbital.wreck" and elog.r
 t.check(h:save() == true and hi.files[state.KEY].seq == 2, "state saved")
 local mirror = h:mirrorEntries(11 * DAY)
 t.check(mirror["oe/oe_1"] ~= nil and mirror["oe/oe_1"].k == "wc" and mirror["oe/oe_2"].k == "an", "mirror rows")
+local later = h:mirrorEntries(11 * DAY + 900)
+local same_rows = true
+for k, v in pairs(mirror) do
+  for f, x in pairs(v) do if later[k][f] ~= x then same_rows = false end end
+end
+t.check(same_rows, "mirror rows carry absolute times and do not change with the clock (no re-send every publish)")
+t.check(mirror["oe/oe_1"].due == math.floor(h.state.events.oe_1.due_clock) and mirror["oe/oe_1"].due > 11 * DAY,
+  "mirror due is the absolute universe clock of the deadline")
 for k, v in pairs(mirror) do
   local bytes = storage.estimateJsonSize(v)
   t.check(bytes <= ohost.MIRROR_MAX_BYTES, k .. " mirror row " .. bytes .. " B")
@@ -322,15 +382,26 @@ local function fakeWorld(o)
   e.send = function(_, name, payload) e.sent[#e.sent + 1] = { name, payload } end
   e.players = function() return { 7 } end
   e.unique_id = function() return "uuid-1" end
-  e.position = function() return { 100, 100 } end
+  e.position = function() return { o.x or 100, 100 } end
   e.world_id = function() return o.world or "InstanceWorld:merchantastroship:abc:-" end
   e.dungeon = function(x) if x > 110 then return 65535 end return 3 end
   e.gravity = function() return e.g end
   e.breathable = function() return e.air end
-  e.set_gravity = function(_, g) e.g = g end
-  e.set_breathable = function(_, b) e.air = b end
+  -- nil = prepis dungeonu zruseny (navrat k povodnej hodnote sveta); o.no_maybe = engine nil odmietne
+  e.set_gravity = function(_, g)
+    if g == nil and o.no_maybe then error("bad argument: nil") end
+    e.g_override = g
+    e.g = g == nil and 80 or g
+  end
+  e.set_breathable = function(_, b)
+    if b == nil and o.no_maybe then error("bad argument: nil") end
+    e.air_override = b
+    if b == nil then e.air = true else e.air = b end
+  end
   e.protected = function() return o.protected ~= false end
   e.spawn_item = function() e.alive[50] = true; return 50 end
+  e.take_item = function(id) e.alive[id] = nil; e.taken = (e.taken or 0) + 1 end
+  e.despawn_npc = function(id) e.alive[id] = nil; e.despawned = (e.despawned or 0) + 1 end
   e.entity_exists = function(id) return e.alive[id] == true end
   e.item_exists = function() return true end
   e.item_type = function(n) return n == "beamaxe" and "beamminingtool" or "object" end
@@ -358,6 +429,15 @@ t.check(has(run(e, "env"), "started") and line(e, "[SB2_OE_PROBE] O-S2 PASS"), "
 e = fakeWorld()
 run(e, "air")
 t.check(line(e, "O-S1 PASS") and e.air == true and e.g == 80, "O-S1 passes and restores air and gravity")
+t.check(e.air_override == nil and e.g_override == nil and line(e, "restore air=cleared gravity=cleared"),
+  "O-S1 clears the dungeon overrides instead of pinning the read values")
+e = fakeWorld({ no_maybe = true })
+run(e, "air")
+t.check(line(e, "O-S1 PASS") and e.air_override == true and e.g_override == 80 and line(e, "restore air=pinned"),
+  "O-S1 falls back to the read values when the engine refuses nil")
+e = fakeWorld({ x = 200 })
+run(e, "air")
+t.check(line(e, "O-S1 SKIP no real dungeon") and e.air_override == nil, "O-S1 refuses a meta dungeon id")
 e = fakeWorld({ world = "CelestialWorld:1:2:3:4" })
 run(e, "air")
 t.check(line(e, "O-S1 SKIP") and e.air == true, "O-S1 refuses a persistent world")
@@ -367,10 +447,11 @@ probe.start(e, { probe = "air", player = "uuid-1" }, T)
 probe.update(1); probe.update(1)
 t.check(e.air == false and has(probe.start(e, { probe = "env", player = "uuid-1" }, T), "still running"), "busy while running")
 probe.abort("test")
-t.check(e.air == true and not probe.active(), "abort restores the air")
+t.check(e.air == true and e.air_override == nil and not probe.active(), "abort restores the air")
 e = fakeWorld()
 run(e, "items")
-t.check(line(e, "O-S3 PASS"), "O-S3 item in a protected dungeon")
+t.check(line(e, "O-S3 PASS") and e.taken == 1 and not e.alive[50] and line(e, "drop removed"),
+  "O-S3 item in a protected dungeon, the probe drop is removed")
 e = fakeWorld({ protected = false })
 run(e, "items")
 t.check(line(e, "O-S3 INFO"), "O-S3 unprotected = INFO")
@@ -385,7 +466,13 @@ run(e, "npc", 40, function(i) if i == 3 then e.props[probe.NPC_PROPERTY] = { id 
 t.check(line(e, "O-S6 PASS"), "O-S6 interaction and clean removal")
 e = fakeWorld()
 run(e, "npc", 100)
-t.check(line(e, "O-S6 INFO nobody interacted"), "O-S6 no interaction")
+t.check(line(e, "O-S6 INFO nobody interacted") and e.despawned == 1 and not e.alive[60], "O-S6 no interaction: npc sent away")
+e = fakeWorld()
+probe._reset()
+probe.start(e, { probe = "npc", player = "uuid-1" }, T)
+probe.update(1); probe.update(1)
+probe.abort("stop")
+t.check(e.despawned == 1 and not e.alive[60] and not probe.active(), "O-S6 stop sends the probe npc away")
 e = fakeWorld()
 run(e, "evac")
 t.check(e.sent[#e.sent][1] == probe.EVAC_MESSAGE, "O-S5 sends sb2.oe.evac")

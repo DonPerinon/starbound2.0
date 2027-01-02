@@ -251,11 +251,17 @@ do
   local function list() return ho:list(uo, fo, 1, { giver = "terminal", station_id = "b" }) end
   local r = list()
   t.check(r.ok and #r.cards == 0 and #r.unavailable == 0, "empty orbital list is fine")
-  cards_now = { { id = "oe_0001", kind = "rescue_convoy", system_key = "0:0:0", station_id = "b", cause = "fuel_shortage",
+  cards_now = { { id = "oe_0001", kind = "rescue_convoy", system_key = "system_0_0_0", station_id = "b", cause = "fuel_shortage",
     due_in = 600, survivors = 5, survivors_later = 3 }, { id = "oe_0002", kind = "anomaly", subtype = "ion_storm",
-    system_key = "1:1:0", cause = "anomaly", due_in = 900 } }
+    system_key = "system_0_0_0", cause = "anomaly", due_in = 900 } }
   r = list()
   t.check(#r.cards == 2 and r.cards[1].src == "orbital" and envelope.check(r.cards[2]), "orbital cards on the board")
+  local raw_keys = false
+  for _, c in ipairs(r.cards) do
+    if tostring(c.station_name):find("system_", 1, true) then raw_keys = true end
+    for _, a in ipairs(c.why and c.why.args or {}) do if tostring(a):find("system_", 1, true) then raw_keys = true end end
+  end
+  t.check(not raw_keys and r.cards[2].station_name == "b", "orbital cards name the station / system, not system_x_y_z")
   local onames = { cause = function(v) return v end }
   t.check(panel_m.line(i18n.t, onames, r.cards[1].unattended[1]):find("5") ~= nil, "survivors shown")
   on = false

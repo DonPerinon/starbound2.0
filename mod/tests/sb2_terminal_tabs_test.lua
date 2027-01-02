@@ -54,6 +54,10 @@ t.check(#imp == 2 and imp[1].item == "titaniumore" and imp[1].pct_text == "-12 %
 local function rec(n, d, ty, s, p, c) return { n = n, d = d, t = ty, s = s, p = p, c = c } end
 t.check(ev.group("faction.blockade_start") == "factions" and ev.group("trade.day_summary") == "convoys"
   and ev.group("station.registered") == "market" and ev.group("zzz.x") == "other", "eventlog: groups")
+t.check(ev.group("sector.owner_changed") == "sector" and ev.group("orbital.sos") == "orbital"
+  and ev.visible({ t = "sector.title_changed" }, "factions", false) and ev.visible({ t = "orbital.wreck" }, "bounty", false)
+  and not ev.visible({ t = "orbital.wreck" }, "market", false) and not ev.visible({ t = "sector.discovered" }, "bounty", false),
+  "eventlog: sector events filter under factions, orbital events under bounty")
 t.check(not ev.visible(rec(1, 1, "convoy.delayed", 2), "all", false) and ev.visible(rec(1, 1, "convoy.delayed", 2), "all", true),
   "eventlog: convoy records hidden by default, one toggle shows them")
 t.check(ev.visible(rec(1, 1, "faction.peace", 3), "factions", false) and not ev.visible(rec(1, 1, "faction.peace", 3), "bounty", false),
@@ -175,7 +179,7 @@ for _, m in ipairs({ "sb2_util", "sb2_config", "sb2_market_view", "sb2_i18n", "s
   "sb2_contract_panel", "sb2_job_panel",
   "sb2_price_graph_panel", "sb2_chains", "sb2_power_view", "sb2_power_panel",
   "sb2_storage", "sb2_migrations", "sb2_station", "sb2_pricing", "sb2_market_state", "sb2_trade_flow", "sb2_economy_day",
-  "sb2_almanac_panel", "sb2_budget", "sb2_sectors", "sb2_sector_view", "sb2_sector_watch", "sb2_sector_panel" }) do
+  "sb2_almanac_panel", "sb2_budget", "sb2_sectors", "sb2_sector_view", "sb2_sector_watch", "sb2_sector_config", "sb2_sector_panel" }) do
   require(m)
   package.loaded["/scripts/" .. m .. ".lua"] = true
 end
