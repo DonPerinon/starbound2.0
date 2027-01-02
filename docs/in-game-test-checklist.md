@@ -587,6 +587,22 @@ aspoň jeden navštívený terminál `sb2_market` (známa stanica). Sondy S1, S3
 
 **Pošli:** „hotovo“ a poznámky z krokov 3 a 7 (riadky si prečítam z logu).
 
+## 29. Skupiny komodít: hromadný predaj mimo 134 komodít [save] (10 min)
+
+Predpoklad: planéta so stanicou (terminál) a obchodníkom.
+
+1. Terminál, záložka Trh, filter „všetko“. Po najbližšom ekonomickom dni (alebo „Další den“) **má byť** 9 nových
+   riadkov s ikonou: Plodiny a suroviny, Hotová jídla, Materiály, Součástky... (názvy v jazyku terminálu).
+2. `/spawnitem applemash 500` a `/spawnitem fubrain 500`, predaj oboje obchodníkovi naraz. V logu
+   `[SB2_TRADE] report ... sb2grp_crop ...` a `sb2grp_material`, agent `pressure` klesne.
+3. Terminál → Obnoviť: riadky oboch skupín sú lacnejšie, dôvod „Hráčský tlak“.
+4. Znova otvor obchodníka, ktorý predáva jedlo alebo materiál (napr. foodmerchant, automat): cena takej veci je
+   nižšia a tooltip má riadok „Cena skupiny: …“.
+5. `/spawnitem densiniumbar 101`, predaj 100 ks, znova otvor obchodníka a daj do predaja 1 ks: výkupná suma je
+   nižšia ako cena FU (840) × 20 % = 168.
+
+**Pošli:** screenshot záložky Trh a tooltipu z kroku 4.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám

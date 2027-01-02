@@ -26,6 +26,7 @@ local sb2_market_state = sb2_load("sb2_market_state")
 local sb2_economy_day = sb2_load("sb2_economy_day")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
 local sb2_trade_report = sb2_load("sb2_trade_report")
+local sb2_commodity_groups = sb2_load("sb2_commodity_groups")
 
 local sb2_station_agent = {}
 
@@ -64,6 +65,7 @@ function sb2_station_agent.newStationState(env, day)
     if type(base) ~= "number" or base <= 0 then base = env.hcfg.agent_default_base_price end
     sb2_market_state.ensureItem(state, name, base, params)
   end
+  sb2_commodity_groups.ensureEntries(sb2_commodity_groups.data(), state, ctx.tags, ctx.ecfg)
   sb2_market_state.recomputeAll(state, ctx.ecfg)
   sb2_market_state.recordHistory(state)
   return state
@@ -84,7 +86,7 @@ function sb2_station_agent.ensureTracked(env, state)
       added = added + 1
     end
   end
-  return added
+  return added + sb2_commodity_groups.ensureEntries(sb2_commodity_groups.data(), state, ctx.tags, ctx.ecfg)
 end
 
 -- Public API (stable)
@@ -154,7 +156,7 @@ local function _reportRep(env, report, res)
   local lines = {}
   for i = 1, #res.lines do
     local l, src = res.lines[i], report.lines[i]
-    if l.applied > 0 then
+    if l.applied > 0 and sb2_commodity_groups.groupOfEntry(l.item) == nil then
       lines[#lines + 1] = { item = l.item, total = math.floor(src.total * l.applied / src.count) }
     end
   end

@@ -707,6 +707,7 @@ Detailný checklist sa udržiava v `docs/COMPATIBILITY_TESTING.md` (vytvorí sa 
 
 ## Status
 
+- **Skupiny komodít (2027-01-02)**: popri 134 jednotlivo sledovaných položkách má trh 9 záznamov skupín (`sb2grp_*`), cez ktoré sa hýbe cena ďalších 861 položiek FU/vanilly (hromadný predaj automatizácie a fariem). Návrh, pravidlá a obmedzenia: `docs/commodities.md` 6. Bez zmeny schémy savu.
 - **Verzia**: v1 draft
 - **Dátum**: 2026-05-24, čiastočná revízia 2026-12-12 (2.1, 2.3, 4.1, 4.2, 6.2, 6.3, 10)
 - **Fáza systému**: Implementácia jadra (2026-09-25): sekcie 3, 4.1, 4.3, 4.4, 5.4 (dáta), 6.1–6.4, 8.1–8.2 sú v `mod/scripts/` s testami v `mod/tests/`. M5 groundwork (2026-12-12, `6d1a35c`): hodiny 2.1 (`sb2_economy_clock`, `playedStep`), rozdelený krok stanice, schema 2 universe a sekciovaný backend 4.2, rozliatie 6.2/6.3 – čisté moduly s testami; engine host glue (player script hosta, agent stanice) ešte nie je. Sekcie 5.1, 5.3, 6.5, 9.2 čakajú na Q3 a voľbu P-variantu (`docs/m4-decision-options.md`).

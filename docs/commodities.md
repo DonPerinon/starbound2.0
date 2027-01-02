@@ -56,3 +56,29 @@ Dôsledky:
 1. `sb2_trade_flow._itemsFor` berie prvé `items_per_convoy` (3) mená kategórie v abecednom poradí; s veľkým zoznamom by konvoje stále vozili tie isté 3 itemy (napr. ore: `aegisaltore`, `coalore`, `corefragment`). Treba rotáciu alebo `export_items`; mimo tohto PR. Testy trade_flow preto používajú fixture s pôvodnými 3 itemmi.
 2. `sb2_trade_stall` predáva `corefragment`, ktorý v dátach FU/vanilla neexistuje (správne je `corefragmentore`, "Core Fragment"). Položka `corefragment` ostáva v configu ako `legacy_unverified`, aby testy a stánok fungovali; `corefragmentore` je pridaný popri nej.
 3. Item bez tagu v FU (väčšina) sa sleduje iba cez `item_overrides`, nie cez `tracked_fu_tags`.
+
+## 6. Skupiny komodít (dlhý chvost)
+
+Stav: 2027-01-02, testy `mod/tests/sb2_commodity_groups_test.lua`, v hre neoverené.
+
+Jednotlivé sledovanie všetkého je drahé (meranie, Lua 5.1: 995 položiek = denný krok 24 ms a market stav 479 KB na stanicu; 143 položiek = 2,7 ms a 70 KB; 134 položiek = 2,3 ms a 66 KB). Preto má stanica popri 134 komoditách **jeden trhový záznam na skupinu** (`sb2grp_<skupina>`).
+
+| Skupina | Kategória ekonomiky | Baseline | Členov | Obsah |
+|---|---|---|---|---|
+| ore | ore | 300 | 19 | ostatné rudy |
+| metal | refined_metal | 200 | 13 | ostatné ingoty a zliatiny |
+| material | crafting_material | 400 | 148 | remeselné a spracované materiály, obchodný tovar |
+| component | advanced_component | 60 | 32 | súčiastky od 250 px, upgrade moduly |
+| crop | food | 800 | 196 | plodiny, suroviny, polotovary varenia |
+| meal | food | 300 | 279 | hotové jedlá |
+| drink | food | 200 | 112 | nápoje |
+| medicine | medicine | 100 | 49 | zdravotnícke veci |
+| fuel | fuel | 150 | 13 | ostatné palivá |
+
+- **Členstvo** generuje `tools/gen_commodity_groups.py` z asset poľa `category` (pravidlá a výnimky v `tools/commodity_groups_rules.json`) do `mod/configs/sb2_commodity_groups.config`; po update FU `--check` / prepísať. Jednotlivo sledovaná položka do skupiny nikdy nepatrí.
+- **Cena**: záznam skupiny je bežná trhová položka (dostupnosť kategórie, blokády, hráčsky tlak, história, graf). Obchodník násobí cenu člena pomerom `final/base` skupiny orezaným na 0,6–1,6; v tooltipe je riadok „Cena skupiny: …“.
+- **Predaj hráča**: nesledované predmety jednej skupiny sa v TradeReporte spoja do jedného riadka; jednotky = hodnota v cenách FU / referenčná cena skupiny (medián cien členov), takže platia bežné stropy (1000 na riadok, 2000 na hráča a deň). Do reputácie sa skupiny nezapočítavajú (ako doteraz).
+- **Obmedzenie výkupnej ceny**: engine (F1) berie `sellPrices` ako celé číslo za kus. Pre členov skupín sa zapíše iba vtedy, keď sa zaokrúhlením líši od presnej ceny najviac o 10 %, teda pri výkupe 20 % typicky od ceny FU ~25 px. Lacnejšie veci (veľa plodín za 5–10 px) predávaš za cenu FU, ale ich predaj skupinu stále tlačí dole a nákup u obchodníka je drahší či lacnejší. Riešenie je engine zmena (desatinné `sellPrices`, zaokrúhliť až celý stoh), mimo tohto PR.
+- **Mimo**: kvapaliny ako itemy (okrem sledovaných majú cenu 0), bloky a stavebné materiály (cena 0), zbrane, brnenie, mech diely, fosílie, artefakty, gény, semená (objekty), itemy z iných modov (Arcana, Elithian).
+- **Save**: bez zmeny schémy; uložené trhy dostanú záznamy skupín pri najbližšej dodávke (`ensureTracked`).
+

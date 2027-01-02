@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-25, 28 + quick test) from starbound.log.
+"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-25, 28, 29 + quick test) from starbound.log.
 
 Used by `python tools/local_dev.py results`. Pure functions, no game needed; tested by
 tools/test_checklist_results.py on small fixture logs.
@@ -287,6 +287,13 @@ BLOCKS = [
               r"\[Error\] \[SB2_ORBITAL\]"],
      "info": [r"\[SB2_OE_PROBE\] O-S\d (INFO|SKIP)", r"\[SB2_ORBITAL\] (running|warning|auto spawn)"],
      "manual": "breath bar and floating in O-S1, research count in S.A.I.L., cards in /sb2 oe list"},
+    {"id": "29", "title": "Commodity groups: bulk selling outside the tracked list", "judge": "partial",
+     "ran": [r"\[SB2_TRADE\] report .*sb2grp_"],
+     "pass": [{"re": r"\[SB2_TRADE\] report \S+ sell .*x sb2grp_", "what": "sell report with a commodity group line"},
+              {"re": r"\[SB2_TRADE\] trade \S+ applied: sb2grp_", "what": "trade applied to a group entry"}],
+     "fail": [r"commodity groups invalid", r"\[SB2_TRADE\] .*unknown_item.*sb2grp_"],
+     "info": [r"\[SB2_TRADE\] .*sb2grp_"],
+     "manual": "group rows in the Market tab, tooltip line 'Group price', lower sell price of a pricey member"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 
