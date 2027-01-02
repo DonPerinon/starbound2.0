@@ -148,7 +148,7 @@ local function renderFleet()
   local s = shipById(sel_ship)
   if s == nil then sel_ship = nil end
   widget.setText("detailLabel", s and sb2_fleet_view.shipDetail(T, s) or (#model.ships == 0 and T("console.fleet.empty")
-    or T("console.fleet.hint")))
+    or sb2_fleet_view.shortageText(T, model) or T("console.fleet.hint")))
   for _, b in ipairs({ "btnRepair", "btnCrew", "btnReserve", "btnSell" }) do widget.setButtonEnabled(b, s ~= nil and model.member) end
   widget.setText("btnReserve", T(s and s.status == "reserve" and "console.btn.activate" or "console.btn.reserve"))
   widget.setText("offLabel", model.officer_ok and T("console.officer.header") or T("console.officer.no_station"))
@@ -199,7 +199,8 @@ local function renderOrders()
   for _, s in ipairs(model.ships) do
     if s.status ~= "reserve" and s.status ~= "building" then
       picks[#picks + 1] = { id = s.id, mark = order.ships[s.id] and "^green;x^reset;" or "", name = s.name,
-        cond = s.order_type and T("fleet.order." .. s.order_type) or (s.condition .. " %") }
+        cond = (s.unpaid_days or 0) > 0 and ("^red;" .. T("fleet.state.unpaid") .. "^reset;")
+          or s.order_type and T("fleet.order." .. s.order_type) or (s.condition .. " %") }
     end
   end
   fillList("picks", "picks.list", picks, function(base, r)

@@ -427,10 +427,22 @@ local function _mods(self, order, universe, fs)
   return mods
 end
 
+-- Internal: zaplatene lode zo zoznamu id (nezaplatene nepracuju, 9.4.1)
+local function _paidShips(self, ids)
+  local out = {}
+  for _, s in ipairs(_ships(self, ids)) do
+    if sb2_fleet_orders.isPaid(s) then out[#out + 1] = s end
+  end
+  return out
+end
+
+-- Internal: rozkaz ma dnes aspon jednu pracujucu lod potrebneho druhu
+local function _canWork(self, o) return sb2_fleet_orders.canWork(self.cfg, o.type, _ships(self, o.ships)) end
+
 -- Public API (stable): sance rozkazu pre dnesny stav galaxie; vrati odds, zdroje, riadky sily
 function Host:odds(order, universe, fs, day)
   local sources, forced = self:sources(order, universe, fs, day)
-  local ships = _ships(self, order.ships)
+  local ships = _paidShips(self, order.ships)
   local s_fleet, rows, m = sb2_fleet_orders.fleetStrength(self.cfg, ships, order.type, _mods(self, order, universe, fs))
   local odds = sb2_fleet_orders.odds(self.cfg, sources, s_fleet, forced)
   return odds, sources, rows, m
@@ -501,7 +513,7 @@ local function _effects(self, o, res, day, universe, fs, known, deltas, acc)
     end
   elseif o.type == "haul" and held then
     local freighters = 0
-    for _, s in ipairs(_ships(self, o.ships)) do
+    for _, s in ipairs(_paidShips(self, o.ships)) do
       if self.cfg.types[s.type] and self.cfg.types[s.type].cargo then freighters = freighters + 1 end
     end
     local mag = math.min(e.haul_magnitude_cap, e.haul_magnitude * freighters)
@@ -571,6 +583,13 @@ end
 
 -- Internal: vyhodnotenie jedneho aktivneho rozkazu v den `day`
 local function _resolve(self, co, o, day, universe, fs, known, deltas, acc, salt)
+  if not _canWork(self, o) then
+    -- nezaplatene posadky nepracuju: ziadny hod, ucinok, skoda ani skusenost; kalendar rozkazu bezi dalej
+    o.last_day, o.guard_streak = day, 0
+    _report(self, day, "fleet.report.on_hold", { _orderKey(o.type), o.label or "" }, 1, o.id)
+    _log(self, "day " .. day .. ": order " .. o.id .. " " .. o.type .. " on hold, no paid ship to carry it out")
+    return nil
+  end
   local odds, sources = self:odds(o, universe, fs, day)
   local res, contact = sb2_fleet_orders.roll(self.cfg, universe.world_seed or "sb2", o.id, day, odds, salt)
   local losses = self.state.losses
@@ -579,7 +598,7 @@ local function _resolve(self, co, o, day, universe, fs, known, deltas, acc, salt
   local cap = self.cfg.orders.max_ship_losses_per_day
   local capped = false
   if res == "lost" and losses.n >= cap then res, capped = "damaged", true end
-  local ships = _ships(self, o.ships)
+  local ships = _paidShips(self, o.ships)
   local label = { _orderKey(o.type), o.label or "" }
   local main = odds.main
   local threat = "-"
@@ -728,7 +747,8 @@ function Host:beforeFaction(day, universe, fs, co, out, last_src)
       _resolve(self, co, o, day, universe, fs, known, deltas, acc)
       o = self.state.orders[oid]
       if o ~= nil and o.end_day ~= nil and day >= o.end_day then
-        _report(self, day, "fleet.report.order_done", { _orderKey(o.type), o.label or "" }, 1, oid)
+        _report(self, day, _canWork(self, o) and "fleet.report.order_done" or "fleet.report.order_lapsed",
+          { _orderKey(o.type), o.label or "" }, 1, oid)
         _endOrder(self, oid, day, o.last_result or "ok", (o.type == "escort" or o.type == "haul") and o.to or nil)
       end
     end
@@ -770,14 +790,42 @@ local function _reserveStep(self, day)
   end
 end
 
--- Internal: denna udrzba (9.3) jednym riadkom knihy; nedostatok = ciastocna platba, dlh dni, dezercia (9.4)
+-- Internal: mena lodi do hlasenia (najviac 4, zvysok "+N")
+local function _names(list)
+  local out = {}
+  for i = 1, math.min(#list, 4) do out[i] = list[i] end
+  local text = table.concat(out, ", ")
+  if #list > 4 then text = text .. " +" .. (#list - 4) end
+  return text
+end
+
+-- Internal: dezercia po `unpaid_grace_days` dnoch bez platu (9.4)
+local function _desert(self, id, s, day)
+  if s.unpaid_days <= self.cfg.crew.unpaid_grace_days or s.crew <= 0 then return end
+  local n = math.min(s.crew, math.max(1, math.ceil(s.crew * self.cfg.crew.desert_pct - 1e-9)))
+  s.crew = s.crew - n
+  _report(self, day, "fleet.report.deserted", { s.name, n, s.unpaid_days }, 2, id)
+  _emit(self, { t = "fleet.crew_deserted", d = day, p = { count = n, ship = s.name } }, 2)
+  _log(self, "day " .. day .. ": " .. n .. " crew deserted from " .. id .. " (unpaid " .. s.unpaid_days .. " days)")
+  local t = self.cfg.types[s.type]
+  if t ~= nil and s.crew < t.crew[1] and s.order ~= nil then
+    _leaveOrder(self, id, day, "undercrewed")
+    _report(self, day, "fleet.report.undercrewed", { s.name, s.crew, t.crew[1] }, 2, id)
+  end
+end
+
+-- Internal: denna udrzba (9.3) jednym riadkom knihy. Ked fond nestaci, plati sa po lodiach v poradi
+-- sb2_fleet_orders.upkeepPlan; nezaplatene lode nepracuju a po case ich opusta posadka (9.4.1).
 local function _upkeepStep(self, co, day, universe)
   if self.state.upkeep_day == day then return end
   self.state.upkeep_day = day
-  if next(self.state.ships) == nil then return end
+  if next(self.state.ships) == nil then
+    self.state.last_upkeep = nil
+    return
+  end
   local known = _known(universe)
   local pstate = _pstate(self)
-  local total = 0
+  local entries = {}
   for _, id in ipairs(sb2_util.sortedKeys(self.state.ships)) do
     local s = self.state.ships[id]
     local mult = 1
@@ -787,48 +835,56 @@ local function _upkeepStep(self, co, day, universe)
       local q = o.quadrant or (site and _quadrant(self, site)) or nil
       if q ~= nil and pstate.quadrants[q] ~= nil then mult = self.cfg.orders.quadrant_upkeep_mult end
     end
-    total = total + sb2_fleet_orders.upkeep(self.cfg, s, mult)
+    local group = (o ~= nil and 1) or (s.status == "reserve" and 3) or 2
+    entries[#entries + 1] = { id = id, seq = s.seq, group = group, cost = sb2_fleet_orders.upkeep(self.cfg, s, mult) }
   end
-  total = math.floor(total + 0.5)
-  if total < 1 then return end
-  local bal = co.state and co.state.balances and co.state.balances.pool or 0
-  local pay = math.min(total, math.floor(bal))
-  local ok, err = true, nil
-  if pay >= 1 then ok, err = co.host:debit(pay, "fleet_upkeep", _coRef(self, "day:" .. day), "") end
-  if not ok and err == "ref_conflict" then
-    _log(self, "warning: fleet upkeep of day " .. day .. " was already booked with another amount", "warn")
-    return
+  -- opakovany den (pad medzi zapisom knihy a stavu flotily): rozpoctom je uz zauctovana suma, nic sa neplati znova
+  local ref = _coRef(self, "day:" .. day)
+  local booked = type(co.host.booked) == "function" and co.host:booked("fleet_upkeep", ref) or nil
+  local budget = booked and -booked or math.floor(co.state and co.state.balances and co.state.balances.pool or 0)
+  local pay, total = sb2_fleet_orders.upkeepPlan(entries, budget)
+  if booked == nil and pay >= 1 then
+    local ok, err = co.host:debit(pay, "fleet_upkeep", ref, "")
+    if not ok and err == "ref_conflict" then
+      _log(self, "warning: fleet upkeep of day " .. day .. " was already booked with another amount", "warn")
+      return
+    end
+    if not ok then
+      _log(self, "warning: fleet upkeep of day " .. day .. " (" .. pay .. " px) not booked: " .. tostring(err), "warn")
+      pay = 0
+      for _, e in ipairs(entries) do e.paid = false end
+    end
   end
-  if not ok then
-    _log(self, "warning: fleet upkeep of day " .. day .. " (" .. pay .. " px) not booked: " .. tostring(err), "warn")
-    pay = 0
+  local unpaid, restored, newly = {}, {}, 0
+  for _, e in ipairs(entries) do
+    local s = self.state.ships[e.id]
+    if e.paid then
+      if not sb2_fleet_orders.isPaid(s) then restored[#restored + 1] = s.name end
+      s.unpaid_days = 0
+    else
+      if sb2_fleet_orders.isPaid(s) then newly = newly + 1 end
+      s.unpaid_days = (s.unpaid_days or 0) + 1
+      unpaid[#unpaid + 1] = s.name
+    end
   end
-  self.state.last_upkeep = { d = day, px = total, paid = pay }
-  if pay >= total then
-    for _, s in pairs(self.state.ships) do s.unpaid_days = 0 end
+  self.state.last_upkeep = { d = day, px = total, paid = pay, unpaid = #unpaid }
+  if #restored > 0 then
+    _report(self, day, "fleet.report.repaid", { _names(restored) }, 2)
+    _emit(self, { t = "fleet.upkeep_restored", d = day, p = { count = #restored } }, 2)
+  end
+  if #unpaid == 0 then
     _log(self, "day " .. day .. ": fleet upkeep " .. total .. " px")
     return
   end
-  _log(self, "day " .. day .. ": fleet upkeep " .. total .. " px, only " .. pay .. " px paid")
-  local worst = 0
-  for _, id in ipairs(sb2_util.sortedKeys(self.state.ships)) do
-    local s = self.state.ships[id]
-    s.unpaid_days = (s.unpaid_days or 0) + 1
-    worst = math.max(worst, s.unpaid_days)
-    if s.unpaid_days > self.cfg.crew.unpaid_grace_days and s.crew > 0 then
-      local n = math.min(s.crew, math.max(1, math.ceil(s.crew * self.cfg.crew.desert_pct - 1e-9)))
-      s.crew = s.crew - n
-      _report(self, day, "fleet.report.deserted", { s.name, n, s.unpaid_days }, 2, id)
-      _emit(self, { t = "fleet.crew_deserted", d = day, p = { count = n, ship = s.name } }, 2)
-      _log(self, "day " .. day .. ": " .. n .. " crew deserted from " .. id .. " (unpaid " .. s.unpaid_days .. " days)")
-      local t = self.cfg.types[s.type]
-      if t ~= nil and s.crew < t.crew[1] and s.order ~= nil then
-        _leaveOrder(self, id, day, "undercrewed")
-        _report(self, day, "fleet.report.undercrewed", { s.name, s.crew, t.crew[1] }, 2, id)
-      end
-    end
+  _log(self, "day " .. day .. ": fleet upkeep " .. total .. " px, only " .. pay .. " px paid, " .. #unpaid
+    .. " ship(s) unpaid")
+  _report(self, day, "fleet.report.unpaid", { pay, total, #unpaid, _names(unpaid) }, 2)
+  if newly > 0 then
+    _emit(self, { t = "fleet.upkeep_unpaid", d = day, p = { count = #unpaid, paid = pay, total = total } }, 2)
   end
-  _report(self, day, "fleet.report.unpaid", { pay, total, worst }, 2)
+  for _, e in ipairs(entries) do
+    if not e.paid then _desert(self, e.id, self.state.ships[e.id], day) end
+  end
 end
 
 -- Public API (stable)
@@ -875,7 +931,7 @@ function Host:escortCover(convoy, day)
   for _, o in pairs(self.state.orders) do
     if o.type == "escort" and o.status == "active" and o.start_day <= day and o.last_result ~= "lost"
         and ((o.from == convoy.source_station and o.to == convoy.dest_station)
-          or (o.to == convoy.source_station and o.from == convoy.dest_station)) then
+          or (o.to == convoy.source_station and o.from == convoy.dest_station)) and _canWork(self, o) then
       return true
     end
   end
@@ -895,7 +951,7 @@ end
 function Host:blockadeDays(station_id)
   if not self:isEnabled() then return 0 end
   for _, o in pairs(self.state.orders) do
-    if o.type == "blockade" and o.target == station_id and o.status == "active" then
+    if o.type == "blockade" and o.target == station_id and o.status == "active" and _canWork(self, o) then
       return o.days_done or 0
     end
   end
@@ -910,7 +966,7 @@ function Host:strengthAt(station_id, kinds)
   local total = 0
   for _, o in pairs(self.state.orders) do
     if kinds[o.type] and o.target == station_id and o.status == "active" then
-      total = total + (sb2_fleet_orders.fleetStrength(self.cfg, _ships(self, o.ships), o.type))
+      total = total + (sb2_fleet_orders.fleetStrength(self.cfg, _paidShips(self, o.ships), o.type))
     end
   end
   return total
@@ -921,7 +977,7 @@ end
 function Host:guardAt(station_id)
   if not self:isEnabled() then return nil, 0 end
   for _, o in pairs(self.state.orders) do
-    if o.type == "guard" and o.target == station_id and o.status == "active" then
+    if o.type == "guard" and o.target == station_id and o.status == "active" and _canWork(self, o) then
       return o.last_result, o.last_result == "ok" and self.cfg.effects.guard_defence or 0
     end
   end
@@ -980,7 +1036,7 @@ local function _shipRow(self, id, s, known, day)
     location_name = _stationName(known[s.location], s.location), officer = s.officer and
       { role = s.officer.role, name = s.officer.name } or nil, order = s.order, order_type = o and o.type or nil,
     order_label = o and o.label or nil, ready_day = s.ready_day, repair_until = s.repair_until,
-    unpaid_days = s.unpaid_days or 0, upkeep = math.floor(sb2_fleet_orders.upkeep(self.cfg, s) + 0.5),
+    unpaid_days = s.unpaid_days or 0, grace = self.cfg.crew.unpaid_grace_days, upkeep = math.floor(sb2_fleet_orders.upkeep(self.cfg, s) + 0.5),
     s = (sb2_fleet_orders.shipStrength(self.cfg, s, "escort")) }
 end
 
@@ -996,7 +1052,8 @@ function Host:list(universe, fs, day, args, co)
   for _, oid in ipairs(sb2_util.sortedKeys(self.state.orders)) do
     local o = self.state.orders[oid]
     orders[#orders + 1] = { id = oid, type = o.type, label = o.label, status = o.status, ships = sb2_util.deepCopy(o.ships),
-      start_day = o.start_day, end_day = o.end_day, days_done = o.days_done or 0, last_result = o.last_result,
+      start_day = o.start_day, end_day = o.end_day, on_hold = (o.status == "active" and not _canWork(self, o)) or nil,
+      days_done = o.days_done or 0, last_result = o.last_result,
       preview = o.preview and sb2_util.deepCopy(o.preview) or nil, issued_name = o.issued_name }
   end
   local stations = {}
@@ -1202,6 +1259,7 @@ local function _draft(self, universe, fs, day, args, issue)
     if s == nil or seen[id] then return nil, "no_ship", { ship = tostring(id) } end
     seen[id] = true
     if s.order ~= nil then return nil, "ship_busy", { ship = s.name, order = s.order } end
+    if kind ~= "return" and not sb2_fleet_orders.isPaid(s) then return nil, "unpaid", { ship = s.name } end
     if s.status ~= "idle" or s.repair_until ~= nil then return nil, "ship_busy", { ship = s.name } end
     local t = self.cfg.types[s.type]
     if t == nil then return nil, "bad_type" end
@@ -1420,7 +1478,7 @@ function Host:command(universe, fs, day, args, co)
     for _, id in ipairs(sb2_util.sortedKeys(self.state.ships)) do
       local s = self.state.ships[id]
       parts[#parts + 1] = id .. " " .. s.name .. " " .. s.type .. " " .. s.status .. " c" .. s.condition .. " crew " .. s.crew
-        .. " @" .. s.location .. (s.order and (" " .. s.order) or "")
+        .. (sb2_fleet_orders.isPaid(s) and "" or (" unpaid" .. s.unpaid_days .. "d")) .. " @" .. s.location .. (s.order and (" " .. s.order) or "")
     end
     local orders = {}
     for _, oid in ipairs(sb2_util.sortedKeys(self.state.orders)) do
