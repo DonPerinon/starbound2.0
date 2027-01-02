@@ -57,7 +57,7 @@ Toto je presne to, čo `sb2_market_state._applyEvent` už robí. Economy doc 2.3
 Pre každý deň `D`:
 
 1. **Kandidáti zdrojov**: známe stanice s neprázdnym `exports` (kategórie, ktoré stanica produkuje; pozri 2.5).
-2. **Kandidáti cieľov** pre zdroj `s` a kategóriu `c`: stanice `d ≠ s`, ktoré `c` neexportujú, so vzdialenosťou `dist(s, d) ≤ max_route_distance`. Vzdialenosť = Čebyšev v celestial súradniciach `known_stations[*].world_coords` (X, Y), rovnako ako `neighbour_distance` vo FIS.
+2. **Kandidáti cieľov** (mierka 2027-01-02: `max_route_distance` 40, `distance_per_day` 10, predtým 4 a 1; systémy sú v priemere ~9 jednotiek od seba, takže konvoje medzi systémami v bežnej hre nevznikali) pre zdroj `s` a kategóriu `c`: stanice `d ≠ s`, ktoré `c` neexportujú, so vzdialenosťou `dist(s, d) ≤ max_route_distance`. Vzdialenosť = Čebyšev v celestial súradniciach `known_stations[*].world_coords` (X, Y), rovnako ako `neighbour_distance` vo FIS.
 3. **Skóre trasy** `score(s, d, c) = demand(d, c) - 0.5 * dist(s, d) / max_route_distance + tie`, kde
    - `demand(d, c)` = `1 - availability(d, c)` zo snapshotu `known_stations[d].category_snapshot` (`docs/economy-system.md` 2.5: 1.0 = normál, < 1 = nedostatok); neznáma stanica má `demand = 0.5`,
    - `tie = sb2_prng.hash(world_seed, s, d, D) % 1000 / 100000` (iba rozbitie remíz, max 0.01).
@@ -150,8 +150,8 @@ trade_presence(f, d, D) = |{convoy: dest == d, faction == f, status == arrived, 
 {
   "schema_version": 1,
   "max_departures_per_day": 2,
-  "max_route_distance": 4,
-  "distance_per_day": 1,
+  "max_route_distance": 40,
+  "distance_per_day": 10,
   "base_magnitude": 0.12,
   "blockade_delay_days": 2,
   "blockade_magnitude_factor": 0.5,

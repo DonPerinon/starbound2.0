@@ -43,7 +43,7 @@ local function simulate(seed, n)
   local side = math.ceil(math.sqrt(n))
   for i = 1, n do
     local id = "st" .. i
-    ed.registerStation(universe, factions, id, { world_coords = { (i - 1) % side, math.floor((i - 1) / side), 0 },
+    ed.registerStation(universe, factions, id, { world_coords = { 10 * ((i - 1) % side), 10 * math.floor((i - 1) / side), 0 },
       home_race = races[(i - 1) % 4 + 1],
       exports = tf.assignExports(seed, id, cats, ctx.tfcfg.export_categories_per_station,
         ctx.tfcfg.export_bonus_categories) }, ctx)

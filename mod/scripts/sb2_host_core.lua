@@ -660,6 +660,10 @@ function Host:registerStation(args)
   if _findStation(self, sid) == nil then
     local info = sb2_util.deepCopy(self.cfg.default_station_info)
     for k, v in pairs(args.info or {}) do info[k] = sb2_util.deepCopy(v) end
+    if is_auto and self.auto_cfg.assign_faction then
+      info.home_race = sb2_auto_station.homeRace(self.ctx.factions, self.universe.world_seed, sid,
+        args.info ~= nil and args.info.home_race or nil)
+    end
     -- exports: explicitne (admin parameter / hook / specializacia) ostanu, inak deterministicke priradenie (M7)
     local exports_source = "explicit"
     if info.exports == nil then

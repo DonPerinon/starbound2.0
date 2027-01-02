@@ -2,6 +2,7 @@
 -- skutocnym krokom, neunikaju hody, vysek / sluzba / riadky / ceny, meranie CPU pre 8 a 30 stanic.
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local util = require("sb2_util")
 local ed = require("sb2_economy_day")
 local tf = require("sb2_trade_flow")

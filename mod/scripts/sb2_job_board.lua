@@ -58,7 +58,8 @@ local function _reachable(universe, rec, day, trigger)
   local any = false
   for i = 1, #universe.known_stations do
     local o = universe.known_stations[i]
-    if o ~= rec and o.last_seen_day ~= nil and day - o.last_seen_day < trigger.min_age_days then
+    local seen = o.last_seen_day or o.snapshot_day
+    if o ~= rec and seen ~= nil and day - seen < trigger.min_age_days then
       any = true
       local d = sb2_job_board.distance(rec, o)
       if d == nil or d <= trigger.max_jumps * trigger.jump_distance then return true end
@@ -67,17 +68,20 @@ local function _reachable(universe, rec, day, trigger)
   return not any
 end
 
+-- Internal: den posledneho kontaktu so stanicou: terminal / nastenka, inak posledne dorucenie (aj obchodnik)
+local function _seenDay(rec) return rec.last_seen_day or rec.snapshot_day end
+
 -- Internal: signaly podla typu triggra -> { { sig, rec, urgency, why = {key, args} } }
 local SIGNALS = {
   stale_prices = function(universe, day, kind, kind_id)
     local out = {}
     for i = 1, #universe.known_stations do
       local rec = universe.known_stations[i]
-      local age = day - (rec.last_seen_day or day)
+      local age = day - (_seenDay(rec) or day)
       if age >= kind.trigger.min_age_days and _reachable(universe, rec, day, kind.trigger) then
         out[#out + 1] = { sig = "stale:" .. rec.station_id, rec = rec, urgency = sb2_util.clamp(age / 10, 0, 1),
           why = { key = "job.why." .. kind_id, args = { { t = "station", v = rec.display_name or rec.station_id },
-            age, rec.last_seen_day } } }
+            age, _seenDay(rec) } } }
       end
     end
     return out

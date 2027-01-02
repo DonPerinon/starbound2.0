@@ -23,6 +23,8 @@ local function sb2_load(name)
 end
 
 local sb2_util = sb2_load("sb2_util")
+local sb2_prng = sb2_load("sb2_prng")
+local sb2_faction_state = sb2_load("sb2_faction_state")
 local sb2_config = sb2_load("sb2_config")
 local sb2_station = sb2_load("sb2_station")
 local sb2_host_protocol = sb2_load("sb2_host_protocol")
@@ -73,6 +75,7 @@ function sb2_auto_station.validateConfig(cfg)
   sb2_util.require(type(cfg.agent_stagehand_type) == "string" and cfg.agent_stagehand_type ~= "",
     "auto station config: agent_stagehand_type must be a non-empty string")
   sb2_util.require(type(cfg.specialization) == "table", "auto station config: specialization must be an object")
+  sb2_util.require(type(cfg.assign_faction) == "boolean", "auto station config: assign_faction must be a boolean")
   for world_type, info in pairs(cfg.specialization) do
     sb2_util.require(type(world_type) == "string" and world_type ~= "", "auto station config: specialization keys must be world types")
     sb2_host_protocol.validateStationInfo(info, "auto station specialization '" .. world_type .. "'")
@@ -141,14 +144,35 @@ end
 -- Public API (stable)
 -- Info stanice pre registraciu: specializacia podla world.type() (config `specialization`,
 -- design ju zatial nedefinuje, preto je default prazdna) a world_coords doplni klient.
--- Prazdne info = host doplni default_station_info (rovnako ako pri terminale).
+-- home_race = rasa NPC obchodnika (w.species), ak ju specializacia neurcuje; rasu bez frakcie alebo
+-- chybajucu nahradi host (homeRace). Bez toho by bola kazda auto stanica "human" (default_station_info).
 function sb2_auto_station.stationInfo(cfg, w)
   local info = {}
   local spec = type(w) == "table" and type(w.type) == "string" and cfg.specialization[w.type] or nil
   if spec ~= nil then
     for k, v in pairs(spec) do info[k] = sb2_util.deepCopy(v) end
   end
+  if cfg.assign_faction and info.home_race == nil and type(w) == "table"
+      and type(w.species) == "string" and w.species ~= "" then
+    info.home_race = w.species
+  end
   return info
+end
+
+-- Public API (stable)
+-- Rasa novej auto stanice (server): `race` patriaca niektorej frakcii ostava; inak deterministicka volba
+-- frakcie zo seedu vesmiru a id stanice (docs/auto-stations.md 2.2). factions = sb2_factions config.
+function sb2_auto_station.homeRace(factions, world_seed, station_id, race)
+  if sb2_faction_state.factionForRace(race, factions) ~= nil then return race end
+  local races = {}
+  for _, id in ipairs(sb2_util.sortedKeys(factions.factions)) do
+    local home = factions.factions[id].home_races
+    if home ~= nil and home[1] ~= nil then races[#races + 1] = home[1] end
+  end
+  if #races == 0 then return race end
+  local prng = sb2_prng.new(sb2_prng.hash(world_seed, "home_race", station_id))
+  prng:next(); prng:next(); prng:next()
+  return races[prng:nextInt(1, #races)]
 end
 
 -- Public API (stable)
@@ -262,6 +286,8 @@ function sb2_auto_station.engineRequester(hcfg, log)
       if type(world.id) == "function" then w.id = world.id() end
       if type(world.type) == "function" then w.type = world.type() end
       if type(world.terrestrial) == "function" then w.terrestrial = world.terrestrial() end
+      -- kontext NPC obchodnika: jeho rasa urcuje frakciu novej stanice (objekty nemaju `npc`)
+      if type(npc) == "table" and type(npc.species) == "function" then w.species = npc.species() end
       if w.id == nil then
         -- vanilla: svet nema id; rovnaky generovany kluc ako terminal (objects/sb2_market)
         local id = world.getProperty(sb2_auto_station.WORLD_ID_PROPERTY)

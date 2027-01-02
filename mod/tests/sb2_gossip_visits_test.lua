@@ -1,6 +1,7 @@
 -- mod/tests/sb2_gossip_visits_test.lua – navstevy stanic, vyber zaznamov, text suhrnu, plural, sonda G0.
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local gossip = require("sb2_gossip")
 local visits = require("sb2_gossip_visits")
 local summary = require("sb2_visit_summary")

@@ -2,6 +2,7 @@
 -- (docs/quests-bosses-arenas.md 14.1 body 1-6, 13, 14)
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local storage = require("sb2_storage")
 local util = require("sb2_util")
 local ed = require("sb2_economy_day")

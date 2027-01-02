@@ -587,6 +587,25 @@ aspoň jeden navštívený terminál `sb2_market` (známa stanica). Sondy S1, S3
 
 **Pošli:** „hotovo“ a poznámky z krokov 3 a 7 (riadky si prečítam z logu).
 
+## 29. Hodina bez admina: galaxia žije sama [nový svet] (60 min hrania)
+
+Iba bežné hranie na forku s **novým** `storage` (alebo novým vesmírom modu). **Žiadne** `/admin`, `/sb2 day`,
+`/sb2 oe ...`, „Seed demo“, „+ Test“. Deň ekonomiky = 30 min odohraného času.
+
+1. (0–15 min) Otvor obchodníka na Outposte a potom obchodníkov na aspoň dvoch ďalších svetoch v blízkych
+   systémoch (dedina, stanica). Terminál netreba. **Má byť:** pri každom
+   `[SB2] host: station ... registered (...) [auto]`, rasy sa nelíšia iba na `human`.
+2. (30 min) **Má byť:** log `day 1 (... convoys +N ...)`, v termináli (ak ho máš) záložka **Konvoje** má riadky,
+   **Deník** udalosti; nástenka / Zakázky má prieskum trhu (`[SB2_JOBS] posted ...`).
+3. (60 min) **Má byť:** `day 2`, prvé konvoje dorazili; po návrate na stanicu zmenené ceny a správa
+   „od poslednej návštevy“. Udalosť ORBITA (`[SB2_ORBITAL] spawned ...`) sa objaví náhodne, zvyčajne
+   v prvých hodinách; jej absencia v prvej hodine nie je chyba.
+4. Bez admina v termináli **nesmú** byť tlačidlá „Seed demo“, „Další den“, „+ Test“, „+/-100“.
+
+**Nečakaj v prvej hodine:** blokády a vojny (hlad frakcie rastie až po viacerých dňoch a návštevách).
+
+**Pošli:** „hotovo“, koľko staníc si navštívil a screenshot Konvojov a Deníka.
+
 ## Koniec
 
 Hru zavri cez menu a napíš **„hotovo“** (+ čísla blokov a screenshoty). Log si prečítam sám
