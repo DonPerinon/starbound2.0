@@ -295,6 +295,13 @@ BLOCKS = [
      "fail": [r"\[SB2_UNIVERSE\] P0 ", r"\[Error\] \[SB2\] host:", r"day step failed"],
      "info": [r"\[SB2_ORBITAL\] spawned ", r"\[SB2_UNIVERSE\] day \d+", r"station \S+ delivered"],
      "manual": "no admin buttons in the terminal, Convoys and Log tabs have rows, visit summary on return"},
+    {"id": "30", "title": "Commodity groups: bulk selling outside the tracked list", "judge": "partial",
+     "ran": [r"\[SB2_TRADE\] report .*sb2grp_"],
+     "pass": [{"re": r"\[SB2_TRADE\] report \S+ sell .*x sb2grp_", "what": "sell report with a commodity group line"},
+              {"re": r"\[SB2_TRADE\] trade \S+ applied: sb2grp_", "what": "trade applied to a group entry"}],
+     "fail": [r"commodity groups invalid", r"\[SB2_TRADE\] .*unknown_item.*sb2grp_"],
+     "info": [r"\[SB2_TRADE\] .*sb2grp_"],
+     "manual": "group rows in the Market tab, tooltip line 'Group price', lower sell price of a pricey member"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

@@ -299,7 +299,7 @@ do
   local state = newState({ "titaniumore" })
   local env = { ctx = ctx, hcfg = { agent_default_base_price = 50 }, base_price = function() return nil end }
   local added = agent.ensureTracked(env, state)
-  t.check(added == util.count(ctx.tags.item_overrides) - 1 and state.items.leather ~= nil, "new items are added")
+  t.check(added == util.count(ctx.tags.item_overrides) - 1 + 9 and state.items.leather ~= nil and state.items.sb2grp_crop ~= nil, "new items and commodity groups are added")
   t.check(agent.ensureTracked(env, state) == 0, "only once")
   t.check(state.items.titaniumore.base_price == 100, "existing items untouched")
 end

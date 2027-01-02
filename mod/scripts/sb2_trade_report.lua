@@ -90,6 +90,29 @@ function sb2_trade_report.playerOf(summary)
   return out
 end
 
+-- Internal: pripocita predmet do skupiny komodit (docs/commodities.md 6). Objem skupiny je hodnota
+-- (cena FU x kusy) / referencna cena skupiny, aby lacne hromadne aj drahe predmety tlacili primerane.
+local function _addGroup(ctx, groups, name, count, value, total)
+  local info = ctx.group and ctx.group(name) or nil
+  if info == nil then return end
+  if not (value > 0) then value = info.price * count end
+  local g = groups[info.id]
+  if g == nil then g = { value = 0, total = 0, ref = info.ref_price }; groups[info.id] = g end
+  g.value = g.value + value
+  g.total = g.total + total
+end
+
+-- Internal: riadky skupin (deterministicke poradie), najmenej 1 jednotka
+local function _groupLines(lines, groups)
+  local ids = {}
+  for id in pairs(groups) do ids[#ids + 1] = id end
+  table.sort(ids)
+  for i = 1, #ids do
+    local g = groups[ids[i]]
+    lines[#lines + 1] = { item = ids[i], count = math.max(1, math.floor(g.value / g.ref + 0.5)), total = g.total }
+  end
+end
+
 -- Internal: riadky predaja (sucet kusov po predmetoch, total podla podielu ceny kusu)
 local function _sellLines(items, total, ctx)
   local per, order, weight_all, count_all = {}, {}, 0, 0
@@ -118,7 +141,7 @@ local function _sellLines(items, total, ctx)
       p.weight = p.weight + unit * count
     end
   end
-  local lines, rep_lines = {}, {}
+  local lines, rep_lines, groups = {}, {}, {}
   for i = 1, #order do
     local name = order[i]
     local p = per[name]
@@ -127,16 +150,19 @@ local function _sellLines(items, total, ctx)
     if ctx.tracked(name) then
       lines[#lines + 1] = { item = name, count = p.count, total = math.floor(total * share) }
     else
+      _addGroup(ctx, groups, name, p.count, p.weight, math.floor(total * share))
       local tag = ctx.rep_tag and ctx.rep_tag(name) or nil
       if tag ~= nil then rep_lines[#rep_lines + 1] = { item = name, count = p.count, total = math.floor(total * share), tag = tag } end
     end
   end
+  _groupLines(lines, groups)
   return lines, rep_lines
 end
 
 -- Public API (stable)
 -- Zostavi TradeReport v1. kind = "buy" | "sell", summary = engine summary.
 -- ctx = { world_id, entity_id, seq, station_id, at, tracked = fn(name) -> bool, unit_price = fn(name) -> number|nil,
+--         group = fn(name) -> { id, ref_price, price }|nil (volitelne: nesledovane predmety skupiny komodit),
 --         max_lines (default MAX_LINES), rep_tag = fn(name) -> tag|nil (volitelne), max_rep_lines }.
 -- Vrati report alebo nil + dovod: "bad_summary" (zly tvar od enginu), "no_tracked_items" (iba nesledovane
 -- predmety, FU compatibility first: ziadny report). Pure: nic nemeni.
@@ -158,6 +184,10 @@ function sb2_trade_report.build(kind, summary, ctx)
     else
       local tag = ctx.rep_tag and ctx.rep_tag(name) or nil
       if tag ~= nil then rep_lines[1] = { item = name, count = count, total = total, tag = tag } end
+      local groups = {}
+      local unit = ctx.unit_price and ctx.unit_price(name) or nil
+      _addGroup(ctx, groups, name, count, type(unit) == "number" and unit > 0 and unit * count or 0, total)
+      _groupLines(lines, groups)
     end
   else
     if type(summary.items) ~= "table" then return nil, "bad_summary" end

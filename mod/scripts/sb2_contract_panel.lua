@@ -18,6 +18,8 @@ local sb2_util = sb2_load("sb2_util")
 local sb2_market_view = sb2_load("sb2_market_view")
 local sb2_contract_view = sb2_load("sb2_contract_view")
 local sb2_eventlog_view = sb2_load("sb2_eventlog_view")
+local sb2_i18n = sb2_load("sb2_i18n")
+local sb2_commodity_groups = sb2_load("sb2_commodity_groups")
 
 local sb2_contract_panel = {}
 local Panel = {}
@@ -27,10 +29,16 @@ Panel.__index = Panel
 -- Nazvy a ikony itemov s cache. ui = { itemIconFallback, itemIconMax }. Vrati { name(id), icon(id) -> path, scale|nil }.
 function sb2_contract_panel.newItemCatalog(ui, log)
   local cache = {}
+  -- zaznam skupiny komodit ("sb2grp_*") nie je item: ikona zastupcu, nazov z i18n (podla aktualneho jazyka)
+  local function groupIconItem(group)
+    local gok, data = pcall(sb2_commodity_groups.data)
+    return gok and data.cfg.groups[group] and data.cfg.groups[group].icon or nil
+  end
   local function info(item_id)
     local e = cache[item_id]
     if e ~= nil then return e end
-    local ok, cfg = pcall(root.itemConfig, item_id)
+    local group = sb2_commodity_groups.groupOfEntry(item_id)
+    local ok, cfg = pcall(root.itemConfig, group and groupIconItem(group) or item_id)
     if not ok or type(cfg) ~= "table" then cfg = nil end
     local raw = cfg and type(cfg.config) == "table" and cfg.config.shortdescription or nil
     local icon, found = sb2_market_view.itemIconPath(cfg, ui.itemIconFallback)
@@ -39,7 +47,9 @@ function sb2_contract_panel.newItemCatalog(ui, log)
     return e
   end
   return {
-    name = function(item_id) return info(item_id).name end,
+    name = function(item_id)
+      return sb2_commodity_groups.displayName(item_id, sb2_i18n.t) or info(item_id).name
+    end,
     -- velkost obrazka sa overi raz na polozku
     icon = function(item_id)
       local e = info(item_id)

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ratio_min": 0.6,
+  "ratio_max": 1.6,
+  "sell_max_error": 0.1,
+  "min_price": 1,
+  "groups": {
+    "ore": { "category": "ore", "daily_turnover_baseline": 300, "icon": "ironore" },
+    "metal": { "category": "refined_metal", "daily_turnover_baseline": 200, "icon": "ironbar" },
+    "material": { "category": "crafting_material", "daily_turnover_baseline": 400, "icon": "fabric" },
+    "component": { "category": "advanced_component", "daily_turnover_baseline": 60, "icon": "circuitboard" },
+    "crop": { "category": "food", "daily_turnover_baseline": 800, "icon": "wheat" },
+    "meal": { "category": "food", "daily_turnover_baseline": 300, "icon": "bread" },
+    "drink": { "category": "food", "daily_turnover_baseline": 200, "icon": "soda" },
+    "medicine": { "category": "medicine", "daily_turnover_baseline": 100, "icon": "bandage" },
+    "fuel": { "category": "fuel", "daily_turnover_baseline": 150, "icon": "solidfuel" }
+  },
+  "rules": [
+    { "group": "metal", "category": ["craftingMaterial", "Junk"], "name_regex": "(bar|alloy)$" },
+    { "group": "ore", "category": ["craftingOre", "Junk"] },
+    { "group": "material", "category": ["craftingMaterial"], "name_regex": "^(cadaver|wrappedbody|wineglass)" },
+    { "group": "component", "category": ["craftingMaterial"], "min_price": 250 },
+    { "group": "component", "category": ["upgradeComponent", "reactormagnet"] },
+    { "group": "material", "category": ["craftingMaterial", "tradeGoods", "craftingIngredient"] },
+    { "group": "crop", "category": ["food", "cookingIngredient"] },
+    { "group": "meal", "category": ["preparedFood"] },
+    { "group": "drink", "category": ["drink"] },
+    { "group": "medicine", "category": ["medicine"] },
+    { "group": "fuel", "category": ["fuel"] }
+  ],
+  "exclude_name_regex": ["^elderrelic", "^eldertome$", "^crunchychick", "^honorcoin$"],
+  "assign": {},
+  "exclude": []
+}

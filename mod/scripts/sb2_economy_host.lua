@@ -50,6 +50,7 @@ local sb2_i18n = sb2_load("sb2_i18n")
 local sb2_fleet_radio = sb2_load("sb2_fleet_radio")
 local sb2_sector_client = sb2_load("sb2_sector_client")
 local sb2_sector_config = sb2_load("sb2_sector_config")
+local sb2_commodity_groups = sb2_load("sb2_commodity_groups")
 
 local sb2_economy_host = {}  -- registracia modulu (load test); stav hosta je lokalny nizsie
 
@@ -225,6 +226,10 @@ local function setupVisitSummary()
     radio = function(payload) player.radioMessage(payload) end,
     planet_name = function(coord) local name = celestial.planetName(coord); return name end,
     item_name = function(item)
+      if sb2_commodity_groups.groupOfEntry(item) ~= nil then
+        sb2_i18n.load(sb2_i18n.resolveLanguage(nil))
+        return sb2_commodity_groups.displayName(item, sb2_i18n.t)
+      end
       local c = root.itemConfig(item)
       return c and c.config and c.config.shortdescription or nil
     end,

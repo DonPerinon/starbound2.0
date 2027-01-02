@@ -26,6 +26,7 @@ local function sb2_load(name)
 end
 
 local sb2_util = sb2_load("sb2_util")
+local sb2_commodity_groups = sb2_load("sb2_commodity_groups")
 local sb2_presence = sb2_load("sb2_presence")
 local sb2_config = sb2_load("sb2_config")
 local sb2_station = sb2_load("sb2_station")
@@ -147,7 +148,7 @@ local function _snapshot(self, lang)
     local i18n = self.i18n
     i18n.load(lang)
     snap = sb2_merchant_hook.buildSnapshot(c.state, { cfg = self.env.cfg, labels = i18n.section("reason"),
-      suffix_labels = i18n.section("faction"), translate = i18n.t, item_name = _itemName })
+      suffix_labels = i18n.section("faction"), translate = i18n.t, item_name = _itemName, groups = self.env.groups })
     snap.contracts_caption = i18n.t("merchant.contracts_button")
     c.snaps[lang] = snap
     if self.last_day ~= c.state.day_index or self.last_station ~= c.station_id then
@@ -365,7 +366,7 @@ function Provider:decorate(trading, kind, name, source_id)
     end
     local hidden = state and sb2_market_state.hiddenItems(state, state.day_index) or nil
     local out, st = sb2_merchant_hook.decorate(trading, snap, { cfg = self.env.cfg, unit_price = self.env.unit_price,
-      hidden = hidden })
+      hidden = hidden, sell_max_error = self.env.groups and self.env.groups.cfg.sell_max_error or nil })
     local open = state and sb2_market_state.openContracts(state, state.day_index) or 0
     local rok, priced, popup = pcall(_reputation, self, out, lang, source_id, snap)
     if not rok then
@@ -496,7 +497,7 @@ function Provider:onTrade(kind, summary)
     if type(wid) ~= "string" or wid == "" then return nil, "no_world_id" end
     local r, w, truncated = sb2_trade_report.build(kind, summary, { world_id = wid, entity_id = env.entity_id(),
       seq = env.next_seq(), station_id = sb2_station.resolveStationId(nil, wid), at = env.world_time(),
-      tracked = env.tracked, unit_price = env.unit_price, max_lines = tcfg.max_lines,
+      tracked = env.tracked, unit_price = env.unit_price, group = env.group, max_lines = tcfg.max_lines,
       rep_tag = function(name) return _repTag(self, name) end,
       max_rep_lines = env.rep_cfg and env.rep_cfg.strategic.max_rep_lines or 0 })
     if r == nil then return nil, w end
@@ -588,6 +589,12 @@ function sb2_merchant_glue.engineProvider()
     else
       engineLog("[SB2_SMUGGLING] error: contraband config invalid, merchants do not report contraband: " .. tostring(ccfg), "error")
     end
+    -- skupiny komodit: chybny config vypne iba ich (hlasne), sledovane predmety idu dalej
+    local gok, groups = pcall(sb2_commodity_groups.data)
+    if not gok then
+      engineLog("[SB2_MERCHANT] error: commodity groups invalid, only tracked items are priced: " .. tostring(groups), "error")
+      groups = nil
+    end
     local mok, mcfg = pcall(root.assetJson, "/merchant.config")
     local info_cache, tag_rows = {}, nil
     local tracked_set = nil
@@ -609,6 +616,12 @@ function sb2_merchant_glue.engineProvider()
       end,
       auto = auto,
       trade_cfg = trade_cfg,
+      groups = groups,
+      group = groups and function(name)
+        local m = sb2_commodity_groups.member(groups, name)
+        if m == nil then return nil end
+        return { id = sb2_commodity_groups.entryId(m.group), ref_price = groups.cfg.groups[m.group].ref_price, price = m.price }
+      end or nil,
       tracked = function(name)
         if tracked_set == nil then tracked_set = sb2_config.load(sb2_merchant_glue.TAGS_CONFIG_PATH).item_overrides or {} end
         return tracked_set[name] ~= nil

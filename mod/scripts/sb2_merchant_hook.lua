@@ -21,6 +21,7 @@ end
 
 local sb2_util = sb2_load("sb2_util")
 local sb2_market_view = sb2_load("sb2_market_view")
+local sb2_commodity_groups = sb2_load("sb2_commodity_groups")
 
 local sb2_merchant_hook = {}
 
@@ -89,7 +90,9 @@ end
 -- Snapshot cien stanice pre jeden jazyk.
 -- state: validovany market state (schema 2); opts = { cfg = merchant config, labels = i18n "reason",
 --   suffix_labels = i18n "faction", translate = sb2_i18n.t }
--- Vrati { day, items = { [name] = { ratio, base, final, reason = string|nil } } }.
+-- opts.groups (volitelne, sb2_commodity_groups.data()): zaznamy skupin komodit "sb2grp_*" sa rozpisu na
+-- cleny skupiny (pomer orezany na ratio_min..max, polozka ma group = true a base = cena FU z dat).
+-- Vrati { day, items = { [name] = { ratio, base, final, reason = string|nil, group = bool|nil } } }.
 -- Polozky s pomerom 1 (final == base) sa vynechaju: nic sa na nich nemeni.
 function sb2_merchant_hook.buildSnapshot(state, opts)
   sb2_util.require(type(state) == "table" and type(state.items) == "table", "buildSnapshot: market state required")
@@ -113,6 +116,8 @@ function sb2_merchant_hook.buildSnapshot(state, opts)
           lines[#lines + 1] = color .. texts[j] .. cfg.color_reset
         end
       end
+      local group = opts.groups and sb2_commodity_groups.groupOfEntry(names[i]) or nil
+      if group ~= nil then ratio = sb2_commodity_groups.clampRatio(opts.groups, ratio) end
       -- cena sa nezmenila (final == base): FU cena ostane, nie je co vysvetlovat
       if ratio ~= 1 then
         local reason = nil
@@ -121,9 +126,22 @@ function sb2_merchant_hook.buildSnapshot(state, opts)
             local pct = sb2_util.round((ratio - 1) * 100)
             table.insert(lines, 1, cfg.color_header .. opts.translate("merchant.header", pct) .. cfg.color_reset)
           end
+          if group ~= nil then
+            table.insert(lines, cfg.color_header .. opts.translate("merchant.group",
+              opts.translate("group." .. group)) .. cfg.color_reset)
+          end
           reason = table.concat(lines, "\n")
         end
-        snapshot.items[names[i]] = { ratio = ratio, base = base, final = final, reason = reason }
+        if group == nil then
+          snapshot.items[names[i]] = { ratio = ratio, base = base, final = final, reason = reason }
+        else
+          -- cleny skupiny; predmet s vlastnym zaznamom v trhu ma prednost
+          for member, price in pairs(opts.groups.cfg.members[group] or {}) do
+            if state.items[member] == nil then
+              snapshot.items[member] = { ratio = ratio, base = price, final = price * ratio, reason = reason, group = true }
+            end
+          end
+        end
       end
     end
   end
@@ -145,7 +163,8 @@ end
 -- Public API (stable)
 -- Vrati { config, stats } - NOVY config (vstup sa nemeni); stats = { priced, reasons, sell }.
 -- trading = config pre OpenMerchantInterface; snapshot z buildSnapshot;
--- opts = { cfg = merchant config, unit_price = fn(name) -> number|nil (FU/vanilla cena kusu) }.
+-- opts = { cfg = merchant config, unit_price = fn(name) -> number|nil (FU/vanilla cena kusu),
+--   sell_max_error (cleny skupin, default 0.1) }.
 -- Ak sa nic nezmenilo, vrati sa ten isty `trading` (stats samé nuly).
 function sb2_merchant_hook.decorate(trading, snapshot, opts)
   sb2_util.require(type(trading) == "table", "decorate: trading config must be a table")
@@ -153,6 +172,7 @@ function sb2_merchant_hook.decorate(trading, snapshot, opts)
   sb2_util.require(type(opts) == "table" and type(opts.cfg) == "table" and type(opts.unit_price) == "function",
     "decorate: opts.cfg and opts.unit_price required")
   local stats = { priced = 0, reasons = 0, sell = 0 }
+  opts.sell_max_error = opts.sell_max_error or 0.1
   local out = nil
   local function ensure()
     if out == nil then
@@ -217,14 +237,22 @@ function sb2_merchant_hook.decorate(trading, snapshot, opts)
     for name, snap in pairs(snapshot.items) do
       -- vlastny zaznam obchodnika ma prednost (obchodnik, ktory vykupuje inak, sa neprepisuje)
       if existing == nil or existing[name] == nil then
-        local unit = opts.unit_price(name)
+        -- cleny skupin (stovky): cena z dat, ziadny root.itemConfig na kazdy
+        local unit = not snap.group and opts.unit_price(name) or nil
         if type(unit) ~= "number" or unit <= 0 then unit = snap.base end
-        if sell == nil then
-          sell = {}
-          if existing ~= nil then for k, v in pairs(existing) do sell[k] = v end end
+        local exact = unit * snap.ratio * factor
+        local value = math.max(0, sb2_util.round(exact))
+        -- sellPrices je cele cislo za kus: pri lacnych clenoch skupin by zaokruhlenie skreslilo cenu
+        -- (1.4 -> 1), vtedy ostane vypocet enginu z ceny FU (round za cely stoh)
+        if not snap.group or (exact > 0 and math.abs(value - exact) <= exact * opts.sell_max_error
+            and value ~= sb2_util.round(unit * factor)) then
+          if sell == nil then
+            sell = {}
+            if existing ~= nil then for k, v in pairs(existing) do sell[k] = v end end
+          end
+          sell[name] = value
+          stats.sell = stats.sell + 1
         end
-        sell[name] = math.max(0, sb2_util.round(unit * snap.ratio * factor))
-        stats.sell = stats.sell + 1
       end
     end
     if sell ~= nil then ensure().sellPrices = sell end
