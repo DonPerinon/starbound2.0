@@ -8,7 +8,7 @@
   "price": 2000,
   "printable": false,
   "description": "Raises a shield that stops hostile shots and pushes hostiles out. Lower input: grid power. Upper input: on/off wire.",
-  "shortdescription": "SB2 Field Generator",
+  "shortdescription": "Field Generator",
   "race": "generic",
   "objectType": "object",
   "health": 2.0,

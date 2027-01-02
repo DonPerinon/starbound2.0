@@ -6,6 +6,6 @@
   "category" : "other",
   "itemTags" : [ "sb2_transit_permit" ],
   "inventoryIcon" : "sb2_documents.png:permit",
-  "shortdescription" : "SB2 Transit Permit",
+  "shortdescription" : "Transit Permit",
   "description" : "One pass through a blockade: the next customs inspection lets the holder through."
 }

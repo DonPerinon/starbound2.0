@@ -53,6 +53,9 @@ require("/scripts/sb2_market_state.lua")
 require("/scripts/sb2_trade_flow.lua")
 require("/scripts/sb2_economy_day.lua")
 require("/scripts/sb2_almanac_panel.lua")
+require("/scripts/sb2_sector_view.lua")
+require("/scripts/sb2_sector_watch.lua")
+require("/scripts/sb2_sector_panel.lua")
 
 local ui = nil            -- parametre z pane configu (sekcia "sb2")
 local pending = nil       -- RpcPromise cakajuci na odpoved objektu
@@ -114,6 +117,7 @@ local item_catalog = nil      -- sb2_contract_panel.newItemCatalog (nazvy a ikon
 local requestContracts, safeRenderContracts  -- forward declarations
 local territory = nil         -- pohlad Uzemie v zalozke Frakcie (sb2_power_panel, docs/player-power.md)
 local almanac = nil           -- zalozka Vyhlad (sb2_almanac_panel, docs/galactic-almanac.md)
+local sector = nil            -- zalozka Sektor (sb2_sector_panel, docs/named-sectors.md 9.2)
 local graph = nil             -- graf historie ceny (sb2_price_graph_panel, docs/price-history.md)
 local MAX_CAUSE_FETCHES = 6  -- najviac tolko dotiahnuti chybajucich pricin na jeden vyber riadku
 local STATUS_WIDTH = 80      -- znakov v riadku stavu (patka okna ma jeden riadok, dlhsie id stanic sa skratia)
@@ -213,7 +217,7 @@ local function factionColor(faction_id)
   return faction_colors[faction_id]
 end
 
--- Internal: titulok okna (hlavicka ako vanilla okna): "SB2 Market" + stanica a den
+-- Internal: titulok okna (hlavicka ako vanilla okna): "Market Terminal" + stanica a den
 local function updateTitle()
   if type(pane.setTitle) ~= "function" then return end
   local subtitle = ""
@@ -279,6 +283,7 @@ local function requestCurrent()
   elseif current_view == "log" then requestLogFirst()
   elseif current_view == "contracts" then requestContracts()
   elseif current_view == "almanac" then if almanac ~= nil then almanac:request() end
+  elseif current_view == "sector" then if sector ~= nil then sector:request() end
   else requestBreakdown() end   -- market; convoys (zrkadlo nasleduje po breakdowne)
 end
 
@@ -592,6 +597,7 @@ local function applyLanguage()
     or (current_view == "factions" and ((territory ~= nil and territory.on) and T("power.note", "") or T("factionpanel.note")))
     or (current_view == "contracts" and T("job.note"))
     or (current_view == "almanac" and T("almanac.footer"))
+    or (current_view == "sector" and T("sector.footer"))
     or marketNote())
   setText("changedToggle", changed_only and T("market.changedOn") or T("market.changedOff"))
   setText("breakdownToggle", breakdown_on and T("market.breakdownOn") or T("market.breakdownOff"))
@@ -1157,6 +1163,11 @@ local function enterView()
       if my_station_id == nil then requestBreakdown() end
       almanac:request()
     end
+  elseif current_view == "sector" then
+    if sector ~= nil then
+      if my_station_id == nil then requestBreakdown() end
+      sector:request()
+    end
   elseif current_view == "convoys" then
     safeRenderConvoys()
     requestBreakdown()   -- stanica + dopad na ceny; po odpovedi (onBreakdown) nasleduje zrkadlo konvojov
@@ -1197,6 +1208,24 @@ function tabConvoys() switchTab("convoys") end
 function tabLog() switchTab("log") end
 function tabContracts() switchTab("contracts") end
 function tabAlmanac() switchTab("almanac") end
+function tabSector() switchTab("sector") end
+function secSelected() if sector ~= nil then sector:select() end end
+
+-- Internal: prepinac radia sektorov v Denniku (player property; cita ho sb2_sector_watch hosta hraca)
+local function sectorRadioEnabled()
+  local ok, v = pcall(player.getProperty, sb2_sector_watch.ENABLED_PROPERTY)
+  return not (ok and v == false)
+end
+
+local function updateSectorRadio()
+  setText("sectorRadio", T(sectorRadioEnabled() and "sector.radioToggle.on" or "sector.radioToggle.off"))
+end
+
+function sectorRadioToggle()
+  local ok, err = pcall(player.setProperty, sb2_sector_watch.ENABLED_PROPERTY, not sectorRadioEnabled())
+  if not ok then log("sector radio toggle failed: " .. tostring(err)) end
+  updateSectorRadio()
+end
 
 -- Vyhlad: vyber riadku a filtre
 function almSelected() if almanac ~= nil then almanac:select() end end
@@ -1366,6 +1395,22 @@ function init()
       end
     end })
 
+  sector = sb2_sector_panel.new({ T = T, ui = ui, metrics = metrics, widget = widget, log = log,
+    set_text = setText, set_empty = function(text) setEmpty("secArea", text) end,
+    send = function(args)
+      if type(universe) ~= "table" or type(universe.sendServerUniverseMessage) ~= "function" then return nil end
+      local ok, promise = pcall(universe.sendServerUniverseMessage, sb2_host_protocol.UMSG.sectorInfo, args)
+      return ok and promise or nil
+    end,
+    station_id = function() return my_station_id end,
+    system_key = function()
+      local coords = systemCoords()
+      return coords and sb2_station.systemKey(coords) or nil
+    end,
+    station_name = stationName,
+    is_active = function() return current_view == "sector" end })
+  updateSectorRadio()
+
   requestBreakdown()
 end
 
@@ -1404,6 +1449,7 @@ function update(dt)
   stepReputation()
   if territory ~= nil then territory:step() end
   if almanac ~= nil then almanac:step(dt) end
+  if sector ~= nil then sector:step() end
   if pending == nil then
     if queued_fn ~= nil then
       local fn = queued_fn
@@ -1603,6 +1649,8 @@ function cycleLanguage()
   if current_view == "log" then safeRenderLog() end
   if current_view == "contracts" then safeRenderContracts() end
   if current_view == "almanac" and almanac ~= nil then almanac:render() end
+  if current_view == "sector" and sector ~= nil then sector:render() end
+  updateSectorRadio()
 end
 
 function refresh()

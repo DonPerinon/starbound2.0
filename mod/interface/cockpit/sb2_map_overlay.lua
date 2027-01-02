@@ -19,6 +19,9 @@ require("/scripts/sb2_market_view.lua")
 require("/scripts/sb2_map_marks.lua")
 require("/scripts/sb2_map_layers.lua")
 require("/scripts/sb2_map_tooltip.lua")
+require("/scripts/sb2_sectors.lua")
+require("/scripts/sb2_sector_config.lua")
+require("/scripts/sb2_sector_view.lua")
 
 local PREFS_KEY = "sb2_map_prefs"
 local PREFS_SCHEMA = 1
@@ -156,16 +159,48 @@ local function accept(reply, source)
 end
 
 -- Trhove snapshoty (nedostatok v tooltipe) a konvoje ma iba zrkadlo; host/universe cesta ich nenesie
+-- Internal: galakticke sektory (docs/named-sectors.md 9.4, S1): iba prvy riadok tooltipu, mapa bez vrstvy
+local function acceptSectors(entries)
+  ui.sectors, ui.sector_geometry = nil, nil
+  local sg = entries and entries.m and entries.m.sg
+  if type(sg) ~= "table" then return end
+  local G = { v = sg.v, seed = sg.s, cell = sg.c, margin = sg.mg, culture_scale = sg.cs }
+  if not sb2_sectors.validGeometry(G) then return end
+  ui.sector_geometry, ui.sectors = G, entries
+end
+
+local function sectorRow(system_key)
+  if ui.sectors == nil then return nil end
+  local id = sb2_sectors.sectorOfKey(ui.sector_geometry, system_key)
+  if id == nil then return nil end
+  local ok, text = pcall(function()
+    ui.sector_names = ui.sector_names or sb2_sector_config.loadNames()
+    local row = ui.sectors["sc/" .. id]
+    local name = row and row.n or sb2_sectors.displayName(nil, ui.sector_geometry, ui.sector_names, id)
+    return sb2_sector_view.tooltipLine(name, row, sb2_i18n.t)
+  end)
+  if not ok then
+    if not ui.logged_sector_error then
+      ui.logged_sector_error = true
+      log("warn", "sector tooltip line failed: " .. tostring(text))
+    end
+    return nil
+  end
+  return { text = text, color = { 255, 214, 92 } }
+end
+
 local function acceptMarket(reply)
   local convoys, day = nil, nil
   if type(reply) == "table" and reply.ok == true and type(reply.entries) == "table" then
     ui.market = sb2_map_tooltip.marketFromEntries(reply.entries, reply.economy_day)
     convoys, day = {}, reply.economy_day
+    acceptSectors(reply.entries)
     for key, v in pairs(reply.entries) do
       if string.sub(key, 1, 2) == "c/" then convoys[key] = v end
     end
   else
     ui.market = nil
+    acceptSectors(nil)
   end
   -- bez konvojov je podpis prazdny (den sam mapu nemeni), aby prva odpoved nespustila zbytocnu prestavbu
   local buf = {}
@@ -224,6 +259,7 @@ local function unavailable(reason)
   if ui.unavailable ~= reason then log("info", "galaxy data not available: " .. tostring(reason)) end
   ui.unavailable, ui.source, ui.data, ui.sig, ui.built = reason or "unknown", nil, nil, nil, nil
   ui.market, ui.convoys, ui.convoy_sig = nil, nil, nil
+  acceptSectors(nil)
   removeLayers()
 end
 
@@ -239,9 +275,10 @@ local function onReply(stage, promise)
   elseif stage == "mirror" then
     if good then
       accept(reply, "mirror")
-      toHost("market", sb2_host_protocol.MSG.mirrorKeys, { prefixes = { "s/", "c/" } })
+      toHost("market", sb2_host_protocol.MSG.mirrorKeys, { prefixes = { "s/", "c/", "sc/", "m" } })
     else
       ui.market, ui.convoys, ui.convoy_sig = nil, nil, nil
+      acceptSectors(nil)
       toHost("host", sb2_host_protocol.MSG.factions, {})
     end
   elseif stage == "host" then
@@ -589,9 +626,15 @@ local function systemTooltip(tip, position)
   if ui.built == nil or not visibleNow() or widget.getChildAt(position) ~= ".consoleScreenCanvas" then return tip end
   local system = closestSystemInRange(View:toUniverse(View:mousePosition()), View.stars.systems, HOVER_RANGE)
   if system == nil then return tip end
-  local rows = sb2_map_tooltip.rows(ui.built, sb2_station.systemKey(system.location), { active = ui.active,
+  local key = sb2_station.systemKey(system.location)
+  local rows = sb2_map_tooltip.rows(ui.built, key, { active = ui.active,
     fcfg = ui.fcfg, cfg = ui.cfg, translate = sb2_i18n.t, effects = ui.effects, market = ui.market,
     station_name = stationName })
+  local sector_row = sectorRow(key)
+  if sector_row ~= nil then
+    table.insert(rows, 1, sector_row)
+    while #rows > ui.cfg.tooltip_max_rows do rows[#rows] = nil end
+  end
   return sb2_map_tooltip.extend(tip, rows, ui.cfg)
 end
 

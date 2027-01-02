@@ -133,6 +133,9 @@ function sb2_economy_day.validateContext(ctx)
   -- Utok na stanicu (docs/station-assault.md 8.6): 2c a 3b po mocnosti
   sb2_util.require(ctx.assault == nil or (type(ctx.assault) == "table" and type(ctx.assault.beforeFaction) == "function"
     and type(ctx.assault.afterFaction) == "function"), "ctx.assault needs beforeFaction and afterFaction functions")
+  -- Galakticke sektory (docs/named-sectors.md 7.1): krok 3c po mocnosti
+  sb2_util.require(ctx.sectors == nil or (type(ctx.sectors) == "table" and type(ctx.sectors.newDayJob) == "function"
+    and type(ctx.sectors.finishDay) == "function"), "ctx.sectors needs newDayJob and finishDay functions")
   -- Reputacia (docs/faction-reputation.md 8): denny krok a urovne pre dorucenia stanic
   -- Orbitalne udalosti (docs/orbital-events.md 4.1): dayStep(day, universe, faction_state, info)
   sb2_util.require(ctx.orbital == nil or (type(ctx.orbital) == "table" and type(ctx.orbital.dayStep) == "function"),
@@ -297,6 +300,19 @@ function sb2_economy_day.addHookEvent(universe, station_id, ev, ctx)
   _hookInboxAdd(universe, station_id, sb2_util.deepCopy(ev), ctx)
 end
 
+-- Internal: krok 3c: kazda jednotka cez sb2_budget.pcall (hlavne vlakno, medzi jednotkami sa moze rezat)
+local function _sectorDay(universe, faction_state, day, ctx, last)
+  local ok, job = sb2_budget.pcall(ctx.sectors.newDayJob, ctx.sectors, day, universe, faction_state, last)
+  local i = 1
+  while ok and job ~= nil and i <= #job.units do
+    local uok, uerr = sb2_budget.pcall(job.units[i])
+    if not uok then ok, job = false, uerr end
+    i = i + 1
+  end
+  if ok and job ~= nil then ok, job = sb2_budget.pcall(ctx.sectors.finishDay, ctx.sectors, job) end
+  if not ok then _log(ctx, "error: sector step failed on day " .. day .. ": " .. tostring(job)) end
+end
+
 -- Public API (stable)
 -- Universe krok pre cielovy den `target_day` (cele cislo, z dayFromClock). Poradie
 -- za kazdy den d v okne: (1) trade flow: refresh konvojov + scheduleDay (inbox eventy),
@@ -411,6 +427,8 @@ function sb2_economy_day.universeDay(universe, faction_state, target_day, ctx, o
         if not rok then _log(ctx, "error: station assault price events not routed on day " .. d .. ": " .. tostring(rerr)) end
       end
     end
+    -- (3c) sektory: suhrn nad novym vplyvom a vlastnictvom; po jednotkach (rezy), chyba = vcerajsie hodnoty
+    if ctx.sectors ~= nil then _sectorDay(universe, faction_state, d, ctx, d == target_day) end
     -- (4) bounty ponuky + cenove eventy po FIS (hook-inbox rovnako ako ctx.faction_events)
     if ctx.bounty ~= nil then
       local aok, ares = sb2_budget.pcall(ctx.bounty.afterFaction, ctx.bounty, d, universe, faction_state, applied)

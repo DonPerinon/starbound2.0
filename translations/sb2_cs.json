@@ -84,8 +84,8 @@
    "status": "draft"
   },
   "/items/sb2_presence/sb2_faction_medal_ally.item|/shortdescription": {
-   "en": "SB2 Alliance Medal",
-   "cs": "SB2 Spojenecký řád",
+   "en": "Alliance Medal",
+   "cs": "Spojenecký řád",
    "status": "draft"
   },
   "/items/sb2_presence/sb2_faction_medal_honored.item|/description": {
@@ -94,8 +94,8 @@
    "status": "draft"
   },
   "/items/sb2_presence/sb2_faction_medal_honored.item|/shortdescription": {
-   "en": "SB2 Faction Medal",
-   "cs": "SB2 Vyznamenání frakce",
+   "en": "Medal of Honour",
+   "cs": "Vyznamenání",
    "status": "draft"
   },
   "/items/sb2_presence/sb2_trade_license.item|/description": {
@@ -104,8 +104,8 @@
    "status": "draft"
   },
   "/items/sb2_presence/sb2_trade_license.item|/shortdescription": {
-   "en": "SB2 Trade Licence",
-   "cs": "SB2 Obchodní licence",
+   "en": "Trade Licence",
+   "cs": "Obchodní licence",
    "status": "draft"
   },
   "/items/sb2_presence/sb2_transit_permit.item|/description": {
@@ -114,8 +114,263 @@
    "status": "draft"
   },
   "/items/sb2_presence/sb2_transit_permit.item|/shortdescription": {
-   "en": "SB2 Transit Permit",
-   "cs": "SB2 Propustka",
+   "en": "Transit Permit",
+   "cs": "Propustka",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/apexDescription": {
+   "en": "This fake princess will serve as bait for a dragon. A bad idea.",
+   "cs": "Tahle falešná princezna poslouží jako návnada na draka. Špatný nápad.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/avianDescription": {
+   "en": "A cunning bait. The beast will not forgive the trick.",
+   "cs": "Mazaná návnada. Bestie ten podvod neodpustí.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/description": {
+   "en": "Ideal bait for a Bone Dragon. Needs wide open sky. The dragon smashes blocks.",
+   "cs": "Ideální návnada na Kostěného draka. Potřebuje otevřené nebe. Drak rozbíjí bloky.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/floranDescription": {
+   "en": "Floran ssstab big bone beast when it take princess!",
+   "cs": "Floran probodne velkou kossstěnou bessstii, až vezme princeznu!",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/glitchDescription": {
+   "en": "Proud. A cunning plan, this decoy. The dragon will come.",
+   "cs": "Hrdě. Tahle návnada je mazaný plán. Drak přiletí.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/humanDescription": {
+   "en": "This decoy will lure out a terrifying beast. I should have a plan.",
+   "cs": "Tahle návnada vyláká hrůznou bestii. Měl bych mít plán.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/hylotlDescription": {
+   "en": "Luring a creature to me is ill-advised, but here goes.",
+   "cs": "Lákat k sobě tvora není rozumné, ale jdeme na to.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/novakidDescription": {
+   "en": "She ain't no damsel tied to train tracks, but she will draw a varmint.",
+   "cs": "Žádná panna přivázaná ke kolejím, ale škůdce přiláká.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_decoyprincess/sb2_decoyprincess.object|/shortdescription": {
+   "en": "Decoy Princess",
+   "cs": "Princezna návnada",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/apexDescription": {
+   "en": "This robot is not friendly. I know a Shockhopper when I see one.",
+   "cs": "Tenhle robot není přátelský. Shockhoppera poznám na první pohled.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/avianDescription": {
+   "en": "A machine of war, sleeping. Perhaps it should stay that way.",
+   "cs": "Spící válečný stroj. Možná by to tak mělo zůstat.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/description": {
+   "en": "An inactive robot with a wiring job done wrong on purpose. Wakes the Shockhopper MK I. Needs open sky.",
+   "cs": "Neaktivní robot se schválně špatně zapojenými dráty. Probudí Shockhoppera MK I. Potřebuje otevřené nebe.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/floranDescription": {
+   "en": "Floran poke metalman, metalman wake up angry.",
+   "cs": "Floran šťouchne kovového muže, kovový muž se probudí naštvaný.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/glitchDescription": {
+   "en": "Alert. This unit carries a combat routine. Waking it is inadvisable.",
+   "cs": "Poplašeně. Tato jednotka nese bojovou rutinu. Probouzet ji se nedoporučuje.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/humanDescription": {
+   "en": "Power it up and the Shockhopper comes online. I better be ready.",
+   "cs": "Stačí ho zapnout a Shockhopper ožije. Radši budu připravený.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/hylotlDescription": {
+   "en": "Diplomacy will not work on this one.",
+   "cs": "Na tohohle diplomacie nezabere.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/novakidDescription": {
+   "en": "Wakey-wakey, big guy. Hope you ain't sore about it.",
+   "cs": "Vstávej, velkej chlape. Snad se nebudeš zlobit.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_inactiverobot/sb2_inactiverobot.object|/shortdescription": {
+   "en": "Inactive Robot (Shockhopper)",
+   "cs": "Neaktivní robot (Shockhopper)",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/apexDescription": {
+   "en": "A beacon for a penguin pest. I would rather not switch it on.",
+   "cs": "Maják pro tučňáčího škůdce. Radši bych ho nezapínal.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/avianDescription": {
+   "en": "A signal to bring the sky pirate down. Foolish, but tempting.",
+   "cs": "Signál, který stáhne nebeského piráta dolů. Pošetilé, ale lákavé.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/description": {
+   "en": "A signal beacon that calls Dreadwing the Penguin. Needs open sky. His UFO smashes blocks on the way in.",
+   "cs": "Signální maják, který přivolá tučňáka Dreadwinga. Potřebuje otevřené nebe. Jeho UFO při příletu rozbíjí bloky.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/floranDescription": {
+   "en": "Floran blink little light, pengu-bird come ssstab Floran.",
+   "cs": "Floran zabliká malým světlem, tučňák-pták přiletí ssstrkat Florana.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/glitchDescription": {
+   "en": "Wary. This beacon summons a hostile saucer. Proceed with caution.",
+   "cs": "Ostražitě. Tento maják přivolá nepřátelský talíř. Postupujte opatrně.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/humanDescription": {
+   "en": "One flick and Dreadwing is on his way. I hope I am ready for him.",
+   "cs": "Jedno cvaknutí a Dreadwing je na cestě. Doufám, že na něj budu připravený.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/hylotlDescription": {
+   "en": "A beacon of conflict. Let us at least be ready for it.",
+   "cs": "Maják konfliktu. Buďme na něj aspoň připraveni.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/novakidDescription": {
+   "en": "Light this up and that flyin' penguin comes a-callin'.",
+   "cs": "Rozsviť to a ten lítací tučňák se přižene na návštěvu.",
+   "status": "draft"
+  },
+  "/objects/sb2_bosses/sb2_ironbeacon/sb2_ironbeacon.object|/shortdescription": {
+   "en": "Iron Beacon",
+   "cs": "Železný maják",
+   "status": "draft"
+  },
+  "/objects/sb2_command_console/sb2_command_console.object|/description": {
+   "en": "Your company's fleet command: buy ships, hire crews and officers, give strategic orders and read the reports.",
+   "cs": "Velení flotily tvé firmy: nákup lodí, najímání posádek a důstojníků, strategické rozkazy a hlášení.",
+   "status": "draft"
+  },
+  "/objects/sb2_command_console/sb2_command_console.object|/shortdescription": {
+   "en": "Command Console",
+   "cs": "Velitelský pult",
+   "status": "draft"
+  },
+  "/objects/sb2_field/sb2_field_generator.object|/description": {
+   "en": "Raises a shield that stops hostile shots and pushes hostiles out. Lower input: grid power. Upper input: on/off wire.",
+   "cs": "Vztyčí štít, který zastaví nepřátelské střely a vytlačí nepřátele ven. Dolní vstup: energie ze sítě. Horní vstup: drát zap/vyp.",
+   "status": "draft"
+  },
+  "/objects/sb2_field/sb2_field_generator.object|/shortdescription": {
+   "en": "Field Generator",
+   "cs": "Generátor pole",
+   "status": "draft"
+  },
+  "/objects/sb2_field/sb2_field_generator_enemy.object|/description": {
+   "en": "Admin test object: a self-powered field of the enemy team. It blocks your shots.",
+   "cs": "Testovací objekt pro admina: pole nepřátelského týmu s vlastním napájením. Zastaví tvé střely.",
+   "status": "draft"
+  },
+  "/objects/sb2_field/sb2_field_generator_enemy.object|/shortdescription": {
+   "en": "Enemy Field Generator (test)",
+   "cs": "Nepřátelský generátor pole (test)",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_fluid_tank.object|/description": {
+   "en": "Holds 1000 units of one fluid. Keeps its content when picked up.",
+   "cs": "Pojme 1000 jednotek jedné tekutiny. Po sebrání si obsah ponechá.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_fluid_tank.object|/shortdescription": {
+   "en": "Fluid Tank",
+   "cs": "Nádrž na tekutiny",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_outlet.object|/description": {
+   "en": "Pours liquid from the pipe network into the world, slowly. Closed until opened here or by wire.",
+   "cs": "Pomalu vypouští tekutinu z potrubní sítě do světa. Zavřená, dokud ji neotevřeš tady nebo drátem.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_outlet.object|/shortdescription": {
+   "en": "Pipe Outlet",
+   "cs": "Potrubní výpust",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_port.object|/description": {
+   "en": "Put liquid items in its slots to pump them into the pipe network. One item is one unit.",
+   "cs": "Vlož do slotů tekuté předměty a port je napumpuje do potrubní sítě. Jeden předmět je jedna jednotka.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_port.object|/shortdescription": {
+   "en": "Pipe Port",
+   "cs": "Potrubní port",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_t1.object|/description": {
+   "en": "Fluid pipe, 20 units per second. Connects to touching pipes, tanks and ports. The slowest pipe limits the whole network.",
+   "cs": "Trubka na tekutiny, 20 jednotek za sekundu. Spojí se s trubkami, nádržemi a porty, kterých se dotýká. Nejpomalejší trubka omezuje celou síť.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_t1.object|/shortdescription": {
+   "en": "Pipe Mk1",
+   "cs": "Trubka Mk1",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_t2.object|/description": {
+   "en": "Fluid pipe, 80 units per second. Connects to touching pipes, tanks and ports. The slowest pipe limits the whole network.",
+   "cs": "Trubka na tekutiny, 80 jednotek za sekundu. Spojí se s trubkami, nádržemi a porty, kterých se dotýká. Nejpomalejší trubka omezuje celou síť.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_t2.object|/shortdescription": {
+   "en": "Pipe Mk2",
+   "cs": "Trubka Mk2",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_t3.object|/description": {
+   "en": "Fluid pipe, 300 units per second. Connects to touching pipes, tanks and ports. The slowest pipe limits the whole network.",
+   "cs": "Trubka na tekutiny, 300 jednotek za sekundu. Spojí se s trubkami, nádržemi a porty, kterých se dotýká. Nejpomalejší trubka omezuje celou síť.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_pipe_t3.object|/shortdescription": {
+   "en": "Pipe Mk3",
+   "cs": "Trubka Mk3",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_valve.object|/description": {
+   "en": "A pipe that can be closed, here or by wire.",
+   "cs": "Trubka, kterou lze zavřít, tady nebo drátem.",
+   "status": "draft"
+  },
+  "/objects/sb2_fluid/sb2_valve.object|/shortdescription": {
+   "en": "Valve",
+   "cs": "Ventil",
+   "status": "draft"
+  },
+  "/objects/sb2_grid_monitor/sb2_grid_monitor.object|/description": {
+   "en": "Wire it into a power network: supply, demand, batteries and which machines switch off first.",
+   "cs": "Připoj ho drátem do elektrické sítě: výroba, spotřeba, baterie a které stroje se vypnou první.",
+   "status": "draft"
+  },
+  "/objects/sb2_grid_monitor/sb2_grid_monitor.object|/shortdescription": {
+   "en": "Grid Monitor",
+   "cs": "Monitor sítě",
+   "status": "draft"
+  },
+  "/objects/sb2_market/sb2_market.object|/description": {
+   "en": "Shows what goods cost at this station and why, who holds the sector and where the convoys go. Read only.",
+   "cs": "Ukazuje, kolik zboží na této stanici stojí a proč, kdo drží sektor a kam jezdí konvoje. Jen ke čtení.",
+   "status": "draft"
+  },
+  "/objects/sb2_market/sb2_market.object|/shortdescription": {
+   "en": "Market Terminal",
+   "cs": "Tržní terminál",
    "status": "draft"
   },
   "/objects/sb2_presence/sb2_faction_flag.object|/description": {
@@ -124,8 +379,78 @@
    "status": "draft"
   },
   "/objects/sb2_presence/sb2_faction_flag.object|/shortdescription": {
-   "en": "SB2 Faction Flag",
-   "cs": "SB2 Vlajka frakce",
+   "en": "Faction Flag",
+   "cs": "Vlajka frakce",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_terraform_core.object|/description": {
+   "en": "Runs a long project that stabilises this planet. Needs grid power and processors nearby.",
+   "cs": "Řídí dlouhý projekt ustálení této planety. Potřebuje energii ze sítě a procesory poblíž.",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_terraform_core.object|/shortdescription": {
+   "en": "Terraforming Core",
+   "cs": "Jádro terraformace",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_atmo_processor.object|/description": {
+   "en": "Builds an atmosphere for a terraforming project. Feed it oxygen and nitrogen. 600 W.",
+   "cs": "Buduje atmosféru pro projekt terraformace. Krm ho kyslíkem a dusíkem. 600 W.",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_atmo_processor.object|/shortdescription": {
+   "en": "Atmosphere Processor",
+   "cs": "Procesor atmosféry",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_scanner.object|/description": {
+   "en": "Surveys this planet for terraforming: hazards, liquids, what a project would change and cost. Reads only.",
+   "cs": "Prozkoumá planetu pro terraformaci: hrozby, kapaliny, co by projekt změnil a kolik by stál. Jen čte.",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_scanner.object|/shortdescription": {
+   "en": "Planet Scanner",
+   "cs": "Skener planety",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_scrubber.object|/description": {
+   "en": "Removes poison and radiation for a terraforming project. Feed it filter material. 400 W.",
+   "cs": "Odstraňuje jed a radiaci pro projekt terraformace. Krm ji filtračním materiálem. 400 W.",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_scrubber.object|/shortdescription": {
+   "en": "Atmosphere Scrubber",
+   "cs": "Čistička atmosféry",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_thermal.object|/description": {
+   "en": "Moves the climate towards temperate. Feed it liquid nitrogen (hot) or solid fuel (cold). 800 W.",
+   "cs": "Posouvá podnebí k mírnému. Krm ho tekutým dusíkem (horko) nebo tuhým palivem (chlad). 800 W.",
+   "status": "draft"
+  },
+  "/objects/sb2_terraform/sb2_tf_thermal.object|/shortdescription": {
+   "en": "Thermal Regulator",
+   "cs": "Termoregulátor",
+   "status": "draft"
+  },
+  "/objects/sb2_trade_stall/sb2_trade_stall.object|/description": {
+   "en": "Test stall: sells liquid water, titanium bars and core fragments at the station price, and a torch at the plain FU price.",
+   "cs": "Testovací stánek: prodává tekutou vodu, titanové pruty a úlomky jádra za cenu stanice a pochodeň za běžnou cenu FU.",
+   "status": "draft"
+  },
+  "/objects/sb2_trade_stall/sb2_trade_stall.object|/interactData/paneLayoutOverride/windowtitle/subtitle": {
+   "en": "^#b9b5b2;Station prices from the living economy",
+   "cs": "^#b9b5b2;Ceny stanice z živé ekonomiky",
+   "status": "draft"
+  },
+  "/objects/sb2_trade_stall/sb2_trade_stall.object|/interactData/paneLayoutOverride/windowtitle/title": {
+   "en": "Trade Stall (test)",
+   "cs": "Obchodní stánek (test)",
+   "status": "draft"
+  },
+  "/objects/sb2_trade_stall/sb2_trade_stall.object|/shortdescription": {
+   "en": "Trade Stall (test)",
+   "cs": "Obchodní stánek (test)",
    "status": "draft"
   }
  }

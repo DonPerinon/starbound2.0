@@ -4,7 +4,7 @@ Rozhodnutie autora (2026-12-11): český preklad FU neexistuje a tento projekt h
 
 ## Out of scope of this document
 - Preklad vanilla Starboundu (iný asset strom; ten istý nástroj by fungoval, ale je to ďalší projekt).
-- Preklad textov hlavného modu (rieši `sb2_i18n` a balíky `mod/configs/lang/`).
+- Preklad textov hlavného modu (rieši `sb2_i18n` a balíky `mod/configs/lang/`). Výnimka: statické názvy a popisy itemov, objektov a kníh hlavného modu idú tým istým nástrojom do `translations/sb2_cs.json` (extrakcia `extract_strings.py mod translations/sb2_cs.json --source starbound-2.0 --skip-ext .config`, postup v `mod_fu_cs/README.md`).
 - Ručné grafické lokalizácie (nápisy v sprite-och).
 
 ## 1. Cieľ

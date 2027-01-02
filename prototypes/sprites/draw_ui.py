@@ -89,6 +89,26 @@ buttons(os.path.join(market, "sb2_tab"), 76)
 write_png(os.path.join(market, "sb2_tab_active.png"), 76, 14, button(76, 14, (30, 36, 52, 255)))
 
 
+# Narrow terminal tabs (50x18, seven of them fit in front of the Refresh button), vanilla tab look:
+# dark rounded border, grey face, the selected one darker and open at the bottom
+def tab(face, selected=False):
+    edge, clear = (0, 0, 0, 255), (0, 0, 0, 0)
+    def px(x, y):
+        if (x in (0, 49) and y in (0, 17)):
+            return clear
+        if x in (0, 49) or y == 0 or (y == 17 and not selected):
+            return edge
+        if y == 1:
+            return tuple(min(255, c + 24) for c in face) + (255,)
+        return face + (255,)
+    return px
+
+
+for name, face, selected in (("", (74, 74, 74), False), ("_hover", (96, 96, 96), False),
+                             ("_selected", (44, 44, 44), True), ("_selectedover", (58, 58, 58), True)):
+    write_png(os.path.join(market, "sb2_tab50" + name + ".png"), 50, 18, tab(face, selected))
+
+
 def stripe(w, h, color):
     """Severity stripe of an event log row (1 grey, 2 gold, 3 red)."""
     return lambda x, y: color + (255,)

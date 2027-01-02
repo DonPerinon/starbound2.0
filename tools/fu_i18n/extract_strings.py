@@ -19,6 +19,10 @@ Usage:
   python3 tools/fu_i18n/extract_strings.py <assets_dir> <table.json> [--source FU@6.4]
       [--skip-files-in <dir>]...   (repeatable; vanilla: skip assets FU replaces whole, --skip-files-in <unpacked FU>)
       [--base-assets <dir>]        (unpacked base game; FU: addresses what FU appends to quest pools)
+      [--skip-ext <.ext>]...       (repeatable; leave out files with this extension)
+  Our own mod (names and descriptions of its items, objects and codex books; its .config files
+  are UI strings that sb2_i18n translates at runtime, in mod/configs/lang):
+  python3 tools/fu_i18n/extract_strings.py mod translations/sb2_cs.json --source starbound-2.0 --skip-ext .config
   python3 tools/fu_i18n/extract_strings.py tools/fu_i18n/fixture /tmp/t.json   (smoke test)
 """
 import json, os, re, sys
@@ -340,16 +344,20 @@ def iter_assets(root):
                 yield asset_path, full
 
 
-def extract(root, skip_files_in=None, base_assets=None):
+def extract(root, skip_files_in=None, base_assets=None, skip_exts=()):
     """skip_files_in: a dir or a list of dirs; assets that also exist as a file in one of
     them are left out (another source, e.g. FU, has them and its own table covers them).
+    skip_exts: extensions left out (".config" for our mod: its UI strings go through sb2_i18n).
     base_assets: unpacked base game, needed to address what a mod appends to a quest pool."""
     if isinstance(skip_files_in, str):
         skip_files_in = [skip_files_in]
     entries = {}
     skipped = []
     unaddressed = 0
+    skip_exts = tuple(e.lower() for e in skip_exts)
     for asset_path, full in iter_assets(root):
+        if skip_exts and asset_path.lower().endswith(skip_exts):
+            continue
         if skip_files_in and any(os.path.isfile(os.path.join(d, asset_path.lstrip("/"))) for d in skip_files_in):
             continue
         data = load_json_lenient(full)
@@ -431,11 +439,12 @@ def main(argv):
         lang = argv[argv.index("--lang") + 1]
     skip_files_in = [argv[i + 1] for i, a in enumerate(argv) if a == "--skip-files-in"]
     base_assets = argv[argv.index("--base-assets") + 1] if "--base-assets" in argv else None
+    skip_exts = [argv[i + 1] for i, a in enumerate(argv) if a == "--skip-ext"]
     old = None
     if os.path.exists(table_path):
         with open(table_path, encoding="utf-8") as fh:
             old = json.load(fh)
-    entries, skipped = extract(root, skip_files_in, base_assets)
+    entries, skipped = extract(root, skip_files_in, base_assets, skip_exts)
     table, stats = merge(old, entries, source, lang)
     with open(table_path, "w", encoding="utf-8") as fh:
         json.dump(table, fh, ensure_ascii=False, indent=1, sort_keys=True)

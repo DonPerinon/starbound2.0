@@ -1,6 +1,6 @@
 # Pomenované sektory (`sb2_sectors`) – Design Document (nová feature, návrh čísla 35; jadro v1.0)
 
-> **Stav:** v1 draft (2026-12-31), bez kódu. Nápad autora (`docs/roadmap.md`, riadok „Pomenované sektory“): vesmír rozdelený na pomenované oblasti ako „Apexské pohraničie“, každá s vlastným charakterom (frakcie, ceny, nebezpečenstvo, gangy, typický tovar), správa pri vstupe, územia na mape, mená generované z dát a stabilné pre seed vesmíru. Náhrada za „viac galaxií“, ktoré engine nepozná.
+> **Stav:** v1 draft (2026-12-31); S0 a S1 implementované 2027-01-01, netestované v hre (sekcia Status). Nápad autora (`docs/roadmap.md`, riadok „Pomenované sektory“): vesmír rozdelený na pomenované oblasti ako „Apexské pohraničie“, každá s vlastným charakterom (frakcie, ceny, nebezpečenstvo, gangy, typický tovar), správa pri vstupe, územia na mape, mená generované z dát a stabilné pre seed vesmíru. Náhrada za „viac galaxií“, ktoré engine nepozná.
 
 Galaxia Starboundu je pre hráča nekonečné pole hviezd bez geografie. Táto feature jej dá **mapu s menami**: každý bod vesmíru patrí do práve jedného sektora, sektor má stabilné vlastné meno („Kessel-Vor“) a meniaci sa titul, ktorý hovorí, čo sa v ňom práve deje („Apexské pohraničie“, „Sporné pásmo“, „Doména firmy Hviezdny prach“). Sektor nie je nová simulácia, je to **súhrn a rámec** nad tým, čo už mod počíta (sféry FIS, konvoje, riziko, gangy, mocnosť firmy). Vďaka nemu má mocnosť hráčov skutočné kvadranty, denník a klebety majú „kde“ a hráč pri prílete jednou vetou vie, kam vletel.
 
@@ -785,3 +785,18 @@ Zvážené a zamietnuté: natívne `sectorOf` v C++ (Lua stačí, 9 hashov), `ce
 - **Verzia**: v1 draft
 - **Dátum**: 2026-12-31
 - **Stav**: prijaté; autor 2027-01-01 prijal navrhnuté odpovede na všetkých 16 otázok v sekcii 19 („Áno, spusti“). Implementácia začína fázami S0 a S1. Riadky F54–F55 sú iba návrh (doc `engine-fork.md` sa needitoval).
+
+### Implementované: S0 + S1 (2027-01-01, netestované v hre)
+
+Hotové: moduly `sb2_sector_config`, `sb2_sectors`, `sb2_sector_state`, `sb2_sector_rules`, `sb2_sector_host`, `sb2_sector_view`, `sb2_sector_watch`, `sb2_sector_client`, `sb2_sector_panel`; configy `sb2_sectors.config`, `sb2_sector_names.config` (7 rás + `generic`); krok 3c v dennom kroku (po jednotkách cez `sb2_budget`); zrkadlo `m.sg` a `sc/`; správy `sb2.universe.sectorEnter` / `sectorInfo`; `/sb2 sectors [stats]`; rádio s vypínačom v Denníku; záložka Sektor; prvý riadok tooltipu mapy; udalosti `sector.*`. Testy: `mod/tests/sb2_sectors_test.lua`, `sb2_sector_rules_test.lua`, `sb2_sector_watch_test.lua` (17.1 body 1–15, 17–19). In-game: blok 26 checklistu.
+
+Odchýlky od návrhu:
+
+1. Jitter stredov, pole kultúr a semená mien sa premiešavajú `h^5 mod p`: `sb2_prng.hash` je lineárny a susedné bunky by mali takmer rovnaké hodnoty.
+2. Denný krok nad 200 stanicami a 60 sektormi trvá v interpretovanom Lua **2–4 ms spolu** (cieľ 0,5 ms nedosiahnutý); je rozdelený na jednotky po najviac ~2 ms, takže sa zmestí do 4 ms rezov.
+3. Zrkadlo `sc/` je skrátené (2 mocnosti, 2 dôvody, iba id kategórií) a podrobnosti dostanú najnovšie sektory, kým sa zmestia do 12 KB; staršie nesú iba meno, titul, vlastníka, počet staníc a nebezpečenstvo. Karta terminálu má vždy úplné údaje od hosta. Prázdnych objavených sektorov ide najviac 150.
+4. Rádio: pribudlo `radio.settle_seconds` (3 s; pri rýchlom preskakovaní sa ohlási iba posledný sektor), `radio_gap_seconds` odpadlo (riadky idú ako samostatné správy do fronty enginu).
+5. Vlastníctvo firmy číta iba kvadranty s kľúčom `sc_*`, takže v hre nenastane pred S2. Gangy v mode ešte nie sú, takže titul „bez zákona“ a zdroj rizika `gang` sa v hre neukážu; zdroj `co_war` (vojna firmy) sa do rizika sektora nezapočítava.
+6. Nový sektor dostane prvý titul hneď a bez udalosti; vlastník aj zmena titulu čakajú 2 dni. Registrácia stanice súhrn iba prepočíta, hysterézu neposúva.
+7. Siedma záložka potrebovala vlastné úzke obrázky (`sb2_tab50*.png`) namiesto vanilla 61 px.
+8. `/sb2 sectors regen` (4.4) nie je implementovaný. Riadok „právo“ ukazuje iba počet pravidiel kontrabandu; susedia a história v karte nie sú klikacie.

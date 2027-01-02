@@ -8,7 +8,7 @@
   "price": 150,
   "printable": false,
   "description": "Pours liquid from the pipe network into the world, slowly. Closed until opened here or by wire.",
-  "shortdescription": "SB2 Pipe Outlet",
+  "shortdescription": "Pipe Outlet",
   "race": "generic",
   "objectType": "object",
   "health": 2.0,
