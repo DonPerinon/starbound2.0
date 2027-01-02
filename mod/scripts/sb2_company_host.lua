@@ -15,6 +15,7 @@
 --
 -- STABLE API:
 --   host:getState() -> state | nil            (iba citat; pre sb2_company.exists/name/members/isMember)
+--   host:booked(kind, ref) -> px | nil        (uz zauctovana suma so znamienkom pod tymto klucom)
 --   host:credit(amount_px, kind, ref, note [, actor]) -> ok, err, info
 --   host:debit(amount_px, kind, ref, note [, actor]) -> ok, err, info
 --     amount_px kladne cele cislo, fond (`pool`); kind [a-z0-9_] <= 32 = typ riadku knihy; ref <= 96 znakov.
@@ -249,6 +250,17 @@ end
 -- Public API (stable), viz hlavicka
 function Host:credit(amount_px, kind, ref, note, actor) return _hostPost(self, 1, amount_px, kind, ref, note, actor) end
 function Host:debit(amount_px, kind, ref, note, actor) return _hostPost(self, -1, amount_px, kind, ref, note, actor) end
+
+-- Public API (stable): suma (so znamienkom) uz zauctovana pod (kind, ref) v dedupe ringu, inak nil
+function Host:booked(kind, ref)
+  local st = self:getState()
+  if st == nil then return nil end
+  local key = tostring(kind) .. "|" .. tostring(ref)
+  for i = #st.host_refs, 1, -1 do
+    if st.host_refs[i].id == key then return st.host_refs[i].px end
+  end
+  return nil
+end
 
 -- Public API (stable)
 -- Desiatok zo zmluvy: args = contractDeliver args, reply = odpoved zmluv. Vrati px zadrzane pre firmu.

@@ -1168,4 +1168,135 @@ for _, strict in ipairs({ false, true }) do
     .. tostring(ok_c and why or res_c))
 end
 
+-- ---------------------------------------------------------------------------------------------
+-- 9.4.1: ciastocna platba udrzby po lodiach
+-- ---------------------------------------------------------------------------------------------
+do
+  local function E(id, group, cost, seq) return { id = id, group = group, cost = cost, seq = seq } end
+  local list = { E("res", 3, 10, 1), E("dockB", 2, 100, 5), E("dockA", 2, 100, 2), E("dear", 1, 300, 3), E("cheap", 1, 120, 4) }
+  local pay, total = ord.upkeepPlan(list, 630)
+  local function order_of(l) local out = {}; for i, e in ipairs(l) do out[i] = e.id .. (e.paid and "+" or "-") end
+    return table.concat(out, " ") end
+  t.check(order_of(list) == "cheap+ dear+ dockA+ dockB+ res+" and pay == 630 and total == 630,
+    "priority: on orders, docked, reserve; cheapest first, then older. Exact treasury pays all: " .. order_of(list))
+  pay = ord.upkeepPlan(list, 629)
+  t.check(order_of(list) == "cheap+ dear+ dockA+ dockB+ res-" and pay == 620, "1 px short: only the last ship unpaid")
+  pay = ord.upkeepPlan(list, 430)
+  t.check(order_of(list) == "cheap+ dear+ dockA- dockB- res+" and pay == 430,
+    "a ship that does not fit is skipped, a cheaper later one is still paid: " .. order_of(list))
+  pay = ord.upkeepPlan(list, 119)
+  t.check(order_of(list) == "cheap- dear- dockA+ dockB- res+" and pay == 110, "order ships too dear: the rest is paid")
+  pay = ord.upkeepPlan(list, 0)
+  t.check(order_of(list) == "cheap- dear- dockA- dockB- res-" and pay == 0, "zero treasury: nobody paid")
+end
+
+do
+  -- patrol (cost `a`) na rozkaze, escort (drahsia) v pristave
+  local S = scene()
+  local pa, es = S.give("patrol"), S.give("escort")
+  local sh = S.fl.state.ships
+  local cp = math.floor(ord.upkeep(shipped, sh[pa]) + 0.5)
+  local ce = math.floor(ord.upkeep(shipped, sh[es]) + 0.5)
+  local r = S.issue({ type = "escort", ships = { es }, from = "st1", to = "st3", days = 5 })
+  t.check(r.ok, "escort order for the dearer ship")
+  local function day_with(d, fund)
+    S.company.state.balances.pool = fund
+    S.day(d)
+  end
+  day_with(2, ce)
+  t.check(sh[es].unpaid_days == 0 and sh[pa].unpaid_days == 1 and S.company.state.balances.pool == 0,
+    "ship on an order is paid before a cheaper docked one")
+  t.check(S.reported("fleet.report.unpaid") and S.fl.state.last_upkeep.unpaid == 1
+    and S.fl.state.last_upkeep.paid == ce and S.fl.state.last_upkeep.px == cp + ce, "shortage reported with the numbers")
+  r = S.msg("preview", { type = "patrol", ships = { pa }, target = "st1", days = 2 })
+  t.check(not r.ok and r.reason == "unpaid" and r.ship == sh[pa].name, "an unpaid ship takes no order")
+  local model = S.fl:list(S.u, S.f, S.d, { uuid = "uA" }, S.co)
+  local T = function(k, ...) return k .. " " .. table.concat({ ... }, ",") end
+  local row
+  for _, x in ipairs(model.ships) do if x.id == pa then row = x end end
+  t.check(fview.shipState(T, row):find("fleet.state.unpaid", 1, true) ~= nil
+    and fview.shipDetail(T, row):find("fleet.detail.desert_in 2", 1, true) ~= nil
+    and (fview.shortageText(T, model) or ""):find("fleet.upkeep.short 2," .. ce, 1, true) ~= nil,
+    "console: state, reason with days to desertion, shortage summary")
+
+  -- replay toho isteho dna (pad medzi knihou a stavom flotily): ziadne dvojite zauctovanie, rovnaky vysledok
+  local n_rows = #rows(S.company, "fleet_upkeep")
+  S.company.booked = function(self, kind, ref) return self.refs[kind .. "|" .. ref] end
+  sh[es].unpaid_days, sh[pa].unpaid_days = 0, 0
+  S.fl.state.upkeep_day = nil
+  S.company.state.balances.pool = 100000
+  S.pw:fleetAfter(2, S.u, S.f, S.co)
+  t.check(#rows(S.company, "fleet_upkeep") == n_rows and S.company.state.balances.pool == 100000
+    and sh[es].unpaid_days == 0 and sh[pa].unpaid_days == 1,
+    "replayed day: nothing charged again, the booked amount decides who was paid")
+
+  -- nula v pokladnici: rozkaz stoji (ziadny kryt), po grace dnoch dezercia
+  day_with(3, 0)
+  t.check(sh[es].unpaid_days == 1 and sh[pa].unpaid_days == 2 and #rows(S.company, "fleet_upkeep") == n_rows
+    and S.company.state.balances.pool == 0, "zero treasury: nothing booked, never negative")
+  t.check(not S.fl:escortCover({ source_station = "st1", dest_station = "st3" }, 4), "unpaid escort gives no cover")
+  local crew_pa, xp, done = sh[pa].crew, sh[es].xp, S.fl.state.orders[r.order_id or "or_1"].days_done
+  day_with(4, 0)
+  local o = S.fl.state.orders.or_1
+  t.check(o ~= nil and o.days_done == done and sh[es].xp == xp and S.reported("fleet.report.on_hold"),
+    "order with unpaid ships is on hold: no roll, no experience")
+  t.check(sh[pa].crew < crew_pa and sh[es].crew == shipped.types.escort.crew[2],
+    "third unpaid day: crew leaves the ship that was unpaid longest, not yet the other")
+  local m2 = S.fl:list(S.u, S.f, S.d, { uuid = "uA" }, S.co)
+  t.check(m2.orders[1].on_hold == true and fview.orderRow(T, m2.orders[1]).status:find("fleet.ostate.on_hold", 1, true),
+    "order row shows the hold")
+
+  -- peniaze sa vratia
+  day_with(5, 100000)
+  t.check(sh[es].unpaid_days == 0 and sh[pa].unpaid_days == 0 and S.reported("fleet.report.repaid")
+    and S.fl.state.last_upkeep.unpaid == 0, "money back: everyone paid, reported")
+  t.check(S.fl:escortCover({ source_station = "st1", dest_station = "st3" }, 6), "the escort covers again")
+  day_with(6, 100000)
+  t.check(S.fl.state.orders.or_1 == nil or S.fl.state.orders.or_1.days_done == done + 1, "the order works again")
+end
+
+do
+  -- denik: prechod do neplatenia a spat, iba raz
+  local sapi, sco = fakeCompany(0)
+  local log2 = newLog()
+  local pw = newPower({ api = sapi, company = sco, elog = log2 })
+  local uu, ff = world()
+  local cc = ed.buildContext({ log = log })
+  cc.power = pw
+  ed.universeDay(uu, ff, 1, cc)
+  local cco = { api = sapi, state = sco.state, host = sco, exists = true }
+  pw:fleet():command(uu, ff, 1, { admin = true, uuid = "uA", words = { "fleet", "give", "patrol" } }, cco)
+  ed.universeDay(uu, ff, 2, cc)
+  ed.universeDay(uu, ff, 3, cc)
+  sco.state.balances.pool = 100000
+  ed.universeDay(uu, ff, 4, cc)
+  ed.universeDay(uu, ff, 5, cc)
+  local seen = {}
+  local q = log2:query({ limit = 200 })
+  for _, rr in ipairs(q.records or q) do seen[rr.t] = (seen[rr.t] or 0) + 1 end
+  t.check(seen["fleet.upkeep_unpaid"] == 1 and seen["fleet.upkeep_restored"] == 1,
+    "Deník: one unpaid and one restored event (" .. tostring(seen["fleet.upkeep_unpaid"]) .. ", "
+    .. tostring(seen["fleet.upkeep_restored"]) .. ")")
+end
+
+do
+  -- skutocny host firmy: booked() vidi aj odlozeny aj ulozeny riadok
+  local company_m, ch_m = require("sb2_company"), require("sb2_company_host")
+  local mem = storage.newMemoryBackend()
+  local ch = ch_m.new({ inner = mem, cfg = company_m.loadConfig(), log = log, day = function() return 1 end,
+    clock = function() return 1000 end })
+  ch:init()
+  local ccfg = company_m.loadConfig()
+  company_m.create(ch.state, ccfg, { uuid = "uA", name = "G" }, { name = "Stardust", emblem = ccfg.emblems[1],
+    color = ccfg.colors[1] }, { day = 1, clock = 1000, events = {} })
+  ch:credit(1000, "adjust", "seed", "")
+  t.check(ch:booked("fleet_upkeep", "c:x:day:1") == nil, "booked: unknown ref is nil")
+  ch:batch(function() ch:debit(300, "fleet_upkeep", "c:x:day:1", "") end)
+  t.check(ch:booked("fleet_upkeep", "c:x:day:1") == -300, "booked: deferred row visible")
+  ch:commit()
+  local again = ch_m.new({ inner = mem, cfg = ccfg, log = log, day = function() return 1 end, clock = function() return 1000 end })
+  again:init()
+  t.check(again:booked("fleet_upkeep", "c:x:day:1") == -300, "booked: survives a restart")
+end
+
 t.finish()

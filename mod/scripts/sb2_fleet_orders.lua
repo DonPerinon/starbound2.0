@@ -230,5 +230,42 @@ function sb2_fleet_orders.upkeep(fcfg, ship, mult)
   return total * (mult or 1)
 end
 
+-- Public API (stable)
+-- Poradie platenia udrzby, ked fond nestaci (docs/player-power.md 9.4.1): 1) lode na rozkaze, 2) lode v pristave
+-- (aj vo stavbe a oprave), 3) zaloha; v skupine najlacnejsia prva, pri zhode starsia (seq). entries =
+-- { { id, seq, group = 1|2|3, cost = px/den (aj desatinne) } }; zoradi ich NA MIESTE a kazdemu nastavi `paid`.
+-- Lod sa plati cela alebo vobec; na co zvysok nestaci, sa preskoci a skusa sa dalsia. Vrati pay, total (cele px).
+function sb2_fleet_orders.upkeepPlan(entries, budget)
+  table.sort(entries, function(a, b)
+    if a.group ~= b.group then return a.group < b.group end
+    if a.cost ~= b.cost then return a.cost < b.cost end
+    if a.seq ~= b.seq then return a.seq < b.seq end
+    return a.id < b.id
+  end)
+  local total, paid = 0, 0
+  for _, e in ipairs(entries) do
+    total = total + e.cost
+    e.paid = math.floor(paid + e.cost + 0.5) <= budget
+    if e.paid then paid = paid + e.cost end
+  end
+  return math.floor(paid + 0.5), math.floor(total + 0.5)
+end
+
+-- Public API (stable): lod s nezaplatenou udrzbou nepracuje (9.4.1)
+function sb2_fleet_orders.isPaid(ship) return (ship.unpaid_days or 0) == 0 end
+
+-- Public API (stable): moze rozkaz dnes pracovat? Aspon jedna zaplatena lod, ktora plni `needs` typu rozkazu.
+function sb2_fleet_orders.canWork(fcfg, order_type, ships)
+  local needs = fcfg.orders.types[order_type] and fcfg.orders.types[order_type].needs or "any"
+  for _, s in ipairs(ships) do
+    local t = fcfg.types[s.type]
+    if t ~= nil and sb2_fleet_orders.isPaid(s)
+        and (needs == "any" or (needs == "cargo") == (t.cargo == true)) then
+      return true
+    end
+  end
+  return false
+end
+
 _G["sb2_fleet_orders"] = sb2_fleet_orders
 return sb2_fleet_orders

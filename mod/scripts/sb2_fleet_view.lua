@@ -50,6 +50,7 @@ end
 function sb2_fleet_view.shipState(T, s)
   if s.status == "building" then return T("fleet.state.building", s.ready_day or "?") end
   if s.repair_until ~= nil then return T("fleet.state.repair", s.repair_until) end
+  if (s.unpaid_days or 0) > 0 then return "^red;" .. T("fleet.state.unpaid") .. "^reset;" end
   if s.status == "reserve" then return T("fleet.state.reserve") end
   if s.order_type ~= nil then return T("fleet.order." .. s.order_type) end
   if s.crew < (s.crew_min or 0) then return "^orange;" .. T("fleet.state.undercrewed") .. "^reset;" end
@@ -74,8 +75,19 @@ function sb2_fleet_view.shipDetail(T, s)
   end
   if s.order ~= nil then lines[#lines + 1] = T("fleet.detail.order", T("fleet.order." .. (s.order_type or "return")),
     s.order_label or "") end
-  if (s.unpaid_days or 0) > 0 then lines[#lines + 1] = "^orange;" .. T("fleet.detail.unpaid", s.unpaid_days) .. "^reset;" end
+  if (s.unpaid_days or 0) > 0 then
+    local left = (s.grace or 0) + 1 - s.unpaid_days
+    lines[#lines + 1] = "^red;" .. T("fleet.detail.unpaid", s.unpaid_days) .. " "
+      .. (left > 0 and T("fleet.detail.desert_in", left) or T("fleet.detail.deserting")) .. "^reset;"
+  end
   return table.concat(lines, "\n")
+end
+
+-- Public API (stable): vysvetlenie nedoplatku poslednej udrzby (s poradim platenia) alebo nil
+function sb2_fleet_view.shortageText(T, m)
+  local u = m.upkeep
+  if u == nil or (u.unpaid or 0) == 0 then return nil end
+  return "^red;" .. T("fleet.upkeep.short", u.d, u.paid, u.px, u.unpaid) .. "^reset;\n" .. T("fleet.upkeep.rule")
 end
 
 -- Public API (stable): typ lode na kupu { id, label } (cena s dovodom alebo zamknuta uroven)
@@ -90,7 +102,8 @@ end
 -- Public API (stable): riadok aktivneho rozkazu
 function sb2_fleet_view.orderRow(T, o)
   local status
-  if o.status == "travel" then status = T("fleet.ostate.travel", o.start_day or "?")
+  if o.on_hold then status = "^red;" .. T("fleet.ostate.on_hold") .. "^reset;"
+  elseif o.status == "travel" then status = T("fleet.ostate.travel", o.start_day or "?")
   elseif o.last_result ~= nil then status = T("fleet.result." .. o.last_result)
   else status = T("fleet.ostate.active") end
   local odds = o.preview and T("fleet.odds.short", _pct(o.preview.ok), _pct(o.preview.damaged), _pct(o.preview.lost)) or ""

@@ -432,7 +432,21 @@ Bez ťažby by dominancia s 10 stanicami tier 4 (≈ 7 000 px/deň čisto, 6.3) 
 - Loď s `crew < min` neprijme rozkaz („Orion: posádka 5/6, najmi 1“). Medzi min a plnou: `crew_factor = 0,6 + 0,4 × (crew − min)/(full − min)`.
 - **Skúsenosť** lode: +1 za deň rozkazu s kontaktom (`ok`/`damaged`), +2 za vyhratý osobný boj; úrovne 1/2/3 pri 3/8/15 bodoch → S × (1 + 0,1 × úroveň).
 - **Straty**: `damaged` −10 % posádky, `lost` −40 % (zaokrúhlené nahor, min 1); medik (9.5) polovica.
-- **Nezaplatená mzda**: keď `pool` nestačí na `fleet_upkeep`, zaplatí sa podiel, lode dostanú `unpaid_days`; od 3. dňa dezercia 25 % posádky/deň (hlásenie a denník `fleet.crew_deserted`), loď pod minimom prejde na `idle` s dôvodom. Nikdy ticho.
+- **Nezaplatená mzda**: keď `pool` nestačí na celé `fleet_upkeep`, platí sa po lodiach (9.4.1). Nikdy ticho.
+
+#### 9.4.1 Čiastočná platba údržby (rozhodnutie autora 2027-01-02, spätná väzba veterána)
+
+Fond, ktorý nestačí o pár px, nesmie zastaviť celú flotilu. Platí sa **po lodiach**: loď je zaplatená celá, alebo vôbec.
+
+- **Poradie** (deterministické): 1) lode na rozkaze (na ceste aj aktívne), 2) lode v prístave (aj vo stavbe a oprave), 3) záloha. V skupine **najlacnejšia prvá** (cena po násobkoch dňa), pri zhode staršia (`seq`). Na čo zvyšok fondu nestačí, sa preskočí a skúsi sa ďalšia loď. Hráčom nastaviteľná priorita nie je; hráč ju ovplyvní rozkazom, zálohou alebo predajom.
+- **Kniha**: stále jeden riadok `fleet_upkeep` `c:<firma>:day:<d>` so súčtom zaplatených lodí. Zopakovaný deň (pád medzi zápisom knihy a stavu flotily) nič neúčtuje: už zaúčtovaná suma (`host:booked`) je rozpočtom, takže vyjde rovnaké rozdelenie.
+- **Neplatená loď** (`unpaid_days > 0`): nepridáva silu ani náklad rozkazu, neutrpí poškodenie, nezíska skúsenosť a nedostane nový rozkaz (okrem Návratu; dôvod `unpaid`). Cesta, stavba a oprava bežia ďalej.
+- **Rozkaz bez zaplatenej lode potrebného druhu** (`needs`) **stojí**: žiadny hod ani účinok (kryt konvoja, Stráž, blokáda). Kalendár beží, po `end_day` rozkaz vyprší (`order_lapsed`). Vojna vyhlásená blokádou trvá.
+- Po `unpaid_grace_days` (2) dňoch v rade, teda od 3. dňa, odchádza 25 % posádky denne; pod minimom loď rozkaz opustí.
+- **Obnova**: prvá zaplatená denná údržba vynuluje `unpaid_days`, loď pracuje od ďalšieho denného kroku. Dlžná mzda sa nedopláca, odídenú posádku treba najať znova.
+- **Čitateľnosť**: stav lode „neplatená“, detail s počtom dní a odpočtom do dezercie, súhrn posledného nedoplatku s poradím platenia v pulte, „stojí: neplatené“ pri rozkaze, hlásenie a rádio s menami lodí, Deník `fleet.upkeep_unpaid` (pri novej neplatenej lodi) a `fleet.upkeep_restored`.
+- Stav flotily ostáva schema 1 (používa existujúce `unpaid_days`), migrácia netreba.
+- Údržba území (6.4, KI-045) sa týmto nemení.
 
 ### 9.5 Dôstojníci
 
@@ -654,6 +668,8 @@ Tlačidlo 13×13 pod Moje stopy (y = 148). Ukazuje lode (5×5 značka vo farbe f
 | `fleet.ship_bought` / `fleet.ship_lost` | 1 / 3 | `ship`, `type`, `station` / `ship`, `order`, `cause` | stretnutie |
 | `fleet.engagement` | 2 | `order`, `threat`, `p_win`, `joined?` | hlavný zdroj (gang, vojna, blokáda) |
 | `fleet.order_result` | 1 / 2 / 3 (ok s kontaktom / damaged / lost) | `order`, `type`, `result`, `odds` | `fleet.engagement` |
+| `fleet.upkeep_unpaid` | 2 | `count`, `paid`, `total` | |
+| `fleet.upkeep_restored` | 2 | `count` | |
 | `fleet.crew_deserted` | 2 | `ship`, `count`, `unpaid_days` | |
 | `faction.co_tariff`, `faction.co_blockade`, `faction.co_war`, `faction.co_peace`, `faction.co_hired_gang`, `faction.co_alliance_offer`, `faction.co_submit`, `faction.co_withdraw` | 2 / 3 / 3 / 2 / 3 / 2 / 2 / 2 | `faction`, `grievance`, `rule`, `station?`, `gang?`, `enemy?` | najväčšie vstupy krivdy (max 3) |
 | `power.alliance_accepted` / `power.pact_accepted` / `power.alliance_broken` | 2 / 2 / 3 | `faction`, `player`, `reason?` | ponuka |
@@ -1017,7 +1033,7 @@ Odhad pri dominantnej firme: stanice 15 × ~400 B, `influence_log` 40 staníc ×
 | Stanica zmizne z `known_stations` | vlastníctvo zrušené s udalosťou `power.station_lost` (`reason = gone`), lode tam presunuté do najbližšej stanice firmy alebo do „voľného priestoru“ s návratom | – |
 | Loď na stanici, ktorú firma stratila | ostáva, iba stratí zľavu doku; ak stanica patrí F vo vojne s firmou, loď je „zadržaná“, kým nedostane rozkaz Návrat (žiadna konfiškácia) | – |
 | Pokles úrovne pod počet lodí | záloha, nič sa nemaže (7.3) | – |
-| Pool nestačí na údržbu | čiastočná platba, `unpaid_days`, dezercia od 3. dňa, hlásenia; pool nikdy záporný | – |
+| Pool nestačí na údržbu | platba po lodiach podľa 9.4.1, `unpaid_days`, dezercia od 3. dňa, hlásenia; pool nikdy záporný | – |
 | Kvadranty: príchod sektorov | prepočet vlastníctva v jednom kroku, udalosti `quadrant_taken/lost` iba pri zmene, stanice bez zmeny | – |
 | Náhľad a potvrdenie s rôznymi šancami | `odds_changed` s novým náhľadom (12.3) | – |
 | Výsledok osobného boja po vyhodnotení dňa | ignorovaný pre rozkaz (deň je uzavretý), log info; `min_time_left_seconds` tomu bráni | – |

@@ -508,6 +508,13 @@ stanicu a otvor (E).
    „naše blokáda“, Deník „… blokuje …“.
 9. `/sb2 power fleet resolve` → aktívne rozkazy sa vyhodnotia hneď (hlásenia na pulte); `/sb2 power fleet` → prehľad.
 
+10. **Čiastočná údržba:** s aspoň 2 loďami (jedna na rozkaze Hlídka) nechaj vo fonde cez Firma → Peníze → **Vybrat
+    z fondu** iba toľko, koľko stojí údržba lode na rozkaze, a daj **Další den**. **Má byť:** loď na rozkaze pracuje,
+    druhá má stav „neplacená“ (detail: počet dní a za koľko dní začne odchádzať posádka), bez vybranej lode súhrn
+    „Den N: zaplaceno … z … px“, hlásenie a Deník „Neplacené lodě flotily“. Neplacenú loď nejde poslať na rozkaz.
+11. Vyprázdni fond a daj 3× **Další den**: rozkaz „stojí: neplaceno“, od 3. dňa dezercia, fond nie je záporný. Potom
+    `/sb2 power fleet money 50000` a **Další den**: „Údržba znovu zaplacena“, lode pracujú.
+
 **Pošli:** screenshot záložky Rozkazy s náhľadom šancí a záložky Hlášení.
 
 ## 26. Pomenované sektory S0/S1: mená, rádio, záložka Sektor [save] (20 min)
