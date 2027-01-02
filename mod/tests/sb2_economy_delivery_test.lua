@@ -3,6 +3,7 @@
 -- strop inboxu, odohrany cas (playedStep), migracia universe v1 -> v2, sekciovany universe
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local ed = require("sb2_economy_day")
 local tf = require("sb2_trade_flow")
 local ms = require("sb2_market_state")

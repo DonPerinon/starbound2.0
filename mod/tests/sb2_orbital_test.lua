@@ -29,7 +29,7 @@ local DAY = ctx.ecfg.tick_realtime_seconds
 
 -- 1) config
 local cfg, warnings = config.validate(raw, { day_seconds = DAY })
-t.check(cfg.schema_version == 1 and #warnings == 0 and cfg.auto_spawn == false, "shipped config validates, auto spawn off in O0")
+t.check(cfg.schema_version == 1 and #warnings == 0 and cfg.auto_spawn == true, "shipped config validates, auto spawn on")
 local function broken(mutate, pattern, label)
   local c = util.deepCopy(raw)
   mutate(c)
@@ -284,7 +284,7 @@ local function newOHost(files, c)
     get_log = function() return elog end }), i
 end
 local h, hi = newOHost()
-t.check(h:init() == true and h:autoSpawn() == false and hi.files[state.KEY] == nil, "host starts, nothing written yet")
+t.check(h:init() == true and h:autoSpawn() == true and hi.files[state.KEY] == nil, "host starts, nothing written yet")
 -- precursor_echo (min_tier 4): host dostane tier systemu z mocnosti (tier_of), inak nikdy nevznikne
 do
   local pc = util.deepCopy(raw)

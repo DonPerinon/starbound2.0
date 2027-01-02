@@ -131,7 +131,7 @@ Pool = zjednotenie podľa `n` (záznamy sú nemenné), strop `pool_max = 160`, p
 | 4 | Dosah | podľa `scope` typu: `local` = subjekt `st:` je táto stanica alebo stanica do `radius`; `regional` = do `2 × radius` alebo frakcia vplyvná na tejto stanici; `galactic` = kdekoľvek (iba s = 3) |
 | 5 | Anti-repetícia | 5.3 |
 
-**Vzdialenosť** = Čebyšev v `world_coords` (X, Y), rovnaká metrika ako `max_route_distance` v trade flow a `neighbour_distance` vo FIS. Default `radius` = `max_route_distance` (4), teda „kam dôjde konvoj“. Záznam bez stanice (frakčné typy) má dosah cez frakciu: dominantná frakcia tejto stanice (najväčší podiel v `i/<station>`) alebo jej nepriateľ vo vojne = relevantné.
+**Vzdialenosť** = Čebyšev v `world_coords` (X, Y), rovnaká metrika ako `max_route_distance` v trade flow a `neighbour_distance` vo FIS. Default `radius` = `max_route_distance` (40), teda „kam dôjde konvoj“. Záznam bez stanice (frakčné typy) má dosah cez frakciu: dominantná frakcia tejto stanice (najväčší podiel v `i/<station>`) alebo jej nepriateľ vo vojne = relevantné.
 
 ### 4.3 Skóre a výber
 
@@ -319,7 +319,7 @@ Sanitizácia každého mena: odstrániť farebné kódy `^…;` (meno planéty i
   "limits": { "scan_interval": 5, "first_delay": 8, "player_cooldown": 60, "npc_cooldown": 180,
               "world_cooldown": 15, "max_per_visit": 12, "reply_timeout": 3, "none_backoff": 120,
               "greet_grace": 4, "merchant_grace": 20, "npc_radius": 8, "max_chars": 110 },
-  "select": { "radius": 4, "top_k": 5, "pool_max": 160, "heard_ring": 24,
+  "select": { "radius": 40, "top_k": 5, "pool_max": 160, "heard_ring": 24,
               "w_sev": [1, 3, 6], "max_age_days": [2, 5, 10] },
   "npcs": { "skip_unique": true, "exclude_npc_types": ["crewmember*"], "include_only": [] },
   "summary": { "enabled": true, "delay": 5, "min_days": 1, "lines": 3, "visits_max": 48 },

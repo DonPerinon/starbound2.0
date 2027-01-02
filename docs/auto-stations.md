@@ -56,6 +56,10 @@ Vypnutie celej funkcie: `enabled: false` (obchodníci ostanú na FU cenách, log
 
 **Špecializácia podľa typu sveta**: design (`economy-system.md`, `trade-flow-v01.md` 2.5) ju pre world type nedefinuje (`station_specialization_bonus` je lokálny modifikátor ceny, `exports` sa v0.1 berú z inventára obchodníka až po Q3). Preto default = **žiadna**: info je prázdne a host doplní `default_station_info` (rovnako ako pri termináli); `world_coords` doplní klient z `celestial.currentSystem()`. Config má dátový háčik `specialization` (`world.type()` -> `{ home_race, exports }`, default `{}`), aby sa dala doplniť bez zmeny Lua, keď design rozhodne.
 
+### 2.2 Frakcia novej stanice (2027-01-02)
+
+Bez tohto mala každá automatická stanica `home_race = human` (`default_station_info`), takže šesť zo siedmich frakcií nikdy nemalo sféru a vojny ani blokády nemohli vzniknúť. Pri `assign_faction: true` (default): rasa NPC obchodníka (`npc.species()`), ak patrí niektorej frakcii; inak (objekty, automaty, tučniaky a iné rasy) deterministická voľba frakcie zo seedu vesmíru a id stanice (`sb2_auto_station.homeRace`). Explicitná `specialization.home_race` má prednosť; terminál a už zaregistrované stanice sa nemenia.
+
 ## 3. Stropy (ochrana 4 MiB mod storage)
 
 Autoritatívne na serveri (`sb2_auto_station.refusal`, volá `sb2_host_core.registerStation` iba pre **novú** stanicu s `origin = "auto"`):

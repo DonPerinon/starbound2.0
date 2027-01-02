@@ -3,6 +3,7 @@
 -- pravidla C1-C9, reakcie frakcii cez admin prikazy, diplomacia, determinizmus.
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local util = require("sb2_util")
 local storage = require("sb2_storage")
 local ed = require("sb2_economy_day")

@@ -2,6 +2,7 @@
 -- dedupe/stropy, ponuky, efekty (FIS external), cena (max, dosah), fail-closed, i18n parita.
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local util = require("sb2_util")
 local bcfg = require("sb2_bounty_config")
 local breport = require("sb2_bounty_report")

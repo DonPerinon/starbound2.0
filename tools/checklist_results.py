@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-25, 28 + quick test) from starbound.log.
+"""Evaluates the in-game checklist (docs/in-game-test-checklist.md, blocks 1-25, 28, 29 + quick test) from starbound.log.
 
 Used by `python tools/local_dev.py results`. Pure functions, no game needed; tested by
 tools/test_checklist_results.py on small fixture logs.
@@ -287,6 +287,14 @@ BLOCKS = [
               r"\[Error\] \[SB2_ORBITAL\]"],
      "info": [r"\[SB2_OE_PROBE\] O-S\d (INFO|SKIP)", r"\[SB2_ORBITAL\] (running|warning|auto spawn)"],
      "manual": "breath bar and floating in O-S1, research count in S.A.I.L., cards in /sb2 oe list"},
+    {"id": "29", "title": "One hour without admin: the galaxy lives on its own", "judge": "partial",
+     "ran": [r"\[SB2\] host: station \S+ registered .*\[auto\]"],
+     "pass": [{"re": r"\[SB2\] host: station \S+ registered .*\[auto\]", "what": "a merchant registered a station"},
+              {"re": r"\[SB2\] host: day [1-9]\d* \(.*convoys \+[1-9]", "what": "day N (... convoys +N)"},
+              {"re": r"\[SB2_JOBS\] posted ", "what": "[SB2_JOBS] posted (job board by itself)"}],
+     "fail": [r"\[SB2_UNIVERSE\] P0 ", r"\[Error\] \[SB2\] host:", r"day step failed"],
+     "info": [r"\[SB2_ORBITAL\] spawned ", r"\[SB2_UNIVERSE\] day \d+", r"station \S+ delivered"],
+     "manual": "no admin buttons in the terminal, Convoys and Log tabs have rows, visit summary on return"},
 ]
 QUICK = {"id": "Q", "title": "Quick test 15 min (blocks 1, 2, 4)", "from": ["1", "2", "4"]}
 

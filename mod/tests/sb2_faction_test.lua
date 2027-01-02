@@ -2,6 +2,7 @@
 -- toModifiers, success criterion (influence-system.md 9.1)
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local sb2_config = require("sb2_config")
 local fs = require("sb2_faction_state")
 local rules = require("sb2_faction_rules")

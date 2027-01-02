@@ -134,7 +134,7 @@ sort candidates by (turnover desc, station_id asc)
 target = candidates[1]
 ```
 
-`neighbourhood(f)` = systémy staníc v sfére f + systémy, ktoré sú podľa `known_stations.world_coords` do `neighbour_distance` (default 2 sektory v X/Y). Bez susedov → R4 neplatí.
+`neighbourhood(f)` = systémy staníc v sfére f + systémy, ktoré sú podľa `known_stations.world_coords` do `neighbour_distance` (default 20 celestial jednotiek v X/Y; do 2027-01-02 boli 2, čo pri rozostupe systémov ~9 spájalo iba stanice v tom istom systéme). Bez susedov → R4 neplatí.
 
 ### 3.4 Determinizmus
 
@@ -150,7 +150,7 @@ target = candidates[1]
   "weights": { "w_trade": 0.04, "w_military": 0.06, "w_population": 0.03 },
   "thresholds": {
     "sphere_threshold": 0.4, "hunger_threshold": 0.6, "blockade_threshold": 3,
-    "aggression_cap": 5, "max_war_days": 20, "blockade_days": 14, "neighbour_distance": 2
+    "aggression_cap": 5, "max_war_days": 20, "blockade_days": 14, "neighbour_distance": 20
   },
   "effects": { "blockade_price_modifier": 0.30, "war_global_modifier": 1.05 },
   "factions": {
@@ -248,7 +248,7 @@ Rovnaké pravidlá ako economy doc 8.1–8.4: `sb2_migrations.register("faction_
 ## 10. Otvorené otázky
 
 1. **Detekcia rasy stanice** – `npc.species` je dostupné v NPC kontexte; či sa dá spoľahlivo získať v merchant hooku, rozhodne prototyp Q3 (kde je hook). Fallback: parameter na `sb2_market` objekte.
-2. **Susednosť systémov** – `world_coords` z `known_stations` sú celestial súradnice; `neighbour_distance = 2` je odhad, kalibrovať playtestom.
+2. **Susednosť systémov** – `world_coords` z `known_stations` sú celestial súradnice; `neighbour_distance = 20` je odhad z hustoty galaxie (`named-sectors.md` 2.1), kalibrovať playtestom.
 3. **Universe backend** – rovnaká závislosť na Q1/Q2 ako `sb2_economy_global`.
 4. **FU frakcie** – ktoré FU NPC typy majú byť samostatné frakcie (v0.5), a či majú home_races alebo home_stations.
 5. **Balans prahov** – `hunger_threshold`, `blockade_threshold`, váhy vplyvu sú educated guesses; cieľ je 1 vojna / 10 dní bez hráča, overí 9.1 bod 6 a playtest.

@@ -2,6 +2,7 @@
 -- blokada, retencia, trade_presence, schema, chybove stavy
 package.path = "./mod/scripts/?.lua;./mod/tests/?.lua;" .. package.path
 local t = require("sb2_test_harness")
+t.compactGalaxy()
 local sb2_config = require("sb2_config")
 local tf = require("sb2_trade_flow")
 local ms = require("sb2_market_state")
